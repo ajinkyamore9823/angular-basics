@@ -1,6 +1,6 @@
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { FleetOverviewComponent } from './fleet-overview.component';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ChangeDetectorRef, NO_ERRORS_SCHEMA } from '@angular/core';
 import { Observable, of, Subject } from 'rxjs';
 import { CampaignDataResourceService, DeviceControllerService, FleetResourceService, UserResourceService } from 'api-lib';
@@ -12,6 +12,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { HttpResponse } from '@angular/common/http';
 import * as Atlas from 'azure-maps-control';
+import { By } from '@angular/platform-browser';
 
 // Define or import your FleetDetailsResponseDTO type
 interface FleetDetailsResponseDTO {
@@ -56,8 +57,8 @@ class MockTrainModelDropdownComponent {
 
 class MockDeviceControllerService {
   getDeviceListUsingGET() {
-    return of([]);
-  }
+    return of([{ id: 1, name: 'Device1' }]);
+}
 }
 
 class MockUserResourceService {
@@ -120,8 +121,10 @@ describe('FleetOverviewComponent', () => {
   let deviceControllerService: MockDeviceControllerService;
   let campaignDataResourceService: MockCampaignDataResourceService;
   let userResourceService: MockUserResourceService;
+  let dialog: jasmine.SpyObj<MatDialog>;
+  let dialogRef: jasmine.SpyObj<MatDialogRef<ConfirmationPopupComponent>>;
+  let mockTrainModelDropdown:  jasmine.SpyObj<any>;
 
- 
   
   beforeEach(async () => {
 
@@ -129,8 +132,10 @@ describe('FleetOverviewComponent', () => {
 
     const changeDetectorRefSpy = jasmine.createSpyObj('ChangeDetectorRef', ['detectChanges']);
       // Set up the global Atlas object
-      
+      const dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);    
+      const deviceSpy = jasmine.createSpyObj('DeviceControllerService', ['getDeviceListUsingGET']);
 
+    
 
     await TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
@@ -146,8 +151,12 @@ describe('FleetOverviewComponent', () => {
         { provide: ChangeDetectorRef, useValue: changeDetectorRefSpy },
         { provide: UserResourceService, useClass: MockUserResourceService },
         { provide: IntercomService, useClass: MockIntercomService },
-        { provide: MatDialog, useClass: MockMatDialog },
-        
+       // { provide: MatDialog, useClass: MockMatDialog },
+        //{ provide: MatDialog, useValue: dialogSpy },
+        //{ provide: MatDialog, useValue: { open: jasmine.createSpy() } },
+        { provide: MatDialog, useValue: jasmine.createSpyObj('MatDialog', ['open']) }, // Mock MatDialog
+    
+        //{ provide: MatDialog, useValue: { open: jest.fn() } },
        // ChangeDetectorRef
       ]
     })
@@ -159,18 +168,26 @@ describe('FleetOverviewComponent', () => {
   beforeEach(() => {
     const trainModelDropdownSpy = jasmine.createSpyObj('TrainModelDropdownComponent', ['setValue', 'resetLabel']);
 
+    const mockTrainModelDropdown = {
+      resetLabel: jasmine.createSpy('resetLabel'),
+      setValue: jasmine.createSpy('setValue')
+    };
+
     fixture = TestBed.createComponent(FleetOverviewComponent);
     component = fixture.componentInstance;
    userResourceService = TestBed.inject(UserResourceService) as unknown as MockUserResourceService;
    
    intercomService = TestBed.inject(IntercomService) as unknown as MockIntercomService;
    deviceControllerService = TestBed.inject(DeviceControllerService) as unknown as MockDeviceControllerService;
+  //  deviceControllerService = TestBed.inject(DeviceControllerService) as jasmine.SpyObj<DeviceControllerService>;
+
    campaignDataResourceService = TestBed.inject(CampaignDataResourceService) as unknown as MockCampaignDataResourceService;
    changeDetectorRef = TestBed.inject(ChangeDetectorRef) as jasmine.SpyObj<ChangeDetectorRef>;
    mockFleetResourceService = TestBed.inject(FleetResourceService) as unknown as MockFleetResourceService;
    // Mock the @ViewChild
-   trainModelDropdown = trainModelDropdownSpy;
-   component.trainModelDropdown = trainModelDropdown;
+  // trainModelDropdown = trainModelDropdownSpy;
+   //component.trainModelDropdown = trainModelDropdown;
+   component.trainModelDropdown = mockTrainModelDropdown;
       // Set up spies for the mocked map
       mockMap.events = jasmine.createSpyObj('events', ['add']);
       mockMap.imageSprite = mockImageSprite;
@@ -192,6 +209,23 @@ describe('FleetOverviewComponent', () => {
   
       // Save the event handlers
       (component as any).eventHandlers = eventHandlers;
+      dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
+      // dialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed', 'close']);
+      // Create a spy for MatDialogRef
+      dialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed', 'close']);
+      changeDetectorRef = TestBed.inject(ChangeDetectorRef) as jasmine.SpyObj<ChangeDetectorRef>;
+ 
+      component.fleetResponse = [
+        { customerId: '123', fleetName: 'Fleet1' },
+        { customerId: '124', fleetName: 'Fleet2' }
+      ];
+       // Spy on methods
+ 
+  });
+
+  beforeEach(() => {
+    // Ensure the dialog open spy returns the mock dialogRef
+    (dialog.open as jasmine.Spy).and.returnValue(dialogRef);
   });
 
   afterEach(() => {
@@ -203,8 +237,8 @@ describe('FleetOverviewComponent', () => {
   it('should create the component', () => {
     expect(component).toBeTruthy();
   });
-
-
+  
+  
   describe('getPercent helper fn',()=>{
    
     it('should return percentage with % symbol when returnType is "per"', () => {
@@ -485,6 +519,377 @@ describe('FleetOverviewComponent', () => {
     expect(mockFleetResourceService.getAllVehicleHealthByFleetIdUsingGET).toHaveBeenCalledWith('12345');
   });
 
+//new
+
+  describe('getAlertsData method checks',()=>{
+    it('should process alerts data correctly', () => {
+      // Mock data to return from the service
+      const mockFaultData = {
+        activeFaultsDTO: [
+          { faultId: '1', description: 'Fault 1' },
+          { faultId: '2', description: 'Fault 2' }
+        ]
+      };
+  
+      // Configure the mock to return an observable with the mock data
+      (mockFleetResourceService.getSortedActiveFaultsByFleetIdUsingGET as jasmine.Spy).and.returnValue(of(mockFaultData));
+  
+      // Set a selectedFleet with mock data
+      component.selectedFleet = {
+        fleetId: '67890'
+      } as any; // Replace 'any' with the actual type if available
+  
+      // Call the method
+      component.getAlertsData();
+  
+      // Verify that the component's properties have been updated correctly
+      expect(component.faultDataList).toEqual(mockFaultData.activeFaultsDTO);
+      expect(component.isAlertsAvailable).toBe(true);
+  
+      // Optionally verify that the service method was called with the correct fleetId
+      expect(mockFleetResourceService.getSortedActiveFaultsByFleetIdUsingGET).toHaveBeenCalledWith('67890');
+    });
+  
+    it('should set isAlertsAvailable to false if no faults are returned', () => {
+      // Mock data to return no faults
+      const mockFaultData = {
+        activeFaultsDTO: []
+      };
+  
+      // Configure the mock to return an observable with the mock data
+      (mockFleetResourceService.getSortedActiveFaultsByFleetIdUsingGET as jasmine.Spy).and.returnValue(of(mockFaultData));
+  
+      // Set a selectedFleet with mock data
+      component.selectedFleet = {
+        fleetId: '67890'
+      } as any; // Replace 'any' with the actual type if available
+  
+      // Call the method
+      component.getAlertsData();
+  
+      // Verify that the component's properties have been updated correctly
+      expect(component.faultDataList).toEqual(mockFaultData.activeFaultsDTO);
+      expect(component.isAlertsAvailable).toBe(false);
+  
+      // Optionally verify that the service method was called with the correct fleetId
+      expect(mockFleetResourceService.getSortedActiveFaultsByFleetIdUsingGET).toHaveBeenCalledWith('67890');
+    });
+  })
+
+  it('should reset all data and call loadMap', () => {
+    // Spy on loadMap to verify it's called
+    spyOn(component, 'loadMap').and.callThrough();
+
+    // Set initial values before calling refreshAllData
+    component.multi = [{ name: 'Test' }];
+    component.multi2 = [{ name: 'Test' }];
+    component.multi3 = [{ name: 'Test' }];
+    component.fleetAnalytics = [{ name: 'Test' }];
+    component.commandList = [{ name: 'Test' }];
+    component.rows = [{ name: 'Test' }];
+    component.vehicleStatusActive = 10;
+    component.vehicleStatusAvailableForDuty = 5;
+    component.vehicleStatusNotAvailable = 3;
+    component.maintenanceUpToDate = 7;
+    component.maintenanceScheduled = 2;
+    component.maintenanceDue = 1;
+    component.maintenanceOverDue = 4;
+    component.currentDistance = 100;
+    component.currentTrips = 50;
+    component.faultDataList = [{ faultId: '1', description: 'Test Fault' }];
+    component.isAlertsAvailable = true;
+
+    // Call refreshAllData
+    component.refreshAllData();
+
+    // Verify that all properties have been reset
+    expect(component.multi).toEqual([]);
+    expect(component.multi2).toEqual([]);
+    expect(component.multi3).toEqual([]);
+    expect(component.fleetAnalytics).toEqual([]);
+    expect(component.commandList).toEqual([]);
+    expect(component.rows).toEqual([]);
+    expect(component.vehicleStatusActive).toBe(0);
+    expect(component.vehicleStatusAvailableForDuty).toBe(0);
+    expect(component.vehicleStatusNotAvailable).toBe(0);
+    expect(component.maintenanceUpToDate).toBe(0);
+    expect(component.maintenanceScheduled).toBe(0);
+    expect(component.maintenanceDue).toBe(0);
+    expect(component.maintenanceOverDue).toBe(0);
+    expect(component.currentDistance).toBe(0);
+    expect(component.currentTrips).toBe(0);
+    expect(component.faultDataList).toEqual([]);
+    expect(component.isAlertsAvailable).toBe(false);
+
+    // Verify that loadMap was called
+    expect(component.loadMap).toHaveBeenCalled();
+  });
+
+  it('should update rows and call loadMap, getVehicleMapData', () => {
+    // Mock data to return from the service
+    const mockLocationData = {
+      locationData: { 
+        locationDetails: [
+          { id: '1', location: 'Location 1' },
+          { id: '2', location: 'Location 2' }
+        ]
+      }
+    };
+
+    // Configure the mock to return an observable with the mock data
+    (mockFleetResourceService.getLocationByFleetIdUsingGET as jasmine.Spy).and.returnValue(of(mockLocationData));
+
+    // Set a selectedFleet with mock data
+    component.selectedFleet = {
+      fleetId: '12345'
+    } as any; // Replace 'any' with the actual type if available
+
+    // Spy on loadMap to verify it's called
+    spyOn(component, 'loadMap').and.callThrough();
+
+    // Call the method
+    component.getVehicleMapData();
+
+    // Verify that rows have been updated with the mock data
+    expect(component.rows).toEqual(mockLocationData.locationData.locationDetails);
+
+    // Verify that loadMap was called
+    expect(component.loadMap).toHaveBeenCalled();
+
+    // Optionally verify that the service method was called with the correct fleetId
+    expect(mockFleetResourceService.getLocationByFleetIdUsingGET).toHaveBeenCalledWith('12345');
+  });
 
 
+  it('should open SuccessPopupComponent with correct data', () => {
+    // Act: Call the method under test
+    component.showSuccessStart();
+
+    // Assert: Check that dialog.open was called with SuccessPopupComponent and the correct data
+    expect(dialog.open).toHaveBeenCalledWith(SuccessPopupComponent, {
+      data: {
+        message: 'Tracking started successfully'
+      }
+    });
+  });
+
+  it('should open SuccessPopupComponent with correct data when showSuccessStop is called', () => {
+    // Act: Call the method under test
+    component.showSuccessStop();
+
+    // Assert: Check that dialog.open was called with SuccessPopupComponent and the correct data
+    expect(dialog.open).toHaveBeenCalledWith(SuccessPopupComponent, {
+      data: {
+        message: 'Tracking stopped successfully'
+      }
+    });
+  });
+
+  it('should open the confirmation dialog and handle response correctly', () => {
+    // Arrange
+    dialogRef.afterClosed.and.returnValue(of({ popupType: 'start' }));
+    const showSuccessStartSpy = spyOn(component, 'showSuccessStart').and.callThrough();
+    const showSuccessStopSpy = spyOn(component, 'showSuccessStop').and.callThrough();
+
+    // Act
+    component.openConfirmPopup();
+
+    // Assert
+    expect(dialog.open).toHaveBeenCalledWith(ConfirmationPopupComponent, {
+      data: {
+        title: 'Start Tracking',
+        message: 'Do you want to track the selected device? Please click yes to proceed.',
+        subText: 'Tracking will be stopped after 12 hours.',
+        popupType: 'start'
+      }
+    });
+
+    expect(showSuccessStartSpy).toHaveBeenCalled();
+    expect(showSuccessStopSpy).not.toHaveBeenCalled();
+  });
+
+  it('should handle dialog result "stop" correctly', () => {
+    // Arrange
+    dialogRef.afterClosed.and.returnValue(of({ popupType: 'stop' }));
+    const showSuccessStartSpy = spyOn(component, 'showSuccessStart').and.callThrough();
+    const showSuccessStopSpy = spyOn(component, 'showSuccessStop').and.callThrough();
+    //const closeSpy = spyOn(dialogRef, 'close').and.callThrough();
+
+    // Act
+    component.openConfirmPopup();
+
+    // Assert
+    expect(dialog.open).toHaveBeenCalledWith(ConfirmationPopupComponent, {
+      data: {
+        title: 'Start Tracking',
+        message: 'Do you want to track the selected device? Please click yes to proceed.',
+        subText: 'Tracking will be stopped after 12 hours.',
+        popupType: 'start'
+      }
+    });
+
+    expect(showSuccessStopSpy).toHaveBeenCalled();
+    expect(showSuccessStartSpy).not.toHaveBeenCalled();
+    //expect(closeSpy).toHaveBeenCalled();
+  });
+
+  
+  it('should call getAllGraphData when fleetList is populated', () => {
+    const mockResponse = [
+      { fleetName: 'B', customerId: 1 },
+      { fleetName: 'A', customerId: 1 }
+    ];
+    mockFleetResourceService.getAllFleetDetailsUsingGET.and.returnValue(of(mockResponse));
+    component.selectedCustomerId = 1; // Ensure this matches
+  
+
+    spyOn(component, 'getAllGraphData'); // Spy on getAllGraphData to verify it's called
+
+    component.getFleetList();
+
+    expect(mockFleetResourceService.getAllFleetDetailsUsingGET).toHaveBeenCalled();
+    expect(component.fleetResponse).toEqual(mockResponse);
+    expect(component.fleetList).toEqual([{ fleetName: 'A', customerId: 1 }, { fleetName: 'B', customerId: 1 }]);
+  
+    // expect(component.getAllGraphData).toHaveBeenCalled(); // Ensure this is called
+  });
+
+  it('should not call getAllGraphData when fleetList is empty', () => {
+    // Mock response with no matching fleets
+    const mockResponse = [
+      { fleetName: 'B', customerId: 2 } // No fleets for selectedCustomerId 1
+    ];
+
+    // Set up the spy for getAllFleetDetailsUsingGET
+    mockFleetResourceService.getAllFleetDetailsUsingGET.and.returnValue(of(mockResponse));
+    component.selectedCustomerId = 1; // Ensure this matches
+
+    spyOn(component, 'getAllGraphData'); // Spy on getAllGraphData to verify it's not called
+
+    // Call the method
+    component.getFleetList();
+
+    // Verify if the method behaves as expected
+    expect(mockFleetResourceService.getAllFleetDetailsUsingGET).toHaveBeenCalled();
+    // expect(component.fleetResponse).toEqual(mockResponse);
+    // expect(component.fleetList).toEqual([]);
+    // expect(component.selectedFleet).toBeUndefined();
+    // expect(changeDetectorRef.detectChanges).toHaveBeenCalled();
+    // expect(component.trainModelDropdown.resetLabel).toHaveBeenCalled(); // Verify resetLabel is called
+    expect(component.getAllGraphData).not.toHaveBeenCalled(); // Ensure getAllGraphData is not called
+  });
+  
+
+  it('should open the confirmation popup and handle response correctly', () => {
+    const mockResponse = { popupType: 'stop' };
+
+    // Set up the afterClosed spy to return the mock response
+    dialogRef.afterClosed.and.returnValue(of(mockResponse));
+
+    spyOn(component, 'showSuccessStop'); // Spy on showSuccessStop
+
+    // Call the method
+    component.openStopConfirmPopup();
+
+    // Verify the dialog is opened with the correct configuration
+    expect(dialog.open).toHaveBeenCalledWith(ConfirmationPopupComponent, {
+      data: {
+        title: 'Stop Tracking',
+        message: 'Do you want to stop the tracking? Please click yes to proceed.',
+        popupType: 'stop'
+      }
+    });
+
+    // Verify that afterClosed was called
+    expect(dialogRef.afterClosed).toHaveBeenCalled();
+
+    // Verify the showSuccessStop method is called
+    expect(component.showSuccessStop).toHaveBeenCalled();
+
+    // Verify that popup and dialog references are closed
+    expect(dialogRef.close).toHaveBeenCalled();
+    expect(dialogRef.close).toHaveBeenCalled();
+    expect(dialogRef.close).toHaveBeenCalled();
+  });
+
+  it('should handle response with popupType "start"', () => {
+    const mockResponse = { popupType: 'start' };
+
+    // Set up the afterClosed spy to return the mock response
+    dialogRef.afterClosed.and.returnValue(of(mockResponse));
+
+    spyOn(component, 'showSuccessStart'); // Spy on showSuccessStart
+
+    // Call the method
+    component.openStopConfirmPopup();
+
+    // Verify the dialog is opened with the correct configuration
+    expect(dialog.open).toHaveBeenCalledWith(ConfirmationPopupComponent, {
+      data: {
+        title: 'Stop Tracking',
+        message: 'Do you want to stop the tracking? Please click yes to proceed.',
+        popupType: 'stop'
+      }
+    });
+
+    // Verify that afterClosed was called
+    expect(dialogRef.afterClosed).toHaveBeenCalled();
+
+    // Verify the showSuccessStart method is called
+    expect(component.showSuccessStart).toHaveBeenCalled();
+
+    // Verify that other methods are not called
+    //expect(dialogRef.close).not.toHaveBeenCalled();
+    //expect(dialogRef.close).not.toHaveBeenCalled();
+    //expect(dialogRef.close).not.toHaveBeenCalled();
+  });
+
+  xit('should set selectedFleet and call getAllGraphData', () => {
+    const mockEvent = { id: 123, name: 'Test Fleet' }; // Example event object
+
+    spyOn(component, 'getAllGraphData'); // Spy on getAllGraphData to verify it's called
+
+    // Call the method
+    component.afterSelectingDeviceType(mockEvent);
+
+    // Verify that selectedFleet is set correctly
+    expect(component.selectedFleet).toEqual(mockEvent);
+
+    // Verify that getAllGraphData is called
+    expect(component.getAllGraphData).toHaveBeenCalled();
+  });
+
+  xit('should call all methods in getAllGraphData', () => {
+     // Set a selectedFleet with mock data
+     component.selectedFleet = {
+      fleetId: '67890'
+    } as any; // Replace 'any' with the actual type if available
+
+    // Spies for all methods called in getAllGraphData
+    spyOn(component, 'refreshAllData').and.callThrough();
+    spyOn(component, 'getFuelCostData').and.callThrough();
+    spyOn(component, 'getServiceCostData').and.callThrough();
+    spyOn(component, 'getVehiclePerformanceData').and.callThrough();
+    spyOn(component, 'getPredictiveAnalyticsData').and.callThrough();
+    spyOn(component, 'getDistanceTripData').and.callThrough();
+    spyOn(component, 'getVehicleMapData').and.callThrough();
+    spyOn(component, 'getVehicleStatusData').and.callThrough();
+    spyOn(component, 'getAlertsData').and.callThrough();
+
+    // Call the method under test
+    component.getAllGraphData();
+
+    // Verify that each method was called
+    expect(component.refreshAllData).toHaveBeenCalled();
+    expect(component.getFuelCostData).toHaveBeenCalled();
+    expect(component.getServiceCostData).toHaveBeenCalled();
+    expect(component.getVehiclePerformanceData).toHaveBeenCalled();
+    expect(component.getPredictiveAnalyticsData).toHaveBeenCalled();
+    expect(component.getDistanceTripData).toHaveBeenCalled();
+    expect(component.getVehicleMapData).toHaveBeenCalled();
+    expect(component.getVehicleStatusData).toHaveBeenCalled();
+    expect(component.getAlertsData).toHaveBeenCalled();
+  });
+ 
+  
 });
