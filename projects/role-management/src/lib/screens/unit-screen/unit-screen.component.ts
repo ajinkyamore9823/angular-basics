@@ -24,6 +24,11 @@ export class UnitScreenComponent implements OnInit {
     volume: '',
     temperature: ''
   };
+  systemDefaults = {
+    distance: '',
+    volume: '',
+    temperature: ''
+  };
   unitForm: FormGroup;
   apiResponse: any = [];
   distanceArr = [];
@@ -62,13 +67,19 @@ export class UnitScreenComponent implements OnInit {
   }
 
   //get values for all dropdown
-  getUserAndDropdownData() {
+  getUserAndDropdownData(isFunctionCalledFromDelete: boolean = false) {
     let userId = this.intercomService.getPersist('userData').id;
     this.unitPreferencesResourceService.getAllSystemUnitPreferencesUsingGET(userId).subscribe(res => {
       this.apiResponse = res;
       this.createDropdownOptions();
       this.createUserUnitPref();
+      this.createSystemDefaults()
       this.ngxSpinnerService.hide();
+      if (isFunctionCalledFromDelete) {
+        this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+      }
+    }, (error) => {
+      this.intercomService.showToaster('COMMON.ERROR_TITLE', error.error.title, TOASTER_TYPES.ERROR);
     });
   }
 
@@ -100,7 +111,6 @@ export class UnitScreenComponent implements OnInit {
       };
       this.unitForm.setValue(this.originalUserUnitPref);
     }
-
   }
 
   //this method checks form values with user preferences from APIs value.
@@ -116,9 +126,29 @@ export class UnitScreenComponent implements OnInit {
     return isFormSameWithOriginal;
   }
 
+  checkValuesWithSystemDefaults() {
+    //add values in array if new control added in future.
+    let arr = ['distance', 'volume', 'temperature'];
+    let isFormSameWithSystem = true;
+    arr.forEach(ele => {
+      if (this.unitForm.get(ele).value !== this.systemDefaults[ele]) {
+        isFormSameWithSystem = false;
+      }
+    });
+    return isFormSameWithSystem;
+  }
+
   //reset btn click - reset data with original.
   resetClick() {
     this.unitForm.setValue(this.originalUserUnitPref);
+  }
+
+  createSystemDefaults() {
+    this.systemDefaults = {
+      distance: this.distanceArr?.find(ele => ele.isSystemDefault === true).unit,
+      volume: this.volumeArr?.find(ele => ele.isSystemDefault === true).unit,
+      temperature: this.temperatureArr?.find(ele => ele.isSystemDefault === true).unit,
+    };
   }
 
   //reset btn click - restore data with system defaults value.
@@ -135,20 +165,28 @@ export class UnitScreenComponent implements OnInit {
 
     restoreConfirmPopup.afterClosed().subscribe((d) => {
       if (d.data === "success") {
-        let obj = {
-          distance: this.distanceArr?.find(ele => ele.isSystemDefault === true).unit,
-          volume: this.volumeArr?.find(ele => ele.isSystemDefault === true).unit,
-          temperature: this.temperatureArr?.find(ele => ele.isSystemDefault === true).unit,
-        };
-        this.unitForm.setValue(obj);
-        this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+        if (this.apiResponse.userPrefs?.length) {
+          this.deleteUserPrefsForRestore();
+        } else {
+          this.unitForm.setValue(this.originalUserUnitPref);
+          this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+        }
       }
+    });
+  }
+
+  deleteUserPrefsForRestore() {
+    let userId = this.intercomService.getPersist('userData').id;
+    this.unitPreferencesResourceService.deleteUserPreferencesUsingDELETE(userId).subscribe(res => {
+      this.getUserAndDropdownData(true);
+      // this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+    }, (error) => {
+      this.intercomService.showToaster('COMMON.ERROR_TITLE', error.error.title, TOASTER_TYPES.ERROR);
     });
   }
 
   //submit btn click.
   submitClick() {
-
     if (this.unitForm.invalid) {
       this.unitForm.markAllAsTouched();
       this.intercomService.showToaster('COMMON.FILL_MISSING_DETAILS', '', TOASTER_TYPES.ERROR);
@@ -189,30 +227,34 @@ export class UnitScreenComponent implements OnInit {
     }
     this.unitPreferencesResourceService.saveUserUnitPreferencesUsingPOST(requestObj).subscribe(res => {
       this.originalUserUnitPref = this.unitForm.value;
+      this.getUserAndDropdownData();
       this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
-    },
-      (error) => {
-        this.intercomService.showToaster('COMMON.ERROR_TITLE', error.error.title, TOASTER_TYPES.ERROR);
-      });
+    }, (error) => {
+      this.intercomService.showToaster('COMMON.ERROR_TITLE', error.error.title, TOASTER_TYPES.ERROR);
+    });
   }
 
   //on cancel click.
   cancelClick() {
-    const confirmationPopupForCancel = this.dialog.open(PopupComponent, {
-      data: {
-        title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_TITLE',
-        description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_DESCRIPTION',
-        confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
-        confirmButtonText: 'COMMON.CONFIRM',
-        type: TOASTER_TYPES.CONFIRMATION
-      }
-    });
+    if (this.checkValuesWithOriginals()) {
+      this.manageRedirection();
+    } else {
+      const confirmationPopupForCancel = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_TITLE',
+          description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_DESCRIPTION',
+          confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
+          confirmButtonText: 'COMMON.CONFIRM',
+          type: TOASTER_TYPES.CONFIRMATION
+        }
+      });
 
-    confirmationPopupForCancel.afterClosed().subscribe((d) => {
-      if (d.data === "success") {
-        this.manageRedirection();
-      }
-    });
+      confirmationPopupForCancel.afterClosed().subscribe((d) => {
+        if (d.data === "success") {
+          this.manageRedirection();
+        }
+      });
+    }
   }
 
   // if we get previous ref then will go there else go to dashboard.
