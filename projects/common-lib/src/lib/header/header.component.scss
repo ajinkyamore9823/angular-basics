@@ -50,6 +50,7 @@
 
   .logout-div-mat-menu {
     box-shadow: none !important;
+    border: 1px solid var(--application-primary-color);
   }
 
   .logout-btn {
@@ -119,6 +120,15 @@
     border-bottom: 1px solid #6D6E7066;
     background-color: #202E38 !important;
     color: #fff !important;
+  }
+
+  .filter-menu-item-user{
+    display: flex;
+    column-gap: 20px;
+    border-bottom: 1px solid #6D6E7066;
+    background-color: #202E38 !important;
+    color: #fff !important;
+    padding: 0 20px;
   }
 }
 

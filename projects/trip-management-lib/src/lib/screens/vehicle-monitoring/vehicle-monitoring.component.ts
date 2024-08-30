@@ -65,7 +65,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     vehicleType: '',
     fuelType: '',
     vehicleBrands: []
-};
+  };
+  vehicleImages = {
+    'Car': 'assets/img/vehicle_car.png',
+    'Bike': 'assets/img/Bike.png',
+    'Bus': 'assets/img/Bus.png',
+    'Passenger Vehicle': 'assets/img/Passenger_Car.png',
+  };
   selectedVehicleType: any;
   selectedFuelType: any;
   selectedVehicleBrands: string[] = [];
@@ -1835,6 +1841,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           this.fleetId?.length ? parseInt(this.fleetId) : undefined,
           this.selectedFuelType ? this.selectedFuelType : undefined,
           this.SearchTextVin?.length ? this.SearchTextVin : undefined,
+          undefined,  //sort
           undefined,  //Status Filter
           undefined,  // passing vehicleId as undefined for main screen as we need to download data for all vehicles 
           this.selectedVehicleType ? this.selectedVehicleType : undefined
