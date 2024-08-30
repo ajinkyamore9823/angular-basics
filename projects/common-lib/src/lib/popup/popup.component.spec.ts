@@ -107,4 +107,75 @@ describe('PopupComponent', () => {
     tick(5000);
     discardPeriodicTasks();
   }));
+  it('should handle TOASTER_TYPES.EXECUTE_COMMAND correctly', () => {
+    const mockCommandData = { hardwareComponent: 'HC1', command: 'test', id: 1 };
+    component = new PopupComponent(
+      dialogRefSpy,
+      { 
+        type: TOASTER_TYPES.EXECUTE_COMMAND, 
+        executeCommandData: mockCommandData 
+      },
+      translateServiceSpy
+    );
+    expect(component.showLExecuteCommand).toBeTruthy();
+    expect(component.executeCommandData).toEqual(mockCommandData);
+  });
+
+  it('should set showConfirm to true when data.showConfirm is true', () => {
+    component = new PopupComponent(
+      dialogRefSpy,
+      { 
+        type: TOASTER_TYPES.SUCCESS,
+        showConfirm: true
+      },
+      translateServiceSpy
+    );
+    expect(component.showConfirm).toBeTruthy();
+  });
+
+  it('should set showCompleted to true when data.showCompleted is true', () => {
+    component = new PopupComponent(
+      dialogRefSpy,
+      { 
+        type: TOASTER_TYPES.SUCCESS,
+        showCompleted: true
+      },
+      translateServiceSpy
+    );
+    expect(component.showCompleted).toBeTruthy();
+  });
+
+  it('should handle TOASTER_TYPES.LOADING correctly', () => {
+    component.data = { type: TOASTER_TYPES.LOADING, progressPercent: -1 };
+    component.ngOnInit();
+    expect(component.showLoading).toBeFalsy();
+    expect(component.infiniteLoading).toBeFalsy();
+    expect(component.progressPercent).toBe(0);
+  });
+
+  it('should close the dialog when onCancleClicked is called', () => {
+    component.show = true;
+    component.onCancleClicked();
+    expect(component.show).toBeFalsy();
+    expect(dialogRefSpy.close).toHaveBeenCalledWith(null);
+  });
+
+  it('should close the dialog and emit OnSelectionDone event when onDone is called', () => {
+    spyOn(component.OnSelectionDone, 'emit');
+    component.onDone();
+    expect(dialogRefSpy.close).toHaveBeenCalledWith({});
+    expect(component.OnSelectionDone.emit).toHaveBeenCalled();
+  });
+
+  it('should close the dialog with an empty object when onClose is called', () => {
+    component.onClose();
+    expect(dialogRefSpy.close).toHaveBeenCalledWith({});
+  });
+
+  it('should close the dialog with a success data object and emit OnSelectionDone event when onconfirmClicked is called', () => {
+    spyOn(component.OnSelectionDone, 'emit');
+    component.onconfirmClicked();
+    expect(dialogRefSpy.close).toHaveBeenCalledWith({ data: 'success' });
+    expect(component.OnSelectionDone.emit).toHaveBeenCalled();
+  });
 });

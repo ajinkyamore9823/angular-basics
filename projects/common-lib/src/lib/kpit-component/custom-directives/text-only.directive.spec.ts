@@ -45,4 +45,5 @@ describe('TextOnlyDirective', () => {
         fixture.detectChanges();
         expect(directive.onInput( { key: 'a' })).toBeTruthy();
     });
+    
 });
