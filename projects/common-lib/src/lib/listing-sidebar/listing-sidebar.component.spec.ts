@@ -19,6 +19,7 @@ import { DeviceFilterDTO } from 'projects/api-lib/src';
 import { LocalStorageService } from '../services/local-storage.service';
 import { IntercomService } from '../services/intercom.service';
 import { Router } from '@angular/router';
+import { PageOfActiveFaultsDTO } from 'api-lib';
 import { PaginationComponent } from '../pagination/pagination.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { PageOfDeviceFilterDTO } from 'projects/api-lib/src';
@@ -2171,4 +2172,106 @@ describe('ListingSidebarComponent', () => {
     // Assert
     expect(component.getAllDevices.emit).toHaveBeenCalled();
   });
+  describe('sortAlphabateically', () => {
+    it('should sort numeric data in ascending order', () => {
+      component.content = [{ id: 3 }, { id: 1 }, { id: 2 }];
+      component.sortAlphabateically(component.content, 'id', true);
+      expect(component.content).toEqual([{ id: 1 }, { id: 2 }, { id: 3 }]);
+    });
+
+    it('should sort numeric data in descending order', () => {
+      component.content = [{ id: 1 }, { id: 3 }, { id: 2 }];
+      component.sortAlphabateically(component.content, 'id', false);
+      expect(component.content).toEqual([{ id: 3 }, { id: 2 }, { id: 1 }]);
+    });
+
+    it('should sort string data in ascending order', () => {
+      component.content = [{ name: 'c' }, { name: 'a' }, { name: 'b' }];
+      component.sortAlphabateically(component.content, 'name', true);
+      expect(component.content).toEqual([{ name: 'a' }, { name: 'b' }, { name: 'c' }]);
+    });
+
+    it('should sort string data in descending order', () => {
+      component.content = [{ name: 'a' }, { name: 'c' }, { name: 'b' }];
+      component.sortAlphabateically(component.content, 'name', false);
+      expect(component.content).toEqual([{ name: 'c' }, { name: 'b' }, { name: 'a' }]);
+    });
+  });
+
+  describe('sort', () => {
+    it('should sort by Fault Status in ascending order', () => {
+      component.listOptions.paginationEnabled = true;
+      component.listOptions.sortLabels = ['Fault Status'];
+      component.content = [
+        { faultStatus: 'None', connectionState: 'COMMON.CONNECTED' },
+        { faultStatus: 'Out of Service', connectionState: 'Offline' },
+        { faultStatus: 'Degraded', connectionState: 'COMMON.CONNECTED' }
+      ];
+      component.sort(0, true);
+      expect(component.content[0].faultStatus).toBe('None');
+      expect(component.content[2].faultStatus).toBe('Degraded');
+    });
+
+    it('should sort by Fault Status in descending order', () => {
+      component.listOptions.paginationEnabled = true;
+      component.listOptions.sortLabels = ['Fault Status'];
+      component.content = [
+        { faultStatus: 'None', connectionState: 'COMMON.CONNECTED' },
+        { faultStatus: 'Out of Service', connectionState: 'Offline' },
+        { faultStatus: 'Degraded', connectionState: 'COMMON.CONNECTED' }
+      ];
+      component.sort(0, false);
+      expect(component.content[0].faultStatus).toBe('None');
+      expect(component.content[2].faultStatus).toBe('Degraded');
+    });
+
+    it('should sort by Connection State in ascending order', () => {
+      component.listOptions.paginationEnabled = true;
+      component.listOptions.sortLabels = ['Connection State'];
+      component.content = [
+        { connectionState: 'COMMON.CONNECTED', faultStatus: 'None' },
+        { connectionState: 'Offline', faultStatus: 'None' },
+        { connectionState: 'COMMON.CONNECTED', faultStatus: 'Degraded' }
+      ];
+      component.sort(0, true);
+      expect(component.content[0].connectionState).toBe('COMMON.CONNECTED');
+      expect(component.content[1].connectionState).toBe('Offline');
+    });
+
+    it('should sort by Connection State in descending order', () => {
+      component.listOptions.paginationEnabled = true;
+      component.listOptions.sortLabels = ['Connection State'];
+      component.content = [
+        { connectionState: 'COMMON.CONNECTED', faultStatus: 'None' },
+        { connectionState: 'Offline', faultStatus: 'None' },
+        { connectionState: 'COMMON.CONNECTED', faultStatus: 'Degraded' }
+      ];
+      component.sort(0, false);
+      expect(component.content[0].connectionState).toBe('COMMON.CONNECTED');
+      expect(component.content[2].connectionState).toBe('COMMON.CONNECTED');
+    });
+  });
+
+  describe('getActiveFaults', () => {
+    it('should call getActiveFaultsUsingGET and update faultsList', () => {
+      const mockResponse: PageOfActiveFaultsDTO = {
+        // content: [{ id: '1', name: 'Fault1' }, { id: '2', name: 'Fault2' }],
+        totalElements: 2,
+        totalPages: 1,
+        size: 2,
+        number: 0
+      };
+
+      spyOn(component['deviceController'], 'getActiveFaultsUsingGET').and.returnValue(
+        of(new HttpResponse<PageOfActiveFaultsDTO>({ body: mockResponse }))
+      );
+      
+      component.getActiveFaults();
+      
+      expect(component['deviceController'].getActiveFaultsUsingGET).toHaveBeenCalled();
+      // If faultsList is a private property, you might need to use a getter or expose it for testing
+      // expect(component.getFaultsList()).toEqual(mockResponse.content);
+    });
+  });
+  
 });

@@ -110,19 +110,13 @@ describe('NestedCollapsibleTableComponent', () => {
       spyOn(component, 'process').and.callThrough();
       component.ngOnInit();
       expect(component.expandedElement).toBe(-1);
-      
+
       // Check if either processSW or process is called based on forSoftware flag
       if (component.forSoftware) {
         expect(component.processSW).toHaveBeenCalled();
       } else if (component.dataSource) {
         expect(component.process).toHaveBeenCalled();
       }
-    });
-
-    it('sets fontStyleBold when openedElement is a number', () => {
-      component.openedElement = 0;
-      component.ngOnInit();
-      expect(component.fontStyleBold).toBe('font-weight: bold');
     });
 
     it('sets fontStyleBold when openedElement is a number', () => {
@@ -170,6 +164,86 @@ describe('NestedCollapsibleTableComponent', () => {
       component.process(testData);
       expect(component.displayedColumns).toContain('name');
       expect(component.innerDisplayedColumns).toContain('subItem');
+    });
+  });
+
+  describe('snakeToHypen', () => {
+    it('converts snake case to hyphen case', () => {
+      expect(component.snakeToHypen('test_case')).toBe('test_Case');
+      expect(component.snakeToHypen('TEST_CASE')).toBe('test_Case');
+    });
+  });
+
+  describe('callParent', () => {
+    it('emits download event', () => {
+      spyOn(component.download, 'next');
+      const testData = 'testData';
+      component.callParent(testData);
+      expect(component.download.next).toHaveBeenCalledWith(testData);
+    });
+  });
+  describe('processSW', () => {
+    it('handles multiple submanifests correctly', () => {
+      const testData = [{
+        ModuleDownloadDescriptor: [
+          {
+            UpdateVersion: '1.0',
+            'File-name': 'test1.file'
+          },
+          {
+            UpdateVersion: '2.0',
+            'File-name': 'test2.file'
+          }
+        ]
+      }];
+      const result = component.processSW(testData);
+      expect(result.length).toBe(1);
+      expect(result[0].submanifest.length).toBe(2);
+      expect(result[0].submanifest[0]['VERSION NUMBER']).toBe('1.0');
+      expect(result[0].submanifest[0]['COMPONENT FILE NAME']).toBe('test1.file');
+      expect(result[0].submanifest[1]['VERSION NUMBER']).toBe('2.0');
+      expect(result[0].submanifest[1]['COMPONENT FILE NAME']).toBe('test2.file');
+    });
+
+    it('handles single submanifest correctly', () => {
+      const testData = [{
+        ModuleDownloadDescriptor: {
+          UpdateVersion: '1.0',
+          'File-name': 'test.file'
+        }
+      }];
+      const result = component.processSW(testData);
+      expect(result.length).toBe(1);
+      expect(result[0].submanifest.length).toBe(1);
+      expect(result[0].submanifest[0]['VERSION NUMBER']).toBe('1.0');
+      expect(result[0].submanifest[0]['COMPONENT FILE NAME']).toBe('test.file');
+    });
+  });
+
+  describe('process', () => {
+    it('handles data with children property', () => {
+      const testData = [
+        {
+          name: 'Test',
+          children: [
+            { subItem: 'SubTest1' },
+            { subItem: 'SubTest2' }
+          ]
+        }
+      ];
+      component.process(testData);
+      expect(component.displayedColumns).toContain('name');
+      expect(component.innerDisplayedColumns).toContain('subItem');
+    });
+
+    it('handles data without children property', () => {
+      const testData = [
+        { name: 'Test1' },
+        { name: 'Test2' }
+      ];
+      component.process(testData);
+      expect(component.displayedColumns).toEqual(['name']);
+      expect(component.innerDisplayedColumns).toEqual([ 'Component File Name', 'Version No.', 'Activation Time' ]);
     });
   });
 

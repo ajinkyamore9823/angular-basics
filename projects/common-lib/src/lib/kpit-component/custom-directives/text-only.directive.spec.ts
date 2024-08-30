@@ -45,5 +45,40 @@ describe('TextOnlyDirective', () => {
         fixture.detectChanges();
         expect(directive.onInput( { key: 'a' })).toBeTruthy();
     });
-    
+    it('should return true when allowDashLine is true and dash line is entered', () => {
+        const directive = new TextOnlyDirective();
+        directive.allowDashLine = true;
+        expect(directive.onInput({ keyCode: 45 })).toBeTruthy();
+    });
+
+    it('should return false when allowDashLine is false and dash line is entered', () => {
+        const directive = new TextOnlyDirective();
+        directive.allowDashLine = false;
+        expect(directive.onInput({ keyCode: 45 })).toBeFalsy();
+    });
+
+    it('should return true when allowGermanCharacters is true and German character is entered', () => {
+        const directive = new TextOnlyDirective();
+        directive.allowGermanCharacters = true;
+        expect(directive.onInput({ keyCode: 193 })).toBeTruthy();
+    });
+
+    it('should return false when allowGermanCharacters is true and multiplication or division symbol is entered', () => {
+        const directive = new TextOnlyDirective();
+        directive.allowGermanCharacters = true;
+        expect(directive.onInput({ keyCode: 215 })).toBeFalsy();
+        expect(directive.onInput({ keyCode: 247 })).toBeFalsy();
+    });
+
+    it('should return false when allowSpaces is false and space is entered', () => {
+        const directive = new TextOnlyDirective();
+        directive.allowSpaces = false;
+        expect(directive.onInput({ keyCode: 32 })).toBeFalsy();
+    });
+
+    it('should return true when allowSpaces is true and space is entered', () => {
+        const directive = new TextOnlyDirective();
+        directive.allowSpaces = true;
+        expect(directive.onInput({ keyCode: 32 })).toBeTruthy();
+    });
 });

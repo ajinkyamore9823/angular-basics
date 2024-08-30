@@ -178,4 +178,65 @@ describe('PopupComponent', () => {
     expect(dialogRefSpy.close).toHaveBeenCalledWith({ data: 'success' });
     expect(component.OnSelectionDone.emit).toHaveBeenCalled();
   });
+  it('should generate range with interval correctly', fakeAsync(() => {
+    const result: number[] = [];
+    component.generateRangeWithInterval(0, 2, 100).subscribe(
+      value => result.push(value),  
+      null,
+      () => expect(result).toEqual([0, 1, 2])  
+    );
+    tick(300);
+    discardPeriodicTasks();
+  }));
+
+  it('should throw error if start is greater than end in generateRangeWithInterval', () => {
+    expect(() => component.generateRangeWithInterval(5, 2, 100))
+      .toThrowError('Start number should be less than or equal to end number'); 
+  });
+
+  it('should handle server call with progress percentage', () => {
+    component.progressPercent = 50;
+    component.serverCall();
+    expect($('#progressBar').attr('value')).toBe(undefined);
+  });
+
+  it('should handle TOASTER_TYPES.LOADING_COMPLETE correctly', () => {
+    component.data = { type: TOASTER_TYPES.LOADING_COMPLETE };
+    component.ngOnInit();
+    expect(component.showLoading).toBeFalsy();
+    expect(component.infiniteLoading).toBeFalsy();
+    expect(component.timerNumber).toBeUndefined();
+  });
+  it('should call clearInterval and console.log on unsubscribe in generateRangeWithInterval', fakeAsync(() => {
+    spyOn(window, 'clearInterval');
+    spyOn(console, 'log');
+
+    const subscription = component.generateRangeWithInterval(0, 2, 100).subscribe();
+    tick(300);
+    subscription.unsubscribe();
+    tick();
+
+    expect(window.clearInterval).toHaveBeenCalled();
+    expect(console.log).toHaveBeenCalledWith('Interval cleared');
+    discardPeriodicTasks();
+  }));
+
+  it('should set timerNumber correctly for TOASTER_TYPES.LOADING in ngOnInit', () => {
+    component.data = { type: TOASTER_TYPES.LOADING };
+    component.ngOnInit();
+    expect(component.timerNumber).toBeUndefined();
+  });
+
+  it('should set timerNumber correctly for TOASTER_TYPES.LOADING_COMPLETE in ngOnInit', () => {
+    component.data = { type: TOASTER_TYPES.LOADING_COMPLETE };  
+    component.ngOnInit();
+    expect(component.timerNumber).toBeUndefined();
+  });
+
+  it('should set show to false and close dialog with null when onCancleClicked is called', () => {
+    component.show = true;
+    component.onCancleClicked();
+    expect(component.show).toBeFalsy();
+    expect(dialogRefSpy.close).toHaveBeenCalledWith(null);  
+  });
 });
