@@ -12,7 +12,7 @@
         </div>
 
         <div class="">
-          <button class="kamp-secondary-button-with-border" (click)="restoreClick()">
+          <button class="kamp-secondary-button-with-border" [disabled]="checkValuesWithSystemDefaults()" (click)="restoreClick()">
             {{'COMMON.RESTORE_BUTTON'|translate}}
           </button>
         </div>
