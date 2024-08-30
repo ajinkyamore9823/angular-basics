@@ -41,7 +41,15 @@ describe('NewCampaignScreenComponent', () => {
       {updatedOn:'2023-3-12',filename:'MockFile1',description:'desc',targetType:'target',activationTime:'2024-1-11',createdBy:'Abhishek Jadhav'},
       {updatedOn:'2022-3-12',filename:'MockFile2',description:'desc',targetType:'target',activationTime:'2023-1-11',createdBy:'Abhishek Jadhav'}
     ]
-  }
+  };
+  const mockDeviceDetails = {
+    content:[{deviceId:1},{deviceId:2}]
+  };
+  const mockDeviceGroupSummary = {
+    content:[
+      {activeFaults:[{description: 'desc',reasonCode: 'code123'}],deviceType:'type1',deviceTypeId:1},
+      {activeFaults:[{description: 'desc',reasonCode: 'code321'}],deviceType:'type2',deviceTypeId:2}]
+  };
 
   beforeEach(() => {
     const routerStub = () => ({ navigateByUrl: string => ({}) });
@@ -62,7 +70,7 @@ describe('NewCampaignScreenComponent', () => {
         subscribe: (callback) => callback(mockDeviceGroups)
       }),
       getDeviceGroupSummaryUsingGET: (deviceId, num1, num2, sortType) => ({
-        subscribe: (callback) => callback()
+        subscribe: (callback) => callback(mockDeviceGroupSummary)
       }),
     });
     const packageVersionResourceServiceStub = ()=>({
@@ -84,7 +92,7 @@ describe('NewCampaignScreenComponent', () => {
         subscribe: (callback) => callback() 
       }),
       getDeviceDetailsBySearchUsingPOST: (filter, num1, num2, sortType) => ({
-        subscribe: (callback) => callback()
+        subscribe: (callback) => callback(mockDeviceDetails)
       }),
     });
     const localStorageStub = {
@@ -124,6 +132,7 @@ describe('NewCampaignScreenComponent', () => {
     component.elConnectionState = { resetLabel: () => { } };
     component.elFaultSelection = { resetLabel: () => { } };
     component.elOperationalState = { resetLabel: () => { } };
+    component.elPagination = { resetPage: () => { } };
   });
 
 
@@ -284,6 +293,193 @@ describe('NewCampaignScreenComponent', () => {
     expect(component.devices).toEqual([]);
     expect(component.createCampaignData.devices).toEqual([]);
     expect(component.showMtCheckbox).toBeFalsy();
+  });
+  
+  it('should handle afterSelectingConnection method call',()=>{
+    spyOn(component,'searchDevices');
+    component.afterSelectingConnection({status:'Disconnected'});
+    expect(component.filterCriteria.selectedConnectionStatus).toEqual('Offline');
+    expect(component.searchDevices).toHaveBeenCalled();
+
+    component.afterSelectingConnection({status:'Connected'});
+    expect(component.filterCriteria.selectedConnectionStatus).toEqual('Connected');
+  });
+
+  it('should handle afterFaultSelection method call',()=>{
+    spyOn(component,'getActiveFaults');
+    spyOn(component,'searchDevices');
+    component.afterFaultSelection({type:"Select Fault Code"});
+    expect(component.getActiveFaults).toHaveBeenCalled();
+
+    component.afterFaultSelection({type:'Connected'});
+    expect(component.filterCriteria.selectedFaultsStatus).toEqual('Connected');
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should handle afterSelectingFaults method call',()=>{
+    const event = 'fault1,fault2,fault3';
+    component.afterSelectingFaults(event);
+    expect(component.filterCriteria.selectedFaultsStatus).toEqual('["fault1","fault2","fault3"]');
+
+    component.afterSelectingFaults('');
+    expect(component.filterCriteria.selectedFaultsStatus).toEqual("");
+  });
+
+  it('should handle afterSelectingOperationalStatus method call',()=>{
+    const event = {status:"Not In Operation"};
+    spyOn(component,'searchDevices');
+
+    component.afterSelectingOperationalStatus(event);
+
+    expect(component.filterCriteria.selectedOperationalStatus).toEqual("Not in operation");
+    expect(component.selectedOperationalStatus).toEqual("Not in operation");
+    expect(component.searchDevices).toHaveBeenCalled();
+  });
+
+  it('should handle afterSelectingDeviceType method call',()=>{
+    const event = {
+      deviceType:"27",
+      deviceTypeId:1
+    };
+    spyOn(component,'searchDevices');
+
+    component.afterSelectingDeviceType(event);
+
+    expect(component.searchDevices).toHaveBeenCalled();
+
+    event.deviceType="30";
+    component.afterSelectingDeviceType(event);
+
+    event.deviceType="0";
+    component.afterSelectingDeviceType(event);
+  });
+
+  it('afterColSelect',()=>{
+    const event = 'cal1,cal2,cal3';
+    component.afterColSelect(event);
+    expect(component.cols).toEqual(['cal1','cal2','cal3']);
+  });
+
+  it('updateSearchModel if part',()=>{
+    component.devicesForFilter = [{serialNo:'NGGC1'},{serialNo:'MGGC2'}]
+    const event = 'ng';
+    component.updateSearchModel(event);
+    expect(component.PAGES).toEqual(component.devices.length);
+    expect(component.devicesFound).toEqual(1);
+  });
+
+  it('updateSearchModel else part',()=>{
+    component.devicesForFilter = [{serialNo:'NGGC1'},{serialNo:'MGGC2'}]
+    const event = '';
+    component.updateSearchModel(event);
+    expect(component.PAGES).toEqual(component.devices.length);
+    expect(component.devicesFound).toEqual(2);
+  });
+
+  it('updateSelectedSearchModel if part',()=>{
+    component.selectedDevicesForFilter = [{serialNo:'NGGC1'},{serialNo:'MGGC2'}]
+    const event = 'ng';
+    component.updateSelectedSearchModel(event);
+  });
+
+  it('updateSelectedSearchModel else part',()=>{
+    component.selectedDevicesForFilter = [{serialNo:'NGGC1'},{serialNo:'MGGC2'}]
+    component.createCampaignData.devices = []
+    const event = '';
+    component.updateSelectedSearchModel(event);
+    expect(component.selectedDevicesView).toEqual([]);
+  });
+
+  describe('afterSelectingSortParams',()=>{
+    
+    it('should toggle sort order when same option is selected', () => {
+      component.sortType = ['operational_status:asc'];
+      component.afterSelectingSortParams({ key: 'Sort by Operational Status' });
+      expect(component.sortType[0]).toBe('operational_status:desc');
+    });
+
+    it('should cover Sort by Fault Status', () => {
+      component.afterSelectingSortParams({ key: 'Sort by Fault Status' });
+      expect(component.sortType[0]).toBe('fault_status:asc');
+    });
+
+    it('should cover Sort by Descending', () => {
+      component.selectedDeviceGroup = { deviceGroupId:1 };
+      component.afterSelectingSortParams({ key: 'Sort by Descending' },'deviceGroup');
+      expect(component.sortType[0]).toBe('serial_no,desc');
+
+      component.afterSelectingSortParams({ key: 'Sort by Descending' });
+      expect(component.sortType[0]).toBe('serial_no,desc');
+    });
+  
+    it('should sort by serial no when ascending option is selected for device group', () => {
+      component.selectedDeviceGroup = { deviceGroupId:1 };
+      component.afterSelectingSortParams({ key: 'Sort by Ascending' }, 'deviceGroup');
+      expect(component.sortType[0]).toBe('serial_no,asc');
+    });
+  
+    it('should sort by serial no when ascending option is selected for non-device group', () => {
+      component.afterSelectingSortParams({ key: 'Sort by Ascending' });
+      expect(component.sortType[0]).toBe('serial_no,asc');
+    });
+  
+    it('should sort by agency name when agency name option is selected', () => {
+      component.afterSelectingSortParams({ key: 'Sort by Agency Name' });
+      expect(component.sortType[0]).toBe('agency_name:asc');
+    });
+  
+    it('should sort by operator name when operator name option is selected', () => {
+      component.afterSelectingSortParams({ key: 'Sort by Operator Name' });
+      expect(component.sortType[0]).toBe('operator_name:asc');
+    });
+  
+    it('should sort by facility name when facility name option is selected', () => {
+      component.afterSelectingSortParams({ key: 'Sort by Facility Name' });
+      expect(component.sortType[0]).toBe('facility_name:asc');
+    });
+  
+    it('should sort by bus id when bus id option is selected', () => {
+      component.afterSelectingSortParams({ key: 'Sort by Bus ID' });
+      expect(component.sortType[0]).toBe('vehicle_id:asc');
+    });
+  
+    it('should sort by device position when device position option is selected', () => {
+      component.afterSelectingSortParams({ key: 'Sort by Device Position' });
+      expect(component.sortType[0]).toBe('position:asc');
+    });
+  
+    it('should sort by station name when station name option is selected', () => {
+      component.afterSelectingSortParams({ key: 'Sort by Station Name' });
+      expect(component.sortType[0]).toBe('station_name:asc');
+    });
+  
+    it('should sort by substation name when substation name option is selected', () => {
+      component.afterSelectingSortParams({ key: 'Sort by Substation Name' });
+      expect(component.sortType[0]).toBe('sub_station_name:asc');
+    });
+  
+    it('should sort by station device position when station device position option is selected', () => {
+      component.afterSelectingSortParams({ key: 'Sort by Station Device Position' });
+      expect(component.sortType[0]).toBe('position_name:asc');
+    });
+  
+    it('should sort by gate array when gate array option is selected', () => {
+      component.afterSelectingSortParams({ key: 'Sort by Gate Array' });
+      expect(component.sortType[0]).toBe('array_name:asc');
+    });
+  
+    it('should search devices when not device group', () => {
+      spyOn(component, 'searchDevices');
+      component.afterSelectingSortParams({ key: 'Sort by Operational Status' });
+      expect(component.searchDevices).toHaveBeenCalledTimes(1);
+    });
+  
+    it('should get device by group id when device group', () => {
+      component.selectedDeviceGroup = { deviceGroupId:1}; 
+      spyOn(component, 'getDeviceByGroupId');
+      component.afterSelectingSortParams({ key: 'Sort by Operational Status' }, 'deviceGroup');
+      expect(component.getDeviceByGroupId).toHaveBeenCalledTimes(1);
+    });
   });
 
 
