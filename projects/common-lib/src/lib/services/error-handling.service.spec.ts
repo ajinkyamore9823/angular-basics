@@ -4,17 +4,19 @@ import { Router } from '@angular/router';
 import { ErrorType } from '../kpit-component/models/error-config.model';
 import { AbstractControl, FormControl, Validators } from '@angular/forms';
 import { ErrorHandlingService } from './error-handling.service';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('ErrorHandlingService', () => {
   let service: ErrorHandlingService;
   let errorHandlingService: ErrorHandlingService;
   let snackBarServiceMock: jasmine.SpyObj<SnackBarService>;
   let routerMock: jasmine.SpyObj<Router>;
+  let translateService: TranslateService;
 
   beforeEach(() => {
     const snackBarSpy = jasmine.createSpyObj('SnackBarService', ['openSnackBar']);
     const routerSpy = jasmine.createSpyObj('Router', ['navigate']);
+    // translateServiceMock = jasmine.createSpyObj('TranslateService', ['instant']);
 
     const snackBarServiceStub = () => ({
       openSnackBar: (message, string) => ({})
@@ -25,13 +27,17 @@ describe('ErrorHandlingService', () => {
       providers: [
         ErrorHandlingService,
         { provide: SnackBarService, useFactory: snackBarServiceStub },
-        { provide: Router, useFactory: routerStub }
+        { provide: Router, useFactory: routerStub },
+        // { provide: TranslateService, useValue: translateServiceMock }
+
       ]
     });
     service = TestBed.get(ErrorHandlingService);
     errorHandlingService = TestBed.inject(ErrorHandlingService);
     snackBarServiceMock = TestBed.inject(SnackBarService) as jasmine.SpyObj<SnackBarService>;
     routerMock = TestBed.inject(Router) as jasmine.SpyObj<Router>;
+    translateService = TestBed.inject(TranslateService);
+    spyOn(translateService, 'instant').and.callThrough();
   });
 
   it('can load instance', () => {
@@ -324,4 +330,75 @@ describe('ErrorHandlingService', () => {
     expect(result.getErrorMsg).toBe('COMMON.MUST_START_AND_END_WITH_ALPHABETS_SPACE_ARE_ALLOWED');
   });
 
+  it('should handle firstAlphanumericPattern error', () => {
+    const firstAlphanumericPattern = /^(?=[a-zA-Z0-9])([a-zA-Z0-9]+[a-zA-Z0-9])?$/;
+    const formControl = new FormControl('_invalid', Validators.pattern(firstAlphanumericPattern));
+    formControl.markAsTouched();
+
+    const result = service.getErrorMsgsForFields(formControl);
+
+    expect(result.hasError).toBe(true);
+    expect(translateService.instant).toHaveBeenCalledWith('COMMON.MUST_START_END_WITH_ALPHANUMERIC_NUMBERS');
+    expect(result.getErrorMsg).toBe('COMMON.MUST_START_END_WITH_ALPHANUMERIC_NUMBERS');
+  });
+
+  it('should handle alphaSpaceDotDashAmpersand error', () => {
+    const alphaSpaceDotDashAmpersand = /^(?=[a-zA-Z0-9])([-. &a-zA-Z0-9]+[a-zA-Z0-9])?$/;
+    const formControl = new FormControl('_invalid', Validators.pattern(alphaSpaceDotDashAmpersand));
+    formControl.markAsTouched();
+
+    const result = service.getErrorMsgsForFields(formControl);
+
+    expect(result.hasError).toBe(true);
+    expect(translateService.instant).toHaveBeenCalledWith('COMMON.MUST_START_END_WITH_ALPHANUMERIC_CONTAIN_SPACE_DOT_DASH');
+    expect(result.getErrorMsg).toBe('COMMON.MUST_START_END_WITH_ALPHANUMERIC_CONTAIN_SPACE_DOT_DASH');
+  });
+
+  it('should handle alphaSpaceDotDashAmpersandUnderscore error', () => {
+    const alphaSpaceDotDashAmpersandUnderscore = /^([-. &_a-zA-Z0-9])+$/;
+    const formControl = new FormControl('invalid@', Validators.pattern(alphaSpaceDotDashAmpersandUnderscore));
+    formControl.markAsTouched();
+
+    const result = service.getErrorMsgsForFields(formControl);
+
+    expect(result.hasError).toBe(true);
+    expect(translateService.instant).toHaveBeenCalledWith('COMMON.ALPHANUMERIC_SPACE_DOT_DASH_UNDERSCORE_ARE_ALLOWED');
+    expect(result.getErrorMsg).toBe('COMMON.ALPHANUMERIC_SPACE_DOT_DASH_UNDERSCORE_ARE_ALLOWED');
+  });
+
+  it('should handle noSpaceAtStart error', () => {
+    const noSpaceAtStart = /^\S(.*\S)?$/;
+    const formControl = new FormControl(' invalid', Validators.pattern(noSpaceAtStart));
+    formControl.markAsTouched();
+
+    const result = service.getErrorMsgsForFields(formControl);
+
+    expect(result.hasError).toBe(true);
+    expect(translateService.instant).toHaveBeenCalledWith('COMMON.NO_LEADING_TRAILING_SPACES');
+    expect(result.getErrorMsg).toBe('COMMON.NO_LEADING_TRAILING_SPACES');
+  });
+
+  it('should handle alphaNumericHyphen error', () => {
+    const alphaNumericHyphen = /^[a-zA-Z0-9-]+$/;
+    const formControl = new FormControl('invalid_', Validators.pattern(alphaNumericHyphen));
+    formControl.markAsTouched();
+
+    const result = service.getErrorMsgsForFields(formControl);
+
+    expect(result.hasError).toBe(true);
+    expect(translateService.instant).toHaveBeenCalledWith('COMMON.INSTRUCTIONS_PROVIDED');
+    expect(result.getErrorMsg).toBe('COMMON.INSTRUCTIONS_PROVIDED');
+  });
+
+  it('should handle alphaNumericHyphenDot error', () => {
+    const alphaNumericHyphenDot = /^[a-zA-Z0-9-.]+$/;
+    const formControl = new FormControl('invalid_', Validators.pattern(alphaNumericHyphenDot));
+    formControl.markAsTouched();
+
+    const result = service.getErrorMsgsForFields(formControl);
+
+    expect(result.hasError).toBe(true);
+    expect(translateService.instant).toHaveBeenCalledWith('COMMON.ALPHANUMERIC_DASH_DOT_VALIDATION');
+    expect(result.getErrorMsg).toBe('COMMON.ALPHANUMERIC_DASH_DOT_VALIDATION');
+  });
 });
