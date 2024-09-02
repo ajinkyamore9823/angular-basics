@@ -83,7 +83,7 @@ describe('ConfirmationPopupComponent', () => {
     component.ngOnInit();
 
     // Expect btnText and cardTitle to have the correct values
-    expect(component.btnText).toBe('COMMON.SAVE');
+    expect(component.btnText).toBe('COMMON.YES');
     expect(component.cardTitle).toBe('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.EDIT_DEVICE_GROUP');
   });
 
