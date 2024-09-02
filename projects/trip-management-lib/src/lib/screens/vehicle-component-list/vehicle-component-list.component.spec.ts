@@ -245,6 +245,7 @@ describe('VehicleComponentListComponent', () => {
       component.fleetId ? parseInt(component.fleetId, 10) : undefined,
       undefined,
       undefined,
+      component.selectedSortType? component.selectedSortType : undefined,
       component.activeFilterStatus? component.activeFilterStatus : undefined,  
       component.selectedVehicleId,
     );

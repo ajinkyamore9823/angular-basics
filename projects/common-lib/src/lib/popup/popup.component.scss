@@ -302,13 +302,22 @@ select>option {
   background: #202E38;
   color: white;
   border-radius: 8px;
+<<<<<<< HEAD
   // min-width: 470px;
   // max-height: 328px;
+=======
+  min-width: 470px;
+  max-height: 50vh;
+>>>>>>> adda1ddc3ecf349841ec16a08935a90edfd70829
   overflow: auto;
   border: 1px solid var(--application-primary-color);
   box-shadow: 0 0 30px 0 #c1d82F33;
   position: relative;
+<<<<<<< HEAD
   // max-width: 40vw;
+=======
+  max-width: 28vw;
+>>>>>>> adda1ddc3ecf349841ec16a08935a90edfd70829
   overflow: auto;
   width: 470px;
 
