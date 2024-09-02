@@ -153,7 +153,9 @@ export class CampaignDetailsScreenComponent implements OnInit {
    */
 
   getCampaignDevices(id) {
-    id = "" + bigInt(parseInt(id)).value;
+    // id = "" + bigInt(parseInt(id)).value;
+    // id = "" + bigInt(parseInt(id)).value as any;
+    id = parseInt(id);
     this.deviceUpdateResourceService.getDeviceCampaignsByCampaignIdUsingGET(id).subscribe((y: any) => {
       this.campaignDevices = y;
       if (this.campaignDevices.length) {

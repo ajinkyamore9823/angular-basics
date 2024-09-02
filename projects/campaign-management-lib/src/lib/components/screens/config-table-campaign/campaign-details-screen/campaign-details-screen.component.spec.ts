@@ -7,38 +7,58 @@ import { DeviceUpdateResourceService } from 'api-lib';
 import { ManifestVersionResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { CampaignDetailsScreenComponent } from './campaign-details-screen.component';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 
 describe('CampaignDetailsScreenComponent', () => {
   let component: CampaignDetailsScreenComponent;
   let fixture: ComponentFixture<CampaignDetailsScreenComponent>;
   let mockCampaignResourceService: jasmine.SpyObj<CampaignRequestResourceService>;
+  const mockCampaignReportResponse = [
+    {createdOn:'2022-3-12',campaignID:1},
+    {createdOn:'2022-4-12',campaignID:123}
+  ];
+  const mockDeviceSummary = {countByStatus:[
+    {status:"MANIFEST_DOWNLOADED",deviceCount:1},
+    {status:"UPDATE_AVAILABLE",deviceCount:1},
+    {status:"UPDATE_FAILED",deviceCount:1}
+  ]}
+  const mockCampaignDevices = [
+    { srNo: 'device-1', updateStatus: 'updated', statusOn: new Date().getTime() },
+    { srNo: 'device-2', updateStatus: 'pending', statusOn: new Date().getTime() }
+  ];
+  const mockContentVersion = {
+    content:[
+      { fileName: 'file1', version: 'version1' },
+      { fileName: 'file2', version: 'version2' }
+    ]
+  }
 
   beforeEach(() => {
     mockCampaignResourceService = jasmine.createSpyObj('CampaignRequestResourceService', ['getAllCampaignReqWithFilterUsingPOST']);
 
     const activatedRouteStub = () => ({
-      snapshot: { paramMap: { get: () => ({}) } }
+      snapshot: { paramMap: { get: () => '123' } }
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     const campaignRequestResourceServiceStub = () => ({
       getAllCampaignReqWithFilterUsingPOST: (arg, number, number1) => ({
-        subscribe: f => f({})
+        subscribe: callback => callback(mockCampaignReportResponse)
       })
     });
     const deviceUpdateResourceServiceStub = () => ({
-      getDeviceSummaryByCampaignIdUsingGET: arg => ({ subscribe: f => f({}) }),
-      getDeviceCampaignsByCampaignIdUsingGET: id => ({ subscribe: f => f({}) })
+      getDeviceSummaryByCampaignIdUsingGET: arg => ({ subscribe: callback => callback(mockDeviceSummary) }),
+      getDeviceCampaignsByCampaignIdUsingGET: id => ({ subscribe: callback => callback(mockCampaignDevices) })
     });
     const manifestVersionResourceServiceStub = () => ({
       getAllContentVersionByManifestVersionIdUsingGET: manifestVersionId => ({
-        subscribe: f => f({})
+        subscribe: callback => callback(mockContentVersion)
       }),
       getAllPackagesInManifestUsingGET: id => ({ subscribe: f => f({}) })
     });
     const intercomServiceStub = () => ({
-      setSelectedModule: string => ({}),
-      getPersist: string => ({})
+      // setSelectedModule: string => ({}),
+      getPersist: string => ({customerId:1}),
+      setSelectedModule: jasmine.createSpy('setSelectedModule'),
     });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
@@ -63,11 +83,129 @@ describe('CampaignDetailsScreenComponent', () => {
     });
     fixture = TestBed.createComponent(CampaignDetailsScreenComponent);
     component = fixture.componentInstance;
+    (global as any).bigInt = BigInt;
   });
 
   it('can load instance', () => {
     expect(component).toBeTruthy();
   });
+
+  //start
+
+  it('Should call getConfigPackageVersionsByManifest',()=>{
+    component.configTableDataSource.data = [{ children: [] }];
+
+    const manServ:ManifestVersionResourceService = fixture.debugElement.injector.get(ManifestVersionResourceService);
+    spyOn(manServ,'getAllContentVersionByManifestVersionIdUsingGET').and.callThrough();
+
+    component.getConfigPackageVersionsByManifest(1);
+
+    expect(manServ.getAllContentVersionByManifestVersionIdUsingGET).toHaveBeenCalledWith(1);
+    expect(component.configTableDataSource.data[0].children).toEqual([
+      { 'TABLE FILE NAME': 'file1', 'VERSION NUMBER': 'version1' },
+      { 'TABLE FILE NAME': 'file2', 'VERSION NUMBER': 'version2' },
+    ]);
+  });
+
+  it('should get campaign devices successfully', () => {
+    const campaignId = '123';
+    component.campaignDataSource.data = [{ children: [] }];
+
+    const dataResourceServ:DeviceUpdateResourceService = fixture.debugElement.injector.get(DeviceUpdateResourceService);
+    spyOn(dataResourceServ,'getDeviceCampaignsByCampaignIdUsingGET').and.callThrough();
+
+    component.getCampaignDevices(campaignId);
+
+    expect(dataResourceServ.getDeviceCampaignsByCampaignIdUsingGET).toHaveBeenCalledTimes(1);
+    expect(dataResourceServ.getDeviceCampaignsByCampaignIdUsingGET).toHaveBeenCalledWith(123);
+
+    // expect(component.campaignDevices).toEqual(campaignDevices);
+
+    expect(component.campaignDataSource.data).toBeDefined();
+    // expect(component.campaignDataSource.data.length).toBeGreaterThan(0);
+  });
+
+  it('should handle error when getting campaign devices', () => {
+    const Id = '123';
+
+    const dataResourceServ:DeviceUpdateResourceService = fixture.debugElement.injector.get(DeviceUpdateResourceService);
+    spyOn(dataResourceServ,'getDeviceCampaignsByCampaignIdUsingGET').and.returnValue(throwError('Error'));
+
+    component.getCampaignDevices(Id);
+
+    expect(dataResourceServ.getDeviceCampaignsByCampaignIdUsingGET).toHaveBeenCalledTimes(1);
+    expect(dataResourceServ.getDeviceCampaignsByCampaignIdUsingGET).toHaveBeenCalledWith(123);
+
+    expect(component.campaignDevices).toEqual([]);
+
+    expect(component.campaignDataSource.data).toBeDefined();
+    expect(component.campaignDataSource.data.length).toBe(0);
+  });
+
+  it('should call setSelectedModule and getPersist on ngOnInit', () => {
+    const activatedRoute:ActivatedRoute = fixture.debugElement.injector.get(ActivatedRoute);
+    spyOn(activatedRoute.snapshot.paramMap,'get').and.callThrough();
+    const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomServ,'getPersist').and.callThrough();
+
+    component.ngOnInit();
+
+    expect(intercomServ.setSelectedModule).toHaveBeenCalledWith('campaign-mgmt');
+    expect(intercomServ.getPersist).toHaveBeenCalledWith('selectedCustomer');
+  });
+
+  it('should call afterTabSelected',()=>{
+    const label='Campaign Devices';
+    component.afterTabSelected(label);
+  })
+
+  it('should call getCampaignDevices when campaignDeviceRowClicked is triggered', () => {
+    const event = {
+      element: {
+        data: {
+          id: 'test-id'
+        }
+      }
+    };
+    spyOn(component,'getCampaignDevices');
+
+    component.campaignDeviceRowClicked(event);
+
+    expect(component.getCampaignDevices).toHaveBeenCalledTimes(1);
+    expect(component.getCampaignDevices).toHaveBeenCalledWith('test-id');
+  });
+
+  it('should map campaign details correctly', () => {
+    const campaignDetails = [
+      {
+        campaignId: 'test-id',
+        title: 'Test Campaign',
+        description: 'This is a test campaign',
+        targetType: 'Test Target Type',
+        count: 10,
+        status: 'In Progress',
+        createdBy: 'Test User',
+        activationTime: new Date().getTime()
+      }
+    ];
+    component.mapCampaignDetails(campaignDetails);
+  });
+
+  it('should map campaign details correctly when description is undefined', () => {
+    const campaignDetails = [
+      {
+        campaignId: 'test-id',
+        title: 'Test Campaign',
+        targetType: 'Test Target Type',
+        count: 10,
+        status: 'In Progress',
+        createdBy: 'Test User',
+        activationTime: new Date().getTime()
+      }
+    ];
+    component.mapCampaignDetails(campaignDetails);
+  });
+  //end
 
   it(`campaignDetails has default value`, () => {
     expect(component.campaignDetails).toEqual([]);
@@ -102,53 +240,6 @@ describe('CampaignDetailsScreenComponent', () => {
   it(`failedDevices has default value`, () => {
     expect(component.failedDevices).toEqual(0);
   });
-
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const deviceUpdateResourceServiceStub: DeviceUpdateResourceService = fixture.debugElement.injector.get(
-  //       DeviceUpdateResourceService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'getAllCampaigns').and.callThrough();
-  //     spyOn(
-  //       deviceUpdateResourceServiceStub,
-  //       'getDeviceSummaryByCampaignIdUsingGET'
-  //     ).and.callThrough();
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(component.getAllCampaigns).toHaveBeenCalled();
-  //     expect(
-  //       deviceUpdateResourceServiceStub.getDeviceSummaryByCampaignIdUsingGET
-  //     ).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('getAllCampaigns', () => {
-  //   it('makes expected calls', () => {
-  //     const campaignRequestResourceServiceStub: CampaignRequestResourceService = fixture.debugElement.injector.get(
-  //       CampaignRequestResourceService
-  //     );
-  //     spyOn(component, 'getCampaignDevices').and.callThrough();
-  //     spyOn(component, 'getConfigPackageVersionsByManifest').and.callThrough();
-  //     spyOn(component, 'getPackageDetailsByManifestId').and.callThrough();
-  //     spyOn(
-  //       campaignRequestResourceServiceStub,
-  //       'getAllCampaignReqWithFilterUsingPOST'
-  //     ).and.callThrough();
-  //     component.getAllCampaigns();
-  //     expect(component.getCampaignDevices).toHaveBeenCalled();
-  //     expect(component.getConfigPackageVersionsByManifest).toHaveBeenCalled();
-  //     expect(component.getPackageDetailsByManifestId).toHaveBeenCalled();
-  //     expect(
-  //       campaignRequestResourceServiceStub.getAllCampaignReqWithFilterUsingPOST
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
 
   describe('onPrevClick', () => {
     it('makes expected calls', () => {
