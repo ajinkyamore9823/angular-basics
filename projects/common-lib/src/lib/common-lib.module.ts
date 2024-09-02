@@ -262,6 +262,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     CustomerSelectionDropdownComponent,
     NestedCollapsibleTableComponent,
     DropdownComponent,
+    CdkAccordionModule,
     PaginationComponent,
     TabsComponent,
     GenericCollapsibleTableComponent,

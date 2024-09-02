@@ -61,6 +61,20 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   fuelTypes = [];
   vehicleBrands = [];
   filteredComponents = [];
+  appliedFilterValues = {
+    vehicleType: '',
+    fuelType: '',
+    vehicleBrands: []
+  };
+  vehicleImages = {
+    'Car': 'assets/img/vehicle_car.png',
+    'Bike': 'assets/img/Bike.png',
+    'Bus': 'assets/img/Bus.png',
+    'Passenger Vehicle': 'assets/img/Passenger_Car.png',
+  };
+  selectedVehicleType: any;
+  selectedFuelType: any;
+  selectedVehicleBrands: string[] = [];
   @ViewChild("vehicleTypeDrop") public vehicleTypeDrop: MatSelect;
   @ViewChild("fuelTypeDrop") public fuelTypeDrop: MatSelect;
   @ViewChild("vehicleBrandDrop") public vehicleBrandDrop: MatSelect;
@@ -1737,16 +1751,25 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.showFilter = !this.showFilter;
   }
 
-  selectedVehicleType: any;
-  selectedFuelType: any;
-  selectedVehicleBrands: string[] = [];
+  closeFilter() {
+    this.showFilter = !this.showFilter;
+    this.resetLatestFilter();
+    this.getFiltersForSort();
+  }
+
   afterSelectingVehicleType(e) {
     this.selectedVehicleType = e.value;
+    this.fuelTypes = [];
+    this.vehicleBrands = [];
+    this.selectedFuelType = '';
+    this.selectedVehicleBrands = [];
     this.getFiltersForSort();
   }
 
   afterSelectingFuelType(e) {
     this.selectedFuelType = e.value
+    this.vehicleBrands = [];
+    this.selectedVehicleBrands = [];
     this.getFiltersForSort();
   }
 
@@ -1754,11 +1777,36 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.selectedVehicleBrands = e.value
   }
 
+  resetLatestFilter() {
+    if (this.appliedFilterValues.vehicleType !== this.selectedVehicleType ||
+      this.appliedFilterValues.fuelType !== this.selectedFuelType ||
+      this.appliedFilterValues.vehicleBrands.toString() !== this.selectedVehicleBrands.toString()) {
+      this.selectedVehicleType = this.appliedFilterValues.vehicleType;
+      this.selectedFuelType = this.appliedFilterValues.fuelType;
+      this.selectedVehicleBrands = this.appliedFilterValues.vehicleBrands;
+      this.vehicleTypeDrop.value = this.appliedFilterValues.vehicleType;
+      this.fuelTypeDrop.value = this.appliedFilterValues.fuelType;
+      this.vehicleBrandDrop.value = this.appliedFilterValues.vehicleBrands;
+    } else {
+      this.selectedVehicleType = '';
+      this.selectedFuelType = '';
+      this.selectedVehicleBrands = [];
+      this.vehicleTypeDrop.value = null;
+      this.fuelTypeDrop.value = null;
+      this.vehicleBrandDrop.value = [];
+    }
+  }
+
   onCloseVehicleBrand(){
     this.getFiltersForSort();
   }
  
   resetFilters() {
+    this.appliedFilterValues = {
+      vehicleType: '',
+      fuelType: '',
+      vehicleBrands: []
+    };
     this.selectedVehicleType = '';
     this.selectedFuelType = '';
     this.selectedVehicleBrands = [];
@@ -1770,6 +1818,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   onApplyClick() {
+    this.appliedFilterValues.vehicleType = this.selectedVehicleType;
+    this.appliedFilterValues.fuelType = this.selectedFuelType;
+    this.appliedFilterValues.vehicleBrands = this.selectedVehicleBrands;
     this.getFilterVehicles();
     this.showFilter = !this.showFilter;
   }
@@ -1790,6 +1841,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           this.fleetId?.length ? parseInt(this.fleetId) : undefined,
           this.selectedFuelType ? this.selectedFuelType : undefined,
           this.SearchTextVin?.length ? this.SearchTextVin : undefined,
+          undefined,  //sort
           undefined,  //Status Filter
           undefined,  // passing vehicleId as undefined for main screen as we need to download data for all vehicles 
           this.selectedVehicleType ? this.selectedVehicleType : undefined

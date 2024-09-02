@@ -31,6 +31,7 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
   USER_CREATED_SUCCESS = 'USER_MANAGEMENT.NEW_USER.USER_CREATED_SUCCESS';
   USER_CREATION_FAILED = 'USER_MANAGEMENT.NEW_USER.USER_CREATION_FAILED';
   ATTACHING_CUSTOMERS = 'USER_MANAGEMENT.NEW_USER.ATTACHING_CUSTOMERS';
+  FILL_REQUIRED = 'ROLE_MANAGEMENT.EDIT_ROLE.FILL_REQUIRED';
 
 
   selectedCustomerSubscription: Subscription;
@@ -84,9 +85,10 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
     const updated_creating_new_user =  this.translateService.instant(this.CREATING_NEW_USER);
     const updated_success =  this.translateService.instant(this.SUCCESS);
     const updated_user_created_success =  this.translateService.instant(this.USER_CREATED_SUCCESS);
+    const updated_fill_required =  this.translateService.instant(this.FILL_REQUIRED);
 
     if (!this.validate()) {
-      // this.intercom.showToaster(updated_please_fill_details, `${updated_please_fill_info_for} ${this.missedFields.join(', ')} `, TOASTER_TYPES.ERROR);
+      this.intercom.showToaster(updated_please_fill_details, updated_fill_required, TOASTER_TYPES.ERROR);
       return;
     }
 

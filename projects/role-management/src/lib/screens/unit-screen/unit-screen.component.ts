@@ -1,0 +1,269 @@
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router';
+import { ErrorHandlingService, IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
+import { Location } from '@angular/common';
+import { UnitPreferencesResourceService } from 'api-lib';
+import { NgxSpinnerService } from 'ngx-spinner';
+
+@Component({
+  selector: 'lib-unit-screen',
+  templateUrl: './unit-screen.component.html',
+  styleUrls: ['./unit-screen.component.scss']
+})
+export class UnitScreenComponent implements OnInit {
+
+  unitsTabEnum = 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE';
+  mainContentOptions = {
+    tabs: [this.unitsTabEnum]
+  };
+  activeSlide = this.unitsTabEnum;
+  originalUserUnitPref = {
+    distance: '',
+    volume: '',
+    temperature: ''
+  };
+  systemDefaults = {
+    distance: '',
+    volume: '',
+    temperature: ''
+  };
+  unitForm: FormGroup;
+  apiResponse: any = [];
+  distanceArr = [];
+  volumeArr = [];
+  temperatureArr = [];
+
+
+  constructor(
+    private formBuilder: FormBuilder,
+    private routerEventsService: RouterEventsService,
+    private router: Router,
+    private dialog: MatDialog,
+    private intercomService: IntercomService,
+    private location: Location,
+    private unitPreferencesResourceService: UnitPreferencesResourceService,
+    public errorHandlingService: ErrorHandlingService,
+    private ngxSpinnerService: NgxSpinnerService,
+
+  ) {
+    this.createForm();
+    ngxSpinnerService.show();
+  }
+
+
+  ngOnInit(): void {
+    this.getUserAndDropdownData();
+  }
+
+  //create form according to screen 
+  createForm() {
+    this.unitForm = this.formBuilder.group({
+      distance: ['', Validators.required],
+      volume: ['', Validators.required],
+      temperature: ['', Validators.required]
+    });
+  }
+
+  //get values for all dropdown
+  getUserAndDropdownData(isFunctionCalledFromDelete: boolean = false) {
+    let userId = this.intercomService.getPersist('userData').id;
+    this.unitPreferencesResourceService.getAllSystemUnitPreferencesUsingGET(userId).subscribe(res => {
+      this.apiResponse = res;
+      this.createDropdownOptions();
+      this.createUserUnitPref();
+      this.createSystemDefaults()
+      this.ngxSpinnerService.hide();
+      if (isFunctionCalledFromDelete) {
+        this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+      }
+    }, (error) => {
+      this.intercomService.showToaster('COMMON.ERROR_TITLE', error.error.title, TOASTER_TYPES.ERROR);
+    });
+  }
+
+  //manipulate response object as required for dropdown array.
+  createDropdownOptions() {
+    this.distanceArr = this.apiResponse.systemUnitConfig?.filter(ele => ele.unitType === 'DISTANCE');
+    this.volumeArr = this.apiResponse.systemUnitConfig?.filter(ele => ele.unitType === 'VOLUME');
+    this.temperatureArr = this.apiResponse.systemUnitConfig?.filter(ele => ele.unitType === 'TEMPERATURE');
+  }
+
+  //manipulate response object as required for bind values to screen and bind data.
+  createUserUnitPref() {
+
+    //if there data for user -> manipulate userPrefs.
+    if (this.apiResponse.userPrefs?.length) {
+      this.originalUserUnitPref = {
+        distance: this.apiResponse.userPrefs?.find(ele => ele.unitType === "DISTANCE")?.unit || this.distanceArr?.find(ele => ele.isSystemDefault === true).unit,
+        volume: this.apiResponse.userPrefs?.find(ele => ele.unitType === "VOLUME")?.unit || this.volumeArr?.find(ele => ele.isSystemDefault === true).unit,
+        temperature: this.apiResponse.userPrefs?.find(ele => ele.unitType === "TEMPERATURE")?.unit || this.temperatureArr?.find(ele => ele.isSystemDefault === true).unit,
+      };
+      this.unitForm.setValue(this.originalUserUnitPref);
+
+    } else {
+      //if there is no data for user -> manipulate systemUnitConfig i.e systemUnitConfig saved in local arrays.
+      this.originalUserUnitPref = {
+        distance: this.distanceArr?.find(ele => ele.isSystemDefault === true).unit,
+        volume: this.volumeArr?.find(ele => ele.isSystemDefault === true).unit,
+        temperature: this.temperatureArr?.find(ele => ele.isSystemDefault === true).unit,
+      };
+      this.unitForm.setValue(this.originalUserUnitPref);
+    }
+  }
+
+  //this method checks form values with user preferences from APIs value.
+  checkValuesWithOriginals() {
+    //add values in array if new control added in future.
+    let arr = ['distance', 'volume', 'temperature'];
+    let isFormSameWithOriginal = true;
+    arr.forEach(ele => {
+      if (this.unitForm.get(ele).value !== this.originalUserUnitPref[ele]) {
+        isFormSameWithOriginal = false;
+      }
+    });
+    return isFormSameWithOriginal;
+  }
+
+  checkValuesWithSystemDefaults() {
+    //add values in array if new control added in future.
+    let arr = ['distance', 'volume', 'temperature'];
+    let isFormSameWithSystem = true;
+    arr.forEach(ele => {
+      if (this.unitForm.get(ele).value !== this.systemDefaults[ele]) {
+        isFormSameWithSystem = false;
+      }
+    });
+    return isFormSameWithSystem;
+  }
+
+  //reset btn click - reset data with original.
+  resetClick() {
+    this.unitForm.setValue(this.originalUserUnitPref);
+  }
+
+  createSystemDefaults() {
+    this.systemDefaults = {
+      distance: this.distanceArr?.find(ele => ele.isSystemDefault === true).unit,
+      volume: this.volumeArr?.find(ele => ele.isSystemDefault === true).unit,
+      temperature: this.temperatureArr?.find(ele => ele.isSystemDefault === true).unit,
+    };
+  }
+
+  //reset btn click - restore data with system defaults value.
+  restoreClick() {
+    const restoreConfirmPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE',
+        description: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_DESCRIPTION',
+        confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
+        confirmButtonText: 'COMMON.CONFIRM',
+        type: TOASTER_TYPES.CONFIRMATION
+      }
+    });
+
+    restoreConfirmPopup.afterClosed().subscribe((d) => {
+      if (d.data === "success") {
+        if (this.apiResponse.userPrefs?.length) {
+          this.deleteUserPrefsForRestore();
+        } else {
+          this.unitForm.setValue(this.originalUserUnitPref);
+          this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+        }
+      }
+    });
+  }
+
+  deleteUserPrefsForRestore() {
+    let userId = this.intercomService.getPersist('userData').id;
+    this.unitPreferencesResourceService.deleteUserPreferencesUsingDELETE(userId).subscribe(res => {
+      this.getUserAndDropdownData(true);
+      // this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+    }, (error) => {
+      this.intercomService.showToaster('COMMON.ERROR_TITLE', error.error.title, TOASTER_TYPES.ERROR);
+    });
+  }
+
+  //submit btn click.
+  submitClick() {
+    if (this.unitForm.invalid) {
+      this.unitForm.markAllAsTouched();
+      this.intercomService.showToaster('COMMON.FILL_MISSING_DETAILS', '', TOASTER_TYPES.ERROR);
+      return;
+    }
+
+    //confirmation dialog open.
+    const confirmationPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_TITLE_MSG',
+        description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_DESCRIPTION_MSG',
+        confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
+        confirmButtonText: 'COMMON.CONFIRM',
+        type: TOASTER_TYPES.CONFIRMATION
+      }
+    });
+
+    //on confirm action.
+    confirmationPopup.afterClosed().subscribe((d) => {
+      if (d.data === "success") {
+        this.updateUserSettings();
+      }
+    });
+  }
+
+  updateUserSettings() {
+    let userId = this.intercomService.getPersist('userData').id;
+    let arr = ['distance', 'volume', 'temperature'];
+    let userPref = [];
+
+    arr.forEach(element => {
+      let obj = this.apiResponse.systemUnitConfig.find(ele => ele.unit === this.unitForm.controls[element].value);
+      userPref.push(obj);
+    });
+    let requestObj: any = {
+      userId: userId,
+      userPrefs: userPref
+    }
+    this.unitPreferencesResourceService.saveUserUnitPreferencesUsingPOST(requestObj).subscribe(res => {
+      this.originalUserUnitPref = this.unitForm.value;
+      this.getUserAndDropdownData();
+      this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+    }, (error) => {
+      this.intercomService.showToaster('COMMON.ERROR_TITLE', error.error.title, TOASTER_TYPES.ERROR);
+    });
+  }
+
+  //on cancel click.
+  cancelClick() {
+    if (this.checkValuesWithOriginals()) {
+      this.manageRedirection();
+    } else {
+      const confirmationPopupForCancel = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_TITLE',
+          description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CANCEL_DESCRIPTION',
+          confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
+          confirmButtonText: 'COMMON.CONFIRM',
+          type: TOASTER_TYPES.CONFIRMATION
+        }
+      });
+
+      confirmationPopupForCancel.afterClosed().subscribe((d) => {
+        if (d.data === "success") {
+          this.manageRedirection();
+        }
+      });
+    }
+  }
+
+  // if we get previous ref then will go there else go to dashboard.
+  manageRedirection() {
+    let previousUrl = this.routerEventsService.getPreviousUrl();
+    if (previousUrl && previousUrl !== '/screens/role-mgmt/user-settings') {
+      this.location.back();
+    } else {
+      this.router.navigate(['/screens/dashboard'])
+    }
+  }
+}

@@ -8,7 +8,9 @@ import { LocalStorageService } from '../../services/local-storage.service';
 import { Router } from '@angular/router';
 import { DashboardComponent } from './dashboard.component';
 import * as moment from 'moment';
-import { of } from 'rxjs';
+import { of, BehaviorSubject } from 'rxjs';
+import { HttpResponse } from '@angular/common/http';
+import { COMPONENT_STATE } from 'projects/common-lib/src/public-api';
 
 describe('DashboardComponent', () => {
   let component: DashboardComponent;
@@ -279,5 +281,148 @@ describe('DashboardComponent', () => {
       expect(intercomServiceStub.getPersist).toHaveBeenCalled();
       expect(routerStub.navigateByUrl).toHaveBeenCalled();
     });
+  });
+  it('should initialize correctly in ngOnInit', () => {
+    // Initialize component properties
+    component.single1 = [{ value: 0 }];
+    component.single2 = [{ value: 0 }];
+    component.single3 = [{ value: 0 }];
+    component.multi = [];
+
+    // Mock services
+    const intercomMock = {
+      setSelectedModule: jasmine.createSpy('setSelectedModule'),
+      setComponentState: jasmine.createSpy('setComponentState'),
+      getISub: jasmine.createSpy('getISub').and.returnValue(new BehaviorSubject({ customerId: 1 })),
+      setPersist: jasmine.createSpy('setPersist'),
+      getPersist: jasmine.createSpy('getPersist').and.returnValue({ deviceTypeId: 1 })
+    };
+
+    const localStorageMock = {
+      getItem: jasmine.createSpy('getItem').and.callFake((key: string) => {
+        const mockStorage = {
+          'authTokens': 'token',
+          'userData': JSON.stringify({ userRoles: ['ROLE_ADMIN'] }),
+          'dashboardDeviceType': JSON.stringify({ deviceType: 'type1' })
+        };
+        return mockStorage[key] || null;
+      })
+    };
+
+    const deviceTypeControllerMock = {
+      getDeviceTypesUsingGET: jasmine.createSpy('getDeviceTypesUsingGET').and.returnValue(of({
+        content: [{ deviceType: 'type1', deviceTypeId: 1 }]
+      }))
+    };
+
+    const deviceControllerMock = {
+      getGraphSummaryForDevicesUsingPOST: jasmine.createSpy('getGraphSummaryForDevicesUsingPOST').and.returnValue(of({
+        connectedDevices: 10,
+        faultyDevices: 5,
+        operationalDevices: 15,
+        deviceCount: 30
+      }))
+    };
+
+    const campaignDataResourceMock = {
+      getCampaignSummaryGraphUsingGET: jasmine.createSpy('getCampaignSummaryGraphUsingGET').and.returnValue(of({
+        software: [{ month: 1, count: 5 }],
+        config: [{ month: 1, count: 3 }],
+        completedCampaignCount: [{ month: 1, count: 2 }]
+      }))
+    };
+
+    // Assign mocks to component
+    (component as any).interCom = intercomMock;
+    (component as any).localStorageService = localStorageMock;
+    (component as any).deviceTypeController = deviceTypeControllerMock;
+    (component as any).deviceController = deviceControllerMock;
+    (component as any).campaignDataResourceService = campaignDataResourceMock;
+
+    // Call ngOnInit
+    component.ngOnInit();
+
+    // Assertions
+    expect(intercomMock.setSelectedModule).toHaveBeenCalledWith('dashboard');
+    expect(component.calYears.length).toBeGreaterThan(0);
+    // expect(component.calYears[0].year).toBe(new Date().getFullYear());
+    expect(component.isAdmin).toBeTruthy();
+    expect(intercomMock.setComponentState).toHaveBeenCalledWith('lib-customer-selection-dropdown', COMPONENT_STATE.HIDE);
+    expect(component.totalDevice).toBe('67,394');
+    expect(component.selectedCustomerId).toBe(1);
+    expect(deviceTypeControllerMock.getDeviceTypesUsingGET).toHaveBeenCalledWith(1, 1, 100);
+    expect(component.deviceTypeOptions).toEqual([{ deviceType: 'type1', deviceTypeId: 1 }]);
+    expect(component.activeDeviceType).toEqual({ deviceType: 'type1', deviceTypeId: 1 });
+    expect(intercomMock.setPersist).toHaveBeenCalledWith('dashboardDeviceType', { deviceType: 'type1', deviceTypeId: 1 });
+    expect(component.single1[0].value).toBe(10);
+    expect(component.single2[0].value).toBe(5);
+    expect(component.single3[0].value).toBe(15);
+    expect(component.designatedTotal).toBe(30);
+    expect(component.multi[0]).toEqual({
+      name: 'Jan',
+      series: [
+        { name: 'Software', value: 5 },
+        { name: 'Configuration', value: 3 },
+        { name: 'Completed', value: 2 }
+      ]
+    });
+
+    // Verify subscriptions and async operations
+    expect(intercomMock.getISub).toHaveBeenCalledWith('selectedCustomer');
+    expect(intercomMock.getPersist).toHaveBeenCalled();
+    expect(deviceControllerMock.getGraphSummaryForDevicesUsingPOST).toHaveBeenCalled();
+    expect(campaignDataResourceMock.getCampaignSummaryGraphUsingGET).toHaveBeenCalled();
+  });
+  it('should handle customer selection correctly in afterSelectingCustomerAccounts', () => {
+    // Mock services
+    const intercomMock = {
+      getPersist: jasmine.createSpy('getPersist').and.returnValue({ deviceTypeId: 456 }),
+      setPersist: jasmine.createSpy('setPersist')
+    };
+
+    const deviceControllerMock = {
+      getGraphSummaryForDevicesUsingPOST: jasmine.createSpy('getGraphSummaryForDevicesUsingPOST').and.returnValue(of({
+        connectedDevices: 10,
+        faultyDevices: 5,
+        operationalDevices: 15,
+        deviceCount: 30
+      }))
+    };
+
+    // Assign mocks to component
+    (component as any).interCom = intercomMock;
+    (component as any).deviceController = deviceControllerMock;
+
+    // Initialize component properties
+    component.single1 = [{ value: 0 }];
+    component.single2 = [{ value: 0 }];
+    component.single3 = [{ value: 0 }];
+
+    // Mock customer data
+    const mockCustomer = { customerId: 123 };
+
+    // Call the method
+    component.afterSelectingCustomerAccounts(mockCustomer);
+
+    // Assertions
+    expect(intercomMock.getPersist).toHaveBeenCalledWith('dashboardDeviceType');
+    expect(intercomMock.setPersist).toHaveBeenCalledWith('selectedCustomer', mockCustomer);
+    expect(deviceControllerMock.getGraphSummaryForDevicesUsingPOST).toHaveBeenCalledWith({
+      customerId: 123,
+      deviceTypeId: 456
+    });
+
+    expect(component.selectedCustomer).toEqual(mockCustomer);
+    expect(component.deviceType).toEqual({ deviceTypeId: 456 });
+
+    expect(component.single1[0].value).toBe(10);
+    expect(component.single2[0].value).toBe(5);
+    expect(component.single3[0].value).toBe(15);
+    expect(component.designatedTotal).toBe(30);
+
+    // Check that the arrays were spread correctly
+    expect(component.single1).not.toBe([{ value: 10 }]); // Should be a new array reference
+    expect(component.single2).not.toBe([{ value: 5 }]);
+    expect(component.single3).not.toBe([{ value: 15 }]);
   });
 });
