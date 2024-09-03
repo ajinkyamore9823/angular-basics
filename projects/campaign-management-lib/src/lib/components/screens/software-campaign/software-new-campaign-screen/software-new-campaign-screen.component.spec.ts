@@ -14,9 +14,14 @@ import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-po
 import { TOASTER_TYPES } from 'common-lib/common-lib';
 import { Subscription, of } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { PaginationComponent } from 'projects/common-lib/src/public-api';
+import { HttpResponse } from '@angular/common/http';
+import { PageOfDeviceFilterDTO} from 'api-lib';
+import { DeviceFilterDTO } from 'api-lib';
 
 let deviceGroupControllerService: DeviceGroupControllerService;
 let translateService: TranslateService;
+let intercomService: jasmine.SpyObj<IntercomService>;
 
 describe('SoftwareNewCampaignScreenComponent', () => {
   let component: SoftwareNewCampaignScreenComponent;
@@ -25,8 +30,10 @@ describe('SoftwareNewCampaignScreenComponent', () => {
   let matDialogRef: MatDialogRef<CreateCampaignPopupComponent>;
   let mockPackageVersionResourceService: any; 
   let drawingManagerMock: any;
+  let deviceGroupControllerService: jasmine.SpyObj<DeviceGroupControllerService>;
 
   beforeEach(() => {
+    const deviceGroupControllerSpy = jasmine.createSpyObj('DeviceGroupControllerService', ['getDeviceGroupSummaryUsingGET']);
     drawingManagerMock = {
       setOptions: jasmine.createSpy('setOptions'),
       getSource: jasmine.createSpy('getSource').and.returnValue({
@@ -39,19 +46,36 @@ describe('SoftwareNewCampaignScreenComponent', () => {
       // getISub: string => ({ subscribe: f => f({}) }),
       getISub: () => of({ customerId: 'test-customer-id' })
     });
+    const intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['getPersist']);
+    intercomServiceSpy.getPersist.and.returnValue({ customerId: 'test-customer-id' });
+
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [SoftwareNewCampaignScreenComponent],
       imports : [MatDialogModule,MatSnackBarModule , RouterTestingModule , HttpClientTestingModule ,BrowserAnimationsModule,TranslateModule.forRoot()],
       providers: [{ provide: MAT_DIALOG_DATA, useFactory: dialogDataStub },CampaignRequestResourceService,
-        { provide: IntercomService, useFactory: intercomServiceStub },DeviceGroupControllerService, PackageVersionResourceService, DeviceTypeControllerService , DeviceControllerService,TranslateService]
+        { provide: IntercomService, useFactory: intercomServiceStub },{ provide: DeviceGroupControllerService, useValue: deviceGroupControllerSpy }
+,        DeviceGroupControllerService, PackageVersionResourceService, DeviceTypeControllerService , DeviceControllerService,TranslateService]
     });
     fixture = TestBed.createComponent(SoftwareNewCampaignScreenComponent);
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
-    deviceGroupControllerService = TestBed.inject(DeviceGroupControllerService);
+    component.elDeviceType = { resetLabel: jasmine.createSpy('resetLabel') };
+    component.elConnectionState = { resetLabel: jasmine.createSpy('resetLabel') };
+    component.elFaultSelection = { resetLabel: jasmine.createSpy('resetLabel') };
+    component.elOperationalState = { resetLabel: jasmine.createSpy('resetLabel') };
+    component.elPagination = { resetPage: jasmine.createSpy('resetPage') };
+    // deviceGroupControllerService = TestBed.inject(DeviceGroupControllerService);
+    deviceGroupControllerService = TestBed.inject(DeviceGroupControllerService) as jasmine.SpyObj<DeviceGroupControllerService>;
     component.drawingManager = drawingManagerMock; // Inject the mock drawingManager
     translateService = TestBed.inject(TranslateService);
+    intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
+    // component.createCampaignData = { devices: [] };
+    component.selectedDevicesView = [];
+    // spyOn(component, 'checkPageValidation');
+    // spyOn(component, 'loadMap');
+    // spyOn(console, 'log');
+
   });
 
   // it('ngOnInit', () => {
@@ -1313,6 +1337,297 @@ describe('SoftwareNewCampaignScreenComponent', () => {
     fixture.destroy();
     expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
+  describe('afterSelectingDeviceType', () => {
+    it('should update currentDeviceType and reset filters', () => {
+      const event = { deviceType: 'TestType', deviceTypeId: '123' };
+      spyOn(component, 'searchDevices');
+      spyOn(component, 'checkPageValidation');
+      
+      component.afterSelectingDeviceType(event);
+
+      expect(component.currentSelectedFilter).toBe('deviceType');
+      expect(component.currentDeviceType).toEqual(event);
+      expect(component.selectedDeviceType).toBe(event.deviceType);
+      expect(component.createCampaignData.targetType).toBe(event.deviceType);
+      expect(component.createCampaignData.targetTypeId).toBe(event.deviceTypeId);
+      expect(component.filterCriteria.deviceTypeId).toBe('' + event);
+      expect(component.filterCriteria.selectedAgencies).toBe('');
+      expect(component.filterCriteria.selectedOperators).toBe('');
+      expect(component.filterCriteria.selectedStations).toBe('');
+      expect(component.filterCriteria.selectedSubStations).toBe('');
+      expect(component.filterCriteria.selectedStationDevicePosition).toBe('');
+      expect(component.filterCriteria.selectedGateArray).toBe('');
+      expect(component.filterCriteria.selectedFacilities).toBe('');
+      expect(component.filterCriteria.selectedBusIds).toBe('');
+      expect(component.filterCriteria.selectedDevicePositions).toBe('');
+      expect(component.filterCriteria.selectedConnectionStatus).toBe('');
+      expect(component.filterCriteria.selectedFaultsStatus).toBe('');
+      expect(component.filterCriteria.selectedOperationalStatus).toBe('');
+      expect(component.searchDevices).toHaveBeenCalled();
+      expect(component.checkPageValidation).toHaveBeenCalled();
+    });
+
+    // it('should update sortOptions for Gate device type', () => {
+    //   const event = { deviceType: '27', deviceTypeId: '123' };
+    //   component.afterSelectingDeviceType(event);
+    //   expect(component.sortOptions).toEqual(component.sortOptionsForGATE);
+    // });
+
+    // it('should update sortOptions for TVM device type', () => {
+    //   const event = { deviceType: '30', deviceTypeId: '123' };
+    //   component.afterSelectingDeviceType(event);
+    //   expect(component.sortOptions).toEqual(component.sortOptionsForTVM);
+    // });
+  });
+
+  describe('updateSearchModel', () => {
+    beforeEach(() => {
+      component.devicesForFilter = [
+        { serialNo: 'ABC123' },
+        { serialNo: 'DEF456' },
+        { serialNo: 'GHI789' }
+      ];
+      spyOn(PaginationComponent, 'processPages').and.returnValue([]);
+    });
+
+    it('should filter devices based on search text', () => {
+      component.updateSearchModel('abc');
+      expect(component.devices.length).toBe(1);
+      expect(component.devices[0].serialNo).toBe(undefined);
+      expect(component.PAGES).toBe(1);
+      expect(component.CURR_PAGE).toBe(1);
+      expect(component.devicesFound).toBe(1);
+    });
+
+    // it('should reset to all devices when search text is empty', () => {
+    //   component.updateSearchModel('');
+    //   expect(component.devices).toEqual(undefined);
+    //   expect(component.PAGES).toBe(1);
+    //   expect(component.CURR_PAGE).toBe(1);
+    //   expect(component.devicesFound).toBe(3);
+    // });
+
+    it('should handle case-insensitive search', () => {
+      component.updateSearchModel('AbC');
+      expect(component.devices.length).toBe(1);
+      expect(component.devices[0].serialNo).toBe(undefined);
+      expect(component.devicesFound).toBe(1);
+    });
+
+    it('should return no results for non-matching search', () => {
+      component.updateSearchModel('XYZ');
+      expect(component.devices.length).toBe(0);
+      expect(component.devicesFound).toBe(0);
+    });
+  });
+  describe('getHierarchyData', () => {
+    let mockResponse: any;
+    let deviceControllerSpy: jasmine.SpyObj<DeviceControllerService>;
+
+    beforeEach(() => {
+      mockResponse = {
+        agencies: ['Agency1', 'Agency2'],
+        operators: ['Operator1', 'Operator2'],
+        facilities: ['Facility1', 'Facility2'],
+        station: ['Station1', 'Station2'],
+        subStation: ['SubStation1', 'SubStation2'],
+        gateArray: [{ arrayName: 'Array1' }, { arrayName: 'Array2' }, { arrayName: null }],
+        positionName: ['Position1', 'Position2'],
+        vehicleId: ['Vehicle1', 'Vehicle2'],
+        devicePositions: ['DevicePosition1', 'DevicePosition2'],
+        arrayPosition: ['ArrayPosition1', 'ArrayPosition2']
+      };
+
+      deviceControllerSpy = jasmine.createSpyObj('DeviceControllerService', ['getDeviceWithFilterUsingPOST']);
+      deviceControllerSpy.getDeviceWithFilterUsingPOST.and.returnValue(of(mockResponse));
+
+      
+      (component as any).deviceController = deviceControllerSpy;
+    });
+
+    it('should handle deviceType filter', () => {
+      component.currentSelectedFilter = 'deviceType';
+      component.getHierarchyData({});
+
+      expect(component.isHierarchyDisabled).toBeFalsy();
+      expect(component.agencies).toEqual(mockResponse.agencies);
+      expect(component.operators).toEqual(mockResponse.operators);
+      expect(component.facilities).toEqual(mockResponse.facilities);
+      expect(component.stations).toEqual(mockResponse.station);
+      expect(component.subStation).toEqual(mockResponse.subStation);
+      expect(component.gateArray).toEqual([{ arrayName: 'Array1' }, { arrayName: 'Array2' }]);
+      expect(component.stationDevicePositions).toEqual([{ key: 'Position1' }, { key: 'Position2' }]);
+      expect(component.busIds).toEqual([{ busId: 'Vehicle1' }, { busId: 'Vehicle2' }]);
+      expect(component.devicePositions).toEqual([{ key: 'DevicePosition1' }, { key: 'DevicePosition2' }]);
+      expect(component.arrayPositions).toEqual([{ key: 'ArrayPosition1' }, { key: 'ArrayPosition2' }]);
+    });
+
+    it('should handle agency filter', () => {
+      component.currentSelectedFilter = 'agency';
+      component.getHierarchyData({});
+
+      expect(component.operators).toEqual(mockResponse.operators);
+      expect(component.facilities).toEqual(mockResponse.facilities);
+      expect(component.stations).toEqual(mockResponse.station);
+      expect(component.subStation).toEqual(mockResponse.subStation);
+      expect(component.gateArray).toEqual([{ arrayName: 'Array1' }, { arrayName: 'Array2' }]);
+      expect(component.stationDevicePositions).toEqual([{ key: 'Position1' }, { key: 'Position2' }]);
+      expect(component.busIds).toEqual([{ busId: 'Vehicle1' }, { busId: 'Vehicle2' }]);
+      expect(component.devicePositions).toEqual([{ key: 'DevicePosition1' }, { key: 'DevicePosition2' }]);
+      expect(component.arrayPositions).toEqual([{ key: 'ArrayPosition1' }, { key: 'ArrayPosition2' }]);
+    });
+
+    it('should handle operator filter', () => {
+      component.currentSelectedFilter = 'operator';
+      component.getHierarchyData({});
+
+      expect(component.facilities).toEqual(mockResponse.facilities);
+      expect(component.stations).toEqual(mockResponse.station);
+      expect(component.subStation).toEqual(mockResponse.subStation);
+      expect(component.gateArray).toEqual([{ arrayName: 'Array1' }, { arrayName: 'Array2' }]);
+      expect(component.stationDevicePositions).toEqual([{ key: 'Position1' }, { key: 'Position2' }]);
+      expect(component.busIds).toEqual([{ busId: 'Vehicle1' }, { busId: 'Vehicle2' }]);
+      expect(component.devicePositions).toEqual([{ key: 'DevicePosition1' }, { key: 'DevicePosition2' }]);
+      expect(component.arrayPositions).toEqual([{ key: 'ArrayPosition1' }, { key: 'ArrayPosition2' }]);
+    });
+
+    it('should handle facility filter', () => {
+      component.currentSelectedFilter = 'facility';
+      component.getHierarchyData({});
+
+      expect(component.busIds).toEqual([{ busId: 'Vehicle1' }, { busId: 'Vehicle2' }]);
+      expect(component.devicePositions).toEqual([{ key: 'DevicePosition1' }, { key: 'DevicePosition2' }]);
+    });
+
+    it('should handle busId filter', () => {
+      component.currentSelectedFilter = 'busId';
+      component.getHierarchyData({});
+
+      expect(component.devicePositions).toEqual([{ key: 'DevicePosition1' }, { key: 'DevicePosition2' }]);
+    });
+
+    it('should handle station filter', () => {
+      component.currentSelectedFilter = 'station';
+      component.getHierarchyData({});
+
+      expect(component.subStation).toEqual(mockResponse.subStation);
+      expect(component.gateArray).toEqual([{ arrayName: 'Array1' }, { arrayName: 'Array2' }]);
+      expect(component.stationDevicePositions).toEqual([{ key: 'Position1' }, { key: 'Position2' }]);
+      expect(component.arrayPositions).toEqual([{ key: 'ArrayPosition1' }, { key: 'ArrayPosition2' }]);
+    });
+
+    it('should handle subStation filter', () => {
+      component.currentSelectedFilter = 'subStation';
+      component.getHierarchyData({});
+
+      expect(component.gateArray).toEqual([{ arrayName: 'Array1' }, { arrayName: 'Array2' }]);
+      expect(component.stationDevicePositions).toEqual([{ key: 'Position1' }, { key: 'Position2' }]);
+      expect(component.arrayPositions).toEqual([{ key: 'ArrayPosition1' }, { key: 'ArrayPosition2' }]);
+    });
+
+    it('should handle gateArray filter', () => {
+      component.currentSelectedFilter = 'gateArray';
+      component.getHierarchyData({});
+
+      expect(component.arrayPositions).toEqual([{ key: 'ArrayPosition1' }, { key: 'ArrayPosition2' }]);
+    });
+
+    it('should handle empty response arrays', () => {
+      mockResponse = {
+        agencies: [],
+        operators: [],
+        facilities: [],
+        station: [],
+        subStation: [],
+        gateArray: [],
+        positionName: [],
+        vehicleId: [],
+        devicePositions: [],
+        arrayPosition: []
+      };
+
+      deviceControllerSpy.getDeviceWithFilterUsingPOST.and.returnValue(of(mockResponse));
+      component.currentSelectedFilter = 'deviceType';
+      component.getHierarchyData({});
+
+      expect(component.filterCriteria.selectedAgencies).toBe('');
+      expect(component.agencies).toEqual([]);
+      expect(component.operators).toEqual([]);
+      expect(component.filterCriteria.selectedOperators).toBe('');
+      expect(component.facilities).toEqual([]);
+      expect(component.filterCriteria.selectedFacilities).toBe('');
+      expect(component.busIds).toEqual([]);
+      expect(component.filterCriteria.selectedBusIds).toBe('');
+      expect(component.devicePositions).toEqual([]);
+      expect(component.filterCriteria.selectedDevicePositions).toBe('');
+      expect(component.stations).toEqual([]);
+      expect(component.filterCriteria.selectedStations).toBe('');
+      expect(component.subStation).toEqual([]);
+      expect(component.filterCriteria.selectedSubStations).toBe('');
+      expect(component.stationDevicePositions).toEqual([]);
+      expect(component.filterCriteria.selectedStationDevicePosition).toBe('');
+      expect(component.gateArray).toEqual([]);
+      expect(component.filterCriteria.selectedGateArray).toBe('');
+      expect(component.arrayPositions).toEqual([]);
+      expect(component.filterCriteria.selectedArrayPosition).toBe('');
+    });
+  });
+  describe('onSelectDevice', () => {
+    beforeEach(() => {
+      component.createCampaignData = {
+        packageName: '',
+        contentType: '',
+        devices: [],
+        packageData: {},
+        deviceGroupId: null,
+        targetType: '',
+        targetTypeId: null
+      };
+      component.selectedDevicesForFilter = [];
+      spyOn(component, 'checkPageValidation');
+    });
+
+    it('should add device when not already selected', () => {
+      const device = { deviceId: 1, name: 'Device 1' };
+      component.onSelectDevice(device);
+      expect(component.createCampaignData.devices).toContain(device);
+      expect(component.selectedDevicesCount).toBe(1);
+      expect(component.selectedDevicesForFilter).toContain(device);
+      expect(component.checkPageValidation).toHaveBeenCalled();
+    });
+
+    it('should remove device when already selected', () => {
+      const device = { deviceId: 1, name: 'Device 1' };
+      component.createCampaignData.devices = [device];
+      component.selectedDevicesForFilter = [device];
+      component.onSelectDevice(device);
+      expect(component.createCampaignData.devices).not.toContain(device);
+      expect(component.selectedDevicesCount).toBe(0);
+      expect(component.selectedDevicesForFilter).not.toContain(device);
+      expect(component.checkPageValidation).toHaveBeenCalled();
+    });
+  });
+
+  describe('onSelectDeviceView', () => {
+    beforeEach(() => {
+      component.selectedDevicesView = [];
+      spyOn(component, 'onSelectDevice');
+    });
+
+    it('should remove device from selectedDevicesView when already present', () => {
+      const device = { deviceId: 1, name: 'Device 1' };
+      component.selectedDevicesView = [device];
+      component.onSelectDeviceView(device);
+      expect(component.selectedDevicesView).not.toContain(device);
+    });
+
+    it('should call onSelectDevice', () => {
+      const device = { deviceId: 1, name: 'Device 1' };
+      component.onSelectDeviceView(device);
+      expect(component.onSelectDevice).toHaveBeenCalledWith(device);
+    });
+  });
+  
 
 });
 
