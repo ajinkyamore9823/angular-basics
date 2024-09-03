@@ -10,24 +10,39 @@ import { of } from 'rxjs';
 describe('CampaignListScreenComponent', () => {
   let component: CampaignListScreenComponent;
   let fixture: ComponentFixture<CampaignListScreenComponent>;
-  let router: Router;
-  let packageVersionResourceService: jasmine.SpyObj<PackageVersionResourceService>;
+
+  const mockCampaignData = [
+    {createdOn:'2023-3-12',campaignId:1,title:'Mock Campaign',description:'desc',
+      targetType:'target',count:3, status:"CREATED",createdBy:'Abhishek Jadhav'},
+    {createdOn:'2023-4-12',campaignId:1,title:'Mock Campaign',description:null,
+      targetType:'target',count:3, status:"CREATED",createdBy:'Abhishek Jadhav'},
+    {createdOn:'2024-1-11',campaignId:1,title:'Mock Campaign',description:undefined,
+      targetType:'target',count:3, status:"CREATED",createdBy:'Abhishek Jadhav'}
+  ];
+  const mockPackageVersionResponse = {
+    content : 
+    [
+      {updatedOn:'2023-3-12',filename:'MockFile1',targetType:'target',activationTime:'2024-1-11',createdBy:'Abhishek Jadhav'},
+      {updatedOn:'2022-3-12',filename:'MockFile2',targetType:'target',activationTime:'2023-1-11',createdBy:'Abhishek Jadhav'}
+    ],
+  }
 
   beforeEach(() => {
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     const campaignRequestResourceServiceStub = () => ({
       getAllCampaignReqWithFilterUsingPOST: (arg, number, number1) => ({
-        subscribe: f => f({})
+        subscribe: callback => callback(mockCampaignData)
       })
     });
     const packageVersionResourceServiceStub = () => ({
-      getPackageVersionBySearchCriteriaUsingPOST: (arg, number, number1) => ({
-        subscribe: f => f({})
+      getPackageVersionBySearchCriteriaUsingPOST: (filterCriteria, selectedCustomerId,arg1,arg2, number, number1) => ({
+        subscribe: callback => callback(mockPackageVersionResponse)
       })
     });
     const intercomServiceStub = () => ({
       getPersist: string => ({}),
-      setSelectedModule: string => ({})
+      setSelectedModule: jasmine.createSpy('setSelectedModule'),
+      getISub:()=>({ subscribe: (callback) => callback({customerId:1})})
     });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
@@ -47,231 +62,110 @@ describe('CampaignListScreenComponent', () => {
     });
     fixture = TestBed.createComponent(CampaignListScreenComponent);
     component = fixture.componentInstance;
-    router = TestBed.inject(Router);
+    component.selectedCustomer = {customerId:1};
   });
 
-  // it('can load instance', () => {
-  //   expect(component).toBeTruthy();
-  // });
+  it('can load instance', () => {
+    expect(component).toBeTruthy();
+  });
 
-  // it(`campaignDetails has default value`, () => {
-  //   expect(component.campaignDetails).toEqual([]);
-  // });
+  it('ngOnInit',()=>{
+    component.mainContentOptions.tabs= ['Campaign'];
+    spyOn(component,'getAllCampaigns');
 
-  // it(`packageDetails has default value`, () => {
-  //   expect(component.packageDetails).toEqual([]);
-  // });
+    component.ngOnInit();
 
-  // // it(`campaignDevices has default value`, () => {
-  // //   expect(component.campaignDevices).toEqual([]);
-  // // });
+    expect(component.selectedCustomerId).toEqual(1);
+    expect(component.activeSlide).toEqual('Campaign');
+    expect(component.breadcrumb).toEqual("Configuration Tables Campaign Management > Campaign");
+    expect(component.getAllCampaigns).toHaveBeenCalled();
+  });
 
-  // it(`breadcrumb has default value`, () => {
-  //   expect(component.breadcrumb).toEqual(
-  //     `Configuration Tables Campaign Management > Packages`
-  //   );
-  // });
+  it('should call getAllCampaigns when customerId is not null',()=>{
+    component.selectedCustomer.customerId=1;
+    component.getAllCampaigns();
+  });
 
-  // it(`PAGES has default value`, () => {
-  //   expect(component.PAGES).toEqual(1);
-  // });
+  it('should handle onNewCampaignClicked',()=>{
+    const router:Router = fixture.debugElement.injector.get(Router);
+    spyOn(router,'navigateByUrl').and.callThrough();
 
-  // it(`PER_PAGE has default value`, () => {
-  //   expect(component.PER_PAGE).toEqual(10);
-  // });
+    component.onNewCampaignClicked();
+    
+    expect(router.navigateByUrl).toHaveBeenCalledWith("/screens/campaign-management/new-campaign");
+  });
 
-  // it(`CURR_PAGE has default value`, () => {
-  //   expect(component.CURR_PAGE).toEqual(1);
-  // });
+  it('should handle If Campaign part of afterTabSelected',()=>{
+    const label = "Campaign";
+    component.campaignDataSource.data = [];
+    spyOn(component,'getAllCampaigns');
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'getAllCampaigns').and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(component.getAllCampaigns).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //   });
-  // });
+    component.afterTabSelected(label)
 
-  // describe('onNewCampaignClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const routerStub: Router = fixture.debugElement.injector.get(Router);
-  //     spyOn(routerStub, 'navigateByUrl').and.callThrough();
-  //     component.onNewCampaignClicked();
-  //     expect(routerStub.navigateByUrl).toHaveBeenCalled();
-  //   });
-  // });
+    expect(component.getAllCampaigns).toHaveBeenCalled();
+    expect(component.breadcrumb).toEqual("Configuration Tables Campaign Management > Campaign");
+  });
 
-  // describe('getAllCampaigns', () => {
-  //   it('makes expected calls', () => {
-  //     const campaignRequestResourceServiceStub: CampaignRequestResourceService = fixture.debugElement.injector.get(
-  //       CampaignRequestResourceService
-  //     );
-  //     spyOn(
-  //       campaignRequestResourceServiceStub,
-  //       'getAllCampaignReqWithFilterUsingPOST'
-  //     ).and.callThrough();
-  //     component.getAllCampaigns();
-  //     expect(
-  //       campaignRequestResourceServiceStub.getAllCampaignReqWithFilterUsingPOST
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
+  it('should handle else part of afterTabSelected',()=>{
+    const label = "test";
+    component.campaignDataSource.data = [];
 
-  // describe('getAllPackages', () => {
-  //   it('makes expected calls', () => {
-  //     const packageVersionResourceServiceStub: PackageVersionResourceService = fixture.debugElement.injector.get(
-  //       PackageVersionResourceService
-  //     );
-  //     spyOn(
-  //       packageVersionResourceServiceStub,
-  //       'getPackageVersionBySearchCriteriaUsingPOST'
-  //     ).and.callThrough();
-  //     component.getAllPackages();
-  //     expect(
-  //       packageVersionResourceServiceStub.getPackageVersionBySearchCriteriaUsingPOST
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
+    component.afterTabSelected(label)
 
-  // it('should set activeSlide to "Campaign" and call getAllCampaigns', () => {
-  //   // Arrange
-  //   const label = 'Campaign';
-  //   const getAllCampaignsSpy = spyOn(component, 'getAllCampaigns');
+    expect(component.breadcrumb).toEqual("Configuration Tables Campaign Management > Campaign");
+  });
+  
+  it('should handle campaignRowClicked',()=>{
+    const event = {
+      element: {
+        data: { id: 1 }
+      }
+    };
+    component.campaignDataSource.data = [];
+    const router:Router = fixture.debugElement.injector.get(Router);
+    spyOn(router,'navigateByUrl').and.callThrough();
 
-  //   // Act
-  //   component.afterTabSelected(label);
+    component.campaignRowClicked(event);
 
-  //   // Assert
-  //   expect(component.activeSlide).toEqual('Campaign');
-  //   expect(getAllCampaignsSpy).toHaveBeenCalled();
-  //   expect(component.breadcrumb).toEqual('Configuration Tables Campaign Management > Campaign');
-  // });
+        
+    expect(router.navigateByUrl).toHaveBeenCalledWith(`/screens/campaign-management/details/${event.element.data.id}`);
+  });
 
-  // it('should set activeSlide to a different label and update breadcrumb', () => {
-  //   // Arrange
-  //   const label = 'SomeOtherLabel';
-  //   const getAllCampaignsSpy = spyOn(component, 'getAllCampaigns');
+  it('should handle getAllPackages',()=>{
+    component.PAGES=1; 
+    component.PER_PAGE=5;
+    const packageVersionResourceService:PackageVersionResourceService = fixture.debugElement.injector.get(PackageVersionResourceService);
+    spyOn(packageVersionResourceService,'getPackageVersionBySearchCriteriaUsingPOST').and.callThrough();
 
-  //   // Act
-  //   component.afterTabSelected(label);
+    component.getAllPackages();
 
-  //   // Assert
-  //   expect(component.activeSlide).toEqual('SomeOtherLabel');
-  //   expect(getAllCampaignsSpy).not.toHaveBeenCalled();
-  //   expect(component.breadcrumb).toEqual('Configuration Tables Campaign Management > Campaign');
-  // });
+    expect(packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST).toHaveBeenCalled();
+  });
 
-  // it('should navigate to campaign details page with correct URL', () => {
-  //   // Arrange
-  //   const event = {
-  //     element: {
-  //       data: { id: 123 }, // Replace with the actual data structure of your event
-  //     },
-  //   };
-  //   const navigateByUrlSpy = spyOn(router, 'navigateByUrl').and.stub();
+  it('Should handle afterPageSelected',()=>{
+    component.afterPageSelected(10);
 
-  //   // Act
-  //   component.campaignRowClicked(event);
+    expect(component.CURR_PAGE).toEqual(10);
+  });
 
-  //   // Assert
-  //   expect(navigateByUrlSpy).toHaveBeenCalledWith('/screens/campaign-management/details/123');
-  // });
+  it('update Search Model when searchTerm present',()=>{
+    component.campaignDetails = [{NAME:'Abhishek'},{NAME:'Abhijeet'}];
+    component.updateSearchModel('Abhi','campaign');
+    expect(component.filteredCampaignDataSource.length).toBe(2);
 
-  // it('should update campaignDataSource', () => {
-  //   // Arrange
-  //   const event = {
-  //     element: {
-  //       data: { id: 123 }, // Replace with the actual data structure of your event
-  //     },
-  //   };
-  //   const campaignDataSourceSpy = spyOnProperty(component.campaignDataSource, 'data', 'set').and.callThrough();
+    component.packageDetails = [{NAME:'Abhishek'},{NAME:'Abhijeet'}];
+    component.updateSearchModel('Abhi','package');
+    expect(component.filteredPackageDataSource.length).toBe(2);
+  });
 
-  //   // Act
-  //   component.campaignRowClicked(event);
+  it('update Search Model when searchTerm is absent',()=>{
+    component.campaignDetails = [{NAME:'Abhishek'},{NAME:'Abhijeet'}];
+    component.updateSearchModel('','campaign');
+    expect(component.filteredCampaignDataSource).toBe(undefined);
 
-  //   // Assert
-  //   expect(campaignDataSourceSpy).toHaveBeenCalled();
-  // });
-
-  // it('should set the current page to the selected page', () => {
-  //   // Arrange
-  //   const selectedPage = 5;
-
-  //   // Act
-  //   component.afterPageSelected(selectedPage);
-
-  //   // Assert
-  //   expect(component.CURR_PAGE).toEqual(selectedPage);
-  // });
-
-  // it('should filter campaign data when text is provided for type "campaign"', () => {
-  //   // Arrange
-  //   component.campaignDetails = [
-  //     { "NAME": "Campaign 1", /* Add other properties as needed */ },
-  //     { "NAME": "Campaign 2", /* Add other properties as needed */ },
-  //     { "NAME": "Campaign 3", /* Add other properties as needed */ },
-  //   ];
-
-  //   // Act
-  //   component.updateSearchModel('camp', 'campaign');
-
-  //   // Assert
-  //   // expect(component.filteredCampaignDataSource).toEqual([
-  //   //   { "NAME": "Campaign 1", /* Add other properties as needed */ },
-  //   //   { "NAME": "Campaign 2", /* Add other properties as needed */ },
-  //   // ]);
-  // });
-
-  // it('should filter package data when text is provided for type "package"', () => {
-  //   // Arrange
-  //   component.packageDetails = [
-  //     { "NAME": "Package 1", /* Add other properties as needed */ },
-  //     { "NAME": "Package 2", /* Add other properties as needed */ },
-  //     { "NAME": "Package 3", /* Add other properties as needed */ },
-  //   ];
-
-  //   // Act
-  //   component.updateSearchModel('pack', 'package');
-
-  //   // Assert
-  //   // expect(component.filteredPackageDataSource).toEqual([
-  //   //   { "NAME": "Package 1", /* Add other properties as needed */ },
-  //   // ]);
-  // });
-
-  // it('should set filteredCampaignDataSource to undefined when no text is provided for type "campaign"', () => {
-  //   // Arrange
-  //   component.filteredCampaignDataSource = [
-  //     { "NAME": "Campaign 1", /* Add other properties as needed */ },
-  //     { "NAME": "Campaign 2", /* Add other properties as needed */ },
-  //   ];
-
-  //   // Act
-  //   component.updateSearchModel('', 'campaign');
-
-  //   // Assert
-  //   expect(component.filteredCampaignDataSource).toBeUndefined();
-  // });
-
-  // it('should set filteredPackageDataSource to undefined when no text is provided for type "package"', () => {
-  //   // Arrange
-  //   component.filteredPackageDataSource = [
-  //     { "NAME": "Package 1", /* Add other properties as needed */ },
-  //     { "NAME": "Package 2", /* Add other properties as needed */ },
-  //   ];
-
-  //   // Act
-  //   component.updateSearchModel('', 'package');
-
-  //   // Assert
-  //   expect(component.filteredPackageDataSource).toBeUndefined();
-  // });
+    component.packageDetails = [{NAME:'Abhishek'},{NAME:'Abhijeet'}];
+    component.updateSearchModel('','package');
+    expect(component.filteredPackageDataSource).toBe(undefined);
+  });
 
 });

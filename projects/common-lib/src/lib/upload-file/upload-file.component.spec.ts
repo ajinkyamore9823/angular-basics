@@ -7,6 +7,7 @@ import { FileHandle } from "../kpit-component/custom-directives/drag-drop.direct
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { FileType } from "../../public-api";
 import { Subscription } from "rxjs";
+import { of, throwError } from 'rxjs';
 
 describe("UploadFileComponent", () => {
   let component: UploadFileComponent;
@@ -14,8 +15,12 @@ describe("UploadFileComponent", () => {
   let uploadElement: HTMLElement;
   let snackBarService: SnackBarService;
   let uploadFileService: UploadFileService;
+  let uploadFileServiceSpy: jasmine.SpyObj<UploadFileService>;
+  let snackBarServiceSpy: jasmine.SpyObj<SnackBarService>;
 
   beforeEach(() => {
+    const uploadFileServiceMock = jasmine.createSpyObj('UploadFileService', ['uploadFile']);
+    const snackBarServiceMock = jasmine.createSpyObj('SnackBarService', ['openSnackBar']);
     const uploadFileServiceStub = () => ({
       uploadFile: (value, fileToUpload) => ({ subscribe: f => f({}) })
     });
@@ -27,7 +32,7 @@ describe("UploadFileComponent", () => {
       declarations: [UploadFileComponent],
       providers: [
         { provide: UploadFileService, useFactory: uploadFileServiceStub },
-        { provide: SnackBarService, useFactory: snackBarServiceStub }
+        { provide: SnackBarService, useFactory: snackBarServiceStub },
       ]
     });
     fixture = TestBed.createComponent(UploadFileComponent);
@@ -36,6 +41,8 @@ describe("UploadFileComponent", () => {
     fixture.detectChanges();
     snackBarService = TestBed.inject(SnackBarService); // Inject the SnackBarService
     uploadFileService = TestBed.inject(UploadFileService);
+    uploadFileServiceSpy = TestBed.inject(UploadFileService) as jasmine.SpyObj<UploadFileService>;
+    snackBarServiceSpy = TestBed.inject(SnackBarService) as jasmine.SpyObj<SnackBarService>;
   });
 
   it("can load instance", () => {
@@ -183,5 +190,145 @@ describe("UploadFileComponent", () => {
       fileType: FileType.MD,
     });
   });
+  describe('onFileChange', () => {
+    it('should handle md file exceeding 2MB', () => {
+      const file = new File([''], 'test.md', { type: 'text/markdown' });
+      Object.defineProperty(file, 'size', { value: 2000001 });
+      component.fileType = FileType.MD;
+      
+      spyOn(snackBarService, 'openSnackBar');
+      spyOn(component, 'refresh');
 
+      component.onFileChange({ target: { files: [file] } }, 'browse');
+
+      expect(component.refresh).toHaveBeenCalled();
+      expect(snackBarService.openSnackBar).toHaveBeenCalledWith('Error! File size can not exceed 2 MB.', 'error');
+    });
+
+    it('should handle json file exceeding 1MB', () => {
+      const file = new File([''], 'test.json', { type: 'application/json' });
+      Object.defineProperty(file, 'size', { value: 1000001 });
+      component.fileType = FileType.JSON;
+      
+      spyOn(snackBarService, 'openSnackBar');
+      spyOn(component, 'refresh');
+
+      component.onFileChange({ target: { files: [file] } }, 'browse');
+
+      expect(component.refresh).toHaveBeenCalled();
+      expect(snackBarService.openSnackBar).toHaveBeenCalledWith('Error! File size can not exceed 1 MB.', 'error');
+    });
+
+    it('should handle pdf file exceeding 30MB', () => {
+      const file = new File([''], 'test.pdf', { type: 'application/pdf' });
+      Object.defineProperty(file, 'size', { value: 30000001 });
+      component.fileType = FileType.PDF;
+      
+      spyOn(snackBarService, 'openSnackBar');
+      spyOn(component, 'refresh');
+
+      component.onFileChange({ target: { files: [file] } }, 'browse');
+
+      expect(component.refresh).toHaveBeenCalled();
+      expect(snackBarService.openSnackBar).toHaveBeenCalledWith('Error! File size can not exceed 30 MB.', 'error');
+    });
+
+    it('should handle apk file exceeding 500MB', () => {
+      const file = new File([''], 'test.apk', { type: 'application/vnd.android.package-archive' });
+      Object.defineProperty(file, 'size', { value: 500000001 });
+      component.fileType = FileType.APK;
+      
+      spyOn(snackBarService, 'openSnackBar');
+      spyOn(component, 'refresh');
+
+      component.onFileChange({ target: { files: [file] } }, 'browse');
+
+      expect(component.refresh).toHaveBeenCalled();
+      expect(snackBarService.openSnackBar).toHaveBeenCalledWith('Error! File size can not exceed 500 MB.', 'error');
+    });
+
+    it('should handle zip file exceeding 2GB', () => {
+      const file = new File([''], 'test.zip', { type: 'application/zip' });
+      Object.defineProperty(file, 'size', { value: 2000000001 });
+      component.fileType = FileType.ZIP;
+      
+      spyOn(snackBarService, 'openSnackBar');
+      spyOn(component, 'refresh');
+
+      component.onFileChange({ target: { files: [file] } }, 'browse');
+
+      expect(component.refresh).toHaveBeenCalled();
+      expect(snackBarService.openSnackBar).toHaveBeenCalledWith('Error! File size can not exceed 2 GB.', 'error');
+    });
+  });
+
+  describe('submitFile', () => {
+    it('should handle successful file upload', () => {
+      const file = new File([''], 'test.md', { type: 'text/markdown' });
+      component.fileToUpload = file;
+      component.fileType = FileType.MD;
+      
+      spyOn(uploadFileService, 'uploadFile').and.returnValue(of({ success: true }));
+      spyOn(component.submitSuccessEvent, 'emit');
+      spyOn(component, 'refresh');
+
+      component.submitFile('http://test-url.com');
+
+      expect(uploadFileService.uploadFile).toHaveBeenCalledWith('http://test-url.com', file);
+      expect(component.submitSuccessEvent.emit).toHaveBeenCalled();
+      expect(component.refresh).toHaveBeenCalled();
+    });
+
+    it('should handle error during file upload', () => {
+      const file = new File([''], 'test.md', { type: 'text/markdown' });
+      component.fileToUpload = file;
+      component.fileType = FileType.MD;
+      
+      spyOn(uploadFileService, 'uploadFile').and.returnValue(throwError(() => new Error('Upload failed')));
+      spyOn(component.submitErrorEvent, 'emit');
+      spyOn(component, 'refresh');
+
+      component.submitFile('http://test-url.com');
+
+      expect(uploadFileService.uploadFile).toHaveBeenCalledWith('http://test-url.com', file);
+      expect(component.submitErrorEvent.emit).toHaveBeenCalled();
+      expect(component.refresh).toHaveBeenCalled();
+    });
+
+    it('should handle error value', () => {
+      spyOn(component, 'refresh');
+
+      component.submitFile('error');
+
+      expect(component.refresh).toHaveBeenCalled();
+    });
+  });
+
+  describe('ngOnDestroy', () => {
+    it('should unsubscribe and emit error if subscription is active', () => {
+      const mockSubscription = new Subscription();
+      spyOn(mockSubscription, 'unsubscribe');
+      component['subscribeObject'] = mockSubscription;
+      component.fileType = FileType.MD; // Set a valid FileType
+
+      const emitSpy = spyOn(component.submitErrorEvent, 'emit');
+
+      component.ngOnDestroy();
+
+      expect(mockSubscription.unsubscribe).toHaveBeenCalled();
+      expect(emitSpy).toHaveBeenCalledWith({ error: 'cancelled by user', fileType: FileType.MD });
+    });
+
+    it('should not emit error if subscription is already closed', () => {
+      const mockSubscription = new Subscription();
+      mockSubscription.unsubscribe(); // Close the subscription
+      component['subscribeObject'] = mockSubscription;
+
+      const emitSpy = spyOn(component.submitErrorEvent, 'emit');
+
+      component.ngOnDestroy();
+
+      expect(emitSpy).not.toHaveBeenCalled();
+    });
+  });
 });

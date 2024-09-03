@@ -14,7 +14,6 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { ConfirmationPopupComponent } from './components/confirmation-popup/confirmation-popup.component';
 import { SuccessPopupComponent } from './components/success-popup/success-popup.component';
 import { DeviceMessageComponent } from './screens/device-message/device-message.component';
-import { FleetDashboardComponent } from './screens/fleet-dashboard/fleet-dashboard.component';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
@@ -31,7 +30,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     ConfirmationPopupComponent,
     SuccessPopupComponent,
     DeviceMessageComponent,
-    FleetDashboardComponent,
   ],
   imports: [
     TranslateModule.forRoot({
