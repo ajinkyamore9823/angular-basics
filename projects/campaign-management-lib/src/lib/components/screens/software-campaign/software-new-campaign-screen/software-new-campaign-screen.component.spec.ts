@@ -3,21 +3,27 @@ import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testin
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { RouterTestingModule } from '@angular/router/testing';
 import { CampaignRequestResourceService, DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, PackageVersionResourceService, PageOfDeviceGroupFilterDTO } from 'api-lib';
+import { Router } from '@angular/router';
+import * as Atlas from 'azure-maps-control';
 
 import { SoftwareNewCampaignScreenComponent } from './software-new-campaign-screen.component';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { IntercomService } from 'projects/common-lib/src/lib/services/intercom.service';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { PageOfBusPositionDTO } from 'projects/api-lib/src';
+import { PageOfDeviceGroupSummaryDTO } from 'projects/api-lib/src';
 //import { IntercomService } from 'common-lib';
 import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-popup/create-campaign-popup.component';
-import { TOASTER_TYPES } from 'common-lib/common-lib';
+import { TOASTER_TYPES } from 'projects/common-lib/src/public-api';
 import { Subscription, of } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { PaginationComponent } from 'projects/common-lib/src/public-api';
 import { HttpResponse } from '@angular/common/http';
+import { PackageVersionNewResponseDTO, PageOfPackageVersionNewResponseDTO } from 'projects/api-lib/src';
 import { PageOfDeviceFilterDTO} from 'api-lib';
 import { DeviceFilterDTO } from 'api-lib';
+import { source } from 'azure-maps-control';
 
 let deviceGroupControllerService: DeviceGroupControllerService;
 let translateService: TranslateService;
@@ -29,10 +35,23 @@ describe('SoftwareNewCampaignScreenComponent', () => {
   let matDialog: MatDialog;
   let matDialogRef: MatDialogRef<CreateCampaignPopupComponent>;
   let mockPackageVersionResourceService: any; 
+  // let deviceControllerServiceSpy: jasmine.SpyObj<DeviceControllerService>;
   let drawingManagerMock: any;
   let deviceGroupControllerService: jasmine.SpyObj<DeviceGroupControllerService>;
+  let translateServiceSpy: jasmine.SpyObj<TranslateService>;
+  let intercomServiceSpy: jasmine.SpyObj<IntercomService>;
+  let packageVersionResourceServiceSpy: jasmine.SpyObj<PackageVersionResourceService>;
+  let mockAtlas: any;
+  let deviceControllerSpy: jasmine.SpyObj<DeviceControllerService>;
+  let intercomSpy: jasmine.SpyObj<IntercomService>;
+  let mockTranslateService: any;
 
   beforeEach(() => {
+    const deviceControllerSpyObj = jasmine.createSpyObj('DeviceControllerService', ['getDeviceDetailsBySearchUsingPOST']);
+    // const intercomSpyObj = jasmine.createSpyObj('IntercomService', ['getPersist','showToaster']);
+    translateServiceSpy = jasmine.createSpyObj('TranslateService', ['instant']);
+    intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['showToaster','getPersist'],);
+    packageVersionResourceServiceSpy = jasmine.createSpyObj('PackageVersionResourceService', ['getPackageVersionBySearchCriteriaUsingPOST']);
     const deviceGroupControllerSpy = jasmine.createSpyObj('DeviceGroupControllerService', ['getDeviceGroupSummaryUsingGET']);
     drawingManagerMock = {
       setOptions: jasmine.createSpy('setOptions'),
@@ -41,12 +60,16 @@ describe('SoftwareNewCampaignScreenComponent', () => {
       })
     };
 
+    mockTranslateService = {
+      instant: jasmine.createSpy('instant').and.callFake((key) => key)
+    };
+
     const dialogDataStub = () => ({});
     const intercomServiceStub = () => ({
       // getISub: string => ({ subscribe: f => f({}) }),
       getISub: () => of({ customerId: 'test-customer-id' })
     });
-    const intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['getPersist']);
+    // const intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['getPersist']);
     intercomServiceSpy.getPersist.and.returnValue({ customerId: 'test-customer-id' });
 
     TestBed.configureTestingModule({
@@ -56,9 +79,18 @@ describe('SoftwareNewCampaignScreenComponent', () => {
       providers: [{ provide: MAT_DIALOG_DATA, useFactory: dialogDataStub },CampaignRequestResourceService,
         { provide: IntercomService, useFactory: intercomServiceStub },{ provide: DeviceGroupControllerService, useValue: deviceGroupControllerSpy }
 ,        DeviceGroupControllerService, PackageVersionResourceService, DeviceTypeControllerService , DeviceControllerService,TranslateService]
+
     });
     fixture = TestBed.createComponent(SoftwareNewCampaignScreenComponent);
     component = fixture.componentInstance;
+    
+    (window as any).Atlas = mockAtlas;
+    component.child = {
+      selectTab: (arg)=>{}
+    };
+    component.forCampBtnValue = {
+      changeSftCampBtn: ()=>{}
+    };
     component.selectedCustomerSubscription = new Subscription();
     component.elDeviceType = { resetLabel: jasmine.createSpy('resetLabel') };
     component.elConnectionState = { resetLabel: jasmine.createSpy('resetLabel') };
@@ -70,11 +102,7 @@ describe('SoftwareNewCampaignScreenComponent', () => {
     component.drawingManager = drawingManagerMock; // Inject the mock drawingManager
     translateService = TestBed.inject(TranslateService);
     intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
-    // component.createCampaignData = { devices: [] };
-    component.selectedDevicesView = [];
-    // spyOn(component, 'checkPageValidation');
-    // spyOn(component, 'loadMap');
-    // spyOn(console, 'log');
+    
 
   });
 
@@ -1627,8 +1655,517 @@ describe('SoftwareNewCampaignScreenComponent', () => {
       expect(component.onSelectDevice).toHaveBeenCalledWith(device);
     });
   });
+  describe('resetFilter', () => {
+    beforeEach(() => {
+      component.elDeviceType = { resetLabel: jasmine.createSpy('resetLabel') };
+      component.elConnectionState = { resetLabel: jasmine.createSpy('resetLabel') };
+      component.elFaultSelection = { resetLabel: jasmine.createSpy('resetLabel') };
+      component.elOperationalState = { resetLabel: jasmine.createSpy('resetLabel') };
+    });
+
+    it('should reset all filter criteria and related properties', () => {
+      component.resetFilter();
+
+      expect(component.filterCriteria).toEqual({
+        deviceTypeId: "",
+        selectedConnectionStatus: "",
+        selectedFaultsStatus: "",
+        selectedOperationalStatus: "",
+        location: {},
+        selectedBusIds: "",
+        selectedAgencies: "",
+        selectedFacilities: "",
+        selectedDevicePositions: "",
+        selectedOperators: "",
+        selectedStations: "",
+        selectedSubStations: "",
+        selectedStationDevicePosition: "",
+        selectedGateArray: "",
+        selectedArrayPosition: ""
+      });
+
+      expect(component.devices).toEqual([]);
+      expect(component.devicesForFilter).toEqual([]);
+      expect(component.selectedDevicesView).toEqual([]);
+      expect(component.createCampaignData.devices).toEqual([]);
+      expect(component.selectedDeviceType).toBeUndefined();
+      expect(component.selectedConnectionStatus).toBeUndefined();
+      expect(component.selectedFaultsStatus).toBeUndefined();
+      expect(component.selectedOperationalStatus).toBeUndefined();
+      expect(component.filterCriteria.location).toEqual({});
+      expect(component.faultSelectionType).toBeUndefined();
+      expect(component.selectedAgency).toBeUndefined();
+      expect(component.selectedBusId).toBeUndefined();
+      expect(component.selectedFacility).toBeUndefined();
+      expect(component.selectedOperator).toBeUndefined();
+      expect(component.agencies).toEqual([]);
+      expect(component.facilities).toEqual([]);
+      expect(component.operators).toEqual([]);
+      expect(component.busIds).toEqual([]);
+      expect(component.busPositions).toEqual([]);
+      expect(component.devicePositions).toEqual([]);
+      expect(component.filterCriteria.selectedStations).toBe("");
+      expect(component.stations).toEqual([]);
+      expect(component.selectedStation).toBeUndefined();
+      expect(component.filterCriteria.selectedSubStations).toBe("");
+      expect(component.subStation).toEqual([]);
+      expect(component.selectedSubStation).toBeUndefined();
+      expect(component.filterCriteria.selectedStationDevicePosition).toBe("");
+      expect(component.stationDevicePositions).toEqual([]);
+      expect(component.selectedStationDevicePosition).toBeUndefined();
+      expect(component.filterCriteria.selectedGateArray).toBe("");
+      expect(component.gateArray).toEqual([]);
+      expect(component.selectedGateArray).toBeUndefined();
+      expect(component.arrayPositions).toEqual([]);
+      expect(component.selectedArrayPosition).toBeUndefined();
+
+      expect(component.elDeviceType.resetLabel).toHaveBeenCalled();
+      expect(component.elConnectionState.resetLabel).toHaveBeenCalled();
+      expect(component.elFaultSelection.resetLabel).toHaveBeenCalled();
+      expect(component.elOperationalState.resetLabel).toHaveBeenCalled();
+    });
+  });
+
+  describe('onFilter', () => {
+    let mockDrawingManager: any;
+
+    beforeEach(() => {
+      mockDrawingManager = {
+        getSource: jasmine.createSpy('getSource').and.returnValue({
+          toJson: jasmine.createSpy('toJson').and.returnValue({
+            features: [{
+              geometry: { coordinates: [10, 20] },
+              properties: { radius: 100 }
+            }]
+          })
+        })
+      };
+      component.drawingManager = mockDrawingManager;
+      spyOn(component, 'searchDevices');
+    });
+
+    it('should update filterCriteria.location and call searchDevices when features are present', () => {
+      component.onFilter();
+
+      expect(component.filterCriteria.location['lat']).toBe(20);
+      expect(component.filterCriteria.location['long']).toBe(10);
+      expect(component.filterCriteria.location['radius']).toBe(100);
+      expect(component.searchDevices).toHaveBeenCalled();
+    });
+
+    it('should not update filterCriteria.location or call searchDevices when no features are present', () => {
+      mockDrawingManager.getSource().toJson.and.returnValue({ features: [] });
+      component.onFilter();
+
+      expect(component.filterCriteria.location['lat']).toBeUndefined();
+      expect(component.filterCriteria.location['long']).toBeUndefined();
+      expect(component.filterCriteria.location['radius']).toBeUndefined();
+      expect(component.searchDevices).not.toHaveBeenCalled();
+    });
+  });
+  describe('locationQueryGen function', () => {
+    it('should return a query object with all location properties', () => {
+      const loc = { long: 123.45, lat: 67.89, radius: 10 };
+      const expectedQuery = '{"location":{"long":123.45,"lat":67.89,"radius":10}}';
+      expect(component.locationQueryGen(loc)).toBe(expectedQuery);
+    });
   
+    it('should return a query object with only long property', () => {
+      const loc = { long: 123.45 };
+      const expectedQuery = '{"location":{"long":123.45}}';
+      expect(component.locationQueryGen(loc)).toBe(expectedQuery);
+    });
+  
+    it('should return a query object with only lat property', () => {
+      const loc = { lat: 67.89 };
+      const expectedQuery = '{"location":{"lat":67.89}}';
+      expect(component.locationQueryGen(loc)).toBe(expectedQuery);
+    });
+  
+    it('should return a query object with only radius property', () => {
+      const loc = { radius: 10 };
+      const expectedQuery = '{"location":{"radius":10}}';
+      expect(component.locationQueryGen(loc)).toBe(expectedQuery);
+    });
+  
+    it('should return a query object with multiple properties (lat and long)', () => {
+      const loc = { long: 123.45, lat: 67.89 };
+      const expectedQuery = '{"location":{"long":123.45,"lat":67.89}}';
+      expect(component.locationQueryGen(loc)).toBe(expectedQuery);
+    });
+  
+    it('should return a query object with multiple properties (lat and radius)', () => {
+      const loc = { lat: 67.89, radius: 10 };
+      const expectedQuery = '{"location":{"lat":67.89,"radius":10}}';
+      expect(component.locationQueryGen(loc)).toBe(expectedQuery);
+    });
+  
+    it('should return a query object with multiple properties (long and radius)', () => {
+      const loc = { long: 123.45, radius: 10 };
+      const expectedQuery = '{"location":{"long":123.45,"radius":10}}';
+      expect(component.locationQueryGen(loc)).toBe(expectedQuery);
+    });
+  
+    it('should return an empty query object when no location properties are provided', () => {
+      const loc = {};
+      const expectedQuery = '{"location":{}}';
+      expect(component.locationQueryGen(loc)).toBe(expectedQuery);
+    });
+  }); 
+  it('should return true if the object exists in the array', () => {
+    const arr = [{ id: 1, name: 'John' }, { id: 2, name: 'Jane' }];
+    expect(component.objectExists('id', 1, arr)).toBe(true);
+  });
+  describe('afterSelectingDevice', () => {
+    it('should handle device selection', () => {
+      const event = { device: 'Device1' };
+      spyOn(component, 'checkPageValidation');
+      spyOn(component, 'resetFilter');
+
+      component.afterSelectingDevice(event);
+
+      expect(component.selectedDevice).toBe('Device1');
+      expect(component.selectedDeviceOption).toBe('Device1');
+      expect(component.createCampaignData.deviceGroupId).toBeNull();
+      expect(component.devices).toEqual([]);
+      expect(component.createCampaignData.devices).toEqual([]);
+      expect(component.showMtCheckbox).toBeTruthy();
+      expect(component.checkPageValidation).toHaveBeenCalled();
+      expect(component.devicesFound).toBe(0);
+      expect(component.resetFilter).toHaveBeenCalled();
+    });
+
+    it('should handle device group selection', () => {
+      const event = { device: 'COMMON.DEVICE_GROUPS' };
+      spyOn(component, 'checkPageValidation');
+      spyOn(component, 'getDeviceGroups');
+      spyOn(component, 'resetFilter');
+
+      component.afterSelectingDevice(event);
+
+      expect(component.selectedDeviceOption).toBe('COMMON.DEVICE_GROUPS');
+      expect(component.devices).toEqual([]);
+      expect(component.createCampaignData.devices).toEqual([]);
+      expect(component.showMtCheckbox).toBeFalsy();
+      expect(component.getDeviceGroups).toHaveBeenCalled();
+      expect(component.checkPageValidation).toHaveBeenCalled();
+      expect(component.devicesFound).toBe(0);
+      expect(component.resetFilter).toHaveBeenCalled();
+    });
+  });
+
+  describe('selectedViewOptions', () => {
+    beforeEach(() => {
+      component.devices = [
+        [{ id: 1, isChecked: false }, { id: 2, isChecked: true }],
+        [{ id: 3, isChecked: false }, { id: 4, isChecked: true }]
+      ];
+      component.devicesForFilter = [
+        { id: 1, isChecked: false },
+        { id: 2, isChecked: true },
+        { id: 3, isChecked: false },
+        { id: 4, isChecked: true }
+      ];
+      component.CURR_PAGE = 1;
+      spyOn(component, 'onSelectDevice');
+    });
+
+    it('should select all shown devices on the current page', () => {
+      const option = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE' };
+      component.selectedViewOptions(null, option);
+
+      expect(component.devices[0][0].isChecked).toBe(true);
+      expect(component.devices[0][1].isChecked).toBe(true);
+      expect(component.onSelectDevice).toHaveBeenCalledWith(component.devices[0][0]);
+      expect(component.onSelectDevice).not.toHaveBeenCalledWith(component.devices[0][1]);
+    });
+
+    it('should select all devices', () => {
+      const option = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_DEVICES' };
+      component.selectedViewOptions(null, option);
+
+      component.devicesForFilter.forEach(device => {
+        expect(device.isChecked).toBe(true);
+      });
+      expect(component.onSelectDevice).toHaveBeenCalledTimes(2);
+    });
+
+    it('should clear selection on the current page', () => {
+      const option = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION' };
+      component.selectedViewOptions(null, option);
+
+      expect(component.devices[0][0].isChecked).toBe(false);
+      expect(component.devices[0][1].isChecked).toBe(false);
+      expect(component.onSelectDevice).toHaveBeenCalledWith(component.devices[0][1]);
+      expect(component.onSelectDevice).not.toHaveBeenCalledWith(component.devices[0][0]);
+    });
+
+    it('should clear all selections', () => {
+      const option = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION' };
+      component.selectedViewOptions(null, option);
+
+      component.devicesForFilter.forEach(device => {
+        expect(device.isChecked).toBe(false);
+      });
+      expect(component.onSelectDevice).toHaveBeenCalledTimes(2);
+    });
+
+    it('should set showMenu to false', () => {
+      const option = { key: 'SOME_OTHER_OPTION' };
+      component.showMenu = true;
+      component.selectedViewOptions(null, option);
+
+      expect(component.showMenu).toBe(false);
+    });
+  });
+
+  describe('getBusPositions', () => {
+    beforeEach(() => {
+      component.busIds = [
+        { busId: 1, devicePositions: ['front', 'back'] },
+        { busId: 2, devicePositions: ['middle'] },
+        { busId: 3, devicePositions: ['front', 'middle'] }
+      ];
+    });
+
+    it('should update devicePositions when valid busIds are provided', () => {
+      component.getBusPositions([1, 3]);
+
+      expect(component.isDevicePosition).toBeFalsy();
+      expect(component.devicePositions).toEqual([
+        { key: 'front' },
+        { key: 'back' },
+        { key: 'middle' }
+      ]);
+    });
+
+    it('should reset devicePositions when empty busIds are provided', () => {
+      component.getBusPositions([]);
+
+      expect(component.isDevicePosition).toBeTruthy();
+      expect(component.devicePositions).toEqual([]);
+    });
+
+    it('should call searchDevices when refreshList is false', () => {
+      spyOn(component, 'searchDevices');
+
+      component.getBusPositions([1], false);
+
+      expect(component.searchDevices).toHaveBeenCalled();
+    });
+
+    it('should not call searchDevices when refreshList is true', () => {
+      spyOn(component, 'searchDevices');
+
+      component.getBusPositions([1], true);
+
+      expect(component.searchDevices).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('onSelectItem', () => {
+    it('should handle device group selection', () => {
+      const mockItem = { deviceGroupId: 'group1' };
+      component.selectedDevice = 'COMMON.DEVICE_GROUPS';
+      spyOn(component, 'getDeviceByGroupId');
+
+      component.onSelectItem(mockItem);
+
+      expect(component.selectedDeviceGroup).toBe(mockItem);
+      expect(component.createCampaignData.devices).toEqual([]);
+      expect(component.getDeviceByGroupId).toHaveBeenCalledWith('group1');
+      expect(component.createCampaignData.deviceGroupId).toBe('group1');
+    });
+
+    it('should handle non-device group selection', () => {
+      const mockItem = { deviceGroupId: 'group1' };
+      component.selectedDevice = 'SomeOtherDevice';
+
+      component.onSelectItem(mockItem);
+
+      expect(component.selectedDeviceGroup).toBe(mockItem);
+      expect(component.createCampaignData.devices).toEqual([]);
+      expect(component.createCampaignData.deviceGroupId).toBe(null);
+    });
+  });
+
+  describe('getDevicessByGeofence', () => {
+    it('should process devices and call addMarker when devices are available', () => {
+      spyOn(component, 'onClear');
+      spyOn(component, 'removeMapLayers');
+      spyOn(component, 'addMarker');
+      component.devicesForFilter = [{ id: 1 }, { id: 2 }];
+
+      component.getDevicessByGeofence();
+
+      expect(component.onClear).toHaveBeenCalled();
+      expect(component.removeMapLayers).toHaveBeenCalled();
+      expect(component.rows).toEqual(component.devicesForFilter);
+      expect(component.addMarker).toHaveBeenCalled();
+    });
+
+    it('should handle case when no devices are available', () => {
+      spyOn(component, 'onClear');
+      spyOn(component, 'removeMapLayers');
+      spyOn(component, 'addMarker');
+      component.devicesForFilter = [];
+
+      component.getDevicessByGeofence();
+
+      expect(component.onClear).toHaveBeenCalled();
+      expect(component.removeMapLayers).toHaveBeenCalled();
+      expect(component.rows).toEqual([]);
+      expect(component.addMarker).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('onClear', () => {
+    it('should clear the drawing manager', () => {
+      component.drawingManager = {
+        setOptions: jasmine.createSpy('setOptions'),
+        getSource: jasmine.createSpy('getSource').and.returnValue({
+          clear: jasmine.createSpy('clear')
+        })
+      } as any;
+
+      component.onClear();
+
+      expect(component.drawingManager.setOptions).toHaveBeenCalledWith({ mode: 'idle' });
+      expect(component.drawingManager.getSource().clear).toHaveBeenCalled();
+    });
+  });
+  describe('calculateBounds', () => {
+    it('should correctly calculate bounds for given device locations', () => {
+      // Arrange
+      component.rows = [
+        { latitude: 10, longitude: 20 },
+        { latitude: 15, longitude: 25 },
+        { latitude: 5, longitude: 15 },
+        { latitude: 12, longitude: 22 },
+        { latitude: null, longitude: null }, // This should be filtered out
+      ];
+
+      // Act
+      const result = component.calculateBounds();
+
+      // Assert
+      expect(result).toEqual([15, 5, 25, 15]);
+    });
+
+    it('should handle a single device location', () => {
+      // Arrange
+      component.rows = [
+        { latitude: 10, longitude: 20 },
+      ];
+
+      // Act
+      const result = component.calculateBounds();
+
+      // Assert
+      expect(result).toEqual([20, 10, 20, 10]);
+    });
+
+    it('should handle no valid device locations', () => {
+      // Arrange
+      component.rows = [
+        { latitude: null, longitude: null },
+        { latitude: null, longitude: null },
+      ];
+
+      // Act & Assert
+      expect(() => component.calculateBounds()).toThrow();
+    });
+
+    it('should handle negative coordinates', () => {
+      // Arrange
+      component.rows = [
+        { latitude: -10, longitude: -20 },
+        { latitude: -15, longitude: -25 },
+        { latitude: -5, longitude: -15 },
+      ];
+
+      // Act
+      const result = component.calculateBounds();
+
+      // Assert
+      expect(result).toEqual([-25, -15, -15, -5]);
+    });
+
+    it('should throw an error for empty rows array', () => {
+      // Arrange
+      component.rows = [];
+
+      // Act & Assert
+      expect(() => component.calculateBounds()).toThrow();
+    });
+  });
+  describe('getDeviceTypes', () => {
+    it('should fetch device types when selectedCustomerId is available', fakeAsync(() => {
+      const mockIntercom = { getISub: () => of({ customerId: '123' }) };
+      const mockDeviceTypeController = {
+        getDeviceTypesUsingGET: jasmine.createSpy().and.returnValue(of({ content: [{ id: '1', name: 'Type1' }] }))
+      };
+      component['intercom'] = mockIntercom as any;
+      component['deviceTypeControllerService'] = mockDeviceTypeController as any;
+
+      component.getDeviceTypes();
+      tick();
+
+      expect(mockDeviceTypeController.getDeviceTypesUsingGET).toHaveBeenCalledWith('123', 1, 100);
+      expect(component.deviceTypes).toEqual([{ id: '1', name: 'Type1' }]);
+    }));
+  });
+
+  describe('getDeviceGroups', () => {
+    it('should fetch device groups', fakeAsync(() => {
+      const mockIntercom = { getPersist: () => ({ customerId: '123' }) };
+      const mockDeviceGroupController = {
+        getDevicesWithFilterUsingPOST: jasmine.createSpy().and.returnValue(of({ content: [{ id: '1', name: 'Group1' }] }))
+      };
+      component['intercom'] = mockIntercom as any;
+      component['deviceGroupControllerService'] = mockDeviceGroupController as any;
+      localStorage.setItem('selectedPackageVersionId', JSON.stringify({ data: { targetType: 'Type1' } }));
+
+      component.getDeviceGroups();
+      tick();
+
+      expect(mockDeviceGroupController.getDevicesWithFilterUsingPOST).toHaveBeenCalled();
+      expect(component.deviceGroups).toEqual([{ id: '1', name: 'Group1' }]);
+      expect(component.listOptions.list).toEqual([{ id: '1', name: 'Group1' }]);
+    }));
+  });
+
+  describe('selectedTab', () => {
+    it('should set activeTab and update PAGES and CURR_PAGE', () => {
+      // Mock the necessary properties and methods
+      component.DEVICES = 'Devices';
+      component.CAMPAIGN = 'Campaign';
+      component.devices = [[]];
+      component.packageDataSource = { data: [{}] } as any;
+      
+      // Mock the getDeviceGroups method to avoid the customerId error
+      spyOn(component, 'getDeviceGroups').and.callFake(() => {
+        // Simulate the behavior without actually calling the method
+        component.deviceGroups = [{ id: '1', name: 'Group1' }];
+        component.listOptions.list = component.deviceGroups;
+      });
+
+      // Mock checkPageValidation to avoid any potential errors
+      spyOn(component, 'checkPageValidation');
+
+      // Test DEVICES tab
+      component.selectedTab(component.DEVICES);
+      expect(component.activeTab).toBe(component.DEVICES);
+      expect(component.PAGES).toBe(1);
+      expect(component.CURR_PAGE).toBe(1);
+      expect(component.getDeviceGroups).toHaveBeenCalled();
+
+      // Test CAMPAIGN tab
+      component.selectedTab(component.CAMPAIGN);
+      expect(component.activeTab).toBe(component.CAMPAIGN);
+      expect(component.CURR_PAGE).toBe(1);
+      expect(component.PAGES).toBe(1);
+    });
+  });
 
 });
-
-
