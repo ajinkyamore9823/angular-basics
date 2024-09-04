@@ -50,8 +50,12 @@ describe('ConfirmationPopupComponent', () => {
       expect(component.cardTitle).toBe('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.NEW_DEVICE_GROUP');
     });
 
-    // Expect btnText and cardTitle to have the correct values
-    expect(component.btnText).toBe('COMMON.YES');
-    expect(component.cardTitle).toBe('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.EDIT_DEVICE_GROUP');
+    it('should set btnText and cardTitle correctly when data.create is false', () => {
+      component.data = { create: false };
+      component.ngOnInit();
+      expect(component.btnText).toBe('COMMON.YES');
+      expect(component.cardTitle).toBe('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.EDIT_DEVICE_GROUP');
+    });
+
   });
 });
