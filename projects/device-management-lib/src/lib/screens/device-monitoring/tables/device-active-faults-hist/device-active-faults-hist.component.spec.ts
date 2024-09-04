@@ -11,26 +11,26 @@ describe('DeviceActiveFaultsHistComponent', () => {
   let component: DeviceActiveFaultsHistComponent;
   let fixture: ComponentFixture<DeviceActiveFaultsHistComponent>;
 
-  beforeEach(() => {
-    const errorHandlingServiceStub = () => ({});
-    const intercomServiceStub = () => ({ getPersist: string => ({}) });
-    const faultControllerServiceStub = () => ({
-      getAllFaultsUsingGET: deviceId => ({ subscribe: f => f({}) })
-    });
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       imports: [MatDialogModule, HttpClientModule],
       declarations: [DeviceActiveFaultsHistComponent],
       providers: [
         DtcMasterControllerService,
-        { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
-        { provide: IntercomService, useFactory: intercomServiceStub },
-        {
-          provide: FaultControllerService,
-          useFactory: faultControllerServiceStub
+        { provide: ErrorHandlingService, useFactory: () => ({}) },
+        { provide: IntercomService, useFactory: () => ({ getPersist: string => ({}) }) },
+        { 
+          provide: FaultControllerService, 
+          useFactory: () => ({
+            getAllFaultsUsingGET: deviceId => ({ subscribe: f => f({}) })
+          })
         }
       ]
-    });
+    }).compileComponents(); // This is crucial for async setup
+  });
+
+  beforeEach(() => {
     fixture = TestBed.createComponent(DeviceActiveFaultsHistComponent);
     component = fixture.componentInstance;
   });

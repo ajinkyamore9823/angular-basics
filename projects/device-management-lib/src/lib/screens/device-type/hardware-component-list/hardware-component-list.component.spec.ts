@@ -1,178 +1,94 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
-import {
-  HttpClientTestingModule,
-  HttpTestingController
-} from '@angular/common/http/testing';
-import { MatDialog } from '@angular/material/dialog';
-import { Router } from '@angular/router';
-import { DeviceControllerService } from 'api-lib';
-import { DeviceTypeControllerService } from 'api-lib';
-import { ReferenceDataFilesControllerService } from 'api-lib';
-import { FileParserService } from 'common-lib';
-import { IntercomService } from 'common-lib';
-import { HardwareComponentListComponent } from './hardware-component-list.component';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
+import { FileParserService, PopupComponent, IntercomService, TOASTER_TYPES, } from "common-lib";
+import { HardwareComponentListComponent } from "./hardware-component-list.component";
+import { ContentDataMappingResourceService, DeviceControllerService, DeviceTypeControllerService, PackageVersionResourceService, ReferenceDataFilesControllerService, } from "api-lib";
+import { MatDialog } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { RouterTestingModule } from "@angular/router/testing";
+import { BrowserModule } from "@angular/platform-browser";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { Router } from "@angular/router";
+import { unary } from "@angular/compiler/src/output/output_ast";
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
-xdescribe('HardwareComponentListComponent', () => {
+
+//class mockintercomservice{
+//getPersist(key:string){
+
+//  return mockselecteddevice;
+
+// }
+
+// setSelectedModule(value:string){
+
+//}
+//}
+
+const mockselecteddevice = {
+  deviceTypeId: 123,
+};
+
+describe("HardwareComponentListComponent", () => {
   let component: HardwareComponentListComponent;
   let fixture: ComponentFixture<HardwareComponentListComponent>;
+  let intecomspy: jasmine.SpyObj<IntercomService>;
+  let routerspy: jasmine.SpyObj<Router>;
+  // let intercomService: IntercomService;
+
+  const mock = {
+    customerid: 123,
+  };
+
+  localStorage.setItem("selectedCustomer", JSON.stringify(mock));
+  //localStorage.setItem('selectedDevice', JSON.stringify(mockselecteddevice));
+
+  beforeEach(async () => {
+    routerspy = jasmine.createSpyObj("Router", ["navigate", "navigateByUrl"]);
+    intecomspy = jasmine.createSpyObj("IntercomService", [
+      "getPersist",
+      "setSelectedModule",
+    ]);
+
+    await TestBed.configureTestingModule({
+      declarations: [HardwareComponentListComponent],
+      imports: [RouterTestingModule, BrowserModule, HttpClientTestingModule, TranslateModule.forRoot()],
+      providers: [TranslateService,
+        DeviceTypeControllerService,
+        ContentDataMappingResourceService,
+        PackageVersionResourceService,
+        DeviceControllerService,
+        ReferenceDataFilesControllerService,
+        { provide: Router, useValue: routerspy },
+        { provide: IntercomService, useValue: intecomspy },
+        { provide: MatDialog, useValue: {} },
+        { provide: MatSnackBar, useValue: {} },
+      ],
+    }).compileComponents();
+  });
 
   beforeEach(() => {
-    const matDialogStub = () => ({
-      open: (popupComponent, object) => ({
-        disableClose: {},
-        close: () => ({}),
-        afterClosed: () => ({ subscribe: f => f({}) })
-      })
-    });
-    const routerStub = () => ({
-      navigateByUrl: string => ({}),
-      navigate: array => ({})
-    });
-    const deviceControllerServiceStub = () => ({
-      createFilelUpldRequestUsingPOST: arg => ({ subscribe: f => f({}) })
-    });
-    const deviceTypeControllerServiceStub = () => ({});
-    const referenceDataFilesControllerServiceStub = () => ({
-      uploadReferenceDataFileUsingPOST: arg => ({ subscribe: f => f({}) }),
-      dumpReferenceDataFileIntoDatabaseUsingPOST: arg => ({
-        subscribe: f => f({})
-      })
-    });
-    const fileParserServiceStub = () => ({
-      parseFileData: (fileList, arg) => ({ subscribe: f => f({}) })
-    });
-    const intercomServiceStub = () => ({
-      getPersist: string => ({}),
-      setSelectedModule: string => ({}),
-      showToaster: (string, string1, eRROR) => ({})
-    });
-    TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      schemas: [NO_ERRORS_SCHEMA],
-      declarations: [HardwareComponentListComponent],
-      providers: [
-        { provide: MatDialog, useFactory: matDialogStub },
-        { provide: Router, useFactory: routerStub },
-        {
-          provide: DeviceControllerService,
-          useFactory: deviceControllerServiceStub
-        },
-        {
-          provide: DeviceTypeControllerService,
-          useFactory: deviceTypeControllerServiceStub
-        },
-        {
-          provide: ReferenceDataFilesControllerService,
-          useFactory: referenceDataFilesControllerServiceStub
-        },
-        { provide: FileParserService, useFactory: fileParserServiceStub },
-        { provide: IntercomService, useFactory: intercomServiceStub }
-      ]
-    });
     fixture = TestBed.createComponent(HardwareComponentListComponent);
     component = fixture.componentInstance;
+    //intercomService=TestBed.inject(IntercomService)
+    //spyOn(intercomService, 'getPersist').and.returnValue(mockselecteddevice)
+    intecomspy.getPersist.and.returnValue(mockselecteddevice);
+    routerspy = TestBed.inject(Router) as jasmine.SpyObj<Router>;
+    //intecomspy.setSelectedModule('device-mgmt')
+    // component.selectedDevice= inter.getPersist('selectedDevice' )
+    //spyOn(inter, 'getPersist').and.returnValue(mockselecteddevice);
+    fixture.detectChanges();
   });
 
-  afterEach(() => {
-    fixture.destroy();
-  });
-
-  it('can load instance', () => {
+  it("should create", () => {
     expect(component).toBeTruthy();
   });
 
-  // it(`loading has default value`, () => {
-  //   expect(component.loading).toEqual(false);
-  // });
+  it("should check cancleClicked naviagte to /screens/device-mgmt/device-type", () => {
+    component.cancleClicked();
+    fixture.detectChanges();
 
-  // it(`displayedColumns has default value`, () => {
-  //   expect(component.displayedColumns).toEqual([
-  //     `logicalComponentId`,
-  //     `Description`,
-  //     `deviceType`
-  //   ]);
-  //});
-
-  // it(`isUploading has default value`, () => {
-  //   expect(component.isUploading).toEqual(false);
-  // });
-
-  // it(`referenceDataFileType has default value`, () => {
-  //   expect(component.referenceDataFileType).toEqual(`device-logical-component`);
-  // });
-
-  // describe('cancleClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const routerStub: Router = fixture.debugElement.injector.get(Router);
-  //     spyOn(routerStub, 'navigateByUrl').and.callThrough();
-  //     component.cancleClicked();
-  //     expect(routerStub.navigateByUrl).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('createNewGroup', () => {
-  //   it('makes expected calls', () => {
-  //     spyOn(component, 'onUploadClicked').and.callThrough();
-  //     component.createNewGroup();
-  //     expect(component.onUploadClicked).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const routerStub: Router = fixture.debugElement.injector.get(Router);
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(routerStub, 'navigate').and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(routerStub.navigate).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('onUploadClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogStub: MatDialog = fixture.debugElement.injector.get(
-  //       MatDialog
-  //     );
-  //     const fileParserServiceStub: FileParserService = fixture.debugElement.injector.get(
-  //       FileParserService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'checkProps').and.callThrough();
-  //     spyOn(component, 'process').and.callThrough();
-  //     spyOn(matDialogStub, 'open').and.callThrough();
-  //     spyOn(fileParserServiceStub, 'parseFileData').and.callThrough();
-  //     spyOn(intercomServiceStub, 'showToaster').and.callThrough();
-  //     component.onUploadClicked();
-  //     expect(component.checkProps).toHaveBeenCalled();
-  //     expect(component.process).toHaveBeenCalled();
-  //     expect(matDialogStub.open).toHaveBeenCalled();
-  //     expect(fileParserServiceStub.parseFileData).toHaveBeenCalled();
-  //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
-  //   });
-  // });
-
-  it('should initialize properties with correct values', () => {
-    expect(component.isUploading).toBeFalsy(); // or expect(component.isUploading).toBeFalsy();
-    expect(component.type).toBe('');
-    expect(component.csvData).toBeUndefined(); // or expect(component.csvData).toBe(null);
-    expect(component.deviceType).toBe('');
-    expect(component.logicalComponent).toBeUndefined(); // or expect(component.logicalComponent).toBe(null);
-    expect(component.description).toBe('');
-    expect(component.referenceDataFileType).toBe('device-logical-component');
+    expect(routerspy.navigateByUrl).toHaveBeenCalledWith(
+      "/screens/device-mgmt/device-type"
+    );
   });
-
-  // it('should convert snake_case to camelCase', () => {
-  //   const result = component.snakeToCamel('my_snake_case_string');
-  //   expect(result).toBe('mySnakeCaseString');
-  // });
-
 });

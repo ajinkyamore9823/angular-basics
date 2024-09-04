@@ -43,7 +43,7 @@ export class NodePopupComponent implements OnInit, OnChanges {
   constructor(public dialog: MatDialog) { }
 
   ngOnInit(): void {
-    console.log(this)
+    // console.log(this)
 
   }
 

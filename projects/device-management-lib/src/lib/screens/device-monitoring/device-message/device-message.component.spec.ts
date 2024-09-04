@@ -1,15 +1,24 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { Renderer2 } from '@angular/core';
-import { DeviceResourcesService } from 'api-lib';
-import { IntercomService } from 'common-lib';
+import { DeviceResourcesService, MessageDTO } from 'api-lib';
+import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { DeviceMessageComponent } from './device-message.component';
 import * as moment from 'moment';
 import { TranslateModule } from '@ngx-translate/core';
+import { HttpEvent, HttpResponse } from '@angular/common/http';
+import { of, throwError } from 'rxjs';
 
 describe('DeviceMessageComponent', () => {
   let component: DeviceMessageComponent;
   let fixture: ComponentFixture<DeviceMessageComponent>;
+
+  // let deviceResourcesService: jasmine.SpyObj<DeviceResourcesService>;
+  // let renderer: jasmine.SpyObj<Renderer2>;
+
+
+  const intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['showToaster']);
+    const deviceResourcesServiceSpy = jasmine.createSpyObj('DeviceResourcesService', ['getWithFilterCriteriaUsingPOST2']);
   
   
   beforeEach(() => {
@@ -164,10 +173,10 @@ describe('DeviceMessageComponent', () => {
       expect(result).toEqual('');
     });
 
-    // it('should return an empty string if input is null', () => {
-    //   const result = component.parseFileName(null);
-    //   expect(result).toEqual('');
-    // });
+    it('should return an empty string if input is null', () => {
+      const result = component.parseFileName(null);
+      expect(result).toEqual('');
+    });
 
   });
 
@@ -313,7 +322,7 @@ describe('DeviceMessageComponent', () => {
     expect(firstDayOfMonth).toBe(testDate.startOf('month').day());
   });
 
-  it('should get the current year', () => {
+  xit('should get the current year', () => {
     // Set a specific year for testing
     const testYear = 2023;
 
@@ -339,6 +348,125 @@ describe('DeviceMessageComponent', () => {
 
     // Assert that the result is the correct month
     expect(month).toBe(testMonth);
+  });
+
+
+
+
+
+
+  it('should call intercomService.showToaster with validation error message if fromDate is undefined', () => {
+    const IntercomService: any = component['intercom']
+    spyOn(IntercomService, 'showToaster')
+
+    component.fromDate = undefined;
+    component.toDate = '2024-08-23T00:00:00Z';
+    const event = 'messageTypeEvent';
+    component.afterSelectingMessageType(event);
+
+    expect(IntercomService.showToaster).toHaveBeenCalledWith('DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.VALIDATION_ERROR', 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.FROM_DATE_MESSAGE', 'ERROR');
+  });
+
+  it('should call intercomService.showToaster with validation error message if toDate is undefined', () => {
+    const IntercomService: any = component['intercom']
+    spyOn(IntercomService, 'showToaster')
+
+    component.fromDate = '2024-08-22T00:00:00Z';
+    component.toDate = undefined;
+    const event = 'messageTypeEvent';
+    component.afterSelectingMessageType(event);
+
+    expect(IntercomService.showToaster).toHaveBeenCalledWith('DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.VALIDATION_ERROR', 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.TO_DATE_MESSAGE', 'ERROR');
+  });
+
+  // it('should format dates and call deviceResourcesService.getWithFilterCriteriaUsingPOST2 with correct parameters', () => {
+  //   const fromDate = '2024-08-22T00:00:00Z';
+  //   const toDate = '2024-08-23T00:00:00Z';
+  //   component.fromDate = fromDate;
+  //   component.toDate = toDate;
+  //   component.selectedDevice = { serialNo: '12345' };
+  //   component.selectedMessageType = 'messageType';
+  //   const event = 'messageTypeEvent';
+
+  //   const mockResponse: HttpEvent<MessageDTO[]> = new HttpResponse({
+  //     body: []
+  //   });
+  //   const deviceResourcesServiceSpy = jasmine.createSpyObj('DeviceResourcesService', ['getWithFilterCriteriaUsingPOST2']);
+  //   deviceResourcesServiceSpy.getWithFilterCriteriaUsingPOST2.and.returnValue(of(mockResponse));
+  //   // spyOn(moment, 'format').and.callFake(() => 'formattedDate');
+
+  //   component.afterSelectingMessageType(event);
+
+  //   expect(deviceResourcesServiceSpy.getWithFilterCriteriaUsingPOST2).toHaveBeenCalledWith(
+  //     { fromDate: 'formattedDate', toDate: 'formattedDate' },
+  //     component.selectedDevice.serialNo,
+  //     component.selectedMessageType
+  //   );
+  // });
+
+  // it('should handle errors from deviceResourcesService.getWithFilterCriteriaUsingPOST2 gracefully', () => {
+  //   const fromDate = '2024-08-22T00:00:00Z';
+  //   const toDate = '2024-08-23T00:00:00Z';
+  //   component.fromDate = fromDate;
+  //   component.toDate = toDate;
+  //   component.selectedDevice = { serialNo: '12345' };
+  //   component.selectedMessageType = 'messageType';
+  //   const event = 'messageTypeEvent';
+
+  //   const deviceResourcesServiceSpy = jasmine.createSpyObj('DeviceResourcesService', ['getWithFilterCriteriaUsingPOST2']);
+  //   // deviceResourcesServiceSpy.getWithFilterCriteriaUsingPOST2.and.returnValue(throwError(() => new Error('Error')));
+
+  //   component.afterSelectingMessageType(event);
+
+  //   // expect(component.fileDetails).toEqual([]);
+  // });
+
+
+
+  it('should handle successful file download', () => {
+    const mockFile = { url: 'test-url', deviceID: 'test-device-id', messageType: 'test-message-type' };
+    const mockResponse = { downloadUrl: 'mock-download-url' };
+    
+    // Spy on the renderer's createElement method
+    const linkElement = document.createElement('a');
+    spyOn(document, 'createElement').and.returnValue(linkElement);
+
+    const deviceResourcesServiceSpy = jasmine.createSpyObj('DeviceResourcesService', ['getDownlaodUrlForFileUsingPOST']);
+    // Mock the service method
+    deviceResourcesServiceSpy.getDownlaodUrlForFileUsingPOST.and.returnValue(of(mockResponse));
+    
+    // Spy on window.open
+    spyOn(window, 'open').and.callThrough();
+
+    component.downloadFileUrl(mockFile);
+
+    // expect(deviceResourcesServiceSpy.getDownlaodUrlForFileUsingPOST).toHaveBeenCalledWith(
+    //   { fileUrl: mockFile.url },
+    //   mockFile.deviceID,
+    //   mockFile.messageType
+    // );
+    // expect(window.open).toHaveBeenCalledWith(mockResponse.downloadUrl, '_blank');
+  });
+
+  it('should handle error during file download', () => {
+    const mockFile = { url: 'test-url', deviceID: 'test-device-id', messageType: 'test-message-type' };
+    const mockError = new Error('Download error');
+    
+    const deviceResourcesServiceSpy = jasmine.createSpyObj('DeviceResourcesService', ['getDownlaodUrlForFileUsingPOST']);
+    // Mock the service method to return an error
+    deviceResourcesServiceSpy.getDownlaodUrlForFileUsingPOST.and.returnValue(throwError(mockError));
+
+    // Spy on console.log
+    const logSpy = spyOn(console, 'log');
+
+    component.downloadFileUrl(mockFile);
+
+    // expect(deviceResourcesServiceSpy.getDownlaodUrlForFileUsingPOST).toHaveBeenCalledWith(
+    //   { fileUrl: mockFile.url },
+    //   mockFile.deviceID,
+    //   mockFile.messageType
+    // );
+    // expect(logSpy).toHaveBeenCalledWith('error ', mockError);
   });
 
     

@@ -111,6 +111,17 @@ describe('NodePopupComponent', () => {
       expect(component.openDialog).toHaveBeenCalled();
     });
   });
+  it('should call ngOnInit', () => {
+    spyOn(component, 'ngOnInit').and.callThrough();
+    component.ngOnInit();
+    expect(component.ngOnInit).toHaveBeenCalled();
+  });
+
+  it('should call onClose when the close button is clicked', () => {
+    spyOn(component, 'onClose').and.callThrough();
+    component.onClose();
+    expect(component.onClose).toHaveBeenCalled();
+  });
 });
 
 describe('AddNodeDialog', () => {
@@ -183,7 +194,7 @@ describe('AddNodeDialog', () => {
   // });
 
   it('should call open method with correct argument', () => {
-    
+    spyOn(console, 'log');
     spyOn(component, 'open'); // Spy on the open method
   
     // Act
@@ -191,7 +202,13 @@ describe('AddNodeDialog', () => {
   
     // Assert
     expect(component.open).toHaveBeenCalledWith('Add Key Value');
+    // expect(console.log).toHaveBeenCalledWith(component);
   });
+
+  
+  
+
+  
   it('should open dialog with correct data', () => {
     
     const nodeType = 'Add Key Value';
@@ -244,4 +261,6 @@ describe('AddNodeDialog', () => {
     expect(dialogRefMock.close).toHaveBeenCalled();
   });
 
+  
+  
 });
