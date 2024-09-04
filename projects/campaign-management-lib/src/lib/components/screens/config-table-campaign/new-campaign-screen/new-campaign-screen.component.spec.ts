@@ -10,6 +10,8 @@ import { NO_ERRORS_SCHEMA, SimpleChanges } from '@angular/core';
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { MapDataEvent, layer, MapEvent, MapMouseEvent, MapTouchEvent, MapMouseWheelEvent, source, MapConfiguration } from 'azure-maps-control';
+import * as Atlas from 'azure-maps-control';
 
 describe('NewCampaignScreenComponent', () => {
   let component: NewCampaignScreenComponent;
@@ -61,6 +63,10 @@ describe('NewCampaignScreenComponent', () => {
     vehicleId:[{},{}],
     devicePositions:[{},{}],
     arrayPosition:[{},{}]
+  };
+  const mockDeviceWithBusPosition = {
+    vehicleId:[{id:1},{id:2}],
+    devicePositions:[]
   }
 
   beforeEach(() => {
@@ -101,7 +107,7 @@ describe('NewCampaignScreenComponent', () => {
         subscribe: (callback) => callback(mockDeviceWithFiletrData) 
       }),
       getDeviceWithBusPositionUsingPOST:(filter)=>({ 
-        subscribe: (callback) => callback() 
+        subscribe: (callback) => callback(mockDeviceWithBusPosition) 
       }),
       getDeviceDetailsBySearchUsingPOST: (filter, num1, num2, sortType) => ({
         subscribe: (callback) => callback(mockDeviceDetails)
@@ -170,6 +176,168 @@ describe('NewCampaignScreenComponent', () => {
     const simpleChanges = {}
     component.ngOnChanges(simpleChanges);
   });
+
+  it("should handle getBusIds method call",()=>{
+    const deviceController:DeviceControllerService = fixture.debugElement.injector.get(DeviceControllerService);
+    spyOn(deviceController,'getDeviceWithBusPositionUsingPOST').and.callThrough();
+
+    component.getBusIds({});
+
+    expect(component.devicePositions).toEqual([]);
+    expect(component.isDevicePosition).toBeTruthy();
+    expect(component.selectedBusIds).toEqual([]);
+    expect(component.filterCriteria.selectedBusIds).toEqual("");
+    expect(component.filterCriteria.selectedDevicePositions).toEqual("");
+  });
+
+  it("should handle getBusPositions method call",()=>{
+    const busIds = ['1','2'];
+    component.busIds = [{busId:1,devicePositions:[1, 2, 3]},{busId:2,devicePositions:[]}];
+    component.getBusPositions(busIds,false);
+    expect(component.devicePositions).toEqual([{ key: 1 }, { key: 2 }, { key: 3 },]);
+  });
+
+  it("should handle getBusPositions method call if busIds empty",()=>{
+    const busIds = [];
+    component.busIds = [{busId:1,devicePositions:[1, 2, 3]},{busId:2,devicePositions:[]}];
+    component.getBusPositions(busIds,false);
+    expect(component.devicePositions).toEqual([]);
+    expect(component.isDevicePosition).toBeTruthy();
+  });
+
+  describe('searchDevices method call',()=>{
+    beforeEach(()=>{
+      component.filterCriteria = {
+        deviceTypeId: '1',
+        selectedConnectionStatus: 'abc',
+        selectedFaultsStatus: 'abc',
+        selectedOperationalStatus: 'abc',
+        location: {lat:12.12,long:14.43},
+        selectedBusIds: "abc",
+        selectedAgencies: "abc",
+        selectedFacilities: "abc",
+        selectedDevicePositions: "abc",
+        selectedOperators: "abc",
+        selectedStations: "abc",
+        selectedSubStations: "abc",
+        selectedStationDevicePosition: "abc",
+        selectedGateArray: "abc",
+        selectedArrayPosition: "abc"
+      };
+    })
+    it('selectedFaultsStatus-1',()=>{
+      component.faultSelectionType == "No Faults";
+      component.currentSelectedFilter = 'deviceType';
+      component.selectedOperationalStatus = 'No Status';
+      component.searchDevices(true);
+    })
+  });
+
+  it('should handle ss method call',()=>{
+    component.ss([{deviceId:1},{deviceId:2}]);
+  });
+  
+  it('should handle updatePaginatedSelection method call',()=>{
+    component.devices = [
+      [
+        { deviceId: 1 },
+        { deviceId: 2 }
+      ],
+      [
+        { deviceId: 3 },
+        { deviceId: 4 }
+      ]
+    ];
+
+    component.createCampaignData.devices = [
+      { deviceId: 1 },
+      { deviceId: 3 }
+    ];
+
+    component.updatePaginatedSelection();
+
+    expect(component.devices[0][0].isChecked).toBe(true);
+    expect(component.devices[0][1].isChecked).toBe(false);
+    expect(component.devices[1][0].isChecked).toBe(true);
+    expect(component.devices[1][1].isChecked).toBe(false);
+  });
+
+  it('should remove device from createCampaignData.devices if it already exists', () => {
+    const device = { deviceId: 1 };
+    component.createCampaignData.devices = [device];
+    component.onSelectDevice(device);
+    expect(component.createCampaignData.devices).toEqual([]);
+  });
+
+  it('should add device to createCampaignData.devices if it does not exist and array is not empty', () => {
+    const device = { deviceId: 1 };
+    component.createCampaignData.devices = [{ deviceId: 2 }];
+    component.onSelectDevice(device);
+    expect(component.createCampaignData.devices).toEqual([{ deviceId: 2 }, device]);
+  });
+
+  it('should add device to createCampaignData.devices if array is empty', () => {
+    const device = { deviceId: 1 };
+    component.createCampaignData.devices = [];
+    component.onSelectDevice(device);
+    expect(component.createCampaignData.devices).toEqual([device]);
+  });
+
+  it('should remove device from selectedDevicesView if it already exists', () => {
+    const device = { deviceId: 1 };
+    component.selectedDevicesView = [device];
+    component.onSelectDeviceView(device);
+    expect(component.selectedDevicesView).toEqual([]);
+  });
+
+  it('should not modify selectedDevicesView if device is not found', () => {
+    const device = { deviceId: 2 };
+    component.selectedDevicesView = [{ deviceId: 1 }];
+    component.onSelectDeviceView(device);
+    expect(component.selectedDevicesView).toEqual([{ deviceId: 1 }]);
+  });
+
+  it('should load map if mapEnabled is true', fakeAsync(() => {
+    const spyOnLoadMap = spyOn(component, 'loadMap');
+    component.mapEnabled = true;
+    component.getDeviceByGroupId('deviceId');
+    tick(50);
+    tick(100);
+    expect(spyOnLoadMap).toHaveBeenCalled();
+  }));
+
+  it('should handle if part of onSelectItem method call',()=>{
+    spyOn(component,'getDeviceByGroupId');
+    component.selectedDevice = 'Device Groups';
+    component.onSelectItem({deviceGroupId:1})
+    expect(component.createCampaignData.devices).toEqual([]);
+    expect(component.getDeviceByGroupId).toHaveBeenCalledWith(1);
+    expect(component.createCampaignData.deviceGroupId).toEqual(1);
+  });
+
+  it('should handle else part of onSelectItem method call',()=>{
+    component.selectedDevice = '';
+    component.onSelectItem({deviceGroupId:1})
+    expect(component.createCampaignData.devices).toEqual([]);
+  });
+
+  it('should handle loadMap method call',()=>{
+    // component.map = new Atlas.Map('geoFenceMap', {
+    //   center: [-100.000000, 41.500000],
+    //   zoom: 2,
+    //   language: 'en-US',
+    //   view: 'Auto',
+    //   keyboardInteraction: true,
+    //   showFeedbackLink: false,
+    //   autoResize: true,
+    //   // style: 'grayscale_light',
+    //   authOptions: {
+    //     authType: Atlas.AuthenticationType.subscriptionKey,
+    //     subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+    //   }
+    // });
+    // component.loadMap();
+  })
 
   describe('changeRadioButton',()=>{
     it('when type is selectedConnectionStatus',()=>{
