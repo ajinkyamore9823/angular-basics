@@ -104,42 +104,5 @@ describe('SoftwareComponentListComponent', () => {
     });
   });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     const routerStub: Router = fixture.debugElement.injector.get(Router);
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     spyOn(routerStub, 'navigate').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //     expect(routerStub.navigate).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('onUploadClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogStub: MatDialog = fixture.debugElement.injector.get(
-  //       MatDialog
-  //     );
-  //     const fileParserServiceStub: FileParserService = fixture.debugElement.injector.get(
-  //       FileParserService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'checkProps').and.callThrough();
-  //     spyOn(matDialogStub, 'open').and.callThrough();
-  //     spyOn(fileParserServiceStub, 'parseFileData').and.callThrough();
-  //     spyOn(intercomServiceStub, 'showToaster').and.callThrough();
-  //     component.onUploadClicked();
-  //     expect(component.checkProps).toHaveBeenCalled();
-  //     expect(matDialogStub.open).toHaveBeenCalled();
-  //     expect(fileParserServiceStub.parseFileData).toHaveBeenCalled();
-  //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
-  //   });
-  // });
+  
 });

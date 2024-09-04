@@ -104,52 +104,104 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
 
   onClickYes: Subject<any> = new Subject();
   ngOnInit(): void {
+    this.initializeModule();
+    this.subscribeToDeviceList();
+    this.subscribeToSelectedCustomer();
+    this.fetchFleetList();
+  }
+  
+  private initializeModule(): void {
     this.intercom.setSelectedModule('dashboard');
-
-    this.onClickYes.subscribe(data => {
+  }
+  
+  private subscribeToDeviceList(): void {
+    this.deviceController.getDeviceListUsingGET().subscribe((resp) => {
+      this.intercom.setPersist('selectedDevice', resp);
+      this.selectedDeviceDetails = resp;
+      setTimeout(() => {
+        this.loadMap();
+      }, 300);
     });
-
-    this.deviceController.getDeviceListUsingGET()
-      .subscribe((resp) => {
-        this.intercom.setPersist('selectedDevice', resp)
-        this.selectedDeviceDetails = resp;
-
-        setTimeout(() => {
-          this.loadMap();
-        }, 300);
-      })
-    // this.openStopConfirmPopup()
-    let currentYear: number = new Date().getFullYear();
-    this.campaignDataResourceService.getCampaignSummaryGraphUsingGET(currentYear).subscribe(resp => {
-      this.processCampaignGraphResponse(resp);
-    });
-
-
+  }
+  
+  private subscribeToSelectedCustomer(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       if (data) {
         this.selectedCustomerId = data.customerId;
         this.getQuickLinks();
-      }
-      if (data && this.fleetResponse.length) {
-        this.fleetList = this.fleetResponse.filter(ele => ele.customerId === data.customerId);
-        if (!this.fleetList[0]) {
-          this.selectedFleet = undefined;
-          this.changeDetectorRef.detectChanges();
-          this.trainModelDropdown.resetLabel();
-          this.refreshAllData();
-        } else {
-          this.selectedFleet = this.fleetList[0];
-          this.changeDetectorRef.detectChanges();
-          this.trainModelDropdown.setValue(this.selectedFleet.fleetName);
-          this.getAllGraphData()
-        }
-
+        this.updateFleetList(data.customerId);
       }
     });
-
-    this.getFleetList();
-
   }
+  
+  updateFleetList(customerId: string): void {
+    if (customerId && this.fleetResponse.length) {
+      this.fleetList = this.fleetResponse.filter(ele => ele.customerId === customerId);
+      if (!this.fleetList[0]) {
+        this.selectedFleet = undefined;
+        this.changeDetectorRef.detectChanges();
+        this.trainModelDropdown.resetLabel();
+        this.refreshAllData();
+      } else {
+        this.selectedFleet = this.fleetList[0];
+        this.changeDetectorRef.detectChanges();
+        this.trainModelDropdown.setValue(this.selectedFleet.fleetName);
+        this.getAllGraphData();
+      }
+    }
+  }
+  
+  private fetchFleetList(): void {
+    this.getFleetList();
+  }
+  // ngOnInit(): void {
+  //   this.intercom.setSelectedModule('dashboard');
+
+  //   this.onClickYes.subscribe(data => {
+  //   });
+
+  //   this.deviceController.getDeviceListUsingGET()
+  //     .subscribe((resp) => {
+  //       this.intercom.setPersist('selectedDevice', resp)
+  //       this.selectedDeviceDetails = resp;
+
+  //       setTimeout(() => {
+  //         this.loadMap();
+  //       }, 300);
+  //     })
+  //   // this.openStopConfirmPopup()
+  //   // To-Do - Remove unwanted code
+  //   // let currentYear: number = new Date().getFullYear();
+  //   // this.campaignDataResourceService.getCampaignSummaryGraphUsingGET(currentYear).subscribe(resp => {
+  //   //   this.processCampaignGraphResponse(resp);
+  //   // });
+
+
+  //   this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+  //     if (data) {
+  //       this.selectedCustomerId = data.customerId;
+  //       this.getQuickLinks();
+  //     }
+  //     if (data && this.fleetResponse.length) {
+  //       this.fleetList = this.fleetResponse.filter(ele => ele.customerId === data.customerId);
+  //       if (!this.fleetList[0]) {
+  //         this.selectedFleet = undefined;
+  //         this.changeDetectorRef.detectChanges();
+  //         this.trainModelDropdown.resetLabel();
+  //         this.refreshAllData();
+  //       } else {
+  //         this.selectedFleet = this.fleetList[0];
+  //         this.changeDetectorRef.detectChanges();
+  //         this.trainModelDropdown.setValue(this.selectedFleet.fleetName);
+  //         this.getAllGraphData()
+  //       }
+
+  //     }
+  //   });
+
+  //   this.getFleetList();
+
+  // }
 
   getQuickLinks() {
     this.userResourceService.getQuickLinksUsingGET().subscribe(
@@ -247,72 +299,75 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   }
   ngAfterViewInit(): void {
   }
-  processCampaignGraphResponse(data) {
-    if (data && (Object.keys(data).length > 0)) {
-      const monthName = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
-      let resp = new Array<Object>();
-      let resp2 = new Array<Object>();
-      let resp3 = new Array<Object>();
-      monthName.forEach((val, index) => {
-        let swObj = data['software'].find(o => o.month === (index + 1));
-        let configObj = data['config'].find(o => o.month === (index + 1));
-        let completedCntObj = data['completedCampaignCount'].find(o => o.month === (index + 1));
-        const obj =
-        {
-          name: val,
-          series: [
-            {
-              name: 'Software',
-              value: swObj ? swObj['count'] : 0,
-            },
-            {
-              name: 'Configuration',
-              value: configObj ? configObj['count'] : 0,
-            },
-            {
-              name: 'Completed',
-              value: completedCntObj ? completedCntObj['count'] : 0,
-            },
-          ],
-        }
-        resp.push(obj);
-        resp2.push({
-          name: val,
-          series: [
-            {
-              name: 'FuelCost',
-              value: 64,
-            },
-            {
-              name: 'Configuration',
-              value: 30,
-            },
-            {
-              name: 'Completed',
-              value: 0,
-            },
-          ],
-        })
-        resp3.push({
-          name: val,
-          series: [
-            {
-              name: 'ServiceCost',
-              value: swObj ? swObj['count'] * 2 : 0,
-            },
-            {
-              name: 'Configuration',
-              value: 0,
-            },
-            {
-              name: 'Completed',
-              value: 0,
-            },
-          ],
-        })
-      });
-    }
-  }
+
+  // To-Do - Remove unwanted code
+  // processCampaignGraphResponse(data) {
+  //   console.log('ashwin',data)
+  //   if (data && (Object.keys(data).length > 0)) {
+  //     const monthName = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+  //     let resp = new Array<Object>();
+  //     let resp2 = new Array<Object>();
+  //     let resp3 = new Array<Object>();
+  //     monthName.forEach((val, index) => {
+  //       let swObj = data['software'].find(o => o.month === (index + 1));
+  //       let configObj = data['config'].find(o => o.month === (index + 1));
+  //       let completedCntObj = data['completedCampaignCount'].find(o => o.month === (index + 1));
+  //       const obj =
+  //       {
+  //         name: val,
+  //         series: [
+  //           {
+  //             name: 'Software',
+  //             value: swObj ? swObj['count'] : 0,
+  //           },
+  //           {
+  //             name: 'Configuration',
+  //             value: configObj ? configObj['count'] : 0,
+  //           },
+  //           {
+  //             name: 'Completed',
+  //             value: completedCntObj ? completedCntObj['count'] : 0,
+  //           },
+  //         ],
+  //       }
+  //       resp.push(obj);
+  //       resp2.push({
+  //         name: val,
+  //         series: [
+  //           {
+  //             name: 'FuelCost',
+  //             value: 64,
+  //           },
+  //           {
+  //             name: 'Configuration',
+  //             value: 30,
+  //           },
+  //           {
+  //             name: 'Completed',
+  //             value: 0,
+  //           },
+  //         ],
+  //       })
+  //       resp3.push({
+  //         name: val,
+  //         series: [
+  //           {
+  //             name: 'ServiceCost',
+  //             value: swObj ? swObj['count'] * 2 : 0,
+  //           },
+  //           {
+  //             name: 'Configuration',
+  //             value: 0,
+  //           },
+  //           {
+  //             name: 'Completed',
+  //             value: 0,
+  //           },
+  //         ],
+  //       })
+  //     });
+  //   }
+  // }
   afterSelectingDeviceType(event) {
     this.selectedFleet = event
     this.getAllGraphData();
@@ -654,15 +709,20 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
 
-  getPercent(type, returnType?: string) {
-    // return '10%';
+  getPercent(type: number, returnType?: string): string | number {
+    const vinsLength = this.selectedFleet?.vins?.length || 0;
     let percent = 0;
-    if (type) {
-      percent = (type / this.selectedFleet?.vins?.length) * 100;
+  
+    if (vinsLength > 0 && type != null) {
+      percent = (type / vinsLength) * 100;
     }
-    if (returnType === 'per')
-      return percent + '%'
-    else
-      return percent;
+  
+    if (returnType === 'per') {
+      // Return percentage formatted as a string with 2 decimal places
+      return percent.toFixed(2) + '%';
+    } else {
+      // Return percentage as a number with 2 decimal places
+      return parseFloat(percent.toFixed(2));
+    }
   }
 }

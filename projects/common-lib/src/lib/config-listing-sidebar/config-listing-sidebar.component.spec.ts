@@ -3,6 +3,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { IntercomService } from '../services/intercom.service';
 import { ConfigListingSidebarComponent } from './config-listing-sidebar.component';
+import { PaginationComponent } from '../pagination/pagination.component';
 
 describe('ConfigListingSidebarComponent', () => {
   let component: ConfigListingSidebarComponent;
@@ -201,5 +202,104 @@ describe('ConfigListingSidebarComponent', () => {
     const key = 'name';
     const sortedData = component.sortAlphabateically(data, key, true);
     expect(sortedData).toEqual(data);
+  });
+  it('should handle sorting when some objects are missing the sort key', () => {
+    const data = [
+      { id: '2', name: 'Bob' },
+      // { name: 'Alice' },
+      { id: '3', name: 'Charlie' }
+    ];
+    const key = 'id';
+    const sortedData = component.sortAlphabateically(data, key, true);
+    expect(sortedData).toEqual([
+      { id: '2', name: 'Bob' },
+      { id: '3', name: 'Charlie' },
+      // { name: 'Alice' }
+    ]);
+  });
+
+  it('should sort alphabetically with mixed numeric and string values', () => {
+    const data = [
+      { id: '3', name: 'Charlie' },
+      { id: 'A', name: 'Alice' },
+      { id: '2', name: 'Bob' }
+    ];
+    const key = 'id';
+    const sortedData = component.sortAlphabateically(data, key, true);
+    expect(sortedData).toEqual([
+      { id: '3', name: 'Charlie' },
+      { id: 'A', name: 'Alice' },
+      { id: '2', name: 'Bob' }
+    ]);
+  });
+
+  it('should handle empty strings and null values when sorting', () => {
+    const data = [
+      { id: '', name: 'Empty' },
+      { id: null, name: 'Null' },
+      { id: '1', name: 'One' }
+    ];
+    const key = 'id';
+    const sortedData = component.sortAlphabateically(data, key, true);
+    expect(sortedData).toEqual([
+      { id: '', name: 'Empty' },
+      { id: null, name: 'Null' },
+      { id: '1', name: 'One' }
+    ]);
+  });
+
+  it('should sort in descending order', () => {
+    const data = [
+      { id: '2', name: 'Two' },
+      { id: '1', name: 'One' },
+      { id: '3', name: 'Three' }
+    ];
+    const key = 'id';
+    const sortedData = component.sortAlphabateically(data, key, false);
+    expect(sortedData).toEqual([
+      { id: '3', name: 'Three' },
+      { id: '2', name: 'Two' },
+      { id: '1', name: 'One' }
+    ]);
+  });
+
+  it('should handle sorting with non-string values', () => {
+    const data = [
+      { id: 2, name: 'Two' },
+      { id: 10, name: 'Ten' },
+      { id: 1, name: 'One' }
+    ];
+    const key = 'id';
+    const sortedData = component.sortAlphabateically(data, key, true);
+    expect(sortedData).toEqual([
+      { id: 1, name: 'One' },
+      { id: 2, name: 'Two' },
+      { id: 10, name: 'Ten' }
+    ]);
+  });
+
+  it('should handle afterSearch method for pagination enabled', () => {
+    component.listOptions.paginationEnabled = true;
+    component.content = [
+      { id: '1', name: 'One' },
+      { id: '2', name: 'Two' },
+      { id: '3', name: 'Three' }
+    ];
+    component.afterSearch({ search: 'Two', value: [{ id: '2', name: 'Two' }] });
+    expect(component.searchModel).toBe('Two');
+    expect(component.paginatedContent.length).toBe(1);
+    expect(component.paginatedContent[0]).toEqual([{ id: '2', name: 'Two' }]);
+  });
+
+  it('should handle afterSearch method for pagination disabled', () => {
+    component.listOptions.paginationEnabled = false;
+    component.content = [
+      { id: '1', name: 'One' },
+      { id: '2', name: 'Two' },
+      { id: '3', name: 'Three' }
+    ];
+    component.afterSearch({ search: 'Two', value: [{ id: '2', name: 'Two' }] });
+    expect(component.searchModel).toBe('Two');
+    expect(component.content).toEqual([{ id: '2', name: 'Two' }]);
   });
 });

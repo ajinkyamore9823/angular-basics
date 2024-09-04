@@ -9,24 +9,24 @@ describe('DeviceMonCmdHistComponent', () => {
   let component: DeviceMonCmdHistComponent;
   let fixture: ComponentFixture<DeviceMonCmdHistComponent>;
 
-  beforeEach(() => {
-    const errorHandlingServiceStub = () => ({});
-    const intercomServiceStub = () => ({ getPersist: string => ({}) });
-    const commandResourceServiceStub = () => ({
-      getByDeviceIDUsingGET: deviceId => ({ subscribe: f => f({}) })
-    });
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [DeviceMonCmdHistComponent],
       providers: [
-        { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
-        { provide: IntercomService, useFactory: intercomServiceStub },
+        { provide: ErrorHandlingService, useFactory: () => ({}) },
+        { provide: IntercomService, useFactory: () => ({ getPersist: string => ({}) }) },
         {
           provide: CommandResourceService,
-          useFactory: commandResourceServiceStub
+          useFactory: () => ({
+            getByDeviceIDUsingGET: deviceId => ({ subscribe: f => f({}) })
+          })
         }
       ]
-    });
+    }).compileComponents(); // Important for async setup
+  });
+
+  beforeEach(() => {
     fixture = TestBed.createComponent(DeviceMonCmdHistComponent);
     component = fixture.componentInstance;
   });
@@ -47,33 +47,10 @@ describe('DeviceMonCmdHistComponent', () => {
     ]);
   });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     const commandResourceServiceStub: CommandResourceService = fixture.debugElement.injector.get(
-  //       CommandResourceService
-  //     );
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     spyOn(
-  //       commandResourceServiceStub,
-  //       'getByDeviceIDUsingGET'
-  //     ).and.callThrough();
-  //     component.ngOnInit();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //     expect(
-  //       commandResourceServiceStub.getByDeviceIDUsingGET
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
-
   it('should log the provided page value', () => {
     const spyConsoleLog = spyOn(console, 'log');
-
     const testPage = 'TestPage';
     component.afterPageSelected(testPage);
-
     expect(spyConsoleLog).toHaveBeenCalledWith(testPage);
   });
 });

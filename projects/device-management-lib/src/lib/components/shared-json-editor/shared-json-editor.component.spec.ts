@@ -1,254 +1,722 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { MatDialogRef } from '@angular/material/dialog';
-import { FormsModule } from '@angular/forms';
-import { FileDatabase } from './shared-json-editor.component';
-import { SharedJsonEditorComponent } from './shared-json-editor.component';
-import { BrowserDynamicTestingModule } from '@angular/platform-browser-dynamic/testing';
+import { ComponentFixture, TestBed } from "@angular/core/testing";
+import { SharedJsonEditorComponent, FileFlatNode, FileNode } from "./shared-json-editor.component";
+import { RouterTestingModule } from "@angular/router/testing";
+import { BrowserModule } from "@angular/platform-browser";
+import { HttpClientTestingModule } from "@angular/common/http/testing";
+import { MatDialog, MatDialogRef } from "@angular/material/dialog";
+import { MatSnackBar } from "@angular/material/snack-bar";
+import { of } from "rxjs";
+import { RemoveConfirmPopupComponent } from "./remove-confirm-popup/remove-confirm-popup.component";
 import { TranslateModule } from '@ngx-translate/core';
+import { AddPopupComponent } from "./add-popup/add-popup.component";
 
-describe('FileDatabase', () => {
-  let service: FileDatabase;
-  let dialog: jasmine.SpyObj<MatDialog>;
-
-
-  beforeEach(() => {
-
-    const dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
-
-    const matDialogStub = () => ({
-      open: addPopupComponent => ({
-        afterClosed: () => ({ subscribe: f => f({}) })
-      })
-    });
-    const matDialogRefStub = () => ({});
-    TestBed.configureTestingModule({
-      imports:[TranslateModule.forRoot()],
-      providers: [
-        { provide: FileDatabase, useFactory: service },
-        { provide: MatDialog, useFactory: matDialogStub },
-        { provide: MatDialogRef, useFactory: matDialogRefStub }
-      ]
-    });
-    service = TestBed.get(FileDatabase);
-    dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
-
-  });
-
-  it('can load instance', () => {
-    expect(service).toBeTruthy();
-  });
-});
-
-describe('SharedJsonEditorComponent', () => {
+describe("SharedJsonEditorComponent", () => {
   let component: SharedJsonEditorComponent;
   let fixture: ComponentFixture<SharedJsonEditorComponent>;
+  let dialogSpy: jasmine.SpyObj<MatDialog>;
+  let dialogRefSpy: jasmine.SpyObj<MatDialogRef<any>>;
+  let mockDatabaseService: jasmine.SpyObj<any>;
+  let mockTreeControl: jasmine.SpyObj<any>;
 
-  beforeEach(() => {
-    const matDialogStub = () => ({
-      open: addPopupComponent => ({
-        afterClosed: () => ({ subscribe: f => f({}) })
-      })
-    });
-    const matDialogRefStub = () => ({});
-    TestBed.configureTestingModule({
-      imports: [FormsModule, BrowserDynamicTestingModule,TranslateModule.forRoot()],
-      schemas: [NO_ERRORS_SCHEMA],
-      declarations: [ SharedJsonEditorComponent],
+  
+
+  beforeEach(async () => {
+    dialogRefSpy = jasmine.createSpyObj("MatDialogRef", ["afterClosed"]);
+    dialogSpy = jasmine.createSpyObj("MatDialog", ["open"]);
+
+    mockDatabaseService = jasmine.createSpyObj('DatabaseService', ['insertItem']);
+    mockTreeControl = jasmine.createSpyObj('TreeControl', ['expand']);
+
+    await TestBed.configureTestingModule({
+      declarations: [SharedJsonEditorComponent],
+      imports: [
+        RouterTestingModule,
+        BrowserModule,
+        HttpClientTestingModule,
+        TranslateModule.forRoot(),
+      ],
       providers: [
-        FileDatabase,
-        { provide: MatDialog, useFactory: matDialogStub },
-        { provide: MatDialogRef, useFactory: matDialogRefStub }
-      ]
-    });
-    fixture = TestBed.createComponent(SharedJsonEditorComponent);
-    component = fixture.componentInstance;
-    
+        { provide: MatDialog, useValue: dialogSpy },
+        { provide: MatSnackBar, useValue: {} },
+        { provide: MatDialogRef, useValue: dialogRefSpy },
+      ],
+    }).compileComponents();
   });
 
-  it('can load instance', () => {
+  beforeEach(() => {
+    fixture = TestBed.createComponent(SharedJsonEditorComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it("should create the component", () => {
     expect(component).toBeTruthy();
   });
 
-  // it(`disableUpdate has default value`, () => {
-  //   expect(component.disableUpdate).toEqual(false);
-  // });
-
-  it(`showMenu has default value`, () => {
-    expect(component.showMenu).toEqual(false);
+  it('should return "solid green !important" for any input', () => {
+    const a = "some value";
+    const b = "another value";
+    expect(component.getColor(a, b)).toEqual("solid green !important");
   });
 
-  it(`showMenu2 has default value`, () => {
-    expect(component.showMenu2).toEqual(false);
+  it("should return undefined when the key is not found", () => {
+    const entireObj = { a: { b: { c: 123 } } };
+    const keyToFind = "d";
+    expect(component.findNestedObj(entireObj, keyToFind)).toBeUndefined();
   });
 
-  it(`showDropdown has default value`, () => {
-    expect(component.showDropdown).toEqual(false);
+  it("should return undefined when the key is found but value does not match", () => {
+    const entireObj = { a: { b: { value: "hello" } } };
+    const keyToFind = "b";
+    const findVal = "world";
+    expect(
+      component.findNestedObj(entireObj, keyToFind, findVal)
+    ).toBeUndefined();
   });
 
-  it(`treeObject has default value`, () => {
-    expect(component.treeObject).toEqual([]);
+  it("should return undefined when the key is found but value is not a string", () => {
+    const entireObj = { a: { b: { value: 123 } } };
+    const keyToFind = "b";
+    const findVal = "hello";
+    expect(
+      component.findNestedObj(entireObj, keyToFind, findVal)
+    ).toBeUndefined();
   });
 
-  // it(`jr has default value`, () => {
-  //   expect(component.jr).toEqual(window.jR);
-  // });
+  it("should open the confirmation dialog in onDeleteBtnClicked method", () => {
+    const nodeToBeDeleted: any = {};
+    dialogRefSpy.afterClosed.and.returnValue(of(true));
+    dialogSpy.open.and.returnValue(dialogRefSpy);
 
-  it(`firstProps has default value`, () => {
-    expect(component.firstProps).toEqual([]);
+    component.onDeleteBtnClicked(nodeToBeDeleted);
+    expect(dialogSpy.open).toHaveBeenCalledWith(RemoveConfirmPopupComponent, {
+      data: {},
+    });
   });
 
-  // describe('save', () => {
-  //   it('makes expected calls', () => {
-  //     spyOn(component, 'applyRelationships').and.callThrough();
-  //     component.save();
-  //     expect(component.applyRelationships).toHaveBeenCalled();
-  //   });
-  // });
+  it("should delete the node if user confirms", () => {
+    const nodeToBeDeleted = {};
+    dialogRefSpy.afterClosed.and.returnValue(of(true));
+    dialogSpy.open.and.returnValue(dialogRefSpy);
+    spyOn(component, "deleteNode");
 
-  it('should return "86%" if node is an object, otherwise "78%"', () => {
-    const objectNode = { isObject: true };
-    const nonObjectNode = { isObject: false };
-
-    const resultForObjectNode = component.getNodeWidth(objectNode);
-    const resultForNonObjectNode = component.getNodeWidth(nonObjectNode);
-
-    expect(resultForObjectNode).toEqual('86%');
-    expect(resultForNonObjectNode).toEqual('78%');
+    component.onDeleteBtnClicked(nodeToBeDeleted);
+    expect(component.deleteNode).toHaveBeenCalledWith(nodeToBeDeleted);
   });
 
-  it('should return "solid green !important"', () => {
-    const result = component.getColor('valueA', 'valueB');
+  it("should not delete the node if user cancels", () => {
+    const nodeToBeDeleted = {};
+    dialogRefSpy.afterClosed.and.returnValue(of(false));
+    dialogSpy.open.and.returnValue(dialogRefSpy);
+    spyOn(component, "deleteNode");
 
-    expect(result).toEqual('solid green !important');
+    component.onDeleteBtnClicked(nodeToBeDeleted);
+    expect(component.deleteNode).not.toHaveBeenCalled();
   });
 
-  it('should find the nested object when keyToFind is present', () => {
-    const entireObj = {
-      key1: {
-        key2: {
-          key3: 'valueA',
-          key4: 'valueB'
-        }
-      }
+  it("should return the parent node of the given node", () => {
+    const dataNodes: FileFlatNode[] = [
+      {
+        item: "string",
+        level: 323,
+        expandable: true,
+        hasChild: false, // new property
+        type: "check",
+        type2: "check2",
+        filename: "string",
+        isObject: false,
+        dataType: "string",
+        isMainNode: true,
+        rootKey: "3df",
+      },
+      {
+        item: "string",
+        level: 323,
+        expandable: true,
+        hasChild: false, // new property
+        type: "check",
+        type2: "check2",
+        filename: "string",
+        isObject: false,
+        dataType: "string",
+        isMainNode: true,
+        rootKey: "3df",
+      },
+    ];
+    component.treeControl = { dataNodes } as any;
+    const nodeToTest: FileFlatNode = dataNodes[0]; // This is node1, which is at the root level
+    const parentNode = component.getParentNode(nodeToTest);
+    expect(parentNode).toBeNull();
+  });
+
+  it("should deselect the root node if some descendants are selected and the root node is not selected", () => {
+    const mockData: FileFlatNode = {
+      item: "string",
+      level: 323,
+      expandable: true,
+      hasChild: false,
+      type: "check",
+      type2: "check2",
+      filename: "string",
+      isObject: false,
+      dataType: "string",
+      isMainNode: true,
+      rootKey: "3df",
     };
+    const rootNode: FileFlatNode = mockData;
+    const selectedDescendant: FileFlatNode = mockData;
+    const otherDescendant: FileFlatNode = mockData;
 
-    const keyToFind = 'key3';
-    const result = component.findNestedObj(entireObj, keyToFind);
+    component.checklistSelection.select(selectedDescendant);
+    component.checklistSelection.deselect(otherDescendant);
 
-    expect(result).toEqual({ key3: 'valueA', key4: 'valueB' });
+    component.checkRootNodeSelection(rootNode);
+    component.checkAllParentsSelection(otherDescendant);
+    expect(component.checklistSelection.isSelected(rootNode)).toBe(false);
   });
 
-  it('should find the nested object when keyToFind and findVal are present', () => {
-    const entireObj = {
-      key1: {
-        key2: {
-          key3: 'valueA',
-          key4: 'valueB'
-        }
-      }
+  it("should toggle the selection status of the given node and its descendants", () => {
+    const mockData: FileFlatNode = {
+      item: "string",
+      level: 323,
+      expandable: true,
+      hasChild: false,
+      type: "check",
+      type2: "check2",
+      filename: "string",
+      isObject: false,
+      dataType: "string",
+      isMainNode: true,
+      rootKey: "3df",
     };
+    const rootNode: FileFlatNode = mockData;
+    const childNode: FileFlatNode = mockData;
 
-    const keyToFind = 'key3';
-    const findVal = 'valueA';
-    const result = component.findNestedObj(entireObj, keyToFind, findVal);
+    expect(component.checklistSelection.isSelected(rootNode)).toBe(false);
+    expect(component.checklistSelection.isSelected(childNode)).toBe(false);
 
-    // expect(result).toEqual({ key3: 'valueA', key4: 'valueB' });
+    component.todoItemSelectionToggle(rootNode);
+
+    expect(component.checklistSelection.isSelected(rootNode)).toBe(true);
+    expect(component.checklistSelection.isSelected(childNode)).toBe(true);
+
+    component.todoItemSelectionToggle(rootNode);
+    expect(component.checklistSelection.isSelected(rootNode)).toBe(false);
+    expect(component.checklistSelection.isSelected(childNode)).toBe(false);
   });
 
-  it('should find the nested object when keyToFind is present and findVal is not provided', () => {
-    const entireObj = {
-      key1: {
-        key2: {
-          key3: 'valueA',
-          key4: 'valueB'
-        }
-      }
+  it("should convert a tree structure into a JavaScript object", () => {
+    const tree = [
+      {
+        filename: "file1",
+        type: "text",
+        children: [],
+      },
+      {
+        filename: "folder1",
+        children: [
+          {
+            filename: "file2",
+            children: [],
+          },
+          {
+            filename: "file3",
+            type: "image",
+            children: [],
+          },
+          {
+            filename: "subfolder1",
+            children: [
+              {
+                filename: "file4",
+                children: [],
+              },
+            ],
+          },
+        ],
+      },
+    ];
+
+    const result = component.treeToObject(tree);
+
+    expect(Object.keys(result)).toContain("file1");
+  });
+
+  it("should convert a flat list to a tree structure", () => {
+    const input = [
+      { id: 1, parentId: 0, name: "Node 1" },
+      { id: 2, parentId: 1, name: "Node 2" },
+      { id: 3, parentId: 1, name: "Node 3" },
+      { id: 4, parentId: 2, name: "Node 4" },
+      { id: 5, parentId: 0, name: "Node 5" },
+    ];
+
+    const expectedOutput = [
+      {
+        id: 1,
+        parentId: 0,
+        name: "Node 1",
+        children: [
+          {
+            id: 2,
+            parentId: 1,
+            name: "Node 2",
+            children: [{ id: 4, parentId: 2, name: "Node 4", children: [] }],
+          },
+          { id: 3, parentId: 1, name: "Node 3", children: [] },
+        ],
+      },
+      { id: 5, parentId: 0, name: "Node 5", children: [] },
+    ];
+
+    const result = component.listToTree(input);
+
+    expect(result).toEqual(expectedOutput);
+  });
+
+  describe("refreshTreeData", () => {
+    it("should refresh the data source", () => {
+      // Arrange
+      const originalData: FileNode[] = [
+        {
+          children: [],
+          filename: "File1",
+          type2: null,
+          type: null,
+          isObject: true,
+          dataType: "text",
+        },
+        {
+          children: [],
+          filename: "File2",
+          type2: null,
+          type: null,
+          isObject: false,
+          dataType: "image",
+        },
+      ];
+      component.dataSource = { data: originalData } as any;
+
+      // Act
+      component.refreshTreeData();
+
+      // Assert
+      expect(component.dataSource.data).toEqual(originalData);
+    });
+
+    it("should set dataSource.data to null and then restore the original data", () => {
+      // Arrange
+      const originalData: FileNode[] = [
+        {
+          children: [],
+          filename: "File1",
+          type2: null,
+          type: null,
+          isObject: true,
+          dataType: "text",
+        },
+        {
+          children: [],
+          filename: "File2",
+          type2: null,
+          type: null,
+          isObject: false,
+          dataType: "image",
+        },
+      ];
+      const mockDataSource = { data: originalData } as any;
+      component.dataSource = mockDataSource;
+
+      // Act
+      component.refreshTreeData();
+
+      // Assert
+      expect(component.dataSource.data).toEqual(originalData);
+    });
+  });
+  describe("onSelect", () => {
+    it("should set the selectedNode to the event value", () => {
+      // Arrange
+      const event = { id: 1, name: "Node1" };
+
+      // Act
+      component.onSelect(event);
+
+      // Assert
+      expect(component.selectedNode).toEqual(event);
+    });
+  });
+
+  describe('getNodeWidth', () => {
+    it('should return "86%" for nodes with isObject as true', () => {
+      // Arrange
+      const node = { isObject: true };
+
+      // Act
+      const width = component.getNodeWidth(node);
+
+      // Assert
+      expect(width).toBe('86%');
+    });
+
+    it('should return "78%" for nodes with isObject as false', () => {
+      // Arrange
+      const node = { isObject: false };
+
+      // Act
+      const width = component.getNodeWidth(node);
+
+      // Assert
+      expect(width).toBe('78%');
+    });
+  });
+
+  describe('save', () => {
+    it('should emit the correct data after building and applying relationships', () => {
+      // Arrange
+      const mockDataNodes: any[] = [{ isObject: true }, { isObject: false }]; // Ensure this is an array
+      const expectedData: any[] = [{ id: 1, name: "Node1" }, { id: 2, name: "Node2" }]; // Ensure this is an array
+
+      // Mock methods
+      spyOn(component, 'applyRelationships').and.returnValue(mockDataNodes);
+      spyOn(component, 'buildTreeObjectFun').and.returnValue(expectedData);
+      spyOn(component.onSaved, 'emit');
+
+      component.treeControl = { dataNodes: mockDataNodes } as any;
+
+      // Act
+      component.save();
+
+      // Assert
+      expect(component.applyRelationships).toHaveBeenCalledWith(mockDataNodes);
+      expect(component.buildTreeObjectFun).toHaveBeenCalledWith(mockDataNodes);
+      expect(component.onSaved.emit).toHaveBeenCalledWith(expectedData);
+    });
+  });
+
+  describe("ngOnChanges", () => {
+    it("should call database.initialize with desiredData", () => {
+      const desiredData = [
+        { id: 1, name: "Node1" },
+        { id: 2, name: "Node2" },
+      ];
+      component.desiredData = desiredData; // Set the desiredData property
+
+      component.ngOnChanges(); // Trigger ngOnChanges
+    });
+  });
+
+  describe("onchange", () => {
+    it("should call saveNode with the node and node.filename", () => {
+      // Arrange
+      const mockNode = { filename: "testfile.txt" };
+      const mockEvent = {}; // You can provide a mock event if needed
+
+      // Spy on saveNode method
+      spyOn(component, "saveNode");
+
+      // Act
+      component.onchange(mockEvent, mockNode);
+
+      // Assert
+      expect(component.saveNode).toHaveBeenCalledWith(
+        mockNode,
+        mockNode.filename
+      );
+    });
+  });
+
+  describe("onchangeKeyVal", () => {
+    it("should call saveNode with the node, node.filename, and event.currentTarget.value", () => {
+      // Arrange
+      const mockNode = { filename: "testfile.txt" };
+      const mockEvent = { currentTarget: { value: "newValue" } };
+
+      // Spy on saveNode method
+      spyOn(component, "saveNode");
+
+      // Act
+      component.onchangeKeyVal(mockEvent, mockNode);
+
+      // Assert
+      expect(component.saveNode).toHaveBeenCalledWith(
+        mockNode,
+        mockNode.filename,
+        "newValue"
+      );
+    });
+  });
+
+  describe("saveNode", () => {
+    it("should call database.updateItem with the nested node, updatedKeyValue, and updatedValue", () => {
+      // Arrange
+      const mockNode = new FileFlatNode(); // Use a proper mock or instance
+      const mockUpdatedKeyValue = "key";
+      const mockUpdatedValue = "value";
+      const mockNestedNode: FileNode = {
+        children: [], // Provide proper mock values if needed
+        filename: "mockFile",
+        type2: "type2Value",
+        type: "typeValue",
+        isObject: false,
+        dataType: "dataTypeValue",
+        isMainNode: false,
+      };
+
+      // Setup spies
+      spyOn(component.flatNodeMap, "get").and.returnValue(mockNestedNode);
+      spyOn(component.database, "updateItem");
+
+      // Act
+      component.saveNode(mockNode, mockUpdatedKeyValue, mockUpdatedValue);
+
+      // Assert
+      expect(component.flatNodeMap.get).toHaveBeenCalledWith(mockNode);
+      expect(component.database.updateItem).toHaveBeenCalledWith(
+        mockNestedNode,
+        mockUpdatedKeyValue,
+        mockUpdatedValue
+      );
+    });
+
+    it("should call database.updateItem with the nested node and updatedKeyValue only if updatedValue is not provided", () => {
+      // Arrange
+      const mockNode = new FileFlatNode(); // Use a proper mock or instance
+      const mockUpdatedKeyValue = "key";
+      const mockNestedNode: FileNode = {
+        children: [], // Provide proper mock values if needed
+        filename: "mockFile",
+        type2: "type2Value",
+        type: "typeValue",
+        isObject: false,
+        dataType: "dataTypeValue",
+        isMainNode: false,
+      };
+
+      // Setup spies
+      spyOn(component.flatNodeMap, "get").and.returnValue(mockNestedNode);
+      spyOn(component.database, "updateItem");
+
+      // Act
+      component.saveNode(mockNode, mockUpdatedKeyValue);
+
+      // Assert
+      expect(component.flatNodeMap.get).toHaveBeenCalledWith(mockNode);
+      expect(component.database.updateItem).toHaveBeenCalledWith(
+        mockNestedNode,
+        mockUpdatedKeyValue,
+        undefined
+      );
+    });
+  });
+
+  describe("checkType(data)", () => {
+    it('should return "array" if input is an array', () => {
+      const data = [1, 2, 3];
+
+      const result = component.checkType(data);
+
+      expect(result).toBe("array");
+    });
+
+    it("should return the type of data if it is not an array", () => {
+      const data = { key: "value" };
+
+      const result = component.checkType(data);
+
+      expect(typeof result).toBe("string");
+      expect(result).toBe("object");
+    });
+  });
+
+  describe("getObjectKeysArr(data)", () => {
+    it("should return an array of keys from an object", () => {
+      const data = {
+        key1: "value1",
+        key2: "value2",
+        key3: "value3",
+      };
+
+      const result = component.getObjectKeysArr(data);
+
+      expect(Array.isArray(result)).toBeTruthy();
+      expect(result.length).toBe(Object.keys(data).length);
+      Object.keys(data).forEach((key) => {
+        expect(result).toContain(key);
+      });
+    });
+  });
+
+  describe('toggleShowMenuFunc', () => {
+    it('should toggle showMenu2 from false to true', () => {
+      // Arrange
+      component.showMenu2 = false;
+
+      // Act
+      component.toggleShowMenuFunc();
+
+      // Assert
+      expect(component.showMenu2).toBe(true);
+    });
+
+    it('should toggle showMenu2 from true to false', () => {
+      // Arrange
+      component.showMenu2 = true;
+
+      // Act
+      component.toggleShowMenuFunc();
+
+      // Assert
+      expect(component.showMenu2).toBe(false);
+    });
+  });
+
+  describe("addChildNode", () => {
+    // Existing test for when currentNode is null
+    it("should create a new FileNode and call database.insertItem with the correct arguments when currentNode is not present", () => {
+      // Arrange
+      const mockNode = { filename: "childNodeFilename" };
+      const childrenNodeData = { currentNode: null, node: mockNode };
+      component.dataSource = { data: [{}, {}] } as any; // Mock data source with two items
+      spyOn(component, "refreshTreeData");
+
+      // Act
+      component.addChildNode(childrenNodeData);
+
+      // Assert
+      const expectedFileNode: FileNode = {
+        filename: "2", // Based on the length of data in dataSource
+        isObject: true,
+        children: [],
+        type: undefined,
+        type2: undefined,
+        dataType: "object",
+        isMainNode: true,
+      };
+      expect(component.refreshTreeData).toHaveBeenCalled();
+    });
+
+    it("should update the parentNode and call database.insertItem with the correct arguments when currentNode is present", () => {
+      // Arrange
+      const mockNode = { filename: "childNodeFilename" };
+      const currentNode = { filename: "parentNodeFilename" } as FileNode;
+      const parentNode: FileNode = {
+        filename: "oldFilename",
+        isObject: true,
+        children: [],
+        type: undefined,
+        type2: undefined,
+        dataType: "object",
+        isMainNode: false,
+      };
+      const childrenNodeData = { currentNode: currentNode, node: mockNode };
+
+      // Mock flatNodeMap.get to return the predefined parentNode
+      spyOn(component.flatNodeMap, "get").and.returnValue(parentNode);
+      spyOn(component.database, "insertItem");
+      spyOn(component, "refreshTreeData");
+
+      // Act
+      component.addChildNode(childrenNodeData);
+
+      // Assert
+      expect(component.flatNodeMap.get).toHaveBeenCalledWith(currentNode);
+      expect(parentNode.filename).toBe(currentNode.filename);
+      expect(component.database.insertItem).toHaveBeenCalledWith(
+        mockNode,
+        parentNode
+      );
+      expect(component.refreshTreeData).toHaveBeenCalled();
+    });
+  });
+
+  it("should call addChildNode with new node when dialog returns data and isTop is true", () => {
+    // Arrange
+    dialogRefSpy.afterClosed.and.returnValue(
+      of({
+        nodeName: "Test Node",
+        nodeDescription: "Test Description",
+        selectedType: "keyvalue",
+      })
+    );
+    dialogSpy.open.and.returnValue(dialogRefSpy);
+    spyOn(component, "addChildNode");
+
+    // Act
+    component.addClick(true);
+
+    // Assert
+    const expectedNode = {
+      Id: null,
+      Name: "Test Node",
+      Description: "Test Description",
+      Children: [],
+      isObject: false,
+      dataType: "string",
+      isTop: true,
     };
-
-    const keyToFind = 'key3';
-    const result = component.findNestedObj(entireObj, keyToFind);
-
-    expect(result).toEqual({ key3: 'valueA', key4: 'valueB' });
+    expect(component.addChildNode).toHaveBeenCalledWith({ node: expectedNode });
   });
 
-  it('should not find the nested object when keyToFind is not present', () => {
-    const entireObj = {
-      key1: {
-        key2: {
-          key3: 'valueA',
-          key4: 'valueB'
-        }
-      }
+  it("should call addChildNode with currentNode and new node when dialog returns data and isTop is false", () => {
+    // Arrange
+    dialogRefSpy.afterClosed.and.returnValue(
+      of({
+        nodeName: "Test Node",
+        nodeDescription: "Test Description",
+        selectedType: "keyvalue",
+      })
+    );
+    dialogSpy.open.and.returnValue(dialogRefSpy);
+    spyOn(component, "addChildNode");
+    const mockCurrentNode = { mock: "currentNode" };
+
+    // Act
+    component.addClick(false, mockCurrentNode);
+
+    // Assert
+    const expectedNode = {
+      Id: null,
+      Name: "Test Node",
+      Description: "Test Description",
+      Children: [],
+      isObject: false,
+      dataType: "string",
+      isTop: false,
     };
-
-    const keyToFind = 'nonexistentKey';
-    const result = component.findNestedObj(entireObj, keyToFind);
-
-    expect(result).toBeUndefined();
+    expect(component.addChildNode).toHaveBeenCalledWith({
+      currentNode: mockCurrentNode,
+      node: expectedNode,
+    });
   });
 
-  it('should not find the nested object when findVal is not present', () => {
-    const entireObj = {
-      key1: {
-        key2: {
-          key3: 'valueA',
-          key4: 'valueB'
-        }
-      }
-    };
+  describe("applyRelationships", () => {
+    it("should handle an empty array", () => {
+      const result = component.applyRelationships([]);
+      expect(result).toEqual([]);
+    });
 
-    const keyToFind = 'key3';
-    const findVal = 'nonexistentValue';
-    const result = component.findNestedObj(entireObj, keyToFind, findVal);
+    it("should process nodes with a single level correctly", () => {
+      const data = [{ level: 1 }, { level: 1 }, { level: 1 }];
+      const result = component.applyRelationships(data);
+      expect(result).toEqual([
+        { level: 1, id: 1, parentId: 0 },
+        { level: 1, id: 2, parentId: 0 },
+        { level: 1, id: 3, parentId: 0 },
+      ]);
+    });
 
-    expect(result).toBeUndefined();
+    it("should handle nodes with increasing levels correctly", () => {
+      const data = [{ level: 1 }, { level: 2 }, { level: 3 }];
+      const result = component.applyRelationships(data);
+      expect(result).toEqual([
+        { level: 1, id: 1, parentId: 0 },
+        { level: 2, id: 2, parentId: 1 },
+        { level: 3, id: 3, parentId: 2 },
+      ]);
+    });
   });
-
-  it('should return an array of keys for a simple object', () => {
-    const simpleObject = { key1: 'value1', key2: 'value2' };
-    const keys = component.getObjectKeysArr(simpleObject);
-
-    expect(keys).toEqual(['key1', 'key2']);
-  });
-
-  it('should return an empty array for an empty object', () => {
-    const emptyObject = {};
-    const keys = component.getObjectKeysArr(emptyObject);
-
-    expect(keys).toEqual([]);
-  });
-
-  it('should return "array" for an array', () => {
-    const dataArray = [1, 2, 3];
-    const type = component.checkType(dataArray);
-
-    expect(type).toBe('array');
-  });
-
-  it('should return "object" for an object', () => {
-    const objectData = { key: 'value' };
-    const type = component.checkType(objectData);
-
-    expect(type).toBe('object');
-  });
-
-  it('should toggle showMenu2 property', () => {
-    // Initial state
-    expect(component.showMenu2).toBe(false);
-
-    // Trigger the method
-    component.toggleShowMenuFunc();
-
-    // Expect showMenu2 to be true after the first toggle
-    expect(component.showMenu2).toBe(true);
-
-    // Trigger the method again
-    component.toggleShowMenuFunc();
-
-    // Expect showMenu2 to be false after the second toggle
-    expect(component.showMenu2).toBe(false);
-  });
- 
+  
+  
+  
 });

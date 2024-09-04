@@ -44,6 +44,36 @@ describe('JsonRowComponent', () => {
     //     component.ngOnInit();
     // });
 
+    it('should add a new child row when jsonRow.children is undefined and call cbFun with the correct parameters', () => {
+        // Arrange
+        component.jsonObject = {}; // Provide any necessary data
+        component.jsonRow = {
+          parentKey: 'exampleParentKey',
+          // children is not defined to simulate the case where it's undefined
+        };
+      
+        // spyOn(component, 'cbFun'); // Ensure cbFun is spied on
+      
+        // Act
+        component.add();
+      
+        // Assert
+        expect(component.jsonRow.children.length).toBe(1);
+        expect(component.jsonRow.children[0]).toEqual({
+          key: null,
+          value: null,
+          newValue: null,
+          editable: true,
+          parentKey: 'exampleParentKey',
+        });
+        expect(component.cbFun).toHaveBeenCalledWith(
+          component.jsonRow,
+          null,
+          'ADD'
+        );
+      });
+      
+
   it('should add a new child row and call cbFun with the correct parameters', () => {
     // Arrange
     component.jsonObject = {}; // Provide any necessary data
@@ -96,6 +126,12 @@ describe('JsonRowComponent', () => {
   
     // Assert
     expect(mockCbFun).toHaveBeenCalledWith(component.jsonRow, key, 'DELETE');
+  });
+
+  it('should call ngOnInit', () => {
+    spyOn(component, 'ngOnInit').and.callThrough();
+    component.ngOnInit();
+    expect(component.ngOnInit).toHaveBeenCalled();
   });
 
 });

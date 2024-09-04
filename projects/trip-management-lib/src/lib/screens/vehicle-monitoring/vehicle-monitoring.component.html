@@ -201,12 +201,12 @@
   
           <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
             <ng-container *hasPermission="enableTrackingPermission">
-              <app-button *ngIf="selectedTripDetails.Status === 'TERMINATED'; else isDisable;" class="newBtn enable-btn"
-                (click)="openConfirmPopup();">{{'VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING'|translate}}</app-button>
+              <app-button *ngIf="selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS'] === 'TERMINATED'; else isDisable;" class="newBtn enable-btn"
+                (click)="openConfirmPopup();">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING'|translate}}</app-button>
             </ng-container>
             <ng-container #isDisable>
-              <app-button *ngIf="selectedTripDetails.Status === 'ACTIVE'" class="newBtn stopBtn disable-btn"
-                (click)="openStopConfirmPopup();" [color]="'#E76C6C'">{{'VEHICLE_MONITORING.DASHBOARD.DISABLE_TRACKING'|translate}}
+              <app-button *ngIf="selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS'] === 'ACTIVE'" class="newBtn stopBtn"
+                (click)="openStopConfirmPopup();" [color]="'secondary'">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DISABLE_TRACKING'|translate}}
               </app-button>
             </ng-container>
           </div>
@@ -647,8 +647,8 @@
                       {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_DETAILS'|translate}}
                     </app-button>
 
-                    <app-button *ngIf="selectedTripDetails.Status === 'ACTIVE'" class="newBtn stopBtn disable-btn"
-                      (click)="openStopConfirmPopup();" [color]="'#E76C6C'">
+                    <app-button *ngIf="selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS'] === 'ACTIVE'" class="newBtn stopBtn"
+                      (click)="openStopConfirmPopup();" [color]="'secondary'">
                       {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISABLE_TRACKING'|translate}}
                     </app-button>
                   </div>
@@ -711,7 +711,7 @@
                       <div class="to-data-div-4">
                         <span class="to-data-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE'|translate}}</span>
                         <div class="to-data-value-div">
-                          {{uptoTwoDecimalData(selectedTripDetails['Distance in Km']) || '-' }}
+                          {{uptoTwoDecimalData(selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM']) || '-' }}
                         </div>
                       </div>
                     </div>
@@ -722,7 +722,7 @@
                       <div class="to-data-div-4">
                         <span class="to-data-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION'|translate}}</span>
                         <div class="to-data-value-div">
-                          {{selectedTripDetails['Duration in Hrs']}} {{"hr"}}
+                          {{selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS']}} {{"hr"}}
                         </div>
                       </div>
                     </div>
@@ -737,7 +737,7 @@
                       <div class="to-data-div-4">
                         <span class="to-data-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIPPED_ON'|translate}}</span>
                         <div class="to-data-value-div">
-                          {{selectedTripDetails['Start Time']}}
+                          {{selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME']}}
                         </div>
                       </div>
                     </div>
@@ -748,7 +748,7 @@
                       <div class="to-data-div-4">
                         <span class="to-data-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS'|translate}}</span>
                         <div class="to-data-value-div">
-                          {{selectedTripDetails.Status || '-'}}
+                          {{selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS'] || '-'}}
                         </div>
                       </div>
                     </div>
@@ -803,7 +803,7 @@
                     <div class="trip-card-inside">
 
                       <div class="label-value-div">
-                        <span class="trip-value">{{selectedTripDetails['Avg Speed kph'] || '-'}}</span>
+                        <span class="trip-value">{{selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH'] || '-'}}</span>
                         <span class="trip-label">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED'|translate}}</span>
                       </div>
 
