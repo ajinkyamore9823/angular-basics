@@ -13,25 +13,25 @@ describe('DeviceMonEventHistComponent', () => {
   let component: DeviceMonEventHistComponent;
   let fixture: ComponentFixture<DeviceMonEventHistComponent>;
 
-  beforeEach(() => {
-    const errorHandlingServiceStub = () => ({});
-    const intercomServiceStub = () => ({ getPersist: string => ({}) });
-    const deviceResourcesServiceStub = () => ({
-      getDeviceEventsUsingPOST: serialNo => ({ subscribe: f => f({}) })
-    });
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [DeviceMonEventHistComponent],
       providers: [
-        { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
-        { provide: IntercomService, useFactory: intercomServiceStub },
-        {
-          provide: DeviceResourcesService,
-          useFactory: deviceResourcesServiceStub
+        { provide: ErrorHandlingService, useFactory: () => ({}) },
+        { provide: IntercomService, useFactory: () => ({ getPersist: string => ({}) }) },
+        { 
+          provide: DeviceResourcesService, 
+          useFactory: () => ({
+            getDeviceEventsUsingPOST: serialNo => ({ subscribe: f => f({}) })
+          })
         }
       ]
-    });
+    }).compileComponents(); // Compile components asynchronously
+  });
+
+  beforeEach(() => {
     fixture = TestBed.createComponent(DeviceMonEventHistComponent);
     component = fixture.componentInstance;
   });

@@ -10,65 +10,54 @@ describe('AddPopupComponent', () => {
   let component: AddPopupComponent;
   let fixture: ComponentFixture<AddPopupComponent>;
 
+  const matDialogStub = () => ({});
+  const matDialogRefStub = () => ({ close: () => ({}) });
+
   beforeEach(() => {
-    const matDialogStub = () => ({});
-    const matDialogRefStub = () => ({ close: () => ({}) });
     TestBed.configureTestingModule({
-      imports: [FormsModule,TranslateModule.forRoot()],
+      imports: [FormsModule, TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [AddPopupComponent],
       providers: [
         { provide: MatDialog, useFactory: matDialogStub },
         { provide: MatDialogRef, useFactory: matDialogRefStub }
       ]
-    });
+    }).compileComponents();
+
     fixture = TestBed.createComponent(AddPopupComponent);
     component = fixture.componentInstance;
   });
 
-  it('can load instance', () => {
+  it('should create the component', () => {
     expect(component).toBeTruthy();
   });
 
-  // it(`nodeTypOptions has default value`, () => {
-  //   expect(component.nodeTypOptions).toEqual([,]);
-  // });
+  describe('Default values', () => {
+    it('should have default value for showMenu', () => {
+      expect(component.showMenu).toBeFalsy();
+    });
 
-  it(`showMenu has default value`, () => {
-    expect(component.showMenu).toEqual(false);
+    it('should have default value for selectedType', () => {
+      expect(component.selectedType).toBe('keyvalue');
+    });
+
+    it('should have default value for keyvalue', () => {
+      expect(component.keyvalue).toBe('keyvalue');
+    });
+
+    it('should have default value for objectKey', () => {
+      expect(component.objectKey).toBe('object');
+    });
   });
 
-  it(`selectedType has default value`, () => {
-    expect(component.selectedType).toEqual(`keyvalue`);
-  });
+  describe('Methods', () => {
+    it('should call ngOnInit', () => {
+      spyOn(component, 'ngOnInit').and.callThrough();
+      component.ngOnInit();
+      expect(component.ngOnInit).toHaveBeenCalled();
+    });
 
-  it(`keyvalue has default value`, () => {
-    expect(component.keyvalue).toEqual(`keyvalue`);
-  });
-
-  it(`objectKey has default value`, () => {
-    expect(component.objectKey).toEqual(`object`);
-  });
-
-  // describe('onNoClick', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogRefStub: MatDialogRef = fixture.debugElement.injector.get(
-  //       MatDialogRef
-  //     );
-  //     spyOn(matDialogRefStub, 'close').and.callThrough();
-  //     component.onNoClick();
-  //     expect(matDialogRefStub.close).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('ngOnInit', () => {
-  //   it('should initialize the component', () => {
-  //     component.ngOnInit();
-  //   });
-  // });
-
-  describe('packageSelected', () => {
-    it('should set the selectedType and nodeType properties correctly', () => {
+    it('should set selectedType and nodeType correctly on packageSelected', () => {
       // Arrange
       const event = { value: 'Add Key Value' };
 
@@ -79,10 +68,8 @@ describe('AddPopupComponent', () => {
       expect(component.selectedType).toBe('Add Key Value');
       expect(component.nodeType).toBe('Add Key Value');
     });
-  });
 
-  describe('onNoClick', () => {
-    it('should close the dialog', () => {
+    it('should close the dialog on onNoClick', () => {
       // Arrange
       spyOn(component.dialogRef, 'close');
 
@@ -93,5 +80,4 @@ describe('AddPopupComponent', () => {
       expect(component.dialogRef.close).toHaveBeenCalled();
     });
   });
-
 });

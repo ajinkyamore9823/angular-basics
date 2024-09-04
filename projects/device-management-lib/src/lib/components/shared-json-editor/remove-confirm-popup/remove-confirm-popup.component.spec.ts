@@ -5,6 +5,12 @@ import { FormsModule } from '@angular/forms';
 import { RemoveConfirmPopupComponent } from './remove-confirm-popup.component';
 import { TranslateModule } from '@ngx-translate/core';
 
+
+// Create a mock for MatDialogRef
+const matDialogRefMock = {
+    close: jasmine.createSpy('close')
+  };
+
 describe('RemoveConfirmPopupComponent', () => {
   let component: RemoveConfirmPopupComponent;
   let fixture: ComponentFixture<RemoveConfirmPopupComponent>;
@@ -18,7 +24,7 @@ describe('RemoveConfirmPopupComponent', () => {
       imports: [FormsModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [RemoveConfirmPopupComponent],
-      providers: [{ provide: MatDialogRef, useFactory: matDialogRefStub }]
+      providers: [{ provide: MatDialogRef, useValue: matDialogRefMock }]
     });
     fixture = TestBed.createComponent(RemoveConfirmPopupComponent);
     component = fixture.componentInstance;
@@ -68,5 +74,22 @@ describe('RemoveConfirmPopupComponent', () => {
 
   //   //expect(dialogRefSpy.close).toHaveBeenCalledWith(true);
   // });
+
+
+  it('should call dialogRef.close(true) on onConfirm', () => {
+    // Call the onConfirm method
+    component.onConfirm();
+
+    // Check that dialogRef.close(true) was called
+    expect(dialogRefSpy.close).toHaveBeenCalledWith(true);
+  });
+
+  it('should call dialogRef.close(false) on onClose', () => {
+    // Call the onClose method
+    component.onClose();
+
+    // Check that dialogRef.close(false) was called
+    expect(dialogRefSpy.close).toHaveBeenCalledWith(false);
+  });
 
 });
