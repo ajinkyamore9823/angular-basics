@@ -3755,6 +3755,7 @@ it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with sucess 
 
   }
 
+  matDialogRefSpy.afterClosed.and.returnValue(of({ data: 'success' }));
 
   const res: any = {
     message: 'GeoFence updated successfully ! ',
@@ -3802,6 +3803,9 @@ it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with failure
       detail: 'Permission denied',
     },
   };
+
+  matDialogRefSpy.afterClosed.and.returnValue(of({ data: 'success' }));
+
   const IntercomService: any = component['intercom'];
   spyOn(IntercomService, 'showToaster');
   const navigateByUrlspy = spyOn(TestBed.inject(Router), 'navigate');
@@ -3845,6 +3849,9 @@ it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with failure
       detail: 'Internal server',
     },
   };
+
+  matDialogRefSpy.afterClosed.and.returnValue(of({ data: 'success' }));
+
   const IntercomService: any = component['intercom'];
   spyOn(IntercomService, 'showToaster');
   const navigateByUrlspy = spyOn(TestBed.inject(Router), 'navigate');

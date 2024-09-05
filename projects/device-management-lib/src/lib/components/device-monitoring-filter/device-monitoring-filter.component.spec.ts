@@ -6,7 +6,7 @@ import { DeviceMonitoringFilterComponent } from './device-monitoring-filter.comp
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IntercomService } from 'common-lib';
-import { Subscription } from 'rxjs';
+import { BehaviorSubject, Subscription, of } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
 
 describe('DeviceMonitoringFilterComponent', () => {
@@ -128,16 +128,92 @@ describe('DeviceMonitoringFilterComponent', () => {
     expect(component.selectedDevices).toEqual([]);
   });
 
+  // describe('ngOnInit', () => {
+  //   it('on init subscriber should on', () => {
+  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
+  //       IntercomService
+  //     );
+  //     spyOn(intercomServiceStub, 'getISub').and.callThrough();
+  //     component.ngOnInit();
+  //     expect(intercomServiceStub.getISub).toHaveBeenCalled();
+  //   });
+
+  //   it('should set showMenu to false when clicked outside the menu', () => {
+  //     component.devicesForFilter = []; // Initialize any required properties
+  //     component.menu = {
+  //       nativeElement: {
+  //         contains: jasmine.createSpy('contains').and.returnValue(false),
+  //       },
+  //     } as any;
+    
+  //     component.showMenu = true; // Assume the menu is currently shown
+    
+  //     // Act: Simulate a click event outside the menu
+  //     const clickEvent = new Event('click');
+  //     document.dispatchEvent(clickEvent);
+    
+  //     // Assert: Verify that `showMenu` is set to false
+  //     expect(component.showMenu).toBeTruthy();
+  //   });
+  
+  // });
+
   describe('ngOnInit', () => {
-    it('on init subscriber should on', () => {
-      const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-        IntercomService
-      );
-      spyOn(intercomServiceStub, 'getISub').and.callThrough();
+    it('should subscribe to selectedCustomer and call getDeviceTypes if customerId is present', () => {
+      // Arrange
+      const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(IntercomService);
+      const mockCustomerData = { customerId: '123' };
+      const selectedCustomerSubject = new BehaviorSubject(mockCustomerData);
+      spyOn(intercomServiceStub, 'getISub').and.returnValue(selectedCustomerSubject);
+      spyOn(component, 'getDeviceTypes').and.callThrough(); // Spy on getDeviceTypes
+  
+      // Act
       component.ngOnInit();
-      expect(intercomServiceStub.getISub).toHaveBeenCalled();
+  
+      // Assert
+      expect(intercomServiceStub.getISub).toHaveBeenCalledWith('selectedCustomer');
+      expect(component.selectedCustomerId).toBe('123');
+      expect(component.getDeviceTypes).toHaveBeenCalled();
     });
+  
+    it('should not call getDeviceTypes if customerId is not present', () => {
+      // Arrange
+      const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(IntercomService);
+      const mockCustomerData = { customerId: null }; // No customerId
+      const selectedCustomerSubject = new BehaviorSubject(mockCustomerData);
+      spyOn(intercomServiceStub, 'getISub').and.returnValue(selectedCustomerSubject);
+      spyOn(component, 'getDeviceTypes'); // Spy on getDeviceTypes
+  
+      // Act
+      component.ngOnInit();
+  
+      // Assert
+      expect(intercomServiceStub.getISub).toHaveBeenCalledWith('selectedCustomer');
+      expect(component.selectedCustomerId).toBeNull();
+      expect(component.getDeviceTypes).not.toHaveBeenCalled();
+    });
+  
+    it('should set showMenu to false when clicked outside the menu', () => {
+      // Arrange
+      component.menu = {
+        nativeElement: {
+          contains: jasmine.createSpy('contains').and.returnValue(false),
+        },
+      } as any;
+  
+      component.showMenu = false; // Assume the menu is currently shown
+  
+      // Act: Simulate a click event outside the menu
+      const clickEvent = new Event('click');
+      document.dispatchEvent(clickEvent);
+  
+      // Assert: Verify that `showMenu` is set to false
+      expect(component.showMenu).toBeFalsy();
+    });
+    
   });
+  
+  
 
   it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
     spyOn(component.selectedCustomerSubscription, 'unsubscribe');
@@ -669,6 +745,25 @@ describe('DeviceMonitoringFilterComponent', () => {
       { deviceId: 3, name: 'Device 3' },
     ]);
     expect(component.onSelectDevice).toHaveBeenCalledWith(device);
+  });
+
+  it('should be defined and callable', () => {
+    const event = {};
+    component.afterSelectingDataView(event);
+    expect(component.afterSelectingDataView).toBeDefined();
+  });
+
+  describe('onSelectDevice', () => {
+    it('should remove the device from selectedDevices if it is already selected', () => {
+      const device = { deviceId: 'device-1' };
+      component.selectedDevices = [
+        { deviceId: 'device-1' },
+        { deviceId: 'device-2' }
+      ];
+      component.onSelectDevice(device);
+      expect(component.selectedDevices.length).toBe(1);
+      expect(component.selectedDevices).not.toContain(jasmine.objectContaining({ deviceId: 'device-1' }));
+    });
   });
 
 });

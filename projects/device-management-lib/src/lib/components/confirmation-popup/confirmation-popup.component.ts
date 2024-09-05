@@ -15,12 +15,11 @@ export class ConfirmationPopupComponent implements OnInit {
 btnText = "DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.CREATE_NEW_GROUP";
 cardTitle = ""
   ngOnInit(): void {
-              console.log('device popup data on init', this.data);
               if(this.data.create){
                 this.btnText = "COMMON.YES";
                 this.cardTitle = "DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.NEW_DEVICE_GROUP"
               }else{
-                this.btnText = "COMMON.SAVE"
+                this.btnText = "COMMON.YES"
                 this.cardTitle = "DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.EDIT_DEVICE_GROUP"
               }
 

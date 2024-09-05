@@ -366,6 +366,110 @@ describe('CardListSidebarComponent', () => {
       expect(component.getBorderColor(item)).toBe('5px solid #239237');
     });
   });
-  
+  describe('afterSearch', () => {
+    it('should handle empty search with pagination enabled', () => {
+      spyOn(PaginationComponent, 'processPages').and.returnValue([[{ vin: 'ABC123' }]]);
+      component.afterSearch({ search: '', value: component.listOptions.list });
+      expect(component.content).toEqual(component.listOptions.list);
+      expect(component.paginatedContent).toEqual([[{ vin: 'ABC123' }]]);
+      expect(component.PAGES).toBe(1);
+    });
+
+    it('should handle non-empty search with pagination enabled', () => {
+      spyOn(PaginationComponent, 'processPages').and.returnValue([[{ vin: 'ABC123' }]]);
+      component.afterSearch({ search: 'ABC', value: [{ vin: 'ABC123', name: 'Vehicle 1' }] });
+      expect(component.content).toEqual([{ vin: 'ABC123', name: 'Vehicle 1' }]);
+      expect(component.paginatedContent).toEqual([[{ vin: 'ABC123' }]]);
+      expect(component.PAGES).toBe(1);
+    });
+
+    it('should handle empty search result with pagination enabled', () => {
+      spyOn(PaginationComponent, 'processPages').and.returnValue([]);
+      component.afterSearch({ search: 'XYZ', value: [] });
+      expect(component.content).toEqual([]);
+      expect(component.paginatedContent).toEqual([]);
+      expect(component.PAGES).toBe(0);
+    });
+
+    it('should handle search with pagination disabled', () => {
+      component.listOptions.paginationEnabled = false;
+      component.afterSearch({ search: 'ABC', value: [{ vin: 'ABC123', name: 'Vehicle 1' }] });
+      expect(component.content).toEqual([{ vin: 'ABC123', name: 'Vehicle 1' }]);
+    });
+
+    it('should sort content when sortKeys are provided', () => {
+      component.listOptions.sortKeys = ['vin'];
+      component.afterSearch({ search: '', value: [
+        { vin: 'DEF456', name: 'Vehicle 2' },
+        { vin: 'ABC123', name: 'Vehicle 1' },
+      ]});
+      expect(component.content[0].vin).toBe('ABC123');
+    });
+
+    it('should sort content when no sortKeys are provided', () => {
+      component.listOptions.sortKeys = [];
+      component.afterSearch({ search: '', value: [
+        { name: 'Vehicle B' },
+        { name: 'Vehicle A' },
+      ]});
+      expect(component.content[0].name).toBe('Vehicle 1');
+    });
+  });
+
+  // Additional tests to cover other methods and edge cases
+
+  describe('sortAlphabateically', () => {
+    it('should sort strings alphabetically', () => {
+      const data = [{ name: 'C' }, { name: 'A' }, { name: 'B' }];
+      const result = component.sortAlphabateically(data, 'name', true);
+      expect(result.map(item => item.name)).toEqual(['A', 'B', 'C']);
+    });
+
+    it('should sort numbers', () => {
+      const data = [{ value: 3 }, { value: 1 }, { value: 2 }];
+      const result = component.sortAlphabateically(data, 'value', true);
+      expect(result.map(item => item.value)).toEqual([1, 2, 3]);
+    });
+
+    it('should handle descending order', () => {
+      const data = [{ name: 'A' }, { name: 'C' }, { name: 'B' }];
+      const result = component.sortAlphabateically(data, 'name', false);
+      expect(result.map(item => item.name)).toEqual(['C', 'B', 'A']);
+    });
+  });
+
+  describe('getConnectionColor', () => {
+    it('should return "selected-card" for matching vehicleId in trip-mgmt module', () => {
+      component.selectedModule = 'trip-mgmt';
+      component.selectedVehicle = { vehicleId: 123 };
+      expect(component.getConnectionColor({ vehicleId: 123 })).toBe('selected-card');
+    });
+
+    it('should return "" for non-matching vehicleId in trip-mgmt module', () => {
+      component.selectedModule = 'trip-mgmt';
+      component.selectedVehicle = { vehicleId: 123 };
+      expect(component.getConnectionColor({ vehicleId: 456 })).toBe('');
+    });
+
+    it('should return "selected-card" for matching tripId in trip-mgmt11 module', () => {
+      component.selectedModule = 'trip-mgmt11';
+      component.selectedVehicle = { tripId: 'ABC123' };
+      expect(component.getConnectionColor({ tripId: 'ABC123' })).toBe('selected-card');
+    });
+  });
+
+  describe('getBorderColor', () => {
+    it('should return red border for "Out of Service" status', () => {
+      expect(component.getBorderColor({ faultStatus: 'Out of Service' })).toBe('5px solid #df1e16');
+    });
+
+    it('should return orange border for "Degraded" status', () => {
+      expect(component.getBorderColor({ faultStatus: 'Degraded' })).toBe('5px solid #ffa400');
+    });
+
+    it('should return green border for any other status', () => {
+      expect(component.getBorderColor({ faultStatus: 'Normal' })).toBe('5px solid #239237');
+    });
+  });
 
 });

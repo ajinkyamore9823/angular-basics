@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { TrackVehicleControllerService } from 'api-lib';
 import { VehicleAdtnlDetailsReqDTO } from 'api-lib/model/vehicleAdtnlDetailsReqDTO';
-import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
+import { ErrorHandlingService, IntercomService, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 
 @Component({
   selector: 'lib-edit-vehicle-monitoring',
@@ -42,7 +43,8 @@ export class EditVehicleMonitoringComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private router: Router,
     private trackVehicleControllerService:TrackVehicleControllerService,
-    private translateService: TranslateService
+    private translateService: TranslateService,
+    private dialog: MatDialog,
   ) { }
 
   contentOptions = {
@@ -89,8 +91,6 @@ export class EditVehicleMonitoringComponent implements OnInit {
     this.updateData.friendlyName = this.getformControls().friendlyName.value;
    
         if (!this.validate()) {
-          console.log(this.newVehicleForm.hasError);
-          console.log("missed fields>>>>>>>>>",this.missedFields);
           let errorField1 = updated_licence_no
           let errorField2 = updated_friendly_name_text
           let errText = ""
@@ -110,6 +110,19 @@ export class EditVehicleMonitoringComponent implements OnInit {
           return;
         }
 
+        const restoreConfirmPopup = this.dialog.open(PopupComponent, {
+          data: {
+            title: "ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.CONFIRM_EDIT_VEHICLE_MONITOR",
+            description: `ROUTE_MANAGEMENT.VEHICLE_MONITORING.EDIT.CONFIRM_EDIT_VEHICLE_MONITOR_DESC`,
+            confirmationMsg: 'COMMON.CONFIRM_MSG',
+            confirmButtonText: 'COMMON.YES',  
+            type: TOASTER_TYPES.CONFIRMATION
+          }
+        });
+      
+        restoreConfirmPopup.afterClosed().subscribe(result => {
+          if (result?.data === "success") {
+
         if (this.getformControls()) {
           let params: VehicleAdtnlDetailsReqDTO | any;
           params = {
@@ -117,7 +130,6 @@ export class EditVehicleMonitoringComponent implements OnInit {
             friendlyName: this.getformControls().friendlyName.value,
             
           }
-          console.log("Pyshed: ", params);
 
           if (this.selectedVehicle.licenceNo == '' && this.updateData.licenceNo != '') {
         this.intercom.showToaster(updated_failed_update_device_type_title, updated_failed_update_device_type_msg, TOASTER_TYPES.ERROR);
@@ -143,10 +155,11 @@ export class EditVehicleMonitoringComponent implements OnInit {
                 desc = this.translateService.instant(this.FAILED_UPDATE_VEHICLE_DETAILS_DESC);
               }
               this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-          });
-      }
-
-  }
+            });
+          }
+        } 
+      });
+    }
 
   ngOnInit(): void {
 

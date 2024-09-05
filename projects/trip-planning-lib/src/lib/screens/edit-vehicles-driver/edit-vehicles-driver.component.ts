@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DriverScoreControllerService, FilterVehiclesResourceService, PlanTripControllerService } from 'api-lib';
 import { ColumnMode } from "@swimlane/ngx-datatable";
-import { IntercomService, TOASTER_TYPES } from "common-lib";
+import { IntercomService, PopupComponent, TOASTER_TYPES } from "common-lib";
 import * as moment_ from "moment";
 import { TripSuccessPopupComponent } from '../../components/trip-success-popup/trip-success-popup.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -318,7 +318,18 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
   };
 
   onSaveClick() {
-
+    const restoreConfirmPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CONFIRM_EDIT_VEHICLE",
+        description: `ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CONFIRM_EDIT_VEHICLE_DESC`,
+        confirmationMsg: 'COMMON.CONFIRM_MSG',
+        confirmButtonText: 'COMMON.YES',
+        type: TOASTER_TYPES.CONFIRMATION
+      }
+    });
+  
+    restoreConfirmPopup.afterClosed().subscribe(result => {
+      if (result?.data === "success") {
     let obj = {
       mappingStatus: 'Mapped',
       vehicleDriverMappings: this.selectedTableData.map(ele => { return { driverId: ele.driverId, vin: ele.vin } })
@@ -347,8 +358,9 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
         });
       }
     });
-
-  }
+  } 
+});
+}
 
  /*
     // jscpd:ignore-end
@@ -572,7 +584,6 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
   onFilterSelection(selectedVal)
   {
     this.selectedFilterOption=selectedVal;
-    console.log(this.selectedFilterOption);
   }
 
   ngOnDestroy(): void {

@@ -107,4 +107,75 @@ describe('DeviceCardComponent', () => {
     const result = component.getStyle();
     expect(result).toBeUndefined();
   });
+  describe('getStyle method', () => {
+    it('should return correct border style for high priority VIN when showVehicle is true', () => {
+      component.showVehicle = true;
+      component.one = { vin: 'ZDMGAHRWXKB000301' };
+      component.high = ['ZDMGAHRWXKB000301', 'ZDMGAHRWXKB000309', 'MAT907086JNL00219'];
+      expect(component.getStyle()).toBe('5px solid #df1e16');
+    });
+
+    it('should return correct border style for medium priority VIN when showVehicle is true', () => {
+      component.showVehicle = true;
+      component.one = { vin: 'ZDMGAHRWXKB000123' };
+      component.medium = ['ZDMGAHRWXKB000123', 'ZDMGAHRWXKB000310'];
+      expect(component.getStyle()).toBe('5px solid #ffa400');
+    });
+
+    it('should return correct border style for low priority VIN when showVehicle is true', () => {
+      component.showVehicle = true;
+      component.one = { vin: 'ZDMGAHRWXKB000999' };
+      component.high = ['ZDMGAHRWXKB000301'];
+      component.medium = ['ZDMGAHRWXKB000123'];
+      expect(component.getStyle()).toBe('5px solid #239237');
+    });
+
+    it('should return correct border style when operationalStatus is "not in operation" and faultStatus is "none"', () => {
+      component.showVehicle = false;
+      component.one = { operationalStatus: 'not in operation', faultStatus: 'none' };
+      expect(component.getStyle()).toBe('solid 5px #FFD600');
+    });
+
+    it('should return correct border style when operationalStatus is "in operation" and faultStatus is "none"', () => {
+      component.showVehicle = false;
+      component.one = { operationalStatus: 'in operation', faultStatus: 'none' };
+      expect(component.getStyle()).toBe('solid 5px #00B918');
+    });
+
+    it('should return correct border style when operationalStatus is "in operation" and faultStatus is "degraded"', () => {
+      component.showVehicle = false;
+      component.one = { operationalStatus: 'in operation', faultStatus: 'degraded' };
+      expect(component.getStyle()).toBe('solid 5px orange');
+    });
+
+    it('should return correct border style when operationalStatus is "not in operation" and faultStatus is "degraded"', () => {
+      component.showVehicle = false;
+      component.one = { operationalStatus: 'not in operation', faultStatus: 'degraded' };
+      expect(component.getStyle()).toBe('solid 5px orange');
+    });
+
+    it('should return correct border style when operationalStatus is "in operation" and faultStatus is "out of service"', () => {
+      component.showVehicle = false;
+      component.one = { operationalStatus: 'in operation', faultStatus: 'out of service' };
+      expect(component.getStyle()).toBe('solid 5px #DF1E16');
+    });
+
+    it('should return correct border style when operationalStatus is "not in operation" and faultStatus is "out of service"', () => {
+      component.showVehicle = false;
+      component.one = { operationalStatus: 'not in operation', faultStatus: 'out of service' };
+      expect(component.getStyle()).toBe('solid 5px #DF1E16');
+    });
+
+    it('should return undefined when showVehicle is true but one.vin is undefined', () => {
+      component.showVehicle = true;
+      component.one = {};
+      expect(component.getStyle()).toBeUndefined();
+    });
+
+    it('should return undefined when showVehicle is false and required properties are missing', () => {
+      component.showVehicle = false;
+      component.one = {};
+      expect(component.getStyle()).toBeUndefined();
+    });
+  });
 });

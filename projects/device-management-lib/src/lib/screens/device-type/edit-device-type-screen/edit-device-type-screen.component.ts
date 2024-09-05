@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
+import { ErrorHandlingService, IntercomService, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
@@ -8,6 +8,7 @@ import * as _ from 'lodash';
 import { UpdateDeviceTypeRequestDTO } from 'api-lib/model/updateDeviceTypeRequestDTO';
 import { DeviceManagementLibService } from '../../../device-management-lib.service';
 import { TranslateService } from '@ngx-translate/core';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'lib-edit-device-type-screen',
@@ -46,7 +47,9 @@ export class EditDeviceTypeScreenComponent implements OnInit {
     public errorHandlingService: ErrorHandlingService,
     private router: Router,
     private deviceTypeController: DeviceTypeControllerService,
-    private translateService: TranslateService
+    private translateService: TranslateService,
+    private dialog: MatDialog,
+
   ) { }
 
   deviceTypeName: "";
@@ -113,8 +116,7 @@ export class EditDeviceTypeScreenComponent implements OnInit {
     this.updateData.acronym = this.getformControls().acronym.value;
 
     if (!this.validate()) {
-      console.log(this.editDeviceForm.hasError);
-      console.log("missed fields>>>>>>>>>", this.missedFields);
+     
       let errorField1 = updated_device_type_name
       let errorField2 = updated_device_type
       let errorField3 = updated_acronym
@@ -138,45 +140,59 @@ export class EditDeviceTypeScreenComponent implements OnInit {
       return;
     }
 
-    if (this.getformControls()) {
-      let params: UpdateDeviceTypeRequestDTO | any;
-      params = {
-        deviceTypeName: this.getformControls().deviceTypeName.value,
-        deviceType: this.getformControls().deviceType.value,
-        acronym: this.getformControls().acronym.value,
-        protocolId: this.selectedProtocolId,
-        otaTypeId: this.selectedOTAId
+    const restoreConfirmPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.CONFIRM_EDIT_DEVICE",
+        description: "DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.CONFIRM_EDIT_DEVICE_DESC",
+        confirmationMsg: 'COMMON.CONFIRM_MSG',
+        confirmButtonText: 'COMMON.YES',
+        type: TOASTER_TYPES.CONFIRMATION
       }
-      console.log("Pyshed: ", params);
+    });
+
+    restoreConfirmPopup.afterClosed().subscribe(result => {
+        if (result?.data === "success") {
+            let params: UpdateDeviceTypeRequestDTO | any;
+            params = {
+                deviceTypeName: this.getformControls().deviceTypeName.value,
+                deviceType: this.getformControls().deviceType.value,
+                acronym: this.getformControls().acronym.value,
+                protocolId: this.selectedProtocolId,
+                otaTypeId: this.selectedOTAId
+            };
 
       if (this.selectedDeviceType.deviceType == '47' && this.updateData.deviceType != '47') {
         this.intercom.showToaster(updated_failed_to_update_device_type, updated_type_associated_onboarded_device, TOASTER_TYPES.ERROR);
         return;
       }
 
-      this.deviceTypeController.updateDeviceTypeUsingPUT(this.selectedDeviceTypeId, params).subscribe((resp) => {
-        this.intercom.publish('selectedDevice', resp);
-        this.intercom.showToaster(updated_device_type_updated, updated_device_type_updated_success, TOASTER_TYPES.SUCCESS);
-        this.onCancel();
-      }, (err) => {
-        let errorDetail = err?.error?.message||'undefined';
-        let title = err?.error?.status;
-        let desc = this.translateService.instant(this.UPDATE_FAILED_DUE_TO, { errorDetail });
-        if (err.status === 404) {
-          this.intercom.showToaster(updated_error_title, updated_device_type_id_not_found, TOASTER_TYPES.ERROR);
-        }
-        if (err.status === 403) {
-          title = this.translateService.instant(this.ACCESS_DENIED);
-          desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
-        } if (err.status === 417) {
-          title = this.translateService.instant(this.FAILED_TO_UPDATE);
-          desc = this.translateService.instant(this.FAILED_TO_UPDATE_DESC);
-        }
-        this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-      });
-    }
-
-  }
+            this.deviceTypeController.updateDeviceTypeUsingPUT(this.selectedDeviceTypeId, params).subscribe(
+                (resp) => {
+                    this.intercom.publish('selectedDevice', resp);
+                    this.intercom.showToaster(updated_device_type_updated, updated_device_type_updated_success, TOASTER_TYPES.SUCCESS);
+                    this.onCancel();
+                },
+                (err) => {
+                    let errorDetail = err?.error?.message || 'undefined';
+                    let title = err?.error?.status;
+                    let desc = this.translateService.instant(this.UPDATE_FAILED_DUE_TO, { errorDetail });
+                    if (err.status === 404) {
+                        this.intercom.showToaster(updated_error_title, updated_device_type_id_not_found, TOASTER_TYPES.ERROR);
+                    }
+                    if (err.status === 403) {
+                        title = this.translateService.instant(this.ACCESS_DENIED);
+                        desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
+                    }
+                    if (err.status === 417) {
+                        title = this.translateService.instant(this.FAILED_TO_UPDATE);
+                        desc = this.translateService.instant(this.FAILED_TO_UPDATE_DESC);
+                    }
+                    this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+                }
+            );
+        } 
+    });
+}
 
   ngOnInit(): void {
     
