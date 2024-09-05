@@ -116,8 +116,7 @@ export class EditDeviceTypeScreenComponent implements OnInit {
     this.updateData.acronym = this.getformControls().acronym.value;
 
     if (!this.validate()) {
-      console.log(this.editDeviceForm.hasError);
-      console.log("missed fields>>>>>>>>>", this.missedFields);
+     
       let errorField1 = updated_device_type_name
       let errorField2 = updated_device_type
       let errorField3 = updated_acronym
@@ -161,7 +160,6 @@ export class EditDeviceTypeScreenComponent implements OnInit {
                 protocolId: this.selectedProtocolId,
                 otaTypeId: this.selectedOTAId
             };
-            console.log("Pushed: ", params);
 
       if (this.selectedDeviceType.deviceType == '47' && this.updateData.deviceType != '47') {
         this.intercom.showToaster(updated_failed_to_update_device_type, updated_type_associated_onboarded_device, TOASTER_TYPES.ERROR);

@@ -122,7 +122,6 @@ export class EpsUploadDataComponent implements OnInit {
       }
         },
         error => {
-          console.error('Upload failed:', error);
         }
       );
     } else {

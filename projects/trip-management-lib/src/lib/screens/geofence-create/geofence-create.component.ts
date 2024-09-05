@@ -1446,7 +1446,6 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     const updated_success = this.translateService.instant(this.SUCCESS);
     const updated_geo_created_success = this.translateService.instant(this.GEO_CREATED_SUCCESS);
   
-    console.log('Selected Map Style:', requestBody);
     this.intercom.showToaster(updated_please_wait, updated_creating_new_geo, TOASTER_TYPES.LOADING, 20);
     this.geofenceConfigControllerService.createGeofenceConfigurationUsingPOST(requestBody).subscribe((resp) => {
       this.geoFenceId = resp.id;
@@ -1483,7 +1482,6 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   
     restoreConfirmPopup.afterClosed().subscribe(result => {
       if (result?.data === "success") {
-    console.log('Selected Map Style:1', requestBody);
     this.intercom.showToaster(updated_please_wait, updated_updating_geo_details, TOASTER_TYPES.LOADING, 20);
     this.geofenceConfigControllerService.updateGeofenceConfigurationUsingPOST(requestBody).subscribe((resp) => {
       this.geoFenceId = resp.id;

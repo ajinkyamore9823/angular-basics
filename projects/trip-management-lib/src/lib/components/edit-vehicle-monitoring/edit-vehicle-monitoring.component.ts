@@ -91,8 +91,6 @@ export class EditVehicleMonitoringComponent implements OnInit {
     this.updateData.friendlyName = this.getformControls().friendlyName.value;
    
         if (!this.validate()) {
-          console.log(this.newVehicleForm.hasError);
-          console.log("missed fields>>>>>>>>>",this.missedFields);
           let errorField1 = updated_licence_no
           let errorField2 = updated_friendly_name_text
           let errText = ""
@@ -132,7 +130,6 @@ export class EditVehicleMonitoringComponent implements OnInit {
             friendlyName: this.getformControls().friendlyName.value,
             
           }
-          console.log("Pyshed: ", params);
 
           if (this.selectedVehicle.licenceNo == '' && this.updateData.licenceNo != '') {
         this.intercom.showToaster(updated_failed_update_device_type_title, updated_failed_update_device_type_msg, TOASTER_TYPES.ERROR);

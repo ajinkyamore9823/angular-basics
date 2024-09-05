@@ -195,47 +195,50 @@ describe('EditUserScreenComponent', () => {
     expect(intercomServ.setSelectedModule).toHaveBeenCalled();
     expect(intercomServ.setComponentState).toHaveBeenCalled();
     expect(intercomServ.getPersist).toHaveBeenCalledWith('selectedUser');
-  })
+  });
 
-  // it('onRolesClicked',()=>{
 
-  //   const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
-  //   spyOn(dialog, 'open').and.callThrough();
-  //   component.roles = [
-  //     { description: null,displayName: 'Admin', id: 1, name: 'Admin' }, 
-  //     { description: null, displayName: 'User', id: 2, name: 'User' }
-  //   ];
-  //   component.allRoles = [{ name: 'Admin' }, { name: 'User' }];
-
-  //   component.onRolesClicked();
-
-  //   // expect(dialog.open).toHaveBeenCalledWith(RolesSelectionPopupComponent, {
-  //   //   data: {
-  //   //     roles: component.roles || component.selectedUser.roles,
-  //   //     allRoles: component.allRoles
-  //   //   }
-  //   // });
-  // });
-
-  // it('onRolesClicked-2',()=>{
-  //   const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
-  //   spyOn(dialog, 'open').and.callThrough();
-  //   component.roles = null;
-  //   component.allRoles = [{ name: 'Admin' }, { name: 'User' }];
-  //   component.selectedUser = { roles: [
-  //     { description: null,displayName: 'Admin', id: 1, name: 'Admin' }, 
-  //     { description: null, displayName: 'User', id: 2, name: 'User' }
-  //   ] };
-
-  //   component.onRolesClicked();
-
-  //   expect(dialog.open).toHaveBeenCalledWith(RolesSelectionPopupComponent, {
-  //     data: {
-  //       roles: component.roles || component.selectedUser.roles,
-  //       allRoles: component.allRoles
-  //     }
-  //   });
-  // });
+  it('onRolesClicked',()=>{
+    spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
+ 
+    let roles1 = [
+      { description: null,displayName: 'Admin', id: 1, name: 'Admin' },
+      { description: null, displayName: 'User', id: 2, name: 'User' }
+    ];
+    component.roles = roles1;
+    component.allRoles = [{ name: 'Admin' }, { name: 'User' }];
+ 
+    component.onRolesClicked();
+ 
+    expect(mockDialog.open).toHaveBeenCalledWith(RolesSelectionPopupComponent, {
+      data: {
+        roles: roles1,
+        allRoles: component.allRoles
+      }
+    });
+    
+  });
+ 
+  it('onRolesClicked-2',()=>{
+    spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
+    component.roles = null;
+    component.allRoles = [{ name: 'Admin' }, { name: 'User' }];
+    let selectedUser1 = { roles: [
+      { description: null,displayName: 'Admin', id: 1, name: 'Admin' },
+      { description: null, displayName: 'User', id: 2, name: 'User' }
+    ] };
+ 
+    component.selectedUser = selectedUser1
+ 
+    component.onRolesClicked();
+ 
+    expect(mockDialog.open).toHaveBeenCalledWith(RolesSelectionPopupComponent, {
+      data: {
+        roles: selectedUser1.roles,
+        allRoles: component.allRoles
+      }
+    });
+  });
 
   it('should mark form as touched and return false if the form is invalid', () => {
     component.updateUserForm.controls['firstName'].setValue('');
@@ -476,7 +479,6 @@ describe('EditUserScreenComponent',()=>{
     component.selectedUser = null;
 
     component.ngOnInit();
-    console.log('component.selectedUser : '+ component.selectedUser);
 
     expect(intercomServ.getISub).toHaveBeenCalledWith('selectedCustomer');
     expect(userService.rolesWithAuthorityGroupsUsingGET).toHaveBeenCalledWith(1);

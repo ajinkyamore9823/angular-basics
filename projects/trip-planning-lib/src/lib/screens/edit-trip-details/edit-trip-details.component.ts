@@ -689,7 +689,6 @@ export class EditTripDetailsComponent implements OnInit {
     this.mapSearchURL = new AtlasRest.SearchURL(pipeline);
     let query;
     let ele:any = document.getElementById(`mapSearchInput-${ind}`)
-    console.log(ele.value);
     query = ele.value;
 
     if (!query) {

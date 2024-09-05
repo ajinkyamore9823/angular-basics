@@ -164,7 +164,6 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
                 this.intercom.setPersist('selectedRole', resp);
                 this.intercom.showToaster(updated_success, updated_role_updated_success, TOASTER_TYPES.SUCCESS);
                 this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
-                console.log('Edited: ', resp);
       
                 return resp;
               },
