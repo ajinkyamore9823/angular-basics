@@ -302,14 +302,15 @@ select>option {
   background: #202E38;
   color: white;
   border-radius: 8px;
-  min-width: 470px;
-  max-height: 50vh;
+  // min-width: 470px;
+  // max-height: 328px;
   overflow: auto;
   border: 1px solid var(--application-primary-color);
   box-shadow: 0 0 30px 0 #c1d82F33;
   position: relative;
-  max-width: 28vw;
+  // max-width: 40vw;
   overflow: auto;
+  width: 470px;
 
   .confirmation-close-btn {
     position: absolute;
@@ -434,6 +435,10 @@ select>option {
     font-size: 14px;
   }
 }
+
+ .width {
+  min-width: 78px;
+ }
 
 @keyframes custom-progress-bar-animation {
   from {

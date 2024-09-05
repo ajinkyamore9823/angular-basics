@@ -20,7 +20,7 @@ cardTitle = ""
                 this.btnText = "COMMON.YES";
                 this.cardTitle = "DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.NEW_DEVICE_GROUP"
               }else{
-                this.btnText = "COMMON.SAVE"
+                this.btnText = "COMMON.YES"
                 this.cardTitle = "DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.EDIT_DEVICE_GROUP"
               }
 

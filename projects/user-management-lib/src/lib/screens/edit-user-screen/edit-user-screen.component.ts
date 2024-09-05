@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { RoleGroupAuthoritiesDTO, UserDetailDTO, UserResourceService } from 'api-lib';
-import { emailValidator, ErrorHandlingService, UserAuthority } from 'common-lib';
+import { emailValidator, ErrorHandlingService, PopupComponent, UserAuthority } from 'common-lib';
 import { Subscription } from "rxjs";
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
@@ -204,44 +204,57 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     if (this.isBusy) {
       return;
     }
-
-    this.intercom.showToaster(updated_please_wait, updated_updating_user, TOASTER_TYPES.LOADING, 30);
-    this.isBusy = true;
-
-
-    this.userResourceService.updateUserUsingPUT(this.userModel.userId, {
-      ...this.userModel,
-      ...this.updateUserForm.value
-    }).subscribe((d) => {
-
-      this.patchCustomers(this.userModel.userId);
-      this.patchRoles(this.userModel.userId);
-      setTimeout(() => {
-        if (this.userModel) {
-          this.userResourceService.getUserDetailsByIdUsingGET(this.userModel.userId).subscribe((userDetails: any) => {
-            this.intercom.setPersist('selectedUser', userDetails);
-            localStorage.removeItem('backupCustomers');
-            localStorage.removeItem('backupRoles');
-            this.intercom.showToaster(updated_success, updated_update_success, TOASTER_TYPES.SUCCESS);
-            this.isBusy = false;
-          });
-        }
-        if (this.intercom.model.selectedModule === 'user-mgmt') {
-          this.goBack();
-        }
-
-      }, 1000);
-    }, e => {
-      this.isBusy = false;
-      let title = this.translateService.instant(this.FAILED_UPDATE_USER);
-      let desc = this.translateService.instant(this.THERE_IS_ERROR);
-      if (e.status === 403) {
-        title = this.translateService.instant(this.ACCESS_DENIED);
-        desc = this.translateService.instant(this.DOSENT_HAVE_PERMISSION);
+  
+    const restoreConfirmPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "USER_MANAGEMENT.EDIT_USER.CONFIRM_EDIT_USER",
+        description: `USER_MANAGEMENT.EDIT_USER.CONFIRM_EDIT_DESC`,
+        confirmationMsg: 'COMMON.CONFIRM_MSG',
+        confirmButtonText: 'COMMON.YES',
+        type: TOASTER_TYPES.CONFIRMATION
       }
-      this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+    });
+  
+    restoreConfirmPopup.afterClosed().subscribe((result) => {
+      if (result?.data === "success") {
+        this.intercom.showToaster(updated_please_wait, updated_updating_user, TOASTER_TYPES.LOADING, 30);
+        this.isBusy = true;
+  
+        this.userResourceService.updateUserUsingPUT(this.userModel.userId, {
+          ...this.userModel,
+          ...this.updateUserForm.value
+        }).subscribe((d) => {
+  
+          this.patchCustomers(this.userModel.userId);
+          this.patchRoles(this.userModel.userId);
+          setTimeout(() => {
+            if (this.userModel) {
+              this.userResourceService.getUserDetailsByIdUsingGET(this.userModel.userId).subscribe((userDetails: any) => {
+                this.intercom.setPersist('selectedUser', userDetails);
+                localStorage.removeItem('backupCustomers');
+                localStorage.removeItem('backupRoles');
+                this.intercom.showToaster(updated_success, updated_update_success, TOASTER_TYPES.SUCCESS);
+                this.isBusy = false;
+              });
+            }
+            if (this.intercom.model.selectedModule === 'user-mgmt') {
+              this.goBack();
+            }
+          }, 1000);
+        }, e => {
+          this.isBusy = false;
+          let title = this.translateService.instant(this.FAILED_UPDATE_USER);
+          let desc = this.translateService.instant(this.THERE_IS_ERROR);
+          if (e.status === 403) {
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.DOSENT_HAVE_PERMISSION);
+          }
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        });
+      }
     });
   }
+  
 
   goBack() {
     localStorage.removeItem('backupCustomers');

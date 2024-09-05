@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BatteryRangeControllerService } from 'api-lib';
-import { IntercomService, FileType, TOASTER_TYPES, CustomErrorStateMatcher, ErrorHandlingService } from 'common-lib';
+import { IntercomService, FileType, TOASTER_TYPES, CustomErrorStateMatcher, ErrorHandlingService, PopupComponent } from 'common-lib';
 import { Observable, Subscription } from 'rxjs';
 import { DataMappingJson } from './dataMappingJson';
 import { SnackBarService } from 'common-lib';
@@ -144,7 +144,7 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
       if (this.editMode) {
         this.updateForm();
         // this.getUrl(formValues.algorithm, this.dataSet.id, formValues.vin);
-        this.intercom.showToaster(updated_success, updated_changes_updated_success + formValues.dataSetTitle + '!', TOASTER_TYPES.SUCCESS);
+        // this.intercom.showToaster(updated_success, updated_changes_updated_success + formValues.dataSetTitle + '!', TOASTER_TYPES.SUCCESS);
       } else {
         if (this.totalFiles) {
           this.intercom.showToaster(updated_please_wait, updated_uploading_new_dataset, TOASTER_TYPES.LOADING, 20);
@@ -176,14 +176,42 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
       title: formValues.dataSetTitle,
       vin: formValues.vin
     }
-    this.batteryRangeControllerService.updateDataSetUsingPATCH(this.dataSet.id, data).subscribe((res: any) => {
-      if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
-        //navigate to data management tab of ev range
-        this.router.navigateByUrl(`/screens/data-science/battery-range-prediction`);
-      } else {
-        this.router.navigateByUrl(`/screens/data-science/li-ion-battery`);
+
+    let popupTitle, popupDescription;
+    if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
+      popupTitle = 'DATA_SCIENCE.EV_RANGE_PREDECTION.EDIT_MSG_TITLE';
+      popupDescription = 'DATA_SCIENCE.EV_RANGE_PREDECTION.EDIT_CONFIRM_MSG';
+    } else {
+      popupTitle = 'DATA_SCIENCE.LI_ION_BATTERY.EDIT_MSG_TITLE';
+      popupDescription = 'DATA_SCIENCE.LI_ION_BATTERY.EDIT_CONFIRM_MSG';
+    }
+
+    const restoreConfirmPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: popupTitle,
+        description: popupDescription,
+        confirmationMsg: 'COMMON.CONFIRM_MSG',
+        confirmButtonText: 'COMMON.YES',  
+        type: TOASTER_TYPES.CONFIRMATION
       }
-    })
+    });
+
+    restoreConfirmPopup.afterClosed().subscribe(result => {
+      if (result?.data === "success") {
+        this.batteryRangeControllerService.updateDataSetUsingPATCH(this.dataSet.id, data).subscribe((res: any) => {
+          if (this.selectedAlgorithm === 'EV_RANGE_PREDICTION') {
+            //navigate to data management tab of ev range
+            this.router.navigateByUrl(`/screens/data-science/battery-range-prediction`);
+          } else {
+            this.router.navigateByUrl(`/screens/data-science/li-ion-battery`);
+          }
+          const updated_success = this.translateService.instant(this.SUCCESS);
+          const updated_changes_updated_success = this.translateService.instant(this.CHANGES_UPDATED_SUCCESS);
+          this.intercom.showToaster(updated_success, updated_changes_updated_success + formValues.dataSetTitle + '!', TOASTER_TYPES.SUCCESS);
+        }
+        );
+      }
+    });
   }
 
   callUploadApi() {
