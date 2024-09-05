@@ -139,13 +139,11 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     });
     dialogRef.afterClosed().subscribe(result => {
       this.roles = result;
-      console.log('The dialog was closed', result);
                 this.updateUserForm.patchValue({
               roles: result.map((r: {
                 name: any;
               }) => r.name).join(', ')
             });
-            console.log('editroles--',this.roles);     
     });
   }
 

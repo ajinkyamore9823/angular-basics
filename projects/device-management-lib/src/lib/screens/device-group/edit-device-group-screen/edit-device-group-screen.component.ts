@@ -537,8 +537,6 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
 
     if (this.activeTab === this.DEVICE_DETAILS) {
       if (!this.validate()) {
-        console.log(this.editDeviceForm.hasError);
-        console.log("missed fields>>>>>>>>>", this.missedFields);
         let errorField1 = updated_device_group_name
         let errorField2 = updated_device_group_description
         let errText = ""
@@ -574,11 +572,8 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
         if (d === null) {
           return false;
         }
-        console.log("popup closed")
 
         if (!this.validate()) {
-          console.log(this.editDeviceForm.hasError);
-          console.log("missed fields>>>>>>>>>", this.missedFields);
           let errorField1 = updated_device_group_name
           let errorField2 = updated_device_group_description
           let errText = ""
@@ -607,14 +602,12 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
         if (this.getformControls()) {
           let params: DeviceGroupDTO | any;
           const deviceIds = this.selectedDevices.map(device => { return device.deviceId });
-          console.log('Selected: ', deviceIds);
           params = {
             description: this.getformControls().deviceGroupDescription.value,
             deviceIds: deviceIds,
             groupName: this.getformControls().deviceTypeName.value,
             groupId: this.selectedDeviceGroupId
           }
-          console.log("Pyshed: ", params);
           // updateDeviceGroupUsingPost
           this.deviceGroupController.updateDeviceGroupUsingPOST(params).subscribe((resp) => {
             this.intercom.publish('selectedDeviceGroup', resp);
@@ -652,11 +645,9 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
       this.selectedCustomer = customer;
     });
     this.selectedDeviceGroup = this.intercom.getPersist('selectedDeviceGroup');
-    console.log("this.selectedDeviceGroup ", this.selectedDeviceGroup)
     if (!this.selectedDeviceGroup && Object.keys(this.selectedDeviceGroup).length === 0) {
       this.router.navigateByUrl('/screens/device-mgmt/view-device-group');
     }
-    console.log('DDD:: ', this.selectedDeviceGroup);
     this.deviceType = this.selectedDeviceGroup.deviceType;
     this.deviceTypeName = this.selectedDeviceGroup.deviceTypeName
     this.filterCriteriaForDevices.deviceTypeId = this.selectedDeviceGroup.deviceTypeId;
@@ -684,7 +675,6 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
     this.selectedDeviceGroupId = this.selectedDeviceGroup.id;
     if (this.selectedDeviceGroupId != null) {
       this.deviceGroupController.getDeviceGroupSummaryUsingGET(this.selectedDeviceGroup.id).subscribe((respd: any) => {
-        console.log('DADSXC: ', respd, respd.content[0].deviceTypeId);
         this.selectedDeviceType = respd.content[0].deviceType;
         if (this.selectedDeviceType == "27") {
           this.sortOptions = [...this.sortOptionsForGATE]
@@ -715,14 +705,12 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
         }
         // this.PAGES = this.preExitendDevices.length;
         this.selectedDevicesId = respd.content.map(d => d.logicalDeviceId);
-        console.log('DADSXC: ', respd, respd.content[0].deviceTypeId);
 
 
         let filter = {
           "filterCriteria": `{\"$and\":[{\"customer_id\":${this.selectedDeviceGroup.customerId}},{\"device_type_id\":${parseInt(this.selectedDeviceGroup.deviceTypeId)}}]}`
         }
 
-        console.log("query array", filter);
         this.currentSelectedFilter = 'deviceType';
         this.getHierarchyData(filter);
         // this.getBusIds(filter);
@@ -746,7 +734,6 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
           // this.selectedDevices.forEach(el => {
           //   this.filteredSelectedDevices = this.devicesForFilter.map((x => { if (el.deviceId === x.deviceId) { x.isChecked = true; } return x; }))
           // });
-          console.log("selDevices>>>>>>>>>", selDevices)
           this.selectedDevicesView = selDevices;
           this.selectedDevices = selDevices;
           this.preExitendDevices = devicesForfilter;
@@ -757,7 +744,6 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
           this.PAGES = this.preExitendDevices.length;
           this.CURR_PAGE = 1;
           //this.selectedDevices = this.devices;
-          console.log("search devices", this.preExitendDevices);
 
         })
         if (this.mapEnabled) {
@@ -792,7 +778,6 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
   getVal(key) {
 
     const v = this.editDeviceForm.get(key).value || '';
-    console.log(key, v);
     if (v.length === 0) { this.missedFields.push(key); }
     return v;
   }
@@ -806,13 +791,11 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
   }
 
   onMapClicked() {
-    console.log(this.mapEnabled);
     this.mapEnabled = !this.mapEnabled;
     setTimeout(() => { this.loadMap(); }, 500);
   }
 
   // updateSearchModel(searched) {
-  // console.log(searched);
   // if (searched.search === '' && searched.value.length === 0) {
   // this.dataSource.data = this.content;
   // } else {
@@ -832,7 +815,6 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
       this.CURR_PAGE = 1;
       this.elPagination.resetPage();
       this.devicesFound = filterData.length;
-      console.log('filtered devices on search text', this.preExitendDevices, this.filteredDevices);
     } else {
       this.devices = PaginationComponent.processPages(this.devicesForFilter, 0, this.PER_PAGE)
       this.PAGES = this.devices.length;
@@ -1013,7 +995,6 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
     this.currentSelectedFilter = 'deviceType';
     this.selectedDeviceType = event.deviceType
     this.deviceType = event;
-    console.log("device type selected", event);
     this.filterCriteriaForDevices.location = {};
     // this.createCampaignData.targetType = event.deviceType;
     // this.createCampaignData.targetTypeId = event.deviceTypeId;
@@ -1050,7 +1031,6 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
     // } else {
     // const hardwareId = this.harwareComponent.hardwareId;
     // const hardwarePosition = this.harwarePosition.hardwarePosition;
-    // console.log('DAWD: ', {
     // customerId: this.selectedCustomer.customerId,
     // deviceTypeId: this.deviceType.deviceTypeId,
     // ...{
@@ -1072,7 +1052,6 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
     // }
     // }).subscribe(d => {
     // this.content = d.content;
-    // console.log('DataSource: ', d);
     // this.PAGES = d.totalPages,
     // this.PER_PAGE = d.size,
     // this.dataSource = new MatTableDataSource<any>(d.content);
@@ -1088,9 +1067,7 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
     // this.preExitendDevices = PaginationComponent.processPages(this.preExitendDevices, this.PAGES, this.PER_PAGE)
     // this.PAGES = this.preExitendDevices.length;
 
-    // console.log("PRE: ", this.preExitendDevices);
     // this.dataSource.data = _.merge(this.dataSource.data, this.preExitendDevices);
-    // console.log('After: ', this.dataSource.data);
     // // this.dataSource.data.forEach(t => {
     // // if (this.selectedDevicesId.includes(t.logicalDeviceId)) {
     // // t.completed = true;
@@ -1180,7 +1157,6 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
     // Remove custom map layers if exists
     this.removeMapLayers();
     this.isLoading = true;
-    console.log("preExitendDevices in map", this.devicesForFilter);
     const responseData = [...this.devicesForFilter];
     const response = {};
     if (responseData && (responseData.length > 0)) {
@@ -1347,10 +1323,8 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
 
   // onFilter() {
   // const source = this.drawingManager.getSource().toJson();
-  // console.log(source.features);
   // if (source.features.length > 0) {
   // const data = source.features[source.features.length - 1];
-  // console.log(data);
 
   // if (data.geometry.coordinates) {
   // this.filterCriteria.$and[1].location.lat = Number(data.geometry.coordinates[1]);
@@ -1368,10 +1342,8 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
 
   onFilter() {
     const source = this.drawingManager.getSource().toJson();
-    console.log("on filter", source.features);
     if (source.features.length > 0) {
       const data = source.features[source.features.length - 1];
-      console.log(data);
 
       if (data.geometry.coordinates) {
         this.filterCriteriaForDevices.location['lat'] = Number(data.geometry.coordinates[1]);
@@ -1380,7 +1352,6 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
       if (data.properties.radius) {
         this.filterCriteriaForDevices.location['radius'] = data.properties.radius;
       }
-      console.log(this.filterCriteria);
       // this.getVehiclesByGeofence();
       this.searchDevices();
     } else {
@@ -1455,23 +1426,17 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
   // }
 
   onSelectDevice(device) {
-    console.log("device", device)
-    console.log("this.selectedDevices.filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})", this.selectedDevices.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)
-
+    
     if (this.selectedDevices.length && this.selectedDevices.some(e => e.deviceId === device.deviceId)) {
       this.selectedDevices = this.selectedDevices.filter(e => e.deviceId !== device.deviceId);
       // this.isDisabled = false;
     }
     else if (this.selectedDevices.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length) {
       this.selectedDevices = this.selectedDevices.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } });
-      console.log("device removed", this.selectedDevices)
 
     } else {
       this.selectedDevices.push(device)
-      console.log("device added", this.selectedDevices)
-
-      console.log("device added length", this.selectedDevices.length)
-
+  
     }
     this.selectedDevicesForFilter = this.selectedDevices;
     //this.selectedDevicesView  = this.selectedDevices;

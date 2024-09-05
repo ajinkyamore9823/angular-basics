@@ -584,7 +584,6 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
   onFilterSelection(selectedVal)
   {
     this.selectedFilterOption=selectedVal;
-    console.log(this.selectedFilterOption);
   }
 
   ngOnDestroy(): void {

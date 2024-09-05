@@ -217,7 +217,6 @@ describe('PopupComponent', () => {
     tick();
 
     expect(window.clearInterval).toHaveBeenCalled();
-    expect(console.log).toHaveBeenCalledWith('Interval cleared');
     discardPeriodicTasks();
   }));
 
