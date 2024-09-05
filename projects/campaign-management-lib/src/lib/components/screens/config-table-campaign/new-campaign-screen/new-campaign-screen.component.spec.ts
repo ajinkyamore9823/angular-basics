@@ -339,6 +339,84 @@ describe('NewCampaignScreenComponent', () => {
     // component.loadMap();
   })
 
+  it('should handle checkPageValidation method call',()=>{
+    component.packageDataCount=1;
+    component.createCampaignData.devices = [{deviceId:1},{deviceId:2}];
+    component.checkPageValidation();
+    expect(component.isDisabled).toBeFalsy();
+    expect(component.contentOptions.isDisabled).toEqual(false);
+  });
+
+  it('should handle calculateBounds method call',()=>{
+    component.rows=[{latitude:12.12,longitude:23.12},{latitude:13.12,longitude:24.12},{latitude:11.12,longitude:22.12}];
+    const dirArray = component.calculateBounds();
+    expect(dirArray).toEqual([22.12,11.12,24.12,13.12]);
+  });
+
+  it('should update packageData when event is not undefined', () => {
+    const event = {
+      data:{packageVersionId:1}
+    };
+    
+    component.packageSelectedEvent(event);
+
+    expect(component.createCampaignData.packageData).toEqual({ packageVersionId: 1 });
+    expect(component.packageDataCount).toEqual(1);
+    expect(localStorage.getItem('selectedPackageVersionId')).toEqual(JSON.stringify(event));
+    expect(component.packageSelectedCheck).toEqual(true);
+  });
+
+
+  it('should reset packageData when event is undefined', () => {
+    component.packageSelectedEvent(undefined);
+
+    expect(component.createCampaignData.packageData).toEqual({});
+    expect(component.packageDataCount).toEqual(0);
+    expect(component.packageSelectedCheck).toEqual(false);
+  });
+
+  it('Should handle afterPageSelected method call',()=>{
+    component.afterPageSelected(1);
+    expect(component.CURR_PAGE).toEqual(1);
+  });
+
+  it('Should handle conStateChange method call',()=>{
+    const type = 'test-type';
+    const data = {
+      value: 'test-value'
+    };
+
+    spyOn(component, 'changeRadioButton');
+
+    component.conStateChange(type, data);
+
+    expect(component.changeRadioButton).toHaveBeenCalledTimes(1);
+    expect(component.changeRadioButton).toHaveBeenCalledWith(data.value, type);
+  });
+
+  it('Should handle checkTabAfterValue method call',()=>{
+    component.showView = 'map';
+    spyOn(component, 'onMapClicked');
+    component.checkTabAfterValue({createBtn:'Create',isDisabled:true});
+    expect(component.onMapClicked).toHaveBeenCalled();
+  });
+
+  it('Should handle showBusFilters method call',()=>{
+    component.currentDeviceType = {
+      deviceTypeName : 'Bus Validator_v2'
+    };
+    const result=component.showBusFilters();
+    expect(result).toBeTruthy();
+  });
+
+  it('Should handle showTvmGateFilters method call',()=>{
+    component.currentDeviceType = {
+      deviceTypeName : 'Bus Validator_v2'
+    };
+    component.showTvmGateFilters();
+  });
+
+
   describe('changeRadioButton',()=>{
     it('when type is selectedConnectionStatus',()=>{
       component.changeRadioButton('Disconnected','selectedConnectionStatus');
