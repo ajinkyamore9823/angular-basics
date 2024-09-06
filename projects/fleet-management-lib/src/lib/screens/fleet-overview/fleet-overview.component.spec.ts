@@ -72,11 +72,11 @@ class MockUserResourceService {
 }
 
 class MockIntercomService {
-  setSelectedModule(module: string) {}
-  setPersist(key: string, value: any) {}
-  getISub(key: string) {
-    return of({ customerId: 123 }); // Mock response
-  }
+setSelectedModule(module: string) {}
+setPersist(key: string, value: any) {}
+getISub(key: string) {
+  return of({ customerId: 123 }); // Mock response
+}
 }
 
 class MockMatDialog {
@@ -890,6 +890,5 @@ describe('FleetOverviewComponent', () => {
     expect(component.getVehicleStatusData).toHaveBeenCalled();
     expect(component.getAlertsData).toHaveBeenCalled();
   });
- 
-  
+
 });

@@ -302,7 +302,6 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
 
   // To-Do - Remove unwanted code
   // processCampaignGraphResponse(data) {
-  //   console.log('ashwin',data)
   //   if (data && (Object.keys(data).length > 0)) {
   //     const monthName = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
   //     let resp = new Array<Object>();
