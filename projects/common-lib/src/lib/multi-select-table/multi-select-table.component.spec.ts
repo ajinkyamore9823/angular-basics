@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed , fakeAsync, tick} from '@angular/core/testing';
 
 import { MultiSelectTableComponent } from './multi-select-table.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -355,6 +355,45 @@ describe('MultiSelectTableComponent', () => {
 
     // Expect that the cols array is updated correctly with the selected columns
     expect(component.cols).toEqual(['serialNo', 'hierarchy.agencyName', 'hierarchy.positionName']);
+  });
+  describe('fetch method', () => {
+    let xhrMock: { open: jasmine.Spy; send: jasmine.Spy; response: string; onload: () => void };
+
+    beforeEach(() => {
+      xhrMock = {
+        open: jasmine.createSpy('open'),
+        send: jasmine.createSpy('send'),
+        response: JSON.stringify({ data: 'mocked data' }),
+        onload: () => {}
+      };
+      spyOn(window, 'XMLHttpRequest').and.returnValue(xhrMock as any);
+    });
+
+    it('should make an XMLHttpRequest to fetch company data', fakeAsync(() => {
+      const callbackSpy = jasmine.createSpy('callback');
+      
+      component.fetch(callbackSpy);
+
+      expect(xhrMock.open).toHaveBeenCalledWith('GET', 'assets/data/company.json');
+      expect(xhrMock.send).toHaveBeenCalled();
+
+      xhrMock.onload();
+      tick();
+
+      expect(callbackSpy).toHaveBeenCalledWith({ data: 'mocked data' });
+    }));
+  });
+
+  describe('afterColSelect method', () => {
+    it('should update cols array and log the event', () => {
+      const consoleSpy = spyOn(console, 'log');
+      const event = 'col1,col2,col3';
+      
+      component.afterColSelect(event);
+
+      expect(component.cols).toEqual(['col1', 'col2', 'col3']);
+      expect(consoleSpy).toHaveBeenCalledWith(event);
+    });
   });
 
 });

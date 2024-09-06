@@ -4,7 +4,7 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { TranslateModule, TranslateLoader, TranslateFakeLoader, TranslateService } from '@ngx-translate/core';
-import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { PlanTripControllerService } from 'api-lib';
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
@@ -12,6 +12,7 @@ import { of, throwError } from 'rxjs';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatStepperModule } from '@angular/material/stepper';
 import { ChangeDetectorRef } from '@angular/core';
+import * as moment from 'moment';
 
 describe('EditTripDetailsComponent', () => {
   let component: EditTripDetailsComponent;
@@ -73,7 +74,7 @@ describe('EditTripDetailsComponent', () => {
 
     mockMatDialog = {
       open: jasmine.createSpy('open').and.returnValue({
-        afterClosed: () => of(true)
+        afterClosed: () => of({ data: 'success' })
       })
     };
     mockIntercomService = {
@@ -912,5 +913,47 @@ describe('EditTripDetailsComponent', () => {
     tick();
     expect(mockPlanTripControllerService.updatePlannedTripUsingPUT).not.toHaveBeenCalled();
   }));
+
+  // it('should successfully save and edit trip details', fakeAsync(() => {
+  //   component.fromDate = new Date('2024-09-02T13:44:07');
+  //   component.tripEndDate = new Date('2024-09-02T13:44:07');
+  //   component.stopsArr = [
+  //     { position: { lat: 15, lon: 15 }, name: 'Stop 1' }
+  //   ];
+  //   component.selectedDropData = { position: { lat: 20, lon: 20 }, name: 'Drop Location' };
+  //   component.selectedPickupData = { position: { lat: 10, lon: 10 }, name: 'Pickup Location' };
+  
+  //   component.saveEditTripDetails();
+  //   tick();
+  //   flush();
+  
+  //   const expectedDestPlaces = [
+  //     { lat: 15, lng: 15, location: 'Stop 1' },
+  //     { lat: 20, lng: 20, location: 'Drop Location' }
+  //   ];
+  
+  //   const expectedSrcPlace = { lat: 10, lng: 10, location: 'Pickup Location' };
+  
+  //   const expectedObj = {
+  //     customerId: '456',
+  //     destPlaces: expectedDestPlaces,
+  //     srcPlace: expectedSrcPlace,
+  //     tripEndTime: '2024-09-02 13:44:07',
+  //     tripStartTime: '2024-09-02 13:44:07'
+  //   };
+  
+  //   const actualArgs = mockPlanTripControllerService.updatePlannedTripUsingPUT.calls.mostRecent().args[1];
+  //   console.log('Expected:', expectedObj);
+  //   console.log('Actual:', actualArgs);
+  
+  //   expect(mockPlanTripControllerService.updatePlannedTripUsingPUT).toHaveBeenCalledWith(
+  //     123, jasmine.objectContaining(expectedObj)
+  //   );
+  
+  //   expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/trip-planning/dashboard-planned-trip');
+  // }));
+  
+  
+  
   
 });

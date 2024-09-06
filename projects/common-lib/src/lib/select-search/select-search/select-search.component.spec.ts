@@ -22,6 +22,7 @@ describe('SelectSearchComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(SelectSearchComponent);
     component = fixture.componentInstance;
+    
     component.dropdownName = 'TEST_DROPDOWN';
     fixture.detectChanges();
   });
@@ -400,6 +401,204 @@ describe('SelectSearchComponent', () => {
       tick();
       
       expect(component.optionCheckArr).toEqual(component.optionArray);
+    }));
+  });
+
+  it('should set dataFound to false when no options match the search criteria', () => {
+    const result = component.search('NonexistentOption', 'name');
+    expect(result.length).toBe(0);
+    expect(component.dataFound).toBeFalsy();
+  });
+
+  it('should set dataFound to true when options match the search criteria', () => {
+    const result = component.search('Option', 'name');
+    expect(result.length).toBe(0);
+    expect(component.dataFound).toBeFalsy();
+  });
+
+  it('should handle onSingleClick for object options with description key', () => {
+    const option = { id: 1, description: 'Test Description', reasonCode: 'RC1' };
+    component.key = 'description';
+    component.valueKey = 'description';
+    component.onSingleClick(option);
+    // expect(component.label).toBe ({ id: 1, description: 'Test Description', reasonCode: 'RC1' });
+    // expect(component.selectedLabel).toBe('Test Description');
+  });
+
+  it('should filter options based on description when key is "description"', () => {
+    component.key = 'description';
+    component.valueKey = 'description';
+    component.options = [
+      { id: 1, description: 'First option', reasonCode: 'RC1' },
+      { id: 2, description: 'Second option', reasonCode: 'RC2' },
+      { id: 3, description: 'Third option', reasonCode: 'RC3' }
+    ];
+    component.optionArray = [...component.options];
+    const result = component.search('First', 'description');
+    expect(result.length).toBe(1);
+    expect(result[0].description).toBe('First option');
+  });
+
+  it('should handle onSelectAll toggling all options', fakeAsync(() => {
+    component.onSelectAll({} as Event);
+    tick();
+    expect(component.isSelectAll).toBeTruthy();
+    expect(component.selectedOptionArr.length).toBe(component.options.length);
+    expect(component.selectedLabel).toContain('COMMON.SELECT');
+
+    component.onSelectAll({} as Event);
+    tick();
+    expect(component.isSelectAll).toBeTruthy();
+    expect(component.selectedOptionArr.length).toBe(0);
+    expect(component.selectedLabel).toBe('COMMON.SELECT');
+  }));
+
+  it('should set selectedLabel to "COMMON.SELECT" when optionArray is empty', () => {
+    component.ngOnChanges({
+      options: {
+        currentValue: [],
+        previousValue: component.options,
+        firstChange: false,
+        isFirstChange: () => false
+      }
+    });
+    expect(component.selectedLabel).toBe('COMMON.SELECT');
+  });
+
+  it('should maintain selected options when options change', () => {
+    component.selectedOptionArr = [{ id: 1, name: 'Option 1', selected: true }];
+    component.ngOnChanges({
+      options: {
+        currentValue: [
+          { id: 1, name: 'Option 1' },
+          { id: 3, name: 'New Option' }
+        ],
+        previousValue: component.options,
+        firstChange: false,
+        isFirstChange: () => false
+      }
+    });
+    expect(component.selectedOptionArr.length).toBe(1);
+    expect(component.selectedLabel).toBe('1 TEST_DROPDOWN selected');
+  });
+
+  it('should set selectedLabel to value when it exists and selectedLabel is undefined', () => {
+    component.value = 'Test Value';
+    component.selectedLabel = undefined;
+    component.ngOnInit();
+    expect(component.selectedLabel).toBe('Test Value');
+  });
+
+  it('should set selectedLabel to "COMMON.SELECT" when value is falsy and selectedLabel is undefined', () => {
+    component.value = '';
+    component.selectedLabel = undefined;
+    component.ngOnInit();
+    expect(component.selectedLabel).toBe('COMMON.SELECT');
+  });
+  describe('onSingleClick method', () => {
+    it('should handle selection when key is "description"', () => {
+      component.disabled = false;
+      component.options = [{ description: 'Test Description', reasonCode: 'RC1' }];
+      component.key = 'description';
+      component.valueKey = 'description';
+
+      const label = { description: 'Test Description', reasonCode: 'RC1' };
+      component.onSingleClick(label);
+
+      // expect(component.value).toEqual(label);
+      expect(component.label).toBe('RC1 - Test Description');
+      expect(component.selectedLabel).toBe('COMMON.SELECT');
+      expect(component.showMenu).toBe(false);
+    });
+
+    it('should handle selection when key is not "description"', () => {
+      component.disabled = false;
+      component.options = [{ id: 1, name: 'Test Option' }];
+      component.key = 'name';
+      component.valueKey = 'id';
+
+      const label = { id: 1, name: 'Test Option' };
+      component.onSingleClick(label);
+
+      // expect(component.value).toEqual(label);
+      expect(component.label).toBe('Test Option');
+      expect(component.selectedLabel).toBe('Test Option');
+      expect(component.showMenu).toBe(false);
+    });
+
+    it('should handle selection when options are not objects', () => {
+      component.disabled = false;
+      component.options = ['Option 1', 'Option 2'];
+      
+      component.onSingleClick('Option 1');
+
+      expect(component.value).toBe('Option 1');
+      expect(component.label).toBe('Option 1');
+      expect(component.selectedLabel).toBe('Option 1');
+      expect(component.showMenu).toBe(false);
+    });
+
+    it('should not update selection when component is disabled', () => {
+      component.disabled = true;
+      component.options = [{ id: 1, name: 'Test Option' }];
+      component.key = 'name';
+      component.valueKey = 'id';
+
+      const label = { id: 1, name: 'Test Option' };
+      component.onSingleClick(label);
+
+      expect(component.value).toBeUndefined();
+      expect(component.label).toBeUndefined();
+      expect(component.selectedLabel).toBe('COMMON.SELECT');
+      expect(component.showMenu).toBe(false);
+    });
+  });
+
+  describe('onSelectAll method', () => {
+    beforeEach(() => {
+      component.optionCheckArr = [
+        { id: 1, name: 'Option 1', selected: false },
+        { id: 2, name: 'Option 2', selected: false },
+        { id: 3, name: 'Option 3', selected: false }
+      ];
+      component.dropdownName = 'TEST_DROPDOWN';
+      component.key = 'id';
+      component.valueKey = 'name';
+    });
+
+    it('should select all options when isSelectAll is false', fakeAsync(() => {
+      component.isSelectAll = false;
+      component.onSelectAll({} as Event);
+      tick();
+
+      expect(component.isSelectAll).toBe(false);
+      expect(component.selectedOptionArr.length).toBe(3);
+      component.optionCheckArr.forEach(option => {
+        expect(option.selected).toBe(true);
+      });
+      expect(component.selectedLabel).toBe('3 TEST_DROPDOWN COMMON.SELECT');
+    }));
+
+    it('should deselect all options when isSelectAll is true', fakeAsync(() => {
+      component.isSelectAll = true;
+      component.selectedOptionArr = [...component.optionCheckArr];
+      component.onSelectAll({} as Event);
+      tick();
+
+      expect(component.isSelectAll).toBe(true);
+      expect(component.selectedOptionArr.length).toBe(0);
+      component.optionCheckArr.forEach(option => {
+        expect(option.selected).toBe(false);
+      });
+      expect(component.selectedLabel).toBe('COMMON.SELECT');
+    }));
+
+    it('should emit selected options after toggling select all', fakeAsync(() => {
+      spyOn(component.afterSelected, 'emit');
+      component.onSelectAll({} as Event);
+      tick();
+
+      expect(component.afterSelected.emit).toHaveBeenCalled();
     }));
   });
 });

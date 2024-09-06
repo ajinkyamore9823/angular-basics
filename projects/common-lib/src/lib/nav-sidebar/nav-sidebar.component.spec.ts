@@ -1,97 +1,202 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { LocalStorageService } from '../services/local-storage.service';
-import { IntercomService } from '../services/intercom.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { NavSidebarComponent } from './nav-sidebar.component';
-import { MatDialogModule } from '@angular/material/dialog';
-import { HttpClientModule } from '@angular/common/http';
+import { IntercomService } from '../services/intercom.service';
+import { Router } from '@angular/router';
 import { MenuService } from '../services/menu.service';
-import { RouterTestingModule } from '@angular/router/testing';
-import { AccountResourceService } from 'api-lib';
+import { of } from 'rxjs';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { CdkAccordion, CdkAccordionModule } from '@angular/cdk/accordion';
 
 describe('NavSidebarComponent', () => {
   let component: NavSidebarComponent;
   let fixture: ComponentFixture<NavSidebarComponent>;
-  // let intercomServiceSpy: jasmine.SpyObj<IntercomService>;
-  // let router: Router;
+  let intercomServiceMock: jasmine.SpyObj<IntercomService>;
+  let routerMock: jasmine.SpyObj<Router>;
+  let menuServiceMock: jasmine.SpyObj<MenuService>;
 
-  let intercomService: IntercomService;
-  let accountResourceService: AccountResourceService;
-  let router: Router;
-  let menuService: MenuService;
-  let activatedRoute: ActivatedRoute;
+  beforeEach(async () => {
+    intercomServiceMock = jasmine.createSpyObj('IntercomService', ['setPersist']);
+    routerMock = jasmine.createSpyObj('Router', ['isActive']);
+    menuServiceMock = jasmine.createSpyObj('MenuService', ['getMenuData', 'setClickedMenuItemAuthorities', 'getClickedMenuItemAuthorities']);
 
-  beforeEach(() => {
-    // const localStorageServiceStub = () => ({ getItem: string => ({}) });
-    // const intercomServiceStub = () => ({
-    //   getISub: string => ({ subscribe: f => f({}) }),
-    //   setPersist: (string, undefined0) => ({})
-    // });
-    // const routerStub = () => ({ navigate: array => ({}) });
-    TestBed.configureTestingModule({
-      schemas: [NO_ERRORS_SCHEMA],
+    await TestBed.configureTestingModule({
       declarations: [NavSidebarComponent],
-      imports: [
-        MatDialogModule,
-        HttpClientModule,
-        RouterTestingModule
-      ],
+      imports: [CdkAccordionModule], 
       providers: [
-        IntercomService,
-        AccountResourceService,
-        { provide: Router, useClass: class { navigate = jasmine.createSpy('navigate'); } }, // Mock Router
-        MenuService,
-        { provide: ActivatedRoute, useValue: {} }
-      ]
-    });
-
-    // Inject the dependencies
-    intercomService = TestBed.inject(IntercomService);
-    accountResourceService = TestBed.inject(AccountResourceService);
-    router = TestBed.inject(Router);
-    menuService = TestBed.inject(MenuService);
-    activatedRoute = TestBed.inject(ActivatedRoute); // Inject ActivatedRoute
+        { provide: IntercomService, useValue: intercomServiceMock },
+        { provide: Router, useValue: routerMock },
+        { provide: MenuService, useValue: menuServiceMock }
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
+    }).compileComponents();
 
     fixture = TestBed.createComponent(NavSidebarComponent);
     component = fixture.componentInstance;
+    menuServiceMock.getMenuData.and.returnValue(of({}));
   });
 
-  // it('can load instance', () => {
-  //   expect(component).toBeTruthy();
-  // });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
 
+  describe('ngOnInit', () => {
+    it('should call getMenuData and populate navItems', fakeAsync(() => {
+      const mockMenuData = {
+        user: {
+          menuGroups: [
+            {
+              menuGroupId: 'group1',
+              toolTip: 'Group 1',
+              imageUrl: 'image1.png',
+              groupName: 'Group 1',
+              menuItems: [
+                { menuId: 'item1', menuName: 'Item 1', pathUrl: '/item1', authorities: ['ADMIN'] }
+              ]
+            }
+          ]
+        }
+      };
 
-  // it(`navItems has default value`, () => {
-  //   expect(component.navItems).toEqual([, , , , , ,]);
-  // });
+      menuServiceMock.getMenuData.and.returnValue(of(mockMenuData));
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const localStorageServiceStub: LocalStorageService = fixture.debugElement.injector.get(
-  //       LocalStorageService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(localStorageServiceStub, 'getItem').and.callThrough();
-  //     spyOn(intercomServiceStub, 'getISub').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(localStorageServiceStub.getItem).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getISub).toHaveBeenCalled();
-  //   });
-  // });
+      component.ngOnInit();
+      tick();
 
-  // it('should set the corresponding showMenu to true and others to false', () => {
-  //   // Create a sample navItems array for testing
-    
-  //   // Call the method with a specific node ('user-mgmt')
-  //   component.showMenu('user-mgmt');
+      expect(menuServiceMock.getMenuData).toHaveBeenCalled();
+      expect(component.navItems.length).toBe(1);
+      expect(component.navItems[0].mode).toBe('group1');
+      expect(component.navItems[0].children.length).toBe(1);
+    }));
 
-  //   // Assert that the corresponding item.showMenu is set to true
-  //   expect(component.navItems[0].showMenu).toBeFalsy();
-  //   expect(component.navItems[1].showMenu).toBeTruthy();
-  //   expect(component.navItems[2].showMenu).toBeFalsy();
-  // });
+    it('should handle empty or invalid menu data', fakeAsync(() => {
+      menuServiceMock.getMenuData.and.returnValue(of({}));
 
+      component.ngOnInit();
+      tick();
+
+      expect(component.navItems.length).toBe(0);
+    }));
+  });
+
+  describe('populateNavItems', () => {
+    it('should populate navItems correctly', () => {
+      const mockMenuGroups = [
+        {
+          menuGroupId: 'group1',
+          toolTip: 'Group 1',
+          imageUrl: 'image1.png',
+          groupName: 'Group 1',
+          menuItems: [
+            { menuId: 'item1', menuName: 'Item 1', pathUrl: '/item1', authorities: ['ADMIN'] }
+          ]
+        }
+      ];
+
+      component.populateNavItems(mockMenuGroups);
+
+      expect(component.navItems.length).toBe(1);
+      expect(component.navItems[0].mode).toBe('group1');
+      expect(component.navItems[0].children.length).toBe(1);
+    });
+
+    it('should handle invalid menu groups', () => {
+      spyOn(console, 'error');
+      component.populateNavItems(null);
+      expect(console.error).toHaveBeenCalledWith('Invalid or empty menu groups.');
+      expect(component.navItems.length).toBe(0);
+    });
+
+    it('should handle invalid menu items', () => {
+      spyOn(console, 'error');
+      const invalidMenuGroups = [{ menuGroupId: 'group1', menuItems: null }];
+      component.populateNavItems(invalidMenuGroups);
+      expect(console.error).toHaveBeenCalledWith('Invalid or empty menu items for group:', jasmine.any(Object));
+      expect(component.navItems.length).toBe(0);
+    });
+  });
+
+  describe('checkLocalStorage', () => {
+    it('should clear localStorage and set clicked menu item authorities', () => {
+      const mockItem = { authorities: ['ADMIN'] };
+      component.checkLocalStorage(mockItem);
+
+      expect(intercomServiceMock.setPersist).toHaveBeenCalledWith('selectedDevice', undefined);
+      expect(intercomServiceMock.setPersist).toHaveBeenCalledWith('selectionCustomer', undefined);
+      expect(menuServiceMock.setClickedMenuItemAuthorities).toHaveBeenCalledWith(['ADMIN']);
+      expect(menuServiceMock.getClickedMenuItemAuthorities).toHaveBeenCalled();
+    });
+  });
+
+  describe('isActiveGroup', () => {
+    it('should return true if any child link is active', () => {
+      const mockGroup = {
+        children: [
+          { link: '/active' },
+          { link: '/inactive' }
+        ]
+      };
+      routerMock.isActive.and.callFake((url) => url === '/active');
+
+      expect(component.isActiveGroup(mockGroup)).toBeTruthy();
+      expect(routerMock.isActive).toHaveBeenCalledWith('/active', false);
+      expect(routerMock.isActive).toHaveBeenCalledWith('/active', false);
+    });
+
+    it('should return false if no child link is active', () => {
+      const mockGroup = {
+        children: [
+          { link: '/inactive1' },
+          { link: '/inactive2' }
+        ]
+      };
+      routerMock.isActive.and.returnValue(false);
+
+      expect(component.isActiveGroup(mockGroup)).toBeFalsy();
+    });
+  });
+
+  describe('showMenu', () => {
+    it('should toggle showMenu for the specified node', () => {
+      component.navItems = [
+        { mode: 'item1', showMenu: false },
+        { mode: 'item2', showMenu: false }
+      ];
+
+      component.showMenu('item1');
+      expect(component.navItems[0].showMenu).toBeTruthy();
+      expect(component.navItems[1].showMenu).toBeFalsy();
+
+      component.showMenu('item1');
+      expect(component.navItems[0].showMenu).toBeFalsy();
+    });
+  });
+
+  describe('hideMenu', () => {
+    it('should set showMenu to false for the specified node', () => {
+      component.navItems = [
+        { mode: 'item1', showMenu: true },
+        { mode: 'item2', showMenu: true }
+      ];
+
+      component.hideMenu('item1');
+      expect(component.navItems[0].showMenu).toBeFalsy();
+      expect(component.navItems[1].showMenu).toBeTruthy();
+    });
+  });
+
+  describe('openSideBar', () => {
+    it('should set openSidebarBool to true', () => {
+      component.openSidebarBool = false;
+      component.openSideBar();
+      expect(component.openSidebarBool).toBeTruthy();
+    });
+  });
+
+  describe('closeSideBar', () => {
+    it('should set openSidebarBool to false', () => {
+      component.openSidebarBool = true;
+      component.closeSideBar();
+      expect(component.openSidebarBool).toBeFalsy();
+    });
+  });
 });

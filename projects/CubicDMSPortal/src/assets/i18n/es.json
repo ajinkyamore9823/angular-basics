@@ -118,7 +118,9 @@
       "ACCESS_DENIED": "Acceso denegado",
       "DOSEN'T_HAVE_PERMISSION": "Su rol actual no tiene permiso para realizar la acción respectiva, comuníquese con el administrador",
       "PLEASE_WAIT": "Espere por favor",
-      "UPDATING_USER": "Actualizando usuario!"
+      "UPDATING_USER": "Actualizando usuario!",
+      "CONFIRM_EDIT_USER": "Confirmar Editar Usuario",
+      "CONFIRM_EDIT_DESC": "¿Está seguro de que desea editar la información del usuario? Tenga en cuenta que la información anterior no será recuperable."    
     }
   },
   "ROLE_MANAGEMENT": {
@@ -213,7 +215,9 @@
       "FAILED_TO_UPDATE_DESC": "Se produjo un error al actualizar la función. Vuelva a intentarlo más tarde.",
       "SELECT_DASHBOARD": "Seleccionar panel",
       "PLEASE_FILL_DETAILS": "Por favor complete los detalles que faltan",
-      "FILL_REQUIRED": "Por favor complete toda la información requerida"
+      "FILL_REQUIRED": "Por favor complete toda la información requerida",
+      "CONFIRM_EDIT_ROLE": "Confirmar Editar rol",
+      "CONFIRM_ROLE_DESC": "¿Está seguro de que desea editar la información del rol? Tenga en cuenta que la información anterior no será recuperable."
     }
   },
   "DEVICE_MANAEMENT": {
@@ -298,7 +302,9 @@
         "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo. Comuníquese con el administrador.",
         "FAILED_TO_UPDATE": "No se pudo actualizar el tipo de dispositivo",
         "FAILED_TO_UPDATE_DESC": "El tipo de dispositivo se utiliza actualmente para dispositivos integrados.",
-        "UPDATE_FAILED_DUE_TO": "El dispositivo de actualización falló debido a \"{{errorDetail}}\""
+        "UPDATE_FAILED_DUE_TO": "El dispositivo de actualización falló debido a \"{{errorDetail}}\"",
+        "CONFIRM_EDIT_DEVICE": "Confirmar Editar tipo de dispositivo",
+        "CONFIRM_EDIT_DEVICE_DESC": "¿Está seguro de que desea realizar cambios en el tipo de dispositivo? Una vez que se edita el tipo de dispositivo, los detalles antiguos no se pueden recuperar. "
       },
       "SOFTWARE_COMPONENTS": {
         "UPLOAD_ATTACHMENT": " Subir un archivo adjunto",
@@ -470,7 +476,10 @@
         "EDIT_GROUP": "Editar Grupo",
         "EDIT_DEVICE_GROUP": "Editar Grupo de Dispositivos",
         "SAVE_GROUP": "Guardar Grupo",
-        "ACCESS_DENIED": "Acceso denegado"
+        "ACCESS_DENIED": "Acceso denegado",
+        "ARE_U_SURE_EDIT": "¿Está seguro de que desea realizar cambios en el grupo de dispositivos? Una vez que se edita el grupo de dispositivos, los detalles antiguos no se pueden recuperar.",
+        "CONFIRM_EDIT_GROUP": "Confirmar editar grupo de dispositivos ",
+        "DO_U_WANT_CONTINUE": "¿Quieres continuar? Haga clic en \"Sí\" para continuar."
       }
     },
     "DEVICE_MONITORING": {
@@ -1693,8 +1702,11 @@
         "ARE_YOU_SURE_SELECTED_CAR": "¿Estás seguro de que has seleccionado un coche adicional para el viaje?",
         "CLICK_YES": "Haga clic en \"Sí\" para continuar.",
         "YES": "Sí",
-        "NO_VEHICLE_DATA_AVAILABLE":"No hay datos del vehículo disponibles"
-
+        "NO_VEHICLE_DATA_AVAILABLE":"No hay datos del vehículo disponibles",
+        "CONFIRM_EDIT_ROUTE": "Editar detalles de la ruta",
+        "CONFIRM_EDIT_ROUTE_DESC": "¿Está seguro de que desea realizar cambios en los detalles de la ruta? Una vez que se editan los detalles de la ruta, los detalles antiguos no se pueden recuperar. ",
+        "CONFIRM_EDIT_VEHICLE": "Editar vehículos y conductores ",
+        "CONFIRM_EDIT_VEHICLE_DESC": "¿Está seguro de que desea realizar cambios en el vehículo y los conductores? Una vez que se editan el vehículo y los conductores, los detalles antiguos no se pueden recuperar. "
       }
     },
     "VEHICLE_MONITORING": {
@@ -1855,7 +1867,9 @@
         "FAILED_UPDATE_VEHICLE_DETAILS_DESC": "Actualmente, el vehículo se utiliza para dispositivos a bordo.",
         "ACCESS_DENIED": "Acceso denegado",
         "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo, comuníquese con el administrador",
-        "UPDATE_VEHICLE_FAILED_DUE_TO": "La actualización del vehículo falló debido a \"{{errorDetail}} \""
+        "UPDATE_VEHICLE_FAILED_DUE_TO": "La actualización del vehículo falló debido a \"{{errorDetail}} \"",
+        "CONFIRM_EDIT_VEHICLE_MONITOR": "Confirmar Editar vehículo",
+        "CONFIRM_EDIT_VEHICLE_MONITOR_DESC": "¿Está seguro de que desea realizar cambios en el seguimiento del vehículo? Una vez editado el seguimiento del vehículo, los detalles antiguos no se pueden recuperar. "
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Monitoreo de vehículos",
@@ -2211,7 +2225,9 @@
         "DAILY":"A DIARIO",
         "WEEKLY":"SEMANALMENTE",
         "MONTHLY":"MENSUAL",
-        "CUSTOM":"COSTUMBRE"
+        "CUSTOM":"COSTUMBRE",
+        "CONFIRM_EDIT_GEOFENCE": "Confirmar Editar Geocerca",
+        "CONFIRM_EDIT_GEOFENCE_DESC": "¿Está seguro de que desea realizar cambios en la geocerca del vehículo? Una vez que se edita la geocerca del vehículo, los detalles antiguos no se pueden recuperar. "
       }
     }
   },
@@ -2622,7 +2638,9 @@
       "FEATURE_RELEVANCE_SCORE": "Puntuación de Relevancia de Características (MAE)",
       "KEY_FACTORS_RUL": "Factores Clave para RUL",
       "BASELINE": "Línea de Base",
-      "CHARGE_CYCLE_NUMBER": "Número de Ciclos de Carga"
+      "CHARGE_CYCLE_NUMBER": "Número de Ciclos de Carga",
+      "EDIT_MSG_TITLE": "Confirmar Editar batería Li-on",
+      "EDIT_CONFIRM_MSG": "¿Está seguro de que desea realizar cambios en la batería Li-on? Una vez que se edita la batería de Li-on, los detalles antiguos no se pueden recuperar."
     },
     "ELECTRIC_POWER_STEERING": {
       "NEW_DATA": "NUEVOS DATOS",
@@ -2706,7 +2724,9 @@
       "UPLOADING": "Subiendo... ",
       "INVALID_FILE_FORMAT": "¡Formato de archivo inválido!",
       "DISCARD": "DESCARTAR",
-      "BROWSE_MORE": "BUSCAR MÁS"
+      "BROWSE_MORE": "BUSCAR MÁS",
+      "CONFIRM_EDIT_EPS": "Confirmar Editar Dirección asistida eléctrica",
+      "CONFIRM_EDIT_EPS_DESC": "¿Está seguro de que desea realizar cambios en la dirección asistida eléctrica? Una vez que se edita la dirección asistida eléctrica, los detalles antiguos no se pueden recuperar. "
     },
     "EV_RANGE_PREDECTION": {
       "DASHBOARD": {
@@ -2748,7 +2768,9 @@
       "DATASET_EXIST_DESC": "El conjunto de datos con este título o ID de vehículo ya existe.",
       "FILE_NOT_SELECTED": "Archivo No Seleccionado",
       "PLEASE_SELECT_FILE": "Por favor seleccione archivos para subir",
-      "DATASET_UPLOADED_SUCCESS": "¡Conjunto de datos subido exitosamente!"
+      "DATASET_UPLOADED_SUCCESS": "¡Conjunto de datos subido exitosamente!",
+      "EDIT_MSG_TITLE": "Confirmar Editar predicción de rango EV",
+      "EDIT_CONFIRM_MSG": "¿Está seguro de que desea realizar cambios en las predicciones de rango EV? Una vez editadas las predicciones Ev-Range, los detalles antiguos no se pueden recuperar."
     },
     "FLEET_INSIGHT_BATTERY": {
       "LOW": "Bajo",
@@ -3149,6 +3171,7 @@
     "LANGUAGE":"IDIOMA",
     "UUIT":"UUIT",
     "CLOSE-1": "Cerrar",
+    "CONFIRM_MSG": "¿Quieres continuar? Haga clic en \"Sí\" para continuar.",
     "SETTINGS": "Ajustes"
   },
   "COLLECTION NAME": "Nombre de la colección",
