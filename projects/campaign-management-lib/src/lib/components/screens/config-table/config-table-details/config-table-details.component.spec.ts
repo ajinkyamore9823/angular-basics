@@ -31,21 +31,24 @@ class MockTranslateService {
 describe('ConfigTableDetailsComponent', () => {
   let component: ConfigTableDetailsComponent;
   let fixture: ComponentFixture<ConfigTableDetailsComponent>;
+  const mockContentVersions = {
+    content:[{fileName:'file1',version:1.2},{fileName:'file2',version:1.3}]
+  };
 
   beforeEach(() => {
     const activatedRouteStub = () => ({
-      queryParams: { subscribe: f => f({}) }
+      queryParams: { subscribe: callback => callback({id:1}) }
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     const packageDataResourceServiceStub = () => ({});
     const packageVersionResourceServiceStub = () => ({});
     const intercomServiceStub = () => ({
       getPersist: string => ({ Name: {} }),
-      setSelectedModule: string => ({})
+      setSelectedModule: jasmine.createSpy('setSelectedModule'),
     });
     const contentDataMappingResourceServiceStub = () => ({
       getAllContentVersionByPackageVersionIdUsingGET: id => ({
-        subscribe: f => f({})
+        subscribe: (callback) => callback(mockContentVersions)
       })
     });
     TestBed.configureTestingModule({
@@ -88,6 +91,10 @@ describe('ConfigTableDetailsComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('ngOnInit', () => {
+    component.ngOnInit();
+  });
+
   it(`innerDisplayedColumns has default value`, () => {
     expect(component.innerDisplayedColumns).toEqual([
       `Table File Name`,
@@ -118,23 +125,6 @@ describe('ConfigTableDetailsComponent', () => {
     expect(component.id).toBeUndefined();
   });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'getContentData').and.callThrough();
-  //     spyOn(component, 'getPackageData').and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(component.getContentData).toHaveBeenCalled();
-  //     expect(component.getPackageData).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //   });
-  // });
-
   describe('onPackageClicked', () => {
     it('makes expected calls', () => {
       const routerStub: Router = fixture.debugElement.injector.get(Router);
@@ -155,19 +145,4 @@ describe('ConfigTableDetailsComponent', () => {
     });
   });
 
-  // describe('getContentData', () => {
-  //   it('makes expected calls', () => {
-  //     const contentDataMappingResourceServiceStub: ContentDataMappingResourceService = fixture.debugElement.injector.get(
-  //       ContentDataMappingResourceService
-  //     );
-  //     spyOn(
-  //       contentDataMappingResourceServiceStub,
-  //       'getAllContentVersionByPackageVersionIdUsingGET'
-  //     ).and.callThrough();
-  //     component.getContentData();
-  //     expect(
-  //       contentDataMappingResourceServiceStub.getAllContentVersionByPackageVersionIdUsingGET
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
 });
