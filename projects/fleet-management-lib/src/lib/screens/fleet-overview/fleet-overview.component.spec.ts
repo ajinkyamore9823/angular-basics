@@ -473,6 +473,7 @@ describe('FleetOverviewComponent', () => {
     const mockTripData = {
       totalDistanceMiles: 1200,
       totalTripCount: 150,
+      userPrefUnitDistance:'miles',
       monthwiseTripDetails: [
         { month: 'Jan', year: '2024', tripCount: 10, distanceInMiles: 300 },
         { month: 'Feb', year: '2024', tripCount: 12, distanceInMiles: 400 }
