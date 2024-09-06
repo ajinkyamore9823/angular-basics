@@ -37,7 +37,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   */
   isAlertsAvailable = false;
   showMenu = false;
-  map: Atlas.Map;
+  map: any;
   popupRef: any;
   multi: any[];
   multi2: any[];
@@ -87,6 +87,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
   quickLinks: IQuickLinksData[] = [];
+  component: { source: any[]; }[];
   
   constructor(private campaignDataResourceService: CampaignDataResourceService,
     private deviceController: DeviceControllerService,
