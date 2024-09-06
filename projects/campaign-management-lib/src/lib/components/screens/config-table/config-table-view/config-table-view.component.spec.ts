@@ -10,13 +10,16 @@ import { ErrorHandlingService, IntercomService, PaginationComponent } from 'comm
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { Renderer2 } from '@angular/core';
+import { UpdatePackageVersionRespDTO } from 'api-lib';
 import { ActiveFaultsDTO, HierarchyDTO, DeviceFilterDTO, PageOfDeviceFilterDTO, PackageVersionNewResponseDTO, PageOfPackageVersionNewResponseDTO } from 'api-lib';
+import { Undefined } from '@microsoft/applicationinsights-core-js';
 
 describe('ConfigTableViewComponent', () => {
   let component: ConfigTableViewComponent;
   let fixture: ComponentFixture<ConfigTableViewComponent>;
   let router: Router;
   let intercomService: jasmine.SpyObj<IntercomService>;
+  // let packageService: jasmine.SpyObj<PackageVersionResourceService>;
   let packageService: jasmine.SpyObj<PackageVersionResourceService>;
   let deviceControllerService: jasmine.SpyObj<DeviceControllerService>;
   let fileUploadRequestService: jasmine.SpyObj<FileUploadRequestResourceService>;
@@ -63,7 +66,7 @@ describe('ConfigTableViewComponent', () => {
     // Setup default spy return values
     intercomService.getISub.and.returnValue(new BehaviorSubject({ customerId: '12345' }));
     translateService.instant.and.returnValue('Translated Message');
-    packageService.getPackageVersionBySearchCriteriaUsingPOST.and.returnValue(of(new HttpResponse({ body: { content: [] } })));
+    // packageService.getPackageVersionBySearchCriteriaUsingPOST.and.returnValue(of(new HttpResponse({ body: { content: [] } })));
   });
 
   it('should create', () => {
@@ -135,6 +138,142 @@ describe('ConfigTableViewComponent', () => {
     component.mouseLeave(row);
     expect(component.selectedRow).toBeNull();
   });
+
+  it('should update package version with new activation date', fakeAsync(() => {
+    const mockEvent = '2023-09-10T10:00:00Z';
+    component.selectedRow = { Id: 1, Description: 'Test Description' };
+    const mockResponse: UpdatePackageVersionRespDTO = { 
+      description: 'Updated Description',
+      updatedOn: new Date('2023-09-10T10:00:00Z')
+    };
+    packageService.updatePackageVersionUsingPUT.and.returnValue(of(new HttpResponse<UpdatePackageVersionRespDTO>({ body: mockResponse })));
+    spyOn(component, 'getPackageData');
+
+    component.afterDateSelected(mockEvent);
+    tick();
+
+    expect(packageService.updatePackageVersionUsingPUT).toHaveBeenCalledWith({
+      activationTime: mockEvent,
+      description: 'Test Description',
+      packageVersionId: 1
+    });
+    expect(intercomService.showToaster).toHaveBeenCalledWith(jasmine.any(String), jasmine.any(String), jasmine.any(String));
+    expect(component.show).toBe(0);
+    expect(component.getPackageData).toHaveBeenCalled();
+  }));
+
+  it('should handle error when downloading package', fakeAsync(() => {
+    const mockFile = { data: { packageVersionId: 1 } };
+    fileUploadRequestService.downloadPackageUsingGET.and.returnValue(throwError(() => new Error('Download failed')));
   
+    component.downloadPackage(mockFile);
+    tick();
+  
+    expect(intercomService.showToaster).toHaveBeenCalledWith(jasmine.any(String), jasmine.any(String), jasmine.any(String));
+  }));
+
+  it('should get devices with package version ID', fakeAsync(() => {
+    const mockElement = { Name: 'Test Package', data: { packageVersionId: 1 } };
+    const mockDevices: PageOfDeviceFilterDTO = {
+      content: [{ id: 'device1' } as DeviceFilterDTO, { id: 'device2' } as DeviceFilterDTO],
+      totalElements: 2,
+      size: 10,
+      number: 0
+    };
+    intercomService.getPersist.and.returnValue({ customerId: 'customer1' });
+    deviceControllerService.getDevicesWithPkgVersionIdUsingGET.and.returnValue(of(new HttpResponse<PageOfDeviceFilterDTO>({ body: mockDevices })));
+
+    component.getDevicesWithPkgVersionId(mockElement);
+    tick();
+
+    expect(component.packageName).toBe('Test Package');
+    expect(component.deviceData).toEqual(undefined);
+    expect(deviceControllerService.getDevicesWithPkgVersionIdUsingGET).toHaveBeenCalledWith('customer1', 1);
+  }));
+  it('should download package', fakeAsync(() => {
+    const mockFile = { data: { packageVersionId: 1 } };
+    const mockResponse = { body: JSON.stringify({ downloadUrl: 'http://example.com/download' }) };
+    fileUploadRequestService.downloadPackageUsingGET.and.returnValue(of(new HttpResponse(mockResponse)));
+    spyOn(window, 'open');
+
+    component.downloadPackage(mockFile);
+    tick();
+
+    expect(fileUploadRequestService.downloadPackageUsingGET).toHaveBeenCalledWith(1);
+    expect(window.open).toHaveBeenCalledWith( undefined, '_blank');
+  }));
+  
+
+  it('should sort data correctly when property is DATE', () => {
+    component.dataSource1 = [
+      { DATE: '2023-01-01T00:00:00Z' },
+      { DATE: '2023-01-03T00:00:00Z' },
+      { DATE: '2023-01-02T00:00:00Z' }
+    ];
+    component.isDesc = false;
+
+    spyOn(PaginationComponent, 'processPages').and.returnValue([['mockedPage']]);
+
+    component.sort('DATE');
+
+    expect(component.isDesc).toBe(true);
+    expect(component.dataSource1).toEqual([
+      { DATE: '2023-01-01T00:00:00Z' },
+      { DATE: '2023-01-02T00:00:00Z' },
+      { DATE: '2023-01-03T00:00:00Z' }
+    ]);
+
+    component.sort('DATE');
+
+    expect(component.isDesc).toBe(false);
+    expect(component.dataSource1).toEqual([
+      { DATE: '2023-01-03T00:00:00Z' },
+      { DATE: '2023-01-02T00:00:00Z' },
+      { DATE: '2023-01-01T00:00:00Z' }
+    ]);
+  });
+
+  it('should sort data correctly when property is not DATE', () => {
+    component.dataSource1 = [
+      { Name: 'B Package' },
+      { Name: 'C Package' },
+      { Name: 'A Package' }
+    ];
+    component.isDesc = false;
+
+    spyOn(PaginationComponent, 'processPages').and.returnValue([['mockedPage']]);
+
+    component.sort('Name');
+
+    expect(component.isDesc).toBe(true);
+    expect(component.dataSource1).toEqual([
+      { Name: 'A Package' },
+      { Name: 'B Package' },
+      { Name: 'C Package' }
+    ]);
+
+    component.sort('Name');
+
+    expect(component.isDesc).toBe(false);
+    expect(component.dataSource1).toEqual([
+      { Name: 'C Package' },
+      { Name: 'B Package' },
+      { Name: 'A Package' }
+    ]);
+  });
+
+  it('should update dataSource after sorting', () => {
+    component.dataSource1 = [{ Name: 'A' }, { Name: 'B' }];
+    component.PAGES = 1;
+    component.PER_PAGE = 10;
+
+    const mockProcessedPages = [['mockedPage']];
+    spyOn(PaginationComponent, 'processPages').and.returnValue(mockProcessedPages);
+
+    component.sort('Name');
+
+    expect(PaginationComponent.processPages).toHaveBeenCalledWith(component.dataSource1, component.PAGES, component.PER_PAGE);
+    expect(component.dataSource).toEqual(mockProcessedPages);
+  });
 
 });

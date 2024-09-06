@@ -47,6 +47,7 @@ describe('SoftwareNewCampaignScreenComponent', () => {
   let mockTranslateService: any;
 
   beforeEach(() => {
+    
     const deviceControllerSpyObj = jasmine.createSpyObj('DeviceControllerService', ['getDeviceDetailsBySearchUsingPOST']);
     // const intercomSpyObj = jasmine.createSpyObj('IntercomService', ['getPersist','showToaster']);
     translateServiceSpy = jasmine.createSpyObj('TranslateService', ['instant']);
@@ -2167,5 +2168,192 @@ describe('SoftwareNewCampaignScreenComponent', () => {
       expect(component.PAGES).toBe(1);
     });
   });
+  it("should handle getBusIds method call",()=>{
+    const deviceController:DeviceControllerService = fixture.debugElement.injector.get(DeviceControllerService);
+    spyOn(deviceController,'getDeviceWithBusPositionUsingPOST').and.callThrough();
 
+    component.getBusIds({});
+
+    expect(component.devicePositions).toEqual([]);
+    expect(component.isDevicePosition).toBeTruthy();
+    expect(component.selectedBusIds).toEqual([]);
+    expect(component.filterCriteria.selectedBusIds).toEqual("");
+    expect(component.filterCriteria.selectedDevicePositions).toEqual("");
+  });
+  it("should handle getBusPositions method call",()=>{
+    const busIds = ['1','2'];
+    component.busIds = [{busId:1,devicePositions:[1, 2, 3]},{busId:2,devicePositions:[]}];
+    component.getBusPositions(busIds,false);
+    expect(component.devicePositions).toEqual([{ key: 1 }, { key: 2 }, { key: 3 },]);
+  });
+
+  it("should handle getBusPositions method call if busIds empty",()=>{
+    const busIds = [];
+    component.busIds = [{busId:1,devicePositions:[1, 2, 3]},{busId:2,devicePositions:[]}];
+    component.getBusPositions(busIds,false);
+    expect(component.devicePositions).toEqual([]);
+    expect(component.isDevicePosition).toBeTruthy();
+  });
+  it('afterSelectingAgency method if part',()=>{
+    const event = 'agency1,agency2'
+    spyOn(component,'searchDevices');
+    component.afterSelectingAgency(event);
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedAgencies).toEqual('["agency1","agency2"]');
+  });
+
+  it('afterSelectingAgency method else part',()=>{
+    const event = ''
+    spyOn(component,'searchDevices');
+    component.afterSelectingAgency(event);
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedAgencies).toEqual("");
+  });
+
+  it('afterSelectingOperator method if part',()=>{
+    const event = 'operation1,operation2'
+    spyOn(component,'searchDevices');
+    component.afterSelectingOperator(event);
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedOperators).toEqual('["operation1","operation2"]');
+  });
+
+  it('afterSelectingOperator method else part',()=>{
+    const event = ''
+    spyOn(component,'searchDevices');
+    component.afterSelectingOperator(event);
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedOperators).toEqual("");
+  });
+
+  it('afterSelectingFacility method if part',()=>{
+    const event = 'facility1,facility2'
+    spyOn(component,'searchDevices');
+    component.afterSelectingFacility(event);
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedFacilities).toEqual('["facility1","facility2"]');
+  });
+
+  it('afterSelectingFacility method else part',()=>{
+    const event = ''
+    spyOn(component,'searchDevices');
+    component.afterSelectingFacility(event);
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedFacilities).toEqual("");
+  });
+
+  it('afterSelectingStation method if part',()=>{
+    const event = 'station1,station2'
+    spyOn(component,'searchDevices');
+    component.afterSelectingStation(event);
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedStations).toEqual('["station1","station2"]');
+  });
+
+  it('afterSelectingStation method else part',()=>{
+    const event = ''
+    spyOn(component,'searchDevices');
+    component.afterSelectingStation(event);
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedStations).toEqual("");
+  });
+
+  it('afterSelectingSubStation method if part',()=>{
+    const event = 'SubStation1,SubStation2'
+    spyOn(component,'searchDevices');
+    component.afterSelectingSubStation(event);
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedSubStations).toEqual('["SubStation1","SubStation2"]');
+  });
+
+  it('afterSelectingSubStation method else part',()=>{
+    const event = ''
+    spyOn(component,'searchDevices');
+    component.afterSelectingSubStation(event);
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedSubStations).toEqual("");
+  });
+
+  it('afterSelectingStDevicePositions method if part',()=>{
+    const event = 'StDevicePosition1,StDevicePosition2'
+    spyOn(component,'searchDevices');
+    component.afterSelectingStDevicePositions(event);
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedStationDevicePosition).toEqual('["StDevicePosition1","StDevicePosition2"]');
+  });
+
+  it('afterSelectingStDevicePositions method else part',()=>{
+    const event = ''
+    spyOn(component,'searchDevices');
+    component.afterSelectingStDevicePositions(event);
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedStationDevicePosition).toEqual("");
+  });
+
+  it('afterSelectingGateArray method if part',()=>{
+    const event = 'GateArray1,GateArray2'
+    spyOn(component,'searchDevices');
+    component.afterSelectingGateArray(event);
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedGateArray).toEqual('["GateArray1","GateArray2"]');
+  });
+
+  it('afterSelectingGateArray method else part',()=>{
+    const event = ''
+    spyOn(component,'searchDevices');
+    component.afterSelectingGateArray(event);
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedGateArray).toEqual("");
+  });
+
+  it('afterSelectingArrayPosition method if part',()=>{
+    spyOn(component,'searchDevices');
+    component.afterSelectingArrayPosition(1)
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedArrayPosition).toEqual("[1]");
+
+    component.afterSelectingArrayPosition('1,2,3');
+    expect(component.filterCriteria.selectedArrayPosition).toEqual("[1,2,3]");
+  });
+
+  it('afterSelectingArrayPosition method else part',()=>{
+    spyOn(component,'searchDevices');
+    component.afterSelectingArrayPosition('')
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedArrayPosition).toEqual("");
+  });
+
+  it('afterSelectingBusId method if part',()=>{
+    spyOn(component,'searchDevices');
+    component.afterSelectingBusId(1)
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedBusIds).toEqual("[1]");
+
+    component.afterSelectingBusId('1,2,3');
+    expect(component.filterCriteria.selectedBusIds).toEqual("[1,2,3]");
+  });
+
+  it('afterSelectingBusId method else part',()=>{
+    spyOn(component,'searchDevices');
+    component.afterSelectingBusId('')
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedBusIds).toEqual("");
+  });
+
+  it('afterSelectingPositions method if part',()=>{
+    spyOn(component,'searchDevices');
+    component.afterSelectingPositions(1)
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedDevicePositions).toEqual("[1]");
+
+    component.afterSelectingPositions('1,2,3');
+    expect(component.filterCriteria.selectedDevicePositions).toEqual("[1,2,3]");
+  });
+
+  it('afterSelectingPositions method else part',()=>{
+    spyOn(component,'searchDevices');
+    component.afterSelectingPositions('')
+    expect(component.searchDevices).toHaveBeenCalled();
+    expect(component.filterCriteria.selectedDevicePositions).toEqual("");
+  });
 });
