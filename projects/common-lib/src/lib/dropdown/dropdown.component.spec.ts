@@ -101,4 +101,58 @@ describe('DropdownComponent', () => {
     expect(component.label).toBe(label);
     expect(component.showMenu).toBe(false);
   });
+  it('should not update value and label when disabled', () => {
+    component.disabled = true;
+    component.options = ['Option 1', 'Option 2'];
+    const label = 'Option 1';
+    component.onClick(label);
+    expect(component.value).not.toBe(label);
+    expect(component.label).not.toBe(label);
+    expect(component.showMenu).toBe(false);
+  });
+
+  it('should emit afterSelected event when onClick is called', () => {
+    spyOn(component.afterSelected, 'emit');
+    component.disabled = false;
+    component.options = ['Option 1', 'Option 2'];
+    const label = 'Option 1';
+    component.onClick(label);
+    expect(component.afterSelected.emit).toHaveBeenCalledWith(label);
+  });
+
+  it('should set value and label when setValue is called', () => {
+    const option = 'New Option';
+    component.setValue(option);
+    expect(component.value).toBe(option);
+    expect(component.label).toBe(option);
+  });
+
+  it('should not set value and label when setValue is called with falsy value', () => {
+    component.value = 'Original Value';
+    component.label = 'Original Label';
+    component.setValue(null);
+    expect(component.value).toBe('Original Value');
+    expect(component.label).toBe('Original Label');
+  });
+
+  it('should convert date correctly', () => {
+    const date = '2023-08-27';
+    const result = component.convertDate(date);
+    expect(result instanceof Date).toBeTruthy();
+    expect(result.toISOString().split('T')[0]).toBe(date);
+  });
+
+  it('should convert date for label correctly', () => {
+    component.label = 'Test Date';
+    const date = '2023-08-27';
+    const result = component.convertDateForLabel(date);
+    expect(result instanceof Date).toBeTruthy();
+    // expect(result.toISOString().split('T')[0]).toBe(date);
+  });
+
+  it('should return "COMMON.SELECT" when convertDateForLabel is called with default label', () => {
+    component.label = 'COMMON.SELECT';
+    const result = component.convertDateForLabel('2023-08-27');
+    expect(result).toBe('COMMON.SELECT');
+  });
 });

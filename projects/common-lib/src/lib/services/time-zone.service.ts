@@ -9,7 +9,7 @@ export class TimeZoneService {
   constructor() { }
 
   UTCtoLocalTimeZone(value: any): any {
-    if (value !== null && value !== undefined && value !== NaN && value !== '') {
+    if (value !== null && value !== undefined && !Number.isNaN(value) && value !== '') {
 
       const DateUTC: number = new Date(value + ' UTC').getTime();
 
@@ -23,7 +23,7 @@ export class TimeZoneService {
     }
   }
   UTCtoLocalTimeZoneCustomString(value: any): any {
-    if (value !== null && value !== undefined && value !== NaN && value !== '') {
+    if (value !== null && value !== undefined && !Number.isNaN(value) && value !== '') {
       let DateUTC: number;
       let intermediateFormatedTime;
       let finalFormatedTime;
@@ -50,7 +50,7 @@ export class TimeZoneService {
   }
 
   UTCtoLocalTimeZoneCustomFormatString(value: any, format: string): any {
-    if (value !== null && value !== undefined && value !== NaN && value !== '') {
+    if (value !== null && value !== undefined && !Number.isNaN(value) && value !== '') {
       const valueList = value.split('T');
       value = valueList[0] + ' ' + valueList[1];
       let DateUTC: number;
@@ -78,7 +78,7 @@ export class TimeZoneService {
   }
 
   UTCtoLocalTimeZoneOTAFormatStringFromSeconds(value: any): any {
-    if (value !== null && value !== undefined && value !== NaN && value !== '') {
+    if (value !== null && value !== undefined && !Number.isNaN(value) && value !== '') {
       // const DateUTC: number = new Date(value + ' UTC');
 
       const intermediateFormatedTime = new Date(Date.UTC(1970, 0, 1)); // Epoch

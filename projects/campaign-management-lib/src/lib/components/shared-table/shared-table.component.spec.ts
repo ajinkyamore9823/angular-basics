@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { EventEmitter, NO_ERRORS_SCHEMA } from '@angular/core';
 import { DeviceTypeControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService } from 'common-lib';
 import { FormControl, FormGroup, FormsModule } from '@angular/forms';
@@ -36,9 +36,13 @@ describe('SharedTableComponent', () => {
     fixture = TestBed.createComponent(SharedTableComponent);
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
+    component.formDataChanged = new EventEmitter<any>();
+    component.newConfigTblPkgForm = new FormGroup({
+      selectedDate: new FormControl(new Date('2024-08-26'))
+    });
     intercomService = TestBed.inject(IntercomService); // Inject IntercomService
     spyOn(intercomService, 'getISub').and.returnValue(null);
-    component.fileData = [
+    component.fileData = [  
       // Example file data to use in the test case
       {
         OpSoftwareManifestCollection: {
@@ -358,6 +362,52 @@ describe('SharedTableComponent', () => {
     spyOn(component.selectedCustomerSubscription, 'unsubscribe'); 
     fixture.destroy();
     expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
+  });
+
+  it('should remove all spaces from a string', () => {
+    const result = component.getColumn('This is a test');
+    expect(result).toEqual('Thisisatest');
+  });
+
+  it('should update selectedDate and formData.activationDate and call checkPageValidation with correct argument', () => {
+    const mockDate = new Date('2024-08-26');
+    
+    // Spy on the checkPageValidation method
+    spyOn(component, 'checkPageValidation');
+
+    // Call the method with the mock date
+    component.afterDateSelected(mockDate);
+
+    // Expectations
+    expect(component.selectedDate).toBe(mockDate);
+    expect(component.formData.activationDate).toBe(mockDate);
+    expect(component.checkPageValidation).toHaveBeenCalledWith({createBtn: 'Upload'});
+  });
+
+  it('should set deviceType, log to console, and emit formDataChanged when formData is present', () => {
+    // Mock formData
+    const mockFormData = {
+      metaData: {
+        hardwareType: 'MockHardwareType'
+      }
+    };
+
+    // Spy on console.log
+    spyOn(console, 'log');
+
+    // Spy on formDataChanged event emitter
+    spyOn(component.formDataChanged, 'emit');
+
+    // Set formData and call ngOnChanges
+    component.formData = mockFormData;
+    component.ngOnChanges();
+
+    // Expectations
+    expect(component.deviceType).toBe(mockFormData.metaData.hardwareType);
+    expect(console.log).toHaveBeenCalledWith(component.deviceType, 'formdata changed', component.formData);
+    expect(component.formDataChanged.emit).toHaveBeenCalledWith(component.formData);
+    expect(console.log).toHaveBeenCalledWith('date from shared', component.newConfigTblPkgForm);
+    expect(console.log).toHaveBeenCalledWith('date from shared1', component.newConfigTblPkgForm.controls.selectedDate.value);
   });
 
 });

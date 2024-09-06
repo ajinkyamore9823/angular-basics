@@ -156,4 +156,51 @@ describe('ErrorComponent', () => {
     setup({type: ErrorType.UNKNOWN_ERROR, title: null, description: null, forwardNavigationUrl: 'url'});
     expect(component.errorType).not.toEqual(null);
   });
+  it('should set error icon, title and description for NO_APPLICATIONS error type', () => {
+    setup({type: ErrorType.NO_APPLICATIONS});
+    expect(component.errorIconUrl).toBe('assets/img/errors/documents_not_uploaded.svg');
+    expect(component.errorTitle).toBe(ErrorTypeMessages.NO_APPLICATIONS_TITLE); 
+    expect(component.errorDescription).toBe(ErrorTypeMessages.NO_APPLICATIONS_DESCRIPTION);
+  });
+
+  it('should set error icon, title and description for NO_FIRMWARES error type', () => {
+    setup({type: ErrorType.NO_FIRMWARES});
+    expect(component.errorIconUrl).toBe('assets/img/errors/documents_not_uploaded.svg');
+    expect(component.errorTitle).toBe(ErrorTypeMessages.NO_FIRMWARES_TITLE);
+    expect(component.errorDescription).toBe(ErrorTypeMessages.NO_FIRMWARES_DESCRIPTION);  
+  });
+
+  it('should set error icon, title and description for NO_DOCUMENTS error type', () => {
+    setup({type: ErrorType.NO_DOCUMENTS});
+    expect(component.errorIconUrl).toBe('assets/img/errors/documents_not_uploaded.svg'); 
+    expect(component.errorTitle).toBe(ErrorTypeMessages.NO_DOCUMENTS_TITLE);
+    expect(component.errorDescription).toBe(ErrorTypeMessages.NO_DOCUMENTS_DESCRIPTION);
+  });
+
+  it('should override default error title if provided in query params', () => {
+    setup({type: ErrorType.ACCESS_DENIED, title: 'Custom error title'});
+    expect(component.errorTitle).toBe('Custom error title');
+  });
+
+  it('should override default error description if provided in query params', () => {
+    setup({type: ErrorType.ACCESS_DENIED, description: 'Custom error description'});
+    expect(component.errorDescription).toBe('Custom error description');  
+  });
+
+  // it('should navigate forward when forwardNavigationUrl is provided', () => {
+  //   setup({forwardNavigationUrl: 'forward/url', forwardNavigationQueryParams: {q: 1}});
+  //   spyOn(component.router, 'navigate');
+  //   component.goForward();
+  //   expect(component.router.navigate).toHaveBeenCalledWith(
+  //     ['forward/url'], 
+  //     {queryParams: {q: 1}}
+  //   );
+  // });
+
+  it('should not navigate forward when forwardNavigationUrl is not provided', () => {
+    setup({forwardNavigationUrl: null});
+    spyOn(component.router, 'navigate');
+    component.goForward();
+    expect(component.router.navigate).not.toHaveBeenCalled();
+  });
 });

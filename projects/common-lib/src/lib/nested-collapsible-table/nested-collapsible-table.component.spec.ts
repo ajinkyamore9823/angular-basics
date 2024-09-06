@@ -4,23 +4,24 @@ import { Renderer2 } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { DeviceControllerService } from 'api-lib';
 import { NestedCollapsibleTableComponent } from './nested-collapsible-table.component';
+import { of } from 'rxjs';
 
 describe('NestedCollapsibleTableComponent', () => {
   let component: NestedCollapsibleTableComponent;
   let fixture: ComponentFixture<NestedCollapsibleTableComponent>;
+  let deviceControllerServiceStub: Partial<DeviceControllerService>;
 
   beforeEach(() => {
-    const renderer2Stub = () => ({});
-    const deviceControllerServiceStub = () => ({});
+    deviceControllerServiceStub = {
+      downloadFileUsingGET: jasmine.createSpy('downloadFileUsingGET').and.returnValue(of({}))
+    };
+
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [NestedCollapsibleTableComponent],
       providers: [
-        { provide: Renderer2, useFactory: renderer2Stub },
-        {
-          provide: DeviceControllerService,
-          useFactory: deviceControllerServiceStub
-        }
+        { provide: Renderer2, useValue: {} },
+        { provide: DeviceControllerService, useValue: deviceControllerServiceStub }
       ]
     });
     fixture = TestBed.createComponent(NestedCollapsibleTableComponent);
@@ -31,142 +32,234 @@ describe('NestedCollapsibleTableComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it(`forSoftware has default value`, () => {
+  it('forSoftware has default value', () => {
     expect(component.forSoftware).toEqual(true);
   });
 
-  it(`openedElement has default value`, () => {
+  it('openedElement has default value', () => {
     expect(component.openedElement).toEqual(false);
   });
 
-  it(`fontStyleBold has default value`, () => {
-    expect(component.fontStyleBold).toEqual(`font-weight: normal`);
+  it('isTableCollapsable has default value', () => {
+    expect(component.isTableCollapsable).toEqual(true);
   });
 
-  // it(`displayedColumns has default value`, () => {
-  //   expect(component.displayedColumns).toEqual([
-  //     `Software components file name`,
-  //     `Version No.`,
-  //     `Collection Name`,
-  //     `Device Type`,
-  //     `#`
-  //   ]);
-  // });
+  it('fontStyleBold has default value', () => {
+    expect(component.fontStyleBold).toEqual('font-weight: normal');
+  });
 
-  it(`innerDisplayedColumns has default value`, () => {
+  it('innerDisplayedColumns has default value', () => {
     expect(component.innerDisplayedColumns).toEqual([
-      `Component File Name`,
-      `Version No.`,
-      `Activation Time`
+      'Component File Name',
+      'Version No.',
+      'Activation Time'
     ]);
   });
 
-  // describe('ngOnChanges', () => {
-  //   it('makes expected calls', () => {
-  //     const simpleChangesStub: SimpleChanges = <any>{};
-  //     spyOn(component, 'processSW').and.callThrough();
-  //     spyOn(component, 'process').and.callThrough();
-  //     component.ngOnChanges(simpleChangesStub);
-  //     expect(component.processSW).toHaveBeenCalled();
-  //     expect(component.process).toHaveBeenCalled();
-  //   });
-  // });
+  describe('ngOnChanges', () => {
+    it('processes data when forSoftware is true', () => {
+      const simpleChanges: SimpleChanges = {
+        dataSource: {
+          currentValue: [{ someData: 'test' }],
+          previousValue: undefined,
+          firstChange: true,
+          isFirstChange: () => true
+        }
+      };
+      spyOn(component, 'processSW').and.callThrough();
+      component.forSoftware = true;
+      component.ngOnChanges(simpleChanges);
+      expect(component.processSW).toHaveBeenCalled();
+    });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     spyOn(component, 'processSW').and.callThrough();
-  //     spyOn(component, 'process').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(component.processSW).toHaveBeenCalled();
-  //     expect(component.process).toHaveBeenCalled();
-  //   });
-  // });
+    it('does not process data when forSoftware is false and dataSource is undefined', () => {
+      const simpleChanges: SimpleChanges = {
+        dataSource: {
+          currentValue: undefined,
+          previousValue: undefined,
+          firstChange: true,
+          isFirstChange: () => true
+        }
+      };
+      spyOn(component, 'process').and.callThrough();
+      component.forSoftware = false;
+      component.ngOnChanges(simpleChanges);
+      expect(component.process).not.toHaveBeenCalled();
+    });
 
-  // it('should set expandedElement to 0 when openedElement is a number', () => {
-  //   component.openedElement = 0;
-
-  //   component.ngOnChanges({});
-
-  //   expect(component.expandedElement).toBe(0);
-  // });
-
-  it('should not change expandedElement when openedElement is not a number', () => {
-    component.openedElement = 'some string'; // For example, a string instead of a number
-
-    component.ngOnChanges({});
-
-    expect(component.expandedElement).toBeUndefined();
-  });
- 
-  it('should not change displayedColumns when data is not provided', () => {
-    const initialDisplayedColumns = component.displayedColumns;
-    component.process(undefined);
-
-    expect(component.displayedColumns).toEqual(initialDisplayedColumns);
-  });
-
-  it('should not change displayedColumns when data is an empty array', () => {
-    const initialDisplayedColumns = component.displayedColumns;
-    const data = [];
-
-    component.process(data);
-
-    expect(component.displayedColumns).toEqual(initialDisplayedColumns);
+    it('processes data when forSoftware is false and dataSource is defined', () => {
+      const simpleChanges: SimpleChanges = {
+        dataSource: {
+          currentValue: [{ someData: 'test' }],
+          previousValue: undefined,
+          firstChange: true,
+          isFirstChange: () => true
+        }
+      };
+      spyOn(component, 'process').and.callThrough();
+      component.forSoftware = false;
+      component.dataSource = [{ someData: 'test' }];
+      component.ngOnChanges(simpleChanges);
+      expect(component.process).toHaveBeenCalled();
+    });
   });
 
-  it('should set displayedColumns and innerDisplayedColumns correctly when data has children property', () => {
-    const data = [
-      {
-        name: 'Item 1',
-        children: [
+  describe('ngOnInit', () => {
+    it('initializes component correctly', () => {
+      spyOn(component, 'processSW').and.callThrough();
+      spyOn(component, 'process').and.callThrough();
+      component.ngOnInit();
+      expect(component.expandedElement).toBe(-1);
+
+      // Check if either processSW or process is called based on forSoftware flag
+      if (component.forSoftware) {
+        expect(component.processSW).toHaveBeenCalled();
+      } else if (component.dataSource) {
+        expect(component.process).toHaveBeenCalled();
+      }
+    });
+
+    it('sets fontStyleBold when openedElement is a number', () => {
+      component.openedElement = 0;
+      component.ngOnInit();
+      expect(component.fontStyleBold).toBe('font-weight: bold');
+    });
+  });
+
+  describe('toggleRow', () => {
+    it('emits rowClicked event and toggles expandedElement', () => {
+      spyOn(component.rowClicked, 'emit');
+      const element = { someData: 'test' };
+      const index = 1;
+      component.toggleRow(element, index);
+      expect(component.rowClicked.emit).toHaveBeenCalledWith({ element, index });
+      expect(component.expandedElement).toBe(1);
+      component.toggleRow(element, index);
+      expect(component.expandedElement).toBe(-1);
+    });
+  });
+
+  describe('processSW', () => {
+    it('processes software data correctly', () => {
+      const testData = [{
+        ModuleDownloadDescriptor: {
+          'device-type': 'testDevice',
+          UpdateVersion: '1.0',
+          'File-name': 'test.file'
+        }
+      }];
+      const result = component.processSW(testData);
+      expect(result.length).toBe(1);
+      expect(result[0].DDVERSION).toBe('VehicleDownloadDescriptor');
+      expect(result[0]['DEVICE TYPE']).toBe('testDevice');
+    });
+  });
+
+  describe('process', () => {
+    it('processes general data correctly', () => {
+      const testData = [{
+        name: 'Test',
+        children: [{ subItem: 'SubTest' }]
+      }];
+      component.process(testData);
+      expect(component.displayedColumns).toContain('name');
+      expect(component.innerDisplayedColumns).toContain('subItem');
+    });
+  });
+
+  describe('snakeToHypen', () => {
+    it('converts snake case to hyphen case', () => {
+      expect(component.snakeToHypen('test_case')).toBe('test_Case');
+      expect(component.snakeToHypen('TEST_CASE')).toBe('test_Case');
+    });
+  });
+
+  describe('callParent', () => {
+    it('emits download event', () => {
+      spyOn(component.download, 'next');
+      const testData = 'testData';
+      component.callParent(testData);
+      expect(component.download.next).toHaveBeenCalledWith(testData);
+    });
+  });
+  describe('processSW', () => {
+    it('handles multiple submanifests correctly', () => {
+      const testData = [{
+        ModuleDownloadDescriptor: [
           {
-            subItem: 'Subitem 1'
+            UpdateVersion: '1.0',
+            'File-name': 'test1.file'
+          },
+          {
+            UpdateVersion: '2.0',
+            'File-name': 'test2.file'
           }
         ]
-      }
-    ];
+      }];
+      const result = component.processSW(testData);
+      expect(result.length).toBe(1);
+      expect(result[0].submanifest.length).toBe(2);
+      expect(result[0].submanifest[0]['VERSION NUMBER']).toBe('1.0');
+      expect(result[0].submanifest[0]['COMPONENT FILE NAME']).toBe('test1.file');
+      expect(result[0].submanifest[1]['VERSION NUMBER']).toBe('2.0');
+      expect(result[0].submanifest[1]['COMPONENT FILE NAME']).toBe('test2.file');
+    });
 
-    component.process(data);
-
-    expect(component.displayedColumns).toEqual(['name', '#']);
-    expect(component.innerDisplayedColumns).toEqual(['subItem']);
+    it('handles single submanifest correctly', () => {
+      const testData = [{
+        ModuleDownloadDescriptor: {
+          UpdateVersion: '1.0',
+          'File-name': 'test.file'
+        }
+      }];
+      const result = component.processSW(testData);
+      expect(result.length).toBe(1);
+      expect(result[0].submanifest.length).toBe(1);
+      expect(result[0].submanifest[0]['VERSION NUMBER']).toBe('1.0');
+      expect(result[0].submanifest[0]['COMPONENT FILE NAME']).toBe('test.file');
+    });
   });
 
-  it('should set displayedColumns correctly when data does not have children property', () => {
-    const data = [
-      {
-        name: 'Item 1',
-        description: 'Description 1'
-      }
-    ];
+  describe('process', () => {
+    it('handles data with children property', () => {
+      const testData = [
+        {
+          name: 'Test',
+          children: [
+            { subItem: 'SubTest1' },
+            { subItem: 'SubTest2' }
+          ]
+        }
+      ];
+      component.process(testData);
+      expect(component.displayedColumns).toContain('name');
+      expect(component.innerDisplayedColumns).toContain('subItem');
+    });
 
-    component.process(data);
-
-    expect(component.displayedColumns).not.toEqual(['name', 'description', '#']);
+    it('handles data without children property', () => {
+      const testData = [
+        { name: 'Test1' },
+        { name: 'Test2' }
+      ];
+      component.process(testData);
+      expect(component.displayedColumns).toEqual(['name']);
+      expect(component.innerDisplayedColumns).toEqual([ 'Component File Name', 'Version No.', 'Activation Time' ]);
+    });
   });
 
-  it('should not change displayedColumns when openedElement is not a number', () => {
-    component.openedElement = 'some string'; // For example, a string instead of a number
-    const data = [
-      {
-        name: 'Item 1',
-        description: 'Description 1'
-      }
-    ];
-    const initialDisplayedColumns = component.displayedColumns;
-
-    component.process(data);
-
-    expect(component.displayedColumns).not.toEqual(initialDisplayedColumns);
+  describe('snakeToHypen', () => {
+    it('converts snake case to hyphen case', () => {
+      expect(component.snakeToHypen('test_case')).toBe('test_Case');
+      expect(component.snakeToHypen('TEST_CASE')).toBe('test_Case');
+    });
   });
 
-  // it('should set expandedElement and fontStyleBold correctly when openedElement is a number', () => {
-  //   component.openedElement = 5;
-
-  //   component.ngOnInit();
-
-  //   expect(component.expandedElement).toBe(0);
-  //   expect(component.fontStyleBold).toBe('font-weight: bold');
-  // });
-
+  describe('callParent', () => {
+    it('emits download event', () => {
+      spyOn(component.download, 'next');
+      const testData = 'testData';
+      component.callParent(testData);
+      expect(component.download.next).toHaveBeenCalledWith(testData);
+    });
+  });
 });

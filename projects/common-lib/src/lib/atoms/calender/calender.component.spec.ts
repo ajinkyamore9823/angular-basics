@@ -1,19 +1,24 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { IntercomService } from '../../services/intercom.service';
 import { FormsModule } from '@angular/forms';
 import { CalenderComponent } from './calender.component';
 import { TOASTER_TYPES } from '../../kpit-component/models/all.enum';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+
+import * as moment from 'moment';
+
 
 describe('CalenderComponent', () => {
   let component: CalenderComponent;
   let fixture: ComponentFixture<CalenderComponent>;
-  let mockIntercomService: jasmine.SpyObj<IntercomService>; // Mock the IntercomService
+  let intercomServiceSpy: jasmine.SpyObj<IntercomService>;
+  let translateServiceSpy: jasmine.SpyObj<TranslateService>;
 
   beforeEach(() => {
     const mockAfterDateSelected = jasmine.createSpyObj('EventEmitter', ['emit']);
-    const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster']);
+    intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['showToaster']);
+    translateServiceSpy = jasmine.createSpyObj('TranslateService', ['instant']);
   
     const intercomServiceStub = () => ({
       showToaster: (string, string1, eRROR) => ({})
@@ -22,7 +27,9 @@ describe('CalenderComponent', () => {
       imports: [FormsModule, TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [CalenderComponent],
-      providers: [{ provide: IntercomService, useFactory: intercomServiceStub }]
+      providers: [ { provide: IntercomService, useValue: intercomServiceSpy },
+        { provide: TranslateService, useValue: translateServiceSpy }
+      ]
     });
     fixture = TestBed.createComponent(CalenderComponent);
     component = fixture.componentInstance;
@@ -188,5 +195,66 @@ describe('CalenderComponent', () => {
     // Assert
     //expect(mockAfterDateSelected.emit).toHaveBeenCalledWith(moment(selectedDay).set({ hour: 12, minute: 30 }).toDate());
   });
+  it('should handle ngOnChanges when inputDateFromComponent is provided', () => {
+    const testDate = new Date('2023-08-28T10:00:00');
+    component.inputDateFromComponent = testDate;
+    
+    component.ngOnChanges({
+      inputDateFromComponent: {
+        currentValue: testDate,
+        previousValue: null,
+        firstChange: true,
+        isFirstChange: () => true
+      }
+    });
 
+    expect(component.currentDay.toDate()).toEqual(moment(testDate).startOf('day').toDate());
+    expect(component.selectedTime).toBe('10:00 AM');
+  });
+
+  it('should check and disable previous dates', fakeAsync(() => {
+    component.isCompValid = true;
+    component.selectedDay = new Date('2023-08-27'); // A date in the past
+    translateServiceSpy.instant.and.returnValue('translated message');
+
+    component.checkPrevDisable();
+    tick();
+
+    expect(intercomServiceSpy.showToaster).toHaveBeenCalledWith(
+      'translated message',
+      'translated message',
+      TOASTER_TYPES.ERROR
+    );
+    expect(component.currentDay).toBeNull();
+    expect(component.selectedDay).toBeNull();
+    expect(component.selectedTime).toBeNull();
+  }));
+
+  it('should not show toaster for current or future dates', fakeAsync(() => {
+    component.isCompValid = true;
+    component.selectedDay = new Date(); // Current date
+    
+    component.checkPrevDisable();
+    tick();
+
+    expect(intercomServiceSpy.showToaster).not.toHaveBeenCalled();
+  }));
+
+  it('should emit selected date and time when afterDateSaved is called', fakeAsync(() => {
+    // spyOn(component.afterDateSelected, 'emit');
+    component.selectedDay = new Date('2023-08-28');
+    component.selectedTime = '02:30 PM';
+  
+    component.afterDateSaved();
+    tick();
+  
+    expect(component.afterDateSelected.emit).toHaveBeenCalled();
+    const emittedDate = (component.afterDateSelected.emit as jasmine.Spy).calls.mostRecent().args[0];
+    expect(emittedDate instanceof Date).toBeTruthy();
+    expect(emittedDate.getHours()).toBe(14);
+    expect(emittedDate.getMinutes()).toBe(30);
+  
+    // Reset the spy calls
+    (component.afterDateSelected.emit as jasmine.Spy).calls.reset();
+  }));
 });
