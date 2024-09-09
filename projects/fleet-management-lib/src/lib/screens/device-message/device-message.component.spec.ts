@@ -80,7 +80,7 @@ describe('DeviceMessageComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  xit('should show toaster error if fromDate is not selected', () => {
+  it('should show toaster error if fromDate is not selected', () => {
     component.toDate = new Date();
     component.fromDate = null;
     component.afterSelectingMessageType({ value: 'assetReport' });
@@ -130,7 +130,7 @@ it('should return the correct first day of the month', () => {
   expect(firstDayOfMonth).toBe(4); // Index for Thursday
 });
 
-xit('should return the correct year', () => {
+it('should return the correct year', () => {
   setDateObject('2024-08-15'); // A date in August 2024
 
   const year = component.year();
@@ -224,7 +224,7 @@ it('should return empty string for null input', () => {
 })
 
 describe('downloadFile', () => {
-  xit('should call downloadFileUrl with valid file object', () => {
+  it('should call downloadFileUrl with valid file object', () => {
     spyOn(component, 'downloadFileUrl');
     const file = { url: 'http://example.com/file.pdf', deviceID: '123', messageType: 'type' };
 
@@ -233,7 +233,7 @@ describe('downloadFile', () => {
     expect(component.downloadFileUrl).toHaveBeenCalledWith(file);
   });
 
-  xit('should not call downloadFileUrl with invalid file object', () => {
+  it('should not call downloadFileUrl with invalid file object', () => {
     spyOn(component, 'downloadFileUrl');
     const file = { url: null, deviceID: '123', messageType: 'type' };
 
@@ -249,6 +249,8 @@ describe('downloadFile', () => {
 
     expect(component.downloadFileUrl).not.toHaveBeenCalled();
   });
+
+  
 });
 
 describe('lastBlanks', () => {
