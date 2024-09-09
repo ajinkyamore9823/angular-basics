@@ -485,17 +485,6 @@ describe('NewPackagesScreenComponent', () => {
     });
   });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //   });
-  // });
-
   describe('goBack', () => {
     it('makes expected calls', () => {
       const routerStub: Router = fixture.debugElement.injector.get(Router);
