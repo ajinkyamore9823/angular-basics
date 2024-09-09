@@ -320,5 +320,4 @@ it('should not show an error or clear toDate when fromDate is less than toDate',
   //expect(toDateTimeElMock.clearDateTime).not.toHaveBeenCalled();
 });
 
-
 });
