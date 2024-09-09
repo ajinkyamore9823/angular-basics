@@ -184,7 +184,7 @@ it('should set toDate and call checkDateRange when afterDateSelected2 is called'
 
 
 
-xit('should set selectedMessageType when setMessageType is called', () => {
+it('should set selectedMessageType when setMessageType is called', () => {
   const event = { value: 'assetReport' };
   
   component.setMessageType(event);
@@ -250,6 +250,8 @@ describe('downloadFile', () => {
     expect(component.downloadFileUrl).not.toHaveBeenCalled();
   });
 
+  
+  
   
 });
 
@@ -317,5 +319,6 @@ it('should not show an error or clear toDate when fromDate is less than toDate',
   expect(component.toDate).toBe('2024-09-09T00:00:00Z');
   //expect(toDateTimeElMock.clearDateTime).not.toHaveBeenCalled();
 });
+
 
 });
