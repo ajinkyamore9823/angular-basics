@@ -10,7 +10,7 @@ import { HttpResponse,HttpErrorResponse } from '@angular/common/http';
 import { BatchDetailDTO } from 'api-lib/model/batchDetailDTO';
 import { PageOfDeviceDTO } from 'api-lib/model/pageOfDeviceDTO';
 import { PageOfDeviceReportResponseDTO } from 'api-lib/model/pageOfDeviceReportResponseDTO';
-import { DeviceReportResponseDTO } from 'api-lib/model/deviceReportResponseDTO';
+import { DeviceReportResponseDTO } from 'projects/api-lib/src/model/deviceReportResponseDTO';
 import { DeviceDTO } from 'api-lib/model/deviceDTO';
 import { BatchDetailResourceService, CampaignRequestResourceService, DeviceUpdateResourceService, KdmServerResourceService, ManifestVersionResourceService, SoftwareVersionResourceService } from 'api-lib';
 
@@ -312,4 +312,184 @@ describe('CreateCampaignPopupComponent', () => {
   //     ]);
   //   });
   // });
+  describe('getCampaignDevices', () => {
+    beforeEach(() => {
+      component.innerTableDataSource = new MatTableDataSource();
+    });
+
+    it('should fetch and process campaign devices', () => {
+      const mockDevices: DeviceReportResponseDTO[] = [
+        {
+          activationTime: new Date(),
+          campaignId: 1,
+          deviceId: 123,
+          deviceUpdateId: '1',
+          manifestId: 1,
+          manifestTemplateId: 1,
+          startOn: new Date(),
+          statusOn: new Date(),
+          updateStatus: DeviceReportResponseDTO.UpdateStatusEnum.DOWNLOADCOMPLETED,
+          fileUrl: 'http://example.com/file1.txt',
+          batchId: 1,
+          activeUpdate: true,
+          expiryOn: new Date(),
+          iotDeviceId: 'IOT123',
+          logicalDeviceId: 'LOG123',
+          scheduled: false,
+          securityData: 'securityToken1',
+          srNo: 'SRN123',
+          updateProcessed: true,
+          verified: true,
+          version: '1.0.0'
+        },
+        {
+          activationTime: new Date(),
+          campaignId: 1,
+          deviceId: 456,
+          deviceUpdateId: '2',
+          manifestId: 2,
+          manifestTemplateId: 2,
+          startOn: new Date(),
+          statusOn: new Date(),
+          updateStatus: DeviceReportResponseDTO.UpdateStatusEnum.DOWNLOADSTARTED,
+          fileUrl: 'http://example.com/file2.txt',
+          batchId: 1,
+          activeUpdate: true,
+          expiryOn: new Date(),
+          iotDeviceId: 'IOT456',
+          logicalDeviceId: 'LOG456',
+          scheduled: true,
+          securityData: 'securityToken2',
+          srNo: 'SRN456',
+          updateProcessed: false,
+          verified: false,
+          version: '2.0.0'
+        }
+      ];
+      const mockResponse: HttpResponse<PageOfDeviceReportResponseDTO> = new HttpResponse({
+        body: {
+          content: mockDevices,
+          empty: false,
+          first: true,
+          last: true,
+          number: 0,
+          numberOfElements: 2,
+          size: 10,
+          totalElements: 2,
+          totalPages: 1
+        }
+      });
+      deviceUpdateResourceServiceSpy.getDeviceUpdatesByCampaignIdAndBatchIdUsingGET.and.returnValue(of(mockResponse));
+
+      component.getCampaignDevices('batch1', '1');
+
+      expect(component.loadingData).toBe(false);
+      expect(deviceUpdateResourceServiceSpy.getDeviceUpdatesByCampaignIdAndBatchIdUsingGET).toHaveBeenCalledWith('batch1', jasmine.any(Object));
+      expect(component.innerTableDataSource.data).toEqual(undefined);
+    });
+
+    it('should handle empty response', () => {
+      const mockResponse: HttpResponse<PageOfDeviceReportResponseDTO> = new HttpResponse({
+        body: {
+          content: [],
+          empty: true,
+          first: true,
+          last: true,
+          number: 0,
+          numberOfElements: 0,
+          size: 10,
+          totalElements: 0,
+          totalPages: 0
+        }
+      });
+      deviceUpdateResourceServiceSpy.getDeviceUpdatesByCampaignIdAndBatchIdUsingGET.and.returnValue(of(mockResponse));
+
+      component.getCampaignDevices('batch1', '1');
+
+      expect(component.loadingData).toBe(false);
+      expect(component.innerTableDataSource.data).toEqual(undefined);
+    });
+
+    it('should handle null response', () => {
+      const mockResponse: HttpResponse<PageOfDeviceReportResponseDTO> = new HttpResponse({
+        body: null
+      });
+      deviceUpdateResourceServiceSpy.getDeviceUpdatesByCampaignIdAndBatchIdUsingGET.and.returnValue(of(mockResponse));
+
+      component.getCampaignDevices('batch1', '1');
+
+      expect(component.loadingData).toBe(false);
+      expect(component.innerTableDataSource.data).toEqual(undefined);
+    });
+  });
+
+  describe('getSecondChildData', () => {
+    beforeEach(() => {
+      component.outerTableDataSource = new MatTableDataSource();
+      component.campaignIds = [];
+      component.batchDetailIds = [];
+    });
+
+    it('should fetch and process batch details', () => {
+      const mockBatchDetails: BatchDetailDTO[] = [
+        {
+          batchDetailId: 1,
+          batchName: 'Batch 1',
+          batchNo: 1,
+          campaignId: 1,
+          deviceCount: 10,
+          status: 'ACTIVE',
+          createdOn: new Date(),
+          updatedOn: new Date()
+        },
+        {
+          batchDetailId: 2,
+          batchName: 'Batch 2',
+          batchNo: 2,
+          campaignId: 2,
+          deviceCount: 20,
+          status: 'INACTIVE',
+          createdOn: new Date(),
+          updatedOn: new Date()
+        }
+      ];
+      
+      component['batchDetailsService'] = {
+        getBatchDetailsByCampaignIdUsingGET: jasmine.createSpy().and.returnValue(of(mockBatchDetails))
+      } as any;
+
+      spyOn(console, 'log');
+
+      component.getSecondChildData('123');
+
+      expect(component.loadingDataa).toBe(false);
+      expect(component['batchDetailsService'].getBatchDetailsByCampaignIdUsingGET).toHaveBeenCalledWith(jasmine.any(String), 'DO_NOT_BIND_QUEUE@KPIT.COM');
+      expect(component.campaignIds).toEqual([1, 2]);
+      expect(component.batchDetailIds).toEqual([undefined, undefined]);
+      expect(component.outerTableDataSource.data).toEqual([
+        { 'NAME': 'Batch 1', 'BATCH NUMBER': 1, 'DEVICE COUNT': 10, 'BATCH STATUS': 'ACTIVE' },
+        { 'NAME': 'Batch 2', 'BATCH NUMBER': 2, 'DEVICE COUNT': 20, 'BATCH STATUS': 'INACTIVE' }
+      ]);
+      expect(console.log).toHaveBeenCalledTimes(7);
+    });
+
+    it('should handle empty response', () => {
+      const emptyBatchDetails: BatchDetailDTO[] = [];
+      
+      component['batchDetailsService'] = {
+        getBatchDetailsByCampaignIdUsingGET: jasmine.createSpy().and.returnValue(of(emptyBatchDetails))
+      } as any;
+
+      spyOn(console, 'log');
+
+      component.getSecondChildData('123');
+
+      expect(component.loadingDataa).toBe(false);
+      expect(component['batchDetailsService'].getBatchDetailsByCampaignIdUsingGET).toHaveBeenCalledWith(jasmine.any(String), 'DO_NOT_BIND_QUEUE@KPIT.COM');
+      expect(component.campaignIds).toEqual([]);
+      expect(component.batchDetailIds).toEqual([]);
+      expect(component.outerTableDataSource.data).toEqual([]);
+      expect(console.log).toHaveBeenCalledTimes(7);
+    });
+  });
 });

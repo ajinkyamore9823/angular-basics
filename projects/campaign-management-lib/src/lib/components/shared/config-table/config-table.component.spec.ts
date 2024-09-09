@@ -282,3 +282,197 @@ describe('ConfigTableComponent', () => {
   });
 
 });
+describe('Additional ConfigTableComponent tests', () => {
+  let component: ConfigTableComponent;
+  let fixture: ComponentFixture<ConfigTableComponent>;
+  let menuServiceSpy: jasmine.SpyObj<MenuService>;
+
+  beforeEach(() => {
+    const menuSpy = jasmine.createSpyObj('MenuService', ['getClickedMenuItemAuthorities']);
+
+    TestBed.configureTestingModule({
+      declarations: [ConfigTableComponent],
+      imports: [MatDialogModule, RouterTestingModule],
+      providers: [
+        { provide: IntercomService, useValue: jasmine.createSpyObj('IntercomService', ['showToaster']) },
+        { provide: MenuService, useValue: menuSpy },
+        { provide: TranslateService, useValue: jasmine.createSpyObj('TranslateService', ['instant']) }
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(ConfigTableComponent);
+    component = fixture.componentInstance;
+    menuServiceSpy = TestBed.inject(MenuService) as jasmine.SpyObj<MenuService>;
+    
+    // Setup default return value for getClickedMenuItemAuthorities
+    menuServiceSpy.getClickedMenuItemAuthorities.and.returnValue([]);
+
+    // Setup spies for EventEmitter outputs
+    spyOn(component.rowClicked, 'emit');
+    spyOn(component.batchRowClicked, 'emit');
+    spyOn(component.selectionChanged, 'emit');
+    spyOn(component.pauseButtonClicked, 'emit');
+    spyOn(component.resumeButtonClicked, 'emit');
+    spyOn(component.actionButtonClick, 'emit');
+
+    fixture.detectChanges();
+  });
+
+  
+
+  it('should toggle row and emit rowClicked event', () => {
+    const element = { children: [{}, {}] };
+    const index = 0;
+    component.expandedElement = null;
+    
+    component.toggleRow(element, index);
+    
+    expect(component.rowClicked.emit).toHaveBeenCalledWith({ element, index });
+    expect(component.expandedElement).toBe(index);
+  });
+
+  it('should toggle second child table and emit batchRowClicked event', () => {
+    const element = { NAME: 'Test', isExpanded: false };
+    component.dataSource = [{ children2: [element] }];
+    
+    component.toggleSecondChildTable(element);
+    
+    expect(element.isExpanded).toBeTruthy();
+    expect(component.batchRowClicked.emit).toHaveBeenCalledWith({ element, index: 0 });
+  });
+
+  it('should check authorities and set button visibility', () => {
+    menuServiceSpy.getClickedMenuItemAuthorities.and.returnValue(['campaigns:cancel-campaign', 'campaigns:start-campaign']);
+    
+    component.checkAuthorities();
+    
+    expect(component.showCancelBtn).toBeTruthy();
+    expect(component.showPlayBtn).toBeTruthy();
+  });
+
+  it('should handle pause button click and emit event', () => {
+    const element = { 'CAMPAIGN STATUS': 'IN_PROGRESS' };
+    
+    component.onPauseClicked(element);
+    
+    expect(component.pauseButtonClicked.emit).toHaveBeenCalledWith(element);
+  });
+
+  it('should handle resume button click and emit event', () => {
+    const element = { 'CAMPAIGN STATUS': 'PAUSED' };
+    
+    component.onResumeClicked(element);
+    
+    expect(component.resumeButtonClicked.emit).toHaveBeenCalledWith(element);
+  });
+
+  it('should handle button click for manual orchestration', () => {
+    const element = { NAME: 'Test', 'BATCH STATUS': 'pending', ACTION: true };
+    const event = jasmine.createSpyObj('event', ['stopPropagation']);
+    component.dataSource = [{ 'ORCHESTRATION TYPE': 'MANUAL', children2: [element] }];
+    
+    component.handleButtonClick(element, event);
+    
+    expect(event.stopPropagation).toHaveBeenCalled();
+    expect(component.actionButtonClick.emit).toHaveBeenCalledWith({ element, index: 0 });
+  });
+
+  it('should toggle selection and emit selection changed event', () => {
+    const element = { isSelected: false };
+    
+    component.toggleSelection(element);
+    
+    expect(element.isSelected).toBeTruthy();
+    expect(component.selectedItems).toContain(element);
+    expect(component.isSelected).toBeTruthy();
+    expect(component.selectionChanged.emit).toHaveBeenCalledWith(true);
+  });
+
+  it('should show checkbox with delay when set to false', fakeAsync(() => {
+    component.showCheckboxEvent(false);
+    expect(component.showCheckbox).toBeFalsy();
+    
+    tick(100);
+    expect(component.showCheckbox).toBeFalsy();
+  }));
+
+  it('should show checkbox immediately when set to true', () => {
+    component.showCheckboxEvent(true);
+    expect(component.showCheckbox).toBeTruthy();
+  });
+  it('should toggle row for forSoftware case', () => {
+    component.forSoftware = true;
+    const element = { submanifest: [{}] };
+    const index = 0;
+    
+    component.toggleRow(element, index);
+    
+    expect(component.expandedElement).toBe(element);
+  });
+
+  it('should toggle row for children case', () => {
+    const element = { children: [{}, {}] };
+    const index = 1;
+    
+    component.toggleRow(element, index);
+    
+    expect(component.expandedElement).toBe(index);
+  });
+
+  it('should toggle row for children2 case', () => {
+    const element = { children2: [{}, {}] };
+    const index = 1;
+    
+    component.toggleRow(element, index);
+    
+    expect(component.expandedElement).toBe(index);
+  });
+
+  it('should process data with various conditions', () => {
+    const testData = [
+      {
+        name: 'Test',
+        data: 'Some data',
+        children: [{}],
+        children2: [{}]
+      }
+    ];
+    component.openedElement = 1;
+    
+    component.process(testData);
+    
+    expect(component.displayedColumns).not.toContain('data');
+    expect(component.displayedColumns).not.toContain('children');
+    expect(component.displayedColumns).not.toContain('children2');
+    expect(component.displayedColumns).not.toContain('#');
+  });
+
+  it('should process data when openedElement is not a number', () => {
+    const testData = [
+      {
+        name: 'Test',
+        data: 'Some data',
+        children: [{}],
+        children2: [{}]
+      }
+    ];
+    component.openedElement = 'not a number';
+    
+    component.process(testData);
+    
+    expect(component.displayedColumns).toContain('#');
+  });
+
+  it('should handle empty data in process method', () => {
+    spyOn(console, 'error');
+    component.process([]);
+    expect(console.error).toHaveBeenCalledWith('Data is empty or undefined');
+  });
+
+  it('should handle undefined data in process method', () => {
+    spyOn(console, 'error');
+    component.process(undefined);
+    expect(console.error).toHaveBeenCalledWith('Data is empty or undefined');
+  });
+});
