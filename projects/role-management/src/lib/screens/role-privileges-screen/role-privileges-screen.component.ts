@@ -255,7 +255,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
         showConfirm: true,
         type:TOASTER_TYPES.CONFIRMATION
       },
-      disableClose: true,
+      disableClose: false,
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
@@ -270,7 +270,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
                 showConfirm: false,
                 type:TOASTER_TYPES.SUCCESS
               },
-              disableClose: true,
+              disableClose: false,
             });
             deletePopup.afterClosed().subscribe((d) => {
               this.getRoles();
@@ -297,7 +297,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
                 showConfirm: false,
                 type:TOASTER_TYPES.ERROR
               },
-              disableClose: true,
+              disableClose: false,
             });
           }
         );

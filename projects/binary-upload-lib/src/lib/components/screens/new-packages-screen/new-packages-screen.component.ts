@@ -470,7 +470,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
         
       }
     });
-    dialogRef.disableClose = true;
+    dialogRef.disableClose = false;
     dialogRef.afterClosed().subscribe(() => {
       this.router.navigate(['/screens/binary-upload/packages']);
     });

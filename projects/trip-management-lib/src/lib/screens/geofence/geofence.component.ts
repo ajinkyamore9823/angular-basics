@@ -1231,7 +1231,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
         showConfirm: true,
         type:TOASTER_TYPES.CONFIRMATION
       },
-      disableClose: true
+      disableClose: false
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
@@ -1282,7 +1282,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
                 showConfirm: true,
                 type:TOASTER_TYPES.CONFIRMATION
             },
-            disableClose: true
+            disableClose: false
         });
 
         successPopup.afterClosed().subscribe((t) => {
@@ -1588,7 +1588,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
         showConfirm: true,
         type:TOASTER_TYPES.CONFIRMATION
       },
-      disableClose: true
+      disableClose: false
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
@@ -1655,7 +1655,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
         showConfirm: true,
         type:TOASTER_TYPES.CONFIRMATION
       },
-      disableClose: true
+      disableClose: false
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
@@ -1754,7 +1754,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
         showConfirm: true,
         type:TOASTER_TYPES.CONFIRMATION
       },
-      disableClose: true
+      disableClose: false
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
