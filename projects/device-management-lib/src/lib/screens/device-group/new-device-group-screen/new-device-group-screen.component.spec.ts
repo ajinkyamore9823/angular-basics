@@ -92,7 +92,7 @@ describe('NewDeviceGroupScreenComponent', () => {
     expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 
-  xit('can load instance', () => {
+  it('can load instance', () => {
     expect(component).toBeTruthy();
   });
 
@@ -819,7 +819,7 @@ describe('NewDeviceGroupScreenComponent', () => {
     // Assuming searchDevices() is tested elsewhere
   });
 
-  xit('should reset selected device positions and trigger searchDevices when event is falsy', () => {
+  it('should reset selected device positions and trigger searchDevices when event is falsy', () => {
     const eventMock = '';
 
     component.afterSelectingPositions(eventMock);
@@ -1669,11 +1669,6 @@ describe('NewDeviceGroupScreenComponent', () => {
   });
 
 
-
-
-
-
-
   it("should filter devices, update pagination, and handle empty input correctly", () => {
     // need to check
       
@@ -1714,100 +1709,53 @@ describe('NewDeviceGroupScreenComponent', () => {
     });
 
 
-
-    // describe('updateSelectedSearchModel', () => {
-    //   it('should filter selectedDevices based on search text', () => {
-    //     // Setup initial data
-    //     component.selectedDevices = [
-    //       { serialNo: '12345' },
-    //       { serialNo: '67890' },
-    //       { serialNo: 'ABCDE' },
-    //     ];
-  
-    //     // Call method with search text
-    //     component.updateSelectedSearchModel('123');
-  
-    //     // Assertions
-    //     // expect(component.selectedDevicesView.length).toBe(1);
-    //     expect(component.selectedDevicesView[0].serialNo).toBe('12345');
-    //   });
-  
-    //   it('should reset selectedDevicesView to selectedDevices when search text is empty', () => {
-    //     // Setup initial data
-    //     component.selectedDevices = [
-    //       { serialNo: '12345' },
-    //       { serialNo: '67890' },
-    //       { serialNo: 'ABCDE' },
-    //     ];
-    //     component.selectedDevicesView = [
-    //       { serialNo: '12345' },
-    //     ];
-  
-    //     // Call method with empty search text
-    //     component.updateSelectedSearchModel('');
-  
-    //     // Assertions
-    //     expect(component.selectedDevicesView.length).toBe(3);
-    //     expect(component.selectedDevicesView).toEqual(component.selectedDevices);
-    //   });
-    // });
-
-
-
-describe('YourComponent', () => {
-  
-
-
-  it('should filter selectedDevicesForFilter based on search text', () => {
-
-  // Test data
-  const mockDevicesForFilter = [
-    { serialNo: '123ABC' },
-    { serialNo: '456DEF' },
-    { serialNo: '789GHI' }
-  ];
-  const mockAllDevices = [
-    { serialNo: '123ABC' },
-    { serialNo: '456DEF' },
-    { serialNo: '789GHI' },
-    { serialNo: '000XYZ' }
-  ];
+describe("YourComponent", () => {
+  it("should filter selectedDevicesForFilter based on search text", () => {
+    // Test data
+    const mockDevicesForFilter = [
+      { serialNo: "123ABC" },
+      { serialNo: "456DEF" },
+      { serialNo: "789GHI" },
+    ];
+    const mockAllDevices = [
+      { serialNo: "123ABC" },
+      { serialNo: "456DEF" },
+      { serialNo: "789GHI" },
+      { serialNo: "000XYZ" },
+    ];
     component.selectedDevicesForFilter = mockDevicesForFilter;
     component.selectedDevices = mockAllDevices;
 
     // Test with search text that should match some items
-    component.updateSelectedSearchModel('def');
-    expect(component.selectedDevicesView).toEqual([{ serialNo: '456DEF' }]);
+    component.updateSelectedSearchModel("def");
+    expect(component.selectedDevicesView).toEqual([{ serialNo: "456DEF" }]);
 
     // Test with search text that should not match any items
-    component.updateSelectedSearchModel('xyz');
+    component.updateSelectedSearchModel("xyz");
     expect(component.selectedDevicesView).toEqual([]);
   });
 
-  it('should set selectedDevicesView to selectedDevices if search text is empty', () => {
-
-  // Test data
-  const mockDevicesForFilter = [
-    { serialNo: '123ABC' },
-    { serialNo: '456DEF' },
-    { serialNo: '789GHI' }
-  ];
-  const mockAllDevices = [
-    { serialNo: '123ABC' },
-    { serialNo: '456DEF' },
-    { serialNo: '789GHI' },
-    { serialNo: '000XYZ' }
-  ];
+  it("should set selectedDevicesView to selectedDevices if search text is empty", () => {
+    // Test data
+    const mockDevicesForFilter = [
+      { serialNo: "123ABC" },
+      { serialNo: "456DEF" },
+      { serialNo: "789GHI" },
+    ];
+    const mockAllDevices = [
+      { serialNo: "123ABC" },
+      { serialNo: "456DEF" },
+      { serialNo: "789GHI" },
+      { serialNo: "000XYZ" },
+    ];
     component.selectedDevicesForFilter = mockDevicesForFilter;
     component.selectedDevices = mockAllDevices;
 
     // Test with empty search text
-    component.updateSelectedSearchModel('');
+    component.updateSelectedSearchModel("");
     expect(component.selectedDevicesView).toEqual(mockAllDevices);
   });
 });
-
-
 
 // it('should calculate the correct bounds', () => {
 //   // Mock rows with tracking info
@@ -1826,21 +1774,19 @@ describe('YourComponent', () => {
 //   // Expectations
 //   expect(result).toEqual([-10, 10, 0, 20]);
 // });
-it('should calculate bounds correctly for multiple devices', () => {
+it("should calculate bounds correctly for multiple devices", () => {
   component.rows = [
     { latitude: 10, longitude: 20 },
     { latitude: 15, longitude: 25 },
     { latitude: 5, longitude: 30 },
-    { latitude: 12, longitude: 10 }
+    { latitude: 12, longitude: 10 },
   ];
   const result = component.calculateBounds();
   expect(result).toEqual([10, 5, 30, 15]); // [west, south, east, north]
 });
 
-it('should calculate bounds correctly for a single device', () => {
-  component.rows = [
-    { latitude: 10, longitude: 20 }
-  ];
+it("should calculate bounds correctly for a single device", () => {
+  component.rows = [{ latitude: 10, longitude: 20 }];
   const result = component.calculateBounds();
   expect(result).toEqual([20, 10, 20, 10]); // [west, south, east, north]
 });
@@ -1854,11 +1800,11 @@ it('should calculate bounds correctly for a single device', () => {
 //   expect(result).toEqual([null, null, null, null]); // [west, south, east, north]
 // });
 
-it('should calculate bounds correctly when all devices are in the same location', () => {
+it("should calculate bounds correctly when all devices are in the same location", () => {
   component.rows = [
     { latitude: 10, longitude: 20 },
     { latitude: 10, longitude: 20 },
-    { latitude: 10, longitude: 20 }
+    { latitude: 10, longitude: 20 },
   ];
   const result = component.calculateBounds();
   expect(result).toEqual([20, 10, 20, 10]); // [west, south, east, north]
@@ -1869,9 +1815,6 @@ it('should calculate bounds correctly when all devices are in the same location'
 //   const result = component.calculateBounds();
 //   expect(result).toEqual([undefined, undefined, undefined, undefined]); // No devices to calculate bounds
 // });
-
-
-
 
 describe("updateMapCenter", () => {
   it("should call setCamera with bounds when lng length is greater than 1", () => {
@@ -1932,26 +1875,25 @@ describe("updateMapCenter", () => {
   });
 });
 
-
-
-
-it('should generate a query string with all properties when long, lat, and radius are provided', () => {
+it("should generate a query string with all properties when long, lat, and radius are provided", () => {
   const loc = {
     long: 50.123,
     lat: -10.456,
-    radius: 1000
+    radius: 1000,
   };
 
   const result = component.locationQueryGen(loc);
 
-  expect(result).toBe('{"location":{"long":50.123,"lat":-10.456,"radius":1000}}');
+  expect(result).toBe(
+    '{"location":{"long":50.123,"lat":-10.456,"radius":1000}}'
+  );
 });
 
-it('should generate a query string with only long when lat and radius are null', () => {
+it("should generate a query string with only long when lat and radius are null", () => {
   const loc = {
     long: 50.123,
     lat: null,
-    radius: null
+    radius: null,
   };
 
   const result = component.locationQueryGen(loc);
@@ -1959,11 +1901,11 @@ it('should generate a query string with only long when lat and radius are null',
   expect(result).toBe('{"location":{"long":50.123}}');
 });
 
-it('should generate a query string with only lat when long and radius are null', () => {
+it("should generate a query string with only lat when long and radius are null", () => {
   const loc = {
     long: null,
     lat: -10.456,
-    radius: null
+    radius: null,
   };
 
   const result = component.locationQueryGen(loc);
@@ -1971,11 +1913,11 @@ it('should generate a query string with only lat when long and radius are null',
   expect(result).toBe('{"location":{"lat":-10.456}}');
 });
 
-it('should generate a query string with only radius when long and lat are null', () => {
+it("should generate a query string with only radius when long and lat are null", () => {
   const loc = {
     long: null,
     lat: null,
-    radius: 1000
+    radius: 1000,
   };
 
   const result = component.locationQueryGen(loc);
@@ -1983,11 +1925,11 @@ it('should generate a query string with only radius when long and lat are null',
   expect(result).toBe('{"location":{"radius":1000}}');
 });
 
-it('should return an empty location object when all properties are null', () => {
+it("should return an empty location object when all properties are null", () => {
   const loc = {
     long: null,
     lat: null,
-    radius: null
+    radius: null,
   };
 
   const result = component.locationQueryGen(loc);
@@ -1995,11 +1937,11 @@ it('should return an empty location object when all properties are null', () => 
   expect(result).toBe('{"location":{}}');
 });
 
-it('should return an empty location object when all properties are undefined', () => {
+it("should return an empty location object when all properties are undefined", () => {
   const loc = {
     long: undefined,
     lat: undefined,
-    radius: undefined
+    radius: undefined,
   };
 
   const result = component.locationQueryGen(loc);
@@ -2007,13 +1949,316 @@ it('should return an empty location object when all properties are undefined', (
   expect(result).toBe('{"location":{}}');
 });
 
-it('should return an empty location object when loc is an empty object', () => {
+it("should return an empty location object when loc is an empty object", () => {
   const loc = {};
 
   const result = component.locationQueryGen(loc);
 
   expect(result).toBe('{"location":{}}');
 });
+
+it('should set allComplete to true if all items in dataSource are completed', () => {
+  // Arrange
+  component.dataSource = {
+    data: [
+      { completed: true },
+      { completed: true },
+      { completed: true }
+    ]
+  } as any; // Use type assertion if necessary
+
+  // Act
+  component.updateAllComplete();
+
+  // Assert
+  expect(component.allComplete).toBeTruthy();
+});
+
+it('should set allComplete to false if not all items in dataSource are completed', () => {
+  // Arrange
+  component.dataSource = {
+    data: [
+      { completed: true },
+      { completed: false },
+      { completed: true }
+    ]
+  } as any; // Use type assertion if necessary
+
+  // Act
+  component.updateAllComplete();
+
+  // Assert
+  expect(component.allComplete).toBeFalsy();
+});
+
+it('should set allComplete to false if dataSource is null', () => {
+  // Arrange
+  component.dataSource = {
+    data: null
+  } as any; // Use type assertion if necessary
+
+  // Act
+  component.updateAllComplete();
+
+  // Assert
+  expect(component.allComplete).toBeFalsy();
+});
+
+
+it('should mark all form fields as touched and return false if required fields are empty', () => {
+  // Arrange
+  component.newDeviceForm = {
+    markAllAsTouched: jasmine.createSpy('markAllAsTouched')
+  } as any; // Use type assertion if necessary
+
+  spyOn(component, 'getVal').and.callFake((fieldName: string) => {
+    if (fieldName === 'deviceTypeName') return '';
+    if (fieldName === 'deviceGroupDescription') return '';
+    return '';
+  });
+
+  // Act
+  const result = component.validate();
+
+  // Assert
+  expect(component.newDeviceForm.markAllAsTouched).toHaveBeenCalled();
+  expect(result).toBeFalsy();
+});
+
+it('should return true if required fields are not empty', () => {
+  // Arrange
+  component.newDeviceForm = {
+    markAllAsTouched: jasmine.createSpy('markAllAsTouched')
+  } as any; // Use type assertion if necessary
+
+  spyOn(component, 'getVal').and.callFake((fieldName: string) => {
+    if (fieldName === 'deviceTypeName') return 'Valid Device Type';
+    if (fieldName === 'deviceGroupDescription') return 'Valid Device Group';
+    return '';
+  });
+
+  // Act
+  const result = component.validate();
+
+  // Assert
+  expect(component.newDeviceForm.markAllAsTouched).toHaveBeenCalled();
+  expect(result).toBeTruthy();
+});
+
+it('should return false if deviceTypeName is empty and deviceGroupDescription is not empty', () => {
+  // Arrange
+  component.newDeviceForm = {
+    markAllAsTouched: jasmine.createSpy('markAllAsTouched')
+  } as any; // Use type assertion if necessary
+
+  spyOn(component, 'getVal').and.callFake((fieldName: string) => {
+    if (fieldName === 'deviceTypeName') return '';
+    if (fieldName === 'deviceGroupDescription') return 'Valid Description';
+    return '';
+  });
+
+  // Act
+  const result = component.validate();
+
+  // Assert
+  expect(component.newDeviceForm.markAllAsTouched).toHaveBeenCalled();
+  expect(result).toBeFalsy();
+});
+
+it('should return false if deviceTypeName is not empty and deviceGroupDescription is empty', () => {
+  // Arrange
+  component.newDeviceForm = {
+    markAllAsTouched: jasmine.createSpy('markAllAsTouched')
+  } as any; // Use type assertion if necessary
+
+  spyOn(component, 'getVal').and.callFake((fieldName: string) => {
+    if (fieldName === 'deviceTypeName') return 'Valid Type';
+    if (fieldName === 'deviceGroupDescription') return '';
+    return '';
+  });
+
+  // Act
+  const result = component.validate();
+
+  // Assert
+  expect(component.newDeviceForm.markAllAsTouched).toHaveBeenCalled();
+  expect(result).toBeFalsy();
+});
+
+
+it('should return an empty string and push key to missedFields if form control value is empty', () => {
+  // Arrange
+  component.newDeviceForm = {
+    get: jasmine.createSpy('get').and.callFake((key: string) => {
+      return {
+        value: ''
+      };
+    })
+  } as any; // Use type assertion if necessary
+
+  component.missedFields = [];
+
+  // Act
+  const result = component.getVal('someKey');
+
+  // Assert
+  expect(result).toBe('');
+  expect(component.missedFields).toContain('someKey');
+});
+
+it('should return the value and not push key to missedFields if form control value is not empty', () => {
+  // Arrange
+  component.newDeviceForm = {
+    get: jasmine.createSpy('get').and.callFake((key: string) => {
+      return {
+        value: 'someValue'
+      };
+    })
+  } as any; // Use type assertion if necessary
+
+  component.missedFields = [];
+
+  // Act
+  const result = component.getVal('someKey');
+
+  // Assert
+  expect(result).toBe('someValue');
+  expect(component.missedFields).not.toContain('someKey');
+});
+
+
+
+
+
+
+
+
+
+
+
+// 888888888888888888888888888888888888888888888888
+
+
+it('should reset all filter properties and clear lists', () => {
+  
+  // Arrange
+  component.filterCriteriaForDevices = {
+    selectedConnectionStatus: 'status1',
+    selectedFaultsStatus: 'status2',
+    selectedOperationalStatus: 'status3',
+    deviceTypeId: 'deviceType1',
+    location: { someKey: 'someValue' },
+    selectedAgencies: 'agency1',
+    selectedOperators: 'operator1',
+    selectedFacilities: 'facility1',
+    selectedBusIds: 'busId1',
+    selectedDevicePositions: 'devicePosition1',
+    selectedStations: 'station1',
+    selectedSubStations: 'subStation1',
+    selectedStationDevicePosition: 'stationDevicePosition1',
+    selectedGateArray: 'gateArray1',
+    selectedArrayPosition: 'arrayPosition1'
+  };
+  component.selectedDeviceType = 'deviceType1';
+  component.selectedConnectionStatus = 'status1';
+  component.selectedFaultsStatus = 'status2';
+  component.selectedOperationalStatus = 'status3';
+  component.faultSelectionType = 'faultType';
+  component.devices = ['device1', 'device2'];
+  component.devicesForFilter = ['deviceForFilter1'];
+  component.filteredSelectedDevices = ['filteredDevice1'];
+  component.selectedDevices = ['selectedDevice1'];
+  component.selectedAgency = 'agency1';
+  component.agencies = ['agency1'];
+  component.selectedOperator = 'operator1';
+  component.operators = ['operator1'];
+  component.selectedFacility = 'facility1';
+  component.facilities = ['facility1'];
+  component.selectedBusId = 'busId1';
+  component.busIds = ['busId1'];
+  component.selectedDeviceOption = 'devicePosition1';
+  component.devicePositions = ['devicePosition1'];
+  component.selectedStation = 'station1';
+  component.stations = ['station1'];
+  component.selectedSubStation = 'subStation1';
+  component.subStation = ['subStation1'];
+  component.selectedStationDevicePosition = 'stationDevicePosition1';
+  component.stationDevicePositions = ['stationDevicePosition1'];
+  component.selectedGateArray = 'gateArray1';
+  component.gateArray = ['gateArray1'];
+  component.selectedArrayPosition = 'arrayPosition1';
+  component.arrayPositions = ['arrayPosition1'];
+
+
+  component.elDeviceType = { resetLabel: jasmine.createSpy("resetLabel") };
+  component.elConnectionState = { resetLabel: jasmine.createSpy("resetLabel") };
+  component.elOperationalState = {
+    resetLabel: jasmine.createSpy("resetLabel"),
+  };
+  component.elFaultSelection = { resetLabel: jasmine.createSpy("resetLabel") };
+
+  
+
+  // // Spy on the resetLabel methods
+  // spyOn(component.elDeviceType, 'resetLabel');
+  // spyOn(component.elConnectionState, 'resetLabel');
+  // spyOn(component.elOperationalState, 'resetLabel');
+  // spyOn(component.elFaultSelection, 'resetLabel');
+
+  // Act
+  component.resetFilter();
+
+  // Assert
+  expect(component.filterCriteriaForDevices.selectedConnectionStatus).toBe('');
+  expect(component.filterCriteriaForDevices.selectedFaultsStatus).toBe('');
+  expect(component.filterCriteriaForDevices.selectedOperationalStatus).toBe('');
+  expect(component.filterCriteriaForDevices.deviceTypeId).toBe('');
+  expect(component.selectedDeviceType).toBe('');
+  expect(component.selectedConnectionStatus).toBeUndefined();
+  expect(component.selectedFaultsStatus).toBeUndefined();
+  expect(component.selectedOperationalStatus).toBeUndefined();
+  expect(component.faultSelectionType).toBeUndefined();
+  expect(component.filterCriteriaForDevices.location).toEqual({});
+  expect(component.elDeviceType.resetLabel).toHaveBeenCalled();
+  expect(component.elConnectionState.resetLabel).toHaveBeenCalled();
+  expect(component.elOperationalState.resetLabel).toHaveBeenCalled();
+  expect(component.elFaultSelection.resetLabel).toHaveBeenCalled();
+  expect(component.devices).toEqual([]);
+  expect(component.devicesForFilter).toEqual([]);
+  expect(component.filteredSelectedDevices).toEqual([]);
+  expect(component.selectedDevices).toEqual([]);
+  expect(component.filterCriteriaForDevices.selectedAgencies).toBe('');
+  expect(component.selectedAgency).toBeUndefined();
+  expect(component.agencies).toEqual([]);
+  expect(component.filterCriteriaForDevices.selectedOperators).toBe('');
+  expect(component.selectedOperator).toBeUndefined();
+  expect(component.operators).toEqual([]);
+  expect(component.filterCriteriaForDevices.selectedFacilities).toBe('');
+  expect(component.selectedFacility).toBeUndefined();
+  expect(component.facilities).toEqual([]);
+  expect(component.filterCriteriaForDevices.selectedBusIds).toBe('');
+  expect(component.selectedBusId).toBeUndefined();
+  expect(component.busIds).toEqual([]);
+  expect(component.filterCriteriaForDevices.selectedDevicePositions).toBe('');
+  expect(component.devicePositions).toEqual([]);
+  expect(component.filterCriteriaForDevices.selectedStations).toBe('');
+  expect(component.stations).toEqual([]);
+  expect(component.selectedStation).toBeUndefined();
+  expect(component.filterCriteriaForDevices.selectedSubStations).toBe('');
+  expect(component.subStation).toEqual([]);
+  expect(component.selectedSubStation).toBeUndefined();
+  expect(component.filterCriteriaForDevices.selectedStationDevicePosition).toBe('');
+  expect(component.stationDevicePositions).toEqual([]);
+  expect(component.selectedStationDevicePosition).toBeUndefined();
+  expect(component.filterCriteriaForDevices.selectedGateArray).toBe('');
+  expect(component.gateArray).toEqual([]);
+  expect(component.selectedGateArray).toBeUndefined();
+  expect(component.filterCriteriaForDevices.selectedArrayPosition).toBe('');
+  expect(component.arrayPositions).toEqual([]);
+  expect(component.selectedArrayPosition).toBeUndefined();
+});
+
+
 
  
 });

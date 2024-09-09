@@ -98,13 +98,13 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
 
   constructor(
 
-    private intercom: IntercomService,
+    public intercom: IntercomService,
 
-    private router: Router,
+    public router: Router,
 
     private dialog: MatDialog,
 
-    private fileParser: FileParserService,
+    public fileParser: FileParserService,
 
     private fileUploadResource: FileUploadRequestResourceService,
 
@@ -413,7 +413,7 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
         console.log('File: ', this.file);
         if (this.file) {
           this.validateFile(fileList);
-          console.log('DataSource:', this.dataSource.data);
+          // console.log('DataSource:', this.dataSource.data);
         }
       }
     };
