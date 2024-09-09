@@ -1757,8 +1757,8 @@
         "MILES_REMAINING" : " Millas restantes",
         "KM_REMAINING": "KM restantes",
         "VEHICLE_HEALTH_NOT_FOUND": "Datos de estado del vehículo no disponibles.",
-        "OVERDUE": "Atrasada",
-        "VEHICLE_MAINTENANCE": "Mantenimiento de vehículos",
+        "RESOLUTION": "Resolución",
+        "RECOMMENDED_MAINTENANCE": "Mantenimiento recomendado",
         "VISIT_SERVICE_STATION": "por favor visite la estación de servicio.",
         "SCHEDULE_NOW": "Programar ahora",
         "NO_DATA_FOUND": "Datos no encontrados.",
@@ -1893,7 +1893,11 @@
         "FORMAT": "Formato: Excel",
         "CANCEL_BUTTON": "CANCELAR",
         "DOWNLOAD_BUTTON": "DESCARGAR",
-        "MILES_REMAINING": "Millas restantes"
+        "MILES_REMAINING": "Millas restantes",
+        "COMPONENT_NAME": "Nombre del componente",
+        "VERSION": "Versión",
+        "REMAINING_USEFUL_LIFE": "Vida útil restante",
+        "HEALTH_STATUS": "Estado de salud"
       }
     },
     "VEHICLE_GEOFENCE": {

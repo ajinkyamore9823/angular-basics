@@ -303,8 +303,9 @@
 
                     <div class="col-md-4 card1">
                       <div class="card-inner-div">
-                        <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.TOTAL'|translate}}
-                          {{ 'KM' }} </span>
+                        <span class="card-span">
+                          <!-- {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.TOTAL'|translate}} -->
+                          Mileage</span>
                         <div class="card-value-div">
                           {{selectedVehicle? content.length * 45.4 : 0}} </div>
                       </div>
@@ -438,10 +439,10 @@
 
               <div class="card-header-left">
                 <span class="text-span count-span">
-                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.OVERDUE'|translate}}
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.RESOLUTION'|translate}}
                 </span>
                 <span class="sub-text-span">
-                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_MAINTENANCE'|translate}}
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.RECOMMENDED_MAINTENANCE'|translate}}
                 </span>
               </div>
 

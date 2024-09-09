@@ -6,6 +6,7 @@ import { VehicleResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { IntercomService, PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { TranslateService } from '@ngx-translate/core';
+import { ColumnMode } from '@swimlane/ngx-datatable';
 
 
 @Component({
@@ -15,6 +16,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class VehicleComponentListComponent implements OnInit {
 
+  ColumnMode = ColumnMode;
   ALPHABETICAL_ORDER = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.ALPHABETICAL_ORDER';
   RUL_LOW = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.RUL_LOW';
   RUL_HIGH = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.RUL_HIGH';
@@ -92,7 +94,14 @@ export class VehicleComponentListComponent implements OnInit {
       this.selectedSortType ? this.selectedSortType : undefined,
       this.activeFilterStatus ? this.activeFilterStatus : undefined,
     ).subscribe((resp: any) => {
-      this.filteredComponents = resp.componentDetailsDTO;
+      // this.filteredComponents = resp.componentDetailsDTO;
+      this.filteredComponents = resp.componentDetailsDTO.map(component => ({
+        ...component,
+        progressBarData: {
+          remainingLifePercentage: component.remainingLifePercentage,
+          status: component.status
+        }
+      }));
       this.createPagination();
       this.vin = this.filteredComponents[0].vin;
       if (!this.initCounts) {
