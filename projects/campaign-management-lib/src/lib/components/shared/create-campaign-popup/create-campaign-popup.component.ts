@@ -118,7 +118,7 @@ export class CreateCampaignPopupComponent implements OnInit {
         showConfirm: true,
         type:TOASTER_TYPES.CONFIRMATION
       },
-      disableClose: true
+      disableClose: false
     });
     dialogRef.afterClosed().subscribe((result) => {
       if (result?.data === 'success') {
