@@ -13,10 +13,17 @@ import { TranslateModule } from '@ngx-translate/core';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
 
+class MockMatDialog {
+  open() {
+    return { afterClosed: () => of({ data: 'success' }) };
+  }
+}
 
 describe('EditUserScreenComponent', () => {
   let component: EditUserScreenComponent;
   let fixture: ComponentFixture<EditUserScreenComponent>;
+  let mockDialog: MockMatDialog;
+
   const mockRoleAuthorityGroups = [{
     "roleId": 387,
     "name": "17-07",
@@ -78,11 +85,11 @@ describe('EditUserScreenComponent', () => {
       open: (popupComponent, object) => dialogRef()
     });
     TestBed.configureTestingModule({
-      schemas: [NO_ERRORS_SCHEMA],
+      schemas: [NO_ERRORS_SCHEMA],  
       imports:[TranslateModule.forRoot()],
       declarations: [EditUserScreenComponent],
       providers: [
-        { provide: MatDialog, useFactory: matDialogStub },
+        { provide: MatDialog, useClass: MockMatDialog },
         { provide: ActivatedRoute, useValue: activatedRouteStub },
         { provide: Router, useValue: routerStub },
         { provide: UserResourceService, useFactory: userResourceServiceStub },
@@ -103,6 +110,8 @@ describe('EditUserScreenComponent', () => {
       customers: new FormControl(null),
       tenantId: new FormControl(2)
     });
+    mockDialog = TestBed.inject(MatDialog) as unknown as MockMatDialog;
+   
   });
 
   it('can load instance', () => {
@@ -157,6 +166,9 @@ describe('EditUserScreenComponent', () => {
     }));
 
     it('should Give error response', () => {
+
+      spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
+
       const errorResponse = { status: 403 };
       const userService: UserResourceService = fixture.debugElement.injector.get(UserResourceService);
       spyOn(userService, 'updateUserUsingPUT').and.returnValue(throwError(errorResponse));
@@ -183,42 +195,46 @@ describe('EditUserScreenComponent', () => {
     expect(intercomServ.setSelectedModule).toHaveBeenCalled();
     expect(intercomServ.setComponentState).toHaveBeenCalled();
     expect(intercomServ.getPersist).toHaveBeenCalledWith('selectedUser');
-  })
+  });
+
 
   it('onRolesClicked',()=>{
-    const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
-    spyOn(dialog, 'open').and.callThrough();
-    component.roles = [
-      { description: null,displayName: 'Admin', id: 1, name: 'Admin' }, 
+    spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
+ 
+    let roles1 = [
+      { description: null,displayName: 'Admin', id: 1, name: 'Admin' },
       { description: null, displayName: 'User', id: 2, name: 'User' }
     ];
+    component.roles = roles1;
     component.allRoles = [{ name: 'Admin' }, { name: 'User' }];
-
+ 
     component.onRolesClicked();
-
-    expect(dialog.open).toHaveBeenCalledWith(RolesSelectionPopupComponent, {
+ 
+    expect(mockDialog.open).toHaveBeenCalledWith(RolesSelectionPopupComponent, {
       data: {
-        roles: component.roles || component.selectedUser.roles,
+        roles: roles1,
         allRoles: component.allRoles
       }
     });
+    
   });
-
+ 
   it('onRolesClicked-2',()=>{
-    const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
-    spyOn(dialog, 'open').and.callThrough();
+    spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
     component.roles = null;
     component.allRoles = [{ name: 'Admin' }, { name: 'User' }];
-    component.selectedUser = { roles: [
-      { description: null,displayName: 'Admin', id: 1, name: 'Admin' }, 
+    let selectedUser1 = { roles: [
+      { description: null,displayName: 'Admin', id: 1, name: 'Admin' },
       { description: null, displayName: 'User', id: 2, name: 'User' }
     ] };
-
+ 
+    component.selectedUser = selectedUser1
+ 
     component.onRolesClicked();
-
-    expect(dialog.open).toHaveBeenCalledWith(RolesSelectionPopupComponent, {
+ 
+    expect(mockDialog.open).toHaveBeenCalledWith(RolesSelectionPopupComponent, {
       data: {
-        roles: component.roles || component.selectedUser.roles,
+        roles: selectedUser1.roles,
         allRoles: component.allRoles
       }
     });
@@ -334,6 +350,29 @@ describe('EditUserScreenComponent', () => {
     expect(localStorage.removeItem).toHaveBeenCalledWith('backupRoles');
     expect(window.history.back).toHaveBeenCalled();
   });
+
+  // it('should open RolesSelectionPopupComponent and update the form after dialog is closed', () => {
+  //   // Prepare test data
+  //   component.selectedUser = { roles: ['User'] };
+  //   component.allRoles = ['Admin', 'User', 'Viewer'];
+  //   spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
+
+  //   // Spy on the console log to verify the expected output
+  //   spyOn(console, 'log');
+
+  //   // Call the method
+  //   component.onRolesClicked();
+
+  //   // Verify the expected result
+  //   expect(component.roles).toEqual({ data: 'success' });
+
+  //   // Since result data does not contain valid role names, the field may remain as '' or null.
+  //   expect(component.updateUserForm.value.roles).toEqual(null); // Adjust based on your component logic
+
+  //   // Verify the console logs
+  //   expect(console.log).toHaveBeenCalledWith('The dialog was closed', { data: 'success' });
+  //   // expect(console.log).toHaveBeenCalledWith('editroles--', { data: 'success' });
+  // });
 });
 
 describe('EditUserScreenComponent',()=>{
@@ -440,7 +479,6 @@ describe('EditUserScreenComponent',()=>{
     component.selectedUser = null;
 
     component.ngOnInit();
-    console.log('component.selectedUser : '+ component.selectedUser);
 
     expect(intercomServ.getISub).toHaveBeenCalledWith('selectedCustomer');
     expect(userService.rolesWithAuthorityGroupsUsingGET).toHaveBeenCalledWith(1);

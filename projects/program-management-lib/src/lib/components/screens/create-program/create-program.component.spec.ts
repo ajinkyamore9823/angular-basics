@@ -121,7 +121,7 @@ describe('CreateProgramComponent', () => {
       mockProgramDataResourceService.createProgramDataUsingPOST.and.returnValue(of(successResponse));
       component.saveProgram(requestJSON);
   
-    expect(mockMatDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ disableClose: true }));
+    expect(mockMatDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ disableClose: false }));
     expect(mockProgramDataResourceService.createProgramDataUsingPOST).toHaveBeenCalledWith(requestJSON);
     expect(mockIntercomService.showToaster).toHaveBeenCalledWith('INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.SUCCESS', 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.PROGRAM_CREATED', TOASTER_TYPES.SUCCESS);
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/screens/program-management/programs']);
@@ -142,7 +142,7 @@ describe('CreateProgramComponent', () => {
     mockProgramDataResourceService.createProgramDataUsingPOST.and.returnValue(throwError(errorResponse));
     component.saveProgram(requestJSON);
   
-    expect(mockMatDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ disableClose: true }));
+    expect(mockMatDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ disableClose: false }));
     expect(mockProgramDataResourceService.createProgramDataUsingPOST).not.toHaveBeenCalledWith(requestJSON);
     expect(mockIntercomService.showToaster).not.toHaveBeenCalledWith('Access Denied', 'Your current role doesn’t have permission to perform the respective action please contact the administrator', TOASTER_TYPES.ERROR);
   });

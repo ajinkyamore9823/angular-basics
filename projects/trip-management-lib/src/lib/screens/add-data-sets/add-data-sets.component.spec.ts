@@ -7,14 +7,21 @@ import { BatteryRangeControllerService } from 'api-lib';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IntercomService, ErrorHandlingService } from 'common-lib';
+import { IntercomService, ErrorHandlingService} from 'common-lib';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+
+class MockMatDialog {
+  open() {
+    return { afterClosed: () => of({ data: 'success' }) };
+  }
+}
 
 describe('AddDataSetsComponent', () => {
   let component: AddDataSetsComponent;
   let fixture: ComponentFixture<AddDataSetsComponent>;
   let snackBar: jasmine.SpyObj<MatSnackBar>;
   let routerMock: jasmine.SpyObj<Router>;
+  let mockDialog: MockMatDialog;
 
   const batteryRangeControllerServiceMock = {
     createDataSetEntryUsingPOST: jasmine.createSpy().and.returnValue(of({ id: '123' })),
@@ -50,7 +57,7 @@ describe('AddDataSetsComponent', () => {
       declarations: [ AddDataSetsComponent ],
       providers: [
         TranslateService,
-        { provide: MatDialog, useValue: {} },
+        { provide: MatDialog, useClass: MockMatDialog },
         { provide: BatteryRangeControllerService, useValue: batteryRangeControllerServiceMock },
         { provide: MatSnackBar, useValue: snackBar },
         { provide: ActivatedRoute, useValue: routeMock },
@@ -70,6 +77,7 @@ describe('AddDataSetsComponent', () => {
     fixture = TestBed.createComponent(AddDataSetsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+    mockDialog = TestBed.inject(MatDialog) as unknown as MockMatDialog;
   });
 
   it('should create', () => {
@@ -197,6 +205,7 @@ describe('AddDataSetsComponent', () => {
     batteryRangeControllerServiceMock.updateDataSetUsingPATCH.and.returnValue(mockResponse);
 
     component.selectedAlgorithm = 'EV_RANGE_PREDICTION';
+    spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
 
     component.updateForm();
 
@@ -220,6 +229,7 @@ describe('AddDataSetsComponent', () => {
     batteryRangeControllerServiceMock.updateDataSetUsingPATCH.and.returnValue(mockResponse);
 
     component.selectedAlgorithm = 'OTHER_ALGORITHM';
+    spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
 
     component.updateForm();
 
@@ -273,11 +283,8 @@ describe('AddDataSetsComponent', () => {
     //   expect(component.apiUrlList).toEqual([]);
     //   expect(component.uploadInProgress).toBeFalsy();
     // });
-
-
     
   });
-
+});
 
   
-});

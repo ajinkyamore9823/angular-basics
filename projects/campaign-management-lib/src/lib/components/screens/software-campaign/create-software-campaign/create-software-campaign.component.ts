@@ -396,7 +396,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
         descriptionA: confirmation,
         campaignIds: this.campaignIds,
       },
-      disableClose: true,
+      disableClose: false,
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -506,7 +506,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
           showConfirm: true,
           type:TOASTER_TYPES.SUCCESS
         },
-        disableClose: true
+        disableClose: false
       });
       successPopup.afterClosed().subscribe((d) => {
         if (d?.data === "success") {

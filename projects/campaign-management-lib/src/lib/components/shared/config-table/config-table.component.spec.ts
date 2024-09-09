@@ -1,91 +1,284 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { MatDialogModule } from '@angular/material/dialog';
-import { RouterTestingModule } from '@angular/router/testing';
-
 import { ConfigTableComponent } from './config-table.component';
-import { NO_ERRORS_SCHEMA,} from '@angular/core';
-import { SimpleChanges } from '@angular/core';
-import { IntercomService } from 'common-lib';
-import { data } from 'jquery';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { IntercomService, MenuService, TOASTER_TYPES } from 'common-lib';
+import { TranslateService } from '@ngx-translate/core';
+import { RouterTestingModule } from '@angular/router/testing';
 
 describe('ConfigTableComponent', () => {
   let component: ConfigTableComponent;
   let fixture: ComponentFixture<ConfigTableComponent>;
-  
+  let intercomService: IntercomService;
+  let menuService: MenuService;
+  let translateService: TranslateService;
+
   beforeEach(() => {
-    const intercomServiceStub = () => ({
-      getISub: string => ({ subscribe: f => f({}) })
-    });
+    const intercomServiceStub = jasmine.createSpyObj('IntercomService', ['showToaster']);
+    const menuServiceStub = jasmine.createSpyObj('MenuService', ['getClickedMenuItemAuthorities']);
+    const translateServiceStub = jasmine.createSpyObj('TranslateService', ['instant']);
+
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ConfigTableComponent],
-      imports : [MatDialogModule],
-      providers: [{ provide: IntercomService, useFactory: intercomServiceStub }]
+      imports: [MatDialogModule, RouterTestingModule],
+      providers: [
+        { provide: IntercomService, useValue: intercomServiceStub },
+        { provide: MenuService, useValue: menuServiceStub },
+        { provide: TranslateService, useValue: translateServiceStub }
+      ]
     });
+
     fixture = TestBed.createComponent(ConfigTableComponent);
     component = fixture.componentInstance;
+    intercomService = TestBed.inject(IntercomService);
+    menuService = TestBed.inject(MenuService);
+    translateService = TestBed.inject(TranslateService);
+    spyOn(component.pauseButtonClicked, 'emit');
+    spyOn(component.stopButtonClicked, 'emit');
+    spyOn(component.onCheckClicked, 'emit');
+    spyOn(component.resumeButtonClicked, 'emit');
+    spyOn(component.actionButtonClick, 'emit');
   });
 
-  
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
 
-  // it('should create', () => {
-  //   expect(component).toBeTruthy();
-  // });
+  it('should call process and set displayedColumns and innerDisplayedColumns based on data', () => {
+    spyOn(component, 'process').and.callThrough();
+    const data = [
+      {
+        name: 'Package 1',
+        version: '1.0',
+        children: [{ name: 'Child 1', version: '1.1' }],
+        children2: [{ name: 'Child 2', version: '1.2' }]
+      }
+    ];
 
-  // it('selectAllToggle', () => {
-  //   spyOn(component , 'selectAllToggle').and.callThrough();
-  //   component.selectedPackage = true ;
-  //   component.selectAllToggle();
-  //   expect(component.selectAllToggle).toHaveBeenCalled();
-  // });
+    component.ngOnInit();
+    component.dataSource = data;
+    component.ngOnChanges({});
 
-  // it('process', () => {
-  //   spyOn(component , 'process').and.callThrough();
-  //   typeof (component.openedElement = 'number');
-  //   let data = {};
-  //   component.process(data);
-  //   expect(component.process).toHaveBeenCalled();
-  // });
+    expect(component.process).toHaveBeenCalledWith(data);
+    expect(component.displayedColumns).toEqual(['name', 'version', '#']);
+    expect(component.innerDisplayedColumns).toEqual(['name', 'version']);
+    expect(component.innerDisplayedColumns2).toEqual(['name', 'version']);
+  });
 
-  // it('packageSelected', () => {
-  //   spyOn(component , 'packageSelected').and.callThrough();
-  //   data : {
-  //     'activationTime'  "2022-11-30T07:29:00Z",
-  //     contentFormat = "BINARY",
-  //     contentType: "CONFIG",
-  //     createdBy: "admin",
-  //     createdOn: "2022-11-28T11:44:54.007583Z",
-  //     cubicFileUrl: null,
-  //     description: "Test",
-  //     fileSize: null,
-  //     fileType: "FULL",
-  //     fileUrl: null,
-  //     filename: "A-Demo-C3E-UpgradeSet-3.13.16-b41_master_ny.Bus_Validator.DeviceType-47.zip",
-  //     packageDataId: 97,
-  //     packageDataMetadata:{hardwareType: "47"},
-  //     packageVersionId: 111,
-  //     target: "DEVICE",
-  //     targetType: "47",
-  //     targetTypeId: 1,
-  //     title: "A-Demo-C3E-UpgradeSet-3.13.16-b41_master_ny.Bus_Validator.DeviceType-47",
-  //     updatedOn: "2022-11-28T11:44:54.007581Z",
-  //     version: "1669635872463"
-  //     }
-  //   component.selectedPackageVersion = 1 ;
-  //   component.packageSelected()
-  //   expect(component).toBeTruthy();
-  // });
+  it('should emit rowClicked event when toggleRow is called', () => {
+    spyOn(component.rowClicked, 'emit');
+    const element = { name: 'Package 1', children: [{ name: 'Child 1' }] };
+    const index = 0;
 
-  // it('ngOnChanges', () => {
-  //   spyOn(component , 'ngOnChanges').and.callThrough();
-  //   component.ngOnChanges(component.SimpleChanges);
-  //   expect(component).toBeTruthy();
-  // });
+    component.toggleRow(element, index);
 
-  // it('ngOnInit', () => {
-  //   spyOn(component , 'ngOnInit').and.callThrough();
-  //   typeof (component.openedElement = 'number');
-  //   component.ngOnInit();
-  //   expect(component.ngOnInit).toHaveBeenCalled();
-  // });
+    expect(component.rowClicked.emit).toHaveBeenCalledWith({ element, index });
+    expect(component.expandedElement).toBe(index);
+  });
+
+  it('should emit batchRowClicked event when toggleSecondChildTable is called', () => {
+    spyOn(component.batchRowClicked, 'emit');
+    const element = { name: 'Child 2', isExpanded: false };
+    component.dataSource = [{ children2: [element] }];
+
+    component.toggleSecondChildTable(element);
+
+    expect(component.batchRowClicked.emit).toHaveBeenCalledWith({ element, index: 0 });
+    expect(element.isExpanded).toBeTruthy();
+  });
+
+  it('should emit packageSelectedEvent when packageSelected is called', () => {
+    spyOn(component.packageSelectedEvent, 'emit');
+    const element = { data: { packageVersionId: 123 } };
+
+    component.packageSelected(element);
+
+    expect(component.selectedPackageVersion).toBe(123);
+    expect(component.packageSelectedEvent.emit).toHaveBeenCalledWith(element);
+  });
+
+  it('should sort data when sort is called', () => {
+    const data = [
+      { name: 'Package 2', version: '2.0' },
+      { name: 'Package 1', version: '1.0' }
+    ];
+    component.dataSource = data;
+
+    component.sort('name');
+
+    expect(component.dataSource).toEqual([
+      { name: 'Package 1', version: '1.0' },
+      { name: 'Package 2', version: '2.0' }
+    ]);
+  });
+
+  it('should emit packageSelectedEvent and reset selectedPackage when selectAllToggle is called and allPackageSelectedCheck is false', () => {
+    spyOn(component.packageSelectedEvent, 'emit');
+    component.selectedPackage = { name: 'Package 1' };
+    component.allPackageSelectedCheck = true;
+
+    component.selectAllToggle();
+
+    expect(component.allPackageSelectedCheck).toBeFalsy();
+    expect(component.packageSelectedEvent.emit).toHaveBeenCalled();
+    expect(component.selectedPackage).toBeUndefined();
+  });
+
+  it('should set isSelected and emit selectionChanged event when toggleSelection is called', () => {
+    spyOn(component.selectionChanged, 'emit');
+    const element = { isSelected: false };
+    component.selectedItems = [];
+
+    component.toggleSelection(element);
+
+    expect(element.isSelected).toBeTruthy();
+    expect(component.selectedItems).toEqual([element]);
+    expect(component.isSelected).toBeTruthy();
+    expect(component.selectionChanged.emit).toHaveBeenCalledWith(true);
+  });
+  it('should emit pauseButtonClicked event and set status based on element status', () => {
+    const element = { 'CAMPAIGN STATUS': 'IN_PROGRESS' };
+
+    component.onPauseClicked(element);
+
+    expect(component.pauseButtonClicked.emit).toHaveBeenCalledWith(element);
+    expect(element['CAMPAIGN STATUS']).toBe('IN_PROGRESS');
+  });
+
+  it('should emit stopButtonClicked event when onStopClicked is called', () => {
+    const element = { name: 'Campaign 1' };
+
+    component.onStopClicked(element);
+
+    expect(component.stopButtonClicked.emit).toHaveBeenCalledWith(element);
+  });
+
+  it('should emit onCheckClicked event when onCheckboxClicked is called', () => {
+    const element = { name: 'Campaign 1' };
+
+    component.onCheckboxClicked(element);
+
+    expect(component.onCheckClicked.emit).toHaveBeenCalledWith(element);
+  });
+
+  it('should emit resumeButtonClicked event and set status based on element status', () => {
+    const element = { 'CAMPAIGN STATUS': 'PAUSED' };
+
+    component.onResumeClicked(element);
+
+    expect(component.resumeButtonClicked.emit).toHaveBeenCalledWith(element);
+    expect(element['CAMPAIGN STATUS']).toBe('PAUSED');
+  });
+
+  it('should stop event propagation when onEventClicked is called', () => {
+    const event = jasmine.createSpyObj('event', ['stopPropagation']);
+
+    component.onEventClicked(event);
+
+    expect(event.stopPropagation).toHaveBeenCalled();
+  });
+
+  it('should log parent row click when parentRowClick is called', () => {
+    spyOn(console, 'log');
+    component.dataSource = [{ children: [] }];
+
+    component.parentRowClick();
+
+    expect(console.log).toHaveBeenCalledWith('parent row click', []);
+  });
+
+  it('should emit actionButtonClick event when handleButtonClick is called and conditions are met', () => {
+    const element = { NAME: 'Child 1', 'BATCH STATUS': 'pending', ACTION: true };
+    const event = jasmine.createSpyObj('event', ['stopPropagation']);
+    component.dataSource = [{ 'ORCHESTRATION TYPE': 'MANUAL', children2: [element] }];
+
+    component.handleButtonClick(element, event);
+
+    expect(event.stopPropagation).toHaveBeenCalled();
+    expect(component.actionButtonClick.emit).toHaveBeenCalledWith({ element, index: 0 });
+  });
+
+  it('should not emit actionButtonClick event when handleButtonClick is called and conditions are not met', () => {
+    const element = { NAME: 'Child 1', 'BATCH STATUS': 'in-progress', ACTION: true };
+    const event = jasmine.createSpyObj('event', ['stopPropagation']);
+    component.dataSource = [{ 'ORCHESTRATION TYPE': 'MANUAL', children2: [element] }];
+
+    component.handleButtonClick(element, event);
+
+    expect(event.stopPropagation).toHaveBeenCalled();
+    expect(component.actionButtonClick.emit).not.toHaveBeenCalled();
+  });
+  it('should call checkAuthorities and set selectedPackageVersion and call packageSelected if selectedPackageVersionId exists in localStorage', () => {
+    spyOn(component, 'checkAuthorities');
+    spyOn(component, 'packageSelected');
+    const storedData = JSON.stringify({ data: { packageVersionId: 123 } });
+    spyOn(localStorage, 'getItem').and.returnValue(storedData);
+
+    component.ngAfterViewInit();
+
+    expect(component.checkAuthorities).toHaveBeenCalled();
+    expect(component.selectedPackageVersion).toBe(123);
+    expect(component.packageSelected).toHaveBeenCalledWith(JSON.parse(storedData));
+  });
+
+  it('should call checkAuthorities and not set selectedPackageVersion or call packageSelected if selectedPackageVersionId does not exist in localStorage', () => {
+    spyOn(component, 'checkAuthorities');
+    spyOn(component, 'packageSelected');
+    spyOn(localStorage, 'getItem').and.returnValue(undefined);
+
+    component.ngAfterViewInit();
+
+    expect(component.checkAuthorities).toHaveBeenCalled();
+    expect(component.selectedPackageVersion).toBeUndefined();
+    expect(component.packageSelected).not.toHaveBeenCalled();
+  });
+  describe('showCheckboxEvent', () => {
+    it('should set showCheckbox to the passed value immediately if show is true', () => {
+      component.showCheckboxEvent(true);
+      expect(component.showCheckbox).toBeTruthy();
+    });
+
+    it('should set showCheckbox to the passed value after a 100ms delay if show is false', fakeAsync(() => {
+      component.showCheckboxEvent(false);
+      expect(component.showCheckbox).toBeFalsy();
+      tick(100);
+      expect(component.showCheckbox).toBeFalsy();
+    }));
+  });
+
+  describe('mouseEnter', () => {
+    it('should set selectedRow to the passed row if forNewCampaign is true', () => {
+      const row = { id: 1, name: 'Row 1' };
+      component.forNewCampaign = true;
+      component.mouseEnter(row);
+      expect(component.selectedRow).toBe(row);
+    });
+
+    it('should not set selectedRow if forNewCampaign is false', () => {
+      const row = { id: 1, name: 'Row 1' };
+      component.forNewCampaign = false;
+      component.mouseEnter(row);
+      expect(component.selectedRow).toBeUndefined();
+    });
+  });
+
+  describe('mouseLeave', () => {
+    it('should set selectedRow to null if forNewCampaign is true', () => {
+      const row = { id: 1, name: 'Row 1' };
+      component.forNewCampaign = true;
+      component.selectedRow = row;
+      component.mouseLeave(row);
+      expect(component.selectedRow).toBeNull();
+    });
+
+    it('should not modify selectedRow if forNewCampaign is false', () => {
+      const row = { id: 1, name: 'Row 1' };
+      component.forNewCampaign = false;
+      component.selectedRow = row;
+      component.mouseLeave(row);
+      expect(component.selectedRow).toBe(row);
+    });
+  });
+
 });

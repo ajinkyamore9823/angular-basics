@@ -1479,8 +1479,8 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   }
 
   onSelectDeviceView(device) {
-    console.log("device", device)
-    console.log(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})", this.selectedDevicesView.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)
+    // console.log("device", device)
+    // console.log(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})", this.selectedDevicesView.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)
 
     if (this.selectedDevicesView.length && this.selectedDevicesView.some(e => e.deviceId === device.deviceId)) {
       this.selectedDevicesView = this.selectedDevicesView.filter(e => e.deviceId !== device.deviceId);

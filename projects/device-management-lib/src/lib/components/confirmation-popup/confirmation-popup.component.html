@@ -4,7 +4,11 @@
     </div> -->
     <form>
         <div class="container mb-4">
-            <h2 class="secondary-header">{{cardTitle | translate}}</h2>
+            <div class="confirmation-popup-title">
+                <div class="confirmation-popup-title-inner">
+                    {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.CONFIRM_EDIT_GROUP'|translate}}
+                </div>
+              </div>
             <div class="mt-2 mb-2">
                 <div class="label">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_TITLE' | translate}}</div>
                 <div class="label-text">{{data.deviceGroupName}}</div>
@@ -19,22 +23,24 @@
                 <div class="label-text">{{data.deviceCount}}</div>
             </div>
 
-            <mat-divider class="divider"></mat-divider>
 
             <div class="mt-4">
-                <div class="confirm-msg-div">{{data.create ? ('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.WANT_TO_CREATE_GROUP' | translate)
-                    : ('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.ARE_YOU_SURE' | translate)}}&nbsp;
+                <div class="confirmation-popup-description">{{data.create ? ('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.WANT_TO_CREATE_GROUP' | translate)
+                    : ('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.ARE_U_SURE_EDIT' | translate)}}&nbsp;
                 </div>
 
             </div>
 
         </div>
 
+        <div class="continue-msg">
+            {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.DO_U_WANT_CONTINUE'|translate}}
+          </div>
 
         <div class="confirm-btns-outer-div">
             <div class="confirm-btns-div">
-                <app-button color="secondary" (click)="onCancleClicked()">{{'COMMON.CANCEL' | translate}}</app-button>
-                <app-button class="confirm-btn" (click)="onBtnClicked()">{{btnText | translate}}</app-button>
+                <button class="kamp-secondary-button-with-border" (click)="onCancleClicked()">{{'COMMON.CANCEL' | translate}}</button>
+                <button class="kamp-primary-button width" (click)="onBtnClicked()">{{btnText | translate}}</button>
             </div>
         </div>
     </form>

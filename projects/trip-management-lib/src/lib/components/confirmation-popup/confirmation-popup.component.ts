@@ -13,7 +13,6 @@ export class ConfirmationPopupComponent implements OnInit {
   cardTitle = ""
   @Output() onClickYes: EventEmitter<any> = new EventEmitter();
   ngOnInit(): void {
-    console.log('device popup data on init', this.data);
     if (this.data.create) {
       this.btnText = "Yes";
       this.cardTitle = "New Device Group"
