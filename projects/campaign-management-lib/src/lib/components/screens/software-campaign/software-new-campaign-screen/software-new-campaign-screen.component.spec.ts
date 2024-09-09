@@ -2356,4 +2356,30 @@ describe('SoftwareNewCampaignScreenComponent', () => {
     expect(component.searchDevices).toHaveBeenCalled();
     expect(component.filterCriteria.selectedDevicePositions).toEqual("");
   });
+  it("should handle getBusIds method call",()=>{
+    const deviceController:DeviceControllerService = fixture.debugElement.injector.get(DeviceControllerService);
+    spyOn(deviceController,'getDeviceWithBusPositionUsingPOST').and.callThrough();
+
+    component.getBusIds({});
+
+    expect(component.devicePositions).toEqual([]);
+    expect(component.isDevicePosition).toBeTruthy();
+    expect(component.selectedBusIds).toEqual([]);
+    expect(component.filterCriteria.selectedBusIds).toEqual("");
+    expect(component.filterCriteria.selectedDevicePositions).toEqual("");
+  });
+  it("should handle getBusPositions method call",()=>{
+    const busIds = ['1','2'];
+    component.busIds = [{busId:1,devicePositions:[1, 2, 3]},{busId:2,devicePositions:[]}];
+    component.getBusPositions(busIds,false);
+    expect(component.devicePositions).toEqual([{ key: 1 }, { key: 2 }, { key: 3 },]);
+  });
+
+  it("should handle getBusPositions method call if busIds empty",()=>{
+    const busIds = [];
+    component.busIds = [{busId:1,devicePositions:[1, 2, 3]},{busId:2,devicePositions:[]}];
+    component.getBusPositions(busIds,false);
+    expect(component.devicePositions).toEqual([]);
+    expect(component.isDevicePosition).toBeTruthy();
+  });
 });
