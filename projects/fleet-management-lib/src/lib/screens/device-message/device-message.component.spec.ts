@@ -34,6 +34,7 @@ describe('DeviceMessageComponent', () => {
   let deviceResourcesService: jasmine.SpyObj<DeviceResourcesService>;
   let renderer: jasmine.SpyObj<Renderer2>;
   let mockIntercomService: jasmine.SpyObj<IntercomService>;
+  let toDateTimeElMock: jasmine.SpyObj<any>;
 
  // Helper function to set the dateObject
  function setDateObject(date: string) {
@@ -46,7 +47,12 @@ describe('DeviceMessageComponent', () => {
     const deviceResourcesSpy = jasmine.createSpyObj('DeviceResourcesService', ['getDownlaodUrlForFileUsingPOST']);
     const rendererSpy = jasmine.createSpyObj('Renderer2', ['createElement']);
     mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster', 'getPersist']);
-  
+    toDateTimeElMock = jasmine.createSpyObj('ElementRef', ['clearDateTime']);
+
+    // Mock ElementRef to use our mock
+    const elementRefMock = {
+      nativeElement: toDateTimeElMock
+    };
 
     await TestBed.configureTestingModule({
       declarations: [DeviceMessageComponent],
@@ -65,7 +71,8 @@ describe('DeviceMessageComponent', () => {
     intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
     deviceResourcesService = TestBed.inject(DeviceResourcesService) as jasmine.SpyObj<DeviceResourcesService>;
     renderer = TestBed.inject(Renderer2) as jasmine.SpyObj<Renderer2>;
-
+   // Assign the mock ElementRef to the component
+    component.toDateTimeEl = elementRefMock as any;
     fixture.detectChanges();
   });
 
@@ -73,7 +80,7 @@ describe('DeviceMessageComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  xit('should show toaster error if fromDate is not selected', () => {
+  it('should show toaster error if fromDate is not selected', () => {
     component.toDate = new Date();
     component.fromDate = null;
     component.afterSelectingMessageType({ value: 'assetReport' });
@@ -123,7 +130,7 @@ it('should return the correct first day of the month', () => {
   expect(firstDayOfMonth).toBe(4); // Index for Thursday
 });
 
-xit('should return the correct year', () => {
+it('should return the correct year', () => {
   setDateObject('2024-08-15'); // A date in August 2024
 
   const year = component.year();
@@ -177,7 +184,7 @@ it('should set toDate and call checkDateRange when afterDateSelected2 is called'
 
 
 
-xit('should set selectedMessageType when setMessageType is called', () => {
+it('should set selectedMessageType when setMessageType is called', () => {
   const event = { value: 'assetReport' };
   
   component.setMessageType(event);
@@ -217,7 +224,7 @@ it('should return empty string for null input', () => {
 })
 
 describe('downloadFile', () => {
-  xit('should call downloadFileUrl with valid file object', () => {
+  it('should call downloadFileUrl with valid file object', () => {
     spyOn(component, 'downloadFileUrl');
     const file = { url: 'http://example.com/file.pdf', deviceID: '123', messageType: 'type' };
 
@@ -226,7 +233,7 @@ describe('downloadFile', () => {
     expect(component.downloadFileUrl).toHaveBeenCalledWith(file);
   });
 
-  xit('should not call downloadFileUrl with invalid file object', () => {
+  it('should not call downloadFileUrl with invalid file object', () => {
     spyOn(component, 'downloadFileUrl');
     const file = { url: null, deviceID: '123', messageType: 'type' };
 
@@ -242,6 +249,10 @@ describe('downloadFile', () => {
 
     expect(component.downloadFileUrl).not.toHaveBeenCalled();
   });
+
+  
+  
+  
 });
 
 describe('lastBlanks', () => {
@@ -265,5 +276,49 @@ describe('lastBlanks', () => {
     expect(result.length).toBe(0);
   });
 });
+
+it('should set the selectedMessageType correctly', () => {
+  // Define a sample event object
+  const sampleEvent = { value: 'NewType' };
+
+  // Call the method
+  component.setMessageType(sampleEvent);
+
+  // Verify that selectedMessageType is updated correctly
+  expect(component.selectedMessageType).toBe('NewType');
+});
+
+xit('should show an error and clear toDate when fromDate is greater than or equal to toDate', () => {
+  // Arrange
+  component.fromDate = '2024-09-10T00:00:00Z';
+  component.toDate = '2024-09-09T00:00:00Z';
+
+  // Act
+  component.checkDateRange();
+
+  // Assert
+  expect(mockIntercomService.showToaster).toHaveBeenCalledWith(
+    'Invalid Date',
+    'Invalid Date Range!\n Please select a valid to date!',
+    TOASTER_TYPES.ERROR
+  );
+  expect(component.toDate).toBeNull();
+  //expect(toDateTimeElMock.clearDateTime).toHaveBeenCalled();
+});
+
+it('should not show an error or clear toDate when fromDate is less than toDate', () => {
+  // Arrange
+  component.fromDate = '2024-09-08T00:00:00Z';
+  component.toDate = '2024-09-09T00:00:00Z';
+
+  // Act
+  component.checkDateRange();
+
+  // Assert
+  expect(mockIntercomService.showToaster).not.toHaveBeenCalled();
+  expect(component.toDate).toBe('2024-09-09T00:00:00Z');
+  //expect(toDateTimeElMock.clearDateTime).not.toHaveBeenCalled();
+});
+
 
 });
