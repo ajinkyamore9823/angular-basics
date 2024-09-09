@@ -650,7 +650,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
         data: this.saveData
       });
       dialogRef.afterClosed().subscribe(d => {
-        if (d === null) {
+        if (!d) {
           return false;
         }
         console.log("popup closed")

@@ -3094,16 +3094,16 @@ $mat-calendar-weekday-table-font-size: 11px !default;
   }
 }
 
-@mixin mat-dialog-theme($theme) {
-  $background: map-get($theme, background);
-  $foreground: map-get($theme, foreground);
+// @mixin mat-dialog-theme($theme) {
+//   $background: map-get($theme, background);
+//   $foreground: map-get($theme, foreground);
 
-  .mat-dialog-container {
-    @include _mat-theme-elevation(24, $theme);
-    background: mat-color($background, dialog);
-    color: mat-color($foreground, text);
-  }
-}
+//   .mat-dialog-container {
+//     @include _mat-theme-elevation(24, $theme);
+//     background: mat-color($background, dialog);
+//     color: mat-color($foreground, text);
+//   }
+// }
 
 @mixin mat-dialog-typography($config) {
   .mat-dialog-title {
