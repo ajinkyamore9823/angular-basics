@@ -107,7 +107,7 @@ export class DeviceActiveFaultsHistComponent implements OnInit {
           this.dataSource = new MatTableDataSource<any>(this.content);
         },
         (err) => {
-          console.log('EERS: ', err);
+          // console.log('EERS: ', err);
         });
     }
 
