@@ -240,7 +240,7 @@ export class EpsModelTrainingComponent implements OnInit {
         showConfirm: true,
         type:TOASTER_TYPES.CONFIRMATION
       },
-      disableClose: true
+      disableClose: false
     });
 
     successPopup.afterClosed().subscribe((d) => {

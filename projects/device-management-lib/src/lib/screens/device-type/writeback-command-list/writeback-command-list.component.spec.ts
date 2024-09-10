@@ -1,13 +1,14 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService } from 'api-lib';
 import { CommandResourceService } from 'api-lib';
-import { FileParserService, TOASTER_TYPES } from 'common-lib';
+import { FileParserService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { WritebackCommandListComponent } from './writeback-command-list.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { of } from 'rxjs';
 
 describe('WritebackCommandListComponent', () => {
   let component: WritebackCommandListComponent;
@@ -105,53 +106,7 @@ describe('WritebackCommandListComponent', () => {
     });
   });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const routerStub: Router = fixture.debugElement.injector.get(Router);
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(routerStub, 'navigate').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     // component.ngOnInit();
-  //     expect(routerStub.navigate).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('onUploadClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogStub: MatDialog = fixture.debugElement.injector.get(
-  //       MatDialog
-  //     );
-  //     const fileParserServiceStub: FileParserService = fixture.debugElement.injector.get(
-  //       FileParserService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'checkProps').and.callThrough();
-  //     spyOn(component, 'checkDeviceType').and.callThrough();
-  //     spyOn(component, 'process').and.callThrough();
-  //     spyOn(matDialogStub, 'open').and.callThrough();
-  //     spyOn(fileParserServiceStub, 'parseFileData').and.callThrough();
-  //     spyOn(intercomServiceStub, 'showToaster').and.callThrough();
-  //     component.onUploadClicked();
-  //     expect(component.checkProps).toHaveBeenCalled();
-  //     expect(component.checkDeviceType).toHaveBeenCalled();
-  //     expect(component.process).toHaveBeenCalled();
-  //     expect(matDialogStub.open).toHaveBeenCalled();
-  //     expect(fileParserServiceStub.parseFileData).toHaveBeenCalled();
-  //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
-  //   });
-  // });
-
-
-
-
-
+  
 
   it("should check cancleClicked naviagte to /screens/device-mgmt/device-type", () => {
     const routerStub: Router = fixture.debugElement.injector.get(Router);
@@ -295,6 +250,440 @@ describe('WritebackCommandListComponent', () => {
 
     expect(IntercomService.showToaster).toHaveBeenCalledWith( 'COMMON.INVALID_FILE_TITLE', 'COMMON.PLEASE_SELECT_CSV_FILE', 'ERROR');
   });
+
+
+
+  // new UT
+
+
+
+  
+
+
+
+  it('should display error toaster if no file is selected', () => {
+    // Arrange
+    const translateService = TestBed.inject(TranslateService);
+    const intercomService = TestBed.inject(IntercomService);
+    spyOn(translateService, 'instant').and.callFake((key: string) => key); // Mock translation
+    spyOn(intercomService, 'showToaster').and.callThrough();
+  
+    // Act
+    component.uploadWriteBackCommandFile();
+  
+    // Assert
+    expect(intercomService.showToaster).toHaveBeenCalledWith(
+      component.NO_FILE_SELECTED,
+      component.NO_FILE_SELECTED_MESSAGE,
+      TOASTER_TYPES.ERROR
+    );
+  });
+  
+  it('should open uploading popup and call services to process the file when file and data are present', () => {
+    // Arrange
+    const dialog = TestBed.inject(MatDialog);
+    const deviceTypeController = TestBed.inject(DeviceTypeControllerService);
+    const commandResourceService = TestBed.inject(CommandResourceService);
+    const intercomService = TestBed.inject(IntercomService);
+    const router = TestBed.inject(Router);
+  
+    const mockDialogRef = {
+      disableClose: false,
+      close: jasmine.createSpy('close'),
+      afterClosed: () => ({ subscribe: f => f({}) })
+    };
+  
+    spyOn(dialog, 'open').and.returnValue(mockDialogRef as any);
+    
+    spyOn(deviceTypeController, 'mapWriteBackCommandsToDeviceTypeUsingPOST').and.returnValue({
+      subscribe: (next: (value: any) => void, error?: (error: any) => void, complete?: () => void) => {
+        if (next) next({});
+        return { unsubscribe: () => {} };
+      }
+    } as any);
+    
+    spyOn(commandResourceService, 'createAllCommandUsingPOST').and.returnValue({
+      subscribe: (next: (value: any) => void, error?: (error: any) => void, complete?: () => void) => {
+        if (next) next({});
+        return { unsubscribe: () => {} };
+      }
+    } as any);
+    
+    spyOn(intercomService, 'setPersist').and.callThrough();
+    spyOn(router, 'navigate').and.callThrough();
+  
+    // Setup the file and data
+    component.file = new File(['dummy content'], 'test.csv', { type: 'text/csv' });
+    component.data = [
+      {
+        command: 'Command1',
+        description: 'Description1',
+        parameter_count: 3,
+        paramters: [
+          {
+            dataType: 'String',
+            defaultValue: '',
+            name: 'Param1'
+          }
+        ]
+      }
+    ];
+    component.device = {
+      deviceTypeId: 1,
+      deviceType: 'Type1',
+      deviceTypeName: 'DeviceTypeName1'
+    };
+    component.selectedDevice = { deviceType: 'Type1' };
+  
+    // Act
+    component.uploadWriteBackCommandFile();
+  
+    // Assert
+    expect(dialog.open).toHaveBeenCalled();
+    expect(deviceTypeController.mapWriteBackCommandsToDeviceTypeUsingPOST).toHaveBeenCalledWith(
+      component.device.deviceTypeId,
+      jasmine.any(Array)
+    );
+    expect(commandResourceService.createAllCommandUsingPOST).toHaveBeenCalledWith(
+      component.device.deviceTypeId,
+      jasmine.any(Array)
+    );
+    expect(mockDialogRef.close).toHaveBeenCalled();
+    expect(intercomService.setPersist).toHaveBeenCalledWith('selectedDevice', component.selectedDevice);
+    expect(router.navigate).toHaveBeenCalledWith(['/screens/device-mgmt/device-type']);
+  });
+  
+  
+// new UT
+
+
+
+
+it('should handle file upload, process the file, and show appropriate dialogs', fakeAsync(() => {
+  // Arrange
+  const mockFile = new File(['dummy content'], 'test.csv', { type: 'text/csv' });
+  const mockFileList = {
+    0: mockFile,
+    length: 1,
+    item: (index: number) => mockFile,
+  };
+
+  const mockInputElement = {
+    files: mockFileList,
+    value: 'C:\\fakepath\\test.csv',
+    click: jasmine.createSpy('click'),
+    onchange: null
+  };
+
+  spyOn(document, 'getElementById').and.returnValue(mockInputElement as any);
+
+  const translateService = TestBed.inject(TranslateService);
+  spyOn(translateService, 'instant').and.callFake((key: string) => {
+    switch (key) {
+      case component.INVALID_FILE_TITLE:
+        return 'Invalid File Title';
+      case component.PLEASE_SELECT_CSV_FILE:
+        return 'Please select a CSV file';
+      default:
+        return key;
+    }
+  });
+
+  const dialog = TestBed.inject(MatDialog);
+  const mockDialogRef = {
+    disableClose: false,
+    close: jasmine.createSpy('close')
+  };
+  spyOn(dialog, 'open').and.returnValue(mockDialogRef as any);
+
+  const fileParser = TestBed.inject(FileParserService);
+  spyOn(fileParser, 'parseFileData').and.returnValue(of([{ /* mock data */ }]));
+
+  spyOn(component, 'checkProps').and.returnValue(true);
+  spyOn(component, 'checkDeviceType').and.returnValue(true);
+  spyOn(component, 'process').and.returnValue([/* processed data */]);
+
+  const intercomService = TestBed.inject(IntercomService);
+  spyOn(intercomService, 'showToaster').and.callThrough();
+
+  // Act
+  component.onUploadClicked();
+
+  // Simulate file selection
+  mockInputElement.onchange({ target: mockInputElement });
+
+  // Simulate the passage of time for setTimeout
+  tick(1000);
+
+  // Assert
+  expect(mockInputElement.click).toHaveBeenCalled();
+  expect(dialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.any(Object));
+  expect(fileParser.parseFileData).toHaveBeenCalledWith(mockFileList);
+  expect(component.dataSource).toEqual([/* processed data */]);
+
+  // Check that the dialog was closed
+  expect(mockDialogRef.close).toHaveBeenCalled();
+  expect(component.loading).toBeFalsy();
+}));
+
+
+it('should show error toaster and reset values if checkProps fails and checkDeviceType passes', fakeAsync(() => {
+  // Arrange
+  const mockFile = new File(['dummy content'], 'test.csv', { type: 'text/csv' });
+  const mockFileList = {
+    0: mockFile,
+    length: 1,
+    item: (index: number) => mockFile,
+  };
+
+  const mockInputElement = {
+    files: mockFileList,
+    value: 'C:\\fakepath\\test.csv',
+    click: jasmine.createSpy('click'),
+    onchange: null
+  };
+
+  spyOn(document, 'getElementById').and.returnValue(mockInputElement as any);
+
+  const translateService = TestBed.inject(TranslateService);
+  spyOn(translateService, 'instant').and.callFake((key: string) => {
+    switch (key) {
+      case component.INVALID_FILE_TITLE:
+        return 'Invalid File Title';
+      case component.PLEASE_SELECT_CSV_FILE:
+        return 'Please select a CSV file';
+      default:
+        return key;
+    }
+  });
+
+  const dialog = TestBed.inject(MatDialog);
+  const mockDialogRef = {
+    disableClose: false,
+    close: jasmine.createSpy('close')
+  };
+  spyOn(dialog, 'open').and.returnValue(mockDialogRef as any);
+
+  const fileParser = TestBed.inject(FileParserService);
+  spyOn(fileParser, 'parseFileData').and.returnValue(of([{ /* mock data */ }]));
+
+  // Force `checkProps` to return false and `checkDeviceType` to return true
+  spyOn(component, 'checkProps').and.returnValue(false);
+  spyOn(component, 'checkDeviceType').and.returnValue(true);
+
+  const intercomService = TestBed.inject(IntercomService);
+  spyOn(intercomService, 'showToaster').and.callThrough();
+
+  // Act
+  component.onUploadClicked();
+
+  // Simulate file selection
+  mockInputElement.onchange({ target: mockInputElement });
+
+  // Simulate the passage of time for setTimeout
+  tick(1000);
+
+  // Assert
+  expect(mockInputElement.click).toHaveBeenCalled();
+  expect(dialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.any(Object));
+  expect(fileParser.parseFileData).toHaveBeenCalledWith(mockFileList);
+
+  // Ensure the failure branch is covered
+  expect(component.checkProps).toHaveBeenCalledWith(jasmine.any(Object));
+  expect(component.checkDeviceType).toHaveBeenCalledWith(jasmine.any(Array));
+  expect(intercomService.showToaster).toHaveBeenCalledWith(
+    'Invalid File Title',
+    'Please select a CSV file',
+    TOASTER_TYPES.ERROR
+  );
+
+  expect(component.dataSource).toEqual([]);
+  expect(mockDialogRef.close).toHaveBeenCalled();
+  expect(component.loading).toBeFalsy();
+  expect(mockInputElement.value).toBeNull();
+  expect(component.file).toBeNull();
+}));
+
+
+
+
+// new UT
+
+
+it("should handle file drop correctly", fakeAsync(() => {
+  // Arrange
+  const mockFile = new File(["dummy content"], "test.csv", {
+    type: "text/csv",
+  });
+  const mockFileList = [mockFile] as File[];
+
+  // Mock the services and methods
+  const translateService = TestBed.inject(TranslateService);
+  spyOn(translateService, "instant").and.callFake((key: string) => {
+    switch (key) {
+      case component.INVALID_FILE_TITLE:
+        return "Invalid File Title";
+      case component.PLEASE_SELECT_CSV_FILE:
+        return "Please select a CSV file";
+      default:
+        return key;
+    }
+  });
+
+  const intercomService = TestBed.inject(IntercomService);
+  spyOn(intercomService, "showToaster").and.callThrough();
+
+  const dialog = TestBed.inject(MatDialog);
+  const mockDialogRef = {
+    disableClose: false,
+    close: jasmine.createSpy("close"),
+  };
+  spyOn(dialog, "open").and.returnValue(mockDialogRef as any);
+
+  const fileParser = TestBed.inject(FileParserService);
+  spyOn(fileParser, "parseFileData").and.returnValue(
+    of([
+      {
+        /* mock data */
+      },
+    ])
+  );
+
+  // Force `checkProps` to return false and `checkDeviceType` to return true
+  spyOn(component, "checkProps").and.returnValue(false);
+  spyOn(component, "checkDeviceType").and.returnValue(true);
+
+  // Act
+  component.onFileDropped(mockFileList);
+
+  // Simulate the passage of time for setTimeout
+  tick(1000);
+
+  // Assert for valid file
+  // expect(intercomService.showToaster).not.toHaveBeenCalled();
+  expect(dialog.open).toHaveBeenCalledWith(
+    PopupComponent,
+    jasmine.objectContaining({
+      data: jasmine.objectContaining({
+        title: "COMMON.PROCESSING_TITLE",
+        description: "COMMON.PROCESSING_DESCRIPTION",
+        fileName: mockFile.name,
+        showLoading: true,
+        type: TOASTER_TYPES.LOADING,
+      }),
+    })
+  );
+  expect(fileParser.parseFileData).toHaveBeenCalledWith(mockFileList, true);
+  expect(mockDialogRef.close).toHaveBeenCalled();
+}));
+
+it("should handle valid file drop and process data correctly", fakeAsync(() => {
+  // Arrange
+  const mockFile = new File(["dummy content"], "test.csv", {
+    type: "text/csv",
+  });
+  const mockFileList = [mockFile] as File[];
+
+  // Mock the services and methods
+  const translateService = TestBed.inject(TranslateService);
+  spyOn(translateService, "instant").and.callFake((key: string) => {
+    switch (key) {
+      case component.INVALID_FILE_TITLE:
+        return "Invalid File Title";
+      case component.PLEASE_SELECT_CSV_FILE:
+        return "Please select a CSV file";
+      default:
+        return key;
+    }
+  });
+
+  const intercomService = TestBed.inject(IntercomService);
+  spyOn(intercomService, "showToaster").and.callThrough();
+
+  const dialog = TestBed.inject(MatDialog);
+  const mockDialogRef = {
+    disableClose: false,
+    close: jasmine.createSpy("close"),
+  };
+  spyOn(dialog, "open").and.returnValue(mockDialogRef as any);
+
+  const fileParser = TestBed.inject(FileParserService);
+  spyOn(fileParser, "parseFileData").and.returnValue(
+    of([
+      {
+        /* mock data */
+      },
+    ])
+  );
+
+  // Force `checkProps` to return true and `checkDeviceType` to return true
+  spyOn(component, "checkProps").and.returnValue(true);
+  spyOn(component, "checkDeviceType").and.returnValue(true);
+
+  // Mock the process method
+  spyOn(component, "process").and.callFake((data) => data);
+
+  // Act
+  component.onFileDropped(mockFileList);
+
+  // Simulate the passage of time for setTimeout
+  tick(1000);
+
+  // Assert for valid file
+  expect(intercomService.showToaster).not.toHaveBeenCalled();
+  expect(dialog.open).toHaveBeenCalledWith(
+    PopupComponent,
+    jasmine.objectContaining({
+      data: jasmine.objectContaining({
+        title: "COMMON.PROCESSING_TITLE",
+        description: "COMMON.PROCESSING_DESCRIPTION",
+        fileName: mockFile.name,
+        showLoading: true,
+        type: TOASTER_TYPES.LOADING,
+      }),
+    })
+  );
+  expect(fileParser.parseFileData).toHaveBeenCalledWith(mockFileList, true);
+  expect(mockDialogRef.close).toHaveBeenCalled();
+}));
+
+it("should show error toaster and return false if file type is invalid", () => {
+  // Arrange
+  const mockFile = new File(["dummy content"], "test.txt", {
+    type: "text/plain",
+  });
+  const mockFileList = [mockFile] as File[];
+
+  // Mock the services and methods
+  const translateService = TestBed.inject(TranslateService);
+  spyOn(translateService, "instant").and.callFake((key: string) => {
+    switch (key) {
+      case component.INVALID_FILE_TITLE:
+        return "Invalid File Title";
+      case component.PLEASE_SELECT_CSV_FILE:
+        return "Please select a CSV file";
+      default:
+        return key;
+    }
+  });
+
+  const intercomService = TestBed.inject(IntercomService);
+  spyOn(intercomService, "showToaster").and.callThrough();
+
+  // Act
+  component.onFileDropped(mockFileList);
+
+  // Assert for invalid file
+  expect(intercomService.showToaster).toHaveBeenCalledWith(
+    "Invalid File Title",
+    "Please select a CSV file",
+    TOASTER_TYPES.ERROR
+  );
+  expect(component.loading).toBeFalsy();
+});
+
+
+
 
 
 

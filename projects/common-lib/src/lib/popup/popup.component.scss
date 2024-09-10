@@ -259,7 +259,7 @@ select>option {
 .kamp-error-popup-class {
   padding: 30px;
   font-size: 15px;
-  background: #202E38;
+  background: var(--application-background-color-layer-3);
   color: white;
   border-radius: 8px;
   width: 400px;
@@ -299,7 +299,7 @@ select>option {
 
 .kamp-confirmation-popup-class {
   padding: 24px;
-  background: #202E38;
+  background: var(--application-background-color-layer-3);
   color: white;
   border-radius: 8px;
   min-width: 470px;
@@ -354,7 +354,7 @@ select>option {
 
 .kamp-loading-popup-class {
   padding: 30px;
-  background: #202E38;
+  background: var(--application-background-color-layer-3);
   color: white;
   border-radius: 8px;
   min-width: 450px;

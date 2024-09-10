@@ -569,7 +569,7 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
         data: this.updateData
       });
       dialogRef.afterClosed().subscribe(d => {
-        if (d === null) {
+        if (!d) {
           return false;
         }
 

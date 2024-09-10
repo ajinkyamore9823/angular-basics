@@ -615,7 +615,7 @@ describe('CreateSoftwareCampaignComponent', () => {
           showConfirm: true,
           type: TOASTER_TYPES.SUCCESS
         },
-        disableClose: true
+        disableClose: false
       });
       expect(component.onCreateCampaignClicked).toHaveBeenCalled();
     });
