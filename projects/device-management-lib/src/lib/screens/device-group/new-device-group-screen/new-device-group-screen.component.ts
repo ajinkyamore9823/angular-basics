@@ -2168,7 +2168,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
     }
     else if (this.selectedDevices.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length) {
       this.selectedDevices = this.selectedDevices.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } });
-      console.log("device removed", this.selectedDevices)
+      // console.log("device removed", this.selectedDevices)
       this.selectedDevicesView = this.selectedDevicesView.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } })
     } else {
       this.selectedDevices.push(device)
