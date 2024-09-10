@@ -123,6 +123,21 @@
     }
   },
   "ROLE_MANAGEMENT": {
+    "ACCOUNT_SETTINGS": {
+      "ACCOUNT_SETTINGS": "Account Settings",
+      "ACCOUNT_SETTINGS_BREADCRUMB": "Dashboard > Account settings",
+      "EDIT_ACCOUNT": "Edit Account",
+      "USER_PROFILE": "User Profile",
+      "USER_NAME": "User Name",
+      "PHONE": "Phone",
+      "EMAIL": "Email",
+      "ADDRESS": "Address",
+      "UNITS": "Units",
+      "DISTANCE": "Distance",
+      "TEMPERATURE": "Temperature",
+      "VOLUME": "Volume",
+      "LANGUAGE": "Language"
+    },
     "UNIT_SCREEN": {
       "PREFERENCES": "Preferences",
       "UNIT_PREFERENCE": "Unit Preference",

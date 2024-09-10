@@ -124,6 +124,21 @@
     }
   },
   "ROLE_MANAGEMENT": {
+    "ACCOUNT_SETTINGS": {
+      "ACCOUNT_SETTINGS": "Ajustes de cuenta",
+      "ACCOUNT_SETTINGS_BREADCRUMB": "Panel de control > Ajustes de cuenta",
+      "EDIT_ACCOUNT": "Editar cuenta",
+      "USER_PROFILE": "Perfil de usuario",
+      "USER_NAME": "Nombre de usuario",
+      "PHONE": "Teléfono",
+      "EMAIL": "Correo electrónico",
+      "ADDRESS": "Dirección",
+      "UNITS": "Unidades",
+      "DISTANCE": "Distancia",
+      "TEMPERATURE": "Temperatura",
+      "VOLUME": "Volumen",
+      "LANGUAGE": "Idioma"
+    },
     "UNIT_SCREEN": {
       "PREFERENCES": "Preferencias",
       "UNIT_PREFERENCE": "Preferencia de unidad",

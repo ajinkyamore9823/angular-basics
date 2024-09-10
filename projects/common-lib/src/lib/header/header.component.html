@@ -46,23 +46,23 @@
       </div>
       <mat-menu #menu="matMenu" class="language-filter-box-menu">
         <div>
-          <!-- <div mat-menu-item class="filter-menu-item-user">
+          <div mat-menu-item class="filter-menu-item-user" [routerLink]='["/screens/role-mgmt/account-settings"]'>
             <span>
               <img src="/assets/img/icon/header-settings.svg" alt="">
             </span>
             <span>
-              {{'COMMON.SETTINGS' | translate}}
+              {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.ACCOUNT_SETTINGS' | translate}}
             </span>
-          </div> -->
+          </div>
 
-          <div mat-menu-item class="filter-menu-item-user" [routerLink]='["/screens/role-mgmt/user-settings"]'>
+          <!-- <div mat-menu-item class="filter-menu-item-user" [routerLink]='["/screens/role-mgmt/user-settings"]'>
             <span>
               <img src="/assets/img/icon/preference_sort.svg" alt="">
             </span>
             <span>
               {{'ROLE_MANAGEMENT.UNIT_SCREEN.PREFERENCES' | translate}}
             </span>
-          </div>
+          </div> -->
 
           <div mat-menu-item class="filter-menu-item-user" (click)="logout()">
             <span>

@@ -1,0 +1,171 @@
+<base-layout [pageTitle]="'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.ACCOUNT_SETTINGS' | translate "
+  [breadcrumb]="'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.ACCOUNT_SETTINGS_BREADCRUMB' | translate">
+  <div class="account-setting-page">
+    <div class="page-with-tab-and-btns">
+
+      <div class="tab-and-back-btn">
+        <div class="kamp-tabs">
+          <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            [activeSlide]="activeSlide">
+          </tabs>
+        </div>
+
+        <div class="tab-right-side-buttons">
+          <button class="kamp-primary-button" (click)="navigateToEditAccount()"> {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.EDIT_ACCOUNT' | translate}} </button>
+        </div>
+
+      </div>
+    </div>
+
+
+    <div class="page-body-div">
+      <div class="account-user-profile-outside-card">
+        <div class="card-heading">
+          {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.USER_PROFILE' | translate }}
+        </div>
+        <div class="account-card-div account-card-div row">
+          <div class="col-6 inside-card-for-item account-br-bottom account-br-right">
+            <div>
+              <div class="circle-name-initial"> JD</div>
+            </div>
+            <div class="account-data-div">
+              <div class="account-page-label">
+                {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.USER_NAME' | translate}}
+              </div>
+              <div class="account-page-value">
+                John Doe
+              </div>
+            </div>
+          </div>
+
+
+          <div class="col-6 inside-card-for-item account-br-bottom">
+            <div class="img-icon-outside-border">
+              <img src="assets/img/icon/account-phone.svg" alt="" height="16" width="16">
+            </div>
+            <div class="account-data-div">
+              <div class="account-page-label">
+                {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.PHONE' | translate}}
+              </div>
+              <div class="account-page-value">
+                +1 7877229900
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="col-6 inside-card-for-item account-br-top account-br-right">
+            <div class="img-icon-outside-border">
+              <img src="assets/img/icon/account-email.svg" alt="" height="16" width="16">
+            </div>
+            <div class="account-data-div">
+              <div class="account-page-label">
+                {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.EMAIL' | translate}}
+              </div>
+              <div class="account-page-value">
+                admin@company.com
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="col-6 inside-card-for-item account-br-top">
+            <div class="img-icon-outside-border">
+              <img src="assets/img/icon/account-address.svg" alt="" height="16" width="16">
+            </div>
+            <div class="account-data-div">
+              <div class="account-page-label">
+                {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.ADDRESS' | translate}}
+              </div>
+              <div class="account-page-value">
+                23 nexus Road, Romulus, MI 48174 United States
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="account-unit-outside-card">
+        <div class="card-heading">
+          {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.UNITS' | translate}}
+        </div>
+        <div class="account-card-div account-card-div row">
+          <div class="col-6 inside-card-for-item account-br-bottom account-br-right">
+            <div class="img-icon-outside-border">
+              <img src="assets/img/icon/account-distance.svg" alt="" height="16" width="16">
+            </div>
+            <div class="account-data-div">
+              <div class="account-page-label">
+                {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.DISTANCE' | translate}}
+              </div>
+              <div class="account-page-value">
+                Miles
+              </div>
+            </div>
+          </div>
+
+
+          <div class="col-6 inside-card-for-item account-br-bottom">
+            <div class="img-icon-outside-border">
+              <img src="assets/img/icon/account-temperature.svg" alt="" height="16" width="16">
+            </div>
+            <div class="account-data-div">
+              <div class="account-page-label">
+                {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.TEMPERATURE' | translate}}
+              </div>
+              <div class="account-page-value">
+                Fahrenheit ºF
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="col-12 inside-card-for-item account-br-top">
+            <div class="img-icon-outside-border">
+              <img src="assets/img/icon/account-volume.svg" alt="" height="16" width="16">
+            </div>
+            <div class="account-data-div">
+              <div class="account-page-label">
+                {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.VOLUME' | translate}}
+              </div>
+              <div class="account-page-value">
+                Gallons
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="account-language-outside-card">
+        <div class="card-heading">
+          {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.LANGUAGE' | translate}}
+        </div>
+        <div class="account-card-div account-card-div row">
+          <div class="col-12 inside-card-for-item">
+            <div class="img-icon-outside-border">
+              <img src="assets/img/icon/account-language.svg" alt="" height="16" width="16">
+            </div>
+            <div class="account-data-div">
+              <div class="account-page-label">
+                {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.LANGUAGE' | translate}}
+              </div>
+              <div class="account-page-value">
+                English
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+</base-layout>
