@@ -167,7 +167,7 @@ describe('CreateCampaignPopupComponent', () => {
         showConfirm: true,
         type: TOASTER_TYPES.CONFIRMATION
       },
-      disableClose: true
+      disableClose: false
     });
   });
 
