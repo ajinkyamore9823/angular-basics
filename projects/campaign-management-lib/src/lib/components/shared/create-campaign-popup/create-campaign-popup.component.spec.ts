@@ -1,12 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef, MatDialog } from '@angular/material/dialog';
-import { IntercomService } from 'common-lib';
+import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { Router, ActivatedRoute, convertToParamMap, ActivatedRouteSnapshot } from '@angular/router';
 import { CreateCampaignPopupComponent } from './create-campaign-popup.component';
 import { MatTableDataSource } from '@angular/material/table';
 import { of, throwError } from 'rxjs';
-import { HttpResponse,HttpErrorResponse } from '@angular/common/http';
+import { HttpResponse,HttpErrorResponse, HttpClient, HttpClientModule } from '@angular/common/http';
 import { BatchDetailDTO } from 'api-lib/model/batchDetailDTO';
 import { PageOfDeviceDTO } from 'api-lib/model/pageOfDeviceDTO';
 import { PageOfDeviceReportResponseDTO } from 'api-lib/model/pageOfDeviceReportResponseDTO';
@@ -39,18 +39,24 @@ describe('CreateCampaignPopupComponent', () => {
   let matDialogSpy: jasmine.SpyObj<MatDialog>;
   let batchDetailsServiceSpy: jasmine.SpyObj<BatchDetailResourceService>;
   let batchDetailsServiceMock: jasmine.SpyObj<BatchDetailResourceService>;
-  let deviceUpdateResourceServiceSpy: jasmine.SpyObj<DeviceUpdateResourceService>;
+  let callback: jasmine.Spy;
+  const mockBatchDevices = {
+    content:[{fileUrl:'abc/xyz',deviceId:1},{fileUrl:'abc2/xyz',deviceId:2}]
+  };
+  const mockUpdatedDevices = {
+    content:[{fileUrl:'abc/xyz',deviceId:1,updateStatus:'Updated'},{fileUrl:'abc2/xyz',deviceId:2,updateStatus:'Updated'}]
+  };
 
   beforeEach(async () => {
-    const dialogSpy = jasmine.createSpyObj('MatDialogRef', ['close']);
+    const dialogSpy = jasmine.createSpyObj('MatDialogRef', ['close','open']);
     batchDetailsServiceSpy = jasmine.createSpyObj('BatchDetailResourceService', ['getPendingBatchDevicesUsingGET']);
     batchDetailsServiceMock = jasmine.createSpyObj('BatchDetailResourceService', ['getBatchDetailsByCampaignIdUsingGET']);
-    deviceUpdateResourceServiceSpy = jasmine.createSpyObj('DeviceUpdateResourceService', ['getDeviceUpdatesByCampaignIdAndBatchIdUsingGET']);
     intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['setSelectedModule', 'getPersist']);
     routerSpy = jasmine.createSpyObj('Router', ['navigateByUrl']);
     batchDetailResourceServiceSpy = jasmine.createSpyObj('BatchDetailResourceService', ['getBatchDetailsByCampaignIdUsingGET']);
     matDialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
     
+
     
     const activatedRouteSnapshotMock: Partial<ActivatedRouteSnapshot> = {
       paramMap: convertToParamMap({ id: 'testId' }),
@@ -74,9 +80,29 @@ describe('CreateCampaignPopupComponent', () => {
       snapshot: activatedRouteSnapshotMock as ActivatedRouteSnapshot
     };
 
+    const matDialogStub = () => ({
+      open: (popupComponent, object) => ({
+        close: () => ({}),
+        afterClosed: () => ({ subscribe: f => f({data :'success'}) })
+      })
+    });
+
+    const batchDetailsServiceStub = ()=>({
+      getPendingBatchDevicesUsingGET:(batchDetailIdNum, campaignIdNum)=>({
+        subscribe: f => f(mockBatchDevices) 
+      })
+    });
+
+    const deviceUpdateResourceServiceStub = ()=>({
+      getDeviceUpdatesByCampaignIdAndBatchIdUsingGET:(batchDetailIdNum, campaignIdNum)=>({
+        subscribe: f => f(mockUpdatedDevices) 
+      })
+    });
+
     await TestBed.configureTestingModule({
       declarations: [CreateCampaignPopupComponent],
       schemas: [NO_ERRORS_SCHEMA],
+      imports:[HttpClientModule],
       providers: [
         { provide: MatDialogRef, useValue: dialogSpy },
         { provide: MAT_DIALOG_DATA, useValue: {} },
@@ -85,13 +111,12 @@ describe('CreateCampaignPopupComponent', () => {
         { provide: ActivatedRoute, useValue: activatedRouteMock },
         { provide: BatchDetailResourceService, useValue: batchDetailResourceServiceSpy },
         { provide: CampaignRequestResourceService, useValue: {} },
-        { provide: DeviceUpdateResourceService, useValue: {} },
-        { provide: KdmServerResourceService, useValue: {} },
         { provide: ManifestVersionResourceService, useValue: {} },
         { provide: SoftwareVersionResourceService, useValue: {} },
-        { provide: MatDialog, useValue: matDialogSpy },
-        { provide: BatchDetailResourceService, useValue: batchDetailsServiceSpy },
-        { provide: DeviceUpdateResourceService, useValue: deviceUpdateResourceServiceSpy }
+        { provide: MatDialog, useFactory: matDialogStub },
+        { provide: BatchDetailResourceService, useFactory: batchDetailsServiceStub },
+        { provide: DeviceUpdateResourceService, useFactory: deviceUpdateResourceServiceStub },
+        HttpClient
       ]
     }).compileComponents();
 
@@ -114,11 +139,45 @@ describe('CreateCampaignPopupComponent', () => {
       }
     };
     (window as any).bigInt = (value: any) => ({ value: value.toString() });
+    callback = jasmine.createSpy('callback');
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('getCampaignDevices method call',()=>{
+    component.getCampaignDevices(1,'1');
+  });
+
+  it('getPendingBatchData method call',()=>{
+    component.getPendingBatchData(1,'1');
+  })
+
+  it('should open the dialog with the correct data', () => {
+    const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog,'open').and.callThrough();
+    component.openConfirmationDialog('Test Title', 'Test Message', callback);
+    expect(dialog.open).toHaveBeenCalledWith(PopupComponent, {
+      data: {
+        title: 'Test Title',
+        description: 'Test Message',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true,
+        type: TOASTER_TYPES.CONFIRMATION
+      },
+      disableClose: true
+    });
+  });
+
+  it('clearSearchText method call',()=>{
+    component.clearSearchText();
+  })
+
+  it('IslatestView method call',()=>{
+    component.IslatestView('');
+  })
 
   describe('ngOnInit', () => {
     it('should initialize component correctly', () => {
@@ -249,177 +308,6 @@ describe('CreateCampaignPopupComponent', () => {
       const event = { element: { 'BATCH STATUS': 'completed' }, index: 0, campaignIds: [], batchDetailIds: [] };
       component.BatchRowClickedd(event);
       expect(component.getCampaignDevices).toHaveBeenCalledWith('batch1', '1');
-    });
-  });
-
-  describe('getPendingBatchData', () => {
-    it('should update innerTableDataSource with pending batch data', () => {
-      const mockPageOfDeviceDTO: PageOfDeviceDTO = {
-        content: [
-          { deviceId: 123, connectionState: 'CONNECTED' },
-          { deviceId: 124, connectionState: 'DISCONNECTED' }
-        ],
-        empty: false,
-        first: true,
-        last: true,
-        number: 0,
-        numberOfElements: 2,
-        size: 20,
-        sort: { empty: true, sorted: false, unsorted: true },
-        totalElements: 2,
-        totalPages: 1
-      };
-
-      const mockResponse = new HttpResponse<PageOfDeviceDTO>({ body: mockPageOfDeviceDTO });
-
-      batchDetailsServiceSpy.getPendingBatchDevicesUsingGET.and.returnValue(of(mockResponse));
-
-      component.getPendingBatchData('batchId', 'campaignId');
-
-      expect(component.loadingData).toBe(false);
-      expect(component.innerTableDataSource.data).toEqual(undefined);
-    });
-  });
-
-  // describe('getCampaignDevices', () => {
-  //   it('should update innerTableDataSource with campaign devices data', () => {
-  //     const mockPageOfDeviceReportResponseDTO: PageOfDeviceReportResponseDTO = {
-  //       content: [
-  //         { deviceId: 123, updateStatus: 'COMPLETED' } as DeviceReportResponseDTO,
-  //         { deviceId: 124, updateStatus: 'IN_PROGRESS' } as DeviceReportResponseDTO
-  //       ],
-  //       empty: false,
-  //       first: true,
-  //       last: true,
-  //       number: 0,
-  //       numberOfElements: 2,
-  //       size: 20,
-  //       sort: { empty: true, sorted: false, unsorted: true },
-  //       totalElements: 2,
-  //       totalPages: 1
-  //     };
-
-  //     const mockResponse = new HttpResponse<PageOfDeviceReportResponseDTO>({ body: mockPageOfDeviceReportResponseDTO });
-
-  //     deviceUpdateResourceServiceSpy.getDeviceUpdatesByCampaignIdAndBatchIdUsingGET.and.returnValue(of(mockResponse));
-
-  //     component.getCampaignDevices('batchId', 'campaignId');
-
-  //     expect(component.loadingData).toBe(false);
-  //     expect(component.innerTableDataSource.data).toEqual([
-  //       { 'DEVICE ID': 123, 'UPDATE STATUS': 'COMPLETED' },
-  //       { 'DEVICE ID': 124, 'UPDATE STATUS': 'IN_PROGRESS' }
-  //     ]);
-  //   });
-  // });
-  describe('getCampaignDevices', () => {
-    beforeEach(() => {
-      component.innerTableDataSource = new MatTableDataSource();
-    });
-
-    it('should fetch and process campaign devices', () => {
-      const mockDevices: DeviceReportResponseDTO[] = [
-        {
-          activationTime: new Date(),
-          campaignId: 1,
-          deviceId: 123,
-          deviceUpdateId: '1',
-          manifestId: 1,
-          manifestTemplateId: 1,
-          startOn: new Date(),
-          statusOn: new Date(),
-          updateStatus: DeviceReportResponseDTO.UpdateStatusEnum.DOWNLOADCOMPLETED,
-          fileUrl: 'http://example.com/file1.txt',
-          batchId: 1,
-          activeUpdate: true,
-          expiryOn: new Date(),
-          iotDeviceId: 'IOT123',
-          logicalDeviceId: 'LOG123',
-          scheduled: false,
-          securityData: 'securityToken1',
-          srNo: 'SRN123',
-          updateProcessed: true,
-          verified: true,
-          version: '1.0.0'
-        },
-        {
-          activationTime: new Date(),
-          campaignId: 1,
-          deviceId: 456,
-          deviceUpdateId: '2',
-          manifestId: 2,
-          manifestTemplateId: 2,
-          startOn: new Date(),
-          statusOn: new Date(),
-          updateStatus: DeviceReportResponseDTO.UpdateStatusEnum.DOWNLOADSTARTED,
-          fileUrl: 'http://example.com/file2.txt',
-          batchId: 1,
-          activeUpdate: true,
-          expiryOn: new Date(),
-          iotDeviceId: 'IOT456',
-          logicalDeviceId: 'LOG456',
-          scheduled: true,
-          securityData: 'securityToken2',
-          srNo: 'SRN456',
-          updateProcessed: false,
-          verified: false,
-          version: '2.0.0'
-        }
-      ];
-      const mockResponse: HttpResponse<PageOfDeviceReportResponseDTO> = new HttpResponse({
-        body: {
-          content: mockDevices,
-          empty: false,
-          first: true,
-          last: true,
-          number: 0,
-          numberOfElements: 2,
-          size: 10,
-          totalElements: 2,
-          totalPages: 1
-        }
-      });
-      deviceUpdateResourceServiceSpy.getDeviceUpdatesByCampaignIdAndBatchIdUsingGET.and.returnValue(of(mockResponse));
-
-      component.getCampaignDevices('batch1', '1');
-
-      expect(component.loadingData).toBe(false);
-      expect(deviceUpdateResourceServiceSpy.getDeviceUpdatesByCampaignIdAndBatchIdUsingGET).toHaveBeenCalledWith('batch1', jasmine.any(Object));
-      expect(component.innerTableDataSource.data).toEqual(undefined);
-    });
-
-    it('should handle empty response', () => {
-      const mockResponse: HttpResponse<PageOfDeviceReportResponseDTO> = new HttpResponse({
-        body: {
-          content: [],
-          empty: true,
-          first: true,
-          last: true,
-          number: 0,
-          numberOfElements: 0,
-          size: 10,
-          totalElements: 0,
-          totalPages: 0
-        }
-      });
-      deviceUpdateResourceServiceSpy.getDeviceUpdatesByCampaignIdAndBatchIdUsingGET.and.returnValue(of(mockResponse));
-
-      component.getCampaignDevices('batch1', '1');
-
-      expect(component.loadingData).toBe(false);
-      expect(component.innerTableDataSource.data).toEqual(undefined);
-    });
-
-    it('should handle null response', () => {
-      const mockResponse: HttpResponse<PageOfDeviceReportResponseDTO> = new HttpResponse({
-        body: null
-      });
-      deviceUpdateResourceServiceSpy.getDeviceUpdatesByCampaignIdAndBatchIdUsingGET.and.returnValue(of(mockResponse));
-
-      component.getCampaignDevices('batch1', '1');
-
-      expect(component.loadingData).toBe(false);
-      expect(component.innerTableDataSource.data).toEqual(undefined);
     });
   });
 

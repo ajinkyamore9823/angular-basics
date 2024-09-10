@@ -45,6 +45,75 @@ describe('ConfigTableComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should handle ngOnInit method call',()=>{
+    component.openedElement = 1;
+    component.ngOnInit();
+  });
+
+  it('onPauseClicked method call',()=>{
+    component.onPauseClicked({'CAMPAIGN STATUS': 'PAUSED'});
+  });
+
+  it('onResumeClicked method call',()=>{
+    component.onResumeClicked({'CAMPAIGN STATUS': 'IN_PROGRESS'});
+  });
+
+  it('toggleRow method call',()=>{
+    component.expandedElement = 1;
+    component.toggleRow({'CAMPAIGN STATUS': 'IN_PROGRESS',children:[{},{}]},1);
+  });
+
+  it('toggleRow method call-2',()=>{
+    component.expandedElement = 1;
+    component.toggleRow({'CAMPAIGN STATUS': 'IN_PROGRESS',children2:[{},{}]},1);
+  });
+
+  it('toggleSecondChildTable method call',()=>{
+    spyOn(component.batchRowClicked, 'emit');
+    const element = { name: 'Child 2', isExpanded: true };
+    component.dataSource = [{ children2: [element] }];
+
+    component.toggleSecondChildTable(element);
+  });
+
+  it('should return the correct sorted array when a[property] is greater than b[property]', () => {
+    component.dataSource = [
+      { prop: 'def' },
+      { prop: 'abc' }
+    ];
+    component.sort('prop');
+    expect(component.dataSource).toEqual([
+      { prop: 'abc' },
+      { prop: 'def' }
+    ]);
+  });
+
+  it('selectAllToggle method call',()=>{
+    component.selectedPackage=false;
+    component.selectAllToggle()
+  });
+
+  it('should remove the element from selectedItems when it is deselected', () => {
+    const element = { isSelected: true };
+    component.selectedItems.push(element);
+    expect(component.selectedItems.length).toBe(1);
+    component.toggleSelection(element);
+    expect(component.selectedItems.length).toBe(0);
+  });
+
+  it('should return the correct sorted array when a[property] equals b[property]', () => {
+    component.dataSource = [
+      { prop: 'abc' },
+      { prop: 'abc' }
+    ];
+    component.sort('prop');
+    expect(component.dataSource).toEqual([
+      { prop: 'abc' },
+      { prop: 'abc' }
+    ]);
+  });
+
+
   it('should call process and set displayedColumns and innerDisplayedColumns based on data', () => {
     spyOn(component, 'process').and.callThrough();
     const data = [
