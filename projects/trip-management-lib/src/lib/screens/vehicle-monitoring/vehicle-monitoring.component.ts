@@ -1835,7 +1835,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.vehicleResourceService.downloadVehicleComponentsInExcelUsingGET(
+        this.vehicleResourceService.downloadVehicleComponentsUsingGET(
           this.selectedCustomerId,
           this.selectedVehicleBrands.length ? this.selectedVehicleBrands : undefined,
           this.fleetId?.length ? parseInt(this.fleetId) : undefined,

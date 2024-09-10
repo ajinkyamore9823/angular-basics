@@ -162,31 +162,35 @@ export class VehicleComponentListComponent implements OnInit {
     }
   }
 
-  onDownloadClick() {
+  onDownloadClick(format: string) {
     const dialogRef = this.dialog.open(DownloadPopupComponent, {
       data: {
         action: 'compList',
         msg: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.YOU_ARE_ABOUT',
-        vinId: this.vin
+        vinId: this.vin,
+        format: format  
       },
       backdropClass: "blur-background"
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.vehicleResourceService.downloadVehicleComponentsInExcelUsingGET(
-          this.selectedCustomerId,
+        this.vehicleResourceService.downloadVehicleComponentsUsingGET(
+          this.selectedCustomerId,  
           undefined,               // vehicleBrand
           this.fleetId?.length ? parseInt(this.fleetId) : undefined,
+          format, 
           undefined,               // fuelType
           undefined,               // search
           this.selectedSortType ? this.selectedSortType : undefined,  //sort
           this.activeFilterStatus ? this.activeFilterStatus : undefined,  // status Filter
           this.selectedVehicleId,  // vehicleId
+          undefined               // vehicleType
         ).subscribe((resp: any) => {
           if (resp) {
+            let fileformat = this.getExtension(format)
             const downloadLink = document.createElement('a');
             downloadLink.href = URL.createObjectURL(resp);
-            downloadLink.download = `Component RUL List of VehicleId ${this.selectedVehicleId}.xlsx`;
+            downloadLink.download = `Component-RUL-List-of-VehicleId-${this.selectedVehicleId}.${fileformat}`;
             downloadLink.click();
             this.intercom.showToaster(
               this.translateService.instant('COMMON.SUCCESS'),
@@ -208,6 +212,18 @@ export class VehicleComponentListComponent implements OnInit {
         });
       }
     });
+  }
+
+  getExtension(format) {
+    if (format === 'XLS') {
+      return 'xlsx'
+    }
+    else if (format === 'CSV') {
+      return 'csv'
+    }
+    else {
+      return 'pdf'
+    }
   }
 
   onBackClick() {

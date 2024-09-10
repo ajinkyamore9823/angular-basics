@@ -11,7 +11,7 @@
              {{data?.action === 'compList' ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VIN' |translate) + ': ' + data.vinId : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLES'|translate) + ': ' + data.vehicleCount}}
         </div>
         <div class="format">
-            {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.FORMAT' | translate}}
+            {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.FORMAT' | translate}}: {{ data?.format }}
         </div>
     </div>
 
