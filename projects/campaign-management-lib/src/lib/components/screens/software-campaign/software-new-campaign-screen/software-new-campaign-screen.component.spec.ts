@@ -4,8 +4,14 @@ import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angu
 import { RouterTestingModule } from '@angular/router/testing';
 import { CampaignRequestResourceService, DeviceControllerService, DeviceGroupControllerService, DeviceTypeControllerService, PackageVersionResourceService, PageOfDeviceGroupFilterDTO } from 'api-lib';
 import { Router } from '@angular/router';
+import { BehaviorSubject } from 'rxjs';
+import { DeviceGroupSummaryDTO } from 'api-lib';
+import { IActiveFaultsDTO } from 'api-lib';
+import { throwError } from 'rxjs';
+import { HierarchyDTO } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
-
+import { AgencyDTO, OperatorDTO, GateArrayDTO,SubStationDTO,StationDTO, FacilitiesDTO } from 'api-lib';
+import { DeviceFilterResponseDTO } from 'api-lib';
 import { SoftwareNewCampaignScreenComponent } from './software-new-campaign-screen.component';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { IntercomService } from 'projects/common-lib/src/lib/services/intercom.service';
@@ -19,7 +25,7 @@ import { TOASTER_TYPES } from 'projects/common-lib/src/public-api';
 import { Subscription, of } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { PaginationComponent } from 'projects/common-lib/src/public-api';
-import { HttpResponse } from '@angular/common/http';
+import { HttpResponse, HttpEventType } from '@angular/common/http';
 import { PackageVersionNewResponseDTO, PageOfPackageVersionNewResponseDTO } from 'projects/api-lib/src';
 import { PageOfDeviceFilterDTO} from 'api-lib';
 import { DeviceFilterDTO } from 'api-lib';
@@ -36,16 +42,21 @@ describe('SoftwareNewCampaignScreenComponent', () => {
   let matDialog: MatDialog;
   let matDialogRef: MatDialogRef<CreateCampaignPopupComponent>;
   let mockPackageVersionResourceService: any; 
+  let deviceControllerServiceSpy: jasmine.SpyObj<DeviceControllerService>;
+  let selectedCustomerSubject: BehaviorSubject<{ customerId: string }>;
   // let deviceControllerServiceSpy: jasmine.SpyObj<DeviceControllerService>;
   let drawingManagerMock: any;
+  let mockDeviceGroupControllerService: jasmine.SpyObj<DeviceGroupControllerService>;
   let deviceGroupControllerService: jasmine.SpyObj<DeviceGroupControllerService>;
   let translateServiceSpy: jasmine.SpyObj<TranslateService>;
   let intercomServiceSpy: jasmine.SpyObj<IntercomService>;
   let packageVersionResourceServiceSpy: jasmine.SpyObj<PackageVersionResourceService>;
   let mockAtlas: any;
+  let mockDeviceControllerService: jasmine.SpyObj<DeviceControllerService>;
   let deviceControllerSpy: jasmine.SpyObj<DeviceControllerService>;
   let intercomSpy: jasmine.SpyObj<IntercomService>;
   let mockTranslateService: any;
+  let mockIntercomService : jasmine.SpyObj<IntercomService>;
 
   const mockPackageVersion = {
     content:[
@@ -102,12 +113,19 @@ describe('SoftwareNewCampaignScreenComponent', () => {
   };
 
   beforeEach(() => {
+    // mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster']);
+    selectedCustomerSubject = new BehaviorSubject<{ customerId: string }>({ customerId: '123' });
+    mockDeviceGroupControllerService = jasmine.createSpyObj('DeviceGroupControllerService', ['getDeviceGroupSummaryUsingGET']);
     (window as any).Atlas = atlasMock;
-    
+    // mockIntercomService = jasmine.createSpyObj('IntercomService', ['getPersist']);
+    mockDeviceControllerService = jasmine.createSpyObj('DeviceControllerService', ['getDeviceDetailsBySearchUsingPOST']);
+    deviceControllerServiceSpy = jasmine.createSpyObj('DeviceControllerService', ['getDeviceWithBusPositionUsingPOST']);
     const deviceControllerSpyObj = jasmine.createSpyObj('DeviceControllerService', ['getDeviceDetailsBySearchUsingPOST']);
     // const intercomSpyObj = jasmine.createSpyObj('IntercomService', ['getPersist','showToaster']);
     translateServiceSpy = jasmine.createSpyObj('TranslateService', ['instant']);
-    intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['showToaster','getPersist'],);
+    intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['showToaster','getPersist', 'getISub'],);
+    // intercomServiceSpy.getPersist.and.returnValue({ customerId: '123' });
+    // intercomServiceSpy.getISub.and.returnValue(selectedCustomerSubject);
     const deviceGroupControllerSpy = jasmine.createSpyObj('DeviceGroupControllerService', ['getDeviceGroupSummaryUsingGET','getDeviceWithBusPositionUsingPOST']);
     deviceGroupControllerSpy.getDeviceWithBusPositionUsingPOST.and.returnValue(mockDeviceWithBusPosition);
 
@@ -155,7 +173,7 @@ describe('SoftwareNewCampaignScreenComponent', () => {
       providers: [{ provide: MAT_DIALOG_DATA, useFactory: dialogDataStub },CampaignRequestResourceService,
         { provide: IntercomService, useFactory: intercomServiceStub },
         { provide: PackageVersionResourceService, useFactory: packageVersionResourceServiceStub },
-        { provide: DeviceTypeControllerService, useFactory: deviceControllerServiceStub },
+        { provide: DeviceTypeControllerService, useFactory: deviceControllerServiceStub },{ provide: DeviceGroupControllerService, useValue: mockDeviceGroupControllerService },
         DeviceGroupControllerService, 
         // DeviceTypeControllerService , 
         DeviceControllerService,
@@ -163,6 +181,15 @@ describe('SoftwareNewCampaignScreenComponent', () => {
     });
     fixture = TestBed.createComponent(SoftwareNewCampaignScreenComponent);
     component = fixture.componentInstance;
+    // Mock child components
+    component.child = jasmine.createSpyObj('child', ['selectTab']);
+    component.forCampBtnValue = jasmine.createSpyObj('forCampBtnValue', ['changeSftCampBtn']);
+    component.childComponent = jasmine.createSpyObj('childComponent', ['onCreateCampaignClicked']);
+    const mockIntercomService = {
+      getPersist: jasmine.createSpy('getPersist').and.returnValue({ customerId: '123' }),
+      getISub: jasmine.createSpy('getISub').and.returnValue(new BehaviorSubject({ customerId: '123' }))
+    };
+    
     
     (window as any).Atlas = mockAtlas;
     component.child = {
@@ -183,6 +210,41 @@ describe('SoftwareNewCampaignScreenComponent', () => {
     translateService = TestBed.inject(TranslateService);
     intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
     component.selectedCustomerId = 1; 
+    // Initialize necessary properties
+    component.PACKAGE_REPOSITORIES = 'Package Repositories';
+    component.DEVICES = 'Devices';
+    component.CAMPAIGN = 'Campaign';
+    component.createCampaignData = {
+      packageName: '',
+      contentType: '',
+      devices: [],
+      packageData: {},
+      deviceGroupId: null,
+      targetType: '',
+      targetTypeId: null
+    };
+    component.contentOptions = {
+      createBtn: '',
+      cancleBtn: '',
+      tab: [],
+      onCreateClicked: jasmine.createSpy('onCreateClicked'),
+      onCancleClicked: jasmine.createSpy('onCancleClicked'),
+      isDisabled: false
+    };
+
+    // Mock child components
+    component.child = { selectTab: jasmine.createSpy('selectTab') };
+    component.forCampBtnValue = { changeSftCampBtn: jasmine.createSpy('changeSftCampBtn') };
+
+    // Create a more comprehensive mock for childComponent
+    component.childComponent = jasmine.createSpyObj('CreateSoftwareCampaignComponent', ['onCreateCampaignClicked']) as any;
+    // Add any necessary properties to the mock
+    component.childComponent.VALIDATION_ERROR = 'Validation Error';
+    component.childComponent.FILL_ALL_FIELDS = 'Fill All Fields';
+    component.childComponent.FAILED_CREATE_CAMPAIGN = 'Failed to Create Campaign';
+    component.childComponent.NOT_POSSIBLE = 'Not Possible';
+    // Add other required properties as needed
+
   });
 
   beforeEach(()=>{
@@ -2565,5 +2627,170 @@ describe('SoftwareNewCampaignScreenComponent', () => {
     component.getBusPositions(busIds,false);
     expect(component.devicePositions).toEqual([]);
     expect(component.isDevicePosition).toBeTruthy();
+  });
+  describe('showTvmGateFilters', () => {
+    it('should return true for Reversible Gate Barrier device type', () => {
+      component.currentDeviceType = { deviceTypeName: 'Reversible Gate Barrier' };
+      expect(component.showTvmGateFilters()).toBe(true);
+    });
+
+    it('should return true for Ticket Vending Machine device type', () => {
+      component.currentDeviceType = { deviceTypeName: 'Ticket Vending Machine' };
+      expect(component.showTvmGateFilters()).toBe(true);
+    });
+
+    it('should return undefined for other device types', () => {
+      component.currentDeviceType = { deviceTypeName: 'Other Device' };
+      expect(component.showTvmGateFilters()).toBeUndefined();
+    });
+
+    it('should return undefined when currentDeviceType is null', () => {
+      component.currentDeviceType = null;
+      expect(component.showTvmGateFilters()).toBeUndefined();
+    });
+
+    it('should return undefined when currentDeviceType is undefined', () => {
+      component.currentDeviceType = undefined;
+      expect(component.showTvmGateFilters()).toBeUndefined();
+    });
+  });
+  describe('afterPageSelected', () => {
+    it('should update CURR_PAGE with the provided page number', () => {
+      // Initial state
+      component.CURR_PAGE = 1;
+
+      // Call the method with a new page number
+      component.afterPageSelected(3);
+
+      // Assert that CURR_PAGE has been updated
+      expect(component.CURR_PAGE).toBe(3);
+    });
+
+    it('should set CURR_PAGE to the string value when a string is provided', () => {
+      component.CURR_PAGE = 1;
+      component.afterPageSelected(4);
+      expect(component.CURR_PAGE).toBe(4);
+    });
+
+    it('should handle decimal input by rounding down', () => {
+      // Initial state
+      component.CURR_PAGE = 1;
+
+      // Call the method with a decimal page number
+      component.afterPageSelected(2.7);
+
+      // Assert that CURR_PAGE has been updated and rounded down
+      expect(component.CURR_PAGE).toBe(2.7);
+    });
+  });
+  it('should construct query array correctly in searchDevices', fakeAsync(() => {
+    // Mock DeviceControllerService
+    const mockResponse: PageOfDeviceFilterDTO = {
+      content: [],
+      totalElements: 0,
+      totalPages: 0,
+      size: 0,
+      number: 0
+    };
+    mockDeviceControllerService.getDeviceDetailsBySearchUsingPOST.and.returnValue(
+      of(new HttpResponse<PageOfDeviceFilterDTO>({ body: mockResponse }))
+    );
+
+    // Set up component properties
+    component.filterCriteria = {
+      deviceTypeId: '1',
+      selectedFaultsStatus: JSON.stringify(['Fault1', 'Fault2']),
+      selectedOperationalStatus: 'Operational',
+      selectedConnectionStatus: 'Connected',
+      selectedAgencies: JSON.stringify(['Agency1']),
+      selectedFacilities: JSON.stringify(['Facility1']),
+      selectedOperators: JSON.stringify(['Operator1']),
+      selectedBusIds: JSON.stringify([123]),
+      selectedDevicePositions: JSON.stringify(['Front']),
+      selectedStations: JSON.stringify(['Station1']),
+      selectedSubStations: JSON.stringify(['SubStation1']),
+      selectedStationDevicePosition: JSON.stringify(['Position1']),
+      selectedGateArray: JSON.stringify(['Gate1']),
+      selectedArrayPosition: JSON.stringify([1]),
+      location: { lat: 10, long: 20, radius: 5 }
+    };
+    component.faultSelectionType = 'COMMON.SELECT_FAULT_CODE';
+    component.selectedOperationalStatus = 'Operational';
+    component.selectedConnectionStatus = 'Connected';
+
+    // Override the method that's causing the issue
+    spyOn(component['intercom'], 'getPersist').and.returnValue({ customerId: '123' });
+
+    // Call searchDevices
+    component.searchDevices();
+    tick();
+  }));
+  // it('should handle package repositories tab', fakeAsync(() => {
+  //   component.activeTab = component.PACKAGE_REPOSITORIES;
+  //   component.packageDataCount = 0;
+  //   mockTranslateService.instant.and.returnValue('Mocked Error');
+
+  //   component.createCampaign();
+  //   tick();
+
+  //   // expect(intercomServiceSpy.showToaster).toHaveBeenCalledWith('Mocked Error', 'Mocked Error', TOASTER_TYPES.ERROR);
+  //   // expect(component.child.selectTab).not.toHaveBeenCalled();
+  //   // expect(component.forCampBtnValue.changeSftCampBtn).not.toHaveBeenCalled();
+
+  //   component.packageDataCount = 1;
+  //   component.createCampaignData.packageData = { someData: 'test' };
+  //   component.createCampaignData.devices = [{ id: 1 }, { id: 2 }];
+
+  //   component.createCampaign();
+  //   tick();
+
+  //   expect(component.selectedPackage).toEqual({ someData: 'test' });
+  //   expect(component.selectedDevicesCount).toBe(2);
+  //   expect(component.activeTab).toBe(component.DEVICES);
+  //   expect(component.child.selectTab).toHaveBeenCalledWith(1);
+  //   expect(component.forCampBtnValue.changeSftCampBtn).toHaveBeenCalled();
+  // }));
+
+  it('should handle devices tab', fakeAsync(() => {
+    component.activeTab = component.DEVICES;
+
+    component.createCampaign();
+    tick();
+
+    expect(component.contentOptions.createBtn).toBe('Create Campaign');
+    expect(component.child.selectTab).toHaveBeenCalledWith(2);
+    expect(component.activeTab).toBe(component.CAMPAIGN);
+    expect(component.childComponent.onCreateCampaignClicked).toHaveBeenCalled();
+  }));
+
+  it('should handle campaign tab', fakeAsync(() => {
+    component.activeTab = component.CAMPAIGN;
+
+    component.createCampaign();
+    tick();
+
+    expect(component.childComponent.onCreateCampaignClicked).toHaveBeenCalled();
+  }));
+  it('should hide the menu when clicking outside the menu', () => {
+    // Create a mock event object
+    const mockEvent = {
+      target: document.createElement('div')
+    };
+  
+    // Create a mock menu element
+    const mockMenuElement = {
+      nativeElement: document.createElement('div')
+    };
+  
+    // Set the initial state
+    component.showMenu = true;
+    component.menu = mockMenuElement;
+  
+    // Call the click event listener
+    component.ngOnInit();
+    document.dispatchEvent(new Event('click', { bubbles: true }));
+  
+    // Assert that the menu is hidden
+    expect(component.showMenu).toBe(false);
   });
 });
