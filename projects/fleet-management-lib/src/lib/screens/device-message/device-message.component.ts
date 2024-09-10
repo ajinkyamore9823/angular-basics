@@ -98,16 +98,18 @@ export class DeviceMessageComponent implements OnInit {
     if (Date.parse(this.fromDate) >= Date.parse(this.toDate)) {
       this.intercom.showToaster('Invalid Date', 'Invalid Date Range!\n Please select a valid to date!', TOASTER_TYPES.ERROR);
       this.toDate = null;
-      this.toDateTimeEl.clearDateTime();
+      if (this.toDateTimeEl && typeof this.toDateTimeEl.clearDateTime === 'function') {
+        this.toDateTimeEl.clearDateTime();
+      }
       return;     
       }
   }
-
-  downloadFile(file) {
-    if (file && file.url) {
-      this.downloadFileUrl(file);
-    }
-  }
+//NO USE
+  // downloadFile(file) {
+  //   if (file && file.url) {
+  //     this.downloadFileUrl(file);
+  //   }
+  // }
   /*
     // jscpd:ignore-end
   */
@@ -117,21 +119,22 @@ export class DeviceMessageComponent implements OnInit {
     // jscpd:ignore-start
   */
 
-  downloadFileUrl(file) {
-    let downloadReq: MessageDataReqDTO | any;
-    downloadReq = {
-      fileUrl: file.url
-    };
-    this.deviceResourcesService.getDownlaodUrlForFileUsingPOST(downloadReq, file.deviceID, file.messageType).subscribe(resp => {
-      const link = this.renderer.createElement('a');
-      link.setAttribute('target', '_blank');
-      link.setAttribute('href', resp['downloadUrl']);
-      window.open(resp['downloadUrl'], "_blank");
-      console.log('File download completed');
-    }, error => {
-      console.log('error ', error);
-    });
-  }
+    //NO USE
+  // downloadFileUrl(file) {
+  //   let downloadReq: MessageDataReqDTO | any;
+  //   downloadReq = {
+  //     fileUrl: file.url
+  //   };
+  //   this.deviceResourcesService.getDownlaodUrlForFileUsingPOST(downloadReq, file.deviceID, file.messageType).subscribe(resp => {
+  //     const link = this.renderer.createElement('a');
+  //     link.setAttribute('target', '_blank');
+  //     link.setAttribute('href', resp['downloadUrl']);
+  //     window.open(resp['downloadUrl'], "_blank");
+  //     console.log('File download completed');
+  //   }, error => {
+  //     console.log('error ', error);
+  //   });
+  // }
 
   firstDayOfMonth = () => Number(moment(this.dateObject).startOf('month').format('d'));
   year = () =>  this.dateObject.format('Y');
