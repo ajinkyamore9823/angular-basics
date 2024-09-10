@@ -307,7 +307,7 @@
                           <!-- {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.TOTAL'|translate}} -->
                           Mileage</span>
                         <div class="card-value-div">
-                          {{selectedVehicle? content.length * 45.4 : 0}} </div>
+                          {{ selectedVehicle?.currentOdometerReading || 0 }} </div>
                       </div>
                     </div>
 
