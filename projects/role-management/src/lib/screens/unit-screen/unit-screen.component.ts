@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
@@ -6,6 +6,7 @@ import { ErrorHandlingService, IntercomService, PopupComponent, RouterEventsServ
 import { Location } from '@angular/common';
 import { UnitPreferencesResourceService } from 'api-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { MatMenuTrigger } from '@angular/material/menu';
 
 @Component({
   selector: 'lib-unit-screen',
@@ -14,7 +15,14 @@ import { NgxSpinnerService } from 'ngx-spinner';
 })
 export class UnitScreenComponent implements OnInit {
 
-  unitsTabEnum = 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE';
+  languages = [
+    { code: 'en', name: 'English', flagUrl: 'assets/img/English.png' },
+    { code: 'es', name: 'Spanish', flagUrl: 'assets/img/Spanish.png' },
+    { code: 'fr', name: 'French', flagUrl: 'assets/img/French.png' },
+    // Add more languages and flag URLs as needed
+  ];
+
+  unitsTabEnum = 'ROLE_MANAGEMENT.UNIT_SCREEN.ACCOUNT_SETTINGS';
   mainContentOptions = {
     tabs: [this.unitsTabEnum]
   };
@@ -30,6 +38,10 @@ export class UnitScreenComponent implements OnInit {
     temperature: ''
   };
   unitForm: FormGroup;
+  languageForm: FormGroup;
+  userProfileForm: FormGroup;
+
+
   apiResponse: any = [];
   distanceArr = [];
   volumeArr = [];
@@ -63,6 +75,16 @@ export class UnitScreenComponent implements OnInit {
       distance: ['', Validators.required],
       volume: ['', Validators.required],
       temperature: ['', Validators.required]
+    });
+
+    this.languageForm = this.formBuilder.group({
+      language: [this.languages[0], Validators.required]
+    });
+
+    this.userProfileForm = this.formBuilder.group({
+      emailId: ['', Validators.required],
+      phone: ['', Validators.required],
+      address: ['', Validators.required]
     });
   }
 
@@ -187,6 +209,14 @@ export class UnitScreenComponent implements OnInit {
 
   //submit btn click.
   submitClick() {
+
+
+    console.log('this.unitForm -> ', this.unitForm);
+    console.log('this.userForm -> ', this.userProfileForm);
+    console.log('this.languageForm -> ', this.languageForm);
+
+
+
     if (this.unitForm.invalid) {
       this.unitForm.markAllAsTouched();
       this.intercomService.showToaster('COMMON.FILL_MISSING_DETAILS', '', TOASTER_TYPES.ERROR);

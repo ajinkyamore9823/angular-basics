@@ -15,12 +15,12 @@ export class AccountSettingsComponent implements OnInit {
   activeSlide = this.unitsTabEnum;
 
 
-  constructor(private router:Router) { }
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
   }
 
-  navigateToEditAccount(){
+  navigateToEditAccount() {
     this.router.navigate(['/screens/role-mgmt/user-settings']);
   }
 
