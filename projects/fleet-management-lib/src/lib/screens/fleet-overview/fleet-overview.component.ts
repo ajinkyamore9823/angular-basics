@@ -373,6 +373,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     this.getAllGraphData();
   }
 
+  
+
   /*
     // jscpd:ignore-start
   */

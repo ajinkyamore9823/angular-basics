@@ -1,248 +1,279 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { ConfigTableViewComponent } from './config-table-view.component';
-import { of } from 'rxjs';
+import { of, throwError, BehaviorSubject } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
+import { HttpResponse } from '@angular/common/http';
+import { RouterTestingModule } from '@angular/router/testing';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { PackageVersionResourceService, DeviceControllerService, FileUploadRequestResourceService } from 'api-lib';
-import { ErrorHandlingService, IntercomService } from 'common-lib';
+import { PackageVersionResourceService, DeviceControllerService, FileUploadRequestResourceService, Sort } from 'api-lib';
+import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
-import { MatDialog } from '@angular/material/dialog';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { Renderer2 } from '@angular/core';
+import { UpdatePackageVersionRespDTO } from 'api-lib';
+import { ActiveFaultsDTO, HierarchyDTO, DeviceFilterDTO, PageOfDeviceFilterDTO, PackageVersionNewResponseDTO, PageOfPackageVersionNewResponseDTO } from 'api-lib';
+import { Undefined } from '@microsoft/applicationinsights-core-js';
 
 describe('ConfigTableViewComponent', () => {
   let component: ConfigTableViewComponent;
   let fixture: ComponentFixture<ConfigTableViewComponent>;
   let router: Router;
-  let intercomService: IntercomService;
-  const TOASTER_TYPES = {
-    ERROR: 'error',
-    SUCCESS: 'success',
-    WARNING: 'warning',
-    INFO: 'info'
-  };
-
-  class RouterStub {
-    navigateByUrl(url: string) { return url; }
-  }
-
-  const translateServiceStub = {
-    get: jasmine.createSpy('get').and.returnValue(of('Translated Error')),
-    instant: jasmine.createSpy('instant').and.returnValue('Translated Error'),
-    onLangChange: of({}), 
-    onTranslationChange: of({}), 
-    onDefaultLangChange: of({}),  
-    setDefaultLang: jasmine.createSpy('setDefaultLang'),
-    use: jasmine.createSpy('use').and.returnValue(of({}))
-  };
-
-  class MatDialogMock {
-    open() {
-      return {
-        afterClosed: () => of({}),
-        componentInstance: {}
-      };
-    }
-  }
-
-  class ActivatedRouteStub {
-    params = of({ id: '123' });
-    queryParams = of({ param1: 'value1' });
-    snapshot = {
-      params: { id: '123' },
-      queryParams: { param1: 'value1' }
-    };
-  }
-
-  const intercomServiceStub = {
-    getISub: jasmine.createSpy('getISub').and.returnValue(of({ customerId: '12345' })),
-    setSelectedModule: jasmine.createSpy('setSelectedModule').and.returnValue(of({})),
-    getPersist: jasmine.createSpy('getPersist').and.returnValue({ somePersistedValue: 'value' }),
-    setPersist: jasmine.createSpy('setPersist'),
-    showToaster: jasmine.createSpy('showToaster')  
-  };
+  let intercomService: jasmine.SpyObj<IntercomService>;
+  // let packageService: jasmine.SpyObj<PackageVersionResourceService>;
+  let packageService: jasmine.SpyObj<PackageVersionResourceService>;
+  let deviceControllerService: jasmine.SpyObj<DeviceControllerService>;
+  let fileUploadRequestService: jasmine.SpyObj<FileUploadRequestResourceService>;
+  let translateService: jasmine.SpyObj<TranslateService>;
+  let renderer: jasmine.SpyObj<Renderer2>;
 
   beforeEach(async () => {
+    const intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['getISub', 'setPersist', 'getPersist', 'showToaster', 'setSelectedModule']);
+    const packageServiceSpy = jasmine.createSpyObj('PackageVersionResourceService', ['getPackageVersionBySearchCriteriaUsingPOST', 'updatePackageVersionUsingPUT']);
+    const deviceControllerServiceSpy = jasmine.createSpyObj('DeviceControllerService', ['getDevicesWithPkgVersionIdUsingGET']);
+    const fileUploadRequestServiceSpy = jasmine.createSpyObj('FileUploadRequestResourceService', ['downloadPackageUsingGET']);
+    const translateServiceSpy = jasmine.createSpyObj('TranslateService', ['instant']);
+    const rendererSpy = jasmine.createSpyObj('Renderer2', ['createElement']);
+
     await TestBed.configureTestingModule({
-      declarations: [ConfigTableViewComponent],
       imports: [
-        MatSnackBarModule,
+        RouterTestingModule,
+        HttpClientTestingModule,
         TranslateModule.forRoot(),
-        HttpClientTestingModule
+        MatSnackBarModule
       ],
+      declarations: [ ConfigTableViewComponent ],
       providers: [
-        { provide: Router, useClass: RouterStub },
-        { provide: TranslateService, useValue: translateServiceStub },
-        { provide: IntercomService,  useValue: intercomServiceStub  },
-        { provide: PackageVersionResourceService, useValue: {} },
-        { provide: DeviceControllerService, useValue: {} },
-        { provide: FileUploadRequestResourceService, useValue: {} },
-        { provide: ErrorHandlingService, useValue: {} },
-        { provide: MatDialog, useClass: MatDialogMock },
-        { provide: ActivatedRoute, useClass: ActivatedRouteStub }
-      ],
-    })
-    .compileComponents();
-  });
-  
-  beforeEach(() => {
+        { provide: IntercomService, useValue: intercomServiceSpy },
+        { provide: PackageVersionResourceService, useValue: packageServiceSpy },
+        { provide: DeviceControllerService, useValue: deviceControllerServiceSpy },
+        { provide: FileUploadRequestResourceService, useValue: fileUploadRequestServiceSpy },
+        { provide: TranslateService, useValue: translateServiceSpy },
+        { provide: Renderer2, useValue: rendererSpy },
+        ErrorHandlingService
+      ]
+    }).compileComponents();
+
     fixture = TestBed.createComponent(ConfigTableViewComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
-    router = TestBed.inject(Router); 
-    intercomService = TestBed.inject(IntercomService);
+    router = TestBed.inject(Router);
+    intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
+    packageService = TestBed.inject(PackageVersionResourceService) as jasmine.SpyObj<PackageVersionResourceService>;
+    deviceControllerService = TestBed.inject(DeviceControllerService) as jasmine.SpyObj<DeviceControllerService>;
+    fileUploadRequestService = TestBed.inject(FileUploadRequestResourceService) as jasmine.SpyObj<FileUploadRequestResourceService>;
+    translateService = TestBed.inject(TranslateService) as jasmine.SpyObj<TranslateService>;
+    renderer = TestBed.inject(Renderer2) as jasmine.SpyObj<Renderer2>;
+
+    // Setup default spy return values
+    intercomService.getISub.and.returnValue(new BehaviorSubject({ customerId: '12345' }));
+    translateService.instant.and.returnValue('Translated Message');
+    // packageService.getPackageVersionBySearchCriteriaUsingPOST.and.returnValue(of(new HttpResponse({ body: { content: [] } })));
   });
 
-  // it('should create', () => {
-  //   expect(component).toBeTruthy();
-  // });
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
 
-  // it('should navigate to the correct URL when onPackageClicked is called', () => {
-  //   spyOn(router, 'navigateByUrl');
+  it('should navigate to upload-table-package on onPackageClicked', () => {
+    const navigateSpy = spyOn(router, 'navigateByUrl');
+    component.onPackageClicked();
+    expect(navigateSpy).toHaveBeenCalledWith('/screens/campaign-management/upload-table-package');
+  });
 
-  //   component.onPackageClicked();
+  it('should set show property correctly in showCalender', () => {
+    const element = { Id: 123 };
+    component.selectedRow = element;
+    component.showCalender(element);
+    expect(component.show).toBe(123);
 
-  //   expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/campaign-management/upload-table-package');
-  // });
+    component.selectedRow = null;
+    component.showCalender(element);
+    expect(component.show).toBe(0);
+  });
 
-  // it('should set show to element.Id if selectedRow equals element', () => {
-  //   const element = { Id: 123 };
-  //   component.selectedRow = element;
-    
-  //   component.showCalender(element);
-    
-  //   expect(component.show).toBe(element.Id);
-  // });
+  it('should unsubscribe on ngOnDestroy', () => {
+    const unsubscribeSpy = jasmine.createSpyObj('Subscription', ['unsubscribe']);
+    component['selectedCustomerSubscription'] = unsubscribeSpy;
+    component.ngOnDestroy();
+    expect(unsubscribeSpy.unsubscribe).toHaveBeenCalled();
+  });
 
-  // it('should set show to 0 if selectedRow does not equal element', () => {
-  //   const element1 = { Id: 123 };
-  //   const element2 = { Id: 456 };
-  //   component.selectedRow = element1;
-    
-  //   component.showCalender(element2);
-    
-  //   expect(component.show).toBe(0);
-  // });
+  it('should initialize correctly on ngOnInit', () => {
+    const setSelectedModuleSpy = intercomService.setSelectedModule;
+    const getPersistSpy = intercomService.getPersist;
+    const getPackageDataSpy = spyOn(component, 'getPackageData');
 
-  //  it('should update CURR_PAGE and log the page number when afterPageSelected is called', () => {
-  //   const page = 5;
-  //   spyOn(console, 'log'); 
-  //   component.CURR_PAGE = 1; 
+    component.ngOnInit();
 
-  //   component.afterPageSelected(page);
+    expect(intercomService.getISub).toHaveBeenCalledWith('selectedCustomer');
+    expect(setSelectedModuleSpy).toHaveBeenCalledWith('campaign-mgmt');
+    expect(getPersistSpy).toHaveBeenCalledWith('breadHeight');
+    expect(getPackageDataSpy).toHaveBeenCalled();
+  });
 
-  //   expect(console.log).toHaveBeenCalledWith(page); 
-  //   expect(component.CURR_PAGE).toBe(page); 
-  // });
+  it('should update CURR_PAGE in afterPageSelected', () => {
+    const consoleSpy = spyOn(console, 'log');
+    component.afterPageSelected(5);
+    expect(component.CURR_PAGE).toBe(5);
+    expect(consoleSpy).toHaveBeenCalledWith(5);
+  });
 
-  // it('should set persist and navigate to the correct URL on row click', () => {
-  //   const element = { Id: 123, name: 'Test Package' }; 
-  //   const expectedUrl = `/screens/campaign-management/config-table-details?id=${element.Id}`;
-  //   const routerSpy = spyOn(router, 'navigateByUrl'); 
+  it('should show toaster in onAddToCampaignClicked', () => {
+    component.onAddToCampaignClicked();
+    expect(translateService.instant).toHaveBeenCalledWith(component.THANK_YOU);
+    expect(intercomService.showToaster).toHaveBeenCalledWith(' ', 'Translated Message', jasmine.any(String));
+  });
 
-  //   component.onRowClicked(element);
+  it('should handle row click correctly', () => {
+    const element = { Id: 123, Name: 'Test Package' };
+    const navigateSpy = spyOn(router, 'navigateByUrl');
+    component.onRowClicked(element);
+    expect(intercomService.setPersist).toHaveBeenCalledWith('selectedPackage', element);
+    expect(navigateSpy).toHaveBeenCalledWith('/screens/campaign-management/config-table-details?id=123');
+  });
 
-  //   expect(intercomService.setPersist).toHaveBeenCalledWith('selectedPackage', element); 
-  //   expect(routerSpy).toHaveBeenCalledWith(expectedUrl); 
-  // });
+  it('should set and clear selectedRow on mouse enter and leave', () => {
+    const row = { id: 1 };
+    component.mouseEnter(row);
+    expect(component.selectedRow).toBe(row);
+    component.mouseLeave(row);
+    expect(component.selectedRow).toBeNull();
+  });
 
-  // it('should set selectedRow to the given row on mouse enter', () => {
-  //   const row = { id: 1, name: 'Test Row' };
+  it('should update package version with new activation date', fakeAsync(() => {
+    const mockEvent = '2023-09-10T10:00:00Z';
+    component.selectedRow = { Id: 1, Description: 'Test Description' };
+    const mockResponse: UpdatePackageVersionRespDTO = { 
+      description: 'Updated Description',
+      updatedOn: new Date('2023-09-10T10:00:00Z')
+    };
+    packageService.updatePackageVersionUsingPUT.and.returnValue(of(new HttpResponse<UpdatePackageVersionRespDTO>({ body: mockResponse })));
+    spyOn(component, 'getPackageData');
 
-  //   component.mouseEnter(row);
+    component.afterDateSelected(mockEvent);
+    tick();
 
-  //   expect(component.selectedRow).toBe(row); 
-  // });
+    expect(packageService.updatePackageVersionUsingPUT).toHaveBeenCalledWith({
+      activationTime: mockEvent,
+      description: 'Test Description',
+      packageVersionId: 1
+    });
+    expect(intercomService.showToaster).toHaveBeenCalledWith(jasmine.any(String), jasmine.any(String), jasmine.any(String));
+    expect(component.show).toBe(0);
+    expect(component.getPackageData).toHaveBeenCalled();
+  }));
 
-  // it('should set selectedRow to null on mouse leave', () => {
-  //   const row = { id: 1, name: 'Test Row' };
-  //   component.selectedRow = row; 
-
-  //   component.mouseLeave(row);
-
-  //   expect(component.selectedRow).toBeNull(); 
-  // });
-
-  // it('should set show to 0 when closeCalc is called', () => {
-  //   component.show = 1;
-  //   const event = new Event('click'); 
-
-  //   component.closeCalc(event);
-
-  //   expect(component.show).toBe(0); 
-  // });
-
-  // it('should sort data by DATE in ascending order when isDesc is false', () => {
-  //   component.isDesc = false;
-  //   component.dataSource1 = [
-  //     { DATE: '2024-08-20' },
-  //     { DATE: '2024-08-22' },
-  //     { DATE: '2024-08-21' }
-  //   ];
-
-  //   component.sort('DATE');
-
-  //   expect(component.isDesc).toBe(true); 
-  //   expect(component.dataSource1[0].DATE).toBe('2024-08-20');
-  //   expect(component.dataSource1[1].DATE).toBe('2024-08-21');
-  //   expect(component.dataSource1[2].DATE).toBe('2024-08-22');
-  // });
-
-  // it('should sort data by DATE in descending order when isDesc is true', () => {
-  //   component.isDesc = true;
-  //   component.dataSource1 = [
-  //     { DATE: '2024-08-20' },
-  //     { DATE: '2024-08-22' },
-  //     { DATE: '2024-08-21' }
-  //   ];
-
-  //   component.sort('DATE');
-
-  //   expect(component.isDesc).toBe(false); 
-  //   expect(component.dataSource1[0].DATE).toBe('2024-08-22');
-  //   expect(component.dataSource1[1].DATE).toBe('2024-08-21');
-  //   expect(component.dataSource1[2].DATE).toBe('2024-08-20');
-  // });
-
-  // it('should sort data by a non-DATE property in ascending order when isDesc is false', () => {
-  //   component.isDesc = false;
-  //   component.dataSource1 = [
-  //     { NAME: 'Charlie' },
-  //     { NAME: 'Alice' },
-  //     { NAME: 'Bob' }
-  //   ];
-
-  //   component.sort('NAME');
-
-  //   expect(component.isDesc).toBe(true); 
-  //   expect(component.dataSource1[0].NAME).toBe('Alice');
-  //   expect(component.dataSource1[1].NAME).toBe('Bob');
-  //   expect(component.dataSource1[2].NAME).toBe('Charlie');
-  // });
-
-  // it('should sort data by a non-DATE property in descending order when isDesc is true', () => {
-  //   component.isDesc = true;
-  //   component.dataSource1 = [
-  //     { NAME: 'Charlie' },
-  //     { NAME: 'Alice' },
-  //     { NAME: 'Bob' }
-  //   ];
-
-  //   component.sort('NAME');
-
-  //   expect(component.isDesc).toBe(false); 
-  //   expect(component.dataSource1[0].NAME).toBe('Charlie');
-  //   expect(component.dataSource1[1].NAME).toBe('Bob');
-  //   expect(component.dataSource1[2].NAME).toBe('Alice');
-  // });
-
-  // it('should translate THANK_YOU and show error toaster when onAddToCampaignClicked is called', () => {
-  //   component.THANK_YOU = 'Thank you message';
+  it('should handle error when downloading package', fakeAsync(() => {
+    const mockFile = { data: { packageVersionId: 1 } };
+    fileUploadRequestService.downloadPackageUsingGET.and.returnValue(throwError(() => new Error('Download failed')));
   
-  //   component.onAddToCampaignClicked();
+    component.downloadPackage(mockFile);
+    tick();
   
-  //   expect(translateServiceStub.instant).toHaveBeenCalledWith('Thank you message');
-  //   expect(intercomService.showToaster).not.toHaveBeenCalledWith(' ', 'Translated Error', TOASTER_TYPES.ERROR);
-  // });
+    expect(intercomService.showToaster).toHaveBeenCalledWith(jasmine.any(String), jasmine.any(String), jasmine.any(String));
+  }));
+
+  it('should get devices with package version ID', fakeAsync(() => {
+    const mockElement = { Name: 'Test Package', data: { packageVersionId: 1 } };
+    const mockDevices: PageOfDeviceFilterDTO = {
+      content: [{ id: 'device1' } as DeviceFilterDTO, { id: 'device2' } as DeviceFilterDTO],
+      totalElements: 2,
+      size: 10,
+      number: 0
+    };
+    intercomService.getPersist.and.returnValue({ customerId: 'customer1' });
+    deviceControllerService.getDevicesWithPkgVersionIdUsingGET.and.returnValue(of(new HttpResponse<PageOfDeviceFilterDTO>({ body: mockDevices })));
+
+    component.getDevicesWithPkgVersionId(mockElement);
+    tick();
+
+    expect(component.packageName).toBe('Test Package');
+    expect(component.deviceData).toEqual(undefined);
+    expect(deviceControllerService.getDevicesWithPkgVersionIdUsingGET).toHaveBeenCalledWith('customer1', 1);
+  }));
+  it('should download package', fakeAsync(() => {
+    const mockFile = { data: { packageVersionId: 1 } };
+    const mockResponse = { body: JSON.stringify({ downloadUrl: 'http://example.com/download' }) };
+    fileUploadRequestService.downloadPackageUsingGET.and.returnValue(of(new HttpResponse(mockResponse)));
+    spyOn(window, 'open');
+
+    component.downloadPackage(mockFile);
+    tick();
+
+    expect(fileUploadRequestService.downloadPackageUsingGET).toHaveBeenCalledWith(1);
+    expect(window.open).toHaveBeenCalledWith( undefined, '_blank');
+  }));
   
- 
+
+  it('should sort data correctly when property is DATE', () => {
+    component.dataSource1 = [
+      { DATE: '2023-01-01T00:00:00Z' },
+      { DATE: '2023-01-03T00:00:00Z' },
+      { DATE: '2023-01-02T00:00:00Z' }
+    ];
+    component.isDesc = false;
+
+    spyOn(PaginationComponent, 'processPages').and.returnValue([['mockedPage']]);
+
+    component.sort('DATE');
+
+    expect(component.isDesc).toBe(true);
+    expect(component.dataSource1).toEqual([
+      { DATE: '2023-01-01T00:00:00Z' },
+      { DATE: '2023-01-02T00:00:00Z' },
+      { DATE: '2023-01-03T00:00:00Z' }
+    ]);
+
+    component.sort('DATE');
+
+    expect(component.isDesc).toBe(false);
+    expect(component.dataSource1).toEqual([
+      { DATE: '2023-01-03T00:00:00Z' },
+      { DATE: '2023-01-02T00:00:00Z' },
+      { DATE: '2023-01-01T00:00:00Z' }
+    ]);
+  });
+
+  it('should sort data correctly when property is not DATE', () => {
+    component.dataSource1 = [
+      { Name: 'B Package' },
+      { Name: 'C Package' },
+      { Name: 'A Package' }
+    ];
+    component.isDesc = false;
+
+    spyOn(PaginationComponent, 'processPages').and.returnValue([['mockedPage']]);
+
+    component.sort('Name');
+
+    expect(component.isDesc).toBe(true);
+    expect(component.dataSource1).toEqual([
+      { Name: 'A Package' },
+      { Name: 'B Package' },
+      { Name: 'C Package' }
+    ]);
+
+    component.sort('Name');
+
+    expect(component.isDesc).toBe(false);
+    expect(component.dataSource1).toEqual([
+      { Name: 'C Package' },
+      { Name: 'B Package' },
+      { Name: 'A Package' }
+    ]);
+  });
+
+  it('should update dataSource after sorting', () => {
+    component.dataSource1 = [{ Name: 'A' }, { Name: 'B' }];
+    component.PAGES = 1;
+    component.PER_PAGE = 10;
+
+    const mockProcessedPages = [['mockedPage']];
+    spyOn(PaginationComponent, 'processPages').and.returnValue(mockProcessedPages);
+
+    component.sort('Name');
+
+    expect(PaginationComponent.processPages).toHaveBeenCalledWith(component.dataSource1, component.PAGES, component.PER_PAGE);
+    expect(component.dataSource).toEqual(mockProcessedPages);
+  });
+
 });

@@ -3,11 +3,11 @@
     max-width: 400px !important;
   }
   
-  ::ng-deep .mat-dialog-container{
+  /* ::ng-deep .mat-dialog-container{
     width: 100% !important;
     margin: 0px auto;
   }
-  
+   */
   .popup-input{
     background-color: var(--input-background) !important;
       border: solid 0.5px #7B7B7B !important;
