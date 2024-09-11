@@ -3,30 +3,21 @@ import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { ComponentAssetTrendsResourceService } from "./componentAssetTrendsResource.service";
 
 describe("ComponentAssetTrendsResourceService", () => {
-  let component: ComponentAssetTrendsResourceService;
-  let fixture: ComponentFixture<ComponentAssetTrendsResourceService>;
-  let myService: MyService;
+  let service: ComponentAssetTrendsResourceService;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
+    TestBed.configureTestingModule({
       declarations: [ComponentAssetTrendsResourceService],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
-      providers: [{ provide: MyService, useValue: {} }],
+      providers: [ComponentAssetTrendsResourceService],
       imports: []
-    }).compileComponents();
-  });
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(ComponentAssetTrendsResourceService);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-
-    myService = TestBed.inject(MyService);
+    });
+    service = TestBed.inject(ComponentAssetTrendsResourceService);
   });
 
   describe('method1', () => {
     it('should ...', () => {
-      expect(component).toBeTruthy();
+      expect(service).toBeTruthy();
     });
   });
 })

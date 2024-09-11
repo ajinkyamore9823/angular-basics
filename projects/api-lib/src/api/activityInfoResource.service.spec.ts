@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ActivityInfoResourceService } from "./activityInfoResource.service";
 import { HttpClient } from '@angular/common/http';
 import { BASE_PATH, Configuration } from 'api-lib';
-import { CryptoServiceService } from 'common-lib/public-api';
+import { LocalStorageService, CryptoServiceService } from 'common-lib';
 
 describe("ActivityInfoResourceService", () => {
   let service: ActivityInfoResourceService;
