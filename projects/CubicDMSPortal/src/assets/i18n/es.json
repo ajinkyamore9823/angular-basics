@@ -1791,7 +1791,8 @@
         "GOOD":"Bueno",
         "BATTERY":"Batería",
         "FUEL":"Combustible",
-        "VIEW_ALL":"Ver todo"
+        "VIEW_ALL":"Ver todo",
+        "MILEAGE":"Kilometraje"
       },
       "TRIPS": {
         "MODEL": "Modelo",

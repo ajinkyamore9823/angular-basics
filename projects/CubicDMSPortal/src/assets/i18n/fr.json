@@ -1672,7 +1672,8 @@
         "GOOD":"BIEN",
         "BATTERY":"Batterie",
         "FUEL":"Carburant",
-        "VIEW_ALL":"Tout afficher"
+        "VIEW_ALL":"Tout afficher",
+        "MILEAGE":"Kilométrage"
       },
       "TRIPS": {
         "MODEL": "Modèle",

@@ -1673,7 +1673,8 @@
         "GOOD":"GOOD",
         "BATTERY":"Battery",
         "FUEL":"Fuel",
-        "VIEW_ALL":"View All"
+        "VIEW_ALL":"View All",
+        "MILEAGE":"Mileage"
       },
       "TRIPS": {
         "MODEL": "Model",

@@ -16,6 +16,9 @@
     <div class="components-list-container">
       <div class="vin-wrapper">
         <div class="buttons1">
+          <div class="model-name">
+            <p>{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MODEL' | translate}}: {{ modelName }}</p>
+          </div>
           <div class="vin-label">
             <p class="vin">VIN: {{ vin }}</p>
           </div>
@@ -140,7 +143,7 @@
             </div>
           </mat-menu>
         </div>
-        <div *ngIf="paginatedComponents.length > 0">
+        <div *ngIf="paginatedComponents.length > 0" class="vehicle-component-table">
           <ngx-datatable class="bootstrap" [rows]="paginatedComponents[CURR_PAGE - 1]" [limit]="selectedPageSize"
             [columnMode]="ColumnMode.force" [headerHeight]="44" rowHeight="50"
             [messages]="{emptyMessage:('COMMON.NO_DATA_FOUND'| translate)}">

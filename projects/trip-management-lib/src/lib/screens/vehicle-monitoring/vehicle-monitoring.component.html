@@ -19,16 +19,20 @@
                 {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.TOTAL'|translate}}
                 {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLES'|translate}} {{totalVehicles}} </div>
             </div>
+            <div class="btn-container">
+              <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+                (click)="onDownloadClick()">XLS</button>
+              <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+                (click)="onDownloadClick()">CSV</button>
+              <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+                (click)="onDownloadClick()">PDF</button>
+              </div>
             <div class="grouping">
-              <button *ngIf="!showFilter" class="btn-class mr-16" (click)="toggleFilter()">
+              <button *ngIf="!showFilter" class="btn-class" (click)="toggleFilter()">
                 <img class="icon-class" src="assets/img/trip_planning_filter.png" alt="Filter">
               </button>
-              <button *ngIf="showFilter" class="btn-class mr-16" (click)="closeFilter()">
+              <button *ngIf="showFilter" class="btn-class" (click)="closeFilter()">
                 <img class="icon-class" src="assets/img/close-icon.svg" alt="Filter">
-              </button>
-      
-              <button class="btn-class" (click)="onDownloadClick()">
-                <img class="icon-class" src="assets/img/Download.svg" alt="Filter">
               </button>
             </div>
           </div>
@@ -305,7 +309,8 @@
                       <div class="card-inner-div">
                         <span class="card-span">
                           <!-- {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.TOTAL'|translate}} -->
-                          Mileage</span>
+                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MILEAGE'|translate}}
+                        </span>
                         <div class="card-value-div">
                           {{ selectedVehicle?.currentOdometerReading || 0 }} </div>
                       </div>

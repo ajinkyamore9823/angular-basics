@@ -1879,6 +1879,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       this.router.navigate(['/screens/trip-mgmt/vehicle-monitoring/comp-list'], {
         queryParams: {
           vehicleId: this.selectedVehicle.vehicleId,
+          model: this.selectedVehicle.model,
           fleetId: this.fleetId,
           searchVin: this.SearchTextVin
         }

@@ -53,7 +53,14 @@
 
   .vin-label {
     margin-top: 10px;
-    height: 30px;
+  }
+
+  .model-name {
+    margin-top: 10px;
+    p {
+      font-weight: 600;
+      font-size: 20px;  
+    }
   }
 
   .vin {
@@ -233,6 +240,13 @@
 .remove-right-left-padding {
   padding-left: 0 !important;
   padding-right: 0 !important;
+}
+
+::ng-deep .vehicle-component-table {
+   .ngx-datatable .datatable-body {
+    max-height: inherit !important;
+    overflow: inherit;
+  }
 }
 
 ::ng-deep .comp-list-table {

@@ -35,7 +35,7 @@ export class VehicleComponentListComponent implements OnInit {
   mainContentOptions = {
     tabs: ['ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.COMPONENTS_LIST'],
   };
-  sortFilterArray = [this.ALPHABETICAL_ORDER, this.RUL_LOW, this.RUL_HIGH, this.VERSION_LOW, this.VERSION_HIGH];
+  sortFilterArray = [this.RUL_LOW, this.RUL_HIGH, this.ALPHABETICAL_ORDER,];
   activeSortBy: string | null = null;
   selectedSortType: string;
   isResetActiveForActive = false;
@@ -58,7 +58,7 @@ export class VehicleComponentListComponent implements OnInit {
    // pagination
    CURR_PAGE = 1;
    PAGES = 0;
-   selectedPageSize = 15;
+   selectedPageSize = 10;
    pageSizeOptions = [
      { value: "5" },
      { value: "10" },
@@ -67,6 +67,7 @@ export class VehicleComponentListComponent implements OnInit {
      { value: "25" },
    ];
    paginatedComponents: any[] = [];
+   modelName: '';
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -75,6 +76,7 @@ export class VehicleComponentListComponent implements OnInit {
   ngOnInit(): void {
     this.activatedRoute.queryParamMap.subscribe((params: any) => {
       this.selectedVehicleId = params.get('vehicleId');
+      this.modelName = params.get('model');
       this.fleetId = params.get('fleetId');
       this.searchTextVin = params.get('searchVin');
       this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
