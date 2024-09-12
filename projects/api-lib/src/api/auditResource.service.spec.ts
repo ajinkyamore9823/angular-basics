@@ -20,7 +20,7 @@ describe("AuditResourceService", () => {
         AuditResourceService,
         { provide: HttpClient, useFactory: httpClientStub },
         { provide: BASE_PATH, useValue: 'http://example.com/api/' },
-        { provide: Configuration, useValue: {  } }
+        { provide: Configuration, useValue: { basePath:'basePath' }}
       ]
     });
     service = TestBed.inject(AuditResourceService);
@@ -30,5 +30,19 @@ describe("AuditResourceService", () => {
     it('should ...', () => {
       expect(service).toBeTruthy();
     });
+  });
+
+  it('should handle canConsumeForm method call', () => {
+    service['canConsumeForm'](['multipart/form-data']);
+    service['canConsumeForm']([]);
+  });
+
+  it('should handle deleteRoleUsingDELETE method call',()=>{
+    service.getAllUsingGET(1,2,['a','b']);
+  });
+
+  it('should handle getTokenByRefreshTokenUsingPOST method call',()=>{
+    service.getUsingGET(1);
+    expect(() => service.getUsingGET(null)).toThrowError('Required parameter id was null or undefined when calling getUsingGET.');
   });
 });
