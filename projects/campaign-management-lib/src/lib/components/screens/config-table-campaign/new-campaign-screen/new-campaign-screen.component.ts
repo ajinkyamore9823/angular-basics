@@ -44,10 +44,13 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   @ViewChild('cfOperationalState') elOperationalState: any
   @ViewChild('ndgFPg') elPagination: any
   showView = 'grid';
-  map: Atlas.Map;
+  // map: Atlas.Map;
+  map:any;
+  // component: { source: any[]; }[];
   mapKey: string;
   mapCenter: any;
-  drawingManager: AtlasDrawingTools.drawing.DrawingManager;
+  // drawingManager: AtlasDrawingTools.drawing.DrawingManager;
+  drawingManager:any;
   lng: any = [];
   lat: any = [];
   activeTab: any;
