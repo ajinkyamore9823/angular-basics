@@ -112,7 +112,7 @@
       </div>
       <div class="components-list comp-list-table">
         <div class="download-content">
-          <div class="mr-16">Download as :</div>
+          <div class="mr-16">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.DOWNLOAD_AS' | translate}}</div>
           <div class="btn-container">
           <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
             (click)="onDownloadClick('XLS')">XLS</button>
@@ -168,7 +168,7 @@
               name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.REMAINING_USEFUL_LIFE'|translate}}"
               prop="remainingMiles" [draggable]="false" [resizeable]="false" [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
-                {{value}} Miles/14 days
+                {{value}}
               </ng-template>
             </ngx-datatable-column>
 

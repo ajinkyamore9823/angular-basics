@@ -165,10 +165,16 @@ export class VehicleComponentListComponent implements OnInit {
   }
 
   onDownloadClick(format: string) {
+    const vinId = this.vin;
+    const fileFormat = format;
+    const translatedDescription = this.translateService.instant(
+      'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.DOWNLOAD_CONFIRM_MSG',
+      { vinId, fileFormat }, 
+    );
     const dialogRef = this.dialog.open(DownloadPopupComponent, {
       data: {
         action: 'compList',
-        msg: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.YOU_ARE_ABOUT',
+        msg: translatedDescription,
         vinId: this.vin,
         format: format  
       },
@@ -192,11 +198,11 @@ export class VehicleComponentListComponent implements OnInit {
             let fileformat = this.getExtension(format)
             const downloadLink = document.createElement('a');
             downloadLink.href = URL.createObjectURL(resp);
-            downloadLink.download = `Component-RUL-List-of-VehicleId-${this.selectedVehicleId}.${fileformat}`;
+            downloadLink.download = `${this.vin}.${fileformat}`;
             downloadLink.click();
             this.intercom.showToaster(
               this.translateService.instant('COMMON.SUCCESS'),
-              this.translateService.instant('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DOWNLOADED_SUCCESSFULLY'),
+              this.translateService.instant('ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.DOWNLOAD_SUCCESS_MSG',{ vinId, fileFormat: fileFormat.toLowerCase() }),
               TOASTER_TYPES.SUCCESS
             );
           }

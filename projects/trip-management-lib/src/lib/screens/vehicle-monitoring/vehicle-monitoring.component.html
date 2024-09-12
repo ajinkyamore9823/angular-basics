@@ -21,11 +21,11 @@
             </div>
             <div class="btn-container">
               <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
-                (click)="onDownloadClick()">XLS</button>
+                (click)="onDownloadClick('XLS')">XLS</button>
               <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
-                (click)="onDownloadClick()">CSV</button>
+                (click)="onDownloadClick('CSV')">CSV</button>
               <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
-                (click)="onDownloadClick()">PDF</button>
+                (click)="onDownloadClick('PDF')">PDF</button>
               </div>
             <div class="grouping">
               <button *ngIf="!showFilter" class="btn-class" (click)="toggleFilter()">
