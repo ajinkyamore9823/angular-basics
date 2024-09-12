@@ -44,7 +44,9 @@
                     </div>
                     <div class="col-md-4 td-overview-div-2">
                         <p class="m-0 pt-2"><label for="inputPassword5"
-                                class="form-label content-heading td-margin-b-5">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE' | translate}}</label></p>
+                                class="form-label content-heading td-margin-b-5">{{ displayUnitDistance === 'Miles' 
+                                ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_MILES' | translate) 
+                                : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM' | translate) }}</label></p>
                         <p class="content-desc td-margin-b-5">
                             {{uptoTwoDecimalData(selectedTripDetails['Distance in Km']) || '-' }}</p>
                     </div>
@@ -103,8 +105,9 @@
                     <div class="icon-content">
                         <span class="td-24-white">{{selectedTripDetails['Avg Speed kph'] ||
                             '-'}}</span>
-                        <span class="td-value-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED' | translate}}</span>
-
+                        <span class="td-value-span">{{ displayUnitDistance === 'Miles' 
+                            ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_MPH' | translate) 
+                            : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH' | translate) }}</span>
                     </div>
                     <div class="td-p-r-20">
                         <img src="assets\img\icon\Fleet_Management_location.svg" alt="">
@@ -125,7 +128,9 @@
                         <span class="td-24-white">
                             {{uptoTwoDecimalData(selectedTripDetails['FuelConsumption']) || '-' }}
                         </span>
-                        <span class="td-value-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.LITTER_FUEL' | translate}}</span>
+                        <span class="td-value-span">{{ dispalyUnitVolume === 'Litres' 
+                            ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.LITTER_FUEL' | translate) 
+                            : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.GALLON_FUEL' | translate) }}</span>
 
                     </div>
                     <div class="td-p-r-20">

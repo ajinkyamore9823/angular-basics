@@ -24,6 +24,7 @@ import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/s
 import { TranslateService } from '@ngx-translate/core';
 import { DownloadPopupComponent } from '../../components/download-popup/download-popup.component';
 import { MatSelect } from '@angular/material/select';
+import { log } from 'console';
 
 @Component({
   selector: 'lib-vehicle-monitoring',
@@ -167,6 +168,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   sortOrder = true;
   high = ['ZDMGAHRWXKB000301', 'ZDMGAHRWXKB000309', 'MAT907086JNL00219', '1XKYDP9X6NJ484388'];
   medium = ['ZDMGAHRWXKB000123', 'ZDMGAHRWXKB000310'];
+  displayUnitDistance: string;
 
   @ViewChild('popupTemp') popupTempRef: ElementRef;
   @ViewChild('chart') chart: any;
@@ -771,7 +773,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.dataSource = [];
     let vehicleId = this.selectedVehicle.vehicleId;
     this.trackVehicleControllerService.getTrackingSessionsForVehicleUsingGET(vehicleId, null, null, null, null, null).subscribe(response => {
-
+      this.displayUnitDistance = response.content[0]?.displayUnitDistance || 'km';
+      console.log('unitt',this.displayUnitDistance);
+      
       this.content = response.content.map(x => {
         return {
           'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME': `Trip_${x.trackingSessionId}`,

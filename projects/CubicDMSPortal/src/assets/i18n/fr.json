@@ -1694,7 +1694,8 @@
         "STATUS": "Statut",
         "OVERALL_TRIP_SCORE": "Score global du voyage",
         "STOPS": "Arrêts",
-        "AVG_SPEED": "Vitesse moyenne",
+        "AVG_SPEED_KMPH": "Vitesse moyenne kph",
+        "AVG_SPEED_MPH": "Vitesse moyenne mph",
         "NO_LOCATION_DATA": "Aucune donnée de localisation trouvée pour ce voyage.",
         "SPEED_GRAPH_EVENTS": "Graphique de vitesse et événements",
         "SHOWING": "Affichage",
@@ -1702,6 +1703,7 @@
         "DOWNLOAD": "Télécharger",
         "TRIP_NAME": "Nom du voyage",
         "DISTANCE_IN_KM": "Distance en km",
+        "DISTANCE_IN_MILES": "Distance en milles",
         "DURATION_IN_HRS": "Durée en heures",
         "AVG_SPEED_KPH": "Vitesse moyenne en km/h",
         "START_TIME": "Heure de début",
@@ -1720,7 +1722,8 @@
         "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Gestion du voyage >> Détails du voyage >> Itinéraire",
         "VIEW_DRIVER_SCORE":"Afficher le score du conducteur",
         "MAX_SPEED":"Vitesse maximale",
-        "LITTER_FUEL":"Combustible de litière",
+        "LITTER_FUEL":"Litre de carburant",
+        "GALLON_FUEL": "Carburant en gallons",
         "OVERVIEW":"Aperçu"
       },
       "DATA": {

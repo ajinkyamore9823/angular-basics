@@ -1695,7 +1695,8 @@
         "STATUS": "Status",
         "OVERALL_TRIP_SCORE": "Overall Trip Score",
         "STOPS": "Stops",
-        "AVG_SPEED": "Avg speed",
+        "AVG_SPEED_KMPH": "Avg speed kph",
+        "AVG_SPEED_MPH": "Avg Speed mph",
         "NO_LOCATION_DATA": "No location data found for this trip.",
         "SPEED_GRAPH_EVENTS": "Speed Graph and Events",
         "SHOWING": "Showing",
@@ -1703,6 +1704,7 @@
         "DOWNLOAD": "Download",
         "TRIP_NAME": "Trip Name",
         "DISTANCE_IN_KM": "Distance in Km",
+        "DISTANCE_IN_MILES": "Distance in Miles",
         "DURATION_IN_HRS": "Duration in Hrs",
         "AVG_SPEED_KPH": "Avg Speed kph",
         "START_TIME": "Start Time",
@@ -1721,7 +1723,8 @@
         "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Trip Management >> Trip Details >> Route",
         "VIEW_DRIVER_SCORE":"View Driver Score",
         "MAX_SPEED":"Max Speed",
-        "LITTER_FUEL":"Litter fuel",
+        "LITTER_FUEL":"Litre fuel",
+        "GALLON_FUEL": "Gallon fuel",
         "OVERVIEW":"Overview"
         
       },

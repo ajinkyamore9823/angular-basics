@@ -709,7 +709,10 @@
                   <div class="col-md-4 to-data-div-2">
                     <div class="to-data-div-3">
                       <div class="to-data-div-4">
-                        <span class="to-data-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE'|translate}}</span>
+                        <span class="to-data-span">{{ displayUnitDistance === 'Miles' 
+                          ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_MILES' | translate) 
+                          : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM' | translate) }}
+                       </span>
                         <div class="to-data-value-div">
                           {{uptoTwoDecimalData(selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM']) || '-' }}
                         </div>
@@ -804,7 +807,9 @@
 
                       <div class="label-value-div">
                         <span class="trip-value">{{selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH'] || '-'}}</span>
-                        <span class="trip-label">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED'|translate}}</span>
+                        <span class="trip-label">{{ displayUnitDistance === 'Miles' 
+                          ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_MPH' | translate) 
+                          : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH' | translate) }}</span>
                       </div>
 
                       <div>

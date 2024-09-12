@@ -65,6 +65,9 @@ export class TripDetailsComponent implements OnInit {
   };
   fSpeedArr = [];
   speedArr: any = [];
+  displayUnitDistance: string;
+  dispalyUnitVolume : string;
+
   afterTabSelected(label) {
     this.activeSlide = label;
 
@@ -536,6 +539,8 @@ export class TripDetailsComponent implements OnInit {
     console.log("evenvehicleId", vehicleId)
     this.trackVehicleControllerService.getTrackingSessionsForVehicleUsingGET(vehicleId, null, null, null, null, null).subscribe(response => {
       console.log('trip sessions', response);
+      this.displayUnitDistance = response.content[0]?.displayUnitDistance || 'km';
+      this.dispalyUnitVolume = response.content[0]?.dispalyUnitVolume || 'Litres';
       this.content = response.content.map(x => {
         return {
           'Distance in Km': this.uptoTwoDecimalData(x.distance),
