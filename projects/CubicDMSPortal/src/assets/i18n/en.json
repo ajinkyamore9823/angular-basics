@@ -1703,6 +1703,7 @@
         "DOWNLOAD": "Download",
         "TRIP_NAME": "Trip Name",
         "DISTANCE_IN_KM": "Distance in Km",
+        "DISTANCE_IN_MILES": "Distance in Miles",
         "DURATION_IN_HRS": "Duration in Hrs",
         "AVG_SPEED_KPH": "Avg Speed kph",
         "START_TIME": "Start Time",

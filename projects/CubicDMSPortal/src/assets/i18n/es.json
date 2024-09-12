@@ -1823,6 +1823,7 @@
         "DOWNLOAD": "Descargar",
         "TRIP_NAME": "Nombre del viaje",
         "DISTANCE_IN_KM": "Distancia en kilómetros",
+        "DISTANCE_IN_MILES": "Distancia en millas",
         "DURATION_IN_HRS": "Duración en horas",
         "AVG_SPEED_KPH": "Velocidad promedio kph",
         "START_TIME": "Hora de inicio",

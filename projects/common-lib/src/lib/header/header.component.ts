@@ -3,6 +3,7 @@ import { IntercomService } from '../services/intercom.service';
 import { LocalStorageService } from '../services/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
+import { UnitPreferencesResourceService } from 'api-lib';
 
 @Component({
   selector: 'app-header',
@@ -20,12 +21,13 @@ export class HeaderComponent implements OnInit {
   ];
 
   selectedLanguage = this.languages[0]; // Default to English
-
+  apiResponse: any = [];
   constructor(
     private localStorageService: LocalStorageService,
     private intercom: IntercomService,
     private translate: TranslateService,
-    private route:Router
+    private route:Router,
+    private unitPreferencesResourceService: UnitPreferencesResourceService
   ) {
     this.translate.setDefaultLang('en');
     
@@ -51,6 +53,35 @@ export class HeaderComponent implements OnInit {
       this.translate.use('en');
     }
 
+
+    // when user come to home page after login then we are setting user prefer units in local storage
+    let userId = this.intercom.getPersist('userData').id;
+    this.unitPreferencesResourceService.getAllSystemUnitPreferencesUsingGET(userId).subscribe(res => {
+      this.apiResponse = res;
+      let distanceArr = this.apiResponse.systemUnitConfig?.filter(ele => ele.unitType === 'DISTANCE');
+      let volumeArr = this.apiResponse.systemUnitConfig?.filter(ele => ele.unitType === 'VOLUME');
+      let temperatureArr = this.apiResponse.systemUnitConfig?.filter(ele => ele.unitType === 'TEMPERATURE');
+
+      let originalUserUnitPref = { distance: '', volume: '', temperature: '' };
+      if (this.apiResponse.userPrefs?.length) {
+        originalUserUnitPref = {
+          distance: this.apiResponse.userPrefs?.find(ele => ele.unitType === "DISTANCE")?.unit || distanceArr?.find(ele => ele.isSystemDefault === true).unit,
+          volume: this.apiResponse.userPrefs?.find(ele => ele.unitType === "VOLUME")?.unit || volumeArr?.find(ele => ele.isSystemDefault === true).unit,
+          temperature: this.apiResponse.userPrefs?.find(ele => ele.unitType === "TEMPERATURE")?.unit || temperatureArr?.find(ele => ele.isSystemDefault === true).unit,
+        };
+      } else {
+        originalUserUnitPref = {
+          distance: distanceArr?.find(ele => ele.isSystemDefault === true).unit,
+          volume: volumeArr?.find(ele => ele.isSystemDefault === true).unit,
+          temperature: temperatureArr?.find(ele => ele.isSystemDefault === true).unit,
+        };
+
+      }
+      // store data into local storage for future use on different pages
+      this.intercom.setPersist('unit_distance', originalUserUnitPref.distance);
+      this.intercom.setPersist('unit_volume', originalUserUnitPref.volume);
+      this.intercom.setPersist('unit_temperature', originalUserUnitPref.temperature);
+    });
   }
   changeLanguage(language) {
     this.selectedLanguage = language;
