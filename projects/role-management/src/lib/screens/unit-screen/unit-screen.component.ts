@@ -111,6 +111,11 @@ export class UnitScreenComponent implements OnInit {
       };
       this.unitForm.setValue(this.originalUserUnitPref);
     }
+
+    // store data into local storage for future use on different pages
+    this.intercomService.setPersist('unit_distance', this.originalUserUnitPref.distance);
+    this.intercomService.setPersist('unit_volume', this.originalUserUnitPref.volume);
+    this.intercomService.setPersist('unit_temperature', this.originalUserUnitPref.temperature);
   }
 
   //this method checks form values with user preferences from APIs value.
