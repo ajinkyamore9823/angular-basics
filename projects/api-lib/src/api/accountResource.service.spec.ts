@@ -32,11 +32,6 @@ describe("AccountResourceService", () => {
     });
   });
 
-  // it('should handle canConsumeForm method call',()=>{
-  //   service.canConsumeForm(['multipart/form-data']);
-  //   service.canConsumeForm([]);
-  // });
-
   it('should handle canConsumeForm method call', () => {
     service['canConsumeForm'](['multipart/form-data']);
     service['canConsumeForm']([]);
