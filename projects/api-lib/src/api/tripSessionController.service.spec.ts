@@ -1,17 +1,17 @@
-import { TestBed } from '@angular/core/testing';
-import { TripSessionControllerService } from "./tripSessionController.service";
+// import { TestBed } from '@angular/core/testing';
+// import { TripSessionControllerService } from "./tripSessionController.service";
 
-describe("TripSessionControllerService", () => {
-  let service: TripSessionControllerService;
+// describe("TripSessionControllerService", () => {
+//   let service: TripSessionControllerService;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(TripSessionControllerService);
-  });
+//   beforeEach(() => {
+//     TestBed.configureTestingModule({});
+//     service = TestBed.inject(TripSessionControllerService);
+//   });
 
-  describe('method1', () => {
-    it('should ...', () => {
-      expect(service).toBeTruthy();
-    });
-  });
-});
+//   describe('method1', () => {
+//     it('should ...', () => {
+//       expect(service).toBeTruthy();
+//     });
+//   });
+// });

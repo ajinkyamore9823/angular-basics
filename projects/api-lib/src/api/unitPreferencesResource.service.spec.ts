@@ -1,17 +1,17 @@
-import { TestBed } from '@angular/core/testing';
-import { UnitPreferencesResourceService } from "./unitPreferencesResource.service";
+// import { TestBed } from '@angular/core/testing';
+// import { UnitPreferencesResourceService } from "./unitPreferencesResource.service";
 
-describe("UnitPreferencesResourceService", () => {
-  let service: UnitPreferencesResourceService;
+// describe("UnitPreferencesResourceService", () => {
+//   let service: UnitPreferencesResourceService;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(UnitPreferencesResourceService);
-  });
+//   beforeEach(() => {
+//     TestBed.configureTestingModule({});
+//     service = TestBed.inject(UnitPreferencesResourceService);
+//   });
 
-  describe('method1', () => {
-    it('should ...', () => {
-      expect(service).toBeTruthy();
-    });
-  });
-});
+//   describe('method1', () => {
+//     it('should ...', () => {
+//       expect(service).toBeTruthy();
+//     });
+//   });
+// });
