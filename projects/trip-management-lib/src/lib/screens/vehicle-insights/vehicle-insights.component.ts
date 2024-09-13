@@ -82,7 +82,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
 
     this.batteryRangeControllerService.getDetailsOfTemperatureUsingGET(this.vehicleId)
       .subscribe((response) => {
-        this.chartDataTemperature = response;
+        this.chartDataTemperature = response['temperatureDetailsList'];
         this.createChartForTemperature()
       }
       );
