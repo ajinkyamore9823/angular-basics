@@ -75,4 +75,59 @@ describe('EpsPredictionGraphsComponent', () => {
       expect(component.silhouetteScores).toEqual([]);
     });
   });
+
+   it('should call createProbabilityChart if dataForChart is not empty', () => {
+    // Arrange
+    component.dataForChart = [{}]; // Mock some data
+    spyOn(component, 'createProbabilityChart');
+
+    // Act
+    component.onResized(new Event('resize'));
+
+    // Assert
+    expect(component.createProbabilityChart).toHaveBeenCalled();
+  });
+
+  it('should call createClusterModelChart if seriesData is defined', () => {
+    // Arrange
+    component.seriesData = {}; // Mock some data
+    spyOn(component, 'createClusterModelChart');
+
+    // Act
+    component.onResized(new Event('resize'));
+
+    // Assert
+    expect(component.createClusterModelChart).toHaveBeenCalled();
+  });
+
+  it('should call createHeatMapChart if silhouetteScores is defined', () => {
+    // Arrange
+    component.silhouetteScores = {}; // Mock some data
+    spyOn(component, 'createHeatMapChart');
+
+    // Act
+    component.onResized(new Event('resize'));
+
+    // Assert
+    expect(component.createHeatMapChart).toHaveBeenCalled();
+  });
+
+  it('should not call any chart creation methods if all data properties are empty or undefined', () => {
+    // Arrange
+    component.dataForChart = [];
+    component.seriesData = undefined;
+    component.silhouetteScores = undefined;
+
+    const spyProbabilityChart = spyOn(component, 'createProbabilityChart');
+    const spyClusterModelChart = spyOn(component, 'createClusterModelChart');
+    const spyHeatMapChart = spyOn(component, 'createHeatMapChart');
+
+    // Act
+    component.onResized(new Event('resize'));
+
+    // Assert
+    expect(spyProbabilityChart).not.toHaveBeenCalled();
+    expect(spyClusterModelChart).not.toHaveBeenCalled();
+    expect(spyHeatMapChart).not.toHaveBeenCalled();
+  });
 });
