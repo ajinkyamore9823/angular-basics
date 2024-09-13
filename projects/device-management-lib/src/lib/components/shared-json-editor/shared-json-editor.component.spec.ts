@@ -1,11 +1,11 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { SharedJsonEditorComponent, FileFlatNode, FileNode } from "./shared-json-editor.component";
+import { SharedJsonEditorComponent, FileFlatNode, FileNode, FileDatabase } from "./shared-json-editor.component";
 import { RouterTestingModule } from "@angular/router/testing";
 import { BrowserModule } from "@angular/platform-browser";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { MatDialog, MatDialogRef } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
-import { of } from "rxjs";
+import { BehaviorSubject, of, ReplaySubject } from "rxjs";
 import { RemoveConfirmPopupComponent } from "./remove-confirm-popup/remove-confirm-popup.component";
 import { TranslateModule } from '@ngx-translate/core';
 import { AddPopupComponent } from "./add-popup/add-popup.component";
@@ -17,6 +17,9 @@ describe("SharedJsonEditorComponent", () => {
   let dialogRefSpy: jasmine.SpyObj<MatDialogRef<any>>;
   let mockDatabaseService: jasmine.SpyObj<any>;
   let mockTreeControl: jasmine.SpyObj<any>;
+  let fileNode: any;
+  let parent: any;
+  let service:FileDatabase;
 
   
 
@@ -39,6 +42,7 @@ describe("SharedJsonEditorComponent", () => {
         { provide: MatDialog, useValue: dialogSpy },
         { provide: MatSnackBar, useValue: {} },
         { provide: MatDialogRef, useValue: dialogRefSpy },
+        FileDatabase
       ],
     }).compileComponents();
   });
@@ -46,12 +50,73 @@ describe("SharedJsonEditorComponent", () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(SharedJsonEditorComponent);
     component = fixture.componentInstance;
+    service = TestBed.inject(FileDatabase);
     fixture.detectChanges();
+    fileNode = {
+      Name: 'Test Node',
+      Description: 'Test Description',
+      isObject: false,
+      dataType: 'Test Data Type'
+    };
+    parent = {
+      filename: 'Parent Node',
+      children: null,
+      isObject: true,
+      dataType: null
+    };
+    service.dataChange = new BehaviorSubject<FileNode[]>([]);
   });
 
   it("should create the component", () => {
     expect(component).toBeTruthy();
   });
+
+  describe('method1', () => {
+    it('should ...', () => {
+      expect(service).toBeTruthy();
+    });
+  });
+
+  describe('FileDatabase Service',()=>{
+
+    // it('should insert item into parent node when isTop is false', () => {
+    //   service.insertItem(fileNode, parent);
+    //   expect(parent.children).toBeDefined();
+    //   expect(parent.children.length).toBe(1);
+    //   expect(parent.children[0].filename).toBe(fileNode.Name);
+    //   expect(parent.children[0].type).toBe(fileNode.Description);
+    //   expect(parent.children[0].isObject).toBe(fileNode.isObject);
+    //   expect(parent.children[0].dataType).toBe(fileNode.dataType);
+    // });
+    // it('should initialize children array when it is null', () => {
+    //   parent.children = null;
+    //   service.insertItem(fileNode, parent);
+    //   expect(parent.children).toBeDefined();
+    //   expect(parent.children.length).toBe(1);
+    // });
+  
+    // it('should call dataChange.next with updated data when isTop is false', () => {
+    //   // spyOn(service, 'dataChange').and.callThrough();
+    //   service.insertItem(fileNode, parent);
+    //   expect(service.dataChange.next).toHaveBeenCalledTimes(1);
+    // });
+  
+    // it('should insert item into data when isTop is true', () => {
+    //   fileNode.isTop = true;
+    //   service.insertItem(fileNode, parent);
+    //   expect(service.data.length).toBe(1);
+    //   expect(service.data[0].filename).toBe(parent.filename);
+    //   expect(service.data[0].children[0].filename).toBe(fileNode.Name);
+    // });
+  
+    // it('should call dataChange.next with updated data when isTop is true', () => {
+    //   // spyOn(service, 'dataChange').and.callThrough();
+    //   fileNode.isTop = true;
+    //   // service.data = [];
+    //   service.insertItem(fileNode, parent);
+    //   expect(service.dataChange.next).toHaveBeenCalledTimes(1);
+    // });
+  })
 
   it('should return "solid green !important" for any input', () => {
     const a = "some value";
