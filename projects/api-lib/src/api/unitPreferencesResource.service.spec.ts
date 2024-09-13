@@ -1,17 +1,104 @@
 import { TestBed } from '@angular/core/testing';
-import { UnitPreferencesResourceService } from "./unitPreferencesResource.service";
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { UnitPreferencesResourceService } from './unitPreferencesResource.service';
+import { UnitsPreferancesRespDTO } from '../model/unitsPreferancesRespDTO';
+import { UserUnitPreferencesRespDTO } from '../model/userUnitPreferencesRespDTO';
+import { UnitsPreferanceResquestDTO } from '../model/unitsPreferanceResquestDTO';
+import { APIResponseDTO } from '../model/aPIResponseDTO';
 
-describe("UnitPreferencesResourceService", () => {
+describe('UnitPreferencesResourceService', () => {
   let service: UnitPreferencesResourceService;
+  let httpMock: HttpTestingController;
+  let basePath: string;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
+      providers: [UnitPreferencesResourceService]
+    });
     service = TestBed.inject(UnitPreferencesResourceService);
+    httpMock = TestBed.inject(HttpTestingController);
+    basePath = (service as any).basePath;
   });
 
-  describe('method1', () => {
-    it('should ...', () => {
-      expect(service).toBeTruthy();
+  afterEach(() => {
+    httpMock.verify();
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+
+  describe('getAllDefaultUnitPreferencesUsingGET', () => {
+    it('should get all default unit preferences', () => {
+      const mockResponse: UnitsPreferancesRespDTO = {
+        systemUnitConfig: []
+      };
+
+      service.getAllDefaultUnitPreferencesUsingGET().subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(`${basePath}/api/v1/profile/system/units/config`);
+      expect(req.request.method).toBe('GET');
+      req.flush(mockResponse);
+    });
+  });
+
+  describe('getAllSystemUnitPreferencesUsingGET', () => {
+    it('should get all system unit preferences for a user', () => {
+      const userId = 1;
+      const mockResponse: UserUnitPreferencesRespDTO = {
+        userId,
+        systemUnitConfig: [],
+        userPrefs: []  
+      };
+
+      service.getAllSystemUnitPreferencesUsingGET(userId).subscribe(response => {
+        expect(response).toEqual(mockResponse);  
+      });
+
+      const req = httpMock.expectOne(`${basePath}/api/v1/profile/user/units/preferences?userId=${userId}`);
+      expect(req.request.method).toBe('GET');
+      req.flush(mockResponse);
+    });
+  });
+
+  describe('saveUserUnitPreferencesUsingPOST', () => {
+    it('should save user unit preferences', () => {
+      const unitsPreferanceResquestDTO: UnitsPreferanceResquestDTO = {
+        userId: 1,
+        userPrefs: []
+      };
+      const mockResponse: APIResponseDTO = {
+        message: 'Preferences saved successfully'  
+      };
+
+      service.saveUserUnitPreferencesUsingPOST(unitsPreferanceResquestDTO).subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(`${basePath}/api/v1/profile/unit/preferances`);
+      expect(req.request.method).toBe('POST');
+      expect(req.request.body).toEqual(unitsPreferanceResquestDTO);
+      req.flush(mockResponse);  
+    });
+  });
+
+  describe('deleteUserPreferencesUsingDELETE', () => {
+    it('should delete user preferences', () => {
+      const userId = 1;
+      const mockResponse: APIResponseDTO = {
+        message: 'Preferences deleted successfully'
+      };
+
+      service.deleteUserPreferencesUsingDELETE(userId).subscribe(response => {
+        expect(response).toEqual(mockResponse);  
+      });
+
+      const req = httpMock.expectOne(`${basePath}/api/v1/profile/unit/preferences/${userId}`);  
+      expect(req.request.method).toBe('DELETE');
+      req.flush(mockResponse);
     });
   });
 });

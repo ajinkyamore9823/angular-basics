@@ -1,17 +1,99 @@
 import { TestBed } from '@angular/core/testing';
-import { ResetFaultResourceService } from "./resetFaultResource.service";
+import { HttpClient, HttpResponse } from '@angular/common/http';
+import { of } from 'rxjs';
+import { ResetFaultResourceService } from './resetFaultResource.service';
+import { ResetActionDto, ResetResponseDto } from '../model/models';
 
-describe("ResetFaultResourceService", () => {
+describe('ResetFaultResourceService', () => {
   let service: ResetFaultResourceService;
+  let httpClientSpy: jasmine.SpyObj<HttpClient>;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    httpClientSpy = jasmine.createSpyObj('HttpClient', ['get', 'put']);
+
+    TestBed.configureTestingModule({
+      providers: [
+        ResetFaultResourceService,
+        { provide: HttpClient, useValue: httpClientSpy }
+      ]
+    });
+
     service = TestBed.inject(ResetFaultResourceService);
   });
 
-  describe('method1', () => {
-    it('should ...', () => {
-      expect(service).toBeTruthy();
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+
+  describe('getTblActionUsingGET', () => {
+    it('should return reset response', (done) => {
+      const mockId = 1;
+      const mockResponse: ResetResponseDto = {
+        actionId: 1,
+        message: 'Success',
+        status: 'COMPLETED'
+      };
+
+      httpClientSpy.get.and.returnValue(of(mockResponse));
+
+      service.getTblActionUsingGET(mockId).subscribe(
+        response => {
+          expect(response).toEqual(mockResponse);
+          done();
+        },
+        done.fail
+      );
+
+      expect(httpClientSpy.get.calls.count()).toBe(1);
+    });
+  });
+
+  describe('resetFaultsByLevelUsingPUT', () => {
+    it('should reset faults by level', (done) => {
+      const mockList = [1, 2, 3];
+      const mockResetLevel = 'ASSET';
+      const mockResponse: ResetResponseDto = {
+        actionId: 1,
+        message: 'Faults reset successfully',
+        status: 'COMPLETED'
+      };
+
+      httpClientSpy.put.and.returnValue(of(mockResponse));
+
+      service.resetFaultsByLevelUsingPUT(mockList, mockResetLevel).subscribe(
+        response => {
+          expect(response).toEqual(mockResponse);
+          done();
+        },
+        done.fail
+      );
+
+      expect(httpClientSpy.put.calls.count()).toBe(1);
+    });
+  });
+
+  describe('resetFaultsUsingPUT', () => {
+    it('should reset faults', (done) => {
+      const mockResetActionDto: ResetActionDto[] = [
+        { asset: 'Asset1', faultCodeList: ['FC001', 'FC002', 'FC003'] }
+      ];
+      const mockResponse: ResetResponseDto = {
+        actionId: 1,
+        message: 'Faults reset successfully',
+        status: 'COMPLETED'
+      };
+
+      httpClientSpy.put.and.returnValue(of(mockResponse));
+
+      service.resetFaultsUsingPUT(mockResetActionDto).subscribe(
+        response => {
+          expect(response).toEqual(mockResponse);
+          done();
+        },
+        done.fail
+      );
+
+      expect(httpClientSpy.put.calls.count()).toBe(1);
     });
   });
 });

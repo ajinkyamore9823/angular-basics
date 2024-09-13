@@ -1,17 +1,49 @@
-import { TestBed } from '@angular/core/testing';
-import { TripSessionControllerService } from "./tripSessionController.service";
+import { TestBed } from '@angular/core/testing';  
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { TripSessionControllerService } from './tripSessionController.service';
+import { TrackingSessionDTO } from '../model/trackingSessionDTO';
 
-describe("TripSessionControllerService", () => {
+describe('TripSessionControllerService', () => {
   let service: TripSessionControllerService;
+  let httpMock: HttpTestingController;
+  let basePath: string;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
+      providers: [TripSessionControllerService]  
+    });
     service = TestBed.inject(TripSessionControllerService);
+    httpMock = TestBed.inject(HttpTestingController);
+    basePath = (service as any).basePath;
   });
 
-  describe('method1', () => {
-    it('should ...', () => {
-      expect(service).toBeTruthy();
-    });
+  afterEach(() => {
+    httpMock.verify();  
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+
+  describe('getAllTrackingSessionsUsingGET', () => {
+    it('should get all tracking sessions', () => {
+      const mockResponse: TrackingSessionDTO[] = [
+        {
+          tripId: 1,
+          tripName: 'Trip 1',
+          vin: 'ABC123',
+          status: TrackingSessionDTO.StatusEnum.ACTIVE
+        } 
+      ];
+
+      service.getAllTrackingSessionsUsingGET().subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(`${basePath}/api/v1/trip/sessions/view/all`);
+      expect(req.request.method).toBe('GET');
+      req.flush(mockResponse);
+    }); 
   });
 });

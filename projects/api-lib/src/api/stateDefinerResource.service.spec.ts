@@ -1,17 +1,92 @@
 import { TestBed } from '@angular/core/testing';
-import { StateDefinerResourceService } from "./stateDefinerResource.service";
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { StateDefinerDTO } from '../model/stateDefinerDTO';
+import { TblStateDefiner } from '../model/tblStateDefiner';
+import { StateDefinerResourceService } from './stateDefinerResource.service';
 
-describe("StateDefinerResourceService", () => {
+describe('StateDefinerResourceService', () => {
   let service: StateDefinerResourceService;
+  let httpMock: HttpTestingController;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
+      providers: [StateDefinerResourceService]
+    });
     service = TestBed.inject(StateDefinerResourceService);
+    httpMock = TestBed.inject(HttpTestingController);
   });
 
-  describe('method1', () => {
-    it('should ...', () => {
-      expect(service).toBeTruthy();
+  afterEach(() => {
+    httpMock.verify();
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+
+  it('should create a state definer', () => {
+    const mockStateDefiner: StateDefinerDTO = {
+      isActive: true,
+      stateDefinerDesc: 'Test Description',
+      stateDefinerName: 'Test Name'
+    };
+
+    service.createStateUsingPOST(mockStateDefiner).subscribe(response => {
+      expect(response).toEqual(mockStateDefiner);
     });
+
+    const req = httpMock.expectOne('https://localhost:8085/api/v1/vehicle/state/');
+    expect(req.request.method).toBe('POST');
+    req.flush(mockStateDefiner);
+  });
+
+  it('should get all state definers', () => {
+    const mockStateDefiners: TblStateDefiner[] = [
+      { active: true, stateDefinerDesc: 'Test 1', stateDefinerName: 'Name 1', stateDefinerId: 1 },
+      { active: false, stateDefinerDesc: 'Test 2', stateDefinerName: 'Name 2', stateDefinerId: 2 }
+    ];
+
+    service.getAllStatesUsingGET().subscribe(response => {
+      expect(response).toEqual(mockStateDefiners);
+    });
+
+    const req = httpMock.expectOne('https://localhost:8085/api/v1/vehicle/state/');
+    expect(req.request.method).toBe('GET');
+    req.flush(mockStateDefiners);
+  });
+
+  it('should get a state definer by id', () => {
+    const mockStateDefiner: TblStateDefiner = {
+      active: true,
+      stateDefinerDesc: 'Test Description',
+      stateDefinerName: 'Test Name',
+      stateDefinerId: 1
+    };
+
+    service.getActiveStateByIdUsingGET(1).subscribe(response => {
+      expect(response).toEqual(mockStateDefiner);
+    });
+
+    const req = httpMock.expectOne('https://localhost:8085/api/v1/vehicle/state/1');
+    expect(req.request.method).toBe('GET');
+    req.flush(mockStateDefiner);
+  });
+
+  it('should update a state definer', () => {
+    const mockStateDefiner: StateDefinerDTO = {
+      isActive: true,
+      stateDefinerDesc: 'Updated Description',
+      stateDefinerName: 'Updated Name',
+      stateDefinerId: 1
+    };
+
+    service.updateStateDefinerUsingPUT(mockStateDefiner).subscribe(response => {
+      expect(response).toEqual(mockStateDefiner);
+    });
+
+    const req = httpMock.expectOne('https://localhost:8085/api/v1/vehicle/state/');
+    expect(req.request.method).toBe('PUT');
+    req.flush(mockStateDefiner);
   });
 });

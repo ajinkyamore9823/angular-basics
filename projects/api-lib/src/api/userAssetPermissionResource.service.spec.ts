@@ -1,17 +1,52 @@
 import { TestBed } from '@angular/core/testing';
-import { UserAssetPermissionResourceService } from "./userAssetPermissionResource.service";
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { UserAssetPermissionResourceService } from './userAssetPermissionResource.service';
+import { TblUserResourcePermissionMapping } from '../model/tblUserResourcePermissionMapping';
 
-describe("UserAssetPermissionResourceService", () => {
+describe('UserAssetPermissionResourceService', () => {
   let service: UserAssetPermissionResourceService;
+  let httpMock: HttpTestingController;
+  let basePath: string;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
+      providers: [UserAssetPermissionResourceService]
+    });
     service = TestBed.inject(UserAssetPermissionResourceService);
+    httpMock = TestBed.inject(HttpTestingController);
+    basePath = (service as any).basePath;
   });
 
-  describe('method1', () => {
-    it('should ...', () => {
-      expect(service).toBeTruthy();
+  afterEach(() => {
+    httpMock.verify();
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+
+  describe('getAllPermissionsForLoggedUserUsingGET', () => {
+    it('should get all permissions for logged in user', () => {
+      const mockResponse: TblUserResourcePermissionMapping[] = [
+        {
+          userResourcePermissionId: 1,
+          resourceId: 1,
+          resourceType: {} as any,
+          tblUser: {} as any,
+          readPermission: true,
+          writePermission: true,
+          managePermission: true
+        }
+      ];
+
+      service.getAllPermissionsForLoggedUserUsingGET().subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(`${basePath}/api/v1/profile/getAllPermissionsForLoggedUser/`);
+      expect(req.request.method).toBe('GET');
+      req.flush(mockResponse);
     });
   });
 });
