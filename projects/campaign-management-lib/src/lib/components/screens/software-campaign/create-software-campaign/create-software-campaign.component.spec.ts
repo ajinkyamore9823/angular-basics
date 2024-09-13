@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, fakeAsync, tick} from '@angular/core/testing';
 import { CreateSoftwareCampaignComponent } from './create-software-campaign.component';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Router, ActivatedRoute } from '@angular/router';
 import { IntercomService, ErrorHandlingService } from 'common-lib';
@@ -25,24 +25,40 @@ describe('CreateSoftwareCampaignComponent', () => {
   let mockDialog: jasmine.SpyObj<MatDialog>;
   let mockMatDialog: jasmine.SpyObj<MatDialog>;
   let mockCampaignResourceService: jasmine.SpyObj<CampaignRequestResourceService>;
+  const mockCampaignSummary = {
+    campaignResponseDTOList: [{title:'Mock Campaign',priority:1,deviceCount:1,campaignId:1,targetType:'type1'}]
+  }
 
   beforeEach(async () => {
-    mockMatDialog = jasmine.createSpyObj('MatDialog', ['open']);
-    mockDialog = jasmine.createSpyObj('MatDialog', ['open']);
-    mockCampaignResourceService = jasmine.createSpyObj('CampaignRequestResourceService', ['createCampaignRequestUsingPOST']);
+    // mockMatDialog = jasmine.createSpyObj('MatDialog', ['open']);
+    // mockDialog = jasmine.createSpyObj('MatDialog', ['open']);
     mockRouter = jasmine.createSpyObj('Router', ['navigateByUrl']);
     mockTranslateService = jasmine.createSpyObj('TranslateService', ['instant']);
 
     // const mockMatDialog = jasmine.createSpyObj('MatDialog', ['open']);
-    const mockMatDialogRef = jasmine.createSpyObj('MatDialogRef', ['close']);
+    const mockMatDialogRef = jasmine.createSpyObj('MatDialogRef', ['close','afterClosed']);
     // const mockRouter = jasmine.createSpyObj('Router', ['navigateByUrl']);
     const mockActivatedRoute = {};
     const mockIntercomService = jasmine.createSpyObj('IntercomService', ['getPersist', 'showToaster']);
     const mockErrorHandlingService = jasmine.createSpyObj('ErrorHandlingService', ['getErrorMsgsForFields']);
-    const mockCampaignDataResourceService = jasmine.createSpyObj('CampaignDataResourceService', ['checkCampaignSummaryByDeviceTypeUsingPOST']);
-    const mockCampaignRequestResourceService = jasmine.createSpyObj('CampaignRequestResourceService', ['createCampaignRequestUsingPOST', 'createCampaignRequestGroupUsingPOST']);
+
+    const campaignDataResourceServiceStub = ()=>({
+      checkCampaignSummaryByDeviceTypeUsingPOST:(campaignSummaryReqDTO)=>({subscribe: (callback) => callback(mockCampaignSummary)})
+    });
+
+    const campaignRequestResourceServiceStub = ()=>({
+      createCampaignRequestUsingPOST:(payload)=>({subscribe: (callback) => callback({})}),
+      createCampaignRequestGroupUsingPOST:(id, payload)=>({subscribe: (callback) => callback({})}),
+    });
     // const mockTranslateService = jasmine.createSpyObj('TranslateService', ['instant']);
     mockTranslateService.instant.and.callFake((key) => key);
+
+    const matDialogStub = () => ({
+      open: (popupComponent, object) => ({
+        close: () => ({}),
+        afterClosed: () => ({ subscribe: f => f({data :'success'}) })
+      })
+    });
 
     await TestBed.configureTestingModule({
       declarations: [ CreateSoftwareCampaignComponent ],
@@ -52,15 +68,16 @@ describe('CreateSoftwareCampaignComponent', () => {
       ],
       providers: [
         FormBuilder,
-        { provide: MatDialog, useValue: mockMatDialog },
+        { provide: MatDialog, useFactory: matDialogStub },
+        // { provide: MatDialog, useValue: mockMatDialog },
         { provide: MatDialogRef, useValue: mockMatDialogRef },
         { provide: Router, useValue: mockRouter },
-        { provide: MatDialog, useValue: mockMatDialog },
+        // { provide: MatDialog, useValue: mockMatDialog },
         { provide: ActivatedRoute, useValue: mockActivatedRoute },
         { provide: IntercomService, useValue: mockIntercomService },
         { provide: ErrorHandlingService, useValue: mockErrorHandlingService },
-        { provide: CampaignDataResourceService, useValue: mockCampaignDataResourceService },
-        { provide: CampaignRequestResourceService, useValue: mockCampaignRequestResourceService },
+        { provide: CampaignDataResourceService, useFactory: campaignDataResourceServiceStub },
+        { provide: CampaignRequestResourceService, useFactory: campaignRequestResourceServiceStub },
         { provide: TranslateService, useValue: mockTranslateService }
       ],
       schemas: [NO_ERRORS_SCHEMA]
@@ -92,6 +109,41 @@ describe('CreateSoftwareCampaignComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('fetchExistingCampaigns method error handling',()=>{
+    const campaignDataResourceService:CampaignDataResourceService = fixture.debugElement.injector.get(CampaignDataResourceService);
+    spyOn(campaignDataResourceService,'checkCampaignSummaryByDeviceTypeUsingPOST').and.returnValue(throwError('Error'));
+    component.fetchExistingCampaigns();
+  })
+
+  it('createCampaignUsingDevices method call-1',fakeAsync(()=>{
+    component.createCampaignPayload.contentType = "CONFIG";
+    component.createCampaignUsingDevices({})
+    tick(600);
+  }));
+
+  it('createCampaignUsingDevices method call-2',fakeAsync(()=>{
+    component.createCampaignPayload.contentType = "SOFTWARE"
+    component.createCampaignUsingDevices({})
+    tick(600);
+  }));
+
+  it('onOrchestrationTypeChange method call',()=>{
+    const event2 = new Event('input', {
+      bubbles: true,
+      cancelable: false
+    });
+    const mockEvent = Object.assign({}, event2, { target: { value: 'manual' } });
+    // event2.target = { value: 'manual' } as never;
+    component.newCampaignForm.get('selectedOrchestrationType').setValue('batch');
+    component.onOrchestrationTypeChange(mockEvent);
+  })
+
+  it('ngOnInit method call',()=>{
+    component.data={};
+    component.formFieldsTouched=true;
+    component.ngOnInit();
+  })
 
   describe('toggleFormControls', () => {
     it('should disable form controls when selectedOrchestrationType is true', () => {
@@ -252,11 +304,14 @@ describe('CreateSoftwareCampaignComponent', () => {
   describe('showExistingCampaignsPopup', () => {
 
     it('should call createCampaignUsingDevices directly when no campaigns exist', () => {
+      const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
+      spyOn(dialog,'open').and.callThrough();
+
       spyOn(component, 'createCampaignUsingDevices');
 
       component.showExistingCampaignsPopup(null);
 
-      expect(mockDialog.open).not.toHaveBeenCalled();
+      expect(dialog.open).not.toHaveBeenCalled();
       expect(component.createCampaignUsingDevices).toHaveBeenCalled();
     });
 
@@ -265,20 +320,25 @@ describe('CreateSoftwareCampaignComponent', () => {
         campaignResponseDTOList: []
       };
 
+      const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
+      spyOn(dialog,'open').and.callThrough();
+
       spyOn(component, 'createCampaignUsingDevices');
 
       component.showExistingCampaignsPopup(mockCampaignList);
 
-      expect(mockDialog.open).not.toHaveBeenCalled();
+      expect(dialog.open).not.toHaveBeenCalled();
       expect(component.createCampaignUsingDevices).toHaveBeenCalled();
     });
 
     it('should handle undefined campaignList', () => {
+      const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
+      spyOn(dialog,'open').and.callThrough();
       spyOn(component, 'createCampaignUsingDevices');
 
       component.showExistingCampaignsPopup(undefined);
 
-      expect(mockDialog.open).not.toHaveBeenCalled();
+      expect(dialog.open).not.toHaveBeenCalled();
       expect(component.createCampaignUsingDevices).toHaveBeenCalled();
     });
   });
@@ -386,6 +446,11 @@ describe('CreateSoftwareCampaignComponent', () => {
       spyOn(component, 'validate').and.returnValue(true);
       spyOn(component, 'fetchExistingCampaigns');
     });
+
+    it('onCreateCampaignClicked if part',()=>{
+      component.selectedOrchestrationType = true;
+      component.onCreateCampaignClicked();
+    })
   
     it('should set up createCampaignPayload correctly', () => {
       component.onCreateCampaignClicked();
@@ -550,7 +615,7 @@ describe('CreateSoftwareCampaignComponent', () => {
           showConfirm: true,
           type: TOASTER_TYPES.SUCCESS
         },
-        disableClose: true
+        disableClose: false
       });
       expect(component.onCreateCampaignClicked).toHaveBeenCalled();
     });

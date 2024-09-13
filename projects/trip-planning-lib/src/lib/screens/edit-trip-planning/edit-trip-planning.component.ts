@@ -206,7 +206,7 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
         showConfirm: true,
         type:TOASTER_TYPES.CONFIRMATION
       },
-      disableClose: true
+      disableClose: false
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
@@ -242,7 +242,7 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
   
     const confirmationPopup = this.dialog.open(ChangeDriverConfirmationComponent, {
       data: {},
-      disableClose: true
+      disableClose: false
     });
   
     confirmationPopup.afterClosed().subscribe((result) => {
@@ -260,7 +260,7 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
               data: {
                 title: updated_changed_success
               },
-              disableClose: true
+              disableClose: false
             });
   
             setTimeout(() => {

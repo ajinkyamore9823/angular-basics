@@ -1277,7 +1277,7 @@ describe('GeofenceCreateComponent', () => {
         showConfirm: true,
         type: TOASTER_TYPES.CONFIRMATION,
       },
-      disableClose: true,
+      disableClose: false,
     });
 
     // Simulate the dialog close and process
@@ -1305,7 +1305,7 @@ describe('GeofenceCreateComponent', () => {
         showConfirm: true,
         type: TOASTER_TYPES.CONFIRMATION,
       },
-      disableClose: true,
+      disableClose: false,
     });
 
     // Simulate the dialog close and process

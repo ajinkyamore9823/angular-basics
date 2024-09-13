@@ -17,9 +17,6 @@ module.exports = function (config) {
     client: {
       clearContext: false // leave Jasmine Spec Runner output visible in browser
     },
-    jasmineHtmlReporter: {
-      suppressAll: true // removes the duplicated traces
-    },
     coverageReporter: {
       dir: require('path').join(__dirname, '../../coverage/fleet-management-lib'),
       reporters: [
@@ -28,7 +25,7 @@ module.exports = function (config) {
         { type: 'text-summary' }
       ],
       fixWebpackSourcePaths: true
-    },
+    }, 
     reporters: ['progress', 'junit', 'kjhtml'],
     junitReporter: {
       outputDir: require('path').join(__dirname, '../../coverage/fleet-management-lib/test-results'), // choose the directory you want to save your report to
@@ -44,7 +41,7 @@ module.exports = function (config) {
     customLaunchers: {
       ChromeHeadlessCI: {
         base: 'ChromeHeadless',
-        flags: [' -- headless', ' --no-sandbox']
+        flags: [' — headless', ' --no-sandbox']
       }
     },
     singleRun: false,

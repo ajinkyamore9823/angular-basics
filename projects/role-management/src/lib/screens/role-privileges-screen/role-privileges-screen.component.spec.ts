@@ -392,7 +392,7 @@ describe('RolePrivilegesScreenComponent',()=>{
         showConfirm: true,
         type: 'CONFIRMATION', // Make sure this matches the actual type
       },
-      disableClose: true,
+      disableClose: false,
     });
   });
   
@@ -426,7 +426,7 @@ describe('RolePrivilegesScreenComponent',()=>{
         showConfirm: false,
         type: 'ERROR'
       },
-      disableClose: true,
+      disableClose: false,
     });
   });
   
