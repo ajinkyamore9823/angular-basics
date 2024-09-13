@@ -827,11 +827,52 @@ describe("SoftwareComponentListComponent", () => {
   });
   
 
+  it('should call validateFile with the correct fileList when a file is selected', () => {
+    const mockFileList = [{ name: 'test-file.txt', size: 12345 }]; // Mock fileList
+    const mockInputElement = {
+      files: mockFileList,
+      click: jasmine.createSpy('click'),
+      value: '',
+      onchange: null
+    };
+  
+    spyOn(document, 'getElementById').and.returnValue(mockInputElement as any); // Mock getElementById
+    spyOn(component, 'validateFile'); // Spy on validateFile to track its call
+  
+    component.onUploadClicked(); // Trigger the function
+  
+    // Simulate onchange event
+    mockInputElement.onchange!({ target: { value: 'fake-file-path' } } as any); 
+  
+    // Expectations
+    expect(mockInputElement.click).toHaveBeenCalled(); // Ensure click is called
+    expect(component.validateFile).toHaveBeenCalledWith(mockFileList); // Ensure validateFile is called with the correct fileList
+  });
+  
+
 
 
 
 
   // 999999999999999999999999999999999999999999999999999999999999
 
+  it('should show a toaster if no file is selected', () => {
+    // spyOn(translateService, 'instant').and.callFake((key) => key); // Mock translate service
+    // spyOn(intercom, 'showToaster'); // Spy on showToaster method
 
+    translateService.instant.and.callFake(key => key);
+    intercomService.showToaster.and.stub(); 
+  
+    component.file = null; // Simulate no file selected
+  
+    component.uploadSoftwareFile(); // Trigger the function
+  
+    // Check if the toaster was shown
+    expect(intercomService.showToaster).toHaveBeenCalledWith(
+      'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.NO_FILE_SELECTED',
+       'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.PLEASE_SELECT_FILE', 
+       'ERROR'
+    );
+  });
+ 
 });

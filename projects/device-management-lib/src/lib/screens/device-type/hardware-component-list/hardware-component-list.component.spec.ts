@@ -754,10 +754,7 @@ describe("HardwareComponentListComponent", () => {
 
   
   
-  
-  
-  
-  
+
  
   
   

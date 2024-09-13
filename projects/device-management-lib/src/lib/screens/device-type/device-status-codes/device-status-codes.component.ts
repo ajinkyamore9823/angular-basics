@@ -73,7 +73,7 @@ export class DeviceStatusCodesComponent implements OnInit {
     private referencedatafilecontrollerservice: ReferenceDataFilesControllerService,
     private httpClient: HttpClient,
     private deviceControllerService: DeviceControllerService,
-    private translateService: TranslateService
+    public translateService: TranslateService
 
   ) {
     this.type = localStorage.getItem('upload title')

@@ -38,14 +38,14 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
   devicesForfilter: any;
   breadHeight = 0;
   constructor(
-    private intercom: IntercomService,
-    private deviceTypeController: DeviceTypeControllerService,
-    private router: Router,
+    public intercom: IntercomService,
+    public deviceTypeController: DeviceTypeControllerService,
+    public router: Router,
     private dialog: MatDialog,
     private contentDataMappingResourceService: ContentDataMappingResourceService,
     private packageVersionResourceService: PackageVersionResourceService,
-    private deviceControllerService: DeviceControllerService,
-    private referencedatatypecontrollerservice: ReferenceDataFilesControllerService,
+    public deviceControllerService: DeviceControllerService,
+    public referencedatatypecontrollerservice: ReferenceDataFilesControllerService,
     private renderer: Renderer2,
     public menuService: MenuService
 

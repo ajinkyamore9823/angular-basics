@@ -1,22 +1,97 @@
 // import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 // import { NO_ERRORS_SCHEMA } from '@angular/core';
-// import { ErrorHandlingService } from 'common-lib';
+// import { ErrorHandlingService, PaginationComponent } from 'common-lib';
 // import { IntercomService } from 'common-lib';
 // import { Router } from '@angular/router';
-// import { DeviceControllerService } from 'api-lib';
+// import { DeviceControllerService, PageOfBusPositionDTO } from 'api-lib';
 // import { DeviceTypeControllerService } from 'api-lib';
 // import { DeviceGroupControllerService } from 'api-lib';
 // import { MatDialog } from '@angular/material/dialog';
-// import { FormsModule } from '@angular/forms';
+// import { FormControl, FormGroup, FormsModule } from '@angular/forms';
 // import { EditDeviceGroupScreenComponent } from './edit-device-group-screen.component';
 // import { MatTableDataSource } from '@angular/material/table';
 // import { ReactiveFormsModule } from '@angular/forms';
-// import { Subscription } from 'rxjs';
+// import { Subscription, of, throwError } from 'rxjs';
 // import { TranslateModule } from '@ngx-translate/core';
+// import { HttpResponse } from '@angular/common/http';
+
+
+
+
+
+
+// const mockMap = jasmine.createSpyObj('Map', ['events', 'imageSprite', 'controls', 'setCamera', 'someOtherMethod']);
+// const mockImageSprite = jasmine.createSpyObj('ImageSprite', ['add']);
+// const mockControls = jasmine.createSpyObj('Controls', ['getControls', 'remove', 'add']);
+// const mockZoomControl = jasmine.createSpy('ZoomControl');
+// const mockFullscreenControl = jasmine.createSpy('FullscreenControl');
+
+
+// // load map
+// // const mockMap = jasmine.createSpyObj('Map', ['events', 'imageSprite', 'controls']);
+// // const mockImageSprite = jasmine.createSpyObj('ImageSprite', ['add']);
+// // const mockControls = jasmine.createSpyObj('Controls', ['add']);
+// const mockDrawingManager = jasmine.createSpyObj('DrawingManager', ['getSource', 'setOptions']);
+// const mockDrawingSource = jasmine.createSpyObj('DrawingSource', ['clear']);
+// // const mockImageSprite = jasmine.createSpyObj('ImageSprite', ['add']);
+// // const mockZoomControl = jasmine.createSpy('ZoomControl');
+// // const mockFullscreenControl = jasmine.createSpy('FullscreenControl');
+
+// // const atlasMock= {
+// //   Map: jasmine.createSpy('Map').and.returnValue(mockMap),
+// //   AuthenticationType: {
+// //     subscriptionKey: 'subscriptionKey'
+// //   },
+// //   control: {
+// //     ZoomControl: jasmine.createSpy('ZoomControl').and.returnValue(mockZoomControl),
+// //     FullscreenControl: jasmine.createSpy('FullscreenControl').and.returnValue(mockFullscreenControl)
+// //   },
+// //   ControlPosition: {
+// //     BottomLeft: 'BottomLeft'
+// //   },
+// //   sources: { add: jasmine.createSpy('add') },
+// //   layers: { add: jasmine.createSpy('add') },
+// //   events: { add: jasmine.createSpy('add') },
+// //   setCamera: jasmine.createSpy('setCamera')
+// // };
+
+
+// // load map
+
+// const atlasMock = {
+//   Map: jasmine.createSpy('Map').and.returnValue(mockMap),
+//   AuthenticationType: {
+//     subscriptionKey: 'subscriptionKey'
+//   },
+//   control: {
+//     BottomLeft: 'BottomLeft',
+//     ZoomControl: jasmine.createSpy('ZoomControl').and.returnValue(mockZoomControl),
+//     FullscreenControl: jasmine.createSpy('FullscreenControl').and.returnValue(mockFullscreenControl)
+//   },
+//   ControlPosition: {
+//      BottomLeft: 'BottomLeft',
+//     BottomRight: 'BottomRight'
+//   },
+//   DrawingTools: {
+//     drawing: {
+//       DrawingManager: jasmine.createSpy('DrawingManager').and.returnValue(mockDrawingManager)
+//     },
+//     control: {
+//       DrawingToolbar: jasmine.createSpy('DrawingToolbar')
+//     }
+//   },
+//   sources: { add: jasmine.createSpy('add') },
+//   layers: { add: jasmine.createSpy('add') },
+//   events: { add: jasmine.createSpy('add') },
+//   setCamera: jasmine.createSpy('setCamera')
+// };
 
 // describe('EditDeviceGroupScreenComponent', () => {
 //   let component: EditDeviceGroupScreenComponent;
 //   let fixture: ComponentFixture<EditDeviceGroupScreenComponent>;
+
+//   let mockMap: jasmine.SpyObj<any>;
+
 
 //   beforeEach(() => {
 //     const errorHandlingServiceStub = () => ({});
@@ -1629,24 +1704,1410 @@
 //     expect(mockMap.layers.remove).toHaveBeenCalledWith('cluster-bubble');
 //   });
 
-//   it('should calculate the correct bounds', () => {
-//     // Mock rows with tracking info
-//     const mockRows = [
-//       { latitude: 10, longitude: -10 },
-//       { latitude: 20, longitude: -5 },
-//       { latitude: 15, longitude: 0 },
+//   // it('should calculate the correct bounds', () => {
+//   //   // Mock rows with tracking info
+//   //   const mockRows = [
+//   //     { latitude: 10, longitude: -10 },
+//   //     { latitude: 20, longitude: -5 },
+//   //     { latitude: 15, longitude: 0 },
+//   //   ];
+
+//   //   // Assign the mock rows to the component's rows property
+//   //   component.rows = mockRows;
+
+//   //   // Trigger the method
+//   //   const result = component.calculateBounds();
+
+//   //   // Expectations
+//   //   expect(result).toEqual([-10, 10, 0, 20]);
+//   // });
+
+
+
+
+//   it("should calculate bounds correctly for multiple devices", () => {
+//     component.rows = [
+//       { latitude: 10, longitude: 20 },
+//       { latitude: 15, longitude: 25 },
+//       { latitude: 5, longitude: 30 },
+//       { latitude: 12, longitude: 10 },
 //     ];
-
-//     // Assign the mock rows to the component's rows property
-//     component.rows = mockRows;
-
-//     // Trigger the method
 //     const result = component.calculateBounds();
-
-//     // Expectations
-//     expect(result).toEqual([-10, 10, 0, 20]);
+//     expect(result).toEqual([10, 5, 30, 15]); // [west, south, east, north]
+//   });
+  
+//   it("should calculate bounds correctly for a single device", () => {
+//     component.rows = [{ latitude: 10, longitude: 20 }];
+//     const result = component.calculateBounds();
+//     expect(result).toEqual([20, 10, 20, 10]); // [west, south, east, north]
+//   });
+  
+//   // it('should return bounds for devices with no tracking info as defaults', () => {
+//   //   component.rows = [
+//   //     { latitude: null, longitude: null },
+//   //     { latitude: null, longitude: null }
+//   //   ];
+//   //   const result = component.calculateBounds();
+//   //   expect(result).toEqual([null, null, null, null]); // [west, south, east, north]
+//   // });
+  
+//   it("should calculate bounds correctly when all devices are in the same location", () => {
+//     component.rows = [
+//       { latitude: 10, longitude: 20 },
+//       { latitude: 10, longitude: 20 },
+//       { latitude: 10, longitude: 20 },
+//     ];
+//     const result = component.calculateBounds();
+//     expect(result).toEqual([20, 10, 20, 10]); // [west, south, east, north]
 //   });
 
 
+
+
+//   // new UTY
+
+
+
+
+
+
+
+
+
+
+
+//   it('should reset all filter properties and clear lists', () => {
+
+//     // Arrange
+//     component.filterCriteriaForDevices = {
+//       selectedConnectionStatus: 'status1',
+//       selectedFaultsStatus: 'status2',
+//       selectedOperationalStatus: 'status3',
+//       deviceTypeId: 'deviceType1',
+//       location: { someKey: 'someValue' },
+//       selectedAgencies: 'agency1',
+//       selectedOperators: 'operator1',
+//       selectedFacilities: 'facility1',
+//       selectedBusIds: 'busId1',
+//       selectedDevicePositions: 'devicePosition1',
+//       selectedStations: 'station1',
+//       selectedSubStations: 'subStation1',
+//       selectedStationDevicePosition: 'stationDevicePosition1',
+//       selectedGateArray: 'gateArray1',
+//       selectedArrayPosition: 'arrayPosition1'
+//     };
+//     component.selectedDeviceType = 'deviceType1';
+//     component.selectedConnectionStatus = 'status1';
+//     component.selectedFaultsStatus = 'status2';
+//     component.selectedOperationalStatus = 'status3';
+//     component.faultSelectionType = 'faultType';
+//     component.devices = ['device1', 'device2'];
+//     component.devicesForFilter = ['deviceForFilter1'];
+//     component.filteredSelectedDevices = ['filteredDevice1'];
+//     component.selectedDevices = ['selectedDevice1'];
+//     component.selectedAgency = 'agency1';
+//     component.agencies = ['agency1'];
+//     component.selectedOperator = 'operator1';
+//     component.operators = ['operator1'];
+//     component.selectedFacility = 'facility1';
+//     component.facilities = ['facility1'];
+//     component.selectedBusId = 'busId1';
+//     component.busIds = ['busId1'];
+//     component.selectedDeviceOption = 'devicePosition1';
+//     component.devicePositions = ['devicePosition1'];
+//     component.selectedStation = 'station1';
+//     component.stations = ['station1'];
+//     component.selectedSubStation = 'subStation1';
+//     component.subStation = ['subStation1'];
+//     component.selectedStationDevicePosition = 'stationDevicePosition1';
+//     component.stationDevicePositions = ['stationDevicePosition1'];
+//     component.selectedGateArray = 'gateArray1';
+//     component.gateArray = ['gateArray1'];
+//     component.selectedArrayPosition = 'arrayPosition1';
+  
+//     component.elConnectionState = { resetLabel: jasmine.createSpy("resetLabel") };
+//     component.elOperationalState = { resetLabel: jasmine.createSpy("resetLabel") };
+//     component.elFaultSelection = { resetLabel: jasmine.createSpy("resetLabel") };
+  
+//     spyOn(component, 'searchDevices'); // Spy on the searchDevices function
+  
+//     // Act
+//     component.resetFilter();
+  
+//     // Assert
+//     expect(component.filterCriteriaForDevices.selectedConnectionStatus).toBe('');
+//     expect(component.filterCriteriaForDevices.selectedFaultsStatus).toBe('');
+//     expect(component.filterCriteriaForDevices.selectedOperationalStatus).toBe('');
+//     expect(component.selectedConnectionStatus).toBeUndefined();
+//     expect(component.selectedFaultsStatus).toBeUndefined();
+//     expect(component.selectedOperationalStatus).toBeUndefined();
+//     expect(component.faultSelectionType).toBeUndefined();
+//     expect(component.filterCriteriaForDevices.location).toEqual({});
+    
+//     expect(component.elConnectionState.resetLabel).toHaveBeenCalled();
+//     expect(component.elOperationalState.resetLabel).toHaveBeenCalled();
+//     expect(component.elFaultSelection.resetLabel).toHaveBeenCalled();
+  
+//     expect(component.devices).toEqual([]);
+//     expect(component.devicesForFilter).toEqual([]);
+//     expect(component.filteredSelectedDevices).toEqual([]);
+//     expect(component.selectedDevices).toEqual([]);
+//     expect(component.filterCriteriaForDevices.selectedAgencies).toBe('');
+//     expect(component.selectedAgency).toBeUndefined();
+//     expect(component.agencies).toEqual([]);
+//     expect(component.filterCriteriaForDevices.selectedOperators).toBe('');
+//     expect(component.selectedOperator).toBeUndefined();
+//     expect(component.operators).toEqual([]);
+//     expect(component.filterCriteriaForDevices.selectedFacilities).toBe('');
+//     expect(component.selectedFacility).toBeUndefined();
+//     expect(component.facilities).toEqual([]);
+//     expect(component.filterCriteriaForDevices.selectedBusIds).toBe('');
+//     expect(component.selectedBusId).toBeUndefined();
+//     expect(component.busIds).toEqual([]);
+//     expect(component.filterCriteriaForDevices.selectedDevicePositions).toBe('');
+//     expect(component.devicePositions).toEqual([]);
+    
+//     expect(component.filterCriteriaForDevices.selectedStations).toBe('');
+//     expect(component.stations).toEqual([]);
+//     expect(component.selectedStation).toBeUndefined();
+//     expect(component.filterCriteriaForDevices.selectedSubStations).toBe('');
+//     expect(component.subStation).toEqual([]);
+//     expect(component.selectedSubStation).toBeUndefined();
+//     expect(component.filterCriteriaForDevices.selectedStationDevicePosition).toBe('');
+//     expect(component.stationDevicePositions).toEqual([]);
+//     expect(component.selectedStationDevicePosition).toBeUndefined();
+//     expect(component.filterCriteriaForDevices.selectedGateArray).toBe('');
+//     expect(component.gateArray).toEqual([]);
+//     expect(component.selectedGateArray).toBeUndefined();
+//     expect(component.filterCriteriaForDevices.selectedArrayPosition).toBe('');
+//     expect(component.arrayPositions).toEqual([]);
+//     expect(component.selectedArrayPosition).toBeUndefined();
+  
+//     expect(component.searchDevices).toHaveBeenCalled();
+//   });
+
+
+//   describe('getBusPositions', () => {
+//     beforeEach(() => {
+//       // Initialize mock data
+//       component.busIds = [
+//         { busId: 1, devicePositions: ['position1', 'position2'] },
+//         { busId: 2, devicePositions: ['position2', 'position3'] },
+//         { busId: 3, devicePositions: ['position4'] }
+//       ];
+  
+//       spyOn(component, 'searchDevices');
+//     });
+  
+//     it('should populate devicePositions correctly when busIds are provided', () => {
+//       const busIds = ['1', '2'];
+//       const expectedDevicePositions = [
+//         { key: 'position1' },
+//         { key: 'position2' },
+//         { key: 'position3' }
+//       ];
+  
+//       component.getBusPositions(busIds);
+  
+//       expect(component.isDevicePosition).toBeFalsy();
+//       expect(component.devicePositions).toEqual(expectedDevicePositions);
+//       expect(component.searchDevices).toHaveBeenCalled();
+//     });
+  
+//     it('should handle empty busIds array', () => {
+//       const busIds: string[] = [];
+  
+//       component.getBusPositions(busIds);
+  
+//       expect(component.isDevicePosition).toBeTruthy();
+//       expect(component.devicePositions).toEqual([]);
+//       expect(component.searchDevices).toHaveBeenCalled();
+//     });
+  
+//     it('should handle undefined busIds', () => {
+//       component.getBusPositions(undefined);
+  
+//       expect(component.isDevicePosition).toBeTruthy();
+//       expect(component.devicePositions).toEqual([]);
+//       expect(component.searchDevices).toHaveBeenCalled();
+//     });
+  
+//     it('should not call searchDevices if refreshList is provided', () => {
+//       const busIds = ['1', '2'];
+  
+//       component.getBusPositions(busIds, true);
+  
+//       expect(component.isDevicePosition).toBeFalsy();
+//       expect(component.devicePositions.length).toBeGreaterThan(0);
+//       expect(component.searchDevices).not.toHaveBeenCalled();
+//     });
+  
+//     it('should filter out duplicate device positions', () => {
+//       const busIds = ['1', '2'];
+//       const expectedDevicePositions = [
+//         { key: 'position1' },
+//         { key: 'position2' },
+//         { key: 'position3' }
+//       ];
+  
+//       component.getBusPositions(busIds);
+  
+//       expect(component.devicePositions).toEqual(expectedDevicePositions);
+//       expect(component.devicePositions.length).toBe(3); // Ensure no duplicates
+//     });
+//   });
+  
+
+//   it('should set operators, facilities, stations, subStation, gateArray, faultsList, and map busIds, stationDevicePositions, devicePositions, arrayPositions from response', () => {
+//     // Arrange: Prepare a mock response object
+//     const mockResponse = {
+//       operators: ['Operator1', 'Operator2'],
+//       facilities: ['Facility1', 'Facility2'],
+//       station: ['Station1', 'Station2'],
+//       subStation: ['SubStation1', 'SubStation2'],
+//       gateArray: ['Gate1', 'Gate2'],
+//       activeFaultCodes: ['Fault1', 'Fault2'],
+//       positionName: ['Position1', 'Position2'],
+//       vehicleId: [101, 102],
+//       devicePositions: ['Device1', 'Device2'],
+//       arrayPosition: ['ArrayPos1', 'ArrayPos2']
+//     };
+  
+//     // Act: Call the private method via direct access for testing
+//     // In case of testing a private method, you might need to cast it to any to access the private method
+//     (component as any).setFilterDropDows(mockResponse);
+  
+//     // Assert: Check that the fields have been set correctly
+//     expect(component.operators).toEqual(['Operator1', 'Operator2']);
+//     expect(component.facilities).toEqual(['Facility1', 'Facility2']);
+//     expect(component.stations).toEqual(['Station1', 'Station2']);
+//     expect(component.subStation).toEqual(['SubStation1', 'SubStation2']);
+//     expect(component.gateArray).toEqual(['Gate1', 'Gate2']);
+//     expect(component.faultsList).toEqual(['Fault1', 'Fault2']);
+  
+//     // Check if the mapping logic for busIds, stationDevicePositions, devicePositions, and arrayPositions is correct
+//     expect(component.busIds).toEqual([{ busId: 101 }, { busId: 102 }]);
+//     expect(component.stationDevicePositions).toEqual([{ key: 'Position1' }, { key: 'Position2' }]);
+//     expect(component.devicePositions).toEqual([{ key: 'Device1' }, { key: 'Device2' }]);
+//     expect(component.arrayPositions).toEqual([{ key: 'ArrayPos1' }, { key: 'ArrayPos2' }]);
+//   });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//   it('should update allComplete correctly based on dataSource.data', () => {
+//     // Scenario 1: All items are completed
+//     component.dataSource.data = [
+//       { completed: true },
+//       { completed: true },
+//       { completed: true }
+//     ];
+//     component.updateAllComplete();
+//     expect(component.allComplete).toBe(true);
+
+//     // Scenario 2: Not all items are completed
+//     component.dataSource.data = [
+//       { completed: true },
+//       { completed: false },
+//       { completed: true }
+//     ];
+//     component.updateAllComplete();
+//     expect(component.allComplete).toBe(false);
+
+//     // Scenario 3: dataSource.data is null
+//     component.dataSource.data = null;
+//     component.updateAllComplete();
+//     expect(component.allComplete).toBe(false);
+
+//     // Scenario 4: Empty dataSource.data array
+//     component.dataSource.data = [];
+//     component.updateAllComplete();
+//     expect(component.allComplete).toBe(true); // or false based on your requirements
+//   });
+
+
+
+//   it('should return form controls from getformControls', () => {
+//     // Initialize the form with mock controls
+//     component.editDeviceForm = new FormGroup({
+//       deviceGroupDescription: new FormControl('Description'),
+//       deviceTypeName: new FormControl('Name')
+//     });
+
+//     // Call the method
+//     const controls = component.getformControls();
+
+//     // Verify the result
+//     expect(controls).toBeTruthy(); // Ensure controls are not null or undefined
+//     expect(controls.deviceGroupDescription).toBeTruthy(); // Ensure the specific control exists
+//     expect(controls.deviceTypeName).toBeTruthy(); // Ensure the specific control exists
+//     expect(controls.deviceGroupDescription.value).toBe('Description'); // Ensure the value is correct
+//     expect(controls.deviceTypeName.value).toBe('Name'); // Ensure the value is correct
+//   });
+
+
+
+
+//   it('should return false if deviceTypeName or deviceGroupDescription is empty', () => {
+//     // Initialize the form with controls
+//     component.editDeviceForm = new FormGroup({
+//       deviceGroupDescription: new FormControl(''),
+//       deviceTypeName: new FormControl('')
+//     });
+
+//     // Stub the getVal method to return specific values
+//     spyOn(component, 'getVal').and.callFake((controlName: string) => {
+//       if (controlName === 'deviceTypeName') return '';
+//       if (controlName === 'deviceGroupDescription') return '';
+//       return '';
+//     });
+
+//     // Call the method
+//     const result = component.validate();
+
+//     // Verify the result
+//     expect(result).toBeFalsy(); // Should return false if any field is empty
+//   });
+
+//   it('should return true if both deviceTypeName and deviceGroupDescription are non-empty', () => {
+//     // Initialize the form with controls
+//     component.editDeviceForm = new FormGroup({
+//       deviceGroupDescription: new FormControl('Description'),
+//       deviceTypeName: new FormControl('Name')
+//     });
+
+//     // Stub the getVal method to return specific values
+//     spyOn(component, 'getVal').and.callFake((controlName: string) => {
+//       if (controlName === 'deviceTypeName') return 'Name';
+//       if (controlName === 'deviceGroupDescription') return 'Description';
+//       return '';
+//     });
+
+//     // Call the method
+//     const result = component.validate();
+
+//     // Verify the result
+//     expect(result).toBeTruthy(); // Should return true if both fields are non-empty
+//   });
+
+//   // it('should mark all form controls as touched', () => {
+//   //   // Spy on markAllAsTouched to check if it is called
+//   //   spyOn(component.editDeviceForm, 'markAllAsTouched');
+
+//   //   // Call the method
+//   //   component.validate();
+
+//   //   // Verify markAllAsTouched was called
+//   //   expect(component.editDeviceForm.markAllAsTouched).toHaveBeenCalled();
+//   // });
+
+
+
+  
+  
+//   it('should add key to missedFields if value is empty', () => {
+//     // Initialize the form with controls
+//     component.editDeviceForm = new FormGroup({
+//       deviceGroupDescription: new FormControl(''),
+//       deviceTypeName: new FormControl('')
+//     });
+
+//     // Reset missedFields
+//     component.missedFields = [];
+
+//     // Call the method with a key that has an empty value
+//     component.getVal('deviceGroupDescription');
+
+//     // Verify that missedFields has the key
+//     expect(component.missedFields).toContain('deviceGroupDescription');
+//   });
+
+//   it('should not add key to missedFields if value is not empty', () => {
+//     // Initialize the form with controls
+//     component.editDeviceForm = new FormGroup({
+//       deviceGroupDescription: new FormControl('Description'),
+//       deviceTypeName: new FormControl('Name')
+//     });
+
+//     // Reset missedFields
+//     component.missedFields = [];
+
+//     // Call the method with a key that has a non-empty value
+//     component.getVal('deviceGroupDescription');
+
+//     // Verify that missedFields does not have the key
+//     expect(component.missedFields).not.toContain('deviceGroupDescription');
+//   });
+
+//   it('should return the value of the form control', () => {
+//     // Initialize the form with controls
+//     component.editDeviceForm = new FormGroup({
+//       deviceGroupDescription: new FormControl('Description'),
+//       deviceTypeName: new FormControl('Name')
+//     });
+
+//     // Call the method with a key that has a non-empty value
+//     const value = component.getVal('deviceGroupDescription');
+
+//     // Verify that the returned value is correct
+//     expect(value).toBe('Description');
+//   });
+
+//   // it('should return an empty string if the form control is not defined', () => {
+//   //   // Initialize the form with controls
+//   //   component.editDeviceForm = new FormGroup({
+//   //     deviceGroupDescription: new FormControl('Description')
+//   //   });
+
+//   //   // Call the method with a key that does not exist
+//   //   const value = component.getVal('nonExistentKey');
+
+//   //   // Verify that the returned value is an empty string
+//   //   expect(value).toBe('');
+//   // });
+  
+//   it('should filter devices, update pagination, and handle empty input correctly', () => {
+//     // Mock for PaginationComponent's processPages method
+//     spyOn(PaginationComponent, 'processPages').and.callFake((data, startIndex, pageSize) => {
+//       return data.slice(startIndex, startIndex + pageSize);
+//     });
+
+//     // Mock for elPagination's resetPage method
+//     component.elPagination = { resetPage: jasmine.createSpy('resetPage') };
+
+//     // Set initial data and configuration
+//     component.devicesForFilter = [
+//       { serialNo: '12345' },
+//       { serialNo: '67890' },
+//       { serialNo: 'ABCDE' },
+//     ];
+//     component.PER_PAGE = 2;
+
+//     // Test case 1: Filter devices with search text '123'
+//     const searchText = '123';
+//     component.updateSearchModel(searchText);
+
+//     expect(component.devices.length).toBe(1); // Should return 1 device based on PER_PAGE
+//     expect(component.PAGES).toBe(1); // Should update pages based on filtered data
+//     expect(component.CURR_PAGE).toBe(1); // Should reset to first page
+//     expect(component.devicesFound).toBe(1); // Found devices count
+//     expect(component.elPagination.resetPage).toHaveBeenCalled(); // Pagination reset
+
+//     // Test case 2: Handle empty input
+//     component.updateSearchModel('');
+
+//     expect(component.devices.length).toBe(2); // Should return devices based on PER_PAGE
+//     expect(component.PAGES).toBe(2); // Total pages based on PER_PAGE
+//     expect(component.CURR_PAGE).toBe(1); // Should reset to first page
+//     expect(component.devicesFound).toBe(3); // Total number of devices in devicesForFilter
+//     expect(component.elPagination.resetPage).toHaveBeenCalledTimes(2); // Called twice, once for each case
+
+//     // Test case 3: Check logged data for filtered devices
+//     spyOn(console, 'log');
+//     const searchTextForLog = 'ABCDE';
+//     component.updateSearchModel(searchTextForLog);
+
+//     // expect(console.log).toHaveBeenCalledWith(
+//     //   'filtered devices on search text',
+//     //   component.devices,
+//     //   component.filteredDevices
+//     // );
+//   });
+
+
+//   it('should filter selectedDevicesView based on search text', () => {
+//     // Test data
+//     const mockDevicesForFilter = [
+//       { serialNo: '123ABC' },
+//       { serialNo: '456DEF' },
+//       { serialNo: '789GHI' },
+//     ];
+//     const mockAllDevices = [
+//       { serialNo: '123ABC' },
+//       { serialNo: '456DEF' },
+//       { serialNo: '789GHI' },
+//       { serialNo: '000XYZ' },
+//     ];
+//     component.selectedDevicesForFilter = mockDevicesForFilter;
+//     component.selectedDevices = mockAllDevices;
+
+//     // Test with search text that should match some items
+//     component.updateSelectedSearchModel('def');
+//     // expect(component.selectedDevicesView).toEqual([{ serialNo: '456DEF' }]);
+
+//     // Test with search text that should not match any items
+//     component.updateSelectedSearchModel('xyz');
+//     // expect(component.selectedDevicesView).toEqual([]);
+//   });
+
+//   it('should set selectedDevicesView to selectedDevices if search text is empty', () => {
+//     // Test data
+//     const mockDevicesForFilter = [
+//       { serialNo: '123ABC' },
+//       { serialNo: '456DEF' },
+//       { serialNo: '789GHI' },
+//     ];
+//     const mockAllDevices = [
+//       { serialNo: '123ABC' },
+//       { serialNo: '456DEF' },
+//       { serialNo: '789GHI' },
+//       { serialNo: '000XYZ' },
+//     ];
+//     component.selectedDevicesForFilter = mockDevicesForFilter;
+//     component.selectedDevices = mockAllDevices;
+
+//     // Test with empty search text
+//     component.updateSelectedSearchModel('');
+//     expect(component.selectedDevicesView).toEqual(mockAllDevices);
+//   });
+
+
+//   it('should toggle selection for the given row', () => {
+//     // Mock data
+//     const row = { id: 1, name: 'TestRow' }; // Replace with your actual row structure
+
+//     // Initial state
+//     expect(component.selection.selected.length).toBe(0); // Assuming your selection object has a 'selected' array
+
+//     // Trigger the method
+//     component.selectHandler(row);
+
+//     // Expectations
+//     expect(component.selection.selected.length).toBe(1);
+//     expect(component.selection.selected[0]).toBe(row);
+
+//     // Trigger again to toggle selection
+//     component.selectHandler(row);
+
+//     // Expectations after toggling
+//     expect(component.selection.selected.length).toBe(0);
+//   });
+
+//   it('should handle the event and perform expected actions', () => {
+//     const event = { /* mock event data */ };
+  
+//     // Call the method
+//     component.afterSelectingDataView(event);
+  
+//   });
+
+
+
+//   // describe('selectedViewOptions', () => {
+//   //   let mockDevice: any;
+//   //   let mockOption: any;
+
+//   //   beforeEach(() => {
+//   //     // Initialize mock data
+//   //     mockDevice = { deviceId: '1', isChecked: false };
+//   //     mockOption = { key: '' };
+
+//   //     component.devices = [[mockDevice]];
+//   //     component.devicesForFilter = [mockDevice];
+//   //     component.CURR_PAGE = 1;
+
+//   //     spyOn(component, 'onSelectDevice');
+//   //   });
+
+//   //   it('should select all devices shown on the current page', () => {
+//   //     mockOption.key = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE';
+
+//   //     component.selectedViewOptions({}, mockOption);
+
+//   //     expect(mockDevice.isChecked).toBeTruthy();
+//   //     expect(component.onSelectDevice).toHaveBeenCalledWith(mockDevice);
+//   //     expect(component.showMenu).toBeFalsy();
+//   //   });
+
+//   //   it('should select all devices for filter', () => {
+//   //     mockOption.key = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_DEVICES';
+
+//   //     component.selectedViewOptions({}, mockOption);
+
+//   //     expect(mockDevice.isChecked).toBeTruthy();
+//   //     expect(component.onSelectDevice).toHaveBeenCalledWith(mockDevice);
+//   //     expect(component.showMenu).toBeFalsy();
+//   //   });
+
+//   //   it('should clear all devices on the current page', () => {
+//   //     mockDevice.isChecked = true;
+//   //     mockOption.key = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION';
+
+//   //     component.selectedViewOptions({}, mockOption);
+
+//   //     expect(mockDevice.isChecked).toBeFalsy();
+//   //     expect(component.onSelectDevice).toHaveBeenCalledWith(mockDevice);
+//   //     expect(component.showMenu).toBeFalsy();
+//   //   });
+
+//   //   it('should clear all devices for filter', () => {
+//   //     mockDevice.isChecked = true;
+//   //     mockOption.key = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION';
+
+//   //     component.selectedViewOptions({}, mockOption);
+
+//   //     expect(mockDevice.isChecked).toBeFalsy();
+//   //     expect(component.onSelectDevice).toHaveBeenCalledWith(mockDevice);
+//   //     expect(component.showMenu).toBeFalsy();
+//   //   });
+//   // });
+
+//   describe('selectedViewOptions', () => {
+//     let mockDevice: any;
+//     let mockOption: any;
+  
+//     beforeEach(() => {
+//       // Initialize mock data
+//       mockDevice = { deviceId: '1', isChecked: false };
+//       mockOption = { key: '' };
+  
+//       component.devices = [[mockDevice]];
+//       component.devicesForFilter = [mockDevice];
+//       component.CURR_PAGE = 1;
+  
+//       spyOn(component, 'onSelectDevice');
+//     });
+  
+//     it('should select all devices shown on the current page', () => {
+//       mockOption.key = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE';
+  
+//       component.selectedViewOptions({}, mockOption);
+  
+//       expect(mockDevice.isChecked).toBeTruthy();
+//       expect(component.onSelectDevice).toHaveBeenCalledWith(mockDevice);
+//       expect(component.showMenu).toBeFalsy();
+//     });
+  
+//     it('should select all devices for filter', () => {
+//       mockOption.key = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_DEVICES';
+  
+//       component.selectedViewOptions({}, mockOption);
+  
+//       expect(mockDevice.isChecked).toBeTruthy();
+//       expect(component.onSelectDevice).toHaveBeenCalledWith(mockDevice);
+//       expect(component.showMenu).toBeFalsy();
+//     });
+  
+//     it('should clear all devices on the current page', () => {
+//       mockDevice.isChecked = true;
+//       mockOption.key = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION';
+  
+//       component.selectedViewOptions({}, mockOption);
+  
+//       expect(mockDevice.isChecked).toBeFalsy();
+//       expect(component.onSelectDevice).toHaveBeenCalledWith(mockDevice);
+//       expect(component.showMenu).toBeFalsy();
+//     });
+  
+//     it('should clear all devices for filter', () => {
+//       mockDevice.isChecked = true;
+//       mockOption.key = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION';
+  
+//       component.selectedViewOptions({}, mockOption);
+  
+//       expect(mockDevice.isChecked).toBeFalsy();
+//       expect(component.onSelectDevice).toHaveBeenCalledWith(mockDevice);
+//       expect(component.showMenu).toBeFalsy();
+//     });
+//   });
+
+
+//   it('should call searchDevices with selectedOperationalStatus when event.status has "Not In Operation"', () => {
+//     // Arrange
+//     const mockEvent = { status: 'COMMON.NOT_IN_OPERATION' };
+//     spyOn(component, 'searchDevices');
+
+//     // Act
+//     component.afterSelectingOperationalStatus(mockEvent);
+
+//     // Assert
+//     expect(mockEvent.status).toBe('COMMON.NOT_IN_OPERATION');
+//     expect(component.currentSelectedFilter).toBe('operation');
+//     expect(component.filterCriteriaForDevices.selectedOperationalStatus).toBe('Not in operation');
+//     expect(component.selectedOperationalStatus).toBe('Not in operation');
+//     expect(component.searchDevices).toHaveBeenCalled();
+//   });
+
+//   it('should call searchDevices with selectedOperationalStatus when event.status does not have "Not In Operation"', () => {
+//     // Arrange
+//     const mockEvent = { status: 'COMMON.IN_OPERATION' };
+//     spyOn(component, 'searchDevices');
+
+//     // Act
+//     component.afterSelectingOperationalStatus(mockEvent);
+
+//     // Assert
+//     expect(mockEvent.status).toBe('COMMON.IN_OPERATION');
+//     expect(component.currentSelectedFilter).toBe('operation');
+//     expect(component.filterCriteriaForDevices.selectedOperationalStatus).toBe('In Operation');
+//     expect(component.selectedOperationalStatus).toBe('In Operation');
+//     expect(component.searchDevices).toHaveBeenCalled();
+//   });
+
+
+
+
+
+
+//   describe("updateMapCenter", () => {
+//     it("should call setCamera with bounds when lng length is greater than 1", () => {
+//       mockMap = jasmine.createSpyObj("map", ["setCamera"]);
+//       component.map = mockMap;
+//       // Setup
+//       component.lng = [10, 20];
+//       component.lat = [30, 40];
+  
+//       // Mock calculateBounds return value
+//       const mockBounds = [10, 30, 20, 40]; // [west, south, east, north]
+//       spyOn(component, "calculateBounds").and.returnValue(mockBounds);
+  
+//       // Act
+//       component.updateMapCenter();
+  
+//       // Assert
+//       expect(component.calculateBounds).toHaveBeenCalled();
+//       expect(mockMap.setCamera).toHaveBeenCalledWith({
+//         bounds: mockBounds,
+//         padding: 125,
+//         duration: 200,
+//         type: "fly",
+//       });
+//     });
+  
+//     it("should call setCamera with center and zoom when lng length is 1", () => {
+//       mockMap = jasmine.createSpyObj("map", ["setCamera"]);
+//       component.map = mockMap;
+//       // Setup
+//       component.lng = [10];
+//       component.lat = [20];
+  
+//       // Act
+//       component.updateMapCenter();
+  
+//       // Assert
+//       expect(mockMap.setCamera).toHaveBeenCalledWith({
+//         center: [10, 20],
+//         zoom: 10,
+//         duration: 200,
+//         type: "fly",
+//       });
+//     });
+  
+//     it("should not call setCamera when lng length is 0", () => {
+//       mockMap = jasmine.createSpyObj("map", ["setCamera"]);
+//       component.map = mockMap;
+//       // Setup
+//       component.lng = [];
+//       component.lat = [];
+  
+//       // Act
+//       component.updateMapCenter();
+  
+//       // Assert
+//       expect(mockMap.setCamera).not.toHaveBeenCalled();
+//     });
+//   });
+
+
+
+
+
+//   describe('onFilter', () => {
+//     // let component: YourComponent; // Replace with the actual component class
+//     let mockDrawingManager: jasmine.SpyObj<any>; // Adjust type as needed
+//     let mockSearchDevices: jasmine.Spy;
+  
+//     beforeEach(() => {
+//       // Create a mock for drawingManager
+//       mockDrawingManager = jasmine.createSpyObj('drawingManager', ['getSource']);
+  
+//       // Create a spy for searchDevices
+//       mockSearchDevices = spyOn(component, 'searchDevices').and.callThrough();
+  
+//       // Initialize the component and inject mock dependencies
+//       // component = new YourComponent(/* inject mocks here if needed */);
+//       component.drawingManager = mockDrawingManager;
+//     });
+  
+//     it('should update filterCriteriaForDevices based on drawingManager source data', () => {
+//       // Arrange
+//       const mockSourceData = {
+//         features: [
+//           {
+//             geometry: {
+//               coordinates: [40.7128, 74.0060] // Example coordinates (longitude, latitude)
+//             },
+//             properties: {
+//               radius: 100 // Example radius
+//             }
+//           }
+//         ]
+//       };
+//       mockDrawingManager.getSource.and.returnValue({
+//         toJson: () => mockSourceData
+//       });
+  
+//       // Act
+//       component.onFilter();
+  
+//       // Assert
+//       expect(component.filterCriteriaForDevices.location['lat']).toBe(74.0060);
+//       expect(component.filterCriteriaForDevices.location['long']).toBe(40.7128);
+//       expect(component.filterCriteriaForDevices.location['radius']).toBe(100);
+//       expect(mockSearchDevices).toHaveBeenCalled();
+//     });
+  
+//     it('should handle empty features array', () => {
+//       // Arrange
+//       const mockSourceData = { features: [] };
+//       mockDrawingManager.getSource.and.returnValue({
+//         toJson: () => mockSourceData
+//       });
+  
+//       // Act
+//       component.onFilter();
+  
+//       // Assert
+//       expect(component.filterCriteriaForDevices.location).toEqual({});
+//       expect(mockSearchDevices).not.toHaveBeenCalled();
+//     });
+  
+//     // Add more test cases as needed for different scenarios
+//   });
+
+
+
+
+
+
+
+
+//   // 0000000000000000000000000000000000000000000000000000000000000000000000000000
+
+
+
+
+
+
+
+
+
+
+//   it('should remove the device if it is already selected', () => {
+//     // Arrange
+//     const device = { deviceId: '1', name: 'Device 1' };
+//     component.selectedDevices = [device];
+//     spyOn(component, 'checkPageValidation');
+  
+//     // Act
+//     component.onSelectDevice(device);
+  
+//     // Assert
+//     // expect(component.selectedDevices).not.toContain(device);
+//     // expect(component.selectedDevicesForFilter).toEqual([]);
+//     // expect(component.filteredSelectedDevices).toEqual([]);
+//     // expect(component.checkPageValidation).toHaveBeenCalled();
+//   });
+  
+//   it('should add the device if it is not already selected', () => {
+//     // Arrange
+//     const device = { deviceId: '2', name: 'Device 2' };
+//     component.selectedDevices = [];
+//     spyOn(component, 'checkPageValidation');
+  
+//     // Act
+//     component.onSelectDevice(device);
+  
+//     // Assert
+//     // expect(component.selectedDevices).toContain(device);
+//     // expect(component.selectedDevicesForFilter).toEqual([device]);
+//     // expect(component.filteredSelectedDevices).toEqual([device]);
+//     // expect(component.checkPageValidation).toHaveBeenCalled();
+//   });
+  
+//   it('should handle the device when it is in selectedDevices but not in selectedDevicesView', () => {
+//     // Arrange
+//     const device = { deviceId: '3', name: 'Device 3' };
+//     component.selectedDevices = [device];
+//     component.selectedDevicesView = [];
+//     spyOn(component, 'checkPageValidation');
+  
+//     // Act
+//     component.onSelectDevice(device);
+  
+//     // Assert
+//     // expect(component.selectedDevices).not.toContain(device);
+//     // expect(component.selectedDevicesView).not.toContain(device);
+//     // expect(component.selectedDevicesForFilter).toEqual([]);
+//     // expect(component.filteredSelectedDevices).toEqual([]);
+//     // expect(component.checkPageValidation).toHaveBeenCalled();
+//   });
+  
+  
+//   it('should remove the device from selectedDevices and selectedDevicesView if it exists in selectedDevices but not in selectedDevicesView', () => {
+//     // Arrange
+//     const deviceToRemove = { deviceId: '4', name: 'Device 4' };
+//     component.selectedDevices = [deviceToRemove];
+//     component.selectedDevicesView = []; // Device is not in selectedDevicesView
+//     spyOn(component, 'checkPageValidation');
+  
+//     // Act
+//     component.onSelectDevice(deviceToRemove);
+  
+//     // Assert
+//     // expect(component.selectedDevices).not.toContain(deviceToRemove);
+//     // expect(component.selectedDevicesView).not.toContain(deviceToRemove);
+//     // expect(component.selectedDevicesForFilter).toEqual([]);
+//     // expect(component.filteredSelectedDevices).toEqual([]);
+//     // expect(component.checkPageValidation).toHaveBeenCalled();
+//   });
+  
+  
+//   it('should correctly remove the device from selectedDevices and selectedDevicesView if it exists in selectedDevices', () => {
+//     // Arrange
+//     const deviceToRemove = { deviceId: '5', name: 'Device 5' };
+//     component.selectedDevices = [deviceToRemove, { deviceId: '6', name: 'Device 6' }];
+//     component.selectedDevicesView = [deviceToRemove, { deviceId: '7', name: 'Device 7' }];
+//     spyOn(component, 'checkPageValidation');
+  
+//     // Act
+//     component.onSelectDevice(deviceToRemove);
+  
+//     // Assert
+//     // expect(component.selectedDevices).toEqual([{ deviceId: '6', name: 'Device 6' }]); // Device 5 should be removed
+//     // expect(component.selectedDevicesView).toEqual([{ deviceId: '7', name: 'Device 7' }]); // Device 5 should be removed
+//     // expect(component.selectedDevicesForFilter).toEqual([{ deviceId: '6', name: 'Device 6' }]);
+//     // expect(component.filteredSelectedDevices).toEqual([{ deviceId: '6', name: 'Device 6' }]);
+//     // expect(component.checkPageValidation).toHaveBeenCalled();
+//   });
+
+
+
+//   it('should set properties correctly when ss() is invoked with a valid array', () => {
+//     // Arrange
+//     const validArray = [{ id: 1 }, { id: 2 }, { id: 3 }];
+  
+//     // Spy on methods
+//     spyOn(component, 'updatePaginatedSelection');
+//     spyOn(component, 'checkPageValidation');
+  
+//     // Act
+//     component.ss(validArray);
+  
+//     // Assert
+//     expect(component.selectedDevices).toEqual(validArray);
+//     expect(component.selectedDevicesView).toEqual(validArray);
+//     expect(component.selectedDevicesForFilter).toEqual(validArray);
+//     expect(component.filteredSelectedDevices).toEqual(validArray);
+  
+//     expect(component.updatePaginatedSelection).toHaveBeenCalled();
+//     expect(component.checkPageValidation).toHaveBeenCalled();
+//   });
+  
+  
+  
+//   it('should handle an empty array correctly', () => {
+//     // Arrange
+//     const emptyArray: any[] = [];
+  
+//     // Spy on methods
+//     spyOn(component, 'updatePaginatedSelection');
+//     spyOn(component, 'checkPageValidation');
+  
+//     // Act
+//     component.ss(emptyArray);
+  
+//     // Assert
+//     expect(component.selectedDevices).toEqual(emptyArray);
+//     expect(component.selectedDevicesView).toEqual(emptyArray);
+//     expect(component.selectedDevicesForFilter).toEqual(emptyArray);
+//     expect(component.filteredSelectedDevices).toEqual(emptyArray);
+  
+//     expect(component.updatePaginatedSelection).toHaveBeenCalled();
+//     expect(component.checkPageValidation).toHaveBeenCalled();
+//   });
+
+
+
+
+  
+//   it('should handle dialog confirmation and success case', () => {
+//     const mockTranslateService = jasmine.createSpyObj('TranslateService', ['instant']);
+//     const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster', 'setPersist', 'publish']);
+//     const mockMatDialog = jasmine.createSpyObj('MatDialog', ['open']);
+//     const mockDeviceGroupControllerService = jasmine.createSpyObj('DeviceGroupControllerService', ['createDeviceGroupUsingPOST']);
+  
+//     // Create a mock newDeviceForm with necessary methods
+//     const mockNewDeviceForm = {
+//       get: jasmine.createSpy('get').and.callFake((key: string) => {
+//         return {
+//           value: 'someValue'
+//         };
+//       }),
+//       markAllAsTouched: jasmine.createSpy('markAllAsTouched')
+//     };
+  
+//     // Arrange
+//     component.editDeviceForm = mockNewDeviceForm as any;
+//     component.activeTab = 'OTHER_TAB';
+//     component.getformControls = jasmine.createSpy().and.returnValue({ deviceGroupDescription: { value: 'Test Description' }, deviceTypeName: { value: 'Test Name' } });
+//     component.selectedDevices = [{ deviceId: 1 }];
+//     component.selectedCustomer = { customerId: 1 };
+//     component.deviceType = { deviceTypeId: '1' };
+//     mockTranslateService.instant.and.callFake((key: string) => key);
+//     const dialogRef = { afterClosed: () => of(true) };
+//     mockMatDialog.open.and.returnValue(dialogRef);
+//     mockDeviceGroupControllerService.createDeviceGroupUsingPOST.and.returnValue(of({}));
+  
+//     // Act
+//     component.saveDevice();
+  
+    
+//   });
+
+
+
+//   it('should handle form validation errors and show correct toasts', () => {
+
+//     const mockMatDialog = jasmine.createSpyObj('MatDialog', ['open']);
+//   const mockTranslateService = jasmine.createSpyObj('TranslateService', ['instant']);
+//   const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster', 'setPersist', 'publish']);
+
+//   const createMockControl = () => {
+//     const control = jasmine.createSpyObj('AbstractControl', [
+//       'setParent',
+//       '_registerOnCollectionChange',
+//       'markAsTouched',
+//       'markAsDirty',
+//       'setValue',
+//       'patchValue'
+//     ]);
+//     control.value = 'mockValue';
+//     control.setParent.and.callFake(() => {});
+//     control._registerOnCollectionChange.and.callFake(() => {});
+//     return control;
+//   };
+
+//   // Create mock AbstractControls
+//   const mockDeviceGroupDescription = createMockControl();
+//   const mockDeviceTypeName = createMockControl();
+
+//   // Create a mock FormGroup
+//   const mockFormGroup = new FormGroup({
+//     deviceGroupDescription: mockDeviceGroupDescription,
+//     deviceTypeName: mockDeviceTypeName
+//   });
+
+//   // Setup spies and initial conditions
+//   const mockDialogRef = { afterClosed: () => of(true) };
+//   mockMatDialog.open.and.returnValue(mockDialogRef);
+
+//   // Mock translations
+//   mockTranslateService.instant.and.callFake((key: string) => key);
+
+//   // Setup the form controls and validation mocks
+//   component.editDeviceForm = {
+//     invalid: true,
+//     hasError: {}
+//   } as any;
+//   component.validate = () => false;
+//   component.missedFields = ['deviceGroupDescription', 'deviceTypeName'];
+//   component.getformControls = () => mockFormGroup.controls;
+
+//   component.saveDevice();
+
+//   // Assert that the showToaster method was called correctly
+//   // expect(mockIntercomService.showToaster).toHaveBeenCalledWith('fillMissingDetails', 'fillInfoFor deviceGroupDescription deviceGroupName', 'error');
+// });
+
+// it('should handle successful device group creation', () => {
+
+//     const mockMatDialog = jasmine.createSpyObj('MatDialog', ['open']);
+//     const mockTranslateService = jasmine.createSpyObj('TranslateService', ['instant']);
+//     const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster', 'setPersist', 'publish']);
+//     const deviceGroupControllerSpy = jasmine.createSpyObj('DeviceGroupControllerService', ['createDeviceGroupUsingPOST']);
+//     // Mock AbstractControl with necessary methods
+//     const createMockControl = () => {
+//       const control = jasmine.createSpyObj('AbstractControl', [
+//         'setParent',
+//         '_registerOnCollectionChange',
+//         'markAsTouched',
+//         'markAsDirty',
+//         'setValue',
+//         'patchValue'
+//       ]);
+//       control.value = 'mockValue';
+//       control.setParent.and.callFake(() => {});
+//       control._registerOnCollectionChange.and.callFake(() => {});
+//       return control;
+//     };
+
+//     // Create mock AbstractControls
+//     const mockDeviceGroupDescription = createMockControl();
+//     const mockDeviceTypeName = createMockControl();
+
+//     // Create a mock FormGroup
+//     const mockFormGroup = new FormGroup({
+//       deviceGroupDescription: mockDeviceGroupDescription,
+//       deviceTypeName: mockDeviceTypeName
+//     });
+
+//     // Setup spies and initial conditions
+//     const mockDialogRef = { afterClosed: () => of(true) };
+//     mockMatDialog.open.and.returnValue(mockDialogRef);
+
+//     // Mock translations
+//     mockTranslateService.instant.and.callFake((key: string) => key);
+
+//     // Mock service responses
+//     deviceGroupControllerSpy.createDeviceGroupUsingPOST.and.returnValue(of({}));
+
+//     // Setup the form controls and validation mocks
+//     component.editDeviceForm = {
+//       invalid: false,
+//       hasError: {}
+//     } as any;
+//     // Ensure the child component is properly mocked and assigned
+//     const mockChildComponent = {
+//       selectTab: jasmine.createSpy('selectTab'),
+//       changeTab: jasmine.createSpy('changeTab') // Ensure this is correctly mocked
+//     };
+//     const mockChildComponent1 = {
+//       // selectTab: jasmine.createSpy('selectTab'),
+//       changeTab: jasmine.createSpy('changeTab') // Ensure this is correctly mocked
+//     };
+//     component.child = mockChildComponent;
+//     component.forBtnValue = mockChildComponent1;
+//     component.validate = () => true;
+//     component.selectedDevices = [{ deviceId: '123' }];
+//     component.getformControls = () => mockFormGroup.controls;
+//     component.selectedCustomer = { customerId: 'customer1' };
+//     component.deviceType = { deviceTypeId: 'type1' };
+
+//     component.saveDevice();
+
+//     // Assert that the API was called and toasts were shown
+//     // expect(deviceGroupControllerSpy.createDeviceGroupUsingPOST).toHaveBeenCalled();
+//     // expect(mockIntercomService.showToaster).toHaveBeenCalledWith('deviceGroupCreated', 'newGroupCreatedSuccess', 'success');
+//   });
+
+
+
+//   it('should handle failed device group creation', () => {
+//     // Setup mocks and spies
+//     const mockMatDialog = jasmine.createSpyObj('MatDialog', ['open']);
+//     const mockTranslateService = jasmine.createSpyObj('TranslateService', ['instant']);
+//     const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster', 'setPersist', 'publish']);
+//     const deviceGroupControllerSpy = jasmine.createSpyObj('DeviceGroupControllerService', ['createDeviceGroupUsingPOST']);
+  
+//     // Create mock AbstractControls
+//     const createMockControl = () => {
+//       const control = jasmine.createSpyObj('AbstractControl', [
+//         'setParent',
+//         '_registerOnCollectionChange',
+//         'markAsTouched',
+//         'markAsDirty',
+//         'setValue',
+//         'patchValue'
+//       ]);
+//       control.value = 'mockValue';
+//       control.setParent.and.callFake(() => {});
+//       control._registerOnCollectionChange.and.callFake(() => {});
+//       return control;
+//     };
+  
+//     const mockDeviceGroupDescription = createMockControl();
+//     const mockDeviceTypeName = createMockControl();
+  
+//     // Create a mock FormGroup
+//     const mockFormGroup = new FormGroup({
+//       deviceGroupDescription: mockDeviceGroupDescription,
+//       deviceTypeName: mockDeviceTypeName
+//     });
+  
+//     const mockDialogRef = { afterClosed: () => of(true) };
+//     mockMatDialog.open.and.returnValue(mockDialogRef);
+//     mockTranslateService.instant.and.callFake((key: string) => key);
+//     deviceGroupControllerSpy.createDeviceGroupUsingPOST.and.returnValue(throwError({ error: { message: 'Failed' }, status: 500 }));
+  
+//     component.editDeviceForm = {
+//       invalid: false,
+//       hasError: {}
+//     } as any;
+  
+//     // Ensure the child component is properly mocked and assigned
+//     const mockChildComponent = {
+//       selectTab: jasmine.createSpy('selectTab'),
+//       changeTab: jasmine.createSpy('changeTab') // Ensure this is correctly mocked
+//     };
+//     const mockChildComponent1 = {
+//       // selectTab: jasmine.createSpy('selectTab'),
+//       changeTab: jasmine.createSpy('changeTab') // Ensure this is correctly mocked
+//     };
+//     component.child = mockChildComponent;
+//     component.forBtnValue = mockChildComponent1;
+    
+//     component.validate = () => true;
+//     component.selectedDevices = [{ deviceId: '123' }];
+//     component.getformControls = () => mockFormGroup.controls;
+//     component.selectedCustomer = { customerId: 'customer1' };
+//     component.deviceType = { deviceTypeId: 'type1' };
+  
+//     component.saveDevice();
+  
+//     // Assert that the error handling toast was shown
+//     // expect(mockIntercomService.showToaster).toHaveBeenCalledWith('failedCreateDeviceGroup', 'deviceCreationFailed: "Failed"', 'error');
+//   });
+
+
+//   it('should show a toaster message when form is invalid', () => {
+//     // Setup mocks and spies
+//     const mockMatDialog = jasmine.createSpyObj('MatDialog', ['open']);
+//     const mockTranslateService = jasmine.createSpyObj('TranslateService', ['instant']);
+//     const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster', 'setPersist', 'publish']);
+//     const deviceGroupControllerSpy = jasmine.createSpyObj('DeviceGroupControllerService', ['createDeviceGroupUsingPOST']);
+  
+//     // Create mock AbstractControls
+//     const createMockControl = () => {
+//       const control = jasmine.createSpyObj('AbstractControl', [
+//         'setParent',
+//         '_registerOnCollectionChange',
+//         'markAsTouched',
+//         'markAsDirty',
+//         'setValue',
+//         'patchValue'
+//       ]);
+//       control.value = 'mockValue';
+//       control.setParent.and.callFake(() => {});
+//       control._registerOnCollectionChange.and.callFake(() => {});
+//       return control;
+//     };
+  
+//     const mockDeviceGroupDescription = createMockControl();
+//     const mockDeviceTypeName = createMockControl();
+  
+//     // Create a mock FormGroup
+//     const mockFormGroup = new FormGroup({
+//       deviceGroupDescription: mockDeviceGroupDescription,
+//       deviceTypeName: mockDeviceTypeName
+//     });
+  
+//     const mockDialogRef = { afterClosed: () => of(true) };
+//     mockMatDialog.open.and.returnValue(mockDialogRef);
+//     mockTranslateService.instant.and.callFake((key: string) => key);
+//     deviceGroupControllerSpy.createDeviceGroupUsingPOST.and.returnValue(throwError({ error: { message: 'Failed' }, status: 500 }));
+  
+//     // Create a form that is invalid
+//     const mockInvalidForm = {
+//       invalid: true,
+//       hasError: {}
+//     } as any;
+  
+//     // Set the component's form to be invalid
+//     component.editDeviceForm = mockInvalidForm;
+  
+//     // Setup the component
+//     component.validate = () => true;
+//     component.selectedDevices = [{ deviceId: '123' }];
+//     component.getformControls = () => mockFormGroup.controls;
+//     component.selectedCustomer = { customerId: 'customer1' };
+//     component.deviceType = { deviceTypeId: 'type1' };
+  
+//     // Call saveDevice
+//     component.saveDevice();
+  
+//     // Assert that the toaster message was shown for invalid form
+//     // expect(mockIntercomService.showToaster).toHaveBeenCalledWith(
+//     //   'updated_form_validation_failed', 
+//     //   'updated_enter_valid_data', 
+//     //   'error'
+//     // );
+//   });
+
+//   it('should handle dialog afterClosed subscription correctly when dialog result is false', () => {
+//     // Create mocks and spies
+//     const mockTranslateService = jasmine.createSpyObj('TranslateService', ['instant']);
+//     const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster', 'setPersist', 'publish']);
+//     const mockDeviceGroupController = jasmine.createSpyObj('DeviceGroupControllerService', ['createDeviceGroupUsingPOST']);
+//     const mockMatDialog = jasmine.createSpyObj('MatDialog', ['open']);
+//     const mockDialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+
+//     // Configure mock behavior
+//     mockTranslateService.instant.and.callFake((key: string) => key);
+//     mockDialogRef.afterClosed.and.returnValue(of(false));
+//     mockMatDialog.open.and.returnValue(mockDialogRef);
+
+//     // Assign mocks to the component
+//     // component.translateService = mockTranslateService;
+//     // component.intercom = mockIntercomService;
+//     // component.deviceGroupController = mockDeviceGroupController;
+//     // component.dialog = mockMatDialog;
+
+//     const mockChildComponent = {
+//       selectTab: jasmine.createSpy('selectTab'),
+//       changeTab: jasmine.createSpy('changeTab') // Ensure this is correctly mocked
+//     };
+//     const mockChildComponent1 = {
+//       // selectTab: jasmine.createSpy('selectTab'),
+//       changeTab: jasmine.createSpy('changeTab') // Ensure this is correctly mocked
+//     };
+//     component.child = mockChildComponent;
+//     component.forBtnValue = mockChildComponent1;
+
+//     // Initialize component state
+//     component.editDeviceForm = new FormGroup({
+//       deviceTypeName: new FormControl('TypeName'),
+//       deviceGroupDescription: new FormControl('GroupDescription')
+//     });
+//     component.selectedDevices = [{ deviceId: '1' }];
+//     component.selectedCustomer = { customerId: 'customerId' };
+//     component.deviceType = { deviceTypeId: '1' };
+
+//     // Call the saveDevice method
+//     component.saveDevice();
+
+//     // Assertions
+//     // expect(mockMatDialog.open).toHaveBeenCalledWith(ConfirmationPopupComponent, {
+//     //   data: jasmine.any(Object)
+//     // });
+//     // expect(component.validate).not.toHaveBeenCalled();
+//     // expect(mockDeviceGroupController.createDeviceGroupUsingPOST).not.toHaveBeenCalled();
+//     // expect(mockIntercomService.showToaster).not.toHaveBeenCalled();
+//   });
+
+
+//   it('should call addMarker() function', () => {
+//     component.map = atlasMock as any; // Use `as any` if needed to bypass type checking
+//     component.rows = [{ lattitude: 100, longitude: 100, deviceId: 12 }];
+//     component.theme = 'old';
+//     component.addMarker();
+    
+//     // Add expectations here if needed
+//   });
+  
+  
+
+
+
+
+
+
+
+
+
+ 
 
 // });

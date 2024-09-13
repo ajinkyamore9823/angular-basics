@@ -376,7 +376,7 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
     public errorHandlingService: ErrorHandlingService,
     private router: Router,
     private deviceTypeController: DeviceTypeControllerService,
-    private deviceController: DeviceControllerService,
+    public deviceController: DeviceControllerService,
     private deviceGroupController: DeviceGroupControllerService,
     private deviceTypeControllerService: DeviceTypeControllerService,
     private dialog: MatDialog,

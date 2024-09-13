@@ -232,7 +232,7 @@ describe("NewDeviceScreenComponent", () => {
 
 
 
-  it('should handle saveDevice correctly', () => {
+  it("should handle saveDevice correctly", () => {
     // Setup translations
     // mockTranslateService.instant.and.callFake((key: string) => key);
 
@@ -313,94 +313,126 @@ describe("NewDeviceScreenComponent", () => {
     //   customerId: 'customerId'
     // });
     // expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/device-mgmt/device-type/deviceTypeId');
-  
+
     // Mocking FormControl and FormGroup
-const mockFormControls = {
-  acronym: new FormControl('acronymValue'),
-  deviceType: new FormControl('deviceTypeValue'),
-  deviceTypeName: new FormControl('deviceTypeNameValue')
-};
+    const mockFormControls = {
+      acronym: new FormControl("acronymValue"),
+      deviceType: new FormControl("deviceTypeValue"),
+      deviceTypeName: new FormControl("deviceTypeNameValue"),
+    };
 
-component.newDeviceForm = new FormGroup(mockFormControls);
+    component.newDeviceForm = new FormGroup(mockFormControls);
 
-// Mock methods
-component.validate = jasmine.createSpy('validate').and.returnValue(true);
-component.getformControls = jasmine.createSpy('getformControls').and.returnValue(mockFormControls);
-component.newDeviceForm.hasError = jasmine.createSpy('hasError').and.callFake(() => false);
+    // Mock methods
+    component.validate = jasmine.createSpy("validate").and.returnValue(true);
+    component.getformControls = jasmine
+      .createSpy("getformControls")
+      .and.returnValue(mockFormControls);
+    component.newDeviceForm.hasError = jasmine
+      .createSpy("hasError")
+      .and.callFake(() => false);
 
-// Mock response for HTTP request
-// const mockResponse = {
-//   deviceType: 'deviceType',
-//   deviceTypeId: 'deviceTypeId',
-//   deviceTypeName: 'deviceTypeName',
-//   initConfigStatus: 'initConfigStatus',
-//   acronym: 'acronym',
-// };
+    // Mock response for HTTP request
+    // const mockResponse = {
+    //   deviceType: 'deviceType',
+    //   deviceTypeId: 'deviceTypeId',
+    //   deviceTypeName: 'deviceTypeName',
+    //   initConfigStatus: 'initConfigStatus',
+    //   acronym: 'acronym',
+    // };
 
-// Mock response for HTTP request
-const mockResponse = {
-  deviceType: undefined, 
-  deviceTypeId: undefined, 
-  deviceTypeName: undefined, 
-  initConfigStatus: undefined, 
-  acronym: undefined, 
-  protocolId: 432, 
-  otaTypeId: 123, 
-  customerId: 111
-};
+    // Mock response for HTTP request
+    const mockResponse = {
+      deviceType: undefined,
+      deviceTypeId: undefined,
+      deviceTypeName: undefined,
+      initConfigStatus: undefined,
+      acronym: undefined,
+      protocolId: 432,
+      otaTypeId: 123,
+      customerId: 111,
+    };
 
+    const mockHttpEvent: HttpEvent<any> = new HttpResponse({
+      body: mockResponse,
+    });
 
-const mockHttpEvent: HttpEvent<any> = new HttpResponse({
-  body: mockResponse
-});
+    mockDeviceTypeController.createDeviceTypeUsingPOST.and.returnValue(
+      of(mockHttpEvent)
+    );
 
-mockDeviceTypeController.createDeviceTypeUsingPOST.and.returnValue(of(mockHttpEvent));
+    // Set required properties
+    component.selectedOTAId = 123;
+    component.selectedProtocolId = 432;
+    component.selectedCustomerId = 111;
 
-// Set required properties
-component.selectedOTAId = 123;
-component.selectedProtocolId = 432;
-component.selectedCustomerId = 111;
+    // Call the method
+    component.saveDevice();
 
-// Call the method
-component.saveDevice();
+    // Assertions for successful operation
+    expect(mockTranslateService.instant).toHaveBeenCalledWith(
+      component.FILL_MISSING_DETAILS
+    );
+    expect(mockTranslateService.instant).toHaveBeenCalledWith(
+      component.FILL_INFO_FOR
+    );
+    expect(mockTranslateService.instant).toHaveBeenCalledWith(
+      component.FORM_VALIDATION_FAILED
+    );
+    expect(mockTranslateService.instant).toHaveBeenCalledWith(
+      component.ENTER_VALID_DATA
+    );
+    expect(mockTranslateService.instant).toHaveBeenCalledWith(
+      component.PLEASE_WAIT
+    );
+    expect(mockTranslateService.instant).toHaveBeenCalledWith(
+      component.CREATING_DEVICE_TYPE
+    );
+    expect(mockTranslateService.instant).toHaveBeenCalledWith(
+      component.DEVICE_TYPE_CREATED_TITLE
+    );
+    expect(mockTranslateService.instant).toHaveBeenCalledWith(
+      component.DEVICE_TYPE_CREATED_MESSAGE
+    );
+    expect(mockTranslateService.instant).toHaveBeenCalledWith(
+      component.DEVICE_TYPE_CREATION_FAILED
+    );
 
-// Assertions for successful operation
-expect(mockTranslateService.instant).toHaveBeenCalledWith(component.FILL_MISSING_DETAILS);
-expect(mockTranslateService.instant).toHaveBeenCalledWith(component.FILL_INFO_FOR);
-expect(mockTranslateService.instant).toHaveBeenCalledWith(component.FORM_VALIDATION_FAILED);
-expect(mockTranslateService.instant).toHaveBeenCalledWith(component.ENTER_VALID_DATA);
-expect(mockTranslateService.instant).toHaveBeenCalledWith(component.PLEASE_WAIT);
-expect(mockTranslateService.instant).toHaveBeenCalledWith(component.CREATING_DEVICE_TYPE);
-expect(mockTranslateService.instant).toHaveBeenCalledWith(component.DEVICE_TYPE_CREATED_TITLE);
-expect(mockTranslateService.instant).toHaveBeenCalledWith(component.DEVICE_TYPE_CREATED_MESSAGE);
-expect(mockTranslateService.instant).toHaveBeenCalledWith(component.DEVICE_TYPE_CREATION_FAILED);
+    expect(component.validate).toHaveBeenCalled();
+    expect(component.getformControls).toHaveBeenCalled();
+    // expect(mockDeviceTypeController.createDeviceTypeUsingPOST).toHaveBeenCalledWith({
+    //   acronym: 'acronymValue',
+    //   deviceType: 'deviceTypeValue',
+    //   deviceTypeName: 'deviceTypeNameValue',
+    //   otaTypeId: 'otaTypeId',
+    //   protocolId: 'protocolId',
+    //   customerId: 'customerId'
+    // });
+    expect(
+      mockDeviceTypeController.createDeviceTypeUsingPOST
+    ).toHaveBeenCalledWith({
+      acronym: "acronymValue",
+      deviceType: "deviceTypeValue",
+      deviceTypeName: "deviceTypeNameValue",
+      otaTypeId: 123,
+      protocolId: 432,
+      customerId: 111,
+    });
 
-expect(component.validate).toHaveBeenCalled();
-expect(component.getformControls).toHaveBeenCalled();
-// expect(mockDeviceTypeController.createDeviceTypeUsingPOST).toHaveBeenCalledWith({
-//   acronym: 'acronymValue',
-//   deviceType: 'deviceTypeValue',
-//   deviceTypeName: 'deviceTypeNameValue',
-//   otaTypeId: 'otaTypeId',
-//   protocolId: 'protocolId',
-//   customerId: 'customerId'
-// });
-expect(mockDeviceTypeController.createDeviceTypeUsingPOST).toHaveBeenCalledWith({
-  acronym: 'acronymValue', 
-  deviceType: 'deviceTypeValue', 
-  deviceTypeName: 'deviceTypeNameValue', 
-  otaTypeId: 123, 
-  protocolId: 432, 
-  customerId: 111
-});
-
-// expect(mockIntercomService.showToaster).toHaveBeenCalledWith('PLEASE_WAIT', 'CREATING_DEVICE_TYPE', 'LOADING', 30);
-// expect(mockIntercomService.showToaster).toHaveBeenCalledWith('DEVICE_TYPE_CREATED_TITLE', 'DEVICE_TYPE_CREATED_MESSAGE', 'SUCCESS');
-expect(mockIntercomService.publish).toHaveBeenCalledWith('selectedDevice', mockResponse);
-expect(mockIntercomService.setPersist).toHaveBeenCalledWith('selectedDevice', mockResponse);
-// expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/device-mgmt/device-type/deviceTypeId');
-expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/device-mgmt/device-type/undefined');
-
+    // expect(mockIntercomService.showToaster).toHaveBeenCalledWith('PLEASE_WAIT', 'CREATING_DEVICE_TYPE', 'LOADING', 30);
+    // expect(mockIntercomService.showToaster).toHaveBeenCalledWith('DEVICE_TYPE_CREATED_TITLE', 'DEVICE_TYPE_CREATED_MESSAGE', 'SUCCESS');
+    expect(mockIntercomService.publish).toHaveBeenCalledWith(
+      "selectedDevice",
+      mockResponse
+    );
+    expect(mockIntercomService.setPersist).toHaveBeenCalledWith(
+      "selectedDevice",
+      mockResponse
+    );
+    // expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/device-mgmt/device-type/deviceTypeId');
+    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith(
+      "/screens/device-mgmt/device-type/undefined"
+    );
   });
 
 
@@ -572,6 +604,24 @@ expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/device-mgmt/devi
     component.ngOnInit();
 
   });
+
+
+
+
+  // it('should log an error when getProtocolList fails', () => {
+
+  //   const deviceServiceSpy = jasmine.createSpyObj('DeviceManagementService', ['getProtocolList', 'getOTAListList']);
+  //   // Arrange: Make the getProtocolList call return an error
+  //   const errorResponse = { status: 500, message: 'Internal Server Error' };
+  //   deviceServiceSpy.getProtocolList.and.returnValue(throwError(errorResponse));
+  //   spyOn(console, 'error');
+  //   // Act: Call ngOnInit to trigger the service call
+  //   component.ngOnInit();
+
+  //   // Assert: Check that console.error was called with the correct error
+  //   expect(console.error).toHaveBeenCalledWith('Error fetching Protocol List:', errorResponse);
+  // });
+
 
 
   

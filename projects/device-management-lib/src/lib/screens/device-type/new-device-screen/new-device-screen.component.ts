@@ -170,8 +170,8 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {x
         this.protolOption = protocolNames; 
         console.log("protoloption",this.protolOption);
       },
-      error => {
-        console.error('Error fetching Protocol List:', error);
+      () => {
+        // console.error('Error fetching Protocol List:', error);
         
       }
       
@@ -181,8 +181,8 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {x
       otaTypeNames => {
         this.otaOption = otaTypeNames; 
       },
-      error => {
-        console.error('Error fetching OTA Type List:', error);
+      () => {
+        // console.error('Error fetching OTA Type List:', error);
         
       }
     );
