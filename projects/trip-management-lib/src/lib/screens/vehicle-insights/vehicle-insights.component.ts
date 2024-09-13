@@ -26,7 +26,8 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
   POPULATION_AVG = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.POPULATION_AVG';
   RANGE = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.RANGE';
   TEMP_VARIATION = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.TEMP_VARIATION';
-  TEMPERATURE = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.TEMPERATURE';
+  TEMPERATURE_CELCIUS = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.TEMPERATURE_CELCIUS';
+  TEMPERATURE_FAHRENHEIT = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.TEMPERATURE_FAHRENHEIT';
   CC_DEGRADATION = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CC_DEGRADATION';
   CC_SEC = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CC_SEC';
 
@@ -37,6 +38,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
   chartDataTemperature: any
   chartDataCCTime: any
   routeSubscribe: Subscription;
+  userPrefUnitTemperature: any;
 
   constructor(private activatedRoute: ActivatedRoute, private batteryRangeControllerService: BatteryRangeControllerService, private intercom: IntercomService, private route: Router, private translateService: TranslateService) { }
 
@@ -83,6 +85,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
     this.batteryRangeControllerService.getDetailsOfTemperatureUsingGET(this.vehicleId)
       .subscribe((response) => {
         this.chartDataTemperature = response['temperatureDetailsList'];
+        this.userPrefUnitTemperature = response['userPrefUnitTemperature'];
         this.createChartForTemperature()
       }
       );
@@ -239,9 +242,15 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
       // jscpd:ignore-start
   */ 
   createChartForTemperature() {
+    let temperatureTitle = '';
+
+    if (this.userPrefUnitTemperature === 'celsius') {
+      temperatureTitle = this.translateService.instant(this.TEMPERATURE_CELCIUS);
+    } else {
+      temperatureTitle = this.translateService.instant(this.TEMPERATURE_FAHRENHEIT);
+    } 
     const temp_variation = this.translateService.instant (this.TEMP_VARIATION);
     const cycle = this.translateService.instant (this.CYCLE);
-    const temperature = this.translateService.instant (this.TEMPERATURE);
     const range = this.translateService.instant (this.RANGE);
     const population_avg = this.translateService.instant (this.POPULATION_AVG);
 
@@ -298,7 +307,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
 
       yAxis: {
         title: {
-          text: temperature,
+          text: temperatureTitle,
           margin: 15,
           style: {
             color: 'white',
@@ -346,7 +355,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
       },
       {
         type: 'line',
-        name: temperature,
+        name: temperatureTitle,
         data: this.getTempPredMean(),
         marker: {
           symbol: 'circle',
@@ -373,7 +382,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
     const cc_sec = this.translateService.instant (this.CC_SEC);
     const range = this.translateService.instant (this.RANGE);
     const population_avg = this.translateService.instant (this.POPULATION_AVG);
-    const temperature = this.translateService.instant (this.TEMPERATURE);
+    const temperature = this.translateService.instant (this.TEMPERATURE_CELCIUS);
 
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;

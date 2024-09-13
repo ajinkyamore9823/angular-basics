@@ -2457,7 +2457,8 @@
       "POPULATION_AVG": "Moyenne de la population",
       "RANGE": "Autonomie",
       "TEMP_VARIATION": "Variation de température",
-      "TEMPERATURE": "Température (C)",
+      "TEMPERATURE_CELCIUS": "Température (C)",
+      "TEMPERATURE_FAHRENHEIT": "Température (F)",
       "CC_DEGRADATION": "Dégradation CC-Temps",
       "CC_SEC": "CC-Temps (sec)"
     },

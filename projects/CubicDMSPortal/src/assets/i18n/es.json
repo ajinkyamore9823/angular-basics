@@ -2574,7 +2574,8 @@
       "POPULATION_AVG": "Promedio de población",
       "RANGE": "Rango",
       "TEMP_VARIATION": "Variación de temperatura",
-      "TEMPERATURE": "Temperatura (C)",
+      "TEMPERATURE_CELCIUS": "Temperatura (C)",
+      "TEMPERATURE_FAHRENHEIT": "Temperatura (F)",
       "CC_DEGRADATION": "Degradación del tiempo CC",
       "CC_SEC": "Tiempo-CC (sec)"
     },
