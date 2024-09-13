@@ -46,7 +46,8 @@ const vehicleResponse = {
     "remainingKilometers" : 2716,
     "remainingMiles" : 1687.64,
     "vehicleId" : 27,
-    "vin" : "1F9VZ23S9A5903540"
+    "vin" : "1F9VZ23S9A5903540",
+    "progressBarData": { remainingLifePercentage: 6.76, status: 'Critical' }
   } ],
   "goodComponentsCount" : 23,
   "badComponentsCount" : 4,
@@ -187,7 +188,7 @@ describe('VehicleComponentListComponent', () => {
   });
 
   class VehicleResourceServiceMock {
-    downloadVehicleComponentsInExcelUsingGET(
+    downloadVehicleComponentsUsingGET(
       customerId: string,
       vehicleBrand?: string,
       fleetId?: number,
@@ -220,21 +221,23 @@ describe('VehicleComponentListComponent', () => {
   }
 
   it('should open the download popup and handle the download process', () => {
+    const format = 'xls';
     const dialogSpy = spyOn(dialog, 'open').and.returnValue({
       afterClosed: () => of(true),
     } as MatDialogRef<DownloadPopupComponent>);
   
-    const downloadSpy = spyOn(vehicleResourceService, 'downloadVehicleComponentsInExcelUsingGET').and.callThrough();
+    const downloadSpy = spyOn(vehicleResourceService, 'downloadVehicleComponentsUsingGET').and.callThrough();
     const translateSpy = spyOn(component['translateService'], 'instant').and.callFake((key: string) => key);
     const intercomSpy = spyOn(component['intercom'], 'showToaster');
   
-    component.onDownloadClick();
+    component.onDownloadClick(format);
   
     expect(dialogSpy).toHaveBeenCalledWith(DownloadPopupComponent, {
       data: {
         action: 'compList',
-        msg: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.YOU_ARE_ABOUT',
+        msg: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.DOWNLOAD_CONFIRM_MSG',
         vinId: component.vin,
+        format: 'xls'
       },
       backdropClass: 'blur-background',
     });
@@ -243,11 +246,13 @@ describe('VehicleComponentListComponent', () => {
       component.selectedCustomerId,
       undefined,
       component.fleetId ? parseInt(component.fleetId, 10) : undefined,
+      format,
       undefined,
       undefined,
       component.selectedSortType? component.selectedSortType : undefined,
       component.activeFilterStatus? component.activeFilterStatus : undefined,  
       component.selectedVehicleId,
+      undefined
     );
   
     expect(intercomSpy).toHaveBeenCalledWith(
@@ -257,7 +262,8 @@ describe('VehicleComponentListComponent', () => {
     );
   });
   
-  it('should handle error when downloadVehicleComponentsInExcelUsingGET returns 404 with Blob', fakeAsync(() => {
+  it('should handle error when downloadVehicleComponentsUsingGET returns 404 with Blob', fakeAsync(() => {
+    const format = 'xls';
     const errorBlob = new Blob([JSON.stringify({ detail: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.ERROR_MESSAGE' })], { type: 'application/json' });
     const errorResponse = { status: 404, error: errorBlob };
   
@@ -265,12 +271,12 @@ describe('VehicleComponentListComponent', () => {
       afterClosed: () => of(true),
     } as MatDialogRef<DownloadPopupComponent>);
   
-    spyOn(vehicleResourceService, 'downloadVehicleComponentsInExcelUsingGET').and.returnValue(throwError(errorResponse));
+    spyOn(vehicleResourceService, 'downloadVehicleComponentsUsingGET').and.returnValue(throwError(errorResponse));
   
     const translateSpy = spyOn(component['translateService'], 'instant').and.callFake((key: string) => key);
     const intercomSpy = spyOn(component['intercom'], 'showToaster');
   
-    component.onDownloadClick();
+    component.onDownloadClick(format);
   
     tick();
   
