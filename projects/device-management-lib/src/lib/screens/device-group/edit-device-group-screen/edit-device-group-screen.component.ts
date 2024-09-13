@@ -495,7 +495,8 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
   }
 
   valueChange(value) {
-    this.remainingText = 500 - value.length;
+    if(value!=undefined && value!=null)
+      this.remainingText = 500 - value.length;
   }
 
   updateAllComplete() {
@@ -673,7 +674,16 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
     this.valueChange(this.selectedDeviceGroup.description);
     this.groupCount = this.selectedDeviceGroup.totalDeviceCount;
     this.selectedDeviceGroupId = this.selectedDeviceGroup.id;
-    if (this.selectedDeviceGroupId != null) {
+    this.getDeviceGroupSummary(this.selectedDeviceGroupId);
+    document.addEventListener('click', (e) => {
+      if (this.menu && !this.menu.nativeElement.contains(e.target)) {
+        this.showMenu = false;
+      }
+    });
+  }
+  
+  getDeviceGroupSummary(selectedDeviceGroupId){
+    if (selectedDeviceGroupId != null) {
       this.deviceGroupController.getDeviceGroupSummaryUsingGET(this.selectedDeviceGroup.id).subscribe((respd: any) => {
         this.selectedDeviceType = respd.content[0].deviceType;
         if (this.selectedDeviceType == "27") {
@@ -756,11 +766,6 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
         //  this.onGoClicked(true);
       });
     }
-    document.addEventListener('click', (e) => {
-      if (this.menu && !this.menu.nativeElement.contains(e.target)) {
-        this.showMenu = false;
-      }
-    });
   }
 
   getformControls() {

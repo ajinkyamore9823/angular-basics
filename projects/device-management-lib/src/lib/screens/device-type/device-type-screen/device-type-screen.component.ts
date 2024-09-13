@@ -502,19 +502,14 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
 
   public updateComponents(name) {
     this.data = [];
-    this.fitleredRefData = []
+    this.fitleredRefData = [];
     this.componentSelected = name;
-    if (name === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.HARDWARE_COMPONENTS') {
-      this.setUpHWComponents();
-    } else if (name === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.WRITEBACK_COMMANDS') {
-      this.setUpWBCommands();
-    } else if (name === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_STATUS_CODES') {
-      this.setUpDevicestatusCodes();
-    } else if (name === 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_CONFIGURATION_PARAMETER_HELP') {
-      this.setUpEPCommands()
-    }
-    else {
-      this.setUpSoftwareComponents();
+    switch(name){
+      case 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.HARDWARE_COMPONENTS':this.setUpHWComponents();break;
+      case 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.WRITEBACK_COMMANDS':this.setUpWBCommands();break;
+      case 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_STATUS_CODES':this.setUpDevicestatusCodes();break;
+      case 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_CONFIGURATION_PARAMETER_HELP':this.setUpEPCommands();break;
+      default : this.setUpSoftwareComponents();break;
     }
   }
 

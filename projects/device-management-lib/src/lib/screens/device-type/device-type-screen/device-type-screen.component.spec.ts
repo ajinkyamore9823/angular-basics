@@ -30,8 +30,24 @@ describe('DeviceTypeScreenComponent', () => {
   // let menuService: MenuService;
 
   let menuService: jasmine.SpyObj<MenuService>;
-
-
+  const mockISubData ={
+    deviceTypeId:1,
+    customerId:1,
+  };
+  const mockDeviceTypes ={
+    content:[{status:{initHwCompStatus:"AVAILABLE",initSwCompStatus:"AVAILABLE"}}]
+  };
+  const mockWbCommands =[
+    {
+      command:'mock command',
+      description:'desc',
+      parameterCount:1
+    }
+  ];
+  const mockDeviceDetails = {
+    content:[{},{}],
+    numberOfElements:5
+  }
 
 
 
@@ -45,9 +61,9 @@ describe('DeviceTypeScreenComponent', () => {
     });
     const deviceTypeControllerServiceStub = () => ({
       getDeviceTypeByIdUsingGET: deviceTypeId => ({ subscribe: f => f({}) }),
-      getDeviceTypesUsingGET: (number, number1) => ({ subscribe: f => f({}) }),
+      getDeviceTypesUsingGET: (selectedCustomerId,number, number1) => ({ subscribe: f => f(mockDeviceTypes) }),
       getWbCommandsForDeviceTypeUsingGET: deviceTypeId => ({
-        subscribe: f => f({})
+        subscribe: f => f(mockWbCommands)
       })
     });
     const contentDataMappingResourceServiceStub = () => ({
@@ -78,7 +94,7 @@ describe('DeviceTypeScreenComponent', () => {
         subscribe: f => f({})
       }),
       getDeviceDetailsBySearchUsingPOST: (filter, number, number1) => ({
-        subscribe: f => f({})
+        subscribe: f => f(mockDeviceDetails)
       })
     });
     const referenceDataFilesControllerServiceStub = () => ({
@@ -91,7 +107,7 @@ describe('DeviceTypeScreenComponent', () => {
       setPersist: (string, resp) => ({}),
       getPersist: string => ({}),
       setComponentState: (string, sHOW) => ({}),
-      getISub: string => ({ subscribe: f => f({}) }),
+      getISub: string => ({ subscribe: f => f(mockISubData) }),
       setSelectedModule: string => ({})
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
@@ -143,7 +159,6 @@ describe('DeviceTypeScreenComponent', () => {
     fixture = TestBed.createComponent(DeviceTypeScreenComponent);
     component = fixture.componentInstance;
     debugElement = fixture.debugElement;
-    component.selectedCustomerSubscription = new Subscription();
 
 
     // Initialize your component properties or mock data if needed
@@ -161,12 +176,44 @@ describe('DeviceTypeScreenComponent', () => {
     component.deviceCount = 0;
     component.fitleredRefData = [];
     component.componentSelected = 'software-component';
-
+    component.selectedCustomerSubscription = new Subscription();
   });
 
-  afterEach(() => {
+  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe'); 
     fixture.destroy();
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
+
+  it('should handle getDevicesForDeviceType method call',()=>{
+    component.getDevicesForDeviceType();
+  });
+
+  it('should handle setUpWBCommands method call',()=>{
+    component.setUpWBCommands();
+  });
+
+  it('should handle updateComponents method call',()=>{
+    spyOn(component,'setUpHWComponents');
+    const name = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.HARDWARE_COMPONENTS';
+    component.updateComponents(name);
+    // expect(component.setUpHWComponents).toHaveBeenCalled();
+  });
+
+  it('should convert snakeToHypen', () => {
+    expect(component.snakeToHypen('snake case')).toBe('snake-Case');
+    expect(component.snakeToHypen('another example')).toBe('another-Example');
+  });
+
+  it('should handle onEditClicked if part',()=>{
+    component.deviceTypeListData=[];
+    component.onEditClicked();
+  });
+
+  it('should handle ngOnInit method call',()=>{
+    component.ngOnInit();
+  });
+
 
   it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
     spyOn(component.selectedCustomerSubscription, 'unsubscribe');
@@ -266,19 +313,6 @@ describe('DeviceTypeScreenComponent', () => {
     ]);
   });
 
-  // it(`ViewPreviousColumns has default value`, () => {
-  //   expect(component.ViewPreviousColumns).toEqual([
-  //     `file name`,
-  //     `date & time`,
-  //     `uploaded by`,
-  //     `download`
-  //   ]);
-  // });
-
-  // it(`selectColsForFile has default value`, () => {
-  //   expect(component.selectColsForFile).toEqual([, , ,]);
-  // });
-
   it(`deviceTypeListData has default value`, () => {
     expect(component.deviceTypeListData).toEqual([]);
   });
@@ -310,172 +344,6 @@ describe('DeviceTypeScreenComponent', () => {
       expect(routerStub.navigateByUrl).toHaveBeenCalled();
     });
   });
-
-  // describe('IspreviousView', () => {
-  //   it('makes expected calls', () => {
-  //     const referenceDataFilesControllerServiceStub: ReferenceDataFilesControllerService = fixture.debugElement.injector.get(
-  //       ReferenceDataFilesControllerService
-  //     );
-  //     component.componentSelected = 'Hardware Components'
-  //     spyOn(component, 'Viewprevious').and.callThrough();
-  //     spyOn(
-  //       referenceDataFilesControllerServiceStub,
-  //       'getAllDeviceFileDetailsUsingGET'
-  //     ).and.callThrough();
-  //     component.IspreviousView();
-  //     expect(component.Viewprevious).toHaveBeenCalled();
-  //     expect(
-  //       referenceDataFilesControllerServiceStub.getAllDeviceFileDetailsUsingGET
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const deviceTypeControllerServiceStub: DeviceTypeControllerService = fixture.debugElement.injector.get(
-  //       DeviceTypeControllerService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'setUpSoftwareComponents').and.callThrough();
-  //     spyOn(
-  //       deviceTypeControllerServiceStub,
-  //       'getDeviceTypesUsingGET'
-  //     ).and.callThrough();
-  //     spyOn(intercomServiceStub, 'getPersist').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setComponentState').and.callThrough();
-  //     spyOn(intercomServiceStub, 'getISub').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setPersist').and.callThrough();
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(component.setUpSoftwareComponents).toHaveBeenCalled();
-  //     expect(
-  //       deviceTypeControllerServiceStub.getDeviceTypesUsingGET
-  //     ).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getPersist).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setComponentState).toHaveBeenCalled();
-  //     expect(intercomServiceStub.getISub).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setPersist).toHaveBeenCalled();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('setUpHWComponents', () => {
-  //   it('makes expected calls', () => {
-  //     const deviceControllerServiceStub: DeviceControllerService = fixture.debugElement.injector.get(
-  //       DeviceControllerService
-  //     );
-  //     spyOn(component, 'HWprocess').and.callThrough();
-  //     spyOn(
-  //       deviceControllerServiceStub,
-  //       'getDeviceLogicalComponentByDeviceTypeUsingGET'
-  //     ).and.callThrough();
-  //     component.setUpHWComponents();
-  //     expect(component.HWprocess).toHaveBeenCalled();
-  //     expect(
-  //       deviceControllerServiceStub.getDeviceLogicalComponentByDeviceTypeUsingGET
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('setUpWBCommands', () => {
-  //   it('makes expected calls', () => {
-  //     const deviceTypeControllerServiceStub: DeviceTypeControllerService = fixture.debugElement.injector.get(
-  //       DeviceTypeControllerService
-  //     );
-  //     spyOn(component, 'process').and.callThrough();
-  //     spyOn(
-  //       deviceTypeControllerServiceStub,
-  //       'getWbCommandsForDeviceTypeUsingGET'
-  //     ).and.callThrough();
-  //     component.setUpWBCommands();
-  //     expect(component.process).toHaveBeenCalled();
-  //     expect(
-  //       deviceTypeControllerServiceStub.getWbCommandsForDeviceTypeUsingGET
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('setUpDevicestatusCodes', () => {
-  //   it('makes expected calls', () => {
-  //     const deviceControllerServiceStub: DeviceControllerService = fixture.debugElement.injector.get(
-  //       DeviceControllerService
-  //     );
-  //     spyOn(component, 'DSCprocess').and.callThrough();
-  //     spyOn(
-  //       deviceControllerServiceStub,
-  //       'getDeviceStatusCodesByDeviceTypeUsingGET'
-  //     ).and.callThrough();
-  //     component.setUpDevicestatusCodes();
-  //     expect(component.DSCprocess).toHaveBeenCalled();
-  //     expect(
-  //       deviceControllerServiceStub.getDeviceStatusCodesByDeviceTypeUsingGET
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('setUpEPCommands', () => {
-  //   it('makes expected calls', () => {
-  //     const deviceControllerServiceStub: DeviceControllerService = fixture.debugElement.injector.get(
-  //       DeviceControllerService
-  //     );
-  //     spyOn(component, 'EPprocess').and.callThrough();
-  //     spyOn(
-  //       deviceControllerServiceStub,
-  //       'getAllToolTipByDeviceTypeUsingGET'
-  //     ).and.callThrough();
-  //     component.setUpEPCommands();
-  //     expect(component.EPprocess).toHaveBeenCalled();
-  //     expect(
-  //       deviceControllerServiceStub.getAllToolTipByDeviceTypeUsingGET
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('setUpSoftwareComponents', () => {
-  //   it('makes expected calls', () => {
-  //     const contentDataMappingResourceServiceStub: ContentDataMappingResourceService = fixture.debugElement.injector.get(
-  //       ContentDataMappingResourceService
-  //     );
-  //     const packageVersionResourceServiceStub: PackageVersionResourceService = fixture.debugElement.injector.get(
-  //       PackageVersionResourceService
-  //     );
-  //     spyOn(component, 'SWprocess').and.callThrough();
-  //     spyOn(
-  //       contentDataMappingResourceServiceStub,
-  //       'getAllContentVersionByPackageVersionIdUsingGET'
-  //     ).and.callThrough();
-  //     spyOn(
-  //       packageVersionResourceServiceStub,
-  //       'getPackageVersionByIdUsingGET'
-  //     ).and.callThrough();
-  //     component.setUpSoftwareComponents();
-  //     expect(component.SWprocess).toHaveBeenCalled();
-  //     expect(
-  //       contentDataMappingResourceServiceStub.getAllContentVersionByPackageVersionIdUsingGET
-  //     ).toHaveBeenCalled();
-  //     expect(
-  //       packageVersionResourceServiceStub.getPackageVersionByIdUsingGET
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('getDevicesForDeviceType', () => {
-  //   it('makes expected calls', () => {
-  //     const deviceControllerServiceStub: DeviceControllerService = fixture.debugElement.injector.get(
-  //       DeviceControllerService
-  //     );
-  //     spyOn(
-  //       deviceControllerServiceStub,
-  //       'getDeviceDetailsBySearchUsingPOST'
-  //     ).and.callThrough();
-  //     component.getDevicesForDeviceType();
-  //     expect(
-  //       deviceControllerServiceStub.getDeviceDetailsBySearchUsingPOST
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
 
   it('should update activeSlide based on the selected tab', () => {
     // Setup
@@ -699,58 +567,6 @@ describe('DeviceTypeScreenComponent', () => {
     expect(result).toBe('for-EPcomp');
   });
 
-  // it('should return the correct value for software-component', () => {
-  //   // Act
-  //   const result = component.getActiveComp();
-
-  //   // Assert
-  //   expect(result).toBe('my-comp');
-  // });
-
-  // it('should return the correct value for Writeback Commands', () => {
-  //   // Arrange
-  //   component.componentSelected = 'Writeback Commands';
-
-  //   // Act
-  //   const result = component.getActiveComp();
-
-  //   // Assert
-  //   expect(result).toBe('my-component');
-  // });
-
-  // it('should return the correct value for Hardware-component', () => {
-  //   // Arrange
-  //   component.componentSelected = 'Hardware-component';
-
-  //   // Act
-  //   const result = component.getActiveComp();
-
-  //   // Assert
-  //   expect(result).toBe('my-Hwcomponent');
-  // });
-
-  // it('should return the correct value for Device-status-codes', () => {
-  //   // Arrange
-  //   component.componentSelected = 'Device-status-codes';
-
-  //   // Act
-  //   const result = component.getActiveComp();
-
-  //   // Assert
-  //   expect(result).toBe('my-DSCcomp');
-  // });
-
-  // it('should return the correct value for Device Configuration Parameter Help', () => {
-  //   // Arrange
-  //   component.componentSelected = 'Device Configuration Parameter Help';
-
-  //   // Act
-  //   const result = component.getActiveComp();
-
-  //   // Assert
-  //   expect(result).toBe('my-EPcomp');
-  // });
-
   it('should update components for Hardware Components', () => {
     // Arrange
     spyOn(component, 'setUpHWComponents');
@@ -833,70 +649,7 @@ describe('DeviceTypeScreenComponent', () => {
       },
       // Add expected output for additional input data
     ]);
-  });
-
-  // it('should set up hardware components correctly', () => {
-  //   // Arrange
-  //   component.selectedDevice = { deviceType: 'SomeDeviceType' };
-  //   component.CURR_PAGE = 1;
-  //   component.PER_PAGE = 20;
-
-  //   const mockDeviceLogicalComponents = {
-  //     totalPages: 2,
-  //     totalElements: 30,
-  //     content: [
-  //       { logicalComponentId: 1, description: 'Component1' },
-  //       { logicalComponentId: 2, description: 'Component2' },
-  //       // Add more mock data as needed
-  //     ],
-  //   };
-
-
-  //   // Act
-  //   component.setUpHWComponents();
-
-  //   // Assert
-  //   expect(component.displayedColumns).toEqual(component.HWColumns);
-  //   expect(component.componentFileUploadMessage).toBe('Upload Hardware Components list');
-  //   expect(component.fileUploadMessage).toBe('Hardware components are not selected please upload Hardware components files');
-  //   expect(component.fileUploadLink).toBe('/screens/device-mgmt/hardware-component-list');
-    
-  //   expect(component.PAGES).toBe(2);
-  //   expect(component.CURR_PAGE).toBe(1);
-  //   expect(component.totalItems).toBe(30);
-  //   expect(component.data).toEqual([{ 'COMPONENT ID': 1, 'DESCRIPTION': 'Component1' }, { 'COMPONENT ID': 2, 'DESCRIPTION': 'Component2' }]);
-  //   expect(component.fitleredRefData).toEqual([{ 'COMPONENT ID': 1, 'DESCRIPTION': 'Component1' }, { 'COMPONENT ID': 2, 'DESCRIPTION': 'Component2' }]);
-  // });
-
-  // it('should set up writeback commands correctly', () => {
-  //   // Arrange
-  //   component.selectedDevice = { deviceTypeId: 'SomeDeviceTypeId' };
-
-  //   const mockWbCommands = [
-  //     { command: 'Command1', description: 'Description1', parameterCount: 3 },
-  //     { command: 'Command2', description: 'Description2', parameterCount: 2 },
-  //     // Add more mock data as needed
-  //   ];
-
-  //   // Act
-  //   component.setUpWBCommands();
-
-  //   // Assert
-  //   expect(component.displayedColumns).toEqual(component.WBColumns);
-  //   expect(component.componentFileUploadMessage).toBe('Upload Writeback Commands list');
-  //   expect(component.fileUploadMessage).toBe('Writeback commands are not selected please upload Writeback commands');
-  //   expect(component.fileUploadLink).toBe('/screens/device-mgmt/writeback-commands-list');
-  //   expect(component.data).toEqual([
-  //     { 'Target Type': 'SomeDeviceType', Command: 'Command1', Description: 'Description1', 'Parameter Count': 3 },
-  //     { 'Target Type': 'SomeDeviceType', Command: 'Command2', Description: 'Description2', 'Parameter Count': 2 },
-  //   ]);
-  //   expect(component.fitleredRefData).toEqual([
-  //     { 'Target Type': 'SomeDeviceType', Command: 'Command1', Description: 'Description1', 'Parameter Count': 3 },
-  //     { 'Target Type': 'SomeDeviceType', Command: 'Command2', Description: 'Description2', 'Parameter Count': 2 },
-  //   ]);
-  // });\
-
- 
+  }); 
 
 
   it('should update showNewDeviceButton and showEditDeviceButton based on authorities', () => {
@@ -1299,15 +1052,6 @@ describe('DeviceTypeScreenComponent', () => {
     // expect(component.totalFiles).toBe(expectedResult.length);
   });
 
-  // it('should handle undefined data.content gracefully', () => {
-  //   const mockData = {};
-
-  //   const result = component.Viewprevious(mockData as any); // Type assertion to match expected type
-
-  //   expect(result).toEqual([]);
-  //   expect(component.totalFiles).toBe(0);
-  // });
-
   it('should process data correctly and return the expected array', () => {
     const mockData = {
       content: [
@@ -1477,188 +1221,6 @@ describe('DeviceTypeScreenComponent', () => {
   }));
 
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// describe('setUpWBCommands', () => {
-//   // let component: YourComponent; // replace 'YourComponent' with the actual component name
-//   // let deviceTypeController: DeviceTypeControllerService;
-//   // let fixture;
-//   // let getWbCommandsForDeviceTypeUsingGETSpy: jasmine.Spy;
-
-//   // // beforeEach(async(() => {
-//   // //     TestBed.configureTestingModule({
-//   // //         imports: [HttpClientTestingModule],
-//   // //         providers: [DeviceTypeController],
-//   // //         declarations: [YourComponent], // replace 'YourComponent' with the actual component name
-//   // //     })
-//   // //     .compileComponents();
-//   // // }));
-
-//   // beforeEach(() => {
-//   //     // fixture = TestBed.createComponent(YourComponent);
-//   //     // component = fixture.componentInstance;
-//   //     deviceTypeController = TestBed.inject(DeviceTypeControllerService);
-//   //     getWbCommandsForDeviceTypeUsingGETSpy = spyOn(deviceTypeController, 'getWbCommandsForDeviceTypeUsingGET');
-//   // });
-
-//   it('should set up the writeback commands correctly', fakeAsync(() => {
-//     const deviceTypeControllerSpy = spyOn(component.deviceTypeController, 'getWbCommandsForDeviceTypeUsingGET').and.returnValue(
-//         of<HttpEvent<WriteBackCommandsResponseDTO[]>>(
-//             new HttpResponse({
-//                 body: [
-//                     // add some sample data here
-//                 ],
-//             })
-//         )
-//     );
-
-//     // Set up the component properties
-//     component.selectedDevice = { deviceTypeId: 'some-device-type-id' };
-
-//     // Call the setUpWBCommands method
-//     component.setUpWBCommands();
-
-//     // Expect the properties to be set correctly
-//     expect(component.displayedColumns).toBe(component.WBColumns);
-//     expect(component.componentFileUploadMessage).toBe('Upload Writeback Commands list');
-//     expect(component.fileUploadMessage).toBe('DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.FILE_UPLOAD_MESSAGE');
-//     expect(component.fileUploadLink).toBe('/screens/device-mgmt/writeback-commands-list');
-
-//     // Flush the pending events
-//     flush();
-
-//     // Expect the getWbCommandsForDeviceTypeUsingGET method to be called correctly
-//     expect(deviceTypeControllerSpy).toHaveBeenCalledTimes(1);
-//     expect(deviceTypeControllerSpy).toHaveBeenCalledWith('some-device-type-id');
-
-//     // Expect the component properties to be updated correctly
-//     console.log('Data:', component.data);
-//     if (Array.isArray(component.data)) {
-//         expect(component.data).toEqual(component.process(deviceTypeControllerSpy.calls.allArgs()[0][0]));
-//     } else {
-//         expect(component.data).toEqual([component.process(deviceTypeControllerSpy.calls.allArgs()[0][0])]);
-//     }
-//     expect(component.fitleredRefData).toEqual(component.data);
-// }));
-// });
-
-
-// describe('setUpWBCommands', () => {
-//   let deviceTypeController: DeviceTypeControllerService;
-//   let fixture;
-//   let getWbCommandsForDeviceTypeUsingGETSpy: jasmine.Spy;
-
-//   beforeEach(() => {
-//     deviceTypeController = TestBed.inject(DeviceTypeControllerService);
-//     getWbCommandsForDeviceTypeUsingGETSpy = spyOn(deviceTypeController, 'getWbCommandsForDeviceTypeUsingGET');
-//   });
-
-//   afterEach(() => {
-//     getWbCommandsForDeviceTypeUsingGETSpy.calls.reset();
-//   });
-
-
-
-//   it('should set up the writeback commands correctly', fakeAsync(() => {
-//     getWbCommandsForDeviceTypeUsingGETSpy.and.returnValue(
-//       of({
-//         content: [
-//           // add some sample data here
-//         ]
-//       })
-//     );
-
-//     // Set up the component properties
-//     component.selectedDevice = { deviceTypeId: 'some-device-type-id' };
-
-//     // Call the setUpWBCommands method
-//     component.setUpWBCommands();
-
-//     // Expect the properties to be set correctly
-//     // expect(component.displayedColumns).toBe(component.WBColumns);
-//     // expect(component.componentFileUploadMessage).toBe('Upload Writeback Commands list');
-//     // expect(component.fileUploadMessage).toBe('DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.FILE_UPLOAD_MESSAGE');
-//     // expect(component.fileUploadLink).toBe('/screens/device-mgmt/writeback-commands-list');
-
-//     // // Flush the pending events
-//     // flush();
-
-//     // // Expect the getWbCommandsForDeviceTypeUsingGET method to be called correctly
-//     // expect(getWbCommandsForDeviceTypeUsingGETSpy).toHaveBeenCalledTimes(1);
-//     // expect(getWbCommandsForDeviceTypeUsingGETSpy).toHaveBeenCalledWith('some-device-type-id');
-
-//     // // Expect the component properties to be updated correctly
-//     // if (Array.isArray(component.data)) {
-//     //   expect(component.data).toEqual(component.process({
-//     //     content: [
-//     //       // add some sample data here
-//     //     ]
-//     //   }));
-//     //   expect(component.fitleredRefData).toEqual(component.data);
-//     // } else {
-//     //   expect(component.data).toEqual(component.process({
-//     //     content: [
-//     //       // add some sample data here
-//     //     ]
-//     //   }));
-//     //   expect(component.fitleredRefData).toEqual([component.data]);
-//     // }
-//   }));
-
-//   // it('should set up the writeback commands correctly', fakeAsync(() => {
-//   //   getWbCommandsForDeviceTypeUsingGETSpy.and.returnValue(
-//   //     of({
-//   //       content: [
-//   //         // add some sample data here
-//   //       ]
-//   //     })
-//   //   );
-
-//   //   // Set up the component properties
-//   //   component.selectedDevice = { deviceTypeId: 'some-device-type-id' };
-
-//   //   // Call the setUpWBCommands method
-//   //   component.setUpWBCommands();
-
-//   //   // Expect the properties to be set correctly
-//   //   expect(component.displayedColumns).toBe(component.WBColumns);
-//   //   expect(component.componentFileUploadMessage).toBe('Upload Writeback Commands list');
-//   //   expect(component.fileUploadMessage).toBe('DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.WRITEBACK_COMMAND_LIST.FILE_UPLOAD_MESSAGE');
-//   //   expect(component.fileUploadLink).toBe('/screens/device-mgmt/writeback-commands-list');
-
-//   //   // Flush the pending events
-//   //   flush();
-
-//   //   // Expect the getWbCommandsForDeviceTypeUsingGET method to be called correctly
-//   //   expect(getWbCommandsForDeviceTypeUsingGETSpy).toHaveBeenCalledTimes(1);
-//   //   expect(getWbCommandsForDeviceTypeUsingGETSpy).toHaveBeenCalledWith('some-device-type-id');
-
-//   //   // Expect the component properties to be updated correctly
-//   //   expect(component.data).toEqual(component.process({
-//   //     content: [
-//   //       // add some sample data here
-//   //     ]
-//   //   }));
-//   //   expect(component.fitleredRefData).toEqual(component.data);
-//   // }));
-// });
-
-
 
 
 describe('setUpDevicestatusCodes', () => {
@@ -2114,194 +1676,156 @@ it('should handle previous view for DEVICE_CONFIGURATION_PARAMETER_HELP', () => 
   expect(component.searchFile).toBe('');
 });
 
+});
+
+describe('DeviceTypeScreenComponent', () => {
+  let component: DeviceTypeScreenComponent;
+  let fixture: ComponentFixture<DeviceTypeScreenComponent>;
+  let mockDeviceTypeControllerService: jasmine.SpyObj<DeviceTypeControllerService>;
+  let debugElement: DebugElement;
+  let accountResourceServiceStub: Partial<AccountResourceService>;
+  // let menuService: MenuService;
+
+  let menuService: jasmine.SpyObj<MenuService>;
+  const mockISubData ={
+    deviceTypeId:null,
+    customerId:1,
+  };
+  const mockDeviceTypes ={
+    content:[]
+  };
+  const mockWbCommands =[
+    {
+      command:'mock command',
+      description:'desc',
+      parameterCount:1
+    }
+  ];
+  const mockDeviceDetails = {
+    content:[],
+    numberOfElements:5
+  }
 
 
 
+  beforeEach(() => {
 
+    const renderer2Stub = () => ({
+      createElement: string => ({ setAttribute: () => ({}) })
+    });
+    const deviceTypeControllerServiceStub = () => ({
+      getDeviceTypeByIdUsingGET: deviceTypeId => ({ subscribe: f => f({}) }),
+      getDeviceTypesUsingGET: (selectedCustomerId,number, number1) => ({ subscribe: f => f(mockDeviceTypes) }),
+      getWbCommandsForDeviceTypeUsingGET: deviceTypeId => ({
+        subscribe: f => f(mockWbCommands)
+      })
+    });
+    const contentDataMappingResourceServiceStub = () => ({
+      getAllContentVersionByPackageVersionIdUsingGET: packageVersionId => ({
+        subscribe: f => f({})
+      })
+    });
+    const packageVersionResourceServiceStub = () => ({
+      getPackageVersionByIdUsingGET: packageVersionId => ({
+        subscribe: f => f({})
+      })
+    });
+    const deviceControllerServiceStub = () => ({
+      getDeviceLogicalComponentByDeviceTypeUsingGET: (
+        deviceType,
+        arg1,
+        pER_PAGE
+      ) => ({ subscribe: f => f({}) }),
+      getDeviceStatusCodesByDeviceTypeUsingGET: (
+        deviceType,
+        arg1,
+        pER_PAGE
+      ) => ({ subscribe: f => f({}) }),
+      getAllToolTipByDeviceTypeUsingGET: (deviceType, arg1, pER_PAGE) => ({
+        subscribe: f => f({})
+      }),
+      downloadFileUsingGET: (arg, arg1, selectedFilesView, string) => ({
+        subscribe: f => f({})
+      }),
+      getDeviceDetailsBySearchUsingPOST: (filter, number, number1) => ({
+        subscribe: f => f(mockDeviceDetails)
+      })
+    });
+    const referenceDataFilesControllerServiceStub = () => ({
+      getAllDeviceFileDetailsUsingGET: (deviceType, string) => ({
+        subscribe: f => f({})
+      })
+    });
+    const intercomServiceStub = () => ({
+      publish: (string, device) => ({}),
+      setPersist: (string, resp) => ({}),
+      getPersist: string => ({}),
+      setComponentState: (string, sHOW) => ({}),
+      getISub: string => ({ subscribe: f => f(mockISubData) }),
+      setSelectedModule: string => ({})
+    });
+    const routerStub = () => ({ navigateByUrl: string => ({}) });
+    const matDialogStub = () => ({
+        open: (popupComponent, object) => ({
+        disableClose: {},
+        close: () => ({}),
+        afterClosed: () => ({ subscribe: f => f({}) })
+      })
+    });
 
+    TestBed.configureTestingModule({
+      imports: [FormsModule,HttpClientTestingModule, HttpClientModule,TranslateModule.forRoot()],
+      schemas: [NO_ERRORS_SCHEMA],
+      declarations: [DeviceTypeScreenComponent],
+      providers: [
+       AccountResourceService,
+        { provide: MatDialog, useFactory: matDialogStub },
+        { provide: Renderer2, useFactory: renderer2Stub },
+        {
+          provide: DeviceTypeControllerService,
+          useFactory: deviceTypeControllerServiceStub
+        },
+        {
+          provide: ContentDataMappingResourceService,
+          useFactory: contentDataMappingResourceServiceStub
+        },
+        {
+          provide: PackageVersionResourceService,
+          useFactory: packageVersionResourceServiceStub
+        },
+        {
+          provide: DeviceControllerService,
+          useFactory: deviceControllerServiceStub
+        },
+        {
+          provide: ReferenceDataFilesControllerService,
+          useFactory: referenceDataFilesControllerServiceStub
+        },
+        { provide: IntercomService, useFactory: intercomServiceStub },
+        { provide: Router, useFactory: routerStub },
+        { provide: AccountResourceService, useValue: accountResourceServiceStub },
+        { provide: MenuService, useValue: menuService },
+        TranslateService
 
+      ]
+    });
+    fixture = TestBed.createComponent(DeviceTypeScreenComponent);
+    component = fixture.componentInstance;
+    debugElement = fixture.debugElement;
 
+    component.CURR_PAGE = 1;
+    component.activeTab = 'someTab';
+    component.selectedDevice = { deviceTypeId: null };
+    component.deviceCount = 0;
+    component.fitleredRefData = [];
+    component.componentSelected = 'software-component';
+    component.selectedCustomerSubscription = new Subscription();
+  });
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// it('should initialize correctly', () => {
-//   const intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['getPersist', 'setComponentState', 'getISub', 'setPersist', 'setSelectedModule']);
-//   const deviceTypeControllerServiceSpy = jasmine.createSpyObj('DeviceTypeControllerService', ['getDeviceTypesUsingGET']);
-
-//   const mockSelectedDevice = { deviceTypeId: 1 };
-//   const mockSelectedCustomer = { customerId: 123 };
-//   const mockDeviceTypesResponse = { content: [{ id: 1, status: { "initHwCompStatus": "AVAILABLE", "initSwCompStatus": "AVAILABLE" } }] };
-
-//   // Set up the spies
-//   intercomServiceSpy.getPersist.and.callFake((key: string) => {
-//     if (key === 'breadHeight') return '100px';
-//     if (key === 'selectedDevice') return mockSelectedDevice;
-//     return null;
-//   });
-
-//   intercomServiceSpy.getISub.and.callFake((key: string) => {
-//     if (key === 'selectedDevice') return of(mockSelectedDevice);
-//     if (key === 'selectionCustomer') return of(mockSelectedCustomer);
-//     if (key === 'selectedCustomer') return of(mockSelectedCustomer);
-//     return of(null);
-//   });
-
-//   deviceTypeControllerServiceSpy.getDeviceTypesUsingGET.and.returnValue(of(mockDeviceTypesResponse));
-//   spyOn(component.selectedCustomerSubscription, 'unsubscribe');
-
-//   // Trigger ngOnInit
-//   component.ngOnInit();
-
-//   // Check expectations
-//   // expect(component.breadHeight).toBe();
-//   expect(intercomServiceSpy.setComponentState).toHaveBeenCalledWith('lib-customer-selection-dropdown', 'SHOW');
-//   expect(component.componentSelected).toBe('DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFTWARE_COMPONENTS');
-//   expect(component.componentFileUploadMessage).toBe('Upload Software Components list');
-//   expect(component.fileUploadMessage).toBe('DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFT_COMPONENTS_NOT_SELECTED');
-//   expect(component.selectedDevice).toBeNull(); // Reset to null
-
-//   // Verify subscription handling
-//   expect(component.data).toEqual([]);
-//   expect(component.selectedDevicesView).toEqual([]);
-//   expect(component.selectionCustomer).toEqual(mockSelectedCustomer);
-//   expect(intercomServiceSpy.setPersist).toHaveBeenCalledWith('selectedDevice', mockDeviceTypesResponse.content[0]);
-//   expect(component.deviceTypeListData).toEqual(mockDeviceTypesResponse.content.map(d => ({
-//     ...d,
-//     showPending: d.status["initHwCompStatus"] !== "AVAILABLE" || d.status["initSwCompStatus"] !== "AVAILABLE"
-//   })));
-//   expect(component.showEditDeviceButton).toBeTruthy();
-//   expect(component.showNewDeviceButton).toBeTruthy();
-//   expect(component.selectedDevice).toEqual(mockDeviceTypesResponse.content[0]);
-//   expect(component.fitleredRefData).toEqual([]);
-//   expect(intercomServiceSpy.setSelectedModule).toHaveBeenCalledWith('device-mgmt');
-// });
-
-
-// it('should call unsubscribe on destroy', () => {
-//   const unsubscribeSpy = spyOn(component['someSubscription'], 'unsubscribe');
-  
-//   fixture.destroy();
-  
-//   expect(unsubscribeSpy).toHaveBeenCalled();
-// });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// it('should initialize correctly', () => {
-//   // Create spies for the services
-//   const intercomServiceSpy = jasmine.createSpyObj('IntercomService', [
-//     'getPersist',
-//     'setComponentState',
-//     'getISub',
-//     'setPersist',
-//     'setSelectedModule'
-//   ]);
-//   const deviceTypeControllerServiceSpy = jasmine.createSpyObj('DeviceTypeControllerService', ['getDeviceTypesUsingGET']);
-
-//   // Define mock data
-//   const mockSelectedDevice = { deviceTypeId: 1 };
-//   const mockSelectedCustomer = { customerId: 123 };
-//   // const mockDeviceTypesResponse = new HttpResponse({
-//   //   body: {
-//   //     content: [{ id: 1, status: { initHwCompStatus: 'AVAILABLE', initSwCompStatus: 'AVAILABLE' } }],
-//   //     totalElements: 1,
-//   //     totalPages: 1,
-//   //     size: 1,
-//   //     number: 1,
-//   //     numberOfElements: 1
-//   //   },
-//   //   status: 200,
-//   //   statusText: 'OK',
-//   //   url: '',
-//   //   headers: null,
-//   //   type: 0 // HttpEventType.Response
-//   // });
-
-//   // Create BehaviorSubjects for the observables
-//   const selectedDeviceSubject = new BehaviorSubject<{ deviceTypeId: number } | null>(mockSelectedDevice);
-//   const selectionCustomerSubject = new BehaviorSubject<{ customerId: number } | null>(mockSelectedCustomer);
-//   const selectedCustomerSubject = new BehaviorSubject<{ customerId: number } | null>({ customerId: 123 });
-
-//   // Set up spy implementations
-//   intercomServiceSpy.getPersist.and.callFake((key: string) => {
-//     if (key === 'breadHeight') return '100px';
-//     if (key === 'selectedDevice') return mockSelectedDevice;
-//     return null;
-//   });
-
-//   intercomServiceSpy.getISub.and.callFake((key: string) => {
-//     if (key === 'selectedDevice') return selectedDeviceSubject.asObservable();
-//     if (key === 'selectionCustomer') return selectionCustomerSubject.asObservable();
-//     if (key === 'selectedCustomer') return selectedCustomerSubject.asObservable();
-//     return of(null);
-//   });
-
-//   // deviceTypeControllerServiceSpy.getDeviceTypesUsingGET.and.returnValue(of(mockDeviceTypesResponse));
-
-//   TestBed.configureTestingModule({
-//     declarations: [DeviceTypeScreenComponent],
-//     providers: [
-//       { provide: IntercomService, useValue: intercomServiceSpy },
-//       { provide: DeviceTypeControllerService, useValue: deviceTypeControllerServiceSpy }
-//     ]
-//   }).compileComponents();
-
-//   fixture = TestBed.createComponent(DeviceTypeScreenComponent);
-//   component = fixture.componentInstance;
-
-//   // Call ngOnInit
-//   component.ngOnInit();
-
-//   // Check that intercom service methods were called
-//   expect(intercomServiceSpy.setComponentState).toHaveBeenCalledWith('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
-//   expect(intercomServiceSpy.setSelectedModule).toHaveBeenCalledWith('device-mgmt');
-
-//   // Check component properties
-//   expect(component.componentSelected).toBe('DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFTWARE_COMPONENTS');
-//   expect(component.componentFileUploadMessage).toBe('Upload Software Components list');
-//   expect(component.fileUploadMessage).toBe('DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SOFT_COMPONENTS_NOT_SELECTED');
-//   expect(component.selectedDevice).toBeNull(); // Check reset to null
-
-//   // Verify the subscription results
-//   component.intercom.getISub('selectedDevice').subscribe(d => {
-//     expect(component.data).toEqual([]);
-//     expect(component.selectedDevice).toBeNull();
-//     expect(component.selectedDevicesView).toEqual([]);
-//   });
-
-//   component.intercom.getISub('selectionCustomer').subscribe(d => {
-//     expect(component.selectionCustomer).toEqual({ customerId: 123 });
-//   });
-
-//   // Check if device types were fetched and processed correctly
-  
-
-// });
+  it('should handle ngOnInit method call',()=>{
+    component.ngOnInit();
+  });
+  it('should handle getDevicesForDeviceType method call',()=>{
+    component.getDevicesForDeviceType();
+  });
 });

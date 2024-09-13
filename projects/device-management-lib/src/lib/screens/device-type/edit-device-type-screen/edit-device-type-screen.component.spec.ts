@@ -12,13 +12,24 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { MatMenuModule } from '@angular/material/menu';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MatDialog } from '@angular/material/dialog';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { of, throwError } from 'rxjs';
 import { HttpEvent, HttpResponse } from '@angular/common/http';
 
 describe('EditDeviceTypeScreenComponent', () => {
   let component: EditDeviceTypeScreenComponent;
   let fixture: ComponentFixture<EditDeviceTypeScreenComponent>;
+  const mockSelectedDevice = {
+    deviceTypeName:'Mock Device',
+    deviceType:'desc',
+    acronym:'acronym',
+    deviceTypeId:1,
+    protocolSupport:{protocolId:1,protocolName:'Mock Protocol'},
+    otaType:{otaTypeId:1,otaTypeName:'Mock Ota'},
+  };
+  const mockDeviceType = {
+    content:[{deviceTypeId:1,deviceType:'Mock DeviceType',deviceTypeName:'Mock Device',acronym:'acronym'}]
+  }
 
   let deviceManagementService: jasmine.SpyObj<DeviceManagementLibService>;
   beforeEach(() => {
@@ -27,7 +38,7 @@ describe('EditDeviceTypeScreenComponent', () => {
     const intercomServiceStub = () => ({
       showToaster: (string, arg, eRROR) => ({}),
       publish: (string, resp) => ({}),
-      getPersist: string => ({})
+      getPersist: string => (mockSelectedDevice)
     });
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     const deviceTypeControllerServiceStub = () => ({
@@ -35,7 +46,7 @@ describe('EditDeviceTypeScreenComponent', () => {
         subscribe: f => f({})
       }),
       getDeviceTypeByIdUsingGET: selectedDeviceTypeId => ({
-        subscribe: f => f({})
+        subscribe: f => f(mockDeviceType)
       })
     });
 
@@ -43,9 +54,15 @@ describe('EditDeviceTypeScreenComponent', () => {
         open: (popupComponent, object) => ({
         disableClose: {},
         close: () => ({}),
-        afterClosed: () => ({ subscribe: f => f({}) })
+        afterClosed: () => ({ subscribe: f => f({data:"success"}) })
       })
     });
+
+    const deviceManagementServiceStub = ()=>({
+      getProtocolList:()=>({subscribe: f=>f([{},{}])}),
+      getOTAListList:()=>({subscribe: f=>f([{},{}])})
+    })
+
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [EditDeviceTypeScreenComponent],
@@ -66,11 +83,17 @@ describe('EditDeviceTypeScreenComponent', () => {
           provide: DeviceTypeControllerService,
           useFactory: deviceTypeControllerServiceStub
         },
-        { provide: DeviceManagementLibService, useValue: deviceManagementService },
+        { provide: DeviceManagementLibService, useFactory: deviceManagementServiceStub },
       ]
     });
     fixture = TestBed.createComponent(EditDeviceTypeScreenComponent);
     component = fixture.componentInstance;
+    component.editDeviceForm = new FormGroup({
+      deviceTypeName: new FormControl(null,[Validators.required]),
+      deviceType: new FormControl('avc'),
+      acronym: new FormControl('abc')
+    });
+    component.selectedDeviceTypeId=1;
   });
 
 //   afterEach(() => {
@@ -81,6 +104,119 @@ describe('EditDeviceTypeScreenComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should handle ngOnInit method call',()=>{
+    component.ngOnInit();
+  });
+
+  it('should handle deviceManagementService.getProtocolList error',()=>{
+    const deviceManagementService:DeviceManagementLibService = fixture.debugElement.injector.get(DeviceManagementLibService);
+    spyOn(deviceManagementService,'getProtocolList').and.returnValue(throwError('Unexpected Error'));
+    component.ngOnInit();
+  });
+
+  it('should handle deviceManagementService.getOTAListList error',()=>{
+    const deviceManagementService:DeviceManagementLibService = fixture.debugElement.injector.get(DeviceManagementLibService);
+    spyOn(deviceManagementService,'getOTAListList').and.returnValue(throwError('Unexpected Error'));
+    component.ngOnInit();
+  });
+
+  it('should handle saveDevice method call - 1',()=>{
+    spyOn(component,'validate').and.returnValue(false);
+    component.missedFields = ["deviceType","deviceTypeName","acronym"];
+    component.saveDevice();
+  });
+
+  it('should handle saveDevice method call - 2',()=>{
+    spyOn(component,'validate').and.returnValue(true);
+    component.editDeviceForm.setValue({deviceTypeName:'',deviceType:'type1',acronym:'acronym'});
+    component.saveDevice();
+  });
+
+  it('should handle updateDeviceTypeUsingPUT method call and response',()=>{
+    spyOn(component,'validate').and.returnValue(true);
+    component.editDeviceForm.setValue({deviceTypeName:'Device Type - 1',deviceType:'type1',acronym:'acronym'});
+    component.selectedDeviceType = {deviceType : 1};
+
+    const deviceTypeController:DeviceTypeControllerService = fixture.debugElement.injector.get(DeviceTypeControllerService);
+    spyOn(deviceTypeController,'updateDeviceTypeUsingPUT').and.callThrough();
+    const intercom:IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercom,'showToaster');
+    spyOn(component,'onCancel');
+
+    component.saveDevice();
+
+    expect(intercom.showToaster).toHaveBeenCalled();
+    expect(component.onCancel).toHaveBeenCalled();
+  });
+
+  describe('should handle updateDeviceTypeUsingPUT method error response',()=>{
+
+    beforeEach(()=>{
+      spyOn(component,'validate').and.returnValue(true);
+      component.editDeviceForm.setValue({deviceTypeName:'Device Type - 1',deviceType:'type1',acronym:'acronym'});
+      component.selectedDeviceType = {deviceType : 1};
+    });
+
+    it('Error 404', () => {
+      const errorResponse = {
+        error: {
+          message: 'Mock Error',
+          status: 'Caught'
+        },
+        status: 404
+      }
+
+      const deviceTypeController: DeviceTypeControllerService = fixture.debugElement.injector.get(DeviceTypeControllerService);
+      spyOn(deviceTypeController, 'updateDeviceTypeUsingPUT').and.returnValue(throwError(errorResponse));
+
+      const intercom: IntercomService = fixture.debugElement.injector.get(IntercomService);
+      spyOn(intercom, 'showToaster');
+
+      component.saveDevice();
+
+      expect(intercom.showToaster).toHaveBeenCalled();
+    });
+
+    it('Error 403', () => {
+      const errorResponse = {
+        error: {
+          message: 'Mock Error',
+          status: 'Caught'
+        },
+        status: 403
+      }
+
+      const deviceTypeController: DeviceTypeControllerService = fixture.debugElement.injector.get(DeviceTypeControllerService);
+      spyOn(deviceTypeController, 'updateDeviceTypeUsingPUT').and.returnValue(throwError(errorResponse));
+
+      const intercom: IntercomService = fixture.debugElement.injector.get(IntercomService);
+      spyOn(intercom, 'showToaster');
+
+      component.saveDevice();
+
+      expect(intercom.showToaster).toHaveBeenCalled();
+    });
+
+    it('Error 417', () => {
+      const errorResponse = {
+        error: {
+          message: 'Mock Error',
+          status: 'Caught'
+        },
+        status: 417
+      }
+
+      const deviceTypeController: DeviceTypeControllerService = fixture.debugElement.injector.get(DeviceTypeControllerService);
+      spyOn(deviceTypeController, 'updateDeviceTypeUsingPUT').and.returnValue(throwError(errorResponse));
+
+      const intercom: IntercomService = fixture.debugElement.injector.get(IntercomService);
+      spyOn(intercom, 'showToaster');
+
+      component.saveDevice();
+
+      expect(intercom.showToaster).toHaveBeenCalled();
+    })
+  });
 
 
 
