@@ -1731,8 +1731,6 @@
         "ERROR": "Error !",
         "START_END_DATE": "La fecha y hora de inicio deben ser anteriores a la fecha y hora de finalización",
         "TRACKING_STARTED_SUCCESSFULLY": "Viaje_{{trackingSessionId}} El seguimiento se inició correctamente",
-        "DOWNLOAD_CONFIRMATION" : "Está a punto de descargar la lista RUL de componentes disponible en Monitoreo de vehículos para",
-        "DOWNLOADED_SUCCESSFULLY": "Lista RUL de componentes descargada correctamente",
         "FILTERS": "FILTROS",
         "SELECT_VEHICLE_TYPE": "Seleccione el tipo de vehículo",
         "SELECT": "Seleccionar",
@@ -1757,8 +1755,8 @@
         "MILES_REMAINING" : " Millas restantes",
         "KM_REMAINING": "KM restantes",
         "VEHICLE_HEALTH_NOT_FOUND": "Datos de estado del vehículo no disponibles.",
-        "OVERDUE": "Atrasada",
-        "VEHICLE_MAINTENANCE": "Mantenimiento de vehículos",
+        "RESOLUTION": "Resolución",
+        "RECOMMENDED_MAINTENANCE": "Mantenimiento recomendado",
         "VISIT_SERVICE_STATION": "por favor visite la estación de servicio.",
         "SCHEDULE_NOW": "Programar ahora",
         "NO_DATA_FOUND": "Datos no encontrados.",
@@ -1791,7 +1789,11 @@
         "GOOD":"Bueno",
         "BATTERY":"Batería",
         "FUEL":"Combustible",
-        "VIEW_ALL":"Ver todo"
+        "VIEW_ALL":"Ver todo",
+        "MILEAGE":"Kilometraje",
+        "VEHICLES_DOWNLOAD_MSG": "Está a punto de descargar la lista RUL de componentes para el total de vehículos: {{vehicleCount}} en formato {{fileFormat}}.",
+        "CLICK_CONFIRM": "Haga clic en \"Confirmar\" para continuar.",
+        "VEHICLE_SUCCESS_MSG": "Lista RUL de componentes para vehículos totales: {{vehicleCount}}.{{fileFormat}} se ha descargado correctamente"
       },
       "TRIPS": {
         "MODEL": "Modelo",
@@ -1875,7 +1877,7 @@
         "VEHICLE_MONITORING": "Monitoreo de vehículos",
         "BREADCRUMB": "Gestión de vehículos > Monitoreo de vehículos > Estado > Lista de componentes",
         "COMPONENTS_LIST": "Lista de componentes",
-        "DOWNLOAD": "Descargar",
+        "CONFIRM_DOWNLOAD": "Confirmar descarga",
         "SORT_BY": "Ordenar por",
         "CRITICAL": "Crítica",
         "BELOW": "Abajo",
@@ -1890,10 +1892,17 @@
         "VERSION_HIGH": "Versión de mayor a menor",
         "CLEAR_FILTER": "Filtro claro",
         "YOU_ARE_ABOUT": "Está a punto de descargar la lista RUL de componentes para",
-        "FORMAT": "Formato: Excel",
+        "FORMAT": "Formato",
         "CANCEL_BUTTON": "CANCELAR",
         "DOWNLOAD_BUTTON": "DESCARGAR",
-        "MILES_REMAINING": "Millas restantes"
+        "MILES_REMAINING": "Millas restantes",
+        "COMPONENT_NAME": "Nombre del componente",
+        "VERSION": "Versión",
+        "REMAINING_USEFUL_LIFE": "Vida útil restante",
+        "HEALTH_STATUS": "Estado de salud",
+        "DOWNLOAD_AS": "Descargar como:",
+        "DOWNLOAD_CONFIRM_MSG": "Está a punto de descargar la lista RUL de componentes para VIN: {{vinId}} en formato {{fileFormat}}.",
+        "DOWNLOAD_SUCCESS_MSG": "Lista RUL de componentes para VIN: {{vinId}}.{{fileFormat}} se ha descargado correctamente"
       }
     },
     "VEHICLE_GEOFENCE": {
