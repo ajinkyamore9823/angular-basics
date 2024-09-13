@@ -48,7 +48,7 @@
                                 ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_MILES' | translate) 
                                 : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM' | translate) }}</label></p>
                         <p class="content-desc td-margin-b-5">
-                            {{uptoTwoDecimalData(selectedTripDetails['Distance in Km']) || '-' }}</p>
+                            {{ displayUnitDistance === 'Miles' ? uptoTwoDecimalData(selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_MILES']) || '-' : uptoTwoDecimalData(selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM']) || '-' }}</p>
                     </div>
                     <div class="col-xs-12 col-md-4 td-p-20">
                         <p class="m-0 pt-2"><label for="inputPassword5"
@@ -103,8 +103,7 @@
                 </div>
                 <div class="icon-container">
                     <div class="icon-content">
-                        <span class="td-24-white">{{selectedTripDetails['Avg Speed kph'] ||
-                            '-'}}</span>
+                        <span class="td-24-white">{{displayUnitDistance === 'Miles'? selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_MPH'] ||'-' : selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH'] ||'-'}}</span>
                         <span class="td-value-span">{{ displayUnitDistance === 'Miles' 
                             ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_MPH' | translate) 
                             : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH' | translate) }}</span>

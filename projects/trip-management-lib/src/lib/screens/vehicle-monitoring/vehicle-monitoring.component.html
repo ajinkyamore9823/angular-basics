@@ -806,7 +806,7 @@
                     <div class="trip-card-inside">
 
                       <div class="label-value-div">
-                        <span class="trip-value">{{selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH'] || '-'}}</span>
+                        <span class="trip-value">{{displayUnitDistance === 'Miles' ?  selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_MPH'] || '-' : selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH'] || '-'}}</span>
                         <span class="trip-label">{{ displayUnitDistance === 'Miles' 
                           ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_MPH' | translate) 
                           : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH' | translate) }}</span>
