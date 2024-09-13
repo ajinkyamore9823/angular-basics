@@ -709,12 +709,12 @@
                   <div class="col-md-4 to-data-div-2">
                     <div class="to-data-div-3">
                       <div class="to-data-div-4">
-                        <span class="to-data-span">{{ displayUnitDistance === 'Miles' 
+                        <span class="to-data-span">{{ userPreDistance === 'miles' 
                           ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_MILES' | translate) 
                           : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM' | translate) }}
                        </span>
                         <div class="to-data-value-div">
-                          {{displayUnitDistance === 'Miles' ? uptoTwoDecimalData(selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_MILES']) || '-'  : uptoTwoDecimalData(selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM']) || '-'}}
+                          {{userPreDistance === 'miles' ? uptoTwoDecimalData(selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_MILES']) || '-'  : uptoTwoDecimalData(selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM']) || '-'}}
                         </div>
                       </div>
                     </div>
@@ -806,8 +806,8 @@
                     <div class="trip-card-inside">
 
                       <div class="label-value-div">
-                        <span class="trip-value">{{displayUnitDistance === 'Miles' ?  selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_MPH'] || '-' : selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH'] || '-'}}</span>
-                        <span class="trip-label">{{ displayUnitDistance === 'Miles' 
+                        <span class="trip-value">{{userPreDistance === 'miles' ?  selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_MPH'] || '-' : selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH'] || '-'}}</span>
+                        <span class="trip-label">{{ userPreDistance === 'miles' 
                           ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_MPH' | translate) 
                           : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH' | translate) }}</span>
                       </div>

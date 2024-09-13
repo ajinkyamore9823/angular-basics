@@ -780,7 +780,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.dataSource = [];
     let vehicleId = this.selectedVehicle.vehicleId;
     this.trackVehicleControllerService.getTrackingSessionsForVehicleUsingGET(vehicleId, null, null, null, null, null).subscribe(response => {
-      this.displayUnitDistance = response.content[0]?.displayUnitDistance || 'km';
       // check unit
       if(this.userPreDistance === 'miles') {
         this.content = response.content.map(x => {

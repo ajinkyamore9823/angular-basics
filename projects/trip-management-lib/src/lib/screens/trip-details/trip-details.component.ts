@@ -14,12 +14,6 @@ declare let FullscreenControl;
   styleUrls: ['./trip-details.component.scss']
 })
 export class TripDetailsComponent implements OnInit {
-
-  DISTANCE_IN_KM = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM';
-  DISTANCE_IN_MILES = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_MILES';
-  AVG_SPEED_KPH = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH';
-  AVG_SPEED_MPH = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_MPH';
-
   component: {};
   public getIntercomService(): IntercomService {
     return this.intercom;
@@ -50,9 +44,7 @@ export class TripDetailsComponent implements OnInit {
     public tripSessionControllerService: TripSessionControllerService,
     public vehicleResourceService: VehicleResourceService,
     public trackVehicleControllerService: TrackVehicleControllerService,
-    private intercom: IntercomService,) { 
-      this.userPreDistance = this.intercom.getPersist('unit_distance');
-    }
+    private intercom: IntercomService,) { }
 
   mainContentOptions = {
     tabs: ['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.OVERVIEW'],
@@ -73,11 +65,6 @@ export class TripDetailsComponent implements OnInit {
   };
   fSpeedArr = [];
   speedArr: any = [];
-  displayUnitDistance: string;
-  dispalyUnitVolume : string;
-  userPreDistance = '';
-
-
   afterTabSelected(label) {
     this.activeSlide = label;
 
@@ -86,10 +73,11 @@ export class TripDetailsComponent implements OnInit {
     // this.router.navigate(['/screens/driver-mgmt/driver-details']);
     // }
   }
-
+  userPreDistance = '';
 
   ngOnInit(): void {
     this.intercom.setSelectedModule('trip-mgmt11');
+    this.userPreDistance = this.intercom.getPersist('unit_distance');
     this.selectedTrip = this.intercom.getPersist('selectedVehicle');
     console.log("get", this.intercom.getPersist('selectedVehicle'))
     this.getToFromDates('month');
@@ -549,14 +537,11 @@ export class TripDetailsComponent implements OnInit {
     console.log("evenvehicleId", vehicleId)
     this.trackVehicleControllerService.getTrackingSessionsForVehicleUsingGET(vehicleId, null, null, null, null, null).subscribe(response => {
       console.log('trip sessions', response);
-      this.displayUnitDistance = response.content[0]?.displayUnitDistance || 'km';
-      this.dispalyUnitVolume = response.content[0]?.dispalyUnitVolume || 'Litres';
-      if(this.userPreDistance === 'miles') {
       this.content = response.content.map(x => {
         return {
-          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_MILES': this.uptoTwoDecimalData(x.distance),
+          'Distance in Km': this.uptoTwoDecimalData(x.distance),
           'Duration in Hrs': x.durationHours,
-          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_MPH': x.avgSpeed,
+          'Avg Speed kph': x.avgSpeed,
           'trackingSessionId': x.trackingSessionId,
           'Status': x.sessionStatus,
           'Start Time': moment(x.sessionStartedAt).format('MMM D, YYYY, h:mm:ss a'),//x.sessionStartedAt,
@@ -569,26 +554,7 @@ export class TripDetailsComponent implements OnInit {
           'MaxSpeed': x.maxSpeed
         };
       });
-    } else {
-      this.content = response.content.map(x => {
-        return {
-          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM': this.uptoTwoDecimalData(x.distance),
-          'Duration in Hrs': x.durationHours,
-          'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH': x.avgSpeed,
-          'trackingSessionId': x.trackingSessionId,
-          'Status': x.sessionStatus,
-          'Start Time': moment(x.sessionStartedAt).format('MMM D, YYYY, h:mm:ss a'),//x.sessionStartedAt,
-          'End Time': moment(x.sessionEndedAt).format('MMM D, YYYY, h:mm:ss a'),
-          'FuelConsumption': this.uptoTwoDecimalData(x.fuelConsumption),
-          'Alerts': x.alerts,
-          'Driver Name': x.driverName,
-          'Overall trip score': x.tripScore,
-          'DriverId': x.driverId,
-          'MaxSpeed': x.maxSpeed
-        };
-      });
-    }
-      this.selectedTripDetails = this.content;
+      this.selectedTripDetails = this.content[0];
       console.log("tracking1", this.selectedTripDetails)
       // let trackingSessionId = ;
       this.loadMap(vehicleId, this.selectedTripDetails);
