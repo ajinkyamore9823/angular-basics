@@ -1951,7 +1951,7 @@ export class EditDeviceGroupScreenComponent implements OnInit, OnDestroy {
 
     });
   }
-  private setFilterDropDows(response: any) {
+  public setFilterDropDows(response: any) {
     this.operators = response.operators;
     this.facilities = response.facilities;
     this.stations = response.station;

@@ -40,7 +40,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   NONE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NONE';
   OUT_OF_SERVICE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.OUT_OF_SERVICE';
   DEGRADED = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEGRADED'
-  component: { Map: jasmine.Spy<InferableFunction>; AuthenticationType: { subscriptionKey: string; }; control: { ZoomControl: jasmine.Spy<InferableFunction>; FullscreenControl: jasmine.Spy<InferableFunction>; }; ControlPosition: { BottomLeft: string; }; sources: { add: jasmine.Spy<InferableFunction>; }; layers: { add: jasmine.Spy<InferableFunction>; }; events: { add: jasmine.Spy<InferableFunction>; }; setCamera: jasmine.Spy<InferableFunction>; };
+  // component: { Map: jasmine.Spy<InferableFunction>; AuthenticationType: { subscriptionKey: string; }; control: { ZoomControl: jasmine.Spy<InferableFunction>; FullscreenControl: jasmine.Spy<InferableFunction>; }; ControlPosition: { BottomLeft: string; }; sources: { add: jasmine.Spy<InferableFunction>; }; layers: { add: jasmine.Spy<InferableFunction>; }; events: { add: jasmine.Spy<InferableFunction>; }; setCamera: jasmine.Spy<InferableFunction>; };
 
 
   constructor(
