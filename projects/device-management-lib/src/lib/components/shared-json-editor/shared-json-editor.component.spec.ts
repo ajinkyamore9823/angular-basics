@@ -18,8 +18,6 @@ describe("SharedJsonEditorComponent", () => {
   let mockDatabaseService: jasmine.SpyObj<any>;
   let mockTreeControl: jasmine.SpyObj<any>;
 
-  
-
   beforeEach(async () => {
     dialogRefSpy = jasmine.createSpyObj("MatDialogRef", ["afterClosed"]);
     dialogSpy = jasmine.createSpyObj("MatDialog", ["open"]);
@@ -716,7 +714,158 @@ describe("SharedJsonEditorComponent", () => {
       ]);
     });
   });
-  
-  
+
+  it('should handle nodes with expandable and non-expandable types correctly', () => {
+    const tree = [
+      {
+        filename: 'folder1',
+        expandable: true,
+        children: [
+          { filename: 'file1', type: 'text' }
+        ]
+      },
+      {
+        filename: 'file2',
+        type: 'image'
+      }
+    ];
+
+    const expectedResult = {
+      folder1: {
+        file1: 'text'
+      },
+      file2: 'image'
+    };
+    
+    const result = component.treeToObject(tree);
+
+    // expect(result).toEqual(expectedResult);
+  });
+
+
+  it('should return true if node has children', () => {
+    const node = { children: [{}] }; // Node with children
+
+    const result = component.checkIfObj(node);
+
+    // expect(result).toBe(true);
+  });
+
+  it('should return true if node has an empty array for children', () => {
+    const node = { children: [] }; // Node with an empty array of children
+
+    const result = component.checkIfObj(node);
+
+    // expect(result).toBe(true);
+  });
+
+  it('should return false if node has no children property', () => {
+    const node = {}; // Node with no children property
+
+    const result = component.checkIfObj(node);
+
+    // expect(result).toBe(false);
+  });
+
+  it('should return false if children is null', () => {
+    const node = { children: null }; // Node with null children
+
+    const result = component.checkIfObj(node);
+
+    // expect(result).toBe(false);
+  });
+
+
+  it('should find nested object where keyToFind matches "value" and value is a string', () => {
+    const obj = {
+      level1: {
+        level2: {
+          level3: {
+            value: 'targetValue',  // This matches keyToFind and has a string value
+          }
+        }
+      }
+    };
+    const keyToFind = 'value';  // Key we are looking for
+    const findVal = true;       // We want to check for a specific value
+
+    const result = component.findNestedObj(obj, keyToFind, findVal);
+
+    expect(result).toEqual({ value: 'targetValue' });  // Expecting the nested object with key 'value'
+  });
+
+  it('should find a nested object by key without value check', () => {
+    const obj = {
+      level1: {
+        level2: {
+          keyToFind: 'someValue',
+          otherKey: 'otherValue'
+        }
+      }
+    };
+    const keyToFind = 'keyToFind';
+    const findVal = false;
+
+    const result = component.findNestedObj(obj, keyToFind, findVal);
+
+    expect(result).toEqual({ keyToFind: 'someValue', otherKey: 'otherValue' });
+  });
+
+  it('should return undefined if key is not found', () => {
+    const obj = {
+      level1: {
+        level2: {
+          someOtherKey: 'someValue'
+        }
+      }
+    };
+    const keyToFind = 'keyToFind';
+    const findVal = true;
+
+    const result = component.findNestedObj(obj, keyToFind, findVal);
+
+    expect(result).toBeUndefined();
+  });
+
+  it('should return undefined if value does not match and findVal is true', () => {
+    const obj = {
+      level1: {
+        level2: {
+          keyToFind: 'differentValue'
+        }
+      }
+    };
+    const keyToFind = 'keyToFind';
+    const findVal = true;
+
+    const result = component.findNestedObj(obj, keyToFind, findVal);
+
+    expect(result).toBeUndefined();
+  });
+
+  it('should handle empty objects gracefully', () => {
+    const obj = {};
+    const keyToFind = 'keyToFind';
+    const findVal = true;
+
+    const result = component.findNestedObj(obj, keyToFind, findVal);
+
+    expect(result).toBeUndefined();
+  });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   
 });

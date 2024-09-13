@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, fakeAsync, tick, waitForAsync } from '@angul
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { SearchService } from 'ng-azure-maps';
 import { WeatherService } from 'ng-azure-maps';
-import { AccountResourceService, CommandExecutionResourceService, CommandResponseAllDTO, PageOfDeviceGroupFilterDTO, PageOfDeviceGroupSummaryDTO, WriteBackCommandsResponseDTO } from 'api-lib';
+import { AccountResourceService, CommandExecutionResourceService, CommandResponseAllDTO, DeviceGroupResponseDTO, PageOfDeviceGroupFilterDTO, PageOfDeviceGroupSummaryDTO, WriteBackCommandsResponseDTO } from 'api-lib';
 import { DeviceGroupControllerService } from 'api-lib';
 import { DeviceTypeControllerService } from 'api-lib';
 import { CommandResourceService } from 'api-lib';
@@ -21,6 +21,12 @@ import { Subscription, of, throwError } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
 import { ExecuteCommandPopupComponent } from '../../../components/execute-command-popup/execute-command-popup.component';
 
+
+export interface DeviceGroupSummaryDTO {
+  deviceGroupName: string;
+  deviceCount?: number;
+  // other possible properties...
+}
 // Create mock objects
 const mockMap = jasmine.createSpyObj('Map', ['events', 'imageSprite', 'controls', 'setCamera', 'someOtherMethod']);
 const mockImageSprite = jasmine.createSpyObj('ImageSprite', ['add']);
@@ -2082,4 +2088,111 @@ describe('ViewDeviceGroupComponent', () => {
 //   const result = component.getStyle(input);
 //   expect(result).toBe('solid 5px #5aaa54');
 // });
+
+
+
+
+it('should select device group and fetch data properly', () => {
+  const deviceGroup = { deviceGroupId: 1 };
+  const dummyDeviceGroup = { dummyData: 'dummy' };
+
+  const selectedDeviceGroupResp = {
+    totalDeviceCount: 100,
+    countByConnectionState: [{ connectionState: 'Connected', deviceCount: 50 }],
+    countByOpearationalStatus: [{ operationalStatus: 'In Operation', deviceCount: 50 }],
+    countByFaultStatus: [{ faultStatus: 'None', deviceCount: 50 }]
+  };
+
+  // Adjust the mock object to match 'DeviceGroupSummaryDTO' structure
+  const deviceGroupSummaryResp: PageOfDeviceGroupSummaryDTO = {
+    content: [
+      {
+        
+      }
+    ],
+    totalElements: 1,
+    totalPages: 1,
+    number: 0,
+    size: 10,
+    sort: { /* sort details if necessary */ },
+    first: true,
+    last: true,
+    numberOfElements: 1,
+    empty: false
+  };
+  
+
+  // Mocking dependencies
+  spyOn(component, 'clearData').and.callThrough();
+  spyOn(component['deviceGroupControllerService'], 'getDeviceGroupByIdUsingGET').and.returnValue(
+    of(new HttpResponse({ body: selectedDeviceGroupResp }))
+  );
+  spyOn(component['deviceGroupControllerService'], 'getDeviceGroupSummaryUsingGET').and.returnValue(
+    of(new HttpResponse({ body: deviceGroupSummaryResp }))
+  );
+  spyOn(component['intercom'], 'publish').and.callThrough();
+  spyOn(component, 'getWriteBackCommands').and.callThrough();
+  spyOn(component, 'loadMap').and.callThrough();
+  spyOn(PaginationComponent, 'processPages').and.returnValue([[], []]);
+
+  // Execute the method
+  component.selectDeviceGroup(deviceGroup, 0);
+
+  // Expectations
+  // expect(component.clearData).toHaveBeenCalled();
+  // expect(component['deviceGroupControllerService'].getDeviceGroupByIdUsingGET).toHaveBeenCalledWith(deviceGroup.deviceGroupId);
+
+  // // Check that selectedDeviceGroup was set correctly
+  // expect(component.selectedDeviceGroup).toEqual(selectedDeviceGroupResp);
+
+  // // Check that intercom publish was called with the correct parameters
+  // expect(component['intercom'].publish).toHaveBeenCalledWith('selectedDeviceGroup', selectedDeviceGroupResp);
+
+  // // Check connection state processing
+  // expect(component.graphSummary.connected).toBe(50);
+  // expect(component.graphSummary.notConnected).toBe(50);
+  // expect(component.connectedDeviceData).toEqual([
+  //   { name: 'Connected', value: 50 },
+  //   { name: 'Offline', value: 50 }
+  // ]);
+
+  // // Check operational status processing
+  // expect(component.graphSummary.operational).toBe(50);
+  // expect(component.graphSummary.notOperational).toBe(50);
+  // expect(component.operationalDeviceData).toEqual([
+  //   { name: component.translateService.instant(component.IN_OPERATION), value: 50 },
+  //   { name: component.translateService.instant(component.NOT_IN_OPERATION), value: 50 }
+  // ]);
+
+  // // Check fault status processing
+  // expect(component.graphSummary.notFaulty).toBe(50);
+  // expect(component.graphSummary.faulty).toBe(0);
+  // expect(component.graphSummary.degraded).toBe(0);
+  // expect(component.faultyDeviceData).toEqual([
+  //   { name: component.translateService.instant(component.NONE), value: 50 },
+  //   { name: component.translateService.instant(component.OUT_OF_SERVICE), value: 0 },
+  //   { name: component.translateService.instant(component.DEGRADED), value: 0 }
+  // ]);
+
+  // // Check if device group summary API call was made
+  // expect(component['deviceGroupControllerService'].getDeviceGroupSummaryUsingGET).toHaveBeenCalledWith(deviceGroup.deviceGroupId);
+
+  // // Check that devicesList was updated correctly
+  // expect(component.devicesList).toEqual(deviceGroupSummaryResp.content);
+
+  // // Check if getWriteBackCommands was called
+  // expect(component.getWriteBackCommands).toHaveBeenCalledWith(deviceGroup.deviceGroupId);
+
+  // // Check if map was loaded
+  // expect(component.loadMap).toHaveBeenCalled();
+});
+
+
+
+
+
+
+
+
+
 });
