@@ -74,10 +74,12 @@ export class TripDetailsComponent implements OnInit {
     // }
   }
   userPreDistance = '';
+  userPreVolume = '';
 
   ngOnInit(): void {
     this.intercom.setSelectedModule('trip-mgmt11');
     this.userPreDistance = this.intercom.getPersist('unit_distance');
+    this.userPreVolume = this.intercom.getPersist('unit_volume');
     this.selectedTrip = this.intercom.getPersist('selectedVehicle');
     console.log("get", this.intercom.getPersist('selectedVehicle'))
     this.getToFromDates('month');

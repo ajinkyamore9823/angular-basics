@@ -134,8 +134,9 @@
                         <span class="td-24-white">
                             {{uptoTwoDecimalData(selectedTripDetails['FuelConsumption']) || '-' }}
                         </span>
-                        <span class="td-value-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.LITTER_FUEL' | translate}}</span>
-
+                        <span class="td-value-span">{{ userPreVolume === 'gallons' 
+                            ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.GALLON_FUEL' | translate) 
+                            : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.LITTER_FUEL' | translate) }} </span>
                     </div>
                     <div class="td-p-r-20">
                         <img src="assets\img\icon\Vehicle_fault.svg" alt="">
