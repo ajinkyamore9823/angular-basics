@@ -264,9 +264,18 @@
       display: flex;
       justify-content: center;
     }
-
   }
 
+  .percentage-class {
+    display: flex;
+    justify-content: center;
+
+    .datatable-body-cell-label {
+      display: flex;
+      justify-content: right;
+    }
+  }
+  
   .status-class {
     display: flex;
     justify-content: center;
@@ -276,5 +285,10 @@
       justify-content: center;
     }
 
+    .datatable-body-cell-label {
+      display: flex;
+      justify-content: right;
+    }
   }
+
 }

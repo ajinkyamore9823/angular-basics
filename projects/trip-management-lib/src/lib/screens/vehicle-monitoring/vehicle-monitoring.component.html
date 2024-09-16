@@ -20,13 +20,17 @@
                 {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLES'|translate}} {{totalVehicles}} </div>
             </div>
             <div class="btn-container">
-              <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+              <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
                 (click)="onDownloadClick('XLS')">XLS</button>
-              <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+              <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
                 (click)="onDownloadClick('CSV')">CSV</button>
-              <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+              <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
                 (click)="onDownloadClick('PDF')">PDF</button>
               </div>
+
+              <ng-template #downloadTooltip>
+                {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.DOWNLOAD_TOOLTIP' | translate}}
+              </ng-template>
             <div class="grouping">
               <button *ngIf="!showFilter" class="btn-class" (click)="toggleFilter()">
                 <img class="icon-class" src="assets/img/trip_planning_filter.png" alt="Filter">
@@ -157,7 +161,7 @@
             </mat-card>
 
             <div *ngIf="allVehicles?.length === 0" class="mat-card-header-span m-10">
-              No Vehicle Found 
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.NO_VEHICLE_FOUND' | translate}}
             </div>
           </div>
           <div *ngIf="allVehicles?.length !== 0" class="row-sb p-3 vcenter center-align">
@@ -417,7 +421,7 @@
                     <div class="progress-bar" [ngClass]="comp.status.toLowerCase()" [style.width.%]="comp.remainingLifePercentage"></div>
                   </div>
                   <div class="component-info">
-                    <div class="component-remaining">{{ comp.remainingMiles }} {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MILES_REMAINING'|translate}} </div>
+                    <div class="component-remaining">{{ comp.remainingMiles }} </div>
                     <div class="component-version">{{ comp.version }}</div>
                   </div>
                 

@@ -1674,7 +1674,9 @@
         "MILEAGE":"Kilométrage",
         "VEHICLES_DOWNLOAD_MSG": "Vous êtes sur le point de télécharger la liste RUL des composants pour le total des véhicules: {{vehicleCount}} au format {{fileFormat}}.",
         "CLICK_CONFIRM": "Cliquez sur \"Confirmer\" pour continuer.",
-        "VEHICLE_SUCCESS_MSG": "Liste RUL des composants pour le nombre total de véhicules : {{vehicleCount}}.{{fileFormat}} a été téléchargée avec succès"
+        "VEHICLE_SUCCESS_MSG": "Liste RUL des composants pour le nombre total de véhicules: {{vehicleCount}}.{{fileFormat}} a été téléchargée avec succès",
+        "DOWNLOAD_TOOLTIP": "Télécharger la liste RUL des composants",
+        "NO_VEHICLE_FOUND": "Aucun véhicule trouvé"
       },
       "TRIPS": {
         "MODEL": "Modèle",
