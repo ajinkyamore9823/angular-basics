@@ -1694,7 +1694,7 @@
         "STATUS": "Statut",
         "OVERALL_TRIP_SCORE": "Score global du voyage",
         "STOPS": "Arrêts",
-        "AVG_SPEED_KMPH": "Vitesse moyenne kph",
+        "AVG_SPEED_KMPH": "Vitesse moyenne kmph",
         "AVG_SPEED_MPH": "Vitesse moyenne mph",
         "NO_LOCATION_DATA": "Aucune donnée de localisation trouvée pour ce voyage.",
         "SPEED_GRAPH_EVENTS": "Graphique de vitesse et événements",
@@ -1705,7 +1705,7 @@
         "DISTANCE_IN_KM": "Distance en km",
         "DISTANCE_IN_MILES": "Distance en milles",
         "DURATION_IN_HRS": "Durée en heures",
-        "AVG_SPEED_KPH": "Vitesse moyenne en km/h",
+        "AVG_SPEED_KPH": "Vitesse moyenne en kmph",
         "START_TIME": "Heure de début",
         "END_TIME": "Heure de fin",
         "THIS_WEEK": "Cette semaine",
@@ -2648,6 +2648,7 @@
       "GEO_RADIUS": "Rayon de la géo-barrière",
       "DISTANCE_TRAVELLED_KM": "Distance parcourue (km)",
       "REMAINING_RANGE_KM": "Portée restante (km)",
+      "REMAINING_RANGE_MILES": "Portée restante (miles)",
       "START_TIME": "Heure de début",
       "END_TIME": "Heure de fin",
       "EDIT_DATA": "Modifier les données",
@@ -2659,7 +2660,9 @@
       "PLEASE_SELECT_FILE": "Veuillez sélectionner des fichiers à télécharger",
       "DATASET_UPLOADED_SUCCESS": "Jeu de données téléchargé avec succès !",
       "EDIT_MSG_TITLE": "Confirmer la modification de la prévision Ev-Range",
-      "EDIT_CONFIRM_MSG": "Êtes-vous sûr de vouloir apporter des modifications aux prévisions Ev-Range ? Une fois les prévisions Ev-Range modifiées, les anciens détails ne peuvent plus être récupérés."
+      "EDIT_CONFIRM_MSG": "Êtes-vous sûr de vouloir apporter des modifications aux prévisions Ev-Range ? Une fois les prévisions Ev-Range modifiées, les anciens détails ne peuvent plus être récupérés.",
+      "KM": "kilomètres",
+      "MILES": "miles"
     },
     "FLEET_INSIGHT_BATTERY": {
       "LOW": "Faible",

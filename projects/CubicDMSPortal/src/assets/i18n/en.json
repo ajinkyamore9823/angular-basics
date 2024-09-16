@@ -1695,7 +1695,7 @@
         "STATUS": "Status",
         "OVERALL_TRIP_SCORE": "Overall Trip Score",
         "STOPS": "Stops",
-        "AVG_SPEED_KMPH": "Avg speed kph",
+        "AVG_SPEED_KMPH": "Avg speed kmph",
         "AVG_SPEED_MPH": "Avg Speed mph",
         "NO_LOCATION_DATA": "No location data found for this trip.",
         "SPEED_GRAPH_EVENTS": "Speed Graph and Events",
@@ -1706,7 +1706,7 @@
         "DISTANCE_IN_KM": "Distance in Km",
         "DISTANCE_IN_MILES": "Distance in Miles",
         "DURATION_IN_HRS": "Duration in Hrs",
-        "AVG_SPEED_KPH": "Avg Speed kph",
+        "AVG_SPEED_KPH": "Avg Speed kmph",
         "START_TIME": "Start Time",
         "END_TIME": "End Time",
         "THIS_WEEK": "This week",
@@ -2650,6 +2650,7 @@
       "GEO_RADIUS": "GeoFence Radius",
       "DISTANCE_TRAVELLED_KM": "Distance Travelled (Kms)",
       "REMAINING_RANGE_KM": "Remaining Range (Kms)",
+      "REMAINING_RANGE_MILES": "Remaining Range (Miles)",
       "START_TIME": "Start Time",
       "END_TIME": "End Time",
       "EDIT_DATA": "Edit Data",
@@ -2661,7 +2662,9 @@
       "PLEASE_SELECT_FILE": "Please select files to upload",
       "DATASET_UPLOADED_SUCCESS": "Dataset uploaded successfully !",
       "EDIT_MSG_TITLE": "Confirm Edit Ev-Range Prediction",
-      "EDIT_CONFIRM_MSG": "Are you sure you want to make changes to Ev-Range Predictions? Once the Ev-Range Predictions are edited the old details cannot be retrieved."
+      "EDIT_CONFIRM_MSG": "Are you sure you want to make changes to Ev-Range Predictions? Once the Ev-Range Predictions are edited the old details cannot be retrieved.",
+      "KM": "kms",
+      "MILES": "miles"
     },
     "FLEET_INSIGHT_BATTERY": {
       "LOW": "Low",

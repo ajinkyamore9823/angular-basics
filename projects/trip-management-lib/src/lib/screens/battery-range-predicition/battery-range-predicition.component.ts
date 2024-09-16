@@ -26,10 +26,13 @@ export class BatteryRangePredicitionComponent implements OnInit {
   EV_RANGE_PREDECTION_TITLE = 'DATA_SCIENCE.EV_RANGE_PREDECTION.EV_RANGE_PREDECTION_TITLE';
   DISTANCE_TRAVELLED_KM = 'DATA_SCIENCE.EV_RANGE_PREDECTION.DISTANCE_TRAVELLED_KM';
   REMAINING_RANGE_KM = 'DATA_SCIENCE.EV_RANGE_PREDECTION.REMAINING_RANGE_KM';
+  REMAINING_RANGE_MILES = 'DATA_SCIENCE.EV_RANGE_PREDECTION.REMAINING_RANGE_MILES';
   START_TIME = 'DATA_SCIENCE.EV_RANGE_PREDECTION.START_TIME';
   END_TIME = 'DATA_SCIENCE.EV_RANGE_PREDECTION.END_TIME';
   LATITUDE = 'DATA_SCIENCE.EV_RANGE_PREDECTION.LATITUDE';
   LONGITUDE = 'DATA_SCIENCE.EV_RANGE_PREDECTION.LONGITUDE';
+  KM = 'DATA_SCIENCE.EV_RANGE_PREDECTION.KM';
+  MILES = 'DATA_SCIENCE.EV_RANGE_PREDECTION.MILES';
 
   xaxis: any;
   yaxis: any;
@@ -51,6 +54,8 @@ export class BatteryRangePredicitionComponent implements OnInit {
   stopLocations: { longitude: number, latitude: number }[] = [];
   destinationLocation: { name: any, latitude: number, longitude: number } = { name: '', latitude: 0, longitude: 0 };
   activeSlide = 'Battery Range Prediction';
+  tripDetailsList = [];
+  userPreDistance = '';
 
   @ViewChild('selectedvin') vinId: any;
 
@@ -68,7 +73,8 @@ export class BatteryRangePredicitionComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.intercom.setSelectedModule("trip-mgmt")
+    this.intercom.setSelectedModule("trip-mgmt");
+    this.userPreDistance = this.intercom.getPersist('unit_distance');
     this.loadMap();
     this.getVin();
   }
@@ -94,18 +100,19 @@ export class BatteryRangePredicitionComponent implements OnInit {
   onVehicleChange(event) {
     let value = event.vin
     this.batteryRangeControllerService.getDetailsOfVinUsingGET(value).subscribe((res: any) => {
+      this.tripDetailsList = res.tripDetailsList; 
 
-      this.xaxis = res.map(x => parseFloat(x.total_od.toFixed(2)));
-      this.yaxis = res.map(x => Math.floor(x.est_range));
-      this.longValue = res.map(x => x.st_lon);
-      this.latValue = res.map(x => x.st_lat);
-      this.startTime = res.map(x => this.formatDate(x.st_time));
-      this.endTime = res.map(x => this.formatDate(x.end_time));
+      this.xaxis = this.tripDetailsList.map(x => parseFloat(x.total_od.toFixed(2)));
+      this.yaxis = this.tripDetailsList.map(x => Math.floor(x.est_range));
+      this.longValue = this.tripDetailsList.map(x => x.st_lon);
+      this.latValue = this.tripDetailsList.map(x => x.st_lat);
+      this.startTime = this.tripDetailsList.map(x => this.formatDate(x.st_time));
+      this.endTime = this.tripDetailsList.map(x => this.formatDate(x.end_time));
 
-      const startLongitude = res[0]['st_lon'];
-      const startLatitude = res[0]['st_lat'];
+      const startLongitude = this.tripDetailsList[0]['st_lon'];
+      const startLatitude = this.tripDetailsList[0]['st_lat'];
 
-      this.dataResponse = res[res.length - 1];
+      this.dataResponse = this.tripDetailsList[this.tripDetailsList.length - 1];
       const endLongitude = this.dataResponse.en_lon;
       const endLatitude = this.dataResponse.en_lat;
 
@@ -126,7 +133,7 @@ export class BatteryRangePredicitionComponent implements OnInit {
           longitude: this.endPoint.longitude
         };
       });
-      this.stopLocations = res.map(stop => ({
+      this.stopLocations = this.tripDetailsList.map(stop => ({
         longitude: stop['st_lon'],
         latitude: stop['st_lat']
       }));
@@ -296,12 +303,19 @@ export class BatteryRangePredicitionComponent implements OnInit {
 
   chartinitialize() {
     const evRangePrediction = this.translateService.instant(this.EV_RANGE_PREDECTION_TITLE);
-    const distanceTravelled = this.translateService.instant(this.DISTANCE_TRAVELLED_KM);
-    const remainingRange = this.translateService.instant(this.REMAINING_RANGE_KM);
     const startTime = this.translateService.instant(this.START_TIME);
     const endTime = this.translateService.instant(this.END_TIME);
     const latitude = this.translateService.instant(this.LATITUDE);
     const longitude = this.translateService.instant(this.LONGITUDE);
+    let distanceTravelled = '';
+    let remainingRange = '';
+    if (this.userPreDistance === 'miles') {
+      distanceTravelled = this.translateService.instant(this.MILES);
+      remainingRange = this.translateService.instant(this.REMAINING_RANGE_MILES);
+    } else {
+      distanceTravelled = this.translateService.instant(this.KM);
+      remainingRange = this.translateService.instant(this.REMAINING_RANGE_KM);
+    } 
 
     this.options = {
       chart: {

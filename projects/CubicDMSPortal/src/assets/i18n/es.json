@@ -1815,7 +1815,7 @@
         "STATUS": "Estado",
         "OVERALL_TRIP_SCORE": "Puntuación general del viaje",
         "STOPS": "Paradas",
-        "AVG_SPEED_KMPH": "Velocidad promedio kph",
+        "AVG_SPEED_KMPH": "Velocidad promedio kmph",
         "AVG_SPEED_MPH": "Velocidad promedio mph",
         "NO_LOCATION_DATA": "No se encontraron datos de ubicación para este viaje.",
         "SPEED_GRAPH_EVENTS": "Gráfico de velocidad y eventos",
@@ -1826,7 +1826,7 @@
         "DISTANCE_IN_KM": "Distancia en kilómetros",
         "DISTANCE_IN_MILES": "Distancia en millas",
         "DURATION_IN_HRS": "Duración en horas",
-        "AVG_SPEED_KPH": "Velocidad promedio kph",
+        "AVG_SPEED_KPH": "Velocidad promedio kmph",
         "START_TIME": "Hora de inicio",
         "END_TIME": "Hora de finalización",
         "THIS_WEEK": "Esta semana",
@@ -2765,6 +2765,7 @@
       "GEO_RADIUS": "Radio de GeoFence",
       "DISTANCE_TRAVELLED_KM": "Distancia Recorrida (km)",
       "REMAINING_RANGE_KM": "Rango Restante (km)",
+      "REMAINING_RANGE_MILES": "Rango Restante (millas)",
       "START_TIME": "Hora de Inicio",
       "END_TIME": "Hora de Fin",
       "EDIT_DATA": "Editar Datos",
@@ -2776,7 +2777,9 @@
       "PLEASE_SELECT_FILE": "Por favor seleccione archivos para subir",
       "DATASET_UPLOADED_SUCCESS": "¡Conjunto de datos subido exitosamente!",
       "EDIT_MSG_TITLE": "Confirmar Editar predicción de rango EV",
-      "EDIT_CONFIRM_MSG": "¿Está seguro de que desea realizar cambios en las predicciones de rango EV? Una vez editadas las predicciones Ev-Range, los detalles antiguos no se pueden recuperar."
+      "EDIT_CONFIRM_MSG": "¿Está seguro de que desea realizar cambios en las predicciones de rango EV? Una vez editadas las predicciones Ev-Range, los detalles antiguos no se pueden recuperar.",
+      "KM": "kilómetros",
+      "MILES": "millas"
     },
     "FLEET_INSIGHT_BATTERY": {
       "LOW": "Bajo",

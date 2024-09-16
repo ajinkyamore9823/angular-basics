@@ -92,7 +92,8 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
 
     this.batteryRangeControllerService.getAllTimeDegradationUsingGET(this.vehicleId)
       .subscribe((response) => {
-        this.chartDataCCTime = response;
+        this.chartDataCCTime = response['timeDegradationDTO'];
+        this.userPrefUnitTemperature = response['userPrefUnitTemperature'];
         this.createChartForCCTime()
       }
       );
@@ -377,12 +378,19 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
   */
 
   createChartForCCTime() {
+    let temperatureTitle = '';
+
+    if (this.userPrefUnitTemperature === 'celsius') {
+      temperatureTitle = this.translateService.instant(this.TEMPERATURE_CELCIUS);
+    } else {
+      temperatureTitle = this.translateService.instant(this.TEMPERATURE_FAHRENHEIT);
+    } 
     const cc_degradation = this.translateService.instant (this.CC_DEGRADATION);
     const cycle = this.translateService.instant (this.CYCLE);
     const cc_sec = this.translateService.instant (this.CC_SEC);
     const range = this.translateService.instant (this.RANGE);
     const population_avg = this.translateService.instant (this.POPULATION_AVG);
-    const temperature = this.translateService.instant (this.TEMPERATURE_CELCIUS);
+    // const temperature = this.translateService.instant (this.TEMPERATURE_CELCIUS);
 
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
@@ -485,7 +493,7 @@ export class VehicleInsightsComponent implements OnInit, OnDestroy {
       },
       {
         type: 'line',
-        name: temperature,
+        name: temperatureTitle,
         data: this.getCCPredMean(),
         marker: {
           symbol: 'circle',
