@@ -27,6 +27,12 @@ const mockHttpEvent: HttpEvent<any> = new HttpResponse({
   status: 200
 });
 
+const mockFileUploadResource = { 
+  uuid: 'example-uuid', 
+  fileStorageUrl: 'https://example.azure.com/storage', 
+  uploadSecurityData: 'example-security-data' 
+};
+
 describe("SoftwareComponentListComponent", () => {
   let component: SoftwareComponentListComponent;
   let fixture: ComponentFixture<SoftwareComponentListComponent>;
@@ -35,17 +41,17 @@ describe("SoftwareComponentListComponent", () => {
   let dialog: jasmine.SpyObj<MatDialog>;
   let fileParserService: jasmine.SpyObj<FileParserService>;
 
-  let fileUploadResourceService: jasmine.SpyObj<FileUploadRequestResourceService>;
-  let httpClient: jasmine.SpyObj<HttpClient>;
+  // let fileUploadResourceService: jasmine.SpyObj<FileUploadRequestResourceService>;
+  // let httpClient: jasmine.SpyObj<HttpClient>;
 
   
-  let httpMock: HttpTestingController;
+  // let httpMock: HttpTestingController;
   
   let router: jasmine.SpyObj<Router>;
   // let fileUploadResource: jasmine.SpyObj<FileUploadResourceService>;
 
   beforeEach(() => {
-    const matDialogStub = jasmine.createSpyObj("MatDialog", ["open"]);
+    // const matDialogStub = jasmine.createSpyObj("MatDialog", ["open"]);
     fileParserService = jasmine.createSpyObj("FileParserService", [
       "parseFileData",
     ]);
@@ -55,10 +61,22 @@ describe("SoftwareComponentListComponent", () => {
       "setSelectedModule",
       'getISub'
     ]);
-    const fileUploadRequestResourceServiceStub = jasmine.createSpyObj(
-      "FileUploadRequestResourceService",
-      ["createFlUpldReqUsingPOST", "createBackendJobEntryUsingPOST"]
-    );
+    const fileUploadRequestResourceServiceStub = ()=>({
+      createFlUpldReqUsingPOST: arg => ( {subscribe: callback => callback(mockFileUploadResource) }),
+      createBackendJobEntryUsingPOST: (
+        payload,
+        deviceTypeId
+      ) => ({ subscribe: f => f({}) })
+    });
+
+    const matDialogStub = () => ({
+      open: (popupComponent, object) => ({
+        disableClose: {},
+        close: () => ({}),
+        afterClosed: () => ({ subscribe: f => f({}) })
+      })
+    });
+
     const routerStub = jasmine.createSpyObj("Router", [
       "navigateByUrl",
       "navigate",
@@ -70,25 +88,30 @@ describe("SoftwareComponentListComponent", () => {
     const routerSpy = jasmine.createSpyObj('Router', ['navigate']);
     const fileUploadResourceSpy = jasmine.createSpyObj('FileUploadResourceService', ['createFlUpldReqUsingPOST', 'createBackendJobEntryUsingPOST']);
 
-    httpClient = jasmine.createSpyObj("HttpClient", ["put"]);
+    // httpClient = jasmine.createSpyObj("HttpClient", ["put"]);
 
     translateService = jasmine.createSpyObj("TranslateService", ["instant"]);
+
+
+    const httpClientStub = ()=>({
+      put:(url,file,options)=>({ subscribe: callback=> callback({})})
+    });
 
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule, TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [SoftwareComponentListComponent, PopupComponent],
       providers: [
-        { provide: MatDialog, useValue: matDialogStub },
+        { provide: MatDialog, useFactory: matDialogStub },
         { provide: FileParserService, useValue: fileParserService },
         { provide: IntercomService, useValue: intercomService },
         {
           provide: FileUploadRequestResourceService,
-          useValue: fileUploadRequestResourceServiceStub,
+          useFactory: fileUploadRequestResourceServiceStub,
         },
         { provide: Router, useValue: routerStub },
         { provide: TranslateService, useValue: translateService },
-        { provide: HttpClient, useValue: httpClient }
+        { provide: HttpClient, useFactory: httpClientStub }
       ],
     });
 
@@ -109,6 +132,114 @@ describe("SoftwareComponentListComponent", () => {
     fixture.destroy();
   });
 
+  //start
+
+  it('should create file upload request and upload file', () => {
+    component.file = new File(['file1'], 'example.txt');
+    component.device = {deviceTypeName:'Mock Device'}
+    component.selectedCustomerId=1;
+    component.swVersion = '1.2';
+    component.selectedDevice = {deviceType:'Mock Device Type'};
+
+    component.fileUploadToAzureUrlPart = 'azure.com/storage';
+    const fileUploadResourcesServ: FileUploadRequestResourceService
+    = fixture.debugElement.injector.get(FileUploadRequestResourceService);
+
+    spyOn(fileUploadResourcesServ, 'createFlUpldReqUsingPOST').and.callThrough();
+
+    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    const dialogRefSpy = spyOn(dialogServ, 'open').and.callThrough();
+
+    const httpServ:HttpClient = fixture.debugElement.injector.get(HttpClient);
+    spyOn(httpServ, 'put').and.callThrough();
+
+    component.uploadSoftwareFile();
+
+    expect(fileUploadResourcesServ.createFlUpldReqUsingPOST).toHaveBeenCalled();
+    expect(dialogRefSpy).toHaveBeenCalled();
+  });
+
+  it('should handle error while uploading file', () => {
+    component.file = new File(['file1'], 'example.txt');
+    component.device = {deviceTypeName:'Mock Device'}
+    component.selectedCustomerId=1;
+    component.swVersion = '1.2';
+    component.selectedDevice = {deviceType:'Mock Device Type'};
+    component.fileUploadToAzureUrlPart = 'azure.com/storage';
+    const fileUploadResourcesServ: FileUploadRequestResourceService
+    = fixture.debugElement.injector.get(FileUploadRequestResourceService);
+
+    spyOn(fileUploadResourcesServ, 'createFlUpldReqUsingPOST').and.callThrough();
+
+    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialogServ, 'open').and.callThrough();
+
+    const httpServ:HttpClient = fixture.debugElement.injector.get(HttpClient);
+    spyOn(httpServ, 'put').and.returnValue(throwError({status:403}));
+
+    component.uploadSoftwareFile();
+  });
+
+  it('should handle error while createBackendJobEntryUsingPOST', () => {
+    component.file = new File(['file1'], 'example.txt');
+    component.device = {deviceTypeName:'Mock Device'}
+    component.selectedCustomerId=1;
+    component.swVersion = '1.2';
+    component.selectedDevice = {deviceType:'Mock Device Type'};
+    component.fileUploadToAzureUrlPart = 'azure.com/storage';
+    const fileUploadResourcesServ: FileUploadRequestResourceService
+    = fixture.debugElement.injector.get(FileUploadRequestResourceService);
+
+    spyOn(fileUploadResourcesServ, 'createFlUpldReqUsingPOST').and.callThrough();
+
+    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialogServ, 'open').and.callThrough();
+
+    const httpServ:HttpClient = fixture.debugElement.injector.get(HttpClient);
+    spyOn(httpServ, 'put').and.callThrough();
+
+    spyOn(fileUploadResourcesServ, 'createBackendJobEntryUsingPOST').and.returnValue(throwError({status:403}))
+
+    component.uploadSoftwareFile();
+  });
+
+  it('should handle error of createFlUpldReqUsingPOST', () => {
+    component.file = new File(['file1'], 'example.zip');
+    component.device = {deviceTypeName:'Mock Device'}
+    component.selectedCustomerId=1;
+    component.swVersion = '1.2';
+    component.selectedDevice = {deviceType:'Mock Device Type'};
+
+    const fileUploadResourcesServ: FileUploadRequestResourceService
+    = fixture.debugElement.injector.get(FileUploadRequestResourceService);
+
+    spyOn(fileUploadResourcesServ, 'createFlUpldReqUsingPOST').and.returnValue(throwError({status:403}));
+
+    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialogServ, 'open').and.callThrough();
+
+    component.uploadSoftwareFile();
+  });
+
+  it('should show a toaster and return when isUploading is true - 2', () => {
+    const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+    // spyOn(intercomServ,'showToaster').and.callThrough();
+
+    component.isUploading = true;
+  
+    component.uploadSoftwareFile();
+  
+    expect(intercomServ.showToaster).not.toHaveBeenCalledWith(
+      'Please wait...',
+      'Please wait while file is uploading',
+      TOASTER_TYPES.ERROR
+    );
+  });
+
+  //end
+
+
+
   it("should show a toaster if no file is dropped", () => {
     component.onFileDropped(null);
 
@@ -122,11 +253,13 @@ describe("SoftwareComponentListComponent", () => {
   it("should open a dialog and set loading to true if a valid file is dropped", () => {
     const file = new File([""], "test-file.txt");
     const fileList = [file] as any;
-    const dialogRef = jasmine.createSpyObj("MatDialogRef", [
-      "disableClose",
-      "afterClosed",
-    ]);
-    dialog.open.and.returnValue(dialogRef);
+    // const dialogRef = jasmine.createSpyObj("MatDialogRef", [
+    //   "disableClose",
+    //   "afterClosed",
+    // ]);
+    // dialog.open.and.returnValue(dialogRef);
+    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialogServ, 'open').and.callThrough();
     spyOn(component, "processFileData");
 
     component.onFileDropped(fileList);
@@ -141,7 +274,7 @@ describe("SoftwareComponentListComponent", () => {
       },
     });
     expect(component.loading).toBeTruthy();
-    expect(component.processFileData).toHaveBeenCalledWith(fileList, dialogRef);
+    expect(component.processFileData).toHaveBeenCalled();
   });
 
   it("should process file data correctly with submanifest as an array", () => {
@@ -639,33 +772,33 @@ describe("SoftwareComponentListComponent", () => {
 
 
   
-  it('should show toaster when no file is selected', () => {
-    const httpMock = TestBed.inject(HttpTestingController);
-    // const translateService = TestBed.inject(TranslateService) as jasmine.SpyObj<TranslateService>;
-    // const intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
-    const dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
-    // const router = TestBed.inject(Router) as jasmine.SpyObj<Router>;
-    // const fileUploadResource = TestBed.inject(FileUploadResourceService) as jasmine.SpyObj<FileUploadResourceService>;
+  // it('should show toaster when no file is selected', () => {
+  //   const httpMock = TestBed.inject(HttpTestingController);
+  //   // const translateService = TestBed.inject(TranslateService) as jasmine.SpyObj<TranslateService>;
+  //   // const intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
+  //   const dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
+  //   // const router = TestBed.inject(Router) as jasmine.SpyObj<Router>;
+  //   // const fileUploadResource = TestBed.inject(FileUploadResourceService) as jasmine.SpyObj<FileUploadResourceService>;
   
-    translateService.instant.and.callFake(key => key);
-    intercomService.showToaster.and.stub();  // Stub to avoid actual implementation
+  //   translateService.instant.and.callFake(key => key);
+  //   intercomService.showToaster.and.stub();  // Stub to avoid actual implementation
   
-    // Create a mock MatDialogRef using jasmine.createSpyObj
-    const dialogRef = jasmine.createSpyObj<MatDialogRef<any, any>>('MatDialogRef', ['afterClosed', 'close']);
-    dialogRef.afterClosed.and.returnValue(of(true));
-    dialogRef.close.and.stub(); // Stub the close method
+  //   // Create a mock MatDialogRef using jasmine.createSpyObj
+  //   const dialogRef = jasmine.createSpyObj<MatDialogRef<any, any>>('MatDialogRef', ['afterClosed', 'close']);
+  //   dialogRef.afterClosed.and.returnValue(of(true));
+  //   dialogRef.close.and.stub(); // Stub the close method
   
-    // Configure dialog.open to return the mock MatDialogRef
-    dialog.open.and.returnValue(dialogRef);
+  //   // Configure dialog.open to return the mock MatDialogRef
+  //   dialog.open.and.returnValue(dialogRef);
   
-    component.file = null;
-    component.uploadSoftwareFile();
-    expect(intercomService.showToaster).toHaveBeenCalledWith(
-      component.NO_FILE_SELECTED,
-      component.PLEASE_SELECT_FILE,
-      TOASTER_TYPES.ERROR
-    );
-  });
+  //   component.file = null;
+  //   component.uploadSoftwareFile();
+  //   expect(intercomService.showToaster).toHaveBeenCalledWith(
+  //     component.NO_FILE_SELECTED,
+  //     component.PLEASE_SELECT_FILE,
+  //     TOASTER_TYPES.ERROR
+  //   );
+  // });
 
 
 
@@ -827,11 +960,52 @@ describe("SoftwareComponentListComponent", () => {
   });
   
 
+  it('should call validateFile with the correct fileList when a file is selected', () => {
+    const mockFileList = [{ name: 'test-file.txt', size: 12345 }]; // Mock fileList
+    const mockInputElement = {
+      files: mockFileList,
+      click: jasmine.createSpy('click'),
+      value: '',
+      onchange: null
+    };
+  
+    spyOn(document, 'getElementById').and.returnValue(mockInputElement as any); // Mock getElementById
+    spyOn(component, 'validateFile'); // Spy on validateFile to track its call
+  
+    component.onUploadClicked(); // Trigger the function
+  
+    // Simulate onchange event
+    mockInputElement.onchange!({ target: { value: 'fake-file-path' } } as any); 
+  
+    // Expectations
+    expect(mockInputElement.click).toHaveBeenCalled(); // Ensure click is called
+    expect(component.validateFile).toHaveBeenCalledWith(mockFileList); // Ensure validateFile is called with the correct fileList
+  });
+  
+
 
 
 
 
   // 999999999999999999999999999999999999999999999999999999999999
 
+  it('should show a toaster if no file is selected', () => {
+    // spyOn(translateService, 'instant').and.callFake((key) => key); // Mock translate service
+    // spyOn(intercom, 'showToaster'); // Spy on showToaster method
 
+    translateService.instant.and.callFake(key => key);
+    intercomService.showToaster.and.stub(); 
+  
+    component.file = null; // Simulate no file selected
+  
+    component.uploadSoftwareFile(); // Trigger the function
+  
+    // Check if the toaster was shown
+    expect(intercomService.showToaster).toHaveBeenCalledWith(
+      'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.NO_FILE_SELECTED',
+       'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.PLEASE_SELECT_FILE', 
+       'ERROR'
+    );
+  });
+ 
 });

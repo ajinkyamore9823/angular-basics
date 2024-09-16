@@ -185,7 +185,7 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
             type:TOASTER_TYPES.LOADING
           }
         });
-        console.log("check", this.dataSource);
+        // console.log("check", this.dataSource);
         uploadingPopup.disableClose = true;
         let options = {};
 
@@ -235,20 +235,20 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
               (error => {
                 uploadingPopup.close();
                 this.intercom.showToaster(updated_failed_backend_job_title, updated_failed_backend_job_message, TOASTER_TYPES.ERROR);
-                console.log('Error: ', error);
+                // console.log('Error: ', error);
               })
             );
           },
           (error => {
             uploadingPopup.close();
             this.intercom.showToaster(updated_failed_to_upload_file_title, updated_failed_to_upload_file_message, TOASTER_TYPES.ERROR);
-            console.log('Error: ', error);
+            // console.log('Error: ', error);
           })
         );
       },
       (error => {
         this.intercom.showToaster(updated_failed_upload_request_title, updated_failed_upload_request_message, TOASTER_TYPES.ERROR);
-        console.log('Error: ', error);
+        // console.log('Error: ', error);
       })
     );
   }
