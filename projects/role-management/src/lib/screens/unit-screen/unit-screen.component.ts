@@ -4,7 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { ErrorHandlingService, IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
 import { Location } from '@angular/common';
-import { UnitPreferencesResourceService } from 'api-lib';
+import { UnitPreferencesResourceService, UserResourceService } from 'api-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { MatMenuTrigger } from '@angular/material/menu';
 
@@ -40,7 +40,7 @@ export class UnitScreenComponent implements OnInit {
   unitForm: FormGroup;
   languageForm: FormGroup;
   userProfileForm: FormGroup;
-
+  userProfileRes;
 
   apiResponse: any = [];
   distanceArr = [];
@@ -58,6 +58,7 @@ export class UnitScreenComponent implements OnInit {
     private unitPreferencesResourceService: UnitPreferencesResourceService,
     public errorHandlingService: ErrorHandlingService,
     private ngxSpinnerService: NgxSpinnerService,
+    private userResourceService: UserResourceService
 
   ) {
     this.createForm();
@@ -66,6 +67,7 @@ export class UnitScreenComponent implements OnInit {
 
 
   ngOnInit(): void {
+    this.getUserDetails();
     this.getUserAndDropdownData();
   }
 
@@ -78,13 +80,32 @@ export class UnitScreenComponent implements OnInit {
     });
 
     this.languageForm = this.formBuilder.group({
-      language: [this.languages[0], Validators.required]
+      language: []
     });
 
     this.userProfileForm = this.formBuilder.group({
-      emailId: ['', Validators.required],
-      phone: ['', Validators.required],
-      address: ['', Validators.required]
+      emailId: [{value :'', disabled:true}],
+      phone: [''],
+      address: ['']
+    });
+  }
+
+  getUserDetails() {
+    let userData = this.intercomService.getPersist('userData');
+    this.userResourceService.getUserDetailsByIdUsingGET(userData.id).subscribe((res:any) => {
+      this.userProfileRes = res;
+      let userProfileObj = {
+        emailId:res.email,
+        phone:res.phoneNo,
+        address:res.address
+      };
+      
+      this.userProfileForm.setValue(userProfileObj);
+      let userLanguagePref = this.languages.find(ele => ele.code === res.preferredLang);
+      let obj = {
+        language : userLanguagePref
+      };
+      this.languageForm.setValue(obj);
     });
   }
 
@@ -137,15 +158,42 @@ export class UnitScreenComponent implements OnInit {
 
   //this method checks form values with user preferences from APIs value.
   checkValuesWithOriginals() {
-    //add values in array if new control added in future.
-    let arr = ['distance', 'volume', 'temperature'];
-    let isFormSameWithOriginal = true;
-    arr.forEach(ele => {
-      if (this.unitForm.get(ele).value !== this.originalUserUnitPref[ele]) {
-        isFormSameWithOriginal = false;
-      }
-    });
-    return isFormSameWithOriginal;
+    // add values in array if new control added in future.
+    // let arr = ['distance', 'volume', 'temperature'];
+    // let isFormSameWithOriginal = true;
+    // arr.forEach(ele => {
+    //   if (this.unitForm.get(ele).value !== this.originalUserUnitPref[ele]) {
+    //     isFormSameWithOriginal = false;
+    //   }
+    // });
+
+    let originalDataObj = {
+      distance:this.originalUserUnitPref['distance'],
+      volume:this.originalUserUnitPref['volume'],
+      temperature:this.originalUserUnitPref['temperature'],
+      emailId:this.userProfileRes?.email,
+      phone:this.userProfileRes?.phoneNo,
+      address:this.userProfileRes?.address,
+      language:this.userProfileRes?.preferredLang,
+    }
+
+    let currentFormValues = {
+      distance:this.unitForm.controls['distance']?.value,
+      volume:this.unitForm.controls['volume']?.value,
+      temperature:this.unitForm.controls['temperature']?.value,
+      emailId:this.userProfileForm.controls['emailId']?.value,
+      phone:this.userProfileForm.controls['phone']?.value,
+      address:this.userProfileForm.controls['address']?.value,
+      language:this.languageForm.controls['language']?.value?.code,
+    }
+
+    if(JSON.stringify(originalDataObj) === JSON.stringify(currentFormValues) ){
+      return true;
+    }else{
+      return false;
+    }
+
+    // return isFormSameWithOriginal;
   }
 
   checkValuesWithSystemDefaults() {
@@ -187,12 +235,8 @@ export class UnitScreenComponent implements OnInit {
 
     restoreConfirmPopup.afterClosed().subscribe((d) => {
       if (d.data === "success") {
-        if (this.apiResponse.userPrefs?.length) {
-          this.deleteUserPrefsForRestore();
-        } else {
-          this.unitForm.setValue(this.originalUserUnitPref);
+          this.unitForm.setValue(this.systemDefaults);
           this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
-        }
       }
     });
   }

@@ -38,7 +38,7 @@
                   {{'ROLE_MANAGEMENT.UNIT_SCREEN.USER_NAME' | translate}}
                 </div>
                 <div class="user-name-value">
-                  John Doe
+                  {{userProfileRes?.firstName}} {{userProfileRes?.lastName }}
                 </div>
               </div>
 
@@ -307,10 +307,10 @@
                         <mat-select-trigger>
                           <div class="language-drop-selected-label">
                             <span>
-                              <img [src]="languageForm.get('language').value.flagUrl" alt="" height="24" width="24">
+                              <img [src]="languageForm?.get('language')?.value?.flagUrl" alt="" height="24" width="24">
                             </span>
                             <span>
-                              {{languageForm.get('language').value.name}}
+                              {{languageForm?.get('language')?.value?.name}}
                             </span>
                           </div>
 
@@ -318,7 +318,7 @@
 
                         <mat-option *ngFor="let item of languages" [value]="item">
                           <div class="option-name-class">
-                            <span *ngIf="item.code == languageForm.get('language').value.code">
+                            <span *ngIf="item.code == languageForm?.get('language')?.value?.code">
                               <img src="assets/img/trip_selected_driver.png" alt="">
                             </span>
                             <span class="language-option-flag-name">

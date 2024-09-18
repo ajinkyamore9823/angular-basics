@@ -34,7 +34,7 @@
                 {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.USER_NAME' | translate}}
               </div>
               <div class="account-page-value">
-                John Doe
+                {{userDetails?.firstName}} {{userDetails?.lastName}}
               </div>
             </div>
           </div>
@@ -49,7 +49,7 @@
                 {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.PHONE' | translate}}
               </div>
               <div class="account-page-value">
-                +1 7877229900
+                {{userDetails?.phoneNo}}
               </div>
             </div>
           </div>
@@ -65,7 +65,7 @@
                 {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.EMAIL' | translate}}
               </div>
               <div class="account-page-value">
-                admin@company.com
+                {{userDetails?.email}}
               </div>
             </div>
           </div>
@@ -81,7 +81,7 @@
                 {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.ADDRESS' | translate}}
               </div>
               <div class="account-page-value">
-                23 nexus Road, Romulus, MI 48174 United States
+                {{userDetails?.address || '-'}}
               </div>
             </div>
           </div>
@@ -103,7 +103,7 @@
                 {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.DISTANCE' | translate}}
               </div>
               <div class="account-page-value">
-                Miles
+                {{userPrefDistance.displayUnit}}
               </div>
             </div>
           </div>
@@ -118,7 +118,7 @@
                 {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.TEMPERATURE' | translate}}
               </div>
               <div class="account-page-value">
-                Fahrenheit ºF
+                {{userPrefTemp.displayUnit}}
               </div>
             </div>
           </div>
@@ -134,7 +134,7 @@
                 {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.VOLUME' | translate}}
               </div>
               <div class="account-page-value">
-                Gallons
+                {{userPrefVolume.displayUnit}}
               </div>
             </div>
           </div>
@@ -156,7 +156,7 @@
                 {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.LANGUAGE' | translate}}
               </div>
               <div class="account-page-value">
-                English
+                {{displaySelectedLanguage(userDetails?.preferredLang)}}
               </div>
             </div>
           </div>
