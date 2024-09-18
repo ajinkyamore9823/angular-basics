@@ -15,10 +15,10 @@ const moment = moment_;
 export class DeviceMessageComponent implements OnInit {
 
   constructor(
-    private intercom: IntercomService,
+    public intercom: IntercomService,
     private deviceResourcesService: DeviceResourcesService,
     private renderer: Renderer2,
-    private translateService : TranslateService
+    public translateService : TranslateService
   ) { }
   showDeviceMessage = true;
   showC = false;
@@ -98,7 +98,7 @@ export class DeviceMessageComponent implements OnInit {
        // set values for 'fileDetails' from resp
        this.fileDetails = [...resp];
      });
-    console.log('fromdate',this.fromDate,this.toDate);
+    // console.log('fromdate',this.fromDate,this.toDate);
   }
 
   checkDateRange(){
@@ -135,7 +135,7 @@ export class DeviceMessageComponent implements OnInit {
       window.open(resp['downloadUrl'], "_blank");
       console.log('File download completed');
     }, error => {
-      console.log('error ', error);
+      // console.log('error ', error);
     });
   }
   /*

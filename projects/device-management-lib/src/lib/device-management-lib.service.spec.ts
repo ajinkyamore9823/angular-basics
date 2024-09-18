@@ -4,8 +4,8 @@ import { DeviceTypeControllerService, DeviceTypeRespDTO, HardwareManifestCompone
 import { IntercomService } from 'common-lib';
 import { of, BehaviorSubject, throwError } from 'rxjs';
 import { HttpEvent, HttpResponse } from '@angular/common/http';
-import { PageOfProtocolDTO } from 'api-lib/model/pageOfProtocolDTO';
-import { PageOfOtaTypeGetDTO } from 'api-lib/model/pageOfOtaTypeGetDTO';
+// import { PageOfProtocolDTO } from 'api-lib/model/pageOfProtocolDTO';
+// import { PageOfOtaTypeGetDTO } from 'api-lib/model/pageOfOtaTypeGetDTO';
 
 interface HardwareManifestJson {
     description?: string;
@@ -346,4 +346,9 @@ describe('getDeviceTypeHardwareComponentsByID', () => {
       expect(service.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
     });
   });
+
+
+
+
+  
 });
