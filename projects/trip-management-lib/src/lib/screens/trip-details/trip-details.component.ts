@@ -78,8 +78,8 @@ export class TripDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.setSelectedModule('trip-mgmt11');
-    this.userPreDistance = this.intercom.getPersist('unit_distance');
-    this.userPreVolume = this.intercom.getPersist('unit_volume');
+    // this.userPreDistance = this.intercom.getPersist('unit_distance');
+    // this.userPreVolume = this.intercom.getPersist('unit_volume');
     this.selectedTrip = this.intercom.getPersist('selectedVehicle');
     console.log("get", this.intercom.getPersist('selectedVehicle'))
     this.getToFromDates('month');
@@ -91,7 +91,7 @@ export class TripDetailsComponent implements OnInit {
     }, 500);
 
     this.tripSessionControllerService.getAllTrackingSessionsUsingGET().subscribe((resp: any) => {
-      // console.log("response", resp);
+      console.log("response", resp);
 
       // this.selectedTrip = resp[0]
       // console.log("respon", this.selectedTrip);
@@ -539,6 +539,8 @@ export class TripDetailsComponent implements OnInit {
     console.log("evenvehicleId", vehicleId)
     this.trackVehicleControllerService.getTrackingSessionsForVehicleUsingGET(vehicleId, null, null, null, null, null).subscribe(response => {
       console.log('trip sessions', response);
+      this.userPreDistance = response.content[0].userPrefUnitDistance || response.content[0].systemDefaultUnitDistance;
+      this.userPreVolume = response.content[0].userPrefUnitVolume || response.content[0].systemDefaultUnitVolume;
       this.content = response.content.map(x => {
         return {
           'Distance in Km': this.uptoTwoDecimalData(x.distance),
