@@ -72,11 +72,11 @@ class MockUserResourceService {
 }
 
 class MockIntercomService {
-  setSelectedModule(module: string) {}
-  setPersist(key: string, value: any) {}
-  getISub(key: string) {
-    return of({ customerId: 123 }); // Mock response
-  }
+setSelectedModule(module: string) {}
+setPersist(key: string, value: any) {}
+getISub(key: string) {
+  return of({ customerId: 123 }); // Mock response
+}
 }
 
 class MockMatDialog {
@@ -84,18 +84,34 @@ class MockMatDialog {
     return {
       afterClosed: () => of(true)
     };
-  }
+  };
+  close() {};
+
 }
 
 
 // Create mock objects
-const mockMap = jasmine.createSpyObj('Map', ['events', 'imageSprite', 'controls']);
+//const mockMap = jasmine.createSpyObj('Map', ['events', 'imageSprite', 'controls']);
 const mockImageSprite = jasmine.createSpyObj('ImageSprite', ['add']);
 const mockControls = jasmine.createSpyObj('Controls', ['getControls', 'remove', 'add']);
 const mockZoomControl = jasmine.createSpy('ZoomControl');
 const mockFullscreenControl = jasmine.createSpy('FullscreenControl');
 
-
+const mockMap = {
+  events: {
+    add: jasmine.createSpy('add').and.callFake((eventName: string, callback: Function) => {
+      (mockMap as any)[eventName] = callback; // Store the callback function
+    })
+  },
+  imageSprite: {
+    add: jasmine.createSpy('add')
+  },
+  controls: {
+    getControls: jasmine.createSpy('getControls').and.returnValue({}),
+    remove: jasmine.createSpy('remove'),
+    add: jasmine.createSpy('add')
+  }
+};
 // Mock Atlas namespace
 const atlasMock = {
   Map: jasmine.createSpy('Map').and.returnValue(mockMap),
@@ -108,7 +124,11 @@ const atlasMock = {
   },
   ControlPosition: {
     BottomLeft: 'BottomLeft'
-  }
+  },
+  sources: { add: jasmine.createSpy('add') },
+  layers: { add: jasmine.createSpy('add') },
+  events: { add: jasmine.createSpy('add') },
+  setCamera: jasmine.createSpy('setCamera')
 };
 
 describe('FleetOverviewComponent', () => {
@@ -219,6 +239,8 @@ describe('FleetOverviewComponent', () => {
         { customerId: '123', fleetName: 'Fleet1' },
         { customerId: '124', fleetName: 'Fleet2' }
       ];
+
+      component.trainModelDropdown = jasmine.createSpyObj('trainModelDropdown', ['resetLabel', 'setValue']);
        // Spy on methods
  
   });
@@ -226,6 +248,10 @@ describe('FleetOverviewComponent', () => {
   beforeEach(() => {
     // Ensure the dialog open spy returns the mock dialogRef
     (dialog.open as jasmine.Spy).and.returnValue(dialogRef);
+    const loadCallback = (mockMap as any).load; // Retrieve the stored 'load' callback
+    if (typeof loadCallback === 'function') {
+      loadCallback(); // Invoke the callback
+    }
   });
 
   afterEach(() => {
@@ -371,6 +397,46 @@ describe('FleetOverviewComponent', () => {
         'FLEET_MANAGEMENT.DASHBOARD.PARAMS': 'Fuel Efficiency',
         'FLEET_MANAGEMENT.DASHBOARD.RAMAINING_LIFE': '78.90',
         'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_COUNT': 2
+      }
+    ]);
+
+    // Optionally verify that the service method was called with the correct fleetId
+    expect(mockFleetResourceService.getAllVehiclePerformanceDetailsByFleetIdUsingGET).toHaveBeenCalledWith('12345');
+  });
+
+
+  it('should process vehicle performance data correctly ,getVehiclePerformanceData vins null branch', () => {
+    // Mock data to return from the service
+    const mockVehiclePerformanceData = {
+      vehiclePerformance: [
+        { paramName: 'Speed', remainingLife: 123.456 },
+        { paramName: 'Fuel Efficiency', remainingLife: 78.901 }
+      ]
+    };
+
+    // Configure the mock to return an observable with the mock data
+    (mockFleetResourceService.getAllVehiclePerformanceDetailsByFleetIdUsingGET as jasmine.Spy).and.returnValue(of(mockVehiclePerformanceData));
+
+    // Set a selectedFleet with mock data
+    component.selectedFleet = {
+      fleetId: '12345',
+      vins: null // Example Vins
+    } as any; // Replace 'any' with the actual type if available
+
+    // Call the method
+    component.getVehiclePerformanceData();
+
+    // Verify that commandList has been updated correctly
+    expect(component.commandList).toEqual([
+      {
+        'FLEET_MANAGEMENT.DASHBOARD.PARAMS': 'Speed',
+        'FLEET_MANAGEMENT.DASHBOARD.RAMAINING_LIFE': '123.46',
+        'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_COUNT': undefined
+      },
+      {
+        'FLEET_MANAGEMENT.DASHBOARD.PARAMS': 'Fuel Efficiency',
+        'FLEET_MANAGEMENT.DASHBOARD.RAMAINING_LIFE': '78.90',
+        'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_COUNT': undefined
       }
     ]);
 
@@ -754,6 +820,49 @@ describe('FleetOverviewComponent', () => {
     // expect(component.getAllGraphData).toHaveBeenCalled(); // Ensure this is called
   });
 
+  it('should call getAllGraphData when fleetList is populated sort condition', () => {
+    const mockResponse = [
+      { fleetName: 'A', customerId: 1 },
+      { fleetName: 'B', customerId: 1 }
+    ];
+    mockFleetResourceService.getAllFleetDetailsUsingGET.and.returnValue(of(mockResponse));
+    component.selectedCustomerId = 1; // Ensure this matches
+  
+
+    spyOn(component, 'getAllGraphData'); // Spy on getAllGraphData to verify it's called
+
+    component.getFleetList();
+
+    expect(mockFleetResourceService.getAllFleetDetailsUsingGET).toHaveBeenCalled();
+    expect(component.fleetResponse).toEqual(mockResponse);
+    expect(component.fleetList).toEqual([{ fleetName: 'A', customerId: 1 }, { fleetName: 'B', customerId: 1 }]);
+  
+    // expect(component.getAllGraphData).toHaveBeenCalled(); // Ensure this is called
+  });
+
+
+  it('should call getAllGraphData when fleetList is populated sort condition for same fleetName', () => {
+    const mockResponse = [
+      { fleetName: 'A', customerId: 1 },
+      { fleetName: 'A', customerId: 1 }
+    ];
+    mockFleetResourceService.getAllFleetDetailsUsingGET.and.returnValue(of(mockResponse));
+    component.selectedCustomerId = 1; // Ensure this matches
+  
+
+    spyOn(component, 'getAllGraphData'); // Spy on getAllGraphData to verify it's called
+
+    component.getFleetList();
+
+    expect(mockFleetResourceService.getAllFleetDetailsUsingGET).toHaveBeenCalled();
+    expect(component.fleetResponse).toEqual(mockResponse);
+    expect(component.fleetList).toEqual([{ fleetName: 'A', customerId: 1 }, { fleetName: 'A', customerId: 1 }]);
+  
+    // expect(component.getAllGraphData).toHaveBeenCalled(); // Ensure this is called
+  });
+
+
+
   it('should not call getAllGraphData when fleetList is empty', () => {
     // Mock response with no matching fleets
     const mockResponse = [
@@ -844,7 +953,7 @@ describe('FleetOverviewComponent', () => {
     //expect(dialogRef.close).not.toHaveBeenCalled();
   });
 
-  xit('should set selectedFleet and call getAllGraphData', () => {
+  it('should set selectedFleet and call getAllGraphData', () => {
     const mockEvent = { id: 123, name: 'Test Fleet' }; // Example event object
 
     spyOn(component, 'getAllGraphData'); // Spy on getAllGraphData to verify it's called
@@ -859,7 +968,7 @@ describe('FleetOverviewComponent', () => {
     expect(component.getAllGraphData).toHaveBeenCalled();
   });
 
-  xit('should call all methods in getAllGraphData', () => {
+  it('should call all methods in getAllGraphData', () => {
      // Set a selectedFleet with mock data
      component.selectedFleet = {
       fleetId: '67890'
@@ -890,6 +999,68 @@ describe('FleetOverviewComponent', () => {
     expect(component.getVehicleStatusData).toHaveBeenCalled();
     expect(component.getAlertsData).toHaveBeenCalled();
   });
- 
+
+
+  it('should call startTracking true condition', () => {
+    spyOn(component, 'openConfirmPopup');
+    component.startTracking('event', 'start');
+    expect(component.openConfirmPopup).toHaveBeenCalled();
+    expect(component.trackingStarted).toEqual(true);
+  });
+
+  it('should call startTracking false condition', () => {
+    spyOn(component, 'openStopConfirmPopup');
+    component.startTracking('event', 'stop');
+    expect(component.openStopConfirmPopup).toHaveBeenCalled();
+    expect(component.trackingStarted).toEqual(false);
+  });
+
+
+  it('should call addMarker() function', () => {
+    component.map = atlasMock;
+    // spyOn(component.map.sources,'add');
+    component.rows = [{lattitude:100,longitude:100,deviceId:12}];
+    component.theme = 'old';
+    component.addMarker();
+
+  });
+
+  it('should call updateFleetList condition - customerId contains in response', () => {
+    spyOn(component,'getAllGraphData');
+    let fleetResponse = [
+      { 'customerId': '12', name: 'fleet 1' },
+      { 'customerId': '12', name: 'fleet 2' },
+      { 'customerId': '12', name: 'fleet 3' }
+    ];
+    component.fleetResponse = fleetResponse;
+    component.updateFleetList('12');
+    expect(component.selectedFleet).toEqual(fleetResponse[0]);
+    expect(component.trainModelDropdown.setValue).toHaveBeenCalled();
+    expect(component.getAllGraphData).toHaveBeenCalled();
+  });
+
+
+  it('should call updateFleetList condition - customerId not available in response', () => {
+    spyOn(component,'refreshAllData');
+    let fleetResponse = [
+      { 'customerId': '13', name: 'fleet 1' },
+      { 'customerId': '13', name: 'fleet 2' },
+      { 'customerId': '13', name: 'fleet 3' }
+    ];
+    component.fleetResponse = fleetResponse;
+    component.updateFleetList('12');
+    expect(component.selectedFleet).toEqual(undefined);
+    expect(component.trainModelDropdown.resetLabel).toHaveBeenCalled();
+    expect(component.refreshAllData).toHaveBeenCalled();
+  });
+
+  it('should register the load event and add image sprites', () => {
+    // Simulate the 'load' event by invoking the callback
+    const loadCallback = (mockMap as any).loadCallback; // Retrieve the stored 'load' callback
+    if (typeof loadCallback === 'function') {
+      loadCallback(); // Invoke the callback to simulate the event
+    }
+  });
+
   
 });

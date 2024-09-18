@@ -479,10 +479,10 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
       return;
     } else {
   
-      if (!this.uploadInfo.title) {
-        this.intercom.showToaster(updated_invalid_name_provided, updated_correct_file, TOASTER_TYPES.ERROR);
-        return;
-      }
+      // if (!this.uploadInfo.title) {
+      //   this.intercom.showToaster(updated_invalid_name_provided, updated_correct_file, TOASTER_TYPES.ERROR);
+      //   return;
+      // }
     }
     if (!this.uploadInfo.description) {
       this.intercom.showToaster(updated_no_description, updated_enter_pkg_desc, TOASTER_TYPES.ERROR);

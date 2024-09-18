@@ -98,13 +98,13 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
 
   constructor(
 
-    private intercom: IntercomService,
+    public intercom: IntercomService,
 
-    private router: Router,
+    public router: Router,
 
     private dialog: MatDialog,
 
-    private fileParser: FileParserService,
+    public fileParser: FileParserService,
 
     private fileUploadResource: FileUploadRequestResourceService,
 
@@ -185,7 +185,7 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
             type:TOASTER_TYPES.LOADING
           }
         });
-        console.log("check", this.dataSource);
+        // console.log("check", this.dataSource);
         uploadingPopup.disableClose = true;
         let options = {};
 
@@ -235,20 +235,20 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
               (error => {
                 uploadingPopup.close();
                 this.intercom.showToaster(updated_failed_backend_job_title, updated_failed_backend_job_message, TOASTER_TYPES.ERROR);
-                console.log('Error: ', error);
+                // console.log('Error: ', error);
               })
             );
           },
           (error => {
             uploadingPopup.close();
             this.intercom.showToaster(updated_failed_to_upload_file_title, updated_failed_to_upload_file_message, TOASTER_TYPES.ERROR);
-            console.log('Error: ', error);
+            // console.log('Error: ', error);
           })
         );
       },
       (error => {
         this.intercom.showToaster(updated_failed_upload_request_title, updated_failed_upload_request_message, TOASTER_TYPES.ERROR);
-        console.log('Error: ', error);
+        // console.log('Error: ', error);
       })
     );
   }
@@ -413,7 +413,7 @@ export class SoftwareComponentListComponent implements OnInit, OnDestroy {
         console.log('File: ', this.file);
         if (this.file) {
           this.validateFile(fileList);
-          console.log('DataSource:', this.dataSource.data);
+          // console.log('DataSource:', this.dataSource.data);
         }
       }
     };

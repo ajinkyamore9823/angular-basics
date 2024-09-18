@@ -582,6 +582,19 @@ export class EditTripDetailsComponent implements OnInit {
       // this will return and API call code will not execute.
       return;
     }
+
+    const restoreConfirmPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CONFIRM_EDIT_ROUTE",
+        description: `ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CONFIRM_EDIT_ROUTE_DESC`,
+        confirmationMsg: 'COMMON.CONFIRM_MSG',
+        confirmButtonText: 'COMMON.YES',
+        type: TOASTER_TYPES.CONFIRMATION
+      }
+    });
+  
+    restoreConfirmPopup.afterClosed().subscribe(result => {
+      if (result?.data === "success") {
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
     const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
     const selectedCustomer = this.intercom.getPersist('selectedCustomer');
@@ -632,7 +645,9 @@ export class EditTripDetailsComponent implements OnInit {
         });
       }
     });
-  }
+  } 
+});
+}
 
   onAddStopsBtnClick(){
     if (this.stopsArr.length === 4) {
@@ -674,7 +689,6 @@ export class EditTripDetailsComponent implements OnInit {
     this.mapSearchURL = new AtlasRest.SearchURL(pipeline);
     let query;
     let ele:any = document.getElementById(`mapSearchInput-${ind}`)
-    console.log(ele.value);
     query = ele.value;
 
     if (!query) {

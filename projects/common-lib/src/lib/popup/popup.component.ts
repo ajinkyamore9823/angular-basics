@@ -75,7 +75,6 @@ export class PopupComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    console.log('showCompleted', this.showCompleted);
     this.translate.instant('COMMON.SUCCESS');  
     if(this.type === TOASTER_TYPES.LOADING){
       this.timerNumber = this.generateRangeWithInterval(0,85,35);
@@ -150,7 +149,6 @@ export class PopupComponent implements OnInit, AfterViewInit {
       // Clean up interval on unsubscribe
       return () => {
         clearInterval(intervalId);
-        console.log('Interval cleared');
       };
     });
   }

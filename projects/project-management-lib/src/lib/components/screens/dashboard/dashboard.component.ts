@@ -332,7 +332,7 @@ export class DashboardComponent implements OnInit {
         showConfirm: true,
         type:TOASTER_TYPES.CONFIRMATION
       },
-      disableClose: true
+      disableClose: false
     });
     successPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {

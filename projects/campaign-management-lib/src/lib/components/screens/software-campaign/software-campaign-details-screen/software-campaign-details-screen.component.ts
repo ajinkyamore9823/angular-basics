@@ -206,7 +206,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
         showConfirm: true,
         type:TOASTER_TYPES.CONFIRMATION
       },
-      disableClose: true
+      disableClose: false
     });
 
     dialogRef.afterClosed().subscribe((result) => {

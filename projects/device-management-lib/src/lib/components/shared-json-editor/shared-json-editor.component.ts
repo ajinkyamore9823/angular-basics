@@ -135,6 +135,9 @@ export class FileDatabase {
   providers: [FileDatabase]
 })
 export class SharedJsonEditorComponent implements OnInit, OnChanges {
+  dataChange(dataChange: any, arg1: string) {
+    throw new Error("Method not implemented.");
+  }
 
   disableUpdate = false;
   showMenu = false;
@@ -405,33 +408,58 @@ export class SharedJsonEditorComponent implements OnInit, OnChanges {
 
   buildTreeObjectFun = (arr = []) => this.treeToObject(this.listToTree(this.applyRelationships(arr)), []);
 
+  // treeToObject(tree = [], result = []) {
+  //   tree.forEach(child => {
+  //     if (!child.expandable && Array.isArray(result)) {
+  //       if (Array.isArray(result)) {
+
+  //         if (child.type) {
+  //           result[child.filename] = child.type;
+  //         } else {
+  //           result.push(child.filename);
+  //         }
+  //       } else if (child.filename && child.type) {
+  //         // result[child.filename] = child.type;
+  //       }
+  //     } else {
+  //       const childrenAllEmpty = child.children
+  //         .every(({ children }) => children.length === 0);
+  //       if (child.type) {
+  //         result[child.filename] = child.type;
+  //       } else {
+  //         // result[child.filename] = childrenAllEmpty ? [] : (child.dataType === 'array' ? []: {});
+  //         result[child.filename] = child.dataType === 'array' ? [] : {};
+  //       }
+  //       this.treeToObject(child.children, result[child.filename]);
+  //     }
+  //   });
+  //   return result;
+  // };
   treeToObject(tree = [], result = []) {
     tree.forEach(child => {
       if (!child.expandable && Array.isArray(result)) {
         if (Array.isArray(result)) {
-
           if (child.type) {
             result[child.filename] = child.type;
           } else {
             result.push(child.filename);
           }
         } else if (child.filename && child.type) {
-          // result[child.filename] = child.type;
+          // Handle cases where `result` is not an array, e.g., when `result` is an object
         }
       } else {
-        const childrenAllEmpty = child.children
-          .every(({ children }) => children.length === 0);
+        const childrenAllEmpty = (child.children || []).every(({ children }) => (children || []).length === 0);
         if (child.type) {
           result[child.filename] = child.type;
         } else {
-          // result[child.filename] = childrenAllEmpty ? [] : (child.dataType === 'array' ? []: {});
           result[child.filename] = child.dataType === 'array' ? [] : {};
         }
-        this.treeToObject(child.children, result[child.filename]);
+        this.treeToObject(child.children || [], result[child.filename]);
       }
     });
     return result;
-  };
+  }
+  
 
 
   /** The selection for checklist */

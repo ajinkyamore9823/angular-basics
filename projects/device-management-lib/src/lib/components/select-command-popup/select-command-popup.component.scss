@@ -21,10 +21,6 @@ input:disabled,
   max-width: 400px !important;
 }
 
-::ng-deep .mat-dialog-container {
-  overflow: hidden !important;
-  padding: 100px;
-}
 
 ::ng-deep .menu-option-wrapper {
   max-height: 100px !important;
