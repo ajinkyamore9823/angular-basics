@@ -176,7 +176,43 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   @ViewChild('popupTemp') popupTempRef: ElementRef;
   @ViewChild('chart') chart: any;
   @ViewChild('tabsComp') tabsComp: any
-  deviceTypeOptions = [];
+  deviceTypeOptions = [
+    {
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME',
+      selected: true
+    },
+    {
+      key: this.DISTANCE_IN_KM,
+      value: this.DISTANCE_IN_KM,
+      selected: true
+    },
+    {
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS',
+      selected: true
+    },
+    {
+      key: this.AVG_SPEED_KPH,
+      value: this.AVG_SPEED_KPH,
+      selected: true
+    },
+    {
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS',
+      selected: true
+    },
+    {
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME',
+      selected: false
+    },
+    {
+      key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME',
+      value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME',
+      selected: false
+    },
+  ];
   fromDateOptions = [
     {
       keys: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.THIS_WEEK',
@@ -260,43 +296,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     //this.socket = webSocket(this.WS_EP);
 
     this.userPreDistance = this.intercom.getPersist('unit_distance');
-    this.deviceTypeOptions = [
-      {
-        key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME',
-        value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME',
-        selected: true
-      },
-      {
-        key: this.userPreDistance === 'miles' ? this.DISTANCE_IN_MILES : this.DISTANCE_IN_KM,
-        value: this.userPreDistance === 'miles' ? this.DISTANCE_IN_MILES : this.DISTANCE_IN_KM,
-        selected: true
-      },
-      {
-        key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS',
-        value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS',
-        selected: true
-      },
-      {
-        key: this.userPreDistance === 'miles' ? this.AVG_SPEED_MPH : this.AVG_SPEED_KPH,
-        value: this.userPreDistance === 'miles' ? this.AVG_SPEED_MPH : this.AVG_SPEED_KPH,
-        selected: true
-      },
-      {
-        key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS',
-        value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS',
-        selected: true
-      },
-      {
-        key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME',
-        value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME',
-        selected: false
-      },
-      {
-        key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME',
-        value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME',
-        selected: false
-      },
-    ];
     this.deviceTypeOptions.map((item) => {
       if (item.selected) {
         this.selectedCols.push(item.key)
@@ -319,8 +318,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   onEditClicked() {
     this.router.navigateByUrl('/screens/trip-mgmt/edit-vehicle-monitoring');
   }
-  
-
 
   ngOnInit(): void {
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
@@ -780,6 +777,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.dataSource = [];
     let vehicleId = this.selectedVehicle.vehicleId;
     this.trackVehicleControllerService.getTrackingSessionsForVehicleUsingGET(vehicleId, null, null, null, null, null).subscribe(response => {
+      this.showDropdownOptions(response);
       // check unit
       if(this.userPreDistance === 'miles') {
         this.content = response.content.map(x => {
@@ -832,6 +830,55 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         // this.selectedTripDetails = {}
       }
     })
+  }
+
+  showDropdownOptions(res) {
+    this.deviceTypeOptions = [];
+    this.selectedCols = [];
+    let distancePref = res.content[0].userPrefUnitDistance || res.content[0].systemDefaultUnitDistance;
+    this.deviceTypeOptions = [
+      {
+        key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME',
+        value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME',
+        selected: true
+      },
+      {
+        key: distancePref === 'miles' ? this.DISTANCE_IN_MILES : this.DISTANCE_IN_KM,
+        value: distancePref === 'miles' ? this.DISTANCE_IN_MILES : this.DISTANCE_IN_KM,
+        selected: true
+      },
+      {
+        key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS',
+        value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DURATION_IN_HRS',
+        selected: true
+      },
+      {
+        key: distancePref === 'miles' ? this.AVG_SPEED_MPH : this.AVG_SPEED_KPH,
+        value: distancePref === 'miles' ? this.AVG_SPEED_MPH : this.AVG_SPEED_KPH,
+        selected: true
+      },
+      {
+        key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS',
+        value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS',
+        selected: true
+      },
+      {
+        key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME',
+        value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.START_TIME',
+        selected: false
+      },
+      {
+        key: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME',
+        value: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.END_TIME',
+        selected: false
+      },
+    ];
+    this.deviceTypeOptions.map((item) => {
+      if (item.selected) {
+        this.selectedCols.push(item.key)
+      }
+    })
+    this.selectedCols.push(' ');
   }
 
   showTripsTab() {
