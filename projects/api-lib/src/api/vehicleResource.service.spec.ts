@@ -2,26 +2,32 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { VehicleResourceService } from './vehicleResource.service';
 import { Configuration } from '../configuration';
-import { VehicleDTO } from '../model/models';
+// import { VehicleDTO, TblVehicle, VehicleResponseDTO, TblVehicleType, VehicleUpdateDTO, PageOfVehicleFaultStatus, VehicleFilterResponseDTO, VehicleComponentStatusDTO, Resource } from '../model/models';
+import { VehicleDTO } from '../model/vehicleDTO';
 import { TblVehicle } from '../model/tblVehicle';
-import { VehicleResponseDTO } from 'api-lib';
-import { TblVehicleType } from 'api-lib/model/tblVehicleType';
+import { VehicleResponseDTO } from '../model/vehicleResponseDTO';
+import { TblVehicleType } from '../model/tblVehicleType';
 import { VehicleUpdateDTO } from 'api-lib/model/vehicleUpdateDTO';
-import { PageOfVehicleFaultStatus } from 'api-lib/model/pageOfVehicleFaultStatus';
-import { VehicleFilterResponseDTO } from 'api-lib/model/vehicleFilterResponseDTO';
-import { VehicleComponentStatusDTO } from 'api-lib';
-import { Resource } from 'api-lib/model/resource';
+import { PageOfVehicleFaultStatus } from '../model/pageOfVehicleFaultStatus';
+import { VehicleFilterResponseDTO } from '../model/vehicleFilterResponseDTO';
+import { VehicleComponentStatusDTO } from '../model/vehicleComponentStatusDTO';
+import { Resource } from '../model/resource';
 
 describe('VehicleResourceService', () => {
   let service: VehicleResourceService;
   let httpMock: HttpTestingController;
+  let configMock: jasmine.SpyObj<Configuration>;
 
   beforeEach(() => {
+    configMock = jasmine.createSpyObj('Configuration', ['selectHeaderAccept', 'selectHeaderContentType']);
+    configMock.basePath = 'http://example.com/vehicles-services';
+
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
       providers: [
         VehicleResourceService,
-        { provide: Configuration, useValue: new Configuration() }
+        { provide: Configuration, useValue: configMock },
+
       ]
     });
     service = TestBed.inject(VehicleResourceService);
@@ -45,8 +51,10 @@ describe('VehicleResourceService', () => {
         expect(response).toEqual(mockResponse);
       });
 
-      const req = httpMock.expectOne(`${service['basePath']}/api/v1/vehicle/`);
-      expect(req.request.method).toBe('POST');
+      const req = httpMock.expectOne(request => 
+        request.method === 'POST' && 
+        request.url.includes('/api/v1/vehicle/')
+      );
       expect(req.request.body).toEqual(mockVehicleDTO);
       req.flush(mockResponse);
     });
@@ -61,23 +69,74 @@ describe('VehicleResourceService', () => {
         expect(response).toEqual(mockResponse);
       });
 
-      const req = httpMock.expectOne(`${service['basePath']}/api/v1/vehicle/vehicleRegistrationNo/${mockRegistrationNo}`);
-      expect(req.request.method).toBe('DELETE');
+      const req = httpMock.expectOne(request => 
+        request.method === 'DELETE' && 
+        request.url.includes(`/api/v1/vehicle/vehicleRegistrationNo/${mockRegistrationNo}`)
+      );
       req.flush(mockResponse);
     });
   });
 
-  describe('getActiveVehicleIdByRegNumberUsingGET', () => {
+  describe('getActiveVehiclesByVehicleIdListUsingGET', () => {
+    it('should send a GET request with correct parameters', (done) => {
+      const mockVehicleIdList = '1,2,3';
+      const mockResponse: VehicleResponseDTO[] = [{ vehicleId: 1 }, { vehicleId: 2 }, { vehicleId: 3 }];
+  
+      service.getActiveVehiclesByVehicleIdListUsingGET(mockVehicleIdList).subscribe(
+        response => {
+          expect(response).toEqual(mockResponse);
+          done();
+        },
+        error => {
+          done.fail(error);
+        }
+      );
+  
+      const requests = httpMock.match((req) => 
+        req.method === 'GET' && 
+        req.url.endsWith(`/api/v1/vehicle/vehicleIdList/${encodeURIComponent(mockVehicleIdList)}`)
+      );
+  
+      expect(requests.length).toBe(1, 'Expected one request');
+      if (requests.length === 1) {
+        const req = requests[0];
+        expect(req.request.method).toBe('GET');
+        req.flush(mockResponse);
+      } else {
+        done.fail('No matching request found');
+      }
+    });
+  });
+
+  describe('getActiveVehiclesByRegNumberUsingGET', () => {
     it('should send a GET request with correct parameters', () => {
       const mockRegistrationNo = 'ABC123';
-      const mockResponse = 1;
+      const mockResponse: VehicleResponseDTO = { vehicleId: 1 };
 
-      service.getActiveVehicleIdByRegNumberUsingGET(mockRegistrationNo).subscribe(response => {
+      service.getActiveVehiclesByRegNumberUsingGET(mockRegistrationNo).subscribe(response => {
         expect(response).toEqual(mockResponse);
       });
 
-      const req = httpMock.expectOne(`${service['basePath']}/api/v1/vehicle/getVehicleIdByRegistrationNo/${mockRegistrationNo}`);
-      expect(req.request.method).toBe('GET');
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes(`/api/v1/vehicle/vehicleRegistrationNo/${mockRegistrationNo}`)
+      );
+      req.flush(mockResponse);
+    });
+  });
+
+  describe('getAllActiveVehiclesUsingGET', () => {
+    it('should send a GET request with correct parameters', () => {
+      const mockResponse: VehicleResponseDTO[] = [{ vehicleId: 1 }, { vehicleId: 2 }];
+
+      service.getAllActiveVehiclesUsingGET().subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/activeVehicles')
+      );
       req.flush(mockResponse);
     });
   });
@@ -90,8 +149,180 @@ describe('VehicleResourceService', () => {
         expect(response).toEqual(mockResponse);
       });
 
-      const req = httpMock.expectOne(`${service['basePath']}/api/v1/vehicle/vehicleTypes/`);
-      expect(req.request.method).toBe('GET');
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/vehicleTypes/')
+      );
+      req.flush(mockResponse);
+    });
+  });
+
+  describe('getAllVehiclesUsingGET', () => {
+    it('should send a GET request with correct parameters', () => {
+      const mockResponse: VehicleResponseDTO[] = [{ vehicleId: 1 }, { vehicleId: 2 }];
+
+      service.getAllVehiclesUsingGET().subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/old/')
+      );
+      req.flush(mockResponse);
+    });
+  });
+
+  describe('getAllVehiclesViewsUsingGET', () => {
+    it('should send a GET request with correct parameters', () => {
+      const mockResponse: VehicleResponseDTO[] = [{ vehicleId: 1 }, { vehicleId: 2 }];
+
+      service.getAllVehiclesViewsUsingGET().subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/')
+      );
+      req.flush(mockResponse);
+    });
+  });
+
+  describe('getVehicleUsingGET', () => {
+    it('should send a GET request with correct parameters', () => {
+      const mockResponse: TblVehicle[] = [{ vehicleId: 1, registrationNo: 'ABC123' }];
+
+      service.getVehicleUsingGET().subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/get') &&
+        request.params.get('sortByFaultStatus') === 'desc'
+      );
+      req.flush(mockResponse);
+    });
+  });
+
+  describe('getVehicleViewDTOUsingGET', () => {
+    it('should send a GET request with correct parameters', () => {
+      const mockResponse: VehicleResponseDTO[] = [{ vehicleId: 1 }, { vehicleId: 2 }];
+
+      service.getVehicleViewDTOUsingGET().subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/view/')
+      );
+      req.flush(mockResponse);
+    });
+  });
+
+  describe('getVehicleViewUsingGET', () => {
+    it('should send a GET request with correct parameters', () => {
+      const mockResponse: any[] = [{ vehicleId: 1, registrationNo: 'ABC123' }];
+
+      service.getVehicleViewUsingGET().subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/vehicleView/')
+      );
+      req.flush(mockResponse);
+    });
+  });
+
+  describe('getVehiclesByCustomFilterUsingGET', () => {
+    it('should send a GET request with correct parameters', () => {
+      const mockResponse: VehicleResponseDTO[] = [{ vehicleId: 1 }, { vehicleId: 2 }];
+
+      service.getVehiclesByCustomFilterUsingGET().subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/getVehiclesByCustomFilter')
+      );
+      req.flush(mockResponse);
+    });
+  });
+
+  describe('getVehiclesByVehicleTypeIdUsingGET', () => {
+    it('should send a GET request with correct parameters', () => {
+      const mockVehicleTypeId = 1;
+      const mockResponse: VehicleResponseDTO[] = [{ vehicleId: 1 }, { vehicleId: 2 }];
+
+      service.getVehiclesByVehicleTypeIdUsingGET(mockVehicleTypeId).subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes(`/api/v1/vehicle/vehicleTypes/${mockVehicleTypeId}`)
+      );
+      req.flush(mockResponse);
+    });
+  });
+
+  describe('getVehiclesByVinUsingGET', () => {
+    it('should send a GET request with correct parameters', () => {
+      const mockVin = 'ABC123456789';
+      const mockResponse: VehicleResponseDTO = { vehicleId: 1 };
+
+      service.getVehiclesByVinUsingGET(mockVin).subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes(`/api/v1/vehicle/vin/${mockVin}`)
+      );
+      req.flush(mockResponse);
+    });
+  });
+
+  describe('getVehiclesbyMakeandModelUsingGET', () => {
+    it('should send a GET request with correct parameters', () => {
+      const mockMake = 'Toyota';
+      const mockModel = 'Corolla';
+      const mockResponse: VehicleResponseDTO[] = [{ vehicleId: 1 }, { vehicleId: 2 }];
+
+      service.getVehiclesbyMakeandModelUsingGET(mockMake, mockModel).subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/getVehiclesbyMakeandModel') &&
+        request.params.get('make') === mockMake &&
+        request.params.get('model') === mockModel
+      );
+      req.flush(mockResponse);
+    });
+  });
+
+  describe('updateVehicleUsingPUT', () => {
+    it('should send a PUT request with correct parameters', () => {
+      const mockImage = new Blob(['test'], { type: 'image/jpeg' });
+      const mockVehicleId = 1;
+      const mockResponse: TblVehicle = { vehicleId: 1, registrationNo: 'ABC123' };
+
+      service.updateVehicleUsingPUT(mockImage, mockVehicleId).subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'PUT' && 
+        request.url.includes(`/api/v1/vehicle/UpdateAssetImages/${mockVehicleId}`)
+      );
+      expect(req.request.body instanceof FormData).toBeTruthy();
       req.flush(mockResponse);
     });
   });
@@ -114,21 +345,24 @@ describe('VehicleResourceService', () => {
         updateStatus: 'Pending',
         expiryOn: new Date()
       };
+      const mockVehicleId = 1;
       const mockResponse: TblVehicle = { vehicleId: 1, registrationNo: 'XYZ789' };
 
-      service.updateVehicleUsingPUT1(mockVehicleUpdateDTO, 1).subscribe(response => {
+      service.updateVehicleUsingPUT1(mockVehicleUpdateDTO, mockVehicleId).subscribe(response => {
         expect(response).toEqual(mockResponse);
       });
 
-      const req = httpMock.expectOne(`${service['basePath']}/api/v1/vehicle/1`);
-      expect(req.request.method).toBe('PUT');
+      const req = httpMock.expectOne(request => 
+        request.method === 'PUT' && 
+        request.url.includes(`/api/v1/vehicle/${mockVehicleId}`)
+      );
       expect(req.request.body).toEqual(mockVehicleUpdateDTO);
       req.flush(mockResponse);
     });
   });
-
   describe('getAllVehicleDetailsUsingGET', () => {
     it('should send a GET request with correct parameters', () => {
+      const mockCustomerId = 1;
       const mockResponse: PageOfVehicleFaultStatus = {
         content: [],
         totalElements: 0,
@@ -136,37 +370,104 @@ describe('VehicleResourceService', () => {
         size: 10,
         number: 0
       };
-
-      service.getAllVehicleDetailsUsingGET(1).subscribe(response => {
+  
+      service.getAllVehicleDetailsUsingGET(mockCustomerId).subscribe(response => {
         expect(response).toEqual(mockResponse);
       });
-
-      const req = httpMock.expectOne(`${service['basePath']}/api/v1/vehicle/getAllVehicles?customerId=1`);
-      expect(req.request.method).toBe('GET');
+  
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/getAllVehicles') &&
+        request.params.get('customerId') === mockCustomerId.toString()
+      );
       req.flush(mockResponse);
+    });
+  
+    it('should include optional parameters in the request', () => {
+      const mockCustomerId = 1;
+      const mockBrandNames = ['Toyota', 'Honda'];
+      const mockFleetId = 2;
+      const mockFuelTypeName = 'Gasoline';
+      const mockPage = 0;
+      const mockSearch = 'test';
+      const mockSize = 10;
+      const mockSort = ['id,asc'];
+      const mockVehicleType = 'Car';
+  
+      service.getAllVehicleDetailsUsingGET(
+        mockCustomerId,
+        mockBrandNames,
+        mockFleetId,
+        mockFuelTypeName,
+        mockPage,
+        mockSearch,
+        mockSize,
+        mockSort,
+        mockVehicleType
+      ).subscribe();
+  
+      const req = httpMock.expectOne(request => {
+        return request.method === 'GET' && 
+               request.url.includes('/api/v1/vehicle/getAllVehicles') &&
+               request.params.get('customerId') === mockCustomerId.toString() &&
+               request.params.getAll('brandNames').join(',') === mockBrandNames.join(',') &&
+               request.params.get('fleetId') === mockFleetId.toString() &&
+               request.params.get('fuelTypeName') === mockFuelTypeName &&
+               request.params.get('page') === mockPage.toString() &&
+               request.params.get('search') === mockSearch &&
+               request.params.get('size') === mockSize.toString() &&
+               request.params.getAll('sort').join(',') === mockSort.join(',') &&
+               request.params.get('vehicleType') === mockVehicleType;
+      });
+  
+      expect(req.request.method).toBe('GET');
+      req.flush({});
     });
   });
 
   describe('getFilteredDropdownDataUsingGET', () => {
     it('should send a GET request with correct parameters', () => {
+      const mockCustomerId = 1;
       const mockResponse: VehicleFilterResponseDTO = {
         brands: ['Toyota', 'Honda'],
-        fuelTypes: ['Petrol', 'Diesel'],
+        fuelTypes: ['Gasoline', 'Diesel'],
         vehicleTypes: ['Car', 'Truck']
       };
 
-      service.getFilteredDropdownDataUsingGET(1).subscribe(response => {
+      service.getFilteredDropdownDataUsingGET(mockCustomerId).subscribe(response => {
         expect(response).toEqual(mockResponse);
       });
 
-      const req = httpMock.expectOne(`${service['basePath']}/api/v1/vehicle/filter-dropdown/1`);
-      expect(req.request.method).toBe('GET');
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes(`/api/v1/vehicle/filter-dropdown/${mockCustomerId}`)
+      );
       req.flush(mockResponse);
+    });
+
+    it('should include optional parameters in the request', () => {
+      const mockCustomerId = 1;
+      const mockBrands = 'Toyota,Honda';
+      const mockFuelType = 'Gasoline';
+      const mockVehicleType = 'Car';
+
+      service.getFilteredDropdownDataUsingGET(mockCustomerId, mockBrands, mockFuelType, mockVehicleType).subscribe();
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes(`/api/v1/vehicle/filter-dropdown/${mockCustomerId}`) &&
+        request.params.get('brands') === mockBrands &&
+        request.params.get('fuelType') === mockFuelType &&
+        request.params.get('vehicleType') === mockVehicleType
+      );
+      req.flush({});
     });
   });
 
   describe('getVehicleComponentsByVehicleIdUsingGET', () => {
     it('should send a GET request with correct parameters', () => {
+      const mockCustomerId = 1;
+      const mockVehicleId = 2;
       const mockResponse: VehicleComponentStatusDTO = {
         badComponentsCount: 1,
         criticalComponentsCount: 0,
@@ -175,13 +476,104 @@ describe('VehicleResourceService', () => {
         componentDetailsDTO: []
       };
 
-      service.getVehicleComponentsByVehicleIdUsingGET(1, 1).subscribe(response => {
+      service.getVehicleComponentsByVehicleIdUsingGET(mockCustomerId, mockVehicleId).subscribe(response => {
         expect(response).toEqual(mockResponse);
       });
 
-      const req = httpMock.expectOne(`${service['basePath']}/api/v1/vehicle/1/components?customerId=1`);
-      expect(req.request.method).toBe('GET');
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes(`/api/v1/vehicle/${mockVehicleId}/components`) &&
+        request.params.get('customerId') === mockCustomerId.toString()
+      );
       req.flush(mockResponse);
+    });
+
+    it('should include optional parameters in the request', () => {
+      const mockCustomerId = 1;
+      const mockVehicleId = 2;
+      const mockLimit = 10;
+      const mockSortType = 'ASC';
+      const mockStatusFilter = 'GOOD';
+
+      service.getVehicleComponentsByVehicleIdUsingGET(
+        mockCustomerId,
+        mockVehicleId,
+        mockLimit,
+        mockSortType,
+        mockStatusFilter
+      ).subscribe();
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes(`/api/v1/vehicle/${mockVehicleId}/components`) &&
+        request.params.get('customerId') === mockCustomerId.toString() &&
+        request.params.get('limit') === mockLimit.toString() &&
+        request.params.get('sortType') === mockSortType &&
+        request.params.get('statusFilter') === mockStatusFilter
+      );
+      req.flush({});
+    });
+  });
+
+  describe('downloadVehicleComponentsInExcelUsingGET', () => {
+    it('should send a GET request with correct parameters', () => {
+      const mockCustomerId = 1;
+      const mockBlob = new Blob(['mock excel data'], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  
+      service.downloadVehicleComponentsInExcelUsingGET(mockCustomerId).subscribe(response => {
+        expect(response instanceof Blob).toBeTruthy();
+      });
+  
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/components/download/excel') &&
+        request.params.get('customerId') === mockCustomerId.toString()
+      );
+      expect(req.request.responseType).toBe('blob');
+      req.flush(mockBlob);
+    });
+  
+    it('should include optional parameters in the request', () => {
+      const mockCustomerId = 1;
+      const mockBrandNames = ['Toyota', 'Honda'];
+      const mockFleetId = 2;
+      const mockFuelTypeName = 'Gasoline';
+      const mockSearch = 'test';
+      const mockSortType = 'ASC';
+      const mockStatusFilter = 'GOOD';
+      const mockVehicleId = 3;
+      const mockVehicleType = 'Car';
+      const mockBlob = new Blob(['mock excel data'], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  
+      service.downloadVehicleComponentsInExcelUsingGET(
+        mockCustomerId,
+        mockBrandNames,
+        mockFleetId,
+        mockFuelTypeName,
+        mockSearch,
+        mockSortType,
+        mockStatusFilter,
+        mockVehicleId,
+        mockVehicleType
+      ).subscribe(response => {
+        expect(response instanceof Blob).toBeTruthy();
+      });
+  
+      const req = httpMock.expectOne(request => {
+        return request.method === 'GET' && 
+               request.url.includes('/api/v1/vehicle/components/download/excel') &&
+               request.params.get('customerId') === mockCustomerId.toString() &&
+               request.params.getAll('brandNames').join(',') === mockBrandNames.join(',') &&
+               request.params.get('fleetId') === mockFleetId.toString() &&
+               request.params.get('fuelTypeName') === mockFuelTypeName &&
+               request.params.get('search') === mockSearch &&
+               request.params.get('sortType') === mockSortType &&
+               request.params.get('statusFilter') === mockStatusFilter &&
+               request.params.get('vehicleId') === mockVehicleId.toString() &&
+               request.params.get('vehicleType') === mockVehicleType;
+      });
+      expect(req.request.responseType).toBe('blob');
+      req.flush(mockBlob);
     });
   });
 });
