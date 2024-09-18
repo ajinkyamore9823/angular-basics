@@ -124,7 +124,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   dataSourceForSort = [];
   content = [];
   displayedColumns = [
-    'Trip Name',
+    'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRIP_NAME',
     'Distance in Miles',
     'Duration in Hrs',
     'Avg Speed mph',
