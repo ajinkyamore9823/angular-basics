@@ -16,10 +16,13 @@
     <div class="components-list-container">
       <div class="vin-wrapper">
         <div class="buttons1">
+          <div class="model-name">
+            <p>{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MODEL' | translate}}: {{ modelName }}</p>
+          </div>
           <div class="vin-label">
             <p class="vin">VIN: {{ vin }}</p>
           </div>
-          <div class="buttons">
+          <!-- <div class="buttons">
             <button [ngClass]="{'disabled-button': filteredComponents.length === 0}"
               class="kamp-secondary-button-with-border download-btn" [disabled]="filteredComponents.length === 0"
               (click)="onDownloadClick()">
@@ -47,15 +50,8 @@
                   </span>
                 </div>
               </div>
-              <!-- <div class="container-reset">
-                <div class="reset-button-container">
-                    <button class="kamp-primary-button" >
-                        Reset
-                    </button>
-                </div>
-            </div> -->
             </mat-menu>
-          </div>
+          </div> -->
         </div>
         <div class="progress-container">
           <div class="progress-item">
@@ -114,38 +110,83 @@
           </ng-template>
         </div>
       </div>
-      <div class="components-list">
-        <div *ngIf="paginatedComponents.length > 0">
-          <div class="component-row" *ngFor="let component of  paginatedComponents[CURR_PAGE - 1]">
-            <div class="component-info">
-              <div class="component-name">{{ component.componentName }}</div>
-              <div class="component-version">{{ component.version }}</div>
-            </div>
-            <div class="health">
-              <div class="component-info1">
-                <div class="component-progress">
-                  <div class="progress1">
-                    <div class="progress-bar1" [ngClass]="component.status.toLowerCase()"
-                      [style.width.%]="component.remainingLifePercentage"></div>
-                  </div>
-                </div>
-                <div class="component-progress1">
-                  <div class="component-remaining">{{ component.remainingMiles }}
-                    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.MILES_REMAINING' | translate}}</div>
-                  <div class="progress-percentage-container">
-                    <div class="component-percentage">{{ component.remainingLifePercentage }}%</div>
-                  </div>
-                </div>
+      <div class="components-list comp-list-table">
+        <div class="download-content">
+          <div class="mr-16">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.DOWNLOAD_AS' | translate}}</div>
+          <div class="btn-container">
+          <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+            (click)="onDownloadClick('XLS')">XLS</button>
+          <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+            (click)="onDownloadClick('CSV')">CSV</button>
+          <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+            (click)="onDownloadClick('PDF')">PDF</button>
+          </div>
+
+          <button [ngClass]="{'disabled-button': filteredComponents.length === 0}"
+            class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+            [matMenuTriggerFor]="filterMenu"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SORT_BY' | translate}}
+            <img class="img-size" src="assets/img/sort-filter.png" alt="Filter">
+          </button>
+
+          <mat-menu class="trip-filter-box-menu" #filterMenu="matMenu">
+            <div *ngFor="let item of sortFilterArray">
+              <div mat-menu-item (click)="filterClickHandle(item)" class="filter-menu-item"
+                [class.selected-row]="activeSortBy == item">
+                <span class="panel-checkbox">
+                  <img class="disp-none" [class.selection-check]="activeSortBy == item"
+                    src="assets/img/trip_selected_driver.png" alt="">
+                </span>
+                <span class="text-span">
+                  {{ item | translate }}
+                </span>
               </div>
-              <!-- <button class="next-button" [disabled]="!component.isGraphAvailable">
-            <img class="" [src]="component.isGraphAvailable ? 'assets/img/Right Arrow1.svg' : 'assets/img/Right Arrow.svg'"
-              alt="next">
-          </button> -->
             </div>
-          </div>
-          <div class="no-data" *ngIf="filteredComponents.length === 0">
-            {{'COMMON.NO_DATA_FOUND'| translate}}
-          </div>
+          </mat-menu>
+        </div>
+        <div *ngIf="paginatedComponents.length > 0" class="vehicle-component-table">
+          <ngx-datatable class="bootstrap" [rows]="paginatedComponents[CURR_PAGE - 1]" [limit]="selectedPageSize"
+            [columnMode]="ColumnMode.force" [headerHeight]="44" rowHeight="50"
+            [messages]="{emptyMessage:('COMMON.NO_DATA_FOUND'| translate)}">
+
+            <ngx-datatable-column
+              name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.COMPONENT_NAME'|translate}}"
+              prop="componentName" [draggable]="false" [resizeable]="false" [sortable]="false">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                {{value}}
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column headerClass="version-class" cellClass="version-class"
+              name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.VERSION'|translate}}" prop="version"
+              [draggable]="false" [resizeable]="false" [sortable]="false" [width]="3">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                {{value}}
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column
+              name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.REMAINING_USEFUL_LIFE'|translate}}"
+              prop="remainingMiles" [draggable]="false" [resizeable]="false" [sortable]="false">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                {{value}}
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column headerClass="status-class" cellClass="status-class"
+              name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.HEALTH_STATUS'|translate}}"
+              prop="progressBarData" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="300">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <div class="component-progress">
+                  {{value.remainingLifePercentage}}%
+                  <div class="progress">
+                    <div class="progress-bar" [ngClass]="value.status.toLowerCase()"
+                      [style.width.%]="value.remainingLifePercentage"></div>
+                  </div>
+                </div>
+              </ng-template>
+            </ngx-datatable-column>
+
+          </ngx-datatable>
 
           <div class="row-sb p-3 vcenter page-container-top br-none remove-right-left-padding">
             <div *ngIf="filteredComponents?.length > 5" class="page-size-container">

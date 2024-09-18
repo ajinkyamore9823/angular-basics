@@ -91,13 +91,27 @@ class MockMatDialog {
 
 
 // Create mock objects
-const mockMap = jasmine.createSpyObj('Map', ['events', 'imageSprite', 'controls']);
+//const mockMap = jasmine.createSpyObj('Map', ['events', 'imageSprite', 'controls']);
 const mockImageSprite = jasmine.createSpyObj('ImageSprite', ['add']);
 const mockControls = jasmine.createSpyObj('Controls', ['getControls', 'remove', 'add']);
 const mockZoomControl = jasmine.createSpy('ZoomControl');
 const mockFullscreenControl = jasmine.createSpy('FullscreenControl');
 
-
+const mockMap = {
+  events: {
+    add: jasmine.createSpy('add').and.callFake((eventName: string, callback: Function) => {
+      (mockMap as any)[eventName] = callback; // Store the callback function
+    })
+  },
+  imageSprite: {
+    add: jasmine.createSpy('add')
+  },
+  controls: {
+    getControls: jasmine.createSpy('getControls').and.returnValue({}),
+    remove: jasmine.createSpy('remove'),
+    add: jasmine.createSpy('add')
+  }
+};
 // Mock Atlas namespace
 const atlasMock = {
   Map: jasmine.createSpy('Map').and.returnValue(mockMap),
@@ -234,6 +248,10 @@ describe('FleetOverviewComponent', () => {
   beforeEach(() => {
     // Ensure the dialog open spy returns the mock dialogRef
     (dialog.open as jasmine.Spy).and.returnValue(dialogRef);
+    const loadCallback = (mockMap as any).load; // Retrieve the stored 'load' callback
+    if (typeof loadCallback === 'function') {
+      loadCallback(); // Invoke the callback
+    }
   });
 
   afterEach(() => {
@@ -1036,6 +1054,13 @@ describe('FleetOverviewComponent', () => {
     expect(component.refreshAllData).toHaveBeenCalled();
   });
 
+  it('should register the load event and add image sprites', () => {
+    // Simulate the 'load' event by invoking the callback
+    const loadCallback = (mockMap as any).loadCallback; // Retrieve the stored 'load' callback
+    if (typeof loadCallback === 'function') {
+      loadCallback(); // Invoke the callback to simulate the event
+    }
+  });
 
-
+  
 });

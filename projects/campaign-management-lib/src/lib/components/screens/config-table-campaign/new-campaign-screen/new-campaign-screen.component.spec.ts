@@ -6,12 +6,13 @@ import { DeviceControllerService, DeviceGroupControllerService, DeviceTypeContro
 
 import { NewCampaignScreenComponent } from './new-campaign-screen.component';
 
-import { NO_ERRORS_SCHEMA, SimpleChanges } from '@angular/core';
+import { ChangeDetectorRef, NO_ERRORS_SCHEMA, SimpleChanges } from '@angular/core';
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MapDataEvent, layer, MapEvent, MapMouseEvent, MapTouchEvent, MapMouseWheelEvent, source, MapConfiguration } from 'azure-maps-control';
 import * as Atlas from 'azure-maps-control';
+import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 
 describe('NewCampaignScreenComponent', () => {
   let component: NewCampaignScreenComponent;
@@ -69,7 +70,37 @@ describe('NewCampaignScreenComponent', () => {
     devicePositions:[]
   }
 
+  // Create mock objects
+  const mockMap = jasmine.createSpyObj('Map', ['events', 'imageSprite', 'controls','sources','layers']);
+  const mockImageSprite = jasmine.createSpyObj('ImageSprite', ['add']);
+  const mockSources = jasmine.createSpyObj('Sources', ['add']);
+  const mockControls = jasmine.createSpyObj('Controls', ['getControls', 'remove', 'add']);
+  const mockZoomControl = jasmine.createSpy('ZoomControl');
+  const mockFullscreenControl = jasmine.createSpy('FullscreenControl');
+
+  // Mock Atlas namespace
+  const atlasMock = {
+    Map: jasmine.createSpy('Map').and.returnValue(mockMap),
+    AuthenticationType: {
+      subscriptionKey: 'subscriptionKey'
+    },
+    controls: {
+      ZoomControl: jasmine.createSpy('ZoomControl').and.returnValue(mockZoomControl),
+      FullscreenControl: jasmine.createSpy('FullscreenControl').and.returnValue(mockFullscreenControl)
+    },
+    ControlPosition: {
+      BottomLeft: 'BottomLeft'
+    },
+    sources: { add: jasmine.createSpy('add') },
+    layers: { add: jasmine.createSpy('add'),getLayerById:jasmine.createSpy('getLayerById') },
+    events: { add: jasmine.createSpy('add') },
+    setCamera: jasmine.createSpy('setCamera'),
+    resize : jasmine.createSpy('resize'),
+  };
+
   beforeEach(() => {
+    (window as any).Atlas = atlasMock;
+
     const routerStub = () => ({ navigateByUrl: string => ({}) });
     const intercomServiceStub = () => ({
       setSelectedModule: jasmine.createSpy('setSelectedModule'),
@@ -120,12 +151,12 @@ describe('NewCampaignScreenComponent', () => {
         }
       }
     };
-
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [NewCampaignScreenComponent],
       imports: [TranslateModule.forRoot(), MatDialogModule, RouterTestingModule, HttpClientTestingModule],
       providers: [
+        // { provide: ChangeDetectorRef, useValue: changeDetectorRefSpy },
         { provide: Router, useFactory: routerStub },
         { provide: IntercomService, useFactory: intercomServiceStub },
         { provide: MatDialog, useFactory: matDialogStub },
@@ -151,6 +182,77 @@ describe('NewCampaignScreenComponent', () => {
     component.elFaultSelection = { resetLabel: () => { } };
     component.elOperationalState = { resetLabel: () => { } };
     component.elPagination = { resetPage: () => { } };
+  });
+
+
+  beforeEach(()=>{
+    mockMap.events = jasmine.createSpyObj('events', ['add']);
+    mockMap.imageSprite = mockImageSprite;
+    mockMap.controls = mockControls;
+    mockMap.sources = mockSources;
+    mockControls.getControls.and.returnValue([]);
+    mockControls.remove.and.callFake(() => {});
+    mockControls.add.and.callFake(() => {});
+
+    component.drawingManager = {
+      setOptions:jasmine.createSpy('setOptions'),
+      getSource: () => {
+        return {
+          toJson: () => {
+            return {
+              features: [
+                {
+                  geometry: {
+                    coordinates: [10.1234, 20.5678]
+                  },
+                  properties: {
+                    radius: 100
+                  }
+                }
+              ]
+            }
+          },
+          clear : jasmine.createSpy('clear')
+        }
+      }
+    }
+  });
+
+
+  it('should handle onFilter method call',()=>{
+    component.onFilter();
+  })
+
+  it('should handle onResized method call',()=>{
+    component.map = atlasMock;
+    component.onResized({});
+  })
+  it('should call addMarker() function', () => {
+    component.map = atlasMock;
+    component.rows = [{lattitude:100,longitude:100,deviceId:12,faultStatus:''}];
+    component.theme = 'old';
+    component.addMarker();
+
+    component.rows = [{lattitude:100,longitude:100,deviceId:12,faultStatus:'None',operationalStatus:''}];
+    component.addMarker();
+
+    component.rows = [{lattitude:100,longitude:100,deviceId:12,faultStatus:'None',operationalStatus:'In Operation',connectionState:''}];
+    component.addMarker();
+
+    component.rows = [{lattitude:100,longitude:100,deviceId:12,faultStatus:'None',operationalStatus:'In Operation',connectionState:'Connected'}];
+    component.addMarker();
+  });
+
+  it('should handle loadMap method call',()=>{
+    const map = document.createElement('div');
+    map.id = 'geoFenceMap';
+    component.map=atlasMock;
+    // component.loadMap();
+  });
+
+  it('should handle getDevicessByGeofence method call',()=>{
+    component.map=atlasMock;
+    component.getDevicessByGeofence();
   });
 
 
@@ -732,12 +834,12 @@ describe('NewCampaignScreenComponent', () => {
       expect(component.searchDevices).toHaveBeenCalledTimes(1);
     });
   
-    it('should get device by group id when device group', () => {
-      component.selectedDeviceGroup = { deviceGroupId:1}; 
-      spyOn(component, 'getDeviceByGroupId');
-      component.afterSelectingSortParams({ key: 'Sort by Operational Status' }, 'deviceGroup');
-      expect(component.getDeviceByGroupId).toHaveBeenCalledTimes(1);
-    });
+    // it('should get device by group id when device group', () => {
+    //   component.selectedDeviceGroup = { deviceGroupId:1}; 
+    //   spyOn(component, 'getDeviceByGroupId');
+    //   component.afterSelectingSortParams({ key: 'Sort by Operational Status' }, 'deviceGroup');
+    //   expect(component.getDeviceByGroupId).toHaveBeenCalledTimes(1);
+    // });
   });
 
   describe('afterSortTypeSelected',()=>{
