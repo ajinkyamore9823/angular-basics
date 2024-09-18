@@ -14,6 +14,7 @@ describe("CurrentStatusOfUpdateForVehicleService", () => {
       delete:(url,param1) =>({}),
       patch:(url,param1) =>({}),
       put:(url,param1,object) =>({}),
+      request:(url,param1,object)=>({})
     });
     const cryptoServiceServiceStub = ()=>({
       decryptData:(param1)=>({dashboardMapServiceBasePath:'basePath'})
@@ -36,4 +37,16 @@ describe("CurrentStatusOfUpdateForVehicleService", () => {
       expect(service).toBeTruthy();
     });
   });
+
+  it('should handle canConsumeForm method call', () => {
+    service['canConsumeForm'](['multipart/form-data']);
+    service['canConsumeForm']([]);
+  });
+
+  it('should handle getUpdateStatus method call',()=>{
+    service.getUpdateStatus('vehicleAttribute','vehicleAttributeType');
+    expect(() => service.getUpdateStatus(null,'vehicleAttributeType')).toThrowError('Required parameter vehicleAttribute was null or undefined when calling getUpdateStatus.');
+    expect(() => service.getUpdateStatus('vehicleAttribute',null)).toThrowError('Required parameter vehicleAttributeType was null or undefined when calling getUpdateStatus.');
+  });
+
 });
