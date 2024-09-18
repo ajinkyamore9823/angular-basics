@@ -2035,6 +2035,35 @@ button>span {
   }
 }
 
+::ng-deep .download-btn-class .tooltip-inner {
+  background-color: var(--application-background-color-layer-3) !important;
+  padding: 0 10px 10px 10px !important;
+  border-radius: 8px;
+  width: fit-content;
+  max-width: max-content;
+  border: 1px solid var(--application-primary-color);
+  margin-top: 13px;
+}
+::ng-deep .download-btn-class .tooltip-inner::before {
+  content: "";
+  position: relative;
+  top: -8px;
+  left: 50%;
+  margin-left: -5px;
+  border: 1px solid var(--application-primary-color);
+  display: block;
+  width: 15px;
+  height: 15px;
+  transform: rotate(45deg);
+  opacity: 1;
+  background-color: var(--application-background-color-layer-3) !important;
+  border-right: 0;
+  border-bottom: 0;
+  word-wrap: break-word;
+  z-index: 10;
+  pointer-events: none;
+}
+
 ::ng-deep .tooltip.show{
   opacity: 1 !important;
 }
@@ -2140,4 +2169,9 @@ button>span {
   color: #B0C4DE;
   border: 1px solid #B0C4DE;
   font-size: 13px;
+}
+
+.option-btn:hover {
+  background-color: #8FBCFF;
+  color: black;
 }

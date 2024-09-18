@@ -1675,7 +1675,9 @@
         "MILEAGE":"Mileage",
         "VEHICLES_DOWNLOAD_MSG": "You are about to download Component RUL list for Total Vehicles: {{vehicleCount}} in {{fileFormat}} Format.",
         "CLICK_CONFIRM": "Click \"Confirm\" to Proceed.",
-        "VEHICLE_SUCCESS_MSG": "Component RUL list for Total Vehicles: {{vehicleCount}}.{{fileFormat}} has been downloaded successfully"
+        "VEHICLE_SUCCESS_MSG": "Component RUL list for Total Vehicles: {{vehicleCount}}.{{fileFormat}} has been downloaded successfully",
+        "DOWNLOAD_TOOLTIP": "Download Component RUL List",
+        "NO_VEHICLE_FOUND": "No Vehicle Found"
       },
       "TRIPS": {
         "MODEL": "Model",
