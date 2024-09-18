@@ -777,6 +777,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.trackVehicleControllerService.getTrackingSessionsForVehicleUsingGET(vehicleId, null, null, null, null, null).subscribe(response => {
       this.showDropdownOptions(response);
       // check unit
+      this.userPreDistance = response.content[0].userPrefUnitDistance || response.content[0].systemDefaultUnitDistance;
       if(this.userPreDistance === 'miles') {
         this.content = response.content.map(x => {
           return {
