@@ -117,7 +117,9 @@
       "ACCESS_DENIED": "Access Denied",
       "DOSENT_HAVE_PERMISSION": "Your current role doesn’t have permission to perform the respective action please contact the administrator",
       "PLEASE_WAIT": "Please wait",
-      "UPDATING_USER": "Updating user !"
+      "UPDATING_USER": "Updating user !",
+      "CONFIRM_EDIT_USER": "Confirm Edit User",
+      "CONFIRM_EDIT_DESC": "Are you sure you want to edit the user information? Please note that the previous information will not be recoverable."    
     }
   },
   "ROLE_MANAGEMENT": {
@@ -212,7 +214,9 @@
       "FAILED_TO_UPDATE_DESC": "There is an error while updating role, please try again later.",
       "SELECT_DASHBOARD":"Select Dashboard",
       "PLEASE_FILL_DETAILS": "Please fill missing details",
-      "FILL_REQUIRED": "Please fill all required information"
+      "FILL_REQUIRED": "Please fill all required information",
+      "CONFIRM_EDIT_ROLE": "Confirm Edit Role",
+      "CONFIRM_ROLE_DESC": "Are you sure you want to edit the role information? Please note that the previous information will not be recoverable."
     }
   },
   "DEVICE_MANAEMENT": {
@@ -297,7 +301,9 @@
         "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator",
         "FAILED_TO_UPDATE": "Failed to update device type",
         "FAILED_TO_UPDATE_DESC": "The device type is currently being used for onboarded devices.",
-        "UPDATE_FAILED_DUE_TO": "Update device failed due to \"{{errorDetail}}\""
+        "UPDATE_FAILED_DUE_TO": "Update device failed due to \"{{errorDetail}}\"",
+        "CONFIRM_EDIT_DEVICE": "Confirm Edit Device Type",
+        "CONFIRM_EDIT_DEVICE_DESC": "Are you sure you want to make changes to the device type? Once the device type is edited the old details cannot be retrieved. "
       },
       "SOFTWARE_COMPONENTS": {
         "UPLOAD_ATTACHMENT": " Upload an attachment",
@@ -472,7 +478,10 @@
         "EDIT_GROUP": "Edit Group",
         "EDIT_DEVICE_GROUP": "Edit Device Group",
         "SAVE_GROUP": "Save Group",
-        "ACCESS_DENIED": "Access Denied"
+        "ACCESS_DENIED": "Access Denied",
+        "ARE_U_SURE_EDIT": "Are you sure you want to make changes to the device group? Once the device group is edited the old details cannot be retrieved. ",
+        "CONFIRM_EDIT_GROUP": " Confirm Edit Device Group ",
+        "DO_U_WANT_CONTINUE": "Do you want to continue? Click “Yes” to proceed."
       }
     },
     "DEVICE_MONITORING": {
@@ -1575,7 +1584,11 @@
         "ARE_YOU_SURE_SELECTED_CAR": "Are you sure, you have selected an extra car for the trip.",
         "CLICK_YES": "Please click \"Yes\" to proceed.",
         "YES": "Yes",
-        "NO_VEHICLE_DATA_AVAILABLE":"No vehicle data available"
+        "NO_VEHICLE_DATA_AVAILABLE":"No vehicle data available",
+        "CONFIRM_EDIT_ROUTE": "Edit Route details",
+        "CONFIRM_EDIT_ROUTE_DESC": "Are you sure you want to make changes to the Route details? Once the Route details are edited the old details cannot be retrieved. ",
+        "CONFIRM_EDIT_VEHICLE": "Edit Vehicle and Drivers ",
+        "CONFIRM_EDIT_VEHICLE_DESC": "Are you sure you want to make changes to the vehicle and drivers? Once the vehicle and drivers are edited the old details cannot be retrieved. "
       }
     },
     "VEHICLE_MONITORING": {
@@ -1600,8 +1613,6 @@
         "ERROR": "Error !",
         "START_END_DATE": "start date & time should occur before end date & time.",
         "TRACKING_STARTED_SUCCESSFULLY": "Trip_{{trackingSessionId}} Tracking started successfully",
-        "DOWNLOAD_CONFIRMATION" : "You are about to download Component RUL list available under Vehicle Monitoring for",
-        "DOWNLOADED_SUCCESSFULLY": "Component RUL list downloaded successfully",
         "FILTERS": "FILTERS",
         "SELECT_VEHICLE_TYPE": "Select Vehicle Type",
         "SELECT": "Select",
@@ -1626,8 +1637,8 @@
         "MILES_REMAINING" : " Miles Remaining",
         "KM_REMAINING": "KM remaining",
         "VEHICLE_HEALTH_NOT_FOUND": "Vehicle health data not available.",
-        "OVERDUE": "Overdue",
-        "VEHICLE_MAINTENANCE": "Vehicle Maintenance",
+        "RESOLUTION": "Resolution",
+        "RECOMMENDED_MAINTENANCE": "Recommended Maintenance",
         "VISIT_SERVICE_STATION": "please visit service station.",
         "SCHEDULE_NOW": "Schedule Now",
         "NO_DATA_FOUND": "No data found.",
@@ -1660,7 +1671,13 @@
         "GOOD":"GOOD",
         "BATTERY":"Battery",
         "FUEL":"Fuel",
-        "VIEW_ALL":"View All"
+        "VIEW_ALL":"View All",
+        "MILEAGE":"Mileage",
+        "VEHICLES_DOWNLOAD_MSG": "You are about to download Component RUL list for Total Vehicles: {{vehicleCount}} in {{fileFormat}} Format.",
+        "CLICK_CONFIRM": "Click \"Confirm\" to Proceed.",
+        "VEHICLE_SUCCESS_MSG": "Component RUL list for Total Vehicles: {{vehicleCount}}.{{fileFormat}} has been downloaded successfully",
+        "DOWNLOAD_TOOLTIP": "Download Component RUL List",
+        "NO_VEHICLE_FOUND": "No Vehicle Found"
       },
       "TRIPS": {
         "MODEL": "Model",
@@ -1739,13 +1756,15 @@
         "FAILED_UPDATE_VEHICLE_DETAILS_DESC": "The vehicle  is currently being used for onboarded devices.",
         "ACCESS_DENIED": "Access Denied",
         "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator",
-        "UPDATE_VEHICLE_FAILED_DUE_TO": "Update vehicle failed due to \"{{errorDetail}} \""
+        "UPDATE_VEHICLE_FAILED_DUE_TO": "Update vehicle failed due to \"{{errorDetail}} \"",
+        "CONFIRM_EDIT_VEHICLE_MONITOR": "Confirm Edit Vehicle",
+        "CONFIRM_EDIT_VEHICLE_MONITOR_DESC": "Are you sure you want to make changes to the vehicle monitoring? Once the vehicle monitoring is edited the old details cannot be retrieved. "
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Vehicle Monitoring",
         "BREADCRUMB": "Vehicle Management > Vehicle Monitoring > Status > Components List",
         "COMPONENTS_LIST": "Components List",
-        "DOWNLOAD": "Download",
+        "CONFIRM_DOWNLOAD": "Confirm Download",
         "SORT_BY": "Sort by",
         "CRITICAL": "Critical",
         "BELOW": "Below",
@@ -1760,10 +1779,17 @@
         "VERSION_HIGH": "Version High to Low",
         "CLEAR_FILTER": "Clear Filter",
         "YOU_ARE_ABOUT": "You are about to download the Component RUL list for",
-        "FORMAT": "Format: Excel",
+        "FORMAT": "Format",
         "CANCEL_BUTTON": "CANCEL",
         "DOWNLOAD_BUTTON": "DOWNLOAD",
-        "MILES_REMAINING": "Miles Remaining"
+        "MILES_REMAINING": "Miles Remaining",
+        "COMPONENT_NAME": "Component Name",
+        "VERSION": "Version",
+        "REMAINING_USEFUL_LIFE": "Remaining Useful Life",
+        "HEALTH_STATUS": "Health Status",
+        "DOWNLOAD_AS": "Download as:",
+        "DOWNLOAD_CONFIRM_MSG": "You are about to download Component RUL list for VIN: {{vinId}} in {{fileFormat}} Format.",
+        "DOWNLOAD_SUCCESS_MSG": "Component RUL list for VIN: {{vinId}}.{{fileFormat}} has been downloaded successfully"
       }
     },
     "VEHICLE_GEOFENCE": {
@@ -2095,7 +2121,9 @@
         "DAILY":"DAILY",
         "WEEKLY":"WEEKLY",
         "MONTHLY":"MONTHLY",
-        "CUSTOM":"CUSTOM"
+        "CUSTOM":"CUSTOM",
+        "CONFIRM_EDIT_GEOFENCE": "Confirm Edit Geofence",
+        "CONFIRM_EDIT_GEOFENCE_DESC": "Are you sure you want to make changes to the vehicle geofence? Once the vehicle geofence is edited the old details cannot be retrieved. "
       }
     }
   },
@@ -2506,7 +2534,9 @@
       "FEATURE_RELEVANCE_SCORE": "Feature Relevance Score (MAE)  ",
       "KEY_FACTORS_RUL": "Key Factors for RUL",
       "BASELINE": "Baseline",
-      "CHARGE_CYCLE_NUMBER": "Charge cycle number  "
+      "CHARGE_CYCLE_NUMBER": "Charge cycle number  ",
+      "EDIT_MSG_TITLE": "Confirm Edit Li-on Battery",
+      "EDIT_CONFIRM_MSG": "Are you sure you want to make changes to Li-on Battery? Once the Li-on Battery is edited the old details cannot be retrieved."
     },
     "ELECTRIC_POWER_STEERING": {
       "NEW_DATA": "NEW DATA",
@@ -2590,7 +2620,9 @@
       "UPLOADING": "Uploading... ",
       "INVALID_FILE_FORMAT": "Invalid File Format !",
       "DISCARD": "DISCARD",
-      "BROWSE_MORE": "BROWSE MORE"
+      "BROWSE_MORE": "BROWSE MORE",
+      "CONFIRM_EDIT_EPS": "Confirm Edit Electric Power steering",
+      "CONFIRM_EDIT_EPS_DESC": "Are you sure you want to make changes to the Electric Power steering? Once the Electric Power steering is edited the old details cannot be retrieved. "
     },
     "EV_RANGE_PREDECTION": {
       "DASHBOARD": {
@@ -2632,7 +2664,9 @@
       "DATASET_EXIST_DESC": "Dataset with below title or vehicle Id already exist.",
       "FILE_NOT_SELECTED": "File Not Selected",
       "PLEASE_SELECT_FILE": "Please select files to upload",
-      "DATASET_UPLOADED_SUCCESS": "Dataset uploaded successfully !"
+      "DATASET_UPLOADED_SUCCESS": "Dataset uploaded successfully !",
+      "EDIT_MSG_TITLE": "Confirm Edit Ev-Range Prediction",
+      "EDIT_CONFIRM_MSG": "Are you sure you want to make changes to Ev-Range Predictions? Once the Ev-Range Predictions are edited the old details cannot be retrieved."
     },
     "FLEET_INSIGHT_BATTERY": {
       "LOW": "Low",
@@ -3033,6 +3067,7 @@
     "LANGUAGE":"LANGUAGE",
     "UUIT":"UUIT",
     "CLOSE-1": "Close",
+    "CONFIRM_MSG": "Do you want to continue? Click “Yes” to proceed.",
     "SETTINGS": "Settings"
   },
   "COLLECTION NAME": "COLLECTION NAME",

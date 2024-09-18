@@ -55,10 +55,12 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   showView = 'grid';
   showMtCheckbox = true;
   selectedConState: string;
-  map: Atlas.Map;
+  // map: Atlas.Map;
+  map:any;
   mapKey: string;
   mapCenter: any;
-  drawingManager: AtlasDrawingTools.drawing.DrawingManager;
+  // drawingManager: AtlasDrawingTools.drawing.DrawingManager;
+  drawingManager:any;
   lng: any = [];
   lat: any = [];
   activeTab: string = this.PACKAGE_REPOSITORIES;
@@ -386,7 +388,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
   devicesForFilter: any = [];
   @ViewChild('menu') menu;
   @ViewChild(CreateSoftwareCampaignComponent)
-  private childComponent: CreateSoftwareCampaignComponent;
+  public childComponent: CreateSoftwareCampaignComponent;
 
   @Input() public showMenu = false;
   selectedBusIds = [];

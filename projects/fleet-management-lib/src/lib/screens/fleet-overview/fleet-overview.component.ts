@@ -37,7 +37,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   */
   isAlertsAvailable = false;
   showMenu = false;
-  map: Atlas.Map;
+  map: any;
   popupRef: any;
   multi: any[];
   multi2: any[];
@@ -87,6 +87,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
   quickLinks: IQuickLinksData[] = [];
+  component: { source: any[]; }[];
   
   constructor(private campaignDataResourceService: CampaignDataResourceService,
     private deviceController: DeviceControllerService,
@@ -302,7 +303,6 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
 
   // To-Do - Remove unwanted code
   // processCampaignGraphResponse(data) {
-  //   console.log('ashwin',data)
   //   if (data && (Object.keys(data).length > 0)) {
   //     const monthName = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
   //     let resp = new Array<Object>();
@@ -372,6 +372,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     this.selectedFleet = event
     this.getAllGraphData();
   }
+
+  
 
   /*
     // jscpd:ignore-start

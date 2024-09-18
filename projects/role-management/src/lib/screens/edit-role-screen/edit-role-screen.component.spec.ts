@@ -50,7 +50,7 @@ describe('EditRoleScreenComponent', () => {
       }]
     }]
   };
-  let mockSelectedRole = { description: null,displayname: 'Admin', id: 1, name: 'Admin' };
+  let mockSelectedRole = { description: null,displayname: 'Admin', id: 1, name: 'Admin' , data:"success"};
 
   beforeEach(() => {
     const router = jasmine.createSpyObj('Router', ['navigateByUrl']);

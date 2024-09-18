@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { EventEmitter, NO_ERRORS_SCHEMA } from '@angular/core';
 import { DeviceTypeControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService } from 'common-lib';
@@ -7,6 +7,8 @@ import { SharedTableComponent } from './shared-table.component';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { RouterTestingModule } from '@angular/router/testing';
 import { Subscription } from 'rxjs';
+import { of } from 'rxjs';
+import { ReactiveFormsModule } from '@angular/forms';
 
 describe('SharedTableComponent', () => {
   let component: SharedTableComponent;
@@ -409,5 +411,79 @@ describe('SharedTableComponent', () => {
     expect(console.log).toHaveBeenCalledWith('date from shared', component.newConfigTblPkgForm);
     expect(console.log).toHaveBeenCalledWith('date from shared1', component.newConfigTblPkgForm.controls.selectedDate.value);
   });
+});
+describe('SharedTableComponent ngOnInit', () => {
+  let component: SharedTableComponent;
+  let fixture: ComponentFixture<SharedTableComponent>;
+  let deviceTypeControllerService: DeviceTypeControllerService;
+  let intercomService: IntercomService;
 
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [ReactiveFormsModule],
+      declarations: [SharedTableComponent],
+      providers: [
+        { provide: DeviceTypeControllerService, useValue: { getDeviceTypesUsingGET: jasmine.createSpy().and.returnValue(of({})) } },
+        { provide: ErrorHandlingService, useValue: {} },
+        { provide: IntercomService, useValue: { getISub: jasmine.createSpy().and.returnValue(of({})) } }
+      ]
+    });
+
+    fixture = TestBed.createComponent(SharedTableComponent);
+    component = fixture.componentInstance;
+    deviceTypeControllerService = TestBed.inject(DeviceTypeControllerService);
+    intercomService = TestBed.inject(IntercomService);
+
+    // Initialize properties that are used in ngOnInit
+    component.formData = { title: '' };
+    component.fileData = 'testFileData';
+  });
+
+  it('should initialize newConfigTblPkgForm correctly', () => {
+    component.ngOnInit();
+    expect(component.newConfigTblPkgForm).toBeDefined();
+    expect(component.newConfigTblPkgForm.get('swName')).toBeDefined();
+    expect(component.newConfigTblPkgForm.get('description')).toBeDefined();
+  });
+
+  it('should set swName control value to fileData', () => {
+    component.ngOnInit();
+    expect(component.newConfigTblPkgForm.get('swName').value).toBe('testFileData');
+  });
+
+  it('should set fileName and formData.title to fileData', () => {
+    component.ngOnInit();
+    expect(component.fileName).toBe('testFileData');
+    expect(component.formData.title).toBe('testFileData');
+  });
+
+  it('should subscribe to selectedCustomer and fetch device types when customerId is available', fakeAsync(() => {
+    const mockCustomerData = { customerId: '123' };
+    const mockDeviceTypesResponse = { content: [{ deviceType: 'type1' }, { deviceType: 'type2' }] };
+    (intercomService.getISub as jasmine.Spy).and.returnValue(of(mockCustomerData));
+    (deviceTypeControllerService.getDeviceTypesUsingGET as jasmine.Spy).and.returnValue(of(mockDeviceTypesResponse));
+
+    component.ngOnInit();
+    tick();
+
+    expect(intercomService.getISub).toHaveBeenCalledWith('selectedCustomer');
+    expect(deviceTypeControllerService.getDeviceTypesUsingGET).toHaveBeenCalledWith('123', 1, 1000);
+    expect(component.deviceTypeOptions).toEqual(mockDeviceTypesResponse.content);
+  }));
+
+  it('should not fetch device types when customerId is not available', fakeAsync(() => {
+    const mockCustomerData = { customerId: null };
+    (intercomService.getISub as jasmine.Spy).and.returnValue(of(mockCustomerData));
+
+    component.ngOnInit();
+    tick();
+
+    expect(intercomService.getISub).toHaveBeenCalledWith('selectedCustomer');
+    expect(deviceTypeControllerService.getDeviceTypesUsingGET).not.toHaveBeenCalled();
+  }));
+
+  it('should set showC to false', () => {
+    component.ngOnInit();
+    expect(component.showC).toBe(false);
+  });
 });

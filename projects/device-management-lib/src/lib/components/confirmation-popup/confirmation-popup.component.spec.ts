@@ -53,8 +53,9 @@ describe('ConfirmationPopupComponent', () => {
     it('should set btnText and cardTitle correctly when data.create is false', () => {
       component.data = { create: false };
       component.ngOnInit();
-      expect(component.btnText).toBe('COMMON.SAVE');
+      expect(component.btnText).toBe('COMMON.YES');
       expect(component.cardTitle).toBe('DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.EDIT_DEVICE_GROUP');
     });
+
   });
 });

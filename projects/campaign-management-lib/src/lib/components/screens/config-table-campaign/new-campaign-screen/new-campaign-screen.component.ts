@@ -44,10 +44,13 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   @ViewChild('cfOperationalState') elOperationalState: any
   @ViewChild('ndgFPg') elPagination: any
   showView = 'grid';
-  map: Atlas.Map;
+  // map: Atlas.Map;
+  map:any;
+  // component: { source: any[]; }[];
   mapKey: string;
   mapCenter: any;
-  drawingManager: AtlasDrawingTools.drawing.DrawingManager;
+  // drawingManager: AtlasDrawingTools.drawing.DrawingManager;
+  drawingManager:any;
   lng: any = [];
   lat: any = [];
   activeTab: any;
@@ -1479,8 +1482,8 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   }
 
   onSelectDeviceView(device) {
-    console.log("device", device)
-    console.log(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})", this.selectedDevicesView.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)
+    // console.log("device", device)
+    // console.log(" this.selectedDevicesView .filter((x:any)=>{if(x.deviceId === device.deviceId){ return x}})", this.selectedDevicesView.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length)
 
     if (this.selectedDevicesView.length && this.selectedDevicesView.some(e => e.deviceId === device.deviceId)) {
       this.selectedDevicesView = this.selectedDevicesView.filter(e => e.deviceId !== device.deviceId);

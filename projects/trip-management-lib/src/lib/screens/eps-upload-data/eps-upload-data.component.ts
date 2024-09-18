@@ -122,7 +122,6 @@ export class EpsUploadDataComponent implements OnInit {
       }
         },
         error => {
-          console.error('Upload failed:', error);
         }
       );
     } else {
@@ -152,18 +151,17 @@ export class EpsUploadDataComponent implements OnInit {
       this.intercom.showToaster(updated_invalid_title, updated_enter_valid_title_only, TOASTER_TYPES.ERROR);
       return;
     }
-    const successPopup = this.dialog.open(PopupComponent, {
+    const restoreConfirmPopup = this.dialog.open(PopupComponent, {
       data: {
-        title: "DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_TITLE_UPDATE",
-        description: 'DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_TITLE_UPDATE_DESC',
-        showLoading: false,
-        showCompleted: false,
-        showConfirm: true,
-        type:TOASTER_TYPES.CONFIRMATION
-      },
-      disableClose: true
+        title: "DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_EDIT_EPS",
+        description: `DATA_SCIENCE.ELECTRIC_POWER_STEERING.CONFIRM_EDIT_EPS_DESC`,
+        confirmationMsg: 'COMMON.CONFIRM_MSG',
+        confirmButtonText: 'COMMON.YES',  
+        type: TOASTER_TYPES.CONFIRMATION
+      }
     });
-    successPopup.afterClosed().subscribe((d) => {
+
+    restoreConfirmPopup.afterClosed().subscribe((d) => {
       if (d?.data === "success") {
         this.title = this.uploadForm.controls['title'].value;
         this.intercom.showToaster(updated_please_wait, updated_updating_title, TOASTER_TYPES.LOADING, 20);
