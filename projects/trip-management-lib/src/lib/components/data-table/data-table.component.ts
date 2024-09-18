@@ -226,8 +226,9 @@ export class DataTableComponent implements OnInit {
   // }
 
   afterColSelect(event) {
-    console.log(event);
-    this.cols = [...event.split(',')];
+    //console.log(event);
+    //this.cols = [...event.split(',')];
+    this.cols = event.split(',').map(col => col.trim()).filter(col => col !== '');
   }
 
   onEditSchedule(id: any) {
