@@ -294,8 +294,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     private http: HttpClient,
     private translateService: TranslateService) {
     //this.socket = webSocket(this.WS_EP);
-
-    this.userPreDistance = this.intercom.getPersist('unit_distance');
     this.deviceTypeOptions.map((item) => {
       if (item.selected) {
         this.selectedCols.push(item.key)

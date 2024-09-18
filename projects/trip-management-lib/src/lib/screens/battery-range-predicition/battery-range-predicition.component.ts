@@ -74,7 +74,6 @@ export class BatteryRangePredicitionComponent implements OnInit {
 
   ngOnInit(): void {
     this.intercom.setSelectedModule("trip-mgmt");
-    this.userPreDistance = this.intercom.getPersist('unit_distance');
     this.loadMap();
     this.getVin();
   }
@@ -101,6 +100,8 @@ export class BatteryRangePredicitionComponent implements OnInit {
     let value = event.vin
     this.batteryRangeControllerService.getDetailsOfVinUsingGET(value).subscribe((res: any) => {
       this.tripDetailsList = res.tripDetailsList; 
+
+      this.userPreDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
 
       this.xaxis = this.tripDetailsList.map(x => parseFloat(x.total_od.toFixed(2)));
       this.yaxis = this.tripDetailsList.map(x => Math.floor(x.est_range));
@@ -183,7 +184,7 @@ export class BatteryRangePredicitionComponent implements OnInit {
     const end = new Atlas.data.Position(this.endPoint.longitude, this.endPoint.latitude);
     const distance = Atlas.math.getDistanceTo(start, end);
     const distanceInKm = distance / 1000;
-    this.geofenceRadius = distanceInKm.toFixed(2) + ' kms';
+    this.geofenceRadius = this.userPreDistance === 'miles' ? (distanceInKm * 0.621).toFixed(2) + ' miles' : distanceInKm.toFixed(2) + ' kms';
   }
 
   loadMap() {
