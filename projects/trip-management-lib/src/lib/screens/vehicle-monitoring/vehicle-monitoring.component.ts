@@ -24,7 +24,6 @@ import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/s
 import { TranslateService } from '@ngx-translate/core';
 import { DownloadPopupComponent } from '../../components/download-popup/download-popup.component';
 import { MatSelect } from '@angular/material/select';
-import { log } from 'console';
 
 @Component({
   selector: 'lib-vehicle-monitoring',

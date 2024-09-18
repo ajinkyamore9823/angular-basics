@@ -21,13 +21,11 @@ export class HeaderComponent implements OnInit {
   ];
 
   selectedLanguage = this.languages[0]; // Default to English
-  apiResponse: any = [];
   constructor(
     private localStorageService: LocalStorageService,
     private intercom: IntercomService,
     private translate: TranslateService,
-    private route:Router,
-    private unitPreferencesResourceService: UnitPreferencesResourceService
+    private route:Router
   ) {
     this.translate.setDefaultLang('en');
     
