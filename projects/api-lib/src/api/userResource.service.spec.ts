@@ -19,6 +19,7 @@ import { IQuickLinksData } from '../model/iQuickLinksData';
 import { CustomerDetailsDTO } from '../model/customerDetailsDTO';
 import { UserDetailsResponseDto } from '../model/userDetailsResponseDto';
 import { UserDTO } from '../model/userDTO';  
+import { AssignCustomerDTO, AssignRoleDTO, CustomerUpdateDTO, CustomerUserCountDTO, LoggedInUserDTO, PageOfIUserDetails, RoleUsersDTO, TblUser, UserDetailDTO, UserUpdateDTO } from 'api-lib';
 
 describe('UserResourceService', () => {
   let service: UserResourceService;
@@ -366,5 +367,257 @@ describe('UserResourceService', () => {
       expect(req.request.method).toBe('GET');
       req.flush(mockResponse);  
     }); 
+  });
+  it('should logout all sessions', () => {
+    service.logoutAllUsingGET().subscribe(response => {
+      expect(response).toBeTruthy();
+    });
+
+    const req = httpMock.expectOne(`${basePath}/api/v1/profile/users/logoutAll`);
+    expect(req.request.method).toBe('GET');
+    req.flush({});
+  });
+
+  it('should logout current session', () => {
+    service.logoutCurrentUsingGET().subscribe(response => {
+      expect(response).toBeTruthy();
+    });
+
+    const req = httpMock.expectOne(`${basePath}/api/v1/profile/users/logoutCurrent`);
+    expect(req.request.method).toBe('GET');
+    req.flush({});
+  });
+
+  it('should partially update user', () => {
+    const userId = 1;
+    const userUpdateDTO: UserUpdateDTO = {
+      email: 'test@example.com',
+      firstName: 'John',
+      lastName: 'Doe',
+      langKey: 'en'
+    };
+    const mockResponse: TblUser = {
+      userId: userId,
+      email: userUpdateDTO.email,
+      firstName: userUpdateDTO.firstName,
+      lastName: userUpdateDTO.lastName
+    };
+
+    service.partiallyupdateUserUsingPATCH(userId, userUpdateDTO).subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(`${basePath}/api/v1/profile/users/partial-update/${userId}`);
+    expect(req.request.method).toBe('PATCH');
+    expect(req.request.body).toEqual(userUpdateDTO);
+    req.flush(mockResponse);
+  });
+
+  it('should get roles and permissions', () => {
+    const mockResponse: UserDetailDTO = {
+      id: 1,
+      login: 'testuser',
+      email: 'test@example.com',
+      authorities: ['ROLE_USER'],
+      userRoles: ['User']
+    };
+
+    service.rolesAndPermissionUsingGET().subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(`${basePath}/api/v1/profile/users/loggedin-auth-details`);
+    expect(req.request.method).toBe('GET');
+    req.flush(mockResponse);
+  });
+
+  it('should get roles with authority groups', () => {
+    const customerId = 1;
+    const mockResponse: RoleGroupAuthoritiesDTO[] = [{
+      name: 'ROLE_ADMIN',
+      description: 'Administrator',
+      authorities: []
+    }];
+
+    service.rolesWithAuthorityGroupsUsingGET(customerId).subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(`${basePath}/api/v1/profile/roles/authorities/${customerId}`);
+    expect(req.request.method).toBe('GET');
+    req.flush(mockResponse);
+  });
+
+  it('should update customer', () => {
+    const customerUpdateDTO: CustomerUpdateDTO = {
+      customerId: 1,
+      name: 'Test Customer',
+      email: 'customer@example.com',
+      location: 'Test Location',
+      isActive: true,
+      contactNo: '1234567890'
+    };
+    const mockResponse: TblCustomer = {
+      id: customerUpdateDTO.customerId,
+      name: customerUpdateDTO.name,
+      email: customerUpdateDTO.email,
+      location: customerUpdateDTO.location,
+      isActive: customerUpdateDTO.isActive,
+      contactNo: customerUpdateDTO.contactNo
+    };
+
+    service.updateCustomerUsingPUT(customerUpdateDTO).subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(`${basePath}/api/v1/profile/customers`);
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual(customerUpdateDTO);
+    req.flush(mockResponse);
+  });
+
+  it('should update user customer', () => {
+    const userId = 1;
+    const assignCustomerDTO: AssignCustomerDTO = {
+      customers: ['Customer1', 'Customer2']
+    };
+    const mockResponse: TblUser = {
+      userId: userId,
+      email: 'test@example.com',
+      firstName: 'John',
+      lastName: 'Doe'
+    };
+
+    service.updateUserCustomerUsingPUT(assignCustomerDTO, userId).subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(`${basePath}/api/v1/profile/users/update-customer/${userId}/customers`);
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual(assignCustomerDTO);
+    req.flush(mockResponse);
+  });
+
+  it('should update user role', () => {
+    const userId = 1;
+    const assignRoleDTO: AssignRoleDTO = {
+      roles: ['ROLE_USER', 'ROLE_ADMIN']
+    };
+    const mockResponse: TblUser = {
+      userId: userId,
+      email: 'test@example.com',
+      firstName: 'John',
+      lastName: 'Doe'
+    };
+
+    service.updateUserRoleUsingPUT(userId, assignRoleDTO).subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(`${basePath}/api/v1/profile/users/update/${userId}/roles`);
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual(assignRoleDTO);
+    req.flush(mockResponse);
+  });
+
+  it('should update user', () => {
+    const userId = 1;
+    const userUpdateDTO: UserUpdateDTO = {
+      email: 'test@example.com',
+      firstName: 'John',
+      lastName: 'Doe',
+      langKey: 'en'
+    };
+    const mockResponse: TblUser = {
+      userId: userId,
+      email: userUpdateDTO.email,
+      firstName: userUpdateDTO.firstName,
+      lastName: userUpdateDTO.lastName
+    };
+
+    service.updateUserUsingPUT(userId, userUpdateDTO).subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(`${basePath}/api/v1/profile/users/update/${userId}`);
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual(userUpdateDTO);
+    req.flush(mockResponse);
+  });
+
+  it('should get user count with customer id', () => {
+    const customerId = 1;
+    const mockResponse: CustomerUserCountDTO = {
+      id: customerId,
+      customerName: 'Test Customer',
+      location: 'Test Location',
+      userCount: 5
+    };
+
+    service.userCountWithCustomerIdUsingGET(customerId).subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(`${basePath}/api/v1/profile/customers/${customerId}/user-count`);
+    expect(req.request.method).toBe('GET');
+    req.flush(mockResponse);
+  });
+
+  it('should get user role permission', () => {
+    const mockResponse: LoggedInUserDTO = {
+      id: 1,
+      login: 'testuser',
+      email: 'test@example.com',
+      firstName: 'John',
+      lastName: 'Doe',
+      roles: []
+    };
+
+    service.userRolePermissionUsingGET().subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(`${basePath}/api/v1/profile/users/loggedin`);
+    expect(req.request.method).toBe('GET');
+    req.flush(mockResponse);
+  });
+
+  it('should get users by role', () => {
+    const roleName = 'ROLE_ADMIN';
+    const mockResponse: RoleUsersDTO = {
+      name: roleName,
+      description: 'Administrator',
+      roleId: 1,
+      totalUser: 2,
+      activeUser: 2,
+      users: []
+    };
+
+    service.usersByRoleUsingGET(roleName).subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(`${basePath}/api/v1/profile/roles/${roleName}/users`);
+    expect(req.request.method).toBe('GET');
+    req.flush(mockResponse);
+  });
+
+  it('should get users with customer id', () => {
+    const customerId = 1;
+    const mockResponse: PageOfIUserDetails = {
+      content: [],
+      totalElements: 0,
+      totalPages: 0,
+      size: 10,
+      number: 0
+    };
+
+    service.usersWithCustomerIdUsingGET(customerId).subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(`${basePath}/api/v1/profile/customers/${customerId}/users`);
+    expect(req.request.method).toBe('GET');
+    req.flush(mockResponse);
   });
 });
