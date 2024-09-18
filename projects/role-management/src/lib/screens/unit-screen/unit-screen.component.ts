@@ -2,11 +2,10 @@ import { AfterViewInit, ChangeDetectorRef, Component, OnInit, QueryList, ViewChi
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { ErrorHandlingService, IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
+import { emailValidator, ErrorHandlingService, IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
 import { Location } from '@angular/common';
 import { UnitPreferencesResourceService, UserResourceService } from 'api-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { MatMenuTrigger } from '@angular/material/menu';
 
 @Component({
   selector: 'lib-unit-screen',
@@ -84,8 +83,8 @@ export class UnitScreenComponent implements OnInit {
     });
 
     this.userProfileForm = this.formBuilder.group({
-      emailId: [{value :'', disabled:true}],
-      phone: [''],
+      emailId: [{value :'', disabled:true},[Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]],
+      phone: ['',[Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]],
       address: ['']
     });
   }
@@ -158,14 +157,6 @@ export class UnitScreenComponent implements OnInit {
 
   //this method checks form values with user preferences from APIs value.
   checkValuesWithOriginals() {
-    // add values in array if new control added in future.
-    // let arr = ['distance', 'volume', 'temperature'];
-    // let isFormSameWithOriginal = true;
-    // arr.forEach(ele => {
-    //   if (this.unitForm.get(ele).value !== this.originalUserUnitPref[ele]) {
-    //     isFormSameWithOriginal = false;
-    //   }
-    // });
 
     let originalDataObj = {
       distance:this.originalUserUnitPref['distance'],
@@ -192,8 +183,6 @@ export class UnitScreenComponent implements OnInit {
     }else{
       return false;
     }
-
-    // return isFormSameWithOriginal;
   }
 
   checkValuesWithSystemDefaults() {
@@ -253,13 +242,6 @@ export class UnitScreenComponent implements OnInit {
 
   //submit btn click.
   submitClick() {
-
-
-    console.log('this.unitForm -> ', this.unitForm);
-    console.log('this.userForm -> ', this.userProfileForm);
-    console.log('this.languageForm -> ', this.languageForm);
-
-
 
     if (this.unitForm.invalid) {
       this.unitForm.markAllAsTouched();
