@@ -515,28 +515,36 @@ describe('VehicleResourceService', () => {
     });
   });
 
-  describe('downloadVehicleComponentsInExcelUsingGET', () => {
-    it('should send a GET request with correct parameters', () => {
+  describe('downloadVehicleComponentsUsingGET', () => {
+    it('should send a GET request with correct parameters', (done) => {
       const mockCustomerId = 1;
       const mockBlob = new Blob(['mock excel data'], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   
-      service.downloadVehicleComponentsInExcelUsingGET(mockCustomerId).subscribe(response => {
-        expect(response instanceof Blob).toBeTruthy();
-      });
-  
-      const req = httpMock.expectOne(request => 
-        request.method === 'GET' && 
-        request.url.includes('/api/v1/vehicle/components/download/excel') &&
-        request.params.get('customerId') === mockCustomerId.toString()
+      service.downloadVehicleComponentsUsingGET(mockCustomerId).subscribe(
+        response => {
+          expect(response instanceof Blob).toBeTruthy();
+          done();
+        },
+        error => {
+          done.fail(error);
+        }
       );
+  
+      const req = httpMock.expectOne((request) => {
+        return request.method === 'GET' &&
+               request.url.includes('/api/v1/vehicle/components/download') &&
+               request.params.get('customerId') === mockCustomerId.toString();
+      });
+      
       expect(req.request.responseType).toBe('blob');
       req.flush(mockBlob);
     });
   
-    it('should include optional parameters in the request', () => {
+    it('should include optional parameters in the request', (done) => {
       const mockCustomerId = 1;
       const mockBrandNames = ['Toyota', 'Honda'];
       const mockFleetId = 2;
+      const mockFormat = 'excel';
       const mockFuelTypeName = 'Gasoline';
       const mockSearch = 'test';
       const mockSortType = 'ASC';
@@ -545,26 +553,34 @@ describe('VehicleResourceService', () => {
       const mockVehicleType = 'Car';
       const mockBlob = new Blob(['mock excel data'], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   
-      service.downloadVehicleComponentsInExcelUsingGET(
+      service.downloadVehicleComponentsUsingGET(
         mockCustomerId,
         mockBrandNames,
         mockFleetId,
+        mockFormat,
         mockFuelTypeName,
         mockSearch,
         mockSortType,
         mockStatusFilter,
         mockVehicleId,
         mockVehicleType
-      ).subscribe(response => {
-        expect(response instanceof Blob).toBeTruthy();
-      });
+      ).subscribe(
+        response => {
+          expect(response instanceof Blob).toBeTruthy();
+          done();
+        },
+        error => {
+          done.fail(error);
+        }
+      );
   
-      const req = httpMock.expectOne(request => {
-        return request.method === 'GET' && 
-               request.url.includes('/api/v1/vehicle/components/download/excel') &&
+      const req = httpMock.expectOne((request) => {
+        return request.method === 'GET' &&
+               request.url.includes('/api/v1/vehicle/components/download') &&
                request.params.get('customerId') === mockCustomerId.toString() &&
                request.params.getAll('brandNames').join(',') === mockBrandNames.join(',') &&
                request.params.get('fleetId') === mockFleetId.toString() &&
+               request.params.get('format') === mockFormat &&
                request.params.get('fuelTypeName') === mockFuelTypeName &&
                request.params.get('search') === mockSearch &&
                request.params.get('sortType') === mockSortType &&
@@ -572,6 +588,7 @@ describe('VehicleResourceService', () => {
                request.params.get('vehicleId') === mockVehicleId.toString() &&
                request.params.get('vehicleType') === mockVehicleType;
       });
+      
       expect(req.request.responseType).toBe('blob');
       req.flush(mockBlob);
     });
