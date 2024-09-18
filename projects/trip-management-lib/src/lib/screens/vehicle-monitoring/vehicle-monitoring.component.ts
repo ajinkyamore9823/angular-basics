@@ -1899,20 +1899,28 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.showFilter = !this.showFilter;
   }
 
-  onDownloadClick() {
+  onDownloadClick(format: string) {
+    const vehicleCount = this.totalVehicles;
+    const fileFormat = format;
+    const translatedDescription = this.translateService.instant(
+      'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLES_DOWNLOAD_MSG',
+      { vehicleCount, fileFormat }, 
+    );
     const dialogRef = this.dialog.open(DownloadPopupComponent, {
       data: {
-        msg: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DOWNLOAD_CONFIRMATION',
-        vehicleCount: this.totalVehicles
+        msg: translatedDescription,
+        vehicleCount: this.totalVehicles,
+        format: format  
       },
       backdropClass: "blur-background"
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.vehicleResourceService.downloadVehicleComponentsInExcelUsingGET(
+        this.vehicleResourceService.downloadVehicleComponentsUsingGET(
           this.selectedCustomerId,
           this.selectedVehicleBrands.length ? this.selectedVehicleBrands : undefined,
           this.fleetId?.length ? parseInt(this.fleetId) : undefined,
+          format, 
           this.selectedFuelType ? this.selectedFuelType : undefined,
           this.SearchTextVin?.length ? this.SearchTextVin : undefined,
           undefined,  //sort
@@ -1921,13 +1929,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           this.selectedVehicleType ? this.selectedVehicleType : undefined
         ).subscribe((resp: any) => {
           if (resp) {
+            let fileformat = this.getExtension(format)
             const downloadLink = document.createElement('a');
             downloadLink.href = URL.createObjectURL(resp);
-            downloadLink.download = 'Component RUL List.xlsx';
+            downloadLink.download = `${this.totalVehicles}.${fileformat}`;
             downloadLink.click();
             this.intercom.showToaster(
               this.translateService.instant('COMMON.SUCCESS'),
-              this.translateService.instant('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DOWNLOADED_SUCCESSFULLY'),
+              this.translateService.instant('ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_SUCCESS_MSG',{ vehicleCount, fileFormat: fileFormat.toLowerCase() }),
               TOASTER_TYPES.SUCCESS
             );
           }
@@ -1947,12 +1956,25 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     });
   }
 
+  getExtension(format) {
+    if (format === 'XLS') {
+      return 'xlsx'
+    }
+    else if (format === 'CSV') {
+      return 'csv'
+    }
+    else {
+      return 'pdf'
+    }
+  }
+
   onViewClick() {
     this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
     if (this.selectedVehicle.vehicleId) {
       this.router.navigate(['/screens/trip-mgmt/vehicle-monitoring/comp-list'], {
         queryParams: {
           vehicleId: this.selectedVehicle.vehicleId,
+          model: this.selectedVehicle.model,
           fleetId: this.fleetId,
           searchVin: this.SearchTextVin
         }

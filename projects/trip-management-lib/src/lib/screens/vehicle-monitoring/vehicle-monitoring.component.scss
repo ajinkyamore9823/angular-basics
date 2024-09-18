@@ -1822,7 +1822,7 @@ button>span {
     padding-bottom: 5px;
     display: flex;
     border-bottom: 1px solid rgba(224, 223, 223, 0.29);
-    padding: 8px 24px 8px 16px;
+    padding: 8px 17px 8px 16px;
     align-items: center;
   }
 
@@ -1840,8 +1840,8 @@ button>span {
 
   .btn-class {
     background: transparent;
-    border: 1px solid #FFF;
-    color: #FFFFFF;
+    border: 1px solid #B0C4DE;
+    color: #B0C4DE;
     border-radius: 4px;
     padding: 5px;
   }
@@ -2035,6 +2035,35 @@ button>span {
   }
 }
 
+::ng-deep .download-btn-class .tooltip-inner {
+  background-color: var(--application-background-color-layer-3) !important;
+  padding: 0 10px 10px 10px !important;
+  border-radius: 8px;
+  width: fit-content;
+  max-width: max-content;
+  border: 1px solid var(--application-primary-color);
+  margin-top: 13px;
+}
+::ng-deep .download-btn-class .tooltip-inner::before {
+  content: "";
+  position: relative;
+  top: -8px;
+  left: 50%;
+  margin-left: -5px;
+  border: 1px solid var(--application-primary-color);
+  display: block;
+  width: 15px;
+  height: 15px;
+  transform: rotate(45deg);
+  opacity: 1;
+  background-color: var(--application-background-color-layer-3) !important;
+  border-right: 0;
+  border-bottom: 0;
+  word-wrap: break-word;
+  z-index: 10;
+  pointer-events: none;
+}
+
 ::ng-deep .tooltip.show{
   opacity: 1 !important;
 }
@@ -2129,4 +2158,20 @@ button>span {
 
 .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled) {
   padding-left: 20px !important;
+}
+
+.option-btn {
+  padding: 5px 8px;
+  height: 34px;
+  text-transform: none;
+  margin-right: 8px;
+  min-width: fit-content;
+  color: #B0C4DE;
+  border: 1px solid #B0C4DE;
+  font-size: 13px;
+}
+
+.option-btn:hover {
+  background-color: #8FBCFF;
+  color: black;
 }

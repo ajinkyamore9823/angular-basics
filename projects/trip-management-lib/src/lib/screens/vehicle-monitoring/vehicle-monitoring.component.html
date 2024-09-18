@@ -19,16 +19,24 @@
                 {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.TOTAL'|translate}}
                 {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLES'|translate}} {{totalVehicles}} </div>
             </div>
+            <div class="btn-container">
+              <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+                (click)="onDownloadClick('XLS')">XLS</button>
+              <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+                (click)="onDownloadClick('CSV')">CSV</button>
+              <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+                (click)="onDownloadClick('PDF')">PDF</button>
+              </div>
+
+              <ng-template #downloadTooltip>
+                {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.DOWNLOAD_TOOLTIP' | translate}}
+              </ng-template>
             <div class="grouping">
-              <button *ngIf="!showFilter" class="btn-class mr-16" (click)="toggleFilter()">
+              <button *ngIf="!showFilter" class="btn-class" (click)="toggleFilter()">
                 <img class="icon-class" src="assets/img/trip_planning_filter.png" alt="Filter">
               </button>
-              <button *ngIf="showFilter" class="btn-class mr-16" (click)="closeFilter()">
+              <button *ngIf="showFilter" class="btn-class" (click)="closeFilter()">
                 <img class="icon-class" src="assets/img/close-icon.svg" alt="Filter">
-              </button>
-      
-              <button class="btn-class" (click)="onDownloadClick()">
-                <img class="icon-class" src="assets/img/Download.svg" alt="Filter">
               </button>
             </div>
           </div>
@@ -153,7 +161,7 @@
             </mat-card>
 
             <div *ngIf="allVehicles?.length === 0" class="mat-card-header-span m-10">
-              No Vehicle Found 
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.NO_VEHICLE_FOUND' | translate}}
             </div>
           </div>
           <div *ngIf="allVehicles?.length !== 0" class="row-sb p-3 vcenter center-align">
@@ -303,10 +311,12 @@
 
                     <div class="col-md-4 card1">
                       <div class="card-inner-div">
-                        <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.TOTAL'|translate}}
-                          {{ 'KM' }} </span>
+                        <span class="card-span">
+                          <!-- {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.TOTAL'|translate}} -->
+                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MILEAGE'|translate}}
+                        </span>
                         <div class="card-value-div">
-                          {{selectedVehicle? content.length * 45.4 : 0}} </div>
+                          {{ selectedVehicle?.currentOdometerReading || 0 }} </div>
                       </div>
                     </div>
 
@@ -411,7 +421,7 @@
                     <div class="progress-bar" [ngClass]="comp.status.toLowerCase()" [style.width.%]="comp.remainingLifePercentage"></div>
                   </div>
                   <div class="component-info">
-                    <div class="component-remaining">{{ comp.remainingMiles }} {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MILES_REMAINING'|translate}} </div>
+                    <div class="component-remaining">{{ comp.remainingMiles }} </div>
                     <div class="component-version">{{ comp.version }}</div>
                   </div>
                 
@@ -438,10 +448,10 @@
 
               <div class="card-header-left">
                 <span class="text-span count-span">
-                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.OVERDUE'|translate}}
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.RESOLUTION'|translate}}
                 </span>
                 <span class="sub-text-span">
-                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_MAINTENANCE'|translate}}
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.RECOMMENDED_MAINTENANCE'|translate}}
                 </span>
               </div>
 

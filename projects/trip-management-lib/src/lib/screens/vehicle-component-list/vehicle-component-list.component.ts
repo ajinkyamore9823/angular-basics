@@ -6,6 +6,7 @@ import { VehicleResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { IntercomService, PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { TranslateService } from '@ngx-translate/core';
+import { ColumnMode } from '@swimlane/ngx-datatable';
 
 
 @Component({
@@ -15,6 +16,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class VehicleComponentListComponent implements OnInit {
 
+  ColumnMode = ColumnMode;
   ALPHABETICAL_ORDER = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.ALPHABETICAL_ORDER';
   RUL_LOW = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.RUL_LOW';
   RUL_HIGH = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.RUL_HIGH';
@@ -33,7 +35,7 @@ export class VehicleComponentListComponent implements OnInit {
   mainContentOptions = {
     tabs: ['ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.COMPONENTS_LIST'],
   };
-  sortFilterArray = [this.ALPHABETICAL_ORDER, this.RUL_LOW, this.RUL_HIGH, this.VERSION_LOW, this.VERSION_HIGH];
+  sortFilterArray = [this.RUL_LOW, this.RUL_HIGH, this.ALPHABETICAL_ORDER,];
   activeSortBy: string | null = null;
   selectedSortType: string;
   isResetActiveForActive = false;
@@ -56,7 +58,7 @@ export class VehicleComponentListComponent implements OnInit {
    // pagination
    CURR_PAGE = 1;
    PAGES = 0;
-   selectedPageSize = 15;
+   selectedPageSize = 10;
    pageSizeOptions = [
      { value: "5" },
      { value: "10" },
@@ -65,6 +67,7 @@ export class VehicleComponentListComponent implements OnInit {
      { value: "25" },
    ];
    paginatedComponents: any[] = [];
+   modelName: '';
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -73,6 +76,7 @@ export class VehicleComponentListComponent implements OnInit {
   ngOnInit(): void {
     this.activatedRoute.queryParamMap.subscribe((params: any) => {
       this.selectedVehicleId = params.get('vehicleId');
+      this.modelName = params.get('model');
       this.fleetId = params.get('fleetId');
       this.searchTextVin = params.get('searchVin');
       this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
@@ -92,7 +96,14 @@ export class VehicleComponentListComponent implements OnInit {
       this.selectedSortType ? this.selectedSortType : undefined,
       this.activeFilterStatus ? this.activeFilterStatus : undefined,
     ).subscribe((resp: any) => {
-      this.filteredComponents = resp.componentDetailsDTO;
+      // this.filteredComponents = resp.componentDetailsDTO;
+      this.filteredComponents = resp.componentDetailsDTO.map(component => ({
+        ...component,
+        progressBarData: {
+          remainingLifePercentage: component.remainingLifePercentage,
+          status: component.status
+        }
+      }));
       this.createPagination();
       this.vin = this.filteredComponents[0].vin;
       if (!this.initCounts) {
@@ -153,35 +164,45 @@ export class VehicleComponentListComponent implements OnInit {
     }
   }
 
-  onDownloadClick() {
+  onDownloadClick(format: string) {
+    const vinId = this.vin;
+    const fileFormat = format;
+    const translatedDescription = this.translateService.instant(
+      'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.DOWNLOAD_CONFIRM_MSG',
+      { vinId, fileFormat }, 
+    );
     const dialogRef = this.dialog.open(DownloadPopupComponent, {
       data: {
         action: 'compList',
-        msg: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.YOU_ARE_ABOUT',
-        vinId: this.vin
+        msg: translatedDescription,
+        vinId: this.vin,
+        format: format  
       },
       backdropClass: "blur-background"
     });
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        this.vehicleResourceService.downloadVehicleComponentsInExcelUsingGET(
-          this.selectedCustomerId,
+        this.vehicleResourceService.downloadVehicleComponentsUsingGET(
+          this.selectedCustomerId,  
           undefined,               // vehicleBrand
           this.fleetId?.length ? parseInt(this.fleetId) : undefined,
+          format, 
           undefined,               // fuelType
           undefined,               // search
           this.selectedSortType ? this.selectedSortType : undefined,  //sort
           this.activeFilterStatus ? this.activeFilterStatus : undefined,  // status Filter
           this.selectedVehicleId,  // vehicleId
+          undefined               // vehicleType
         ).subscribe((resp: any) => {
           if (resp) {
+            let fileformat = this.getExtension(format)
             const downloadLink = document.createElement('a');
             downloadLink.href = URL.createObjectURL(resp);
-            downloadLink.download = `Component RUL List of VehicleId ${this.selectedVehicleId}.xlsx`;
+            downloadLink.download = `${this.vin}.${fileformat}`;
             downloadLink.click();
             this.intercom.showToaster(
               this.translateService.instant('COMMON.SUCCESS'),
-              this.translateService.instant('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DOWNLOADED_SUCCESSFULLY'),
+              this.translateService.instant('ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.DOWNLOAD_SUCCESS_MSG',{ vinId, fileFormat: fileFormat.toLowerCase() }),
               TOASTER_TYPES.SUCCESS
             );
           }
@@ -199,6 +220,18 @@ export class VehicleComponentListComponent implements OnInit {
         });
       }
     });
+  }
+
+  getExtension(format) {
+    if (format === 'XLS') {
+      return 'xlsx'
+    }
+    else if (format === 'CSV') {
+      return 'csv'
+    }
+    else {
+      return 'pdf'
+    }
   }
 
   onBackClick() {

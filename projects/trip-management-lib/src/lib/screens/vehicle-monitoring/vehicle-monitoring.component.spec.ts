@@ -1114,6 +1114,7 @@ describe('VehicleMonitoringComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/screens/trip-mgmt/vehicle-monitoring/comp-list'], {
       queryParams: {
         vehicleId: 27,
+        model: undefined,
         fleetId: component.fleetId,
         searchVin: component.SearchTextVin
       }

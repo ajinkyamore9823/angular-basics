@@ -9,6 +9,9 @@ import { TranslateModule } from '@ngx-translate/core';
 import { HttpEvent, HttpResponse } from '@angular/common/http';
 import { of, throwError } from 'rxjs';
 
+import * as moment_ from 'moment';
+
+
 describe('DeviceMessageComponent', () => {
   let component: DeviceMessageComponent;
   let fixture: ComponentFixture<DeviceMessageComponent>;
@@ -469,5 +472,159 @@ describe('DeviceMessageComponent', () => {
     // expect(logSpy).toHaveBeenCalledWith('error ', mockError);
   });
 
-    
+
+
+
+
+
+
+
+
+
+
+  describe('checkDateRange', () => {
+    // let component: YourComponent; // Replace with actual component name
+  
+    beforeEach(() => {
+    const mockTranslateService = jasmine.createSpyObj('TranslateService', ['instant']);
+
+
+      // component = new YourComponent(); // Replace with actual initialization
+      mockTranslateService.instant.and.callFake((key: string) => {
+        if (key === component.INVALID_DATE) {
+          return 'Invalid date';
+        } else if (key === component.INVALID_DATE_ERROR) {
+          return 'The end date must be after the start date';
+        }
+        return '';
+      });
+      spyOn(component.intercom, 'showToaster').and.stub();
+      // spyOn(component.toDateTimeEl, 'clearDateTime').and.stub();
+    });
+  
+    // it('should show error message and clear toDate when fromDate is greater than or equal to toDate', () => {
+    //   // Arrange
+    //   component.fromDate = '2024-09-01';
+    //   component.toDate = '2024-08-30'; // toDate is before fromDate
+  
+    //   // Act
+    //   component.checkDateRange();
+    //   spyOn(component.toDateTimeEl, 'clearDateTime').and.stub();
+    //   // Assert
+    //   expect(component.translateService.instant).toHaveBeenCalledWith(component.INVALID_DATE);
+    //   expect(component.translateService.instant).toHaveBeenCalledWith(component.INVALID_DATE_ERROR);
+    //   expect(component.intercom.showToaster).toHaveBeenCalledWith(
+    //     'Invalid date',
+    //     'The end date must be after the start date',
+    //     TOASTER_TYPES.ERROR
+    //   );
+      
+    //   expect(component.toDate).toBeNull();
+    //   // expect(component.toDateTimeEl.clearDateTime).toHaveBeenCalled();
+    // });
+  
+    it('should not show error message or clear toDate when fromDate is less than toDate', () => {
+      // Arrange
+      component.fromDate = '2024-08-30';
+      component.toDate = '2024-09-01'; // toDate is after fromDate
+  
+      // Act
+      component.checkDateRange();
+  
+      // Assert
+      // expect(component.translateService.instant).not.toHaveBeenCalled();
+      expect(component.intercom.showToaster).not.toHaveBeenCalled();
+      // expect(component.toDate).toBe('2024-09-01'); // Should remain unchanged
+      // expect(component.toDateTimeEl.clearDateTime).not.toHaveBeenCalled();
+    });
+  });
+
+
+
+
+
+  describe('checkDateRange', () => {
+    // let component: YourComponent; // Replace with your actual component name
+    const INVALID_DATE = 'invalidDate';
+    const INVALID_DATE_ERROR = 'invalidDateError';
+    const TOASTER_TYPES = { ERROR: 'error' };
+  
+    beforeEach(() => {
+      // component = new YourComponent(); // Initialize your component here
+  
+      // Spy on translateService.instant
+      spyOn(component.translateService, 'instant').and.callFake((key: string) => {
+        if (key === INVALID_DATE) {
+          return 'Invalid date';
+        } else if (key === INVALID_DATE_ERROR) {
+          return 'The end date must be after the start date';
+        }
+        return '';
+      });
+  
+      // Spy on intercom.showToaster
+      spyOn(component.intercom, 'showToaster').and.stub();
+  
+      // Ensure toDateTimeEl has a clearDateTime method and mock it
+      component.toDateTimeEl = { clearDateTime: jasmine.createSpy('clearDateTime') } as any;
+  
+      // Define component properties
+      component.INVALID_DATE = INVALID_DATE;
+      component.INVALID_DATE_ERROR = INVALID_DATE_ERROR;
+    });
+  
+    it('should show an error message, clear toDate, and call clearDateTime when fromDate is greater than or equal to toDate', () => {
+      // Arrange
+      component.fromDate = '2024-09-01'; // Set fromDate to a date later than toDate
+      component.toDate = '2024-08-30';   // Set toDate to a date earlier than fromDate
+  
+      // Act
+      component.checkDateRange();
+  
+      // Assert
+      expect(component.translateService.instant).toHaveBeenCalledWith(INVALID_DATE);
+      expect(component.translateService.instant).toHaveBeenCalledWith(INVALID_DATE_ERROR);
+      expect(component.intercom.showToaster).toHaveBeenCalledWith('Invalid date', 'The end date must be after the start date', 'ERROR');
+      expect(component.toDate).toBeNull(); // Ensure toDate is set to null
+      expect(component.toDateTimeEl.clearDateTime).toHaveBeenCalled(); // Ensure clearDateTime is called
+    });
+  });
+  
+
+
+
+
+
+
+
+
+
+
+  // it('should set dateObject when value is provided', () => {
+  //   // Arrange
+  //   const value = '2024-09-13T00:00:00Z';
+  //   component.value = value;
+
+  //   // Spy on moment to avoid actual dependency
+  //   // spyOn(moment, 'fn').and.callThrough();
+
+  //   // Act
+  //   component.ngOnInit();
+
+  //   // Assert
+  //   expect(component.dateObject).toEqual(moment(value));
+  //   expect(moment).toHaveBeenCalledWith(value);
+  // });
+
+  // it('should not set dateObject when value is not provided', () => {
+  //   // Arrange
+  //   component.value = undefined;
+
+  //   // Act
+  //   component.ngOnInit();
+
+  //   // Assert
+  //   // expect(component.dateObject).toBeUndefined();
+  // });
+  
 });

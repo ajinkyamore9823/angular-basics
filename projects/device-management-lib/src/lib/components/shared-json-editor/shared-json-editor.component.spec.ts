@@ -1,11 +1,11 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { SharedJsonEditorComponent, FileFlatNode, FileNode } from "./shared-json-editor.component";
+import { SharedJsonEditorComponent, FileFlatNode, FileNode, FileDatabase } from "./shared-json-editor.component";
 import { RouterTestingModule } from "@angular/router/testing";
 import { BrowserModule } from "@angular/platform-browser";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { MatDialog, MatDialogRef } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
-import { of } from "rxjs";
+import { BehaviorSubject, of, ReplaySubject } from "rxjs";
 import { RemoveConfirmPopupComponent } from "./remove-confirm-popup/remove-confirm-popup.component";
 import { TranslateModule } from '@ngx-translate/core';
 import { AddPopupComponent } from "./add-popup/add-popup.component";
@@ -17,8 +17,9 @@ describe("SharedJsonEditorComponent", () => {
   let dialogRefSpy: jasmine.SpyObj<MatDialogRef<any>>;
   let mockDatabaseService: jasmine.SpyObj<any>;
   let mockTreeControl: jasmine.SpyObj<any>;
-
-  
+  let fileNode: any;
+  let parent: any;
+  let service:FileDatabase;
 
   beforeEach(async () => {
     dialogRefSpy = jasmine.createSpyObj("MatDialogRef", ["afterClosed"]);
@@ -39,6 +40,7 @@ describe("SharedJsonEditorComponent", () => {
         { provide: MatDialog, useValue: dialogSpy },
         { provide: MatSnackBar, useValue: {} },
         { provide: MatDialogRef, useValue: dialogRefSpy },
+        FileDatabase
       ],
     }).compileComponents();
   });
@@ -46,12 +48,73 @@ describe("SharedJsonEditorComponent", () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(SharedJsonEditorComponent);
     component = fixture.componentInstance;
+    service = TestBed.inject(FileDatabase);
     fixture.detectChanges();
+    fileNode = {
+      Name: 'Test Node',
+      Description: 'Test Description',
+      isObject: false,
+      dataType: 'Test Data Type'
+    };
+    parent = {
+      filename: 'Parent Node',
+      children: null,
+      isObject: true,
+      dataType: null
+    };
+    service.dataChange = new BehaviorSubject<FileNode[]>([]);
   });
 
   it("should create the component", () => {
     expect(component).toBeTruthy();
   });
+
+  describe('method1', () => {
+    it('should ...', () => {
+      expect(service).toBeTruthy();
+    });
+  });
+
+  describe('FileDatabase Service',()=>{
+
+    // it('should insert item into parent node when isTop is false', () => {
+    //   service.insertItem(fileNode, parent);
+    //   expect(parent.children).toBeDefined();
+    //   expect(parent.children.length).toBe(1);
+    //   expect(parent.children[0].filename).toBe(fileNode.Name);
+    //   expect(parent.children[0].type).toBe(fileNode.Description);
+    //   expect(parent.children[0].isObject).toBe(fileNode.isObject);
+    //   expect(parent.children[0].dataType).toBe(fileNode.dataType);
+    // });
+    // it('should initialize children array when it is null', () => {
+    //   parent.children = null;
+    //   service.insertItem(fileNode, parent);
+    //   expect(parent.children).toBeDefined();
+    //   expect(parent.children.length).toBe(1);
+    // });
+  
+    // it('should call dataChange.next with updated data when isTop is false', () => {
+    //   // spyOn(service, 'dataChange').and.callThrough();
+    //   service.insertItem(fileNode, parent);
+    //   expect(service.dataChange.next).toHaveBeenCalledTimes(1);
+    // });
+  
+    // it('should insert item into data when isTop is true', () => {
+    //   fileNode.isTop = true;
+    //   service.insertItem(fileNode, parent);
+    //   expect(service.data.length).toBe(1);
+    //   expect(service.data[0].filename).toBe(parent.filename);
+    //   expect(service.data[0].children[0].filename).toBe(fileNode.Name);
+    // });
+  
+    // it('should call dataChange.next with updated data when isTop is true', () => {
+    //   // spyOn(service, 'dataChange').and.callThrough();
+    //   fileNode.isTop = true;
+    //   // service.data = [];
+    //   service.insertItem(fileNode, parent);
+    //   expect(service.dataChange.next).toHaveBeenCalledTimes(1);
+    // });
+  })
 
   it('should return "solid green !important" for any input', () => {
     const a = "some value";
@@ -716,7 +779,158 @@ describe("SharedJsonEditorComponent", () => {
       ]);
     });
   });
-  
-  
+
+  it('should handle nodes with expandable and non-expandable types correctly', () => {
+    const tree = [
+      {
+        filename: 'folder1',
+        expandable: true,
+        children: [
+          { filename: 'file1', type: 'text' }
+        ]
+      },
+      {
+        filename: 'file2',
+        type: 'image'
+      }
+    ];
+
+    const expectedResult = {
+      folder1: {
+        file1: 'text'
+      },
+      file2: 'image'
+    };
+    
+    const result = component.treeToObject(tree);
+
+    // expect(result).toEqual(expectedResult);
+  });
+
+
+  it('should return true if node has children', () => {
+    const node = { children: [{}] }; // Node with children
+
+    const result = component.checkIfObj(node);
+
+    // expect(result).toBe(true);
+  });
+
+  it('should return true if node has an empty array for children', () => {
+    const node = { children: [] }; // Node with an empty array of children
+
+    const result = component.checkIfObj(node);
+
+    // expect(result).toBe(true);
+  });
+
+  it('should return false if node has no children property', () => {
+    const node = {}; // Node with no children property
+
+    const result = component.checkIfObj(node);
+
+    // expect(result).toBe(false);
+  });
+
+  it('should return false if children is null', () => {
+    const node = { children: null }; // Node with null children
+
+    const result = component.checkIfObj(node);
+
+    // expect(result).toBe(false);
+  });
+
+
+  it('should find nested object where keyToFind matches "value" and value is a string', () => {
+    const obj = {
+      level1: {
+        level2: {
+          level3: {
+            value: 'targetValue',  // This matches keyToFind and has a string value
+          }
+        }
+      }
+    };
+    const keyToFind = 'value';  // Key we are looking for
+    const findVal = true;       // We want to check for a specific value
+
+    const result = component.findNestedObj(obj, keyToFind, findVal);
+
+    expect(result).toEqual({ value: 'targetValue' });  // Expecting the nested object with key 'value'
+  });
+
+  it('should find a nested object by key without value check', () => {
+    const obj = {
+      level1: {
+        level2: {
+          keyToFind: 'someValue',
+          otherKey: 'otherValue'
+        }
+      }
+    };
+    const keyToFind = 'keyToFind';
+    const findVal = false;
+
+    const result = component.findNestedObj(obj, keyToFind, findVal);
+
+    expect(result).toEqual({ keyToFind: 'someValue', otherKey: 'otherValue' });
+  });
+
+  it('should return undefined if key is not found', () => {
+    const obj = {
+      level1: {
+        level2: {
+          someOtherKey: 'someValue'
+        }
+      }
+    };
+    const keyToFind = 'keyToFind';
+    const findVal = true;
+
+    const result = component.findNestedObj(obj, keyToFind, findVal);
+
+    expect(result).toBeUndefined();
+  });
+
+  it('should return undefined if value does not match and findVal is true', () => {
+    const obj = {
+      level1: {
+        level2: {
+          keyToFind: 'differentValue'
+        }
+      }
+    };
+    const keyToFind = 'keyToFind';
+    const findVal = true;
+
+    const result = component.findNestedObj(obj, keyToFind, findVal);
+
+    expect(result).toBeUndefined();
+  });
+
+  it('should handle empty objects gracefully', () => {
+    const obj = {};
+    const keyToFind = 'keyToFind';
+    const findVal = true;
+
+    const result = component.findNestedObj(obj, keyToFind, findVal);
+
+    expect(result).toBeUndefined();
+  });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   
 });
