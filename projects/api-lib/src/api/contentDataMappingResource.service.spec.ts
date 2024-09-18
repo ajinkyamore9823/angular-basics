@@ -25,7 +25,7 @@ describe("ContentDataMappingResourceService", () => {
         { provide: HttpClient, useFactory: httpClientStub },
         { provide: CryptoServiceService, useFactory: cryptoServiceServiceStub },
         { provide: BASE_PATH, useValue: 'http://example.com/api/' },
-        { provide: Configuration, useValue: {  } }
+        { provide: Configuration, useValue: { basePath:'basePath' } }
       ]
     });
     service = TestBed.inject(ContentDataMappingResourceService);
@@ -35,5 +35,10 @@ describe("ContentDataMappingResourceService", () => {
     it('should ...', () => {
       expect(service).toBeTruthy();
     });
+  });
+
+  it('should handle canConsumeForm method call', () => {
+    service['canConsumeForm'](['multipart/form-data']);
+    service['canConsumeForm']([]);
   });
 });

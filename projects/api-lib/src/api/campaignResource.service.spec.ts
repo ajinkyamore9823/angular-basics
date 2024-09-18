@@ -36,4 +36,14 @@ describe("CampaignResourceService", () => {
       expect(service).toBeTruthy();
     });
   });
+
+  it('should handle canConsumeForm method call', () => {
+    service['canConsumeForm'](['multipart/form-data']);
+    service['canConsumeForm']([]);
+  });
+
+  it('should handle getUpdatesViewUsingPOST method call',()=>{
+    service.getUpdatesViewUsingPOST({},1,2,['online']);
+    expect(() => service.getUpdatesViewUsingPOST(null)).toThrowError('Required parameter filterCriteria was null or undefined when calling getUpdatesViewUsingPOST.');
+  });
 });
