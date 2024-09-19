@@ -118,7 +118,7 @@
 
           <div *ngIf="!showFilter">
           <div class="card-container">
-            <mat-card class="vehicle-card" *ngFor="let item of allVehicles" (click)="item.vehicleId !== selectedVehicle.vehicleId ? onSelectItem(item) : '' " [ngClass]="[getConnectionColor(item)]"
+            <mat-card class="vehicle-card" *ngFor="let item of allVehicles" (click)="item.vehicleId !== selectedVehicle?.vehicleId ? onSelectItem(item) : '' " [ngClass]="[getConnectionColor(item)]"
              [ngStyle]="{'border-left':getBorderColor(item)}">
               <mat-card-header class="mat-card-header">
                 <mat-card-title class="mat-card-header-span">
@@ -249,7 +249,7 @@
                         <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MODEL'|translate}}</span>
                         <div class="card-value-div">
                           {{
-                          selectedVehicle?.tblVehicleModel&&selectedVehicle?.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")
+                          selectedVehicle?.tblVehicleModel&&selectedVehicle?.tblVehicleModel?.model.replace("STREETFIGHTER","SEDAN")
                           || ''}}</div>
                       </div>
                     </div>
@@ -570,7 +570,7 @@
               <div class="card-last-div">
                 <span class="vm-trip-card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.MODEL'|translate}}</span>
                 <div class="vm-trip-card-div">
-                  {{selectedVehicle?.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")}}</div>
+                  {{selectedVehicle?.tblVehicleModel?.model.replace("STREETFIGHTER","SEDAN")}}</div>
               </div>
             </div>
           </div>
@@ -673,7 +673,7 @@
                       <div class="to-data-div-4">
                         <span class="to-data-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.MODEL'|translate}}</span>
                         <div class="to-data-value-div">
-                          {{selectedVehicle?.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")}}
+                          {{selectedVehicle?.tblVehicleModel?.model.replace("STREETFIGHTER","SEDAN")}}
                         </div>
                       </div>
                     </div>

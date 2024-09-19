@@ -697,7 +697,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
             this.loadVehicleLocationMap();
         }
         
-        this.getTripSessions();
 
         this.subscribeToVehicleLocation();
         this.trackVehicleControllerService.getVehicleAdtnlDetailsUsingGET(this.selectedVehicle.vin).subscribe(respd => {
@@ -711,7 +710,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           this.afterTabSelected(this.TRIPS);
         }
       });
-      this.intercom.setPersist('selectedVehicle', event)
+      this.intercom.setPersist('selectedVehicle', event);
+      this.getTripSessions();
     }
   }
 
@@ -769,6 +769,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   getTripSessions() {
     this.content = [];
     this.dataSource = [];
+    this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
     let vehicleId = this.selectedVehicle.vehicleId;
     this.trackVehicleControllerService.getTrackingSessionsForVehicleUsingGET(vehicleId, null, null, null, null, null).subscribe(response => {
 
@@ -812,15 +813,16 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   afterTabSelected(tab) {
     this.refreshCal();
     this.activeSlide = tab;
-    if (tab === this.TRIPS) {
-      this.getTripSessions();
-      // this.getFaultCount();
-      if (this.topicSubscription) {
-        this.unSubscribeLiveLocation()
-      }
-      this.getTripSessions();
-    }
-    else if (tab === this.STATUS) {
+    // if (tab === this.TRIPS) {
+    //   // this.getTripSessions();
+    //   // this.getFaultCount();
+    //   if (this.topicSubscription) {
+    //     this.unSubscribeLiveLocation()
+    //   }
+    //   this.getTripSessions();
+    // }
+    // else 
+    if (tab === this.STATUS) {
       this.subscribeToVehicleLocation();
       this.getVehicleCardsData(this.selectedVehicle);
       setTimeout(() => {
@@ -1682,9 +1684,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   getBatteryFuelVal(vin) {
     if (this.selectedVehicle) {
       if (this.high.includes(vin)) {
-        return 200 - this.content?.length + ' km remaining'
+        return 200 - this.content?.length + ' km'
       } else {
-        return 50 - this.content?.length + '% remaining'
+        return 50 - this.content?.length + '%'
       }
     }
   }

@@ -1712,7 +1712,7 @@
     "VEHICLE_MONITORING": {
       "DASHBOARD": {
         "VEHICLE_MONITORING": "Monitoreo de vehículos",
-        "BREADCRUMB": "Gestión de vehículos > Monitoreo de vehículos",
+        "BREADCRUMB": "Gestión de rutas > Monitoreo de vehículos",
         "ENABLE_TRACKING": "Habilitar seguimiento",
         "DISABLE_TRACKING": "Deshabilitar seguimiento",
         "STATUS": "Estado",
@@ -1855,7 +1855,7 @@
       },
       "EDIT": {
         "VEHICLE_MANAGEMENT": "Gestión de vehículos",
-        "BREADCRUMB": "Gestión de vehículos > Monitoreo de vehículos > Editar vehículo",
+        "BREADCRUMB": "Gestión de rutas > Monitoreo de vehículos > Editar vehículo",
         "FRIENDLY_NAME": "Nombre amigable:",
         "REGISTRATION_NO": "Número de registro",
         "EDIT_VEHICLE": "Editar vehículo",
@@ -1877,7 +1877,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Monitoreo de vehículos",
-        "BREADCRUMB": "Gestión de vehículos > Monitoreo de vehículos > Estado > Lista de componentes",
+        "BREADCRUMB": "Gestión de rutas > Monitoreo de vehículos > Estado > Lista de componentes",
         "COMPONENTS_LIST": "Lista de componentes",
         "CONFIRM_DOWNLOAD": "Confirmar descarga",
         "SORT_BY": "Ordenar por",

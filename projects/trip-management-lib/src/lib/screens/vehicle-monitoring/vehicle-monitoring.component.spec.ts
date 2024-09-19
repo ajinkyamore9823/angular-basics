@@ -864,14 +864,14 @@ describe('VehicleMonitoringComponent', () => {
     component.selectedVehicle = true;
     component.content = [1, 2, 3]; 
     const result = component.getBatteryFuelVal('1F9VZ23S9A5903540');
-    expect(result).toBe('197 km remaining'); 
+    expect(result).toBe('197 km'); 
   });
 
   it('should return correct value when vin is not in the high array', () => {
     component.selectedVehicle = true;
     component.content = [1, 2]; 
     const result = component.getBatteryFuelVal('ZDMGAHRWXKB002214'); 
-    expect(result).toBe('48% remaining'); 
+    expect(result).toBe('48%'); 
   });
 
   it('should return the same array when the number of chunks is 1', () => {

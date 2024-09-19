@@ -1594,7 +1594,7 @@
     "VEHICLE_MONITORING": {
       "DASHBOARD": {
         "VEHICLE_MONITORING": "Vehicle Monitoring",
-        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring",
+        "BREADCRUMB": "Route Management > Vehicle Monitoring",
         "ENABLE_TRACKING": "Enable Tracking",
         "DISABLE_TRACKING": "Disable Tracking",
         "STATUS": "Status",
@@ -1762,7 +1762,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Vehicle Monitoring",
-        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring > Status > Components List",
+        "BREADCRUMB": "Route Management > Vehicle Monitoring > Status > Components List",
         "COMPONENTS_LIST": "Components List",
         "CONFIRM_DOWNLOAD": "Confirm Download",
         "SORT_BY": "Sort by",
