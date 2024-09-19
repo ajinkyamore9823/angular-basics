@@ -82,6 +82,7 @@ export class ErrorHandlingService {
       hasError: false,
       getErrorMsg: ''
     };
+    const mobilePhonePattern = '/^(\\+\\d{1,3}[\\s]?)?\\d{10}$/'
 
     if (!formControl || (!formControl.touched && needTouched)) {
       return returnValue;
@@ -159,6 +160,8 @@ export class ErrorHandlingService {
         returnValue.getErrorMsg = this.translateService.instant('COMMON.INSTRUCTIONS_PROVIDED');
       } else if (pattern.requiredPattern === alphaNumericHyphenDot) {
         returnValue.getErrorMsg = this.translateService.instant('COMMON.ALPHANUMERIC_DASH_DOT_VALIDATION');
+      } else if (pattern.requiredPattern === mobilePhonePattern) {
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.VALID_MOBILE_NUMBER_VALIDATION');
       }
     } else {
       returnValue.getErrorMsg = '';

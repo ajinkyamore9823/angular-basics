@@ -164,7 +164,7 @@
       "EMAIL_ID": "Email ID",
       "ENTER_EMAIL_ID": "Enter Email ID",
       "PHONE": "Phone",
-      "ENTER_PHONE": "Enter Phone",
+      "ENTER_PHONE": "+1 1231212312",
       "ADDRESS": "Address",
       "ENTER_ADDRESS": "Enter Address",
       "UNITS": "Units",
@@ -3096,7 +3096,8 @@
     "UUIT":"UUIT",
     "CLOSE-1": "Close",
     "CONFIRM_MSG": "Do you want to continue? Click “Yes” to proceed.",
-    "SETTINGS": "Settings"
+    "SETTINGS": "Settings",
+    "VALID_MOBILE_NUMBER_VALIDATION":"Please enter valid mobile number"
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",

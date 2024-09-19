@@ -57,7 +57,9 @@ export class AccountSettingsComponent implements OnInit {
       this.ngxSpinnerService.hide();
 
     }, (error) => {
-      this.intercomService.showToaster('COMMON.ERROR_TITLE', error.error.title, TOASTER_TYPES.ERROR);
+      if(error.error.title){
+        this.intercomService.showToaster('COMMON.ERROR_TITLE', error.error.title, TOASTER_TYPES.ERROR);
+      }
       this.ngxSpinnerService.hide();
 
     });

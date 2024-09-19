@@ -4,8 +4,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { emailValidator, ErrorHandlingService, IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
 import { Location } from '@angular/common';
-import { UnitPreferencesResourceService, UserResourceService } from 'api-lib';
+import { AccountResourceService, UnitPreferencesResourceService, UserResourceService } from 'api-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-unit-screen',
@@ -57,7 +58,9 @@ export class UnitScreenComponent implements OnInit {
     private unitPreferencesResourceService: UnitPreferencesResourceService,
     public errorHandlingService: ErrorHandlingService,
     private ngxSpinnerService: NgxSpinnerService,
-    private userResourceService: UserResourceService
+    private userResourceService: UserResourceService,
+    private accountResourceService: AccountResourceService,
+    private translateService:TranslateService
 
   ) {
     this.createForm();
@@ -83,26 +86,27 @@ export class UnitScreenComponent implements OnInit {
     });
 
     this.userProfileForm = this.formBuilder.group({
-      emailId: [{value :'', disabled:true},[Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]],
-      phone: ['',[Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]],
+      emailId: [{ value: '', disabled: true }, [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]],
+      phone: ['', [Validators.pattern(/^(\+\d{1,3}[\s]?)?\d{10}$/), Validators.required]],
       address: ['']
     });
   }
 
   getUserDetails() {
     let userData = this.intercomService.getPersist('userData');
-    this.userResourceService.getUserDetailsByIdUsingGET(userData.id).subscribe((res:any) => {
+    this.userResourceService.getUserDetailsByIdUsingGET(userData.id).subscribe((res: any) => {
       this.userProfileRes = res;
+      this.userProfileRes.preferredLang = res.preferredLang || 'en';
       let userProfileObj = {
-        emailId:res.email,
-        phone:res.phoneNo,
-        address:res.address
+        emailId: this.userProfileRes.email,
+        phone: this.userProfileRes.phoneNo,
+        address: this.userProfileRes.address
       };
-      
+
       this.userProfileForm.setValue(userProfileObj);
-      let userLanguagePref = this.languages.find(ele => ele.code === res.preferredLang);
+      let userLanguagePref = this.languages.find(ele => ele.code === this.userProfileRes.preferredLang);
       let obj = {
-        language : userLanguagePref
+        language: userLanguagePref
       };
       this.languageForm.setValue(obj);
     });
@@ -159,28 +163,28 @@ export class UnitScreenComponent implements OnInit {
   checkValuesWithOriginals() {
 
     let originalDataObj = {
-      distance:this.originalUserUnitPref['distance'],
-      volume:this.originalUserUnitPref['volume'],
-      temperature:this.originalUserUnitPref['temperature'],
-      emailId:this.userProfileRes?.email,
-      phone:this.userProfileRes?.phoneNo,
-      address:this.userProfileRes?.address,
-      language:this.userProfileRes?.preferredLang,
+      distance: this.originalUserUnitPref['distance'],
+      volume: this.originalUserUnitPref['volume'],
+      temperature: this.originalUserUnitPref['temperature'],
+      emailId: this.userProfileRes?.email,
+      phone: this.userProfileRes?.phoneNo,
+      address: this.userProfileRes?.address,
+      language: this.userProfileRes?.preferredLang,
     }
 
     let currentFormValues = {
-      distance:this.unitForm.controls['distance']?.value,
-      volume:this.unitForm.controls['volume']?.value,
-      temperature:this.unitForm.controls['temperature']?.value,
-      emailId:this.userProfileForm.controls['emailId']?.value,
-      phone:this.userProfileForm.controls['phone']?.value,
-      address:this.userProfileForm.controls['address']?.value,
-      language:this.languageForm.controls['language']?.value?.code,
+      distance: this.unitForm.controls['distance']?.value,
+      volume: this.unitForm.controls['volume']?.value,
+      temperature: this.unitForm.controls['temperature']?.value,
+      emailId: this.userProfileForm.controls['emailId']?.value,
+      phone: this.userProfileForm.controls['phone']?.value,
+      address: this.userProfileForm.controls['address']?.value,
+      language: this.languageForm.controls['language']?.value?.code,
     }
 
-    if(JSON.stringify(originalDataObj) === JSON.stringify(currentFormValues) ){
+    if (JSON.stringify(originalDataObj) === JSON.stringify(currentFormValues)) {
       return true;
-    }else{
+    } else {
       return false;
     }
   }
@@ -224,8 +228,8 @@ export class UnitScreenComponent implements OnInit {
 
     restoreConfirmPopup.afterClosed().subscribe((d) => {
       if (d.data === "success") {
-          this.unitForm.setValue(this.systemDefaults);
-          this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+        this.unitForm.setValue(this.systemDefaults);
+        this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
       }
     });
   }
@@ -243,8 +247,10 @@ export class UnitScreenComponent implements OnInit {
   //submit btn click.
   submitClick() {
 
-    if (this.unitForm.invalid) {
+    if (this.unitForm.invalid || this.userProfileForm.invalid || this.languageForm.invalid) {
       this.unitForm.markAllAsTouched();
+      this.userProfileForm.markAllAsTouched();
+      this.languageForm.markAllAsTouched();
       this.intercomService.showToaster('COMMON.FILL_MISSING_DETAILS', '', TOASTER_TYPES.ERROR);
       return;
     }
@@ -278,16 +284,45 @@ export class UnitScreenComponent implements OnInit {
       userPref.push(obj);
     });
     let requestObj: any = {
-      userId: userId,
-      userPrefs: userPref
+      address: this.userProfileForm.controls['address'].value,
+      email: this.userProfileForm.controls['emailId'].value,
+      phoneNo: this.userProfileForm.controls['phone'].value,
+      preferredLang: this.languageForm.controls['language'].value.code,
+      unitConversion: {
+        userId: userId,
+        userPrefs: userPref,
+      },
+      userId: userId
     }
-    this.unitPreferencesResourceService.saveUserUnitPreferencesUsingPOST(requestObj).subscribe(res => {
-      this.originalUserUnitPref = this.unitForm.value;
-      this.getUserAndDropdownData();
-      this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
-    }, (error) => {
-      this.intercomService.showToaster('COMMON.ERROR_TITLE', error.error.title, TOASTER_TYPES.ERROR);
+
+    this.accountResourceService.updateAccountSettingsUsingPOST(requestObj).subscribe(res => {
+
+      const successPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE',
+          description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED',
+          type: TOASTER_TYPES.SUCCESS
+        }
+      });
+
+      successPopup.afterClosed().subscribe((d) => {
+        if (this.userProfileRes?.preferredLang === this.languageForm.controls['language']?.value?.code) {
+          this.router.navigate(['/screens/role-mgmt/account-settings'])
+        } else {
+          this.router.navigate(['/screens/role-mgmt/account-settings']).then(() => {
+            this.intercomService.setPersist('selectedUserLanguage', this.languageForm.controls['language']?.value);
+            this.translateService.use(this.languageForm.controls['language']?.value?.code);        
+            window.location.reload();
+          });
+        }
+      });
+
+
+
+
+
     });
+
   }
 
   //on cancel click.
@@ -307,7 +342,7 @@ export class UnitScreenComponent implements OnInit {
 
       confirmationPopupForCancel.afterClosed().subscribe((d) => {
         if (d.data === "success") {
-          this.manageRedirection();
+          this.router.navigate(['/screens/role-mgmt/account-settings'])
         }
       });
     }
