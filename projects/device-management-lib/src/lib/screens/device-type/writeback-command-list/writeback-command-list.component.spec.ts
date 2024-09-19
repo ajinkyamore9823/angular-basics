@@ -685,6 +685,17 @@ it("should show error toaster and return false if file type is invalid", () => {
 
 
 
+it('should assign selectedDevice to device when deviceTypeId exists', () => {
+  const IntercomService: any = component['intercom']
+    spyOn(IntercomService, 'getPersist');
+  const mockSelectedDevice = { deviceTypeId: '123', deviceName: 'Test Device' };
+  
+  IntercomService.getPersist.and.returnValue(mockSelectedDevice);  // Mock selectedDevice with deviceTypeId
+
+  component.ngOnInit();  // Trigger ngOnInit
+
+  expect(component.device).toEqual(mockSelectedDevice);  // Assert that this.device is assigned to this.selectedDevice
+});
 
 
 });
