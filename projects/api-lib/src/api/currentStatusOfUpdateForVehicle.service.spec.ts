@@ -17,7 +17,7 @@ describe("CurrentStatusOfUpdateForVehicleService", () => {
       request:(url,param1,object)=>({})
     });
     const cryptoServiceServiceStub = ()=>({
-      decryptData:(param1)=>({dashboardMapServiceBasePath:'basePath'})
+      decryptData:(param1)=>({otaServiceBasePath:'basePath'})
     })
 
     TestBed.configureTestingModule({
@@ -47,6 +47,13 @@ describe("CurrentStatusOfUpdateForVehicleService", () => {
     service.getUpdateStatus('vehicleAttribute','vehicleAttributeType');
     expect(() => service.getUpdateStatus(null,'vehicleAttributeType')).toThrowError('Required parameter vehicleAttribute was null or undefined when calling getUpdateStatus.');
     expect(() => service.getUpdateStatus('vehicleAttribute',null)).toThrowError('Required parameter vehicleAttributeType was null or undefined when calling getUpdateStatus.');
+  });
+
+  it('should handle getUpdateStatusByPkgId method call',()=>{
+    service.getUpdateStatusByPkgId('vehicleAttribute',1,'vehicleAttributeType');
+    expect(() => service.getUpdateStatusByPkgId(null,1,'vehicleAttributeType')).toThrowError('Required parameter vehicleAttribute was null or undefined when calling getUpdateStatusByPkgId.');
+    expect(() => service.getUpdateStatusByPkgId('vehicleAttribute',null,'vehicleAttributeType')).toThrowError('Required parameter packageId was null or undefined when calling getUpdateStatusByPkgId.');
+    expect(() => service.getUpdateStatusByPkgId('vehicleAttribute',1,null)).toThrowError('Required parameter vehicleAttributeType was null or undefined when calling getUpdateStatusByPkgId.');
   });
 
 });
