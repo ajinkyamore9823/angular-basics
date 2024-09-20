@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
-import { IntercomService, PaginationComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
+import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import * as Atlas from 'azure-maps-control';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, TrackDeviceControllerService, BlobFileResourceService, DeviceUpdateResourceService, FleetResourceService } from 'api-lib';
@@ -1356,44 +1356,73 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   openConfirmPopup() {
-    this.startDialogRef = this.dialog.open(ConfirmationPopupComponent, {
+    // this.startDialogRef = this.dialog.open(ConfirmationPopupComponent, {
+    //   data: {
+    //     title: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING',
+    //     message: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_MESSAGE',
+    //     subText: '',
+    //     popupType: 'start'
+    //   }
+    // });
+    // this.startDialogRef.afterClosed().subscribe((res) => {
+    //   if (res.popupType === 'start' && res.action === 'ok') {
+    //     this.showSuccessStart();
+    //   } else if (res.popupType === 'stop' && res.action === 'ok') {
+    //     this.showSuccessStop();
+    //     this.startDialogRef.close();
+    //     this.popupTempRef.nativeElement.style.visibility = 'hidden';
+    //   }
+    // })
+
+
+    const dialogRef = this.dialog.open(PopupComponent, {
       data: {
         title: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING',
-        message: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_MESSAGE',
-        subText: '',
-        popupType: 'start'
+        description: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_MESSAGE',
+        confirmButtonText: 'COMMON.YES',
+        type: TOASTER_TYPES.CONFIRMATION
       }
     });
-    this.startDialogRef.afterClosed().subscribe((res) => {
-      if (res.popupType === 'start' && res.action === 'ok') {
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result?.data === "success") {
         this.showSuccessStart();
-      } else if (res.popupType === 'stop' && res.action === 'ok') {
-        this.showSuccessStop();
-        this.startDialogRef.close();
-        this.popupTempRef.nativeElement.style.visibility = 'hidden';
       }
-    })
+    });
 
   }
   openStopConfirmPopup() {
-    this.stopPopup = this.dialog.open(ConfirmationPopupComponent, {
+    // this.stopPopup = this.dialog.open(ConfirmationPopupComponent, {
+    //   data: {
+    //     title: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DISABLE_TRACKING',
+    //     message: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DISABLE_MESSAGE',
+    //     popupType: 'stop'
+    //   }
+    // });
+    // this.stopPopup.afterClosed().subscribe((res) => {
+    //   if (res.popupType === 'start' && res.action === 'ok') {
+    //     this.showSuccessStart();
+    //   } else if (res.popupType === 'stop' && res.action === 'ok') {
+    //     this.showSuccessStop();
+    //     this.stopPopup.close();
+    //     this.startDialogRef.close();
+    //     this.popupTempRef.nativeElement.style.visibility = 'hidden';
+    //     this.popupRef.close();
+    //   }
+    // })
+
+    const dialogRef = this.dialog.open(PopupComponent, {
       data: {
         title: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DISABLE_TRACKING',
-        message: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DISABLE_MESSAGE',
-        popupType: 'stop'
+        description: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DISABLE_MESSAGE',
+        confirmButtonText: 'COMMON.YES',
+        type: TOASTER_TYPES.CONFIRMATION
       }
     });
-    this.stopPopup.afterClosed().subscribe((res) => {
-      if (res.popupType === 'start' && res.action === 'ok') {
-        this.showSuccessStart();
-      } else if (res.popupType === 'stop' && res.action === 'ok') {
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result?.data === "success") {
         this.showSuccessStop();
-        this.stopPopup.close();
-        this.startDialogRef.close();
-        this.popupTempRef.nativeElement.style.visibility = 'hidden';
-        this.popupRef.close();
       }
-    })
+    });
   }
   showSuccessStart() {
     let data = {
@@ -1405,19 +1434,15 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     let vehicleId = this.selectedVehicle.vehicleId; //1002
     this.trackVehicleControllerService.initiateTrackingSessionUsingPOST1(data, vehicleId).subscribe(response => {
       this.getTripSessions();
-      this.dialog.open(SuccessPopupComponent, {
-        data: {
-          message: `Trip_${response.trackingSessionId} Tracking started successfully`
-        }
-      });
+      const trackingSessionId = response.trackingSessionId;
+      const title = this.translateService.instant('COMMON.SUCCESS');
+      const desc = this.translateService.instant('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.TRACKING_STARTED_SUCCESSFULLY',{id:trackingSessionId} );
+      this.intercom.showToaster(title, desc,TOASTER_TYPES.SUCCESS);
     }, (e) => {
-      if (e.error.title === 'VEHICLE_ACTIVE_TRACK_SESSION_ALREADY_EXIST') {
-        this.dialog.open(SuccessPopupComponent, {
-          data: {
-            isError: true,
-            message: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.VEHICLE_ACTIVE'
-          }
-        });
+      if (e.error.title === 'Vehicle active track session already exist') {
+        const title = this.translateService.instant('COMMON.ERROR_TITLE');
+        const desc = this.translateService.instant('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.VEHICLE_ACTIVE');
+        this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
       }
     });
   }
@@ -1510,11 +1535,10 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     let vehicleId = this.selectedVehicle.vehicleId;//1002;
     this.trackVehicleControllerService.stopTrackingSessionForVehicleUsingPUT(vehicleId, customerId, trackingSessionId).subscribe(response => {
       this.selectedTripDetails.sessionStatus = 'TERMINATED';
-      this.dialog.open(SuccessPopupComponent, {
-        data: {
-          message: 'Tracking stopped successfully for Trip_' + response[0]?.trackingSessionId
-        }
-      });
+      const trackingSessionId = response[0]?.trackingSessionId;
+      const title = this.translateService.instant('COMMON.SUCCESS');
+      const desc = this.translateService.instant('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.TRACKING_STOPPED',{id:trackingSessionId});
+      this.intercom.showToaster(title, desc,TOASTER_TYPES.SUCCESS);
       this.getTripSessions();
     });
   }
