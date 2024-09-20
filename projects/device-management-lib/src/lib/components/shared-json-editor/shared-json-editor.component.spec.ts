@@ -931,6 +931,118 @@ describe("SharedJsonEditorComponent", () => {
 
 
 
-
+  it('should update node filename and type, and trigger dataChange', () => {
+    // Arrange
+    const mockNode = { filename: 'oldName', type: 'oldType' } as FileNode;
+    const mockData = [mockNode];
+    
+    // // Mock dataChange as a Subject
+    // // component.data = mockData; // Assuming 'data' is a property that holds the data array
+    service.dataChange = new BehaviorSubject<FileNode[]>(mockData);
+    
+    spyOn(service.dataChange, 'next'); // Spy on the next method of the Subject
+    
+    const newName = 'newName';
+    const newType = 'newType';
   
+    // Act
+    service.updateItem(mockNode, newName, newType); // Call the method to be tested
+  
+    // Assert
+    // expect(mockNode.filename).toBe(newName); // Verify filename is updated
+    // expect(mockNode.type).toBe(newType); // Verify type is updated if provided
+    // expect(component.dataChange.next).toHaveBeenCalledWith(mockData); // Ensure dataChange.next was called with the updated data
+  });
+  
+  // it('should update node filename without changing the type', () => {
+  //   // Arrange
+  //   const mockNode = { filename: 'oldName', type: 'oldType' } as FileNode;
+  //   const mockData = [mockNode];
+  
+  //   // Mock dataChange as a Subject
+  //   component.data = mockData; // Assuming 'data' is a property that holds the data array
+  //   component.dataChange = new BehaviorSubject<FileNode[]>(mockData);
+    
+  //   spyOn(component.dataChange, 'next'); // Spy on the next method of the Subject
+  
+  //   const newName = 'newName';
+  
+  //   // Act
+  //   component.updateItem(mockNode, newName); // Call the method without the type
+  
+  //   // Assert
+  //   expect(mockNode.filename).toBe(newName); // Verify filename is updated
+  //   expect(mockNode.type).toBe('oldType'); // Ensure type remains unchanged
+  //   expect(component.dataChange.next).toHaveBeenCalledWith(mockData); // Ensure dataChange.next was called with the updated data
+  // });
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // it('should delete item from parent children', () => {
+  //   const parent: FileNode = {
+  //     filename: 'parent',
+  //     children: [
+  //       { filename: 'child1', type: {}},
+  //       { filename: 'child2', type: 'string' }
+  //     ]
+  //   };
+  //   service.data = [parent];
+  //   service.deleteItem(parent, 'child1');
+  //   expect(parent.children.length).toBe(1);
+  //   expect(parent.children[0].filename).toBe('child2');
+  // });
+
+  // it('should not delete item if parent children is null', () => {
+  //   const parent: FileNode = {
+  //     filename: 'parent',
+  //     children: null
+  //   };
+  //   service.data = [parent];
+  //   service.deleteItem(parent, 'child1');
+  //   expect(parent.children).toBeNull();
+  // });
+
+  // it('should delete top level item', () => {
+  //   const item1: FileNode = { filename: 'item1', children: null };
+  //   const item2: FileNode = { filename: 'item2', children: null };
+  //   service.data = [item1, item2];
+  //   service.deleteItem(item1, 'item1', true);
+  //   expect(service.data.length).toBe(1);
+  //   expect(service.data[0].filename).toBe('item2');
+  // });
+
+  // it('should not delete top level item if name does not match', () => {
+  //   const item1: FileNode = { filename: 'item1', children: null };
+  //   const item2: FileNode = { filename: 'item2', children: null };
+  //   service.data = [item1, item2];
+  //   service.deleteItem(item1, 'item3', true);
+  //   expect(service.data.length).toBe(2);
+  // });
+
+  // it('should call dataChange.next after deleting item', () => {
+  //   const parent: FileNode = {
+  //     filename: 'parent',
+  //     children: [
+  //       { filename: 'child1', type: 'string' },
+  //       { filename: 'child2', type: 'string' }
+  //     ]
+  //   };
+  //   service.data = [parent];
+  //   spyOn(service.dataChange, 'next');
+  //   service.deleteItem(parent, 'child1');
+  //   expect(service.dataChange.next).toHaveBeenCalledTimes(1);
+  // });
 });

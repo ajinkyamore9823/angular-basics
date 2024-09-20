@@ -20,6 +20,8 @@ export interface TblTrackingSessionDTO {
     deviceId?: number;
     deviceOwnerId?: number;
     deviceTypeId?: number;
+    dispalyUnitVolume?: string;
+    displayUnitDistance?: string;
     distance?: number;
     driverId?: number;
     driverName?: string;
@@ -35,8 +37,12 @@ export interface TblTrackingSessionDTO {
     sessionStatus?: TblTrackingSessionDTO.SessionStatusEnum;
     sessionType?: TblTrackingSessionDTO.SessionTypeEnum;
     sessionTypeCreatorId?: number;
+    systemDefaultUnitDistance?: string;
+    systemDefaultUnitVolume?: string;
     trackingSessionId?: number;
     tripScore?: number;
+    userPrefUnitDistance?: string;
+    userPrefUnitVolume?: string;
     vehicleId?: number;
     vin?: string;
 }
