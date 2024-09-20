@@ -202,8 +202,7 @@
                   <div class="chart-item-count">
                     {{currentDistance | number : '1.2-2'}}</div>
                   <div class="chart-item-text">
-
-                    {{'FLEET_MANAGEMENT.DASHBOARD.TOTAL_MILES' | translate}}
+                    {{(distanceUserPref === 'miles' ? 'FLEET_MANAGEMENT.DASHBOARD.TOTAL_MILES' : 'FLEET_MANAGEMENT.DASHBOARD.TOTAL_KILOMETERS') | translate}}
                   </div>
                 </div>
               </div>
@@ -241,7 +240,7 @@
                 [xAxisLabel]="(xAxisLabel | translate)" [yAxisLabel]="(yAxisLabel | translate)">
                 <ng-template #tooltipTemplate let-model="model">
                   <div class="pd-10" *ngIf="model.name === 'Distance'">
-                    <h3>{{model?.name}} - {{model?.value | number : '1.2-2'}}  {{'FLEET_MANAGEMENT.DASHBOARD.MILES' | translate}}</h3>
+                    <h3>{{model?.name}} - {{model?.value | number : '1.2-2'}}  {{(distanceUserPref === 'miles' ? 'FLEET_MANAGEMENT.DASHBOARD.MILES' : 'FLEET_MANAGEMENT.DASHBOARD.KILOMETERS') | translate}}</h3>
                   </div>
                   <div class="pd-10" *ngIf="model.name === 'Trip Count'">
                     <h3>{{model?.name}} - {{model?.value}}</h3>

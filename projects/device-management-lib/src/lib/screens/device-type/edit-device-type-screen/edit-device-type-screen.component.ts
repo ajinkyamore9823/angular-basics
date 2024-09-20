@@ -42,13 +42,13 @@ export class EditDeviceTypeScreenComponent implements OnInit {
   acronym: any;
 
   constructor(
-    private intercom: IntercomService,
+    public intercom: IntercomService,
     private deviceManagementService: DeviceManagementLibService,
     public errorHandlingService: ErrorHandlingService,
     private router: Router,
-    private deviceTypeController: DeviceTypeControllerService,
+    public deviceTypeController: DeviceTypeControllerService,
     private translateService: TranslateService,
-    private dialog: MatDialog,
+    public dialog: MatDialog,
 
   ) { }
 

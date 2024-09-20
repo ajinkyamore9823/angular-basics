@@ -382,15 +382,15 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   selectedArrayPosition: any;
 
   constructor(
-    private intercom: IntercomService,
+    public intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
     private router: Router,
     private deviceTypeController: DeviceTypeControllerService,
-    private deviceController: DeviceControllerService,
-    private deviceGroupController: DeviceGroupControllerService,
+    public deviceController: DeviceControllerService,
+    public deviceGroupController: DeviceGroupControllerService,
     private deviceTypeControllerService: DeviceTypeControllerService,
-    private dialog: MatDialog,
-    private translateService : TranslateService
+    public dialog: MatDialog,
+    public translateService : TranslateService
   ) {
     this.cols = ['operationalStatus', 'activeFaults'];
   }
@@ -656,7 +656,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
         console.log("popup closed")
 
         if (!this.validate()) {
-          console.log(this.newDeviceForm.hasError);
+          // console.log(this.newDeviceForm.hasError);
           let errorField1 = updated_device_group_name
           let errorField2 = updated_device_group_description
           let errText = ""

@@ -17,7 +17,9 @@
                 {{'DATA_SCIENCE.EV_RANGE_PREDECTION.REMAINING_RANGE'|translate}}
             </div>
             <div class="inner-text-val">
-                {{dataResponse?.est_range != null ? dataResponse.est_range.toFixed(2) : '-'}} Kms
+                {{dataResponse?.est_range != null ? dataResponse.est_range.toFixed(2) : '-'}} {{ userPreDistance === 'miles' 
+                ? ('DATA_SCIENCE.EV_RANGE_PREDECTION.MILES' | translate) 
+                : ('DATA_SCIENCE.EV_RANGE_PREDECTION.KM' | translate) }} 
             </div>
         </div>
         <div class="inner-container">
@@ -25,7 +27,9 @@
                 {{'DATA_SCIENCE.EV_RANGE_PREDECTION.DISTANCE_TRAVELLED'|translate}}
             </div>
             <div class="inner-text-val">
-                {{dataResponse?.total_od != null ? dataResponse.total_od.toFixed(2) : '-'}} Kms
+                {{dataResponse?.total_od != null ? dataResponse.total_od.toFixed(2) : '-'}} {{ userPreDistance === 'miles' 
+                ? ('DATA_SCIENCE.EV_RANGE_PREDECTION.MILES' | translate) 
+                : ('DATA_SCIENCE.EV_RANGE_PREDECTION.KM' | translate) }} 
             </div>
         </div>
 
