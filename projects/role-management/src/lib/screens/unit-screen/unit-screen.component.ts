@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, HostListener, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
@@ -7,6 +7,7 @@ import { Location } from '@angular/common';
 import { AccountResourceService, UnitPreferencesResourceService, UserResourceService } from 'api-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { TranslateService } from '@ngx-translate/core';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'lib-unit-screen',
@@ -297,6 +298,13 @@ export class UnitScreenComponent implements OnInit {
 
     this.accountResourceService.updateAccountSettingsUsingPOST(requestObj).subscribe(res => {
 
+      let isLanguageChange = false;
+      if(this.userProfileRes?.preferredLang !== this.languageForm.controls['language']?.value?.code){
+        isLanguageChange = true;
+      }
+      this.getUserDetails();
+      this.getUserAndDropdownData();
+  
       const successPopup = this.dialog.open(PopupComponent, {
         data: {
           title: 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE',
@@ -306,7 +314,7 @@ export class UnitScreenComponent implements OnInit {
       });
 
       successPopup.afterClosed().subscribe((d) => {
-        if (this.userProfileRes?.preferredLang === this.languageForm.controls['language']?.value?.code) {
+        if (!isLanguageChange) {
           this.router.navigate(['/screens/role-mgmt/account-settings'])
         } else {
           this.router.navigate(['/screens/role-mgmt/account-settings']).then(() => {
@@ -316,12 +324,11 @@ export class UnitScreenComponent implements OnInit {
           });
         }
       });
-
-
-
-
-
-    });
+    },(error) => {
+      if(error.error.title){
+        this.intercomService.showToaster('COMMON.ERROR_TITLE', error.error.title, TOASTER_TYPES.ERROR);
+      }
+  });
 
   }
 

@@ -3097,7 +3097,11 @@
     "CLOSE-1": "Close",
     "CONFIRM_MSG": "Do you want to continue? Click “Yes” to proceed.",
     "SETTINGS": "Settings",
-    "VALID_MOBILE_NUMBER_VALIDATION":"Please enter valid mobile number"
+    "VALID_MOBILE_NUMBER_VALIDATION":"Please enter valid mobile number",
+    "PAGE_LEAVE_TITLE":"Changes Not Saved",
+    "PAGE_LEAVE_DESCRIPTION":"You have unsaved changes. Please submit your changes or cancel session before proceeding somewhere else.",
+    "PAGE_LEAVE_CONFIRMATION":"Are you sure you want to proceed?"
+
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",
