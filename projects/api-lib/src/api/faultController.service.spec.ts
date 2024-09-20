@@ -36,4 +36,25 @@ describe("FaultControllerService", () => {
       expect(service).toBeTruthy();
     });
   });
+
+  it('should handle canConsumeForm method call', () => {
+    service['canConsumeForm'](['multipart/form-data']);
+    service['canConsumeForm']([]);
+  });
+
+  it('should handle getAllDevicesByResonCodeUsingGET method call',()=>{
+    service.getAllDevicesByResonCodeUsingGET('1',1,2,['abc']);
+    expect(() => service.getAllDevicesByResonCodeUsingGET(null)).toThrowError('Required parameter faultCode was null or undefined when calling getAllDevicesByResonCodeUsingGET.');
+  });
+
+  it('should handle getAllDevicesForActiveFaultUsingGET method call',()=>{
+    service.getAllDevicesForActiveFaultUsingGET('1');
+    expect(() => service.getAllDevicesForActiveFaultUsingGET(null)).toThrowError('Required parameter faultCode was null or undefined when calling getAllDevicesForActiveFaultUsingGET.');
+  });
+
+  it('should handle getAllFaultsUsingGET method call',()=>{
+    service.getAllFaultsUsingGET(1);
+    expect(() => service.getAllFaultsUsingGET(null)).toThrowError('Required parameter deviceId was null or undefined when calling getAllFaultsUsingGET.');
+  });
+
 });

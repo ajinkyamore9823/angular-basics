@@ -31,4 +31,35 @@ describe("GeofenceUserMappingControllerService", () => {
       expect(service).toBeTruthy();
     });
   });
+
+  it('should handle canConsumeForm method call', () => {
+    service['canConsumeForm'](['multipart/form-data']);
+    service['canConsumeForm']([]);
+  });
+
+  it('should handle createGeofenceUserMappingUsingPOST method call',()=>{
+    service.createGeofenceUserMappingUsingPOST({});
+    expect(() => service.createGeofenceUserMappingUsingPOST(null)).toThrowError('Required parameter geofenceUserMappingReqDTO was null or undefined when calling createGeofenceUserMappingUsingPOST.');
+  });
+
+  it('should handle deleteAllGeofenceUsersMappingUsingDELETE method call',()=>{
+    service.deleteAllGeofenceUsersMappingUsingDELETE(1);
+    expect(() => service.deleteAllGeofenceUsersMappingUsingDELETE(null)).toThrowError('Required parameter geofenceId was null or undefined when calling deleteAllGeofenceUsersMappingUsingDELETE.');
+  });
+
+  it('should handle deleteGeofenceUserMappingByUserIdUsingDELETE method call',()=>{
+    service.deleteGeofenceUserMappingByUserIdUsingDELETE(1,1);
+    expect(() => service.deleteGeofenceUserMappingByUserIdUsingDELETE(null,1)).toThrowError('Required parameter geofenceId was null or undefined when calling deleteGeofenceUserMappingByUserIdUsingDELETE.');
+    expect(() => service.deleteGeofenceUserMappingByUserIdUsingDELETE(1,null)).toThrowError('Required parameter userId was null or undefined when calling deleteGeofenceUserMappingByUserIdUsingDELETE.');
+  });
+
+  it('should handle getAllGeofenceUserMappingUsingGET method call',()=>{
+    service.getAllGeofenceUserMappingUsingGET(1,2,['abc']);
+  });
+
+  it('should handle getListGeofenceUsersMappingByGeofenceIdUsingGET method call',()=>{
+    service.getListGeofenceUsersMappingByGeofenceIdUsingGET(1);
+    expect(() => service.getListGeofenceUsersMappingByGeofenceIdUsingGET(null)).toThrowError('Required parameter geofenceId was null or undefined when calling getListGeofenceUsersMappingByGeofenceIdUsingGET.');
+  });
+
 });

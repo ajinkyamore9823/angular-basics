@@ -32,4 +32,19 @@ describe("GeofenceReportGeneratorControllerService", () => {
       expect(service).toBeTruthy();
     });
   });
+
+  it('should handle canConsumeForm method call', () => {
+    service['canConsumeForm'](['multipart/form-data']);
+    service['canConsumeForm']([]);
+  });
+
+  it('should handle downloadPdfReportUsingGET method call',()=>{
+    service.downloadPdfReportUsingGET(1);
+    expect(() => service.downloadPdfReportUsingGET(null)).toThrowError('Required parameter reportId was null or undefined when calling downloadPdfReportUsingGET.');
+  });
+
+  it('should handle exportToPDFUsingGET method call',()=>{
+    service.exportToPDFUsingGET('10-10-2022','type-A','10-10-2023');
+  });
+
 });

@@ -36,4 +36,29 @@ describe("DeviceResourcesService", () => {
       expect(service).toBeTruthy();
     });
   });
+
+  it('should handle canConsumeForm method call', () => {
+    service['canConsumeForm'](['multipart/form-data']);
+    service['canConsumeForm']([]);
+  });
+
+  it('should handle getDeviceEventsUsingPOST method call',()=>{
+    service.getDeviceEventsUsingPOST('1',1,2,['abc']);
+    expect(() => service.getDeviceEventsUsingPOST(null)).toThrowError('Required parameter serialNumber was null or undefined when calling getDeviceEventsUsingPOST.');
+  });
+
+  it('should handle getDownlaodUrlForFileUsingPOST method call',()=>{
+    service.getDownlaodUrlForFileUsingPOST({},'1','typeA');
+    expect(() => service.getDownlaodUrlForFileUsingPOST(null,'1','typeA')).toThrowError('Required parameter msgReq was null or undefined when calling getDownlaodUrlForFileUsingPOST.');
+    expect(() => service.getDownlaodUrlForFileUsingPOST({},null,'typeA')).toThrowError('Required parameter serialNumber was null or undefined when calling getDownlaodUrlForFileUsingPOST.');
+    expect(() => service.getDownlaodUrlForFileUsingPOST({},'1',null)).toThrowError('Required parameter type was null or undefined when calling getDownlaodUrlForFileUsingPOST.');
+  });
+
+  it('should handle getWithFilterCriteriaUsingPOST2 method call',()=>{
+    service.getWithFilterCriteriaUsingPOST2({},'1','typeA',1,2,['abc']);
+    expect(() => service.getWithFilterCriteriaUsingPOST2(null,'1','typeA')).toThrowError('Required parameter getDeviceWithFilterDTO was null or undefined when calling getWithFilterCriteriaUsingPOST2.');
+    expect(() => service.getWithFilterCriteriaUsingPOST2({},null,'typeA')).toThrowError('Required parameter serialNumber was null or undefined when calling getWithFilterCriteriaUsingPOST2.');
+    expect(() => service.getWithFilterCriteriaUsingPOST2({},'1',null)).toThrowError('Required parameter type was null or undefined when calling getWithFilterCriteriaUsingPOST2.');
+  });
+
 });

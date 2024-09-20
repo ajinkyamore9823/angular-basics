@@ -31,4 +31,30 @@ describe("GeofenceMasterControllerService", () => {
       expect(service).toBeTruthy();
     });
   });
+
+  it('should handle canConsumeForm method call', () => {
+    service['canConsumeForm'](['multipart/form-data']);
+    service['canConsumeForm']([]);
+  });
+
+  it('should handle createAssetTypeUsingPOST method call',()=>{
+    service.createAssetTypeUsingPOST({});
+    expect(() => service.createAssetTypeUsingPOST(null)).toThrowError('Required parameter assetTypeReqDTO was null or undefined when calling createAssetTypeUsingPOST.');
+  });
+
+  it('should handle deleteAssetTypeByAssetTypeIdUsingDELETE method call',()=>{
+    service.deleteAssetTypeByAssetTypeIdUsingDELETE(1);
+    expect(() => service.deleteAssetTypeByAssetTypeIdUsingDELETE(null)).toThrowError('Required parameter assetTypeId was null or undefined when calling deleteAssetTypeByAssetTypeIdUsingDELETE.');
+  });
+
+  it('should handle getAllAssetTypesUsingGET method call',()=>{
+    service.getAllAssetTypesUsingGET(1,2,['abc']);
+  });
+
+  it('should handle updateAssetTypeNameByAssetTypeIdUsingPUT method call',()=>{
+    service.updateAssetTypeNameByAssetTypeIdUsingPUT(1,{});
+    expect(() => service.updateAssetTypeNameByAssetTypeIdUsingPUT(null,{})).toThrowError('Required parameter assetTypeId was null or undefined when calling updateAssetTypeNameByAssetTypeIdUsingPUT.');
+    expect(() => service.updateAssetTypeNameByAssetTypeIdUsingPUT(1,null)).toThrowError('Required parameter assetTypeUpdateDTO was null or undefined when calling updateAssetTypeNameByAssetTypeIdUsingPUT.');
+  });
+
 });

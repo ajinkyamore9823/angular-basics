@@ -31,4 +31,21 @@ describe("HubConnStringControllerService", () => {
       expect(service).toBeTruthy();
     });
   });
+
+  it('should handle canConsumeForm method call', () => {
+    service['canConsumeForm'](['multipart/form-data']);
+    service['canConsumeForm']([]);
+  });
+
+  it('should handle createHubDetailsUsingPOST method call',()=>{
+    service.createHubDetailsUsingPOST({});
+    expect(() => service.createHubDetailsUsingPOST(null)).toThrowError('Required parameter hubDetailDTO was null or undefined when calling createHubDetailsUsingPOST.');
+  });
+
+  it('should handle getHubDetailsByIdUsingGET method call',()=>{
+    service.getHubDetailsByIdUsingGET(1);
+    expect(() => service.getHubDetailsByIdUsingGET(null)).toThrowError('Required parameter deviceId was null or undefined when calling getHubDetailsByIdUsingGET.');
+  });
+
+
 });

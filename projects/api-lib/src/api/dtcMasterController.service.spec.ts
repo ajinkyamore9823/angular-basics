@@ -36,4 +36,19 @@ describe("DtcMasterControllerService", () => {
       expect(service).toBeTruthy();
     });
   });
+
+  it('should handle canConsumeForm method call', () => {
+    service['canConsumeForm'](['multipart/form-data']);
+    service['canConsumeForm']([]);
+  });
+
+  it('should handle getAllResolutionDetailsUsingGET method call',()=>{
+    service.getAllResolutionDetailsUsingGET(1,2,['abc']);
+  });
+
+  it('should handle getResolutionDetailsByResonCodeUsingGET method call',()=>{
+    service.getResolutionDetailsByResonCodeUsingGET('123',1,2,['abc']);
+    expect(() => service.getResolutionDetailsByResonCodeUsingGET(null)).toThrowError('Required parameter dtcCode was null or undefined when calling getResolutionDetailsByResonCodeUsingGET.');
+  });
+
 });
