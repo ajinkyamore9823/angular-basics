@@ -127,4 +127,35 @@ describe('VehicleStateMappingResourceService', () => {
       req.flush(mockResponse);
     });
   });
+  // Test case for when stateName is null or undefined
+it('should throw an error when stateName is null or undefined', () => {
+  expect(() => {
+    service.getAllByStateUsingGET(null);
+  }).toThrowError('Required parameter stateName was null or undefined when calling getAllByStateUsingGET.');
+});
+
+// Test case for when value is null or undefined
+it('should throw an error when value is null or undefined', () => {
+  expect(() => {
+    service.mapVehicleStateUsingPOST('TestState', null, 'ABC123');
+  }).toThrowError('Required parameter value was null or undefined when calling mapVehicleStateUsingPOST.');
+});
+
+// Test case for when vehicleRegNo is null or undefined
+it('should throw an error when vehicleRegNo is null or undefined', () => {
+  expect(() => {
+    service.mapVehicleStateUsingPOST('TestState', true, null);
+  }).toThrowError('Required parameter vehicleRegNo was null or undefined when calling mapVehicleStateUsingPOST.');
+});
+describe('canConsumeForm', () => {
+  it('should return true if consumes contains "multipart/form-data"', () => {
+    const consumes = ['multipart/form-data', 'application/json'];
+    expect(service['canConsumeForm'](consumes)).toBeTruthy();
+  });
+
+  it('should return false if consumes does not contain "multipart/form-data"', () => {
+    const consumes = ['application/json'];
+    expect(service['canConsumeForm'](consumes)).toBeFalsy();
+  });
+});
 });

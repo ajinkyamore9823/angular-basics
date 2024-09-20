@@ -19,7 +19,8 @@ import { IQuickLinksData } from '../model/iQuickLinksData';
 import { CustomerDetailsDTO } from '../model/customerDetailsDTO';
 import { UserDetailsResponseDto } from '../model/userDetailsResponseDto';
 import { UserDTO } from '../model/userDTO';  
-import { AssignCustomerDTO, AssignRoleDTO, CustomerUpdateDTO, CustomerUserCountDTO, LoggedInUserDTO, PageOfIUserDetails, RoleUsersDTO, TblUser, UserDetailDTO, UserUpdateDTO } from 'api-lib';
+import { AssignCustomerDTO, AssignRoleDTO, Configuration, CustomerUpdateDTO, CustomerUserCountDTO, LoggedInUserDTO, PageOfIUserDetails, RoleUsersDTO, TblUser, UserDetailDTO, UserUpdateDTO } from 'api-lib';
+import { HttpClient } from '@angular/common/http';
 
 describe('UserResourceService', () => {
   let service: UserResourceService;
@@ -619,5 +620,302 @@ describe('UserResourceService', () => {
     const req = httpMock.expectOne(`${basePath}/api/v1/profile/customers/${customerId}/users`);
     expect(req.request.method).toBe('GET');
     req.flush(mockResponse);
+  });
+  it('should set basePath correctly when provided', () => {
+    const testBasePath = '/test-base-path';
+    const serviceWithBasePath = new UserResourceService(
+      TestBed.inject(HttpClient),
+      testBasePath,
+      new Configuration()
+    );
+    expect((serviceWithBasePath as any).basePath).toBe(testBasePath + 'profileservice');
+  });
+
+  it('should set configuration correctly when provided', () => {
+    const testConfig = new Configuration({ apiKeys: { 'api_key': 'test-key' } });
+    const serviceWithConfig = new UserResourceService(
+      TestBed.inject(HttpClient),
+      undefined,
+      testConfig
+    );
+    expect((serviceWithConfig as any).configuration).toBe(testConfig);
+  });
+
+  it('should handle null or undefined id in getAllRolesForCustomerUsingGET', () => {
+    expect(() => service.getAllRolesForCustomerUsingGET(null as any)).toThrowError('Required parameter id was null or undefined when calling getAllRolesForCustomerUsingGET.');
+    expect(() => service.getAllRolesForCustomerUsingGET(undefined as any)).toThrowError('Required parameter id was null or undefined when calling getAllRolesForCustomerUsingGET.');
+  });
+
+  it('should set query parameters correctly in getAllCustomerCountUsingGET', () => {
+    const page = 1;
+    const size = 10;
+    const sort = ['name,asc', 'id,desc'];
+
+    service.getAllCustomerCountUsingGET(page, size, sort).subscribe();
+
+    const req = httpMock.expectOne((request) => request.url.includes('/api/v1/profile/customers/user-count'));
+    expect(req.request.method).toBe('GET');
+    expect(req.request.params.get('page')).toBe(page.toString());
+    expect(req.request.params.get('size')).toBe(size.toString());
+    expect(req.request.params.getAll('sort')).toEqual(sort);
+  });
+
+  it('should handle undefined page and size in getAllCustomerCountUsingGET', () => {
+    service.getAllCustomerCountUsingGET().subscribe();
+
+    const req = httpMock.expectOne((request) => request.url.includes('/api/v1/profile/customers/user-count'));
+    expect(req.request.method).toBe('GET');
+    expect(req.request.params.has('page')).toBeFalsy();
+    expect(req.request.params.has('size')).toBeFalsy();
+  });
+  describe('getAllUsersUsingGET', () => {
+    it('should set query parameters correctly', () => {
+      const page = 1;
+      const size = 10;
+      const sort = ['name,asc', 'id,desc'];
+
+      service.getAllUsersUsingGET(page, size, sort).subscribe();
+
+      const req = httpMock.expectOne((request) => request.url.includes('/api/v1/profile/users'));
+      expect(req.request.method).toBe('GET');
+      expect(req.request.params.get('page')).toBe(page.toString());
+      expect(req.request.params.get('size')).toBe(size.toString());
+      expect(req.request.params.getAll('sort')).toEqual(sort);
+    });
+
+    it('should handle null page and size', () => {
+      service.getAllUsersUsingGET(null, null).subscribe();
+
+      const req = httpMock.expectOne((request) => request.url.includes('/api/v1/profile/users'));
+      expect(req.request.method).toBe('GET');
+      expect(req.request.params.has('page')).toBeFalsy();
+      expect(req.request.params.has('size')).toBeFalsy();
+    });
+  });
+
+  describe('getSpecificDetailsForCustomerUsingGET', () => {
+    it('should throw error for null or undefined id', () => {
+      expect(() => service.getSpecificDetailsForCustomerUsingGET(null as any)).toThrowError('Required parameter id was null or undefined when calling getSpecificDetailsForCustomerUsingGET.');
+      expect(() => service.getSpecificDetailsForCustomerUsingGET(undefined as any)).toThrowError('Required parameter id was null or undefined when calling getSpecificDetailsForCustomerUsingGET.');
+    });
+
+    it('should set default values for page and size', () => {
+      const id = 1;
+      service.getSpecificDetailsForCustomerUsingGET(id).subscribe();
+
+      const req = httpMock.expectOne((request) => request.url.includes(`/api/v1/profile/users/${id}/customers`));
+      expect(req.request.method).toBe('GET');
+      expect(req.request.params.get('page')).toBe('0');
+      expect(req.request.params.get('size')).toBe('10000');
+    });
+  });
+
+  describe('getSummaryUsingGET', () => {
+    it('should set query parameters correctly', () => {
+      const page = 1;
+      const size = 10;
+      const sort = ['name,asc', 'id,desc'];
+
+      service.getSummaryUsingGET(page, size, sort).subscribe();
+
+      const req = httpMock.expectOne((request) => request.url.includes('/api/v1/profile/customers/summary'));
+      expect(req.request.method).toBe('GET');
+      expect(req.request.params.get('page')).toBe(page.toString());
+      expect(req.request.params.get('size')).toBe(size.toString());
+      expect(req.request.params.getAll('sort')).toEqual(sort);
+    });
+
+    it('should handle null page, size, and sort', () => {
+      service.getSummaryUsingGET(null, null, null).subscribe();
+
+      const req = httpMock.expectOne((request) => request.url.includes('/api/v1/profile/customers/summary'));
+      expect(req.request.method).toBe('GET');
+      expect(req.request.params.has('page')).toBeFalsy();
+      expect(req.request.params.has('size')).toBeFalsy();
+      expect(req.request.params.has('sort')).toBeFalsy();
+    });
+  });
+
+  describe('updateUserCustomerUsingPUT', () => {
+    it('should throw error for null or undefined customerNames', () => {
+      expect(() => service.updateUserCustomerUsingPUT(null as any, 1)).toThrowError('Required parameter customerNames was null or undefined when calling updateUserCustomerUsingPUT.');
+      expect(() => service.updateUserCustomerUsingPUT(undefined as any, 1)).toThrowError('Required parameter customerNames was null or undefined when calling updateUserCustomerUsingPUT.');
+    });
+
+    it('should throw error for null or undefined userId', () => {
+      const customerNames: AssignCustomerDTO = { customers: ['Customer1'] };
+      expect(() => service.updateUserCustomerUsingPUT(customerNames, null as any)).toThrowError('Required parameter userId was null or undefined when calling updateUserCustomerUsingPUT.');
+      expect(() => service.updateUserCustomerUsingPUT(customerNames, undefined as any)).toThrowError('Required parameter userId was null or undefined when calling updateUserCustomerUsingPUT.');
+    });
+
+    it('should send correct request', () => {
+      const customerNames: AssignCustomerDTO = { customers: ['Customer1', 'Customer2'] };
+      const userId = 1;
+      const mockResponse: TblUser = { userId: 1, email: 'test@example.com' };
+
+      service.updateUserCustomerUsingPUT(customerNames, userId).subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(`${basePath}/api/v1/profile/users/update-customer/${userId}/customers`);
+      expect(req.request.method).toBe('PUT');
+      expect(req.request.body).toEqual(customerNames);
+      req.flush(mockResponse);
+    });
+  });
+
+  describe('updateUserRoleUsingPUT', () => {
+    it('should throw error for null or undefined userId', () => {
+      const userRoles: AssignRoleDTO = { roles: ['ROLE_USER'] };
+      expect(() => service.updateUserRoleUsingPUT(null as any, userRoles)).toThrowError('Required parameter userId was null or undefined when calling updateUserRoleUsingPUT.');
+      expect(() => service.updateUserRoleUsingPUT(undefined as any, userRoles)).toThrowError('Required parameter userId was null or undefined when calling updateUserRoleUsingPUT.');
+    });
+
+    it('should throw error for null or undefined userRoles', () => {
+      expect(() => service.updateUserRoleUsingPUT(1, null as any)).toThrowError('Required parameter userRoles was null or undefined when calling updateUserRoleUsingPUT.');
+      expect(() => service.updateUserRoleUsingPUT(1, undefined as any)).toThrowError('Required parameter userRoles was null or undefined when calling updateUserRoleUsingPUT.');
+    });
+
+    it('should send correct request', () => {
+      const userId = 1;
+      const userRoles: AssignRoleDTO = { roles: ['ROLE_USER', 'ROLE_ADMIN'] };
+      const mockResponse: TblUser = { userId: 1, email: 'test@example.com' };
+
+      service.updateUserRoleUsingPUT(userId, userRoles).subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(`${basePath}/api/v1/profile/users/update/${userId}/roles`);
+      expect(req.request.method).toBe('PUT');
+      expect(req.request.body).toEqual(userRoles);
+      req.flush(mockResponse);
+    });
+  });
+  describe('updateUserUsingPUT', () => {
+    it('should throw error for null or undefined userId', () => {
+      const userUpdateDTO: UserUpdateDTO = {
+        email: 'test@example.com',
+        firstName: '',
+        langKey: '',
+        lastName: ''
+      };
+      expect(() => service.updateUserUsingPUT(null as any, userUpdateDTO)).toThrowError('Required parameter userId was null or undefined when calling updateUserUsingPUT.');
+      expect(() => service.updateUserUsingPUT(undefined as any, userUpdateDTO)).toThrowError('Required parameter userId was null or undefined when calling updateUserUsingPUT.');
+    });
+
+    it('should throw error for null or undefined userUpdateDTO', () => {
+      expect(() => service.updateUserUsingPUT(1, null as any)).toThrowError('Required parameter userUpdateDTO was null or undefined when calling updateUserUsingPUT.');
+      expect(() => service.updateUserUsingPUT(1, undefined as any)).toThrowError('Required parameter userUpdateDTO was null or undefined when calling updateUserUsingPUT.');
+    });
+
+    it('should send correct request with headers', () => {
+      const userId = 1;
+      const userUpdateDTO: UserUpdateDTO = {
+        email: 'test@example.com',
+        firstName: 'John',
+        lastName: 'Doe',
+        langKey: ''
+      };
+      const mockResponse: TblUser = { 
+        userId: 1, 
+        email: 'test@example.com',
+        firstName: 'John',
+        lastName: 'Doe'
+      };
+
+      service.updateUserUsingPUT(userId, userUpdateDTO).subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(`${basePath}/api/v1/profile/users/update/${userId}`);
+      expect(req.request.method).toBe('PUT');
+      expect(req.request.body).toEqual(userUpdateDTO);
+      
+      // Check headers
+      expect(req.request.headers.get('Accept')).toBe('*/*');
+      expect(req.request.headers.get('Content-Type')).toBe('application/json');
+
+      req.flush(mockResponse);
+    });
+
+    it('should handle different observe options', () => {
+      const userId = 1;
+      const userUpdateDTO: UserUpdateDTO = {
+        email: 'test@example.com',
+        firstName: '',
+        langKey: '',
+        lastName: ''
+      };
+
+      service.updateUserUsingPUT(userId, userUpdateDTO, 'response').subscribe(response => {
+        expect(response.body).toBeTruthy();
+        expect(response.status).toBe(200);
+      });
+
+      const req = httpMock.expectOne(`${basePath}/api/v1/profile/users/update/${userId}`);
+      req.flush({}, { status: 200, statusText: 'OK' });
+    });
+  });
+
+  describe('usersWithCustomerIdUsingGET', () => {
+    it('should throw error for null or undefined id', () => {
+      expect(() => service.usersWithCustomerIdUsingGET(null as any)).toThrowError('Required parameter id was null or undefined when calling usersWithCustomerIdUsingGET.');
+      expect(() => service.usersWithCustomerIdUsingGET(undefined as any)).toThrowError('Required parameter id was null or undefined when calling usersWithCustomerIdUsingGET.');
+    });
+
+    it('should set query parameters correctly', () => {
+      const id = 1;
+      const page = 0;
+      const size = 10;
+      const sort = ['name,asc', 'email,desc'];
+
+      service.usersWithCustomerIdUsingGET(id, page, size, sort).subscribe();
+
+      const req = httpMock.expectOne((request) => request.url.includes(`/api/v1/profile/customers/${id}/users`));
+      expect(req.request.method).toBe('GET');
+      expect(req.request.params.get('page')).toBe(page.toString());
+      expect(req.request.params.get('size')).toBe(size.toString());
+      expect(req.request.params.getAll('sort')).toEqual(sort);
+    });
+
+    it('should handle undefined page, size, and sort', () => {
+      const id = 1;
+      service.usersWithCustomerIdUsingGET(id).subscribe();
+
+      const req = httpMock.expectOne((request) => request.url.includes(`/api/v1/profile/customers/${id}/users`));
+      expect(req.request.method).toBe('GET');
+      expect(req.request.params.has('page')).toBeFalsy();
+      expect(req.request.params.has('size')).toBeFalsy();
+      expect(req.request.params.has('sort')).toBeFalsy();
+    });
+
+    it('should return correct data', () => {
+      const id = 1;
+      const mockResponse: PageOfIUserDetails = {
+        // content: [{ id: 1, username: 'user1' }, { id: 2, username: 'user2' }],
+        totalElements: 2,
+        totalPages: 1,
+        size: 10,
+        number: 0
+      };
+
+      service.usersWithCustomerIdUsingGET(id).subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne((request) => request.url.includes(`/api/v1/profile/customers/${id}/users`));
+      req.flush(mockResponse);
+    });
+  });
+  describe('canConsumeForm', () => {
+    it('should return true if consumes contains "multipart/form-data"', () => {
+      const consumes = ['multipart/form-data', 'application/json'];
+      expect(service['canConsumeForm'](consumes)).toBeTruthy();
+    });
+
+    it('should return false if consumes does not contain "multipart/form-data"', () => {
+      const consumes = ['application/json'];
+      expect(service['canConsumeForm'](consumes)).toBeFalsy();
+    });
   });
 });

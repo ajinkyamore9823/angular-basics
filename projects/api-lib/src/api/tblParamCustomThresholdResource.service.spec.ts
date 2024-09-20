@@ -101,4 +101,15 @@ describe('TblParamCustomThresholdResourceService', () => {
     expect(req.request.method).toBe('DELETE');
     req.flush(null);
   });
+  describe('canConsumeForm', () => {
+    it('should return true if consumes contains "multipart/form-data"', () => {
+      const consumes = ['multipart/form-data', 'application/json'];
+      expect(service['canConsumeForm'](consumes)).toBeTruthy();
+    });
+
+    it('should return false if consumes does not contain "multipart/form-data"', () => {
+      const consumes = ['application/json'];
+      expect(service['canConsumeForm'](consumes)).toBeFalsy();
+    });
+  });
 });

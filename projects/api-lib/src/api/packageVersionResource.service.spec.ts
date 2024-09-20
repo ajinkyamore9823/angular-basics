@@ -213,4 +213,325 @@ describe('PackageVersionResourceService', () => {
     expect(req.request.method).toBe('PUT');
     req.flush(mockResponse);
   });
+  it('should handle error when creating package version', () => {
+    const mockDto: CreatePackageVersionDTO = null;
+  
+    try {
+      service.createPackageVersionUsingPOST(mockDto).subscribe(
+        () => fail('expected an error, not package version'),
+        (error: any) => {
+          expect(error.message).toContain('Required parameter createPackageVersionDTO was null or undefined');
+        }
+      );
+    } catch (error) {
+      expect(error.message).toContain('Required parameter createPackageVersionDTO was null or undefined');
+    }
+  });
+
+  it('should get content versions for content with parameters', () => {
+    const id = 1;
+    const page = 1;
+    const size = 10;
+    const sort = ['name,asc', 'id,desc'];
+    const mockResponse: PageOfPackagesVersionDTO = {
+      content: [],
+      totalElements: 0
+    };
+
+    service.getContentVersionsForContentUsingGET1(id, page, size, sort).subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(`${service.getBasePath()}/api/packages/${id}/versions?page=${page}&size=${size}&sort=${sort[0]}&sort=${sort[1]}`);
+    expect(req.request.method).toBe('GET');
+    req.flush(mockResponse);    
+  });
+
+  it('should get package version by search criteria with parameters', () => {
+    const packageVersionFilterDTO: PackageVersionFilterDTO = {
+      filterCriteria: 'test'  
+    };
+    const customerId = 123;
+    const myPackages = true;
+    const packageApprovalStatus = 'APPROVED';
+    const page = 1;
+    const size = 10;
+    const sort = ['name,asc', 'id,desc'];
+
+    const mockResponse: PageOfPackageVersionNewResponseDTO = {
+      content: [],
+      totalElements: 0
+    };
+
+    service.getPackageVersionBySearchCriteriaUsingPOST(packageVersionFilterDTO, customerId, myPackages, packageApprovalStatus, page, size, sort)
+      .subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+    const req = httpMock.expectOne(r => 
+      r.url === `${service.getBasePath()}/api/package-versions/filter` &&
+      r.params.get('customerId') === `${customerId}` &&
+      r.params.get('myPackages') === `${myPackages}` && 
+      r.params.get('packageApprovalStatus') === packageApprovalStatus &&
+      r.params.get('page') === `${page}` &&
+      r.params.get('size') === `${size}` &&
+      r.params.getAll('sort').length === sort.length
+    );
+    expect(req.request.method).toBe('POST');
+    req.flush(mockResponse);
+  });
+
+  it('should get package version by search param with parameters', () => {
+    const contentType = 'test';
+    const dmsTargetType = 'test'; 
+    const filename = 'test.zip';
+    const hardwareType = 'test';
+    const version = '1.0.0';
+    const title = 'test';
+
+    const mockResponse: PackageVersionSearchParamDTO = {
+      version: '1.0.0'  
+    };
+
+    service.getPackageVersionBySearchParamUsingPOST(contentType, dmsTargetType, filename, hardwareType, version, title)
+      .subscribe(response => {
+        expect(response).toEqual(mockResponse);  
+      });
+
+    const expectedUrl = `${service.getBasePath()}/api/package-versions/search-criteria?` +
+      `contentType=${contentType}&dmsTargetType=${dmsTargetType}&filename=${filename}` +
+      `&hardwareType=${hardwareType}&title=${title}&version=${version}`;
+    
+    const req = httpMock.expectOne(expectedUrl);
+    expect(req.request.method).toBe('POST');
+    req.flush(mockResponse);
+  });
+
+  it('should handle error when required id is undefined', () => {
+    try {
+      service.getPackageVersionByIdUsingGET(undefined).subscribe(
+        () => fail('expected an error, not package version'),
+        (error: any) => {
+          expect(error.message).toContain('Required parameter id was null or undefined');
+        }
+      );
+    } catch (error) {
+      expect(error.message).toContain('Required parameter id was null or undefined');
+    }
+  });
+  describe('getPackageVersionBySearchParamUsingPOST', () => {
+    it('should throw an error when contentType is null or undefined', () => {
+      const dmsTargetType = 'test';
+      const filename = 'test.zip';
+      const hardwareType = 'test';
+      const version = '1.0.0';
+      const title = 'test';
+  
+      expect(() => {
+        service.getPackageVersionBySearchParamUsingPOST(null, dmsTargetType, filename, hardwareType, version, title);
+      }).toThrowError('Required parameter contentType was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
+  
+      expect(() => {
+        service.getPackageVersionBySearchParamUsingPOST(undefined, dmsTargetType, filename, hardwareType, version, title);
+      }).toThrowError('Required parameter contentType was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
+    });
+  
+    it('should throw an error when dmsTargetType is null or undefined', () => {
+      const contentType = 'test';
+      const filename = 'test.zip';
+      const hardwareType = 'test';
+      const version = '1.0.0';
+      const title = 'test';
+  
+      expect(() => {
+        service.getPackageVersionBySearchParamUsingPOST(contentType, null, filename, hardwareType, version, title);
+      }).toThrowError('Required parameter dmsTargetType was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
+  
+      expect(() => {
+        service.getPackageVersionBySearchParamUsingPOST(contentType, undefined, filename, hardwareType, version, title);
+      }).toThrowError('Required parameter dmsTargetType was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
+    });
+  
+    it('should throw an error when filename is null or undefined', () => {
+      const contentType = 'test';
+      const dmsTargetType = 'test';
+      const hardwareType = 'test';
+      const version = '1.0.0'; 
+      const title = 'test';
+  
+      expect(() => {
+        service.getPackageVersionBySearchParamUsingPOST(contentType, dmsTargetType, null, hardwareType, version, title);
+      }).toThrowError('Required parameter filename was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
+  
+      expect(() => {
+        service.getPackageVersionBySearchParamUsingPOST(contentType, dmsTargetType, undefined, hardwareType, version, title);
+      }).toThrowError('Required parameter filename was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
+    });
+  
+    it('should throw an error when hardwareType is null or undefined', () => {
+      const contentType = 'test';
+      const dmsTargetType = 'test';
+      const filename = 'test.zip';
+      const version = '1.0.0';
+      const title = 'test';
+  
+      expect(() => {
+        service.getPackageVersionBySearchParamUsingPOST(contentType, dmsTargetType, filename, null, version, title);
+      }).toThrowError('Required parameter hardwareType was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
+  
+      expect(() => {
+        service.getPackageVersionBySearchParamUsingPOST(contentType, dmsTargetType, filename, undefined, version, title);      
+      }).toThrowError('Required parameter hardwareType was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
+    });
+  
+    it('should throw an error when version is null or undefined', () => {
+      const contentType = 'test';
+      const dmsTargetType = 'test';
+      const filename = 'test.zip';
+      const hardwareType = 'test';
+      const title = 'test';
+  
+      expect(() => {  
+        service.getPackageVersionBySearchParamUsingPOST(contentType, dmsTargetType, filename, hardwareType, null, title);
+      }).toThrowError('Required parameter version was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
+  
+      expect(() => {
+        service.getPackageVersionBySearchParamUsingPOST(contentType, dmsTargetType, filename, hardwareType, undefined, title);
+      }).toThrowError('Required parameter version was null or undefined when calling getPackageVersionBySearchParamUsingPOST.');
+    });
+  
+    it('should get package version by search param with valid parameters', () => {
+      const contentType = 'test';
+      const dmsTargetType = 'test';
+      const filename = 'test.zip'; 
+      const hardwareType = 'test';
+      const version = '1.0.0';
+      const title = 'test';
+  
+      const mockResponse: PackageVersionSearchParamDTO = {
+        version: '1.0.0'
+      };
+  
+      service.getPackageVersionBySearchParamUsingPOST(contentType, dmsTargetType, filename, hardwareType, version, title)
+        .subscribe(response => {
+          expect(response).toEqual(mockResponse);
+        });
+  
+      const expectedUrl = `${service.getBasePath()}/api/package-versions/search-criteria?` +
+        `contentType=${contentType}&dmsTargetType=${dmsTargetType}&filename=${filename}` +
+        `&hardwareType=${hardwareType}&title=${title}&version=${version}`;
+  
+      const req = httpMock.expectOne(expectedUrl);
+      expect(req.request.method).toBe('POST');
+      req.flush(mockResponse);
+    });
+  });
+  describe('canConsumeForm', () => {
+    it('should return true if consumes contains "multipart/form-data"', () => {
+      const consumes = ['multipart/form-data', 'application/json'];
+      expect(service['canConsumeForm'](consumes)).toBeTruthy();
+    });
+
+    it('should return false if consumes does not contain "multipart/form-data"', () => {
+      const consumes = ['application/json'];
+      expect(service['canConsumeForm'](consumes)).toBeFalsy();
+    });
+  });
+  it('should handle null deviceType in getPackageVersionBySearchCriteriaUsingGET', () => {
+    expect(() => {
+      service.getPackageVersionBySearchCriteriaUsingGET(null);
+    }).toThrowError('Required parameter deviceType was null or undefined when calling getPackageVersionBySearchCriteriaUsingGET.');
+  });
+
+  it('should handle contentType and target parameters in getPackageVersionBySearchCriteriaUsingGET', () => {
+    const deviceType = 'testDevice';
+    const contentType = 'testContent';
+    const target = 'testTarget';
+
+    service.getPackageVersionBySearchCriteriaUsingGET(deviceType, contentType, target).subscribe();
+
+    const req = httpMock.expectOne(
+      `${(service as any).basePath}/api/package-versions?contentType=${contentType}&deviceType=${deviceType}&target=${target}`
+    );
+    expect(req.request.method).toBe('GET');
+  });
+
+  it('should handle null targetTypeId in getPackageVersionBySearchUsingPOST', () => {
+    expect(() => {
+      service.getPackageVersionBySearchUsingPOST(null);
+    }).toThrowError('Required parameter targetTypeId was null or undefined when calling getPackageVersionBySearchUsingPOST.');
+  });
+
+  it('should handle pagination parameters in getPackageVersionUsingGET', () => {
+    const page = 0;
+    const size = 10;
+    const sort = ['name,asc', 'version,desc'];
+
+    service.getPackageVersionUsingGET(page, size, sort).subscribe();
+
+    const req = httpMock.expectOne(
+      `${(service as any).basePath}/api/package-version?page=${page}&size=${size}&sort=${sort[0]}&sort=${sort[1]}`
+    );
+    expect(req.request.method).toBe('GET');
+  });
+
+  it('should handle all parameters in getPackageVersionBySearchCriteriaUsingPOST', () => {
+    const packageVersionFilterDTO = { filterCriteria: 'test' };
+    const customerId = 123;
+    const myPackages = true;
+    const packageApprovalStatus = 'APPROVED';
+    const page = 0;
+    const size = 10;
+    const sort = ['name,asc'];
+
+    service.getPackageVersionBySearchCriteriaUsingPOST(
+      packageVersionFilterDTO,
+      customerId,
+      myPackages,
+      packageApprovalStatus,
+      page,
+      size,
+      sort
+    ).subscribe();
+
+    const req = httpMock.expectOne((request) => {
+      return request.url === `${(service as any).basePath}/api/package-versions/filter` &&
+             request.params.get('customerId') === customerId.toString() &&
+             request.params.get('myPackages') === myPackages.toString() &&
+             request.params.get('packageApprovalStatus') === packageApprovalStatus &&
+             request.params.get('page') === page.toString() &&
+             request.params.get('size') === size.toString() &&
+             request.params.get('sort') === sort[0];
+    });
+    expect(req.request.method).toBe('POST');
+  });
+
+  it('should handle all parameters in getPackageVersionBySearchParamUsingPOST', () => {
+    const contentType = 'testContent';
+    const dmsTargetType = 'testTarget';
+    const filename = 'test.zip';
+    const hardwareType = 'testHardware';
+    const version = '1.0.0';
+    const title = 'Test Title';
+
+    service.getPackageVersionBySearchParamUsingPOST(
+      contentType,
+      dmsTargetType,
+      filename,
+      hardwareType,
+      version,
+      title
+    ).subscribe();
+
+    const req = httpMock.expectOne((request) => {
+      return request.url === `${(service as any).basePath}/api/package-versions/search-criteria` &&
+             request.params.get('contentType') === contentType &&
+             request.params.get('dmsTargetType') === dmsTargetType &&
+             request.params.get('filename') === filename &&
+             request.params.get('hardwareType') === hardwareType &&
+             request.params.get('version') === version &&
+             request.params.get('title') === title;
+    });
+    expect(req.request.method).toBe('POST');
+  });
 });

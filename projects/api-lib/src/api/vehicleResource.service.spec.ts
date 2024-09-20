@@ -32,6 +32,9 @@ describe('VehicleResourceService', () => {
     });
     service = TestBed.inject(VehicleResourceService);
     httpMock = TestBed.inject(HttpTestingController);
+
+    (service as any).configuration = configMock;
+    (service as any).basePath = configMock.basePath;
   });
 
   afterEach(() => {
@@ -591,6 +594,522 @@ describe('VehicleResourceService', () => {
       
       expect(req.request.responseType).toBe('blob');
       req.flush(mockBlob);
+    });
+  });
+  describe('updateVehicleUsingPUT', () => {
+    it('should throw an error if image is null or undefined', () => {
+      expect(() => service.updateVehicleUsingPUT(null, 1)).toThrowError('Required parameter image was null or undefined when calling updateVehicleUsingPUT.');
+    });
+
+    it('should throw an error if vehicleId is null or undefined', () => {
+      const mockImage = new Blob(['test'], { type: 'image/jpeg' });
+      expect(() => service.updateVehicleUsingPUT(mockImage, null)).toThrowError('Required parameter vehicleId was null or undefined when calling updateVehicleUsingPUT.');
+    });
+
+    it('should set Accept header if httpHeaderAcceptSelected is defined', () => {
+      const mockImage = new Blob(['test'], { type: 'image/jpeg' });
+      const mockVehicleId = 1;
+      
+      // Reset the spy and set a new return value
+      configMock.selectHeaderAccept.calls.reset();
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+
+      service.updateVehicleUsingPUT(mockImage, mockVehicleId).subscribe();
+
+      const req = httpMock.expectOne(request => request.url.includes(`/api/v1/vehicle/UpdateAssetImages/${mockVehicleId}`));
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+      expect(configMock.selectHeaderAccept).toHaveBeenCalled();
+    });
+  });
+
+  describe('updateVehicleUsingPUT1', () => {
+    it('should throw an error if vehicleDTO is null or undefined', () => {
+      expect(() => service.updateVehicleUsingPUT1(null, 1)).toThrowError('Required parameter vehicleDTO was null or undefined when calling updateVehicleUsingPUT1.');
+    });
+
+    it('should throw an error if vehicleId is null or undefined', () => {
+      const mockVehicleDTO: VehicleUpdateDTO = {
+        vehicleId: 1, vin: 'ABC123',
+        registrationNo: '',
+        vehicleType: '',
+        vehicleMake: '',
+        vehicleModel: '',
+        vehicleMfrName: '',
+        packageId: 0,
+        currentTitle: '',
+        currentVersion: '',
+        availableTitle: '',
+        availableVersion: '',
+        updateStatus: '',
+        expiryOn: undefined
+      };
+      expect(() => service.updateVehicleUsingPUT1(mockVehicleDTO, null)).toThrowError('Required parameter vehicleId was null or undefined when calling updateVehicleUsingPUT1.');
+    });
+
+    it('should set Content-Type header if httpContentTypeSelected is defined', () => {
+      const mockVehicleDTO: VehicleUpdateDTO = {
+        vehicleId: 1, vin: 'ABC123',
+        registrationNo: '',
+        vehicleType: '',
+        vehicleMake: '',
+        vehicleModel: '',
+        vehicleMfrName: '',
+        packageId: 0,
+        currentTitle: '',
+        currentVersion: '',
+        availableTitle: '',
+        availableVersion: '',
+        updateStatus: '',
+        expiryOn: undefined
+      };
+      const mockVehicleId = 1;
+      
+      // Reset the spy and set a new return value
+      configMock.selectHeaderContentType.calls.reset();
+      configMock.selectHeaderContentType.and.returnValue('application/json');
+
+      service.updateVehicleUsingPUT1(mockVehicleDTO, mockVehicleId).subscribe();
+
+      const req = httpMock.expectOne(request => request.url.includes(`/api/v1/vehicle/${mockVehicleId}`));
+      expect(req.request.headers.get('Content-Type')).toBe('application/json');
+      expect(configMock.selectHeaderContentType).toHaveBeenCalled();
+    });
+  });
+
+  describe('getVehicleComponentsByVehicleIdUsingGET', () => {
+    it('should throw an error if customerId is null or undefined', () => {
+      expect(() => service.getVehicleComponentsByVehicleIdUsingGET(null, 1)).toThrowError('Required parameter customerId was null or undefined when calling getVehicleComponentsByVehicleIdUsingGET.');
+    });
+
+    it('should throw an error if vehicleId is null or undefined', () => {
+      expect(() => service.getVehicleComponentsByVehicleIdUsingGET(1, null)).toThrowError('Required parameter vehicleId was null or undefined when calling getVehicleComponentsByVehicleIdUsingGET.');
+    });
+
+    it('should include optional parameters in the request', () => {
+      const mockCustomerId = 1;
+      const mockVehicleId = 2;
+      const mockLimit = 10;
+      const mockSortType = 'ASC';
+      const mockStatusFilter = 'GOOD';
+
+      service.getVehicleComponentsByVehicleIdUsingGET(
+        mockCustomerId,
+        mockVehicleId,
+        mockLimit,
+        mockSortType,
+        mockStatusFilter
+      ).subscribe();
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes(`/api/v1/vehicle/${mockVehicleId}/components`) &&
+        request.params.get('customerId') === mockCustomerId.toString() &&
+        request.params.get('limit') === mockLimit.toString() &&
+        request.params.get('sortType') === mockSortType &&
+        request.params.get('statusFilter') === mockStatusFilter
+      );
+      expect(req.request.method).toBe('GET');
+    });
+  });
+  describe('getVehiclesByCustomFilterUsingGET', () => {
+    it('should include all optional parameters in the request', () => {
+      const fromMfgDate = '2022-01-01';
+      const isBetaAsset = 'true';
+      const make = 'Toyota';
+      const mfgBatch = 'Batch1';
+      const model = 'Corolla';
+      const noOfAxle = 2;
+      const page = 0;
+      const size = 10;
+      const sort = ['id,asc'];
+      const toMfgDate = '2023-01-01';
+
+      service.getVehiclesByCustomFilterUsingGET(
+        fromMfgDate, isBetaAsset, make, mfgBatch, model, noOfAxle, page, size, sort, toMfgDate
+      ).subscribe();
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/getVehiclesByCustomFilter')
+      );
+
+      expect(req.request.params.get('fromMfgDate')).toBe(fromMfgDate);
+      expect(req.request.params.get('isBetaAsset')).toBe(isBetaAsset);
+      expect(req.request.params.get('make')).toBe(make);
+      expect(req.request.params.get('mfgBatch')).toBe(mfgBatch);
+      expect(req.request.params.get('model')).toBe(model);
+      expect(req.request.params.get('noOfAxle')).toBe(noOfAxle.toString());
+      expect(req.request.params.get('page')).toBe(page.toString());
+      expect(req.request.params.get('size')).toBe(size.toString());
+      expect(req.request.params.getAll('sort')).toEqual(sort);
+      expect(req.request.params.get('toMfgDate')).toBe(toMfgDate);
+    });
+
+    it('should set Accept header if httpHeaderAcceptSelected is defined', () => {
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+
+      service.getVehiclesByCustomFilterUsingGET().subscribe();
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/getVehiclesByCustomFilter')
+      );
+
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+    });
+  });
+
+  describe('getVehiclesByVehicleTypeIdUsingGET', () => {
+    it('should throw an error if vehicleTypeId is null or undefined', () => {
+      expect(() => service.getVehiclesByVehicleTypeIdUsingGET(null)).toThrowError('Required parameter vehicleTypeId was null or undefined when calling getVehiclesByVehicleTypeIdUsingGET.');
+    });
+
+    it('should include optional parameters in the request', () => {
+      const vehicleTypeId = 1;
+      const page = 0;
+      const size = 10;
+      const sort = ['id,asc'];
+
+      service.getVehiclesByVehicleTypeIdUsingGET(vehicleTypeId, page, size, sort).subscribe();
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes(`/api/v1/vehicle/vehicleTypes/${vehicleTypeId}`)
+      );
+
+      expect(req.request.params.get('page')).toBe(page.toString());
+      expect(req.request.params.get('size')).toBe(size.toString());
+      expect(req.request.params.getAll('sort')).toEqual(sort);
+    });
+  });
+
+  describe('getVehiclesbyMakeandModelUsingGET', () => {
+    it('should throw an error if make is null or undefined', () => {
+      expect(() => service.getVehiclesbyMakeandModelUsingGET(null, 'Model')).toThrowError('Required parameter make was null or undefined when calling getVehiclesbyMakeandModelUsingGET.');
+    });
+
+    it('should throw an error if model is null or undefined', () => {
+      expect(() => service.getVehiclesbyMakeandModelUsingGET('Make', null)).toThrowError('Required parameter model was null or undefined when calling getVehiclesbyMakeandModelUsingGET.');
+    });
+
+    it('should include optional parameters in the request', () => {
+      const make = 'Toyota';
+      const model = 'Corolla';
+      const page = 0;
+      const size = 10;
+      const sort = ['id,asc'];
+
+      service.getVehiclesbyMakeandModelUsingGET(make, model, page, size, sort).subscribe();
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/getVehiclesbyMakeandModel')
+      );
+
+      expect(req.request.params.get('make')).toBe(make);
+      expect(req.request.params.get('model')).toBe(model);
+      expect(req.request.params.get('page')).toBe(page.toString());
+      expect(req.request.params.get('size')).toBe(size.toString());
+      expect(req.request.params.getAll('sort')).toEqual(sort);
+    });
+  });
+
+  describe('getVehicleViewDTOUsingGET', () => {
+    it('should include optional parameters in the request', () => {
+      const assetIdList = '1,2,3';
+      const page = 0;
+      const size = 10;
+      const sort = ['id,asc'];
+
+      service.getVehicleViewDTOUsingGET(assetIdList, page, size, sort).subscribe();
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/view/')
+      );
+
+      expect(req.request.params.get('assetIdList')).toBe(assetIdList);
+      expect(req.request.params.get('page')).toBe(page.toString());
+      expect(req.request.params.get('size')).toBe(size.toString());
+      expect(req.request.params.getAll('sort')).toEqual(sort);
+    });
+
+    it('should set Accept header if httpHeaderAcceptSelected is defined', () => {
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+
+      service.getVehicleViewDTOUsingGET().subscribe();
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/view/')
+      );
+
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+    });
+  });
+
+  describe('getVehicleViewUsingGET', () => {
+    it('should include optional parameters in the request', () => {
+      const assetIdList = '1,2,3';
+      const page = 0;
+      const size = 10;
+      const sort = ['id,asc'];
+
+      service.getVehicleViewUsingGET(assetIdList, page, size, sort).subscribe();
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/vehicleView/')
+      );
+
+      expect(req.request.params.get('assetIdList')).toBe(assetIdList);
+      expect(req.request.params.get('page')).toBe(page.toString());
+      expect(req.request.params.get('size')).toBe(size.toString());
+      expect(req.request.params.getAll('sort')).toEqual(sort);
+    });
+
+    it('should set Accept header if httpHeaderAcceptSelected is defined', () => {
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+
+      service.getVehicleViewUsingGET().subscribe();
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/vehicleView/')
+      );
+
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+    });
+  });
+
+  describe('getActiveVehiclesByVehicleIdListUsingGET', () => {
+    it('should throw an error if vehicleIdList is null or undefined', () => {
+      expect(() => service.getActiveVehiclesByVehicleIdListUsingGET(null)).toThrowError('Required parameter vehicleIdList was null or undefined when calling getActiveVehiclesByVehicleIdListUsingGET.');
+    });
+
+    it('should set Accept header if httpHeaderAcceptSelected is defined', () => {
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+      
+      service.getActiveVehiclesByVehicleIdListUsingGET('1,2,3').subscribe();
+
+      const req = httpMock.expectOne(request => request.url.includes('/api/v1/vehicle/vehicleIdList/'));
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+    });
+  });
+
+  describe('getAllActiveVehiclesUsingGET', () => {
+    it('should include optional parameters in the request', () => {
+      const page = 0;
+      const size = 10;
+      const sort = ['id,asc'];
+
+      service.getAllActiveVehiclesUsingGET(page, size, sort).subscribe();
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/activeVehicles')
+      );
+
+      expect(req.request.params.get('page')).toBe(page.toString());
+      expect(req.request.params.get('size')).toBe(size.toString());
+      expect(req.request.params.getAll('sort')).toEqual(sort);
+    });
+
+    it('should set Accept header if httpHeaderAcceptSelected is defined', () => {
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+      
+      service.getAllActiveVehiclesUsingGET().subscribe();
+
+      const req = httpMock.expectOne(request => request.url.includes('/api/v1/vehicle/activeVehicles'));
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+    });
+  });
+
+  describe('getAllVehiclesUsingGET', () => {
+    it('should include optional parameters in the request', () => {
+      const page = 0;
+      const size = 10;
+      const sort = ['id,asc'];
+
+      service.getAllVehiclesUsingGET(page, size, sort).subscribe();
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/old/')
+      );
+
+      expect(req.request.params.get('page')).toBe(page.toString());
+      expect(req.request.params.get('size')).toBe(size.toString());
+      expect(req.request.params.getAll('sort')).toEqual(sort);
+    });
+
+    it('should set Accept header if httpHeaderAcceptSelected is defined', () => {
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+      
+      service.getAllVehiclesUsingGET().subscribe();
+
+      const req = httpMock.expectOne(request => request.url.includes('/api/v1/vehicle/old/'));
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+    });
+  });
+
+  describe('getAllVehiclesViewsUsingGET', () => {
+    it('should include optional parameters in the request', () => {
+      const page = 0;
+      const size = 10;
+      const sort = ['id,asc'];
+
+      service.getAllVehiclesViewsUsingGET(page, size, sort).subscribe();
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/')
+      );
+
+      expect(req.request.params.get('page')).toBe(page.toString());
+      expect(req.request.params.get('size')).toBe(size.toString());
+      expect(req.request.params.getAll('sort')).toEqual(sort);
+    });
+
+    it('should set Accept header if httpHeaderAcceptSelected is defined', () => {
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+      
+      service.getAllVehiclesViewsUsingGET().subscribe();
+
+      const req = httpMock.expectOne(request => request.url.includes('/api/v1/vehicle/'));
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+    });
+  });
+
+  describe('getVehicleUsingGET', () => {
+    it('should include all optional parameters in the request', () => {
+      const assetIdList = '1,2,3';
+      const customerId = 1;
+      const fleetId = 2;
+      const page = 0;
+      const size = 10;
+      const sort = ['id,asc'];
+      const sortByFaultStatus = 'desc';
+
+      service.getVehicleUsingGET(assetIdList, customerId, fleetId, page, size, sort, sortByFaultStatus).subscribe();
+
+      const req = httpMock.expectOne(request => 
+        request.method === 'GET' && 
+        request.url.includes('/api/v1/vehicle/get')
+      );
+
+      expect(req.request.params.get('assetIdList')).toBe(assetIdList);
+      expect(req.request.params.get('customerId')).toBe(customerId.toString());
+      expect(req.request.params.get('fleetId')).toBe(fleetId.toString());
+      expect(req.request.params.get('page')).toBe(page.toString());
+      expect(req.request.params.get('size')).toBe(size.toString());
+      expect(req.request.params.getAll('sort')).toEqual(sort);
+      expect(req.request.params.get('sortByFaultStatus')).toBe(sortByFaultStatus);
+    });
+
+    it('should set Accept header if httpHeaderAcceptSelected is defined', () => {
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+      
+      service.getVehicleUsingGET().subscribe();
+
+      const req = httpMock.expectOne(request => request.url.includes('/api/v1/vehicle/get'));
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+    });
+  });
+  describe('createVehicleUsingPOST', () => {
+    it('should throw an error if vehicleDTO is null or undefined', () => {
+      expect(() => service.createVehicleUsingPOST(null)).toThrowError('Required parameter vehicleDTO was null or undefined when calling createVehicleUsingPOST.');
+    });
+
+    it('should set Accept and Content-Type headers', () => {
+      const vehicleDTO: VehicleDTO = { /* mock properties */ };
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+      configMock.selectHeaderContentType.and.returnValue('application/json');
+
+      service.createVehicleUsingPOST(vehicleDTO).subscribe();
+
+      const req = httpMock.expectOne(`${configMock.basePath}/api/v1/vehicle/`);
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+      expect(req.request.headers.get('Content-Type')).toBe('application/json');
+      req.flush({});
+    });
+  });
+
+  describe('deleteUsingDELETE', () => {
+    it('should throw an error if registrationNo is null or undefined', () => {
+      expect(() => service.deleteUsingDELETE(null)).toThrowError('Required parameter registrationNo was null or undefined when calling deleteUsingDELETE.');
+    });
+
+    it('should set Accept header', () => {
+      const registrationNo = 'ABC123';
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+
+      service.deleteUsingDELETE(registrationNo).subscribe();
+
+      const req = httpMock.expectOne(`${configMock.basePath}/api/v1/vehicle/vehicleRegistrationNo/${registrationNo}`);
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+      req.flush({});
+    });
+  });
+
+  describe('getActiveVehicleIdByRegNumberUsingGET', () => {
+    it('should throw an error if registrationNo is null or undefined', () => {
+      expect(() => service.getActiveVehicleIdByRegNumberUsingGET(null)).toThrowError('Required parameter registrationNo was null or undefined when calling getActiveVehicleIdByRegNumberUsingGET.');
+    });
+
+    it('should set Accept header', () => {
+      const registrationNo = 'ABC123';
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+
+      service.getActiveVehicleIdByRegNumberUsingGET(registrationNo).subscribe();
+
+      const req = httpMock.expectOne(`${configMock.basePath}/api/v1/vehicle/getVehicleIdByRegistrationNo/${registrationNo}`);
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+      req.flush({});
+    });
+  });
+
+  describe('getActiveVehiclesByRegNumberUsingGET', () => {
+    it('should throw an error if registrationNo is null or undefined', () => {
+      expect(() => service.getActiveVehiclesByRegNumberUsingGET(null)).toThrowError('Required parameter registrationNo was null or undefined when calling getActiveVehiclesByRegNumberUsingGET.');
+    });
+
+    it('should set Accept header', () => {
+      const registrationNo = 'ABC123';
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+
+      service.getActiveVehiclesByRegNumberUsingGET(registrationNo).subscribe();
+
+      const req = httpMock.expectOne(`${configMock.basePath}/api/v1/vehicle/vehicleRegistrationNo/${registrationNo}`);
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+      req.flush({});
+    });
+  });
+
+  describe('getActiveVehiclesByVehicleIdListUsingGET', () => {
+    it('should throw an error if vehicleIdList is null or undefined', () => {
+      expect(() => service.getActiveVehiclesByVehicleIdListUsingGET(null)).toThrowError('Required parameter vehicleIdList was null or undefined when calling getActiveVehiclesByVehicleIdListUsingGET.');
+    });
+
+    it('should include optional parameters and set Accept header', () => {
+      const vehicleIdList = '1,2,3';
+      const page = 0;
+      const size = 10;
+      const sort = ['id,asc'];
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+
+      service.getActiveVehiclesByVehicleIdListUsingGET(vehicleIdList, page, size, sort).subscribe();
+
+      const req = httpMock.expectOne((request) => 
+        request.method === 'GET' && 
+        request.url === `${configMock.basePath}/api/v1/vehicle/vehicleIdList/${encodeURIComponent(vehicleIdList)}`
+      );
+
+      expect(req.request.params.get('page')).toBe(page.toString());
+      expect(req.request.params.get('size')).toBe(size.toString());
+      expect(req.request.params.getAll('sort')).toEqual(sort);
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+      req.flush([]);
     });
   });
 });

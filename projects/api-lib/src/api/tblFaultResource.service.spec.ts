@@ -5,6 +5,7 @@ import { TblFault } from '../model/tblFault';
 import { AssetListDTO } from '../model/assetListDTO';
 import { AssetFaultDto } from '../model/assetFaultDto';
 import { BASE_PATH } from '../variables';
+import { TblFaultMaster, TblStatusMaster } from 'api-lib';
 
 describe('TblFaultResourceService', () => {
   let service: TblFaultResourceService;
@@ -156,5 +157,102 @@ describe('TblFaultResourceService', () => {
     
     expect(req.request.method).toBe('GET');
     req.flush(mockAssetFaults);
+  });
+  it('should handle pagination and sorting in getAllActiveFaultByAssetUsingGET', () => {
+    const mockResponse = [{ assetId: 1, faultCount: 2, faultList: [] }];
+    
+    service.getAllActiveFaultByAssetUsingGET(1, 10, ['name,asc'], 'ACTIVE').subscribe(result => {
+      expect(result).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(req => {
+      return req.method === 'GET' &&
+             req.url.includes('/api/v1/health-monitoring/faults/assets') &&
+             req.params.get('page') === '1' &&
+             req.params.get('size') === '10' &&
+             req.params.get('sort') === 'name,asc' &&
+             req.params.get('status') === 'ACTIVE';
+    });
+    
+    expect(req.request.method).toBe('GET');
+    req.flush(mockResponse);
+  });
+
+  it('should handle pagination and sorting in getAllTblFaultsUsingGET', () => {
+    const mockFaultMaster: TblFaultMaster = {
+      faultCode: 'FC001',
+      faultName: 'Test Fault',
+      assetType: 'TestAsset',
+      description: 'Test Description',
+      errorCode: 'EC001',
+      isActive: true,
+      severity: 'High'
+    };
+
+    const mockStatusMaster: TblStatusMaster = {
+      status: 'Active',
+      description: 'Active Status'
+    };
+
+    const mockResponse: TblFault[] = [{
+      assetId: 1,
+      faultMasterId: mockFaultMaster,
+      statusMasterId: mockStatusMaster
+    }];
+    
+    service.getAllTblFaultsUsingGET(1, 10, ['id,desc']).subscribe(result => {
+      expect(result).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(req => {
+      return req.method === 'GET' &&
+             req.url.includes('/api/v1/health-monitoring/faults') &&
+             req.params.get('page') === '1' &&
+             req.params.get('size') === '10' &&
+             req.params.get('sort') === 'id,desc';
+    });
+    
+    expect(req.request.method).toBe('GET');
+    req.flush(mockResponse);
+  });
+
+  it('should handle getFaultByAreaUsingGET with all parameters', () => {
+    const mockResponse = [{ assetId: 1, faultCount: 2, faultList: [] }];
+    
+    service.getFaultByAreaUsingGET('40.7128', '-74.0060', '10', 1, 10, ['name,asc']).subscribe(result => {
+      expect(result).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(req => {
+      return req.method === 'GET' &&
+             req.url.includes('/api/v1/health-monitoring/faults/geofence') &&
+             req.params.get('latitude') === '40.7128' &&
+             req.params.get('longitude') === '-74.0060' &&
+             req.params.get('radius') === '10' &&
+             req.params.get('page') === '1' &&
+             req.params.get('size') === '10' &&
+             req.params.get('sort') === 'name,asc';
+    });
+    
+    expect(req.request.method).toBe('GET');
+    req.flush(mockResponse);
+  });
+
+  it('should throw error for missing latitude in getFaultByAreaUsingGET', () => {
+    expect(() => {
+      service.getFaultByAreaUsingGET(null, '-74.0060', '10');
+    }).toThrowError('Required parameter latitude was null or undefined when calling getFaultByAreaUsingGET.');
+  });
+
+  it('should throw error for missing longitude in getFaultByAreaUsingGET', () => {
+    expect(() => {
+      service.getFaultByAreaUsingGET('40.7128', null, '10');
+    }).toThrowError('Required parameter longitude was null or undefined when calling getFaultByAreaUsingGET.');
+  });
+
+  it('should throw error for missing radius in getFaultByAreaUsingGET', () => {
+    expect(() => {
+      service.getFaultByAreaUsingGET('40.7128', '-74.0060', null);
+    }).toThrowError('Required parameter radius was null or undefined when calling getFaultByAreaUsingGET.');
   });
 });

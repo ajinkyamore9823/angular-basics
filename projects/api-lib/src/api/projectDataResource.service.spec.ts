@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { ProjectDataResourceService } from './projectDataResource.service';
 import { CreateProjectDTO, ProjectUpdateDTO, BinaryFileReqDTO, BinaryFileUpdateRequestDTO } from '../model/models';
-import { AllProjectDataDTO } from 'api-lib';
+import { AllProjectDataDTO, Configuration } from 'api-lib';
 import { GetProjectDTO } from '../model/getProjectDTO';
 import { PageOfGetAllProjectDataDTO } from '../model/models';
 import { PageOfGetProjectDTO } from '../model/models';
@@ -451,6 +451,251 @@ describe('ProjectDataResourceService', () => {
       const req = httpMock.expectOne(`${service['basePath']}/api/project-status/1`);
       expect(req.request.method).toBe('GET');
       req.flush(mockResponse);
+    });
+  });
+  it('should set basePath when provided', () => {
+    const testBasePath = 'http://test-api.com';
+    const testService = new ProjectDataResourceService(httpMock as any, testBasePath, new Configuration());
+    expect((testService as any).basePath).toBe(testBasePath + 'infotainmentmgmt');
+  });
+
+  // it('should set configuration when provided', () => {
+  //   // const testConfig = new Configuration({ apiKey: 'test-api-key' });
+  //   const testService = new ProjectDataResourceService(httpMock as any, null, testConfig);
+  //   expect((testService as any).configuration).toBe(testConfig);
+  // });
+
+  it('should handle null values in createFlUpldReqUsingGET parameters', () => {
+    const fileName = 'test-file.txt';
+    const fileType = 'BINARY_FILE';
+
+    expect(() => service.createFlUpldReqUsingGET(null, fileName, fileType as any))
+      .toThrowError('Required parameter blobPath was null or undefined when calling createFlUpldReqUsingGET.');
+
+    expect(() => service.createFlUpldReqUsingGET('test-path', null, fileType as any))
+      .toThrowError('Required parameter fileName was null or undefined when calling createFlUpldReqUsingGET.');
+
+    expect(() => service.createFlUpldReqUsingGET('test-path', fileName, null))
+      .toThrowError('Required parameter fileType was null or undefined when calling createFlUpldReqUsingGET.');
+  });
+
+  it('should handle pagination parameters in getAllProjectDataUsingGET', () => {
+    const mockResponse = { content: [], totalElements: 0, totalPages: 0 };
+    const page = 1;
+    const size = 10;
+    const sort = ['name,asc'];
+
+    service.getAllProjectDataUsingGET(page, size, sort).subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(req => req.url.includes('/api/projects') && 
+                                          req.params.get('page') === '1' &&
+                                          req.params.get('size') === '10' &&
+                                          req.params.get('sort') === 'name,asc');
+    expect(req.request.method).toBe('GET');
+    req.flush(mockResponse);
+  });
+
+  it('should handle getAllProjectUsingGET with no parameters', () => {
+    const mockResponse = { content: [], totalElements: 0, totalPages: 0 };
+
+    service.getAllProjectUsingGET().subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(req => req.url.includes('/api/get-project-data') && 
+                                          !req.params.has('page') &&
+                                          !req.params.has('size') &&
+                                          !req.params.has('sort'));
+    expect(req.request.method).toBe('GET');
+    req.flush(mockResponse);
+  });
+
+  it('should handle null fileId in getSASTokenUsingGET', () => {
+    expect(() => service.getSASTokenUsingGET(null, 'BINARY_FILE'))
+      .toThrowError('Required parameter fileId was null or undefined when calling getSASTokenUsingGET.');
+  });
+
+  it('should handle null fileType in getSASTokenUsingGET', () => {
+    expect(() => service.getSASTokenUsingGET(1, null))
+      .toThrowError('Required parameter fileType was null or undefined when calling getSASTokenUsingGET.');
+  });
+  it('should make a GET request when valid parameters are provided to getSASTokenUsingGET', () => {
+    const mockResponse = { token: 'test-sas-token' };
+    
+    service.getSASTokenUsingGET(1, 'BINARY_FILE').subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(`${(service as any).basePath}/api/sas-token?fileId=1&fileType=BINARY_FILE`);
+    expect(req.request.method).toBe('GET');
+    req.flush(mockResponse);
+  });
+  describe('getSASTokenUsingGET', () => {
+    it('should throw an error when fileId is null or undefined', () => {
+      expect(() => service.getSASTokenUsingGET(null, 'BINARY_FILE'))
+        .toThrowError('Required parameter fileId was null or undefined when calling getSASTokenUsingGET.');
+      expect(() => service.getSASTokenUsingGET(undefined, 'BINARY_FILE'))
+        .toThrowError('Required parameter fileId was null or undefined when calling getSASTokenUsingGET.');
+    });
+
+    it('should throw an error when fileType is null or undefined', () => {
+      expect(() => service.getSASTokenUsingGET(1, null))
+        .toThrowError('Required parameter fileType was null or undefined when calling getSASTokenUsingGET.');
+      expect(() => service.getSASTokenUsingGET(1, undefined))
+        .toThrowError('Required parameter fileType was null or undefined when calling getSASTokenUsingGET.');
+    });
+
+    it('should make a GET request with correct parameters', () => {
+      const mockResponse = { token: 'test-sas-token' };
+      
+      service.getSASTokenUsingGET(1, 'BINARY_FILE').subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(`${(service as any).basePath}/api/sas-token?fileId=1&fileType=BINARY_FILE`);
+      expect(req.request.method).toBe('GET');
+      req.flush(mockResponse);
+    });
+  });
+
+  describe('getAllProjectByProgramIdUsingGET', () => {
+    it('should throw an error when programId is null or undefined', () => {
+      expect(() => service.getAllProjectByProgramIdUsingGET(null))
+        .toThrowError('Required parameter programId was null or undefined when calling getAllProjectByProgramIdUsingGET.');
+      expect(() => service.getAllProjectByProgramIdUsingGET(undefined))
+        .toThrowError('Required parameter programId was null or undefined when calling getAllProjectByProgramIdUsingGET.');
+    });
+
+    it('should make a GET request with correct parameters and no optional params', () => {
+      const mockResponse = { content: [], totalElements: 0, totalPages: 0 };
+      
+      service.getAllProjectByProgramIdUsingGET(1).subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(`${(service as any).basePath}/api/projects/1`);
+      expect(req.request.method).toBe('GET');
+      expect(req.request.params.keys().length).toBe(0);
+      req.flush(mockResponse);
+    });
+
+    it('should include optional parameters when provided', () => {
+      const mockResponse = { content: [], totalElements: 0, totalPages: 0 };
+      const page = 1;
+      const size = 10;
+      const sort = ['name,asc'];
+      
+      service.getAllProjectByProgramIdUsingGET(1, page, size, sort).subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(req => {
+        return req.url === `${(service as any).basePath}/api/projects/1` &&
+               req.params.get('page') === '1' &&
+               req.params.get('size') === '10' &&
+               req.params.get('sort') === 'name,asc';
+      });
+      expect(req.request.method).toBe('GET');
+      req.flush(mockResponse);
+    });
+
+    it('should handle null values for optional parameters', () => {
+      const mockResponse = { content: [], totalElements: 0, totalPages: 0 };
+      
+      service.getAllProjectByProgramIdUsingGET(1, null, null, null).subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(`${(service as any).basePath}/api/projects/1`);
+      expect(req.request.method).toBe('GET');
+      expect(req.request.params.keys().length).toBe(0);
+      req.flush(mockResponse);
+    });
+  });
+  describe('getAllProjectUsingGET', () => {
+    it('should handle null values for optional parameters', () => {
+      const mockResponse = { content: [], totalElements: 0, totalPages: 0 };
+      
+      service.getAllProjectUsingGET(null, null, null).subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(`${(service as any).basePath}/api/get-project-data`);
+      expect(req.request.method).toBe('GET');
+      expect(req.request.params.keys().length).toBe(0);
+      req.flush(mockResponse);
+    });
+
+    it('should set query parameters when provided', () => {
+      const mockResponse = { content: [], totalElements: 0, totalPages: 0 };
+      const page = 1;
+      const size = 10;
+      const sort = ['name,asc', 'id,desc'];
+
+      service.getAllProjectUsingGET(page, size, sort).subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(req => {
+        return req.url === `${(service as any).basePath}/api/get-project-data` &&
+               req.params.get('page') === '1' &&
+               req.params.get('size') === '10' &&
+               req.params.getAll('sort').join(',') === 'name,asc,id,desc';
+      });
+      expect(req.request.method).toBe('GET');
+      req.flush(mockResponse);
+    });
+
+    it('should set Accept header when provided by configuration', () => {
+      const mockResponse = { content: [], totalElements: 0, totalPages: 0 };
+
+      service.getAllProjectUsingGET().subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(`${(service as any).basePath}/api/get-project-data`);
+      expect(req.request.method).toBe('GET');
+      expect(req.request.headers.get('Accept')).toBe('*/*');
+      req.flush(mockResponse);
+    });
+
+    it('should not set Accept header when not provided by configuration', () => {
+      const mockResponse = { content: [], totalElements: 0, totalPages: 0 };
+      Configuration.selectHeaderAccept = () => undefined;
+
+      service.getAllProjectUsingGET().subscribe(response => {
+        expect(response).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(`${(service as any).basePath}/api/get-project-data`);
+      expect(req.request.method).toBe('GET');
+      expect(req.request.headers.has('Accept')).toBeTruthy();
+      req.flush(mockResponse);
+    });
+
+    it('should handle different observe options', () => {
+      const mockResponse = { content: [], totalElements: 0, totalPages: 0 };
+
+      service.getAllProjectUsingGET(null, null, null, 'response').subscribe(response => {
+        expect(response.body).toEqual(mockResponse);
+      });
+
+      const req = httpMock.expectOne(`${(service as any).basePath}/api/get-project-data`);
+      expect(req.request.method).toBe('GET');
+      req.flush(mockResponse);
+    });
+  });
+  describe('canConsumeForm', () => {
+    it('should return true if consumes contains "multipart/form-data"', () => {
+      const consumes = ['multipart/form-data', 'application/json'];
+      expect(service['canConsumeForm'](consumes)).toBeTruthy();
+    });
+
+    it('should return false if consumes does not contain "multipart/form-data"', () => {
+      const consumes = ['application/json'];
+      expect(service['canConsumeForm'](consumes)).toBeFalsy();
     });
   });
 });

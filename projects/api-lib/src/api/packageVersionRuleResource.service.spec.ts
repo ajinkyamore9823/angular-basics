@@ -125,4 +125,77 @@ describe('PackageVersionRuleResourceService', () => {
     expect(req.request.method).toBe('PUT');
     req.flush(mockRule);
   });
+  describe('canConsumeForm', () => {
+    it('should return true if consumes contains "multipart/form-data"', () => {
+      const consumes = ['multipart/form-data', 'application/json'];
+      expect(service['canConsumeForm'](consumes)).toBeTruthy();
+    });
+
+    it('should return false if consumes does not contain "multipart/form-data"', () => {
+      const consumes = ['application/json'];
+      expect(service['canConsumeForm'](consumes)).toBeFalsy();
+    });
+  });
+  it('should handle pagination parameters in getAllPackageVersionRulesUsingGET', () => {
+    const mockRules: PackageVersionRule[] = [
+      { id: 1, major: 1, minor: 0, release: 0, createdOn: new Date(), packageData: {} as any }
+    ];
+
+    service.getAllPackageVersionRulesUsingGET(1, 10, ['name,asc']).subscribe(response => {
+      expect(response).toEqual(mockRules);
+    });
+
+    const req = httpMock.expectOne(req => 
+      req.url === `${(service as any).basePath}/api/package-version-rules` &&
+      req.params.get('page') === '1' &&
+      req.params.get('size') === '10' &&
+      req.params.get('sort') === 'name,asc'
+    );
+    expect(req.request.method).toBe('GET');
+    req.flush(mockRules);
+  });
+
+  it('should handle error when id is null in getPackageVersionRuleUsingGET', () => {
+    expect(() => service.getPackageVersionRuleUsingGET(null)).toThrowError(
+      'Required parameter id was null or undefined when calling getPackageVersionRuleUsingGET.'
+    );
+  });
+
+  it('should handle error when packageVersionRule is null in createPackageVersionRuleUsingPOST', () => {
+    expect(() => service.createPackageVersionRuleUsingPOST(null)).toThrowError(
+      'Required parameter packageVersionRule was null or undefined when calling createPackageVersionRuleUsingPOST.'
+    );
+  });
+
+  it('should handle error when packageVersionRule is null in updatePackageVersionRuleUsingPUT', () => {
+    expect(() => service.updatePackageVersionRuleUsingPUT(null)).toThrowError(
+      'Required parameter packageVersionRule was null or undefined when calling updatePackageVersionRuleUsingPUT.'
+    );
+  });
+
+  it('should correctly set Accept header in getPackageVersionRuleUsingGET', () => {
+    const mockRule: PackageVersionRule = { id: 1, major: 1, minor: 0, release: 0, createdOn: new Date(), packageData: {} as any };
+
+    service.getPackageVersionRuleUsingGET(1).subscribe(response => {
+      expect(response).toEqual(mockRule);
+    });
+
+    const req = httpMock.expectOne(`${(service as any).basePath}/api/package-version-rules/1`);
+    expect(req.request.method).toBe('GET');
+    expect(req.request.headers.get('Accept')).toBe('*/*');
+    req.flush(mockRule);
+  });
+
+  it('should correctly set Content-Type header in updatePackageVersionRuleUsingPUT', () => {
+    const mockRule: PackageVersionRule = { id: 1, major: 1, minor: 0, release: 0, createdOn: new Date(), packageData: {} as any };
+
+    service.updatePackageVersionRuleUsingPUT(mockRule).subscribe(response => {
+      expect(response).toEqual(mockRule);
+    });
+
+    const req = httpMock.expectOne(`${(service as any).basePath}/api/package-version-rules`);
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.headers.get('Content-Type')).toBe('application/json');
+    req.flush(mockRule);
+  });
 });

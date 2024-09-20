@@ -2,18 +2,24 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { TblActionMasterResourceService } from './tblActionMasterResource.service';
 import { TblActionMaster } from '../model/tblActionMaster';
+import { BASE_PATH } from 'api-lib';
 
 describe('TblActionMasterResourceService', () => {
   let service: TblActionMasterResourceService;
   let httpMock: HttpTestingController;
+  const mockBasePath = 'http://example.com/api';
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [TblActionMasterResourceService]
+      providers: [TblActionMasterResourceService,
+        { provide: BASE_PATH, useValue: mockBasePath }
+      ]
     });
     service = TestBed.inject(TblActionMasterResourceService);
     httpMock = TestBed.inject(HttpTestingController);
+
+    (service as any).basePath = 'http://example.com/api/healthmonitoring-management';
   });
 
   afterEach(() => {
@@ -105,4 +111,86 @@ describe('TblActionMasterResourceService', () => {
       req.flush(mockTblActionMaster);
     });
   });
+  describe('canConsumeForm', () => {
+    it('should return true if consumes contains "multipart/form-data"', () => {
+      const consumes = ['multipart/form-data', 'application/json'];
+      expect(service['canConsumeForm'](consumes)).toBeTruthy();
+    });
+
+    it('should return false if consumes does not contain "multipart/form-data"', () => {
+      const consumes = ['application/json'];
+      expect(service['canConsumeForm'](consumes)).toBeFalsy();
+    });
+  });
+  it('should set basePath correctly', () => {
+    expect((service as any).basePath).toBe('http://example.com/api/healthmonitoring-management');
+  });
+
+  // it('should handle undefined configuration', () => {
+  //   const serviceWithoutConfig = new TblActionMasterResourceService(TestBed.inject(HttpClientTestingModule), '/api', undefined);
+  //   expect((serviceWithoutConfig as any).configuration).toBeDefined();
+  // });
+
+  it('should return false for canConsumeForm when no "multipart/form-data"', () => {
+    const result = (service as any).canConsumeForm(['application/json']);
+    expect(result).toBeFalsy();
+  });
+
+  it('should return true for canConsumeForm when "multipart/form-data" is present', () => {
+    const result = (service as any).canConsumeForm(['multipart/form-data', 'application/json']);
+    expect(result).toBeTruthy();
+  });
+
+  it('should throw an error when createTblActionMasterUsingPOST is called with null', () => {
+    expect(() => service.createTblActionMasterUsingPOST(null)).toThrowError('Required parameter tblActionMaster was null or undefined when calling createTblActionMasterUsingPOST.');
+  });
+
+  it('should throw an error when deleteTblActionMasterUsingDELETE is called with null', () => {
+    expect(() => service.deleteTblActionMasterUsingDELETE(null)).toThrowError('Required parameter id was null or undefined when calling deleteTblActionMasterUsingDELETE.');
+  });
+
+  it('should throw an error when getTblActionMasterUsingGET is called with null', () => {
+    expect(() => service.getTblActionMasterUsingGET(null)).toThrowError('Required parameter id was null or undefined when calling getTblActionMasterUsingGET.');
+  });
+
+  it('should throw an error when updateTblActionMasterUsingPUT is called with null', () => {
+    expect(() => service.updateTblActionMasterUsingPUT(null)).toThrowError('Required parameter tblActionMaster was null or undefined when calling updateTblActionMasterUsingPUT.');
+  });
+
+  it('should handle getAllTblActionMastersUsingGET with no parameters', () => {
+    const mockResponse: TblActionMaster[] = [
+      { id: 1, actionName: 'Action 1', isActive: true },
+      { id: 2, actionName: 'Action 2', isActive: false }
+    ];
+
+    service.getAllTblActionMastersUsingGET().subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(`${(service as any).basePath}/api/action-masters`);
+    expect(req.request.method).toBe('GET');
+    req.flush(mockResponse);
+  });
+
+  it('should handle getAllTblActionMastersUsingGET with all parameters', () => {
+    const mockResponse: TblActionMaster[] = [
+      { id: 1, actionName: 'Action 1', isActive: true },
+      { id: 2, actionName: 'Action 2', isActive: false }
+    ];
+
+    service.getAllTblActionMastersUsingGET(1, 10, ['name,asc']).subscribe(response => {
+      expect(response).toEqual(mockResponse);
+    });
+
+    const req = httpMock.expectOne(request => 
+      request.url === `${(service as any).basePath}/api/action-masters` &&
+      request.method === 'GET' &&
+      request.params.get('page') === '1' &&
+      request.params.get('size') === '10' &&
+      request.params.get('sort') === 'name,asc'
+    );
+    req.flush(mockResponse);
+  });
+  
+
 });
