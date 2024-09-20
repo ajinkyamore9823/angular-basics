@@ -15,6 +15,7 @@ export class DriverDetailsFeatureTabsComponent implements OnInit {
   @Input() AlertCount:number;
   @Input() totalDistance:number;
   @Input() faultCount:number;
+  @Input() userPreDistance:any;
 
   @Output() optionEmitter: EventEmitter<DriverDetailsOptions> = new EventEmitter<DriverDetailsOptions>();
   constructor() { }

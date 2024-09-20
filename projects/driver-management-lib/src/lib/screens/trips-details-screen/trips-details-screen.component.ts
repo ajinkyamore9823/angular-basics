@@ -28,6 +28,7 @@ export class TripsDetailsScreenComponent implements OnInit, OnChanges {
   selectedTrip;
   displayedColumns: string[] = ['reportName', 'generatedOn', 'sms', 'email', 'notification', 'download'];
   @Input() driverId: number;
+  userPreDistance = '';
 
   constructor(private driverScoreControllerService: DriverScoreControllerService) { }
 
@@ -46,12 +47,13 @@ export class TripsDetailsScreenComponent implements OnInit, OnChanges {
     this.totalTrips = [];
 
     this.driverScoreControllerService.getAllTripsByDriverIdUsingGET(this.driverId).subscribe(res => {
+      this.userPreDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
       if(res.trackingTripDetails.length){
         this.totalTrips = res.trackingTripDetails.map(ele => {
           return {
             tripId: ele.trackingSessionId,
             tripName: 'Trip_' + ele.trackingSessionId,
-            distance: ele.distance + ' ' + ele.distanceUnit,
+            distance: ele.distance + ' ' + this.userPreDistance,
             vehicle: ele.registrationNumber,
             vin: ele.vin,
             location : ele.location

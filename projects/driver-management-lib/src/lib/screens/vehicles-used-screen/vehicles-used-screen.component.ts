@@ -22,10 +22,17 @@ export class VehiclesUsedScreenComponent implements OnInit,OnChanges {
     { value: "25" },
   ];
 
-  vehiclesDisplayedColumns: string[] = ['DRIVER_MANAGEMENT.DASHBOARD.VEHICLE_REGISTRATION', 'DRIVER_MANAGEMENT.DASHBOARD.TRIPS', 'DRIVER_MANAGEMENT.DASHBOARD.TOTAL_DISTANCE', 'DRIVER_MANAGEMENT.DASHBOARD.FAULTS', 'DRIVER_MANAGEMENT.DASHBOARD.ALERTS',' '];
+  vehiclesDisplayedColumns: string[] = [
+    'DRIVER_MANAGEMENT.DASHBOARD.VEHICLE_REGISTRATION', 
+    'DRIVER_MANAGEMENT.DASHBOARD.TRIPS', 
+    'DRIVER_MANAGEMENT.DASHBOARD.TOTAL_DISTANCE_KM', 
+    'DRIVER_MANAGEMENT.DASHBOARD.FAULTS', 
+    'DRIVER_MANAGEMENT.DASHBOARD.ALERTS',
+    ' '];
 
   vehicleDataSource = [];
   paginatedRows = [[]];
+  userPreDistance = '';
 
   constructor(private driverScoreControllerService:DriverScoreControllerService) { }
  
@@ -35,6 +42,10 @@ export class VehiclesUsedScreenComponent implements OnInit,OnChanges {
 
   getVehicleList(){
     this.driverScoreControllerService.getAllVehiclesByDriverIdUsingGET(this.driverId).subscribe(res => {
+      this.userPreDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
+      this.vehiclesDisplayedColumns[2] = this.userPreDistance === 'miles' ? 
+      'DRIVER_MANAGEMENT.DASHBOARD.TOTAL_DISTANCE_MILES' : 
+      'DRIVER_MANAGEMENT.DASHBOARD.TOTAL_DISTANCE_KM';
       this.createTableArray(res);
     })
   }
@@ -43,15 +54,27 @@ export class VehiclesUsedScreenComponent implements OnInit,OnChanges {
   }
 
   createTableArray(res){
+    if(this.userPreDistance === 'miles') {
     this.vehicleDataSource = res.vehicleDetails.map(ele => {
       return {
         'DRIVER_MANAGEMENT.DASHBOARD.VEHICLE_REGISTRATION' : ele.regNumber,
         'DRIVER_MANAGEMENT.DASHBOARD.TRIPS':ele.tripCount,
-        'DRIVER_MANAGEMENT.DASHBOARD.TOTAL_DISTANCE':ele.totalDistance,
+        'DRIVER_MANAGEMENT.DASHBOARD.TOTAL_DISTANCE_MILES':ele.totalDistance,
         'DRIVER_MANAGEMENT.DASHBOARD.FAULTS':ele.faultCount,
         'DRIVER_MANAGEMENT.DASHBOARD.ALERTS':ele.alertCount
       };
     })
+  }else {
+    this.vehicleDataSource = res.vehicleDetails.map(ele => {
+      return {
+        'DRIVER_MANAGEMENT.DASHBOARD.VEHICLE_REGISTRATION' : ele.regNumber,
+        'DRIVER_MANAGEMENT.DASHBOARD.TRIPS':ele.tripCount,
+        'DRIVER_MANAGEMENT.DASHBOARD.TOTAL_DISTANCE_KM':ele.totalDistance,
+        'DRIVER_MANAGEMENT.DASHBOARD.FAULTS':ele.faultCount,
+        'DRIVER_MANAGEMENT.DASHBOARD.ALERTS':ele.alertCount
+      };
+    })
+  }
     this.createPagination();
   }
 

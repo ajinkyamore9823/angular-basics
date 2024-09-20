@@ -13,12 +13,15 @@
 
 export interface DriverStatsDTO { 
     alertCount?: number;
+    displayUnitDistance?: string;
     distUnit?: string;
     driverId?: number;
     driverName?: string;
     driverScore?: number;
     faultCount?: number;
+    systemDefaultUnitDistance?: string;
     totalDist?: number;
     tripCount?: number;
+    userPrefUnitDistance?: string;
     vehiclesCount?: number;
 }
