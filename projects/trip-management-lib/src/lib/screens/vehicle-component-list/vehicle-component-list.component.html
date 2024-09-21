@@ -171,13 +171,19 @@
                 {{value}}
               </ng-template>
             </ngx-datatable-column>
+            
+            <ngx-datatable-column headerClass="percentage-class" cellClass="percentage-class" 
+              name="" prop="remainingLifePercentage" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="1">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                {{value}}%
+              </ng-template>
+            </ngx-datatable-column>
 
             <ngx-datatable-column headerClass="status-class" cellClass="status-class"
               name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.HEALTH_STATUS'|translate}}"
               prop="progressBarData" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="300">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 <div class="component-progress">
-                  {{value.remainingLifePercentage}}%
                   <div class="progress">
                     <div class="progress-bar" [ngClass]="value.status.toLowerCase()"
                       [style.width.%]="value.remainingLifePercentage"></div>

@@ -20,13 +20,17 @@
                 {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLES'|translate}} {{totalVehicles}} </div>
             </div>
             <div class="btn-container">
-              <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+              <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
                 (click)="onDownloadClick('XLS')">XLS</button>
-              <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+              <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
                 (click)="onDownloadClick('CSV')">CSV</button>
-              <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+              <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
                 (click)="onDownloadClick('PDF')">PDF</button>
               </div>
+
+              <ng-template #downloadTooltip>
+                {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.DOWNLOAD_TOOLTIP' | translate}}
+              </ng-template>
             <div class="grouping">
               <button *ngIf="!showFilter" class="btn-class" (click)="toggleFilter()">
                 <img class="icon-class" src="assets/img/trip_planning_filter.png" alt="Filter">
@@ -114,7 +118,7 @@
 
           <div *ngIf="!showFilter">
           <div class="card-container">
-            <mat-card class="vehicle-card" *ngFor="let item of allVehicles" (click)="item.vehicleId !== selectedVehicle.vehicleId ? onSelectItem(item) : '' " [ngClass]="[getConnectionColor(item)]"
+            <mat-card class="vehicle-card" *ngFor="let item of allVehicles" (click)="item.vehicleId !== selectedVehicle?.vehicleId ? onSelectItem(item) : '' " [ngClass]="[getConnectionColor(item)]"
              [ngStyle]="{'border-left':getBorderColor(item)}">
               <mat-card-header class="mat-card-header">
                 <mat-card-title class="mat-card-header-span">
@@ -157,7 +161,7 @@
             </mat-card>
 
             <div *ngIf="allVehicles?.length === 0" class="mat-card-header-span m-10">
-              No Vehicle Found 
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.NO_VEHICLE_FOUND' | translate}}
             </div>
           </div>
           <div *ngIf="allVehicles?.length !== 0" class="row-sb p-3 vcenter center-align">
@@ -245,7 +249,7 @@
                         <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MODEL'|translate}}</span>
                         <div class="card-value-div">
                           {{
-                          selectedVehicle?.tblVehicleModel&&selectedVehicle?.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")
+                          selectedVehicle?.tblVehicleModel&&selectedVehicle?.tblVehicleModel?.model.replace("STREETFIGHTER","SEDAN")
                           || ''}}</div>
                       </div>
                     </div>
@@ -417,7 +421,7 @@
                     <div class="progress-bar" [ngClass]="comp.status.toLowerCase()" [style.width.%]="comp.remainingLifePercentage"></div>
                   </div>
                   <div class="component-info">
-                    <div class="component-remaining">{{ comp.remainingMiles }} {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MILES_REMAINING'|translate}} </div>
+                    <div class="component-remaining">{{ comp.remainingMiles }} </div>
                     <div class="component-version">{{ comp.version }}</div>
                   </div>
                 
@@ -566,7 +570,7 @@
               <div class="card-last-div">
                 <span class="vm-trip-card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.MODEL'|translate}}</span>
                 <div class="vm-trip-card-div">
-                  {{selectedVehicle?.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")}}</div>
+                  {{selectedVehicle?.tblVehicleModel?.model.replace("STREETFIGHTER","SEDAN")}}</div>
               </div>
             </div>
           </div>
@@ -669,7 +673,7 @@
                       <div class="to-data-div-4">
                         <span class="to-data-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.MODEL'|translate}}</span>
                         <div class="to-data-value-div">
-                          {{selectedVehicle?.tblVehicleModel.model.replace("STREETFIGHTER","SEDAN")}}
+                          {{selectedVehicle?.tblVehicleModel?.model.replace("STREETFIGHTER","SEDAN")}}
                         </div>
                       </div>
                     </div>
@@ -715,9 +719,12 @@
                   <div class="col-md-4 to-data-div-2">
                     <div class="to-data-div-3">
                       <div class="to-data-div-4">
-                        <span class="to-data-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE'|translate}}</span>
+                        <span class="to-data-span">{{ userPreDistance === 'miles' 
+                          ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_MILES' | translate) 
+                          : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM' | translate) }}
+                       </span>
                         <div class="to-data-value-div">
-                          {{uptoTwoDecimalData(selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM']) || '-' }}
+                          {{userPreDistance === 'miles' ? uptoTwoDecimalData(selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_MILES']) || '-'  : uptoTwoDecimalData(selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_KM']) || '-'}}
                         </div>
                       </div>
                     </div>
@@ -809,8 +816,10 @@
                     <div class="trip-card-inside">
 
                       <div class="label-value-div">
-                        <span class="trip-value">{{selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH'] || '-'}}</span>
-                        <span class="trip-label">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED'|translate}}</span>
+                        <span class="trip-value">{{userPreDistance === 'miles' ?  selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_MPH'] || '-' : selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH'] || '-'}}</span>
+                        <span class="trip-label">{{ userPreDistance === 'miles' 
+                          ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_MPH' | translate) 
+                          : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH' | translate) }}</span>
                       </div>
 
                       <div>
