@@ -149,15 +149,15 @@ label {
 }
 
 
-.search-wrapper {
+::ng-deep .search-wrapper {
   display: flex;
   border: 1px solid #7B7B7B;
   border-radius: 5px;
   padding: 10px 12px;
   align-items: center;
   // width: 470px;
-  width: 762px;
-  height: 50px;
+  // width: 762px;
+  height: 50px !important;
 
   .search-icon {
     height: 16px;
@@ -833,7 +833,7 @@ button>span {
   background: #34475400;
   min-width: 165px !important;
   width: 165px;
-  height: 42px;
+  height: 50px !important;
 }
 
 ::ng-deep #tripDrowpdown .menu-option-wrapper {
@@ -1644,10 +1644,10 @@ button>span {
 
   .view-dropdown {
     width: 165px;
-    height: 48px;
+    // height: 48px;
     text-align: -webkit-right;
-    margin-right: 15px;
-    padding: 0.6em;
+    margin-right: 10px;
+    // padding: 0.6em;
     padding-left: 0px;
   }
 
@@ -1663,7 +1663,7 @@ button>span {
     justify-content: center;
     align-items: center;
     width:fit-content;
-    height: 35px;
+    height: 50px;
 
     .download-icon-class {
       color: rgb(123, 123, 123);
