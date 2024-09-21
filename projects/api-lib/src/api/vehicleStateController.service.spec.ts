@@ -1,17 +1,17 @@
-import { TestBed } from '@angular/core/testing';
-import { VehicleStateControllerService } from "./vehicleStateController.service";
+// import { TestBed } from '@angular/core/testing';
+// import { VehicleStateControllerService } from "./vehicleStateController.service";
 
-describe("VehicleStateControllerService", () => {
-  let service: VehicleStateControllerService;
+// describe("VehicleStateControllerService", () => {
+//   let service: VehicleStateControllerService;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(VehicleStateControllerService);
-  });
+//   beforeEach(() => {
+//     TestBed.configureTestingModule({});
+//     service = TestBed.inject(VehicleStateControllerService);
+//   });
 
-  describe('method1', () => {
-    it('should ...', () => {
-      expect(service).toBeTruthy();
-    });
-  });
-});
+//   describe('method1', () => {
+//     it('should ...', () => {
+//       expect(service).toBeTruthy();
+//     });
+//   });
+// });

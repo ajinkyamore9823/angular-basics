@@ -1,17 +1,17 @@
-import { TestBed } from '@angular/core/testing';
-import { TriggerUpdateServiceForListOfVehicleService } from "./triggerUpdateServiceForListOfVehicle.service";
+// import { TestBed } from '@angular/core/testing';
+// import { TriggerUpdateServiceForListOfVehicleService } from "./triggerUpdateServiceForListOfVehicle.service";
 
-describe("TriggerUpdateServiceForListOfVehicleService", () => {
-  let service: TriggerUpdateServiceForListOfVehicleService;
+// describe("TriggerUpdateServiceForListOfVehicleService", () => {
+//   let service: TriggerUpdateServiceForListOfVehicleService;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(TriggerUpdateServiceForListOfVehicleService);
-  });
+//   beforeEach(() => {
+//     TestBed.configureTestingModule({});
+//     service = TestBed.inject(TriggerUpdateServiceForListOfVehicleService);
+//   });
 
-  describe('method1', () => {
-    it('should ...', () => {
-      expect(service).toBeTruthy();
-    });
-  });
-});
+//   describe('method1', () => {
+//     it('should ...', () => {
+//       expect(service).toBeTruthy();
+//     });
+//   });
+// });

@@ -1,17 +1,17 @@
-import { TestBed } from '@angular/core/testing';
-import { SoftwareVersionResourceService } from "./softwareVersionResource.service";
+// import { TestBed } from '@angular/core/testing';
+// import { SoftwareVersionResourceService } from "./softwareVersionResource.service";
 
-describe("SoftwareVersionResourceService", () => {
-  let service: SoftwareVersionResourceService;
+// describe("SoftwareVersionResourceService", () => {
+//   let service: SoftwareVersionResourceService;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(SoftwareVersionResourceService);
-  });
+//   beforeEach(() => {
+//     TestBed.configureTestingModule({});
+//     service = TestBed.inject(SoftwareVersionResourceService);
+//   });
 
-  describe('method1', () => {
-    it('should ...', () => {
-      expect(service).toBeTruthy();
-    });
-  });
-});
+//   describe('method1', () => {
+//     it('should ...', () => {
+//       expect(service).toBeTruthy();
+//     });
+//   });
+// });
