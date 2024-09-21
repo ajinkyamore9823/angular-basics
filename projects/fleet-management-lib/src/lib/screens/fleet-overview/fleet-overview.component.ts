@@ -21,7 +21,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   fleetList = [];
   fleetResponse = [];
   @ViewChild('trainedModel', { static: false }) trainModelDropdown: any;
-
+  distanceUserPref;
   vehicleStatusActive = 0;
   vehicleStatusAvailableForDuty = 0;
   vehicleStatusNotAvailable = 0;
@@ -632,9 +632,10 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
 
   getDistanceTripData() {
     let arr = [];
-
-    this.fleetResourceService.getTripsAndDistanceUsingGET(this.selectedFleet.fleetId).subscribe(res => {
-      this.currentDistance = res.totalDistanceMiles;
+    
+    this.fleetResourceService.getTripsAndDistanceUsingGET(this.selectedFleet.fleetId).subscribe((res:any) => {
+      this.distanceUserPref = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
+      this.currentDistance = this.distanceUserPref === 'miles' ? res.totalDistanceMiles : res.totalDistanceKm;
       this.currentTrips = res.totalTripCount;
       res.monthwiseTripDetails.forEach(ele => {
         let obj = {
@@ -646,7 +647,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
             },
             {
               name: 'Distance',
-              value: ele.distanceInMiles
+              value: this.distanceUserPref === 'miles' ? ele.distanceInMiles : ele.distanceInKm
             }
           ]
         }

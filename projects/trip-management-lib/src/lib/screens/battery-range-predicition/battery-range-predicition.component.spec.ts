@@ -101,12 +101,12 @@ describe('BatteryRangePredicitionComponent', () => {
 
   it('should fetch vehicle details and update properties on onVehicleChange', () => {
 
-
-    const res: any = [
-      // Your mock response here, adjust it based on your actual response structure
-      { total_od: 100, est_range: 50, st_lon: 0, st_lat: 0, en_lon: 1, en_lat: 1, st_time: 'start', end_time: 'end' },
-      { total_od: 10, est_range: 5, st_lon: 0, st_lat: 0, en_lon: 1, en_lat: 1, st_time: 'start', end_time: 'end' }
-    ]
+    const res: any = {
+      tripDetailsList: [
+        { total_od: 100, est_range: 50, st_lon: 0, st_lat: 0, en_lon: 1, en_lat: 1, st_time: 'start', end_time: 'end' },
+        { total_od: 10, est_range: 5, st_lon: 0, st_lat: 0, en_lon: 1, en_lat: 1, st_time: 'start', end_time: 'end' }
+      ]
+    };  
 
     spyOn(spybatteryRangeControllerService, 'getDetailsOfVinUsingGET').and.returnValue(of(res));
     const spyloadMap = spyOn(component, 'loadMap')
@@ -115,6 +115,7 @@ describe('BatteryRangePredicitionComponent', () => {
     component.onVehicleChange({ vin: '1' });
     fixture.detectChanges();
 
+    expect(component.tripDetailsList).toBeDefined();
     expect(component.xaxis).toEqual([100, 10]);
     expect(component.yaxis).toEqual([50, 5]);
     expect(component.startPoint).toEqual({ longitude: 0, latitude: 0 });
