@@ -206,25 +206,32 @@ export class EpsPredictionGraphsComponent implements OnInit, OnChanges {
   */
 
 
-  getHeatmapData(selectedDate) {
-    this.epsDataService.getPredictionGraphsResult(selectedDate.title, 'correlation_matrix').subscribe((resp) => {
-      const trainingResult = JSON.parse(resp);
-      if (trainingResult) {
-        this.axisCategories = trainingResult.columns.slice(1); // Exclude the first column
-        this.seriesData = [];
-        for (let i = 0; i < trainingResult.data.length; i++) {
-          const row = trainingResult.data[i];
-          for (let j = 1; j < row.length; j++) {
-            const value = row[j];
-            this.seriesData.push([j - 1, i, value]);
+    getHeatmapData(selectedDate) {
+      this.epsDataService.getPredictionGraphsResult(selectedDate.title, 'correlation_matrix').subscribe((resp) => {
+        const trainingResult = JSON.parse(resp);
+        
+        if (trainingResult) {
+          this.axisCategories = trainingResult.columns.slice(1); // Exclude the first column
+          this.seriesData = [];
+          
+          // Process the data directly
+          for (let i = 0; i < trainingResult.data.length; i++) {
+            const row = trainingResult.data[i];
+            for (let j = 1; j < row.length; j++) {
+              const value = row[j];
+              // Only push non-null values into seriesData
+              if (value !== null) {
+                this.seriesData.push([j - 1, i, value]);
+              }
+            }
           }
+          
+          // Extract values from seriesData
+          this.values = this.seriesData.map(entry => entry[2]);
+          this.createHeatMapChart();
         }
-        // Extract values from seriesData and filter out null values
-        this.values = this.seriesData.map(entry => entry[2]).filter(value => value !== null);
-        this.createHeatMapChart();
-      }
-    });
-  }
+      });
+    }
 
   createHeatMapChart() {
     const headElement = this.graphDiv1.nativeElement as HTMLElement
