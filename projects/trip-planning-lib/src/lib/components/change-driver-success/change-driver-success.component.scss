@@ -5,12 +5,12 @@
 
 // @import "../../popup2.scss";
 
-::ng-deep .mat-dialog-content {
-  overflow: hidden !important;
-  margin: 0px;
-  padding: 0px;
-  max-height: 75vh;
-}
+// ::ng-deep .mat-dialog-content {
+//   overflow: hidden !important;
+//   margin: 0px;
+//   padding: 0px;
+//   max-height: 75vh;
+// }
 .close-btn {
   position: relative;
   float: right;
@@ -19,22 +19,22 @@
   cursor: pointer;
 }
 
-::ng-deep .mat-dialog-container {
-  transform: none;
-  background: #202E38;
-  border: 1px solid var(--application-primary-color);
-  box-shadow: 0px 0px 30px 0px #C1D82F33;
-  border-radius: 8px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0px !important;
-  width: 100% !important;
-  height: 100% !important;
-  left: 561px;
-  color: #fff;
-}
+// ::ng-deep .mat-dialog-container {
+//   transform: none;
+//   background: #202E38;
+//   border: 1px solid var(--application-primary-color);
+//   box-shadow: 0px 0px 30px 0px #C1D82F33;
+//   border-radius: 8px;
+//   box-sizing: border-box;
+//   display: flex;
+//   flex-direction: column;
+//   align-items: flex-start;
+//   padding: 0px !important;
+//   width: 100% !important;
+//   height: 100% !important;
+//   left: 561px;
+//   color: #fff;
+// }
 
 .resolution-popup-class {
   padding: 30px 40px;
@@ -67,6 +67,11 @@
     line-height: 24px;
     text-align: center;
   }
+}
+
+.border-css {
+  border: 1px solid var(--application-primary-color);
+  color: #ffffff;
 }
 /*
     // jscpd:ignore-end

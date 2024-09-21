@@ -26,10 +26,12 @@
       "PREDICTIVE_FLEET_ANALYTCIS": "Análisis Predictivo de Flotas",
       "DISTANCE_AND_TRIPS": "Distancia y Viajes",
       "TOTAL_MILES": "Millas Totales",
+      "TOTAL_KILOMETERS": "Kilómetros totales",
       "TOTAL_TRIPS": "Viajes Totales",
       "TRIPS_COUNT": "Cantidad de Viajes",
       "DISTANCE_COVERED": "Distancia Recorrida",
-      "MILES": "millas",
+      "MILES": "Millas",
+      "KILOMETERS": "Kilómetros",
       "QUICK_LINKS": "Enlaces Rápidos",
       "VEHICLE_MONITORING": "Monitoreo de Vehículos",
       "VEHICLE_GEOFENCE": "Geocerca de Vehículos",
@@ -118,7 +120,9 @@
       "ACCESS_DENIED": "Acceso denegado",
       "DOSEN'T_HAVE_PERMISSION": "Su rol actual no tiene permiso para realizar la acción respectiva, comuníquese con el administrador",
       "PLEASE_WAIT": "Espere por favor",
-      "UPDATING_USER": "Actualizando usuario!"
+      "UPDATING_USER": "Actualizando usuario!",
+      "CONFIRM_EDIT_USER": "Confirmar Editar Usuario",
+      "CONFIRM_EDIT_DESC": "¿Está seguro de que desea editar la información del usuario? Tenga en cuenta que la información anterior no será recuperable."    
     }
   },
   "ROLE_MANAGEMENT": {
@@ -213,7 +217,9 @@
       "FAILED_TO_UPDATE_DESC": "Se produjo un error al actualizar la función. Vuelva a intentarlo más tarde.",
       "SELECT_DASHBOARD": "Seleccionar panel",
       "PLEASE_FILL_DETAILS": "Por favor complete los detalles que faltan",
-      "FILL_REQUIRED": "Por favor complete toda la información requerida"
+      "FILL_REQUIRED": "Por favor complete toda la información requerida",
+      "CONFIRM_EDIT_ROLE": "Confirmar Editar rol",
+      "CONFIRM_ROLE_DESC": "¿Está seguro de que desea editar la información del rol? Tenga en cuenta que la información anterior no será recuperable."
     }
   },
   "DEVICE_MANAEMENT": {
@@ -298,7 +304,9 @@
         "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo. Comuníquese con el administrador.",
         "FAILED_TO_UPDATE": "No se pudo actualizar el tipo de dispositivo",
         "FAILED_TO_UPDATE_DESC": "El tipo de dispositivo se utiliza actualmente para dispositivos integrados.",
-        "UPDATE_FAILED_DUE_TO": "El dispositivo de actualización falló debido a \"{{errorDetail}}\""
+        "UPDATE_FAILED_DUE_TO": "El dispositivo de actualización falló debido a \"{{errorDetail}}\"",
+        "CONFIRM_EDIT_DEVICE": "Confirmar Editar tipo de dispositivo",
+        "CONFIRM_EDIT_DEVICE_DESC": "¿Está seguro de que desea realizar cambios en el tipo de dispositivo? Una vez que se edita el tipo de dispositivo, los detalles antiguos no se pueden recuperar. "
       },
       "SOFTWARE_COMPONENTS": {
         "UPLOAD_ATTACHMENT": " Subir un archivo adjunto",
@@ -470,7 +478,10 @@
         "EDIT_GROUP": "Editar Grupo",
         "EDIT_DEVICE_GROUP": "Editar Grupo de Dispositivos",
         "SAVE_GROUP": "Guardar Grupo",
-        "ACCESS_DENIED": "Acceso denegado"
+        "ACCESS_DENIED": "Acceso denegado",
+        "ARE_U_SURE_EDIT": "¿Está seguro de que desea realizar cambios en el grupo de dispositivos? Una vez que se edita el grupo de dispositivos, los detalles antiguos no se pueden recuperar.",
+        "CONFIRM_EDIT_GROUP": "Confirmar editar grupo de dispositivos ",
+        "DO_U_WANT_CONTINUE": "¿Quieres continuar? Haga clic en \"Sí\" para continuar."
       }
     },
     "DEVICE_MONITORING": {
@@ -1693,14 +1704,17 @@
         "ARE_YOU_SURE_SELECTED_CAR": "¿Estás seguro de que has seleccionado un coche adicional para el viaje?",
         "CLICK_YES": "Haga clic en \"Sí\" para continuar.",
         "YES": "Sí",
-        "NO_VEHICLE_DATA_AVAILABLE":"No hay datos del vehículo disponibles"
-
+        "NO_VEHICLE_DATA_AVAILABLE":"No hay datos del vehículo disponibles",
+        "CONFIRM_EDIT_ROUTE": "Editar detalles de la ruta",
+        "CONFIRM_EDIT_ROUTE_DESC": "¿Está seguro de que desea realizar cambios en los detalles de la ruta? Una vez que se editan los detalles de la ruta, los detalles antiguos no se pueden recuperar. ",
+        "CONFIRM_EDIT_VEHICLE": "Editar vehículos y conductores ",
+        "CONFIRM_EDIT_VEHICLE_DESC": "¿Está seguro de que desea realizar cambios en el vehículo y los conductores? Una vez que se editan el vehículo y los conductores, los detalles antiguos no se pueden recuperar. "
       }
     },
     "VEHICLE_MONITORING": {
       "DASHBOARD": {
         "VEHICLE_MONITORING": "Monitoreo de vehículos",
-        "BREADCRUMB": "Gestión de vehículos > Monitoreo de vehículos",
+        "BREADCRUMB": "Gestión de rutas > Monitoreo de vehículos",
         "ENABLE_TRACKING": "Habilitar seguimiento",
         "DISABLE_TRACKING": "Deshabilitar seguimiento",
         "STATUS": "Estado",
@@ -1718,9 +1732,7 @@
         "NO_DATA_AVAILABLE": "Datos no disponibles",
         "ERROR": "Error !",
         "START_END_DATE": "La fecha y hora de inicio deben ser anteriores a la fecha y hora de finalización",
-        "TRACKING_STARTED_SUCCESSFULLY": "Viaje_{{trackingSessionId}} El seguimiento se inició correctamente",
-        "DOWNLOAD_CONFIRMATION" : "Está a punto de descargar la lista RUL de componentes disponible en Monitoreo de vehículos para",
-        "DOWNLOADED_SUCCESSFULLY": "Lista RUL de componentes descargada correctamente",
+        "TRACKING_STARTED_SUCCESSFULLY": "El seguimiento se inició correctamente Viaje_{{id}}",
         "FILTERS": "FILTROS",
         "SELECT_VEHICLE_TYPE": "Seleccione el tipo de vehículo",
         "SELECT": "Seleccionar",
@@ -1745,8 +1757,8 @@
         "MILES_REMAINING" : " Millas restantes",
         "KM_REMAINING": "KM restantes",
         "VEHICLE_HEALTH_NOT_FOUND": "Datos de estado del vehículo no disponibles.",
-        "OVERDUE": "Atrasada",
-        "VEHICLE_MAINTENANCE": "Mantenimiento de vehículos",
+        "RESOLUTION": "Resolución",
+        "RECOMMENDED_MAINTENANCE": "Mantenimiento recomendado",
         "VISIT_SERVICE_STATION": "por favor visite la estación de servicio.",
         "SCHEDULE_NOW": "Programar ahora",
         "NO_DATA_FOUND": "Datos no encontrados.",
@@ -1779,7 +1791,13 @@
         "GOOD":"Bueno",
         "BATTERY":"Batería",
         "FUEL":"Combustible",
-        "VIEW_ALL":"Ver todo"
+        "VIEW_ALL":"Ver todo",
+        "MILEAGE":"Kilometraje",
+        "VEHICLES_DOWNLOAD_MSG": "Está a punto de descargar la lista RUL de componentes para el total de vehículos: {{vehicleCount}} en formato {{fileFormat}}.",
+        "CLICK_CONFIRM": "Haga clic en \"Confirmar\" para continuar.",
+        "VEHICLE_SUCCESS_MSG": "Lista RUL de componentes para vehículos totales: {{vehicleCount}}.{{fileFormat}} se ha descargado correctamente",
+        "DOWNLOAD_TOOLTIP": "Descargar lista RUL de componentes",
+        "NO_VEHICLE_FOUND": "No se encontró ningún vehículo"
       },
       "TRIPS": {
         "MODEL": "Modelo",
@@ -1801,7 +1819,8 @@
         "STATUS": "Estado",
         "OVERALL_TRIP_SCORE": "Puntuación general del viaje",
         "STOPS": "Paradas",
-        "AVG_SPEED": "la velocidad promedio",
+        "AVG_SPEED_KMPH": "Velocidad promedio kmph",
+        "AVG_SPEED_MPH": "Velocidad promedio mph",
         "NO_LOCATION_DATA": "No se encontraron datos de ubicación para este viaje.",
         "SPEED_GRAPH_EVENTS": "Gráfico de velocidad y eventos",
         "SHOWING": "Demostración",
@@ -1809,8 +1828,9 @@
         "DOWNLOAD": "Descargar",
         "TRIP_NAME": "Nombre del viaje",
         "DISTANCE_IN_KM": "Distancia en kilómetros",
+        "DISTANCE_IN_MILES": "Distancia en millas",
         "DURATION_IN_HRS": "Duración en horas",
-        "AVG_SPEED_KPH": "Velocidad promedio kph",
+        "AVG_SPEED_KPH": "Velocidad promedio kmph",
         "START_TIME": "Hora de inicio",
         "END_TIME": "Hora de finalización",
         "THIS_WEEK": "Esta semana",
@@ -1818,12 +1838,13 @@
         "TODAY": "Hoy",
         "TRACKING_STARTED": "El seguimiento se inició correctamente",
         "VEHICLE_ACTIVE": "La sesión de seguimiento activo del vehículo ya existe.",
-        "TRACKING_STOPPED": "El seguimiento del viaje se detuvo correctamente_",
+        "TRACKING_STOPPED": "El seguimiento se detuvo correctamente para el viaje_{{id}}",
         "TRIP_MANAGEMENT":"Gestión de viajes",
         "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Gestión de viaje >> Detalles del viaje >> Ruta",
         "VIEW_DRIVER_SCORE":"Ver puntuación del conductor",
         "MAX_SPEED":"Máxima velocidad",
-        "LITTER_FUEL":"Combustible de basura",
+        "LITTER_FUEL":"Litro de combustible",
+        "GALLON_FUEL": "Galón de combustible",
         "OVERVIEW":"Descripción general"
       },
       "DATA": {
@@ -1839,7 +1860,7 @@
       },
       "EDIT": {
         "VEHICLE_MANAGEMENT": "Gestión de vehículos",
-        "BREADCRUMB": "Gestión de vehículos > Monitoreo de vehículos > Editar vehículo",
+        "BREADCRUMB": "Gestión de rutas > Monitoreo de vehículos > Editar vehículo",
         "FRIENDLY_NAME": "Nombre amigable:",
         "REGISTRATION_NO": "Número de registro",
         "EDIT_VEHICLE": "Editar vehículo",
@@ -1855,13 +1876,15 @@
         "FAILED_UPDATE_VEHICLE_DETAILS_DESC": "Actualmente, el vehículo se utiliza para dispositivos a bordo.",
         "ACCESS_DENIED": "Acceso denegado",
         "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo, comuníquese con el administrador",
-        "UPDATE_VEHICLE_FAILED_DUE_TO": "La actualización del vehículo falló debido a \"{{errorDetail}} \""
+        "UPDATE_VEHICLE_FAILED_DUE_TO": "La actualización del vehículo falló debido a \"{{errorDetail}} \"",
+        "CONFIRM_EDIT_VEHICLE_MONITOR": "Confirmar Editar vehículo",
+        "CONFIRM_EDIT_VEHICLE_MONITOR_DESC": "¿Está seguro de que desea realizar cambios en el seguimiento del vehículo? Una vez editado el seguimiento del vehículo, los detalles antiguos no se pueden recuperar. "
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Monitoreo de vehículos",
-        "BREADCRUMB": "Gestión de vehículos > Monitoreo de vehículos > Estado > Lista de componentes",
+        "BREADCRUMB": "Gestión de rutas > Monitoreo de vehículos > Estado > Lista de componentes",
         "COMPONENTS_LIST": "Lista de componentes",
-        "DOWNLOAD": "Descargar",
+        "CONFIRM_DOWNLOAD": "Confirmar descarga",
         "SORT_BY": "Ordenar por",
         "CRITICAL": "Crítica",
         "BELOW": "Abajo",
@@ -1876,10 +1899,17 @@
         "VERSION_HIGH": "Versión de mayor a menor",
         "CLEAR_FILTER": "Filtro claro",
         "YOU_ARE_ABOUT": "Está a punto de descargar la lista RUL de componentes para",
-        "FORMAT": "Formato: Excel",
+        "FORMAT": "Formato",
         "CANCEL_BUTTON": "CANCELAR",
         "DOWNLOAD_BUTTON": "DESCARGAR",
-        "MILES_REMAINING": "Millas restantes"
+        "MILES_REMAINING": "Millas restantes",
+        "COMPONENT_NAME": "Nombre del componente",
+        "VERSION": "Versión",
+        "REMAINING_USEFUL_LIFE": "Vida útil restante",
+        "HEALTH_STATUS": "Estado de salud",
+        "DOWNLOAD_AS": "Descargar como:",
+        "DOWNLOAD_CONFIRM_MSG": "Está a punto de descargar la lista RUL de componentes para VIN: {{vinId}} en formato {{fileFormat}}.",
+        "DOWNLOAD_SUCCESS_MSG": "Lista RUL de componentes para VIN: {{vinId}}.{{fileFormat}} se ha descargado correctamente"
       }
     },
     "VEHICLE_GEOFENCE": {
@@ -2211,7 +2241,9 @@
         "DAILY":"A DIARIO",
         "WEEKLY":"SEMANALMENTE",
         "MONTHLY":"MENSUAL",
-        "CUSTOM":"COSTUMBRE"
+        "CUSTOM":"COSTUMBRE",
+        "CONFIRM_EDIT_GEOFENCE": "Confirmar Editar Geocerca",
+        "CONFIRM_EDIT_GEOFENCE_DESC": "¿Está seguro de que desea realizar cambios en la geocerca del vehículo? Una vez que se edita la geocerca del vehículo, los detalles antiguos no se pueden recuperar. "
       }
     }
   },
@@ -2553,7 +2585,8 @@
       "POPULATION_AVG": "Promedio de población",
       "RANGE": "Rango",
       "TEMP_VARIATION": "Variación de temperatura",
-      "TEMPERATURE": "Temperatura (C)",
+      "TEMPERATURE_CELCIUS": "Temperatura (C)",
+      "TEMPERATURE_FAHRENHEIT": "Temperatura (F)",
       "CC_DEGRADATION": "Degradación del tiempo CC",
       "CC_SEC": "Tiempo-CC (sec)"
     },
@@ -2622,7 +2655,9 @@
       "FEATURE_RELEVANCE_SCORE": "Puntuación de Relevancia de Características (MAE)",
       "KEY_FACTORS_RUL": "Factores Clave para RUL",
       "BASELINE": "Línea de Base",
-      "CHARGE_CYCLE_NUMBER": "Número de Ciclos de Carga"
+      "CHARGE_CYCLE_NUMBER": "Número de Ciclos de Carga",
+      "EDIT_MSG_TITLE": "Confirmar Editar batería Li-on",
+      "EDIT_CONFIRM_MSG": "¿Está seguro de que desea realizar cambios en la batería Li-on? Una vez que se edita la batería de Li-on, los detalles antiguos no se pueden recuperar."
     },
     "ELECTRIC_POWER_STEERING": {
       "NEW_DATA": "NUEVOS DATOS",
@@ -2706,7 +2741,9 @@
       "UPLOADING": "Subiendo... ",
       "INVALID_FILE_FORMAT": "¡Formato de archivo inválido!",
       "DISCARD": "DESCARTAR",
-      "BROWSE_MORE": "BUSCAR MÁS"
+      "BROWSE_MORE": "BUSCAR MÁS",
+      "CONFIRM_EDIT_EPS": "Confirmar Editar Dirección asistida eléctrica",
+      "CONFIRM_EDIT_EPS_DESC": "¿Está seguro de que desea realizar cambios en la dirección asistida eléctrica? Una vez que se edita la dirección asistida eléctrica, los detalles antiguos no se pueden recuperar. "
     },
     "EV_RANGE_PREDECTION": {
       "DASHBOARD": {
@@ -2739,6 +2776,7 @@
       "GEO_RADIUS": "Radio de GeoFence",
       "DISTANCE_TRAVELLED_KM": "Distancia Recorrida (km)",
       "REMAINING_RANGE_KM": "Rango Restante (km)",
+      "REMAINING_RANGE_MILES": "Rango Restante (millas)",
       "START_TIME": "Hora de Inicio",
       "END_TIME": "Hora de Fin",
       "EDIT_DATA": "Editar Datos",
@@ -2748,7 +2786,11 @@
       "DATASET_EXIST_DESC": "El conjunto de datos con este título o ID de vehículo ya existe.",
       "FILE_NOT_SELECTED": "Archivo No Seleccionado",
       "PLEASE_SELECT_FILE": "Por favor seleccione archivos para subir",
-      "DATASET_UPLOADED_SUCCESS": "¡Conjunto de datos subido exitosamente!"
+      "DATASET_UPLOADED_SUCCESS": "¡Conjunto de datos subido exitosamente!",
+      "EDIT_MSG_TITLE": "Confirmar Editar predicción de rango EV",
+      "EDIT_CONFIRM_MSG": "¿Está seguro de que desea realizar cambios en las predicciones de rango EV? Una vez editadas las predicciones Ev-Range, los detalles antiguos no se pueden recuperar.",
+      "KM": "kilómetros",
+      "MILES": "millas"
     },
     "FLEET_INSIGHT_BATTERY": {
       "LOW": "Bajo",
@@ -3149,6 +3191,7 @@
     "LANGUAGE":"IDIOMA",
     "UUIT":"UUIT",
     "CLOSE-1": "Cerrar",
+    "CONFIRM_MSG": "¿Quieres continuar? Haga clic en \"Sí\" para continuar.",
     "SETTINGS": "Ajustes"
   },
   "COLLECTION NAME": "Nombre de la colección",

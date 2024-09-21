@@ -3,6 +3,7 @@ import { IntercomService } from '../services/intercom.service';
 import { LocalStorageService } from '../services/local-storage.service';
 import { TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
+import { UnitPreferencesResourceService } from 'api-lib';
 
 @Component({
   selector: 'app-header',
@@ -20,7 +21,6 @@ export class HeaderComponent implements OnInit {
   ];
 
   selectedLanguage = this.languages[0]; // Default to English
-
   constructor(
     private localStorageService: LocalStorageService,
     private intercom: IntercomService,

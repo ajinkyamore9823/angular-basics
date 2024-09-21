@@ -21,7 +21,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   fleetList = [];
   fleetResponse = [];
   @ViewChild('trainedModel', { static: false }) trainModelDropdown: any;
-
+  distanceUserPref;
   vehicleStatusActive = 0;
   vehicleStatusAvailableForDuty = 0;
   vehicleStatusNotAvailable = 0;
@@ -37,7 +37,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   */
   isAlertsAvailable = false;
   showMenu = false;
-  map: Atlas.Map;
+  map: any;
   popupRef: any;
   multi: any[];
   multi2: any[];
@@ -87,6 +87,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
   quickLinks: IQuickLinksData[] = [];
+  component: { source: any[]; }[];
   
   constructor(private campaignDataResourceService: CampaignDataResourceService,
     private deviceController: DeviceControllerService,
@@ -302,7 +303,6 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
 
   // To-Do - Remove unwanted code
   // processCampaignGraphResponse(data) {
-  //   console.log('ashwin',data)
   //   if (data && (Object.keys(data).length > 0)) {
   //     const monthName = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
   //     let resp = new Array<Object>();
@@ -372,6 +372,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     this.selectedFleet = event
     this.getAllGraphData();
   }
+
+  
 
   /*
     // jscpd:ignore-start
@@ -630,9 +632,10 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
 
   getDistanceTripData() {
     let arr = [];
-
-    this.fleetResourceService.getTripsAndDistanceUsingGET(this.selectedFleet.fleetId).subscribe(res => {
-      this.currentDistance = res.totalDistanceMiles;
+    
+    this.fleetResourceService.getTripsAndDistanceUsingGET(this.selectedFleet.fleetId).subscribe((res:any) => {
+      this.distanceUserPref = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
+      this.currentDistance = this.distanceUserPref === 'miles' ? res.totalDistanceMiles : res.totalDistanceKm;
       this.currentTrips = res.totalTripCount;
       res.monthwiseTripDetails.forEach(ele => {
         let obj = {
@@ -644,7 +647,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
             },
             {
               name: 'Distance',
-              value: ele.distanceInMiles
+              value: this.distanceUserPref === 'miles' ? ele.distanceInMiles : ele.distanceInKm
             }
           ]
         }

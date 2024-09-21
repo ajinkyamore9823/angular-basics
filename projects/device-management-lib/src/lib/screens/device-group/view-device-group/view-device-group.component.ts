@@ -40,6 +40,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
   NONE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NONE';
   OUT_OF_SERVICE = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.OUT_OF_SERVICE';
   DEGRADED = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.DEGRADED'
+  // component: { Map: jasmine.Spy<InferableFunction>; AuthenticationType: { subscriptionKey: string; }; control: { ZoomControl: jasmine.Spy<InferableFunction>; FullscreenControl: jasmine.Spy<InferableFunction>; }; ControlPosition: { BottomLeft: string; }; sources: { add: jasmine.Spy<InferableFunction>; }; layers: { add: jasmine.Spy<InferableFunction>; }; events: { add: jasmine.Spy<InferableFunction>; }; setCamera: jasmine.Spy<InferableFunction>; };
 
 
   constructor(
@@ -51,7 +52,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
     private commandExceService: CommandExecutionResourceService,
     private deviceGroupControllerService: DeviceGroupControllerService,
     private router: Router,
-    private cmdResourceService: CommandResourceService,
+    public cmdResourceService: CommandResourceService,
     public menuService: MenuService,
     public translateService: TranslateService
 
@@ -1205,38 +1206,21 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
 
 
   getStyle(one) {
-    // if (one && one.operationalStatus && one.faultStatus) {
-    //   if (one.operationalStatus.toLowerCase() === 'not in operation' && (one.faultStatus.toLowerCase() === 'none')) {
-    //     return 'solid 5px #FFD600';
-    //   }
-    //   if (one.operationalStatus.toLowerCase() === 'in operation' && (one.faultStatus.toLowerCase() === 'none')) {
-    //     return 'solid 5px #00B918';
-    //   }
-    //   // tslint:disable-next-line: max-line-length
-    //   if ((one.operationalStatus.toLowerCase() === 'in operation' || one.operationalStatus.toLowerCase() === 'not in operation') && (one.faultStatus.toLowerCase() === 'degraded')) {
-    //     return 'solid 5px #DF1E16';
-    //   }
-    //   // tslint:disable-next-line: max-line-length
-    //   if ((one.operationalStatus.toLowerCase() === 'in operation' || one.operationalStatus.toLowerCase() === 'not in operation') && (one.faultStatus.toLowerCase() === 'out of service')) {
-    //     return 'solid 5px orange';
-    //   }
-    // }
-
     if (one?.faultStatus !== 'None') {
       if (one?.faultStatus === 'Degraded') {
         return 'solid 5px #df1e16';
       } else if (one?.faultStatus === 'Out of Service') {
-        return 'solid 5px #f77c00'
+        return 'solid 5px #f77c00';
       }
     } else if (one?.operationalStatus === 'Not in Operation') {
       return 'solid 5px #df1e16';
     } else if (one?.connectionState === 'Offline') {
-      return 'solid 5px #666666'
+      return 'solid 5px #666666';
     } else {
-      return 'solid 5px #5aaa54'
+      return 'solid 5px #5aaa54';
     }
-
   }
+  
 
   getConenctionColor(one) {
     return one.connectionState === 'Connected' ? 'connected-card' : 'offline-card';

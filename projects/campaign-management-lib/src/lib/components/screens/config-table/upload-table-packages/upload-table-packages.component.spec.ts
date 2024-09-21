@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import {
   HttpClientTestingModule,
@@ -14,8 +14,9 @@ import { PackageVersionResourceService } from 'api-lib';
 import { PackageDataResourceService } from 'api-lib';
 import { UploadTablePackagesComponent } from './upload-table-packages.component';
 import { MatTableDataSource } from '@angular/material/table';
-import { Subscription, of } from 'rxjs';
+import { Subscription, of, throwError } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { HttpClient } from '@angular/common/http';
 
 describe('UploadTablePackagesComponent', () => {
   let component: UploadTablePackagesComponent;
@@ -26,6 +27,41 @@ describe('UploadTablePackagesComponent', () => {
   let fileParserServiceMock: Partial<FileParserService>;
   let intercomServiceMock: Partial<IntercomService>;
   let packageVersionServiceMock: Partial<PackageVersionResourceService>;
+  const mockFileParserData = [
+    { 
+      OpConfigurationManifestCollection:{
+        OpConfigurationManifest:{
+          'device-type':'type1',
+          submanifest:{
+            OpConfigurationSubmanifest:[
+              {'file-name':'file1','version':1.2},
+              {'file-name':'file2','version':1.3}]
+          }
+        }
+      }
+    },
+    { 
+      OpConfigurationManifestCollection:{
+        OpConfigurationManifest:{
+          'device-type':'type2',
+          submanifest:{
+            OpConfigurationSubmanifest:[
+              {'file-name':'file1','version':1.2},
+              {'file-name':'file2','version':1.3}]
+          }
+        }
+      }
+    }
+  ];
+  const mockFileUploadResource = { 
+    uuid: 'example-uuid', 
+    fileStorageUrl: 'https://example.azure.com/storage', 
+    uploadSecurityData: 'example-security-data' 
+  };
+  const mockPacakageVersionData = {
+    packageDataId: 1 ,
+    packageVersionId: 1
+  }
 
   beforeEach(() => {
     packageDataResourceService = jasmine.createSpyObj('PackageDataResourceService', ['updatePackageDataUsingPUT']);
@@ -34,9 +70,12 @@ describe('UploadTablePackagesComponent', () => {
       open: jasmine.createSpy('open').and.returnValue({ afterClosed: () => of({}) }),
     };
 
-    fileParserServiceMock = {
-      parseFileData: jasmine.createSpy('parseFileData').and.returnValue(of({})),
-    };
+    // fileParserServiceMock = {
+    //   parseFileData: jasmine.createSpy('parseFileData').and.returnValue(of(mockFileParserData)),
+    // };
+    const fileParserServiceStub = () => ({
+      parseFileData: (fileList, arg) => ({ subscribe: callback => callback(mockFileParserData) })
+    });
 
     intercomServiceMock = {
       showToaster: jasmine.createSpy('showToaster'),
@@ -62,15 +101,15 @@ describe('UploadTablePackagesComponent', () => {
     });
     const deviceTypeControllerServiceStub = () => ({});
     const fileUploadRequestResourceServiceStub = () => ({
-      createFlUpldReqUsingPOST: arg => ({ subscribe: f => f({}) }),
+      createFlUpldReqUsingPOST: arg => ( {subscribe: callback => callback(mockFileUploadResource) }),
       createBackendJobEntryForPackageProcessingUsingPOST: (
         arg,
         deviceTypeId
       ) => ({ subscribe: f => f({}) })
     });
-    const fileParserServiceStub = () => ({
-      parseFileData: (fileList, arg) => ({ subscribe: f => f({}) })
-    });
+    // const fileParserServiceStub = () => ({
+    //   parseFileData: (fileList, arg) => ({ subscribe: f => f({}) })
+    // });
     const intercomServiceStub = () => ({
       getISub: () => of({ customerId: 'test-customer-id' }),
       setSelectedModule: string => ({}),
@@ -85,13 +124,16 @@ describe('UploadTablePackagesComponent', () => {
         hardwareType,
         version,
         arg5
-      ) => ({ subscribe: f => f({}) }),
+      ) => ({ subscribe: f => f(mockPacakageVersionData) }),
       createPackageVersionUsingPOST: arg => ({ subscribe: f => f({}) }),
       updatePackageVersionUsingPUT: arg => ({ subscribe: f => f({}) })
     });
     const packageDataResourceServiceStub = () => ({
-      createPackageDataNewUsingPOST: arg => ({ subscribe: f => f({}) }),
+      createPackageDataNewUsingPOST: arg => ({ subscribe: f => f({packageDataId:1}) }),
       updatePackageDataUsingPUT: arg => ({ subscribe: f => f({}) })
+    });
+    const httpClientStub = ()=>({
+      put:(url,file,options)=>({ subscribe: callback=> callback({})})
     });
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule,TranslateModule.forRoot()],
@@ -118,17 +160,329 @@ describe('UploadTablePackagesComponent', () => {
           provide: PackageDataResourceService,
           useFactory: packageDataResourceServiceStub
         },
+        { provide: HttpClient , useFactory: httpClientStub},
         TranslateService
       ]
     });
     fixture = TestBed.createComponent(UploadTablePackagesComponent);
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
+    component.child = {
+      showC: false,
+      callShLib:()=>{}
+    };
   });
 
   it('can load instance', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should call onFileDropped',()=>{
+    const file = new File(['test'], 'test.zip', { type: 'application/zip' });
+    const fileList = [file];
+
+    const fileParser:FileParserService = fixture.debugElement.injector.get(FileParserService);
+    spyOn(fileParser, 'parseFileData').and.callThrough();
+
+    component.onFileDropped(fileList);
+  })
+
+  it('should handle createPackage',()=>{
+    component.uploadInfo = {
+      metaData: 'metaData',
+      packageDataId: 'packageDataId',
+      target: 'target',
+      version: '1',
+      fileName: 'fileName',
+      description: 'description',
+      activationDate: 'activationDate',
+      contentType: 'SOFTWARE',
+      fileUrl: null,
+      applyCampaign: false,
+      fileUploadRequestUuid: null,
+      jobType: 'SW_BUNDLE_PARSER',
+      deviceType: '',
+      title: '',
+      customerId: 1,
+      blobPath: 'sw-manifests/',
+      createdOn: new Date(),
+      fileType: 'SW_BUNDLE_FILE',
+      signingAgent: 'CLIENT_SIGNED',
+      targetType: 'DEVICE',
+      hardwareType: 'Mock Hardware',
+      deviceTypeId: 55,
+      expiryOn: null
+    };
+    const packageService: PackageDataResourceService
+    = fixture.debugElement.injector.get(PackageDataResourceService);
+    spyOn(packageService, 'createPackageDataNewUsingPOST').and.callThrough();
+    component.createPackage();
+    expect(component.uploadInfo.packageDataId).toEqual(1);
+  });
+
+  it('should handle createPackage error',()=>{
+    component.uploadInfo = {
+      metaData: 'metaData',
+      packageDataId: 'packageDataId',
+      target: 'target',
+      version: '1',
+      fileName: 'fileName',
+      description: 'description',
+      activationDate: 'activationDate',
+      contentType: 'SOFTWARE',
+      fileUrl: null,
+      applyCampaign: false,
+      fileUploadRequestUuid: null,
+      jobType: 'SW_BUNDLE_PARSER',
+      deviceType: '',
+      title: '',
+      customerId: 1,
+      blobPath: 'sw-manifests/',
+      createdOn: new Date(),
+      fileType: 'SW_BUNDLE_FILE',
+      signingAgent: 'CLIENT_SIGNED',
+      targetType: 'DEVICE',
+      hardwareType: 'Mock Hardware',
+      deviceTypeId: 55,
+      expiryOn: null
+    };
+    const packageService: PackageDataResourceService
+    = fixture.debugElement.injector.get(PackageDataResourceService);
+    spyOn(packageService, 'createPackageDataNewUsingPOST').and.returnValue(throwError({status:403}));
+    component.createPackage();
+  });
+
+  it('should call startUploadFlow',()=>{
+    component.contentOptions.createBtn='Next';
+    component.startUploadFlow();
+  })
+
+  it('should call startUploadFlow else part',()=>{
+    component.contentOptions.createBtn='';
+
+    component.uploadInfo.title='';
+    component.startUploadFlow();
+
+    component.uploadInfo.title='Jack Sparrow';
+    component.uploadInfo.description = '';
+    component.startUploadFlow()
+  })
+
+  it('should call startUploadFlow else part description',()=>{
+    component.contentOptions.createBtn='';
+    component.uploadInfo.title='Jack Sparrow';
+
+    component.uploadInfo.description = 'ab';
+    component.startUploadFlow();
+
+    component.uploadInfo.description = 'abcd';
+    component.uploadInfo.hardwareType='';
+    component.startUploadFlow();
+
+    component.uploadInfo.description = 'abcd';
+    component.uploadInfo.hardwareType='smartphone';
+    component.uploadInfo.activationDate=null;
+    component.startUploadFlow();
+
+    component.uploadInfo.description = 'abcd';
+    component.uploadInfo.hardwareType='smartphone';
+    component.uploadInfo.activationDate=new Date('2023-3-12');
+    component.startUploadFlow();
+  });
+
+  it('should handle formDataChanged',()=>{
+    const event = {
+      title:'File Upload',
+      description:'desc',
+      activationDate:'2023-10-10',
+      deviceType:'Smart Device'
+    };
+    component.formDataChanged(event);
+    expect(component.formData).toEqual(event);
+    expect(component.uploadInfo.title).toEqual(event.title);
+    expect(component.uploadInfo.description).toEqual(event.description);
+    expect(component.uploadInfo.activationDate).toEqual(event.activationDate);
+    expect(component.uploadInfo.hardwareType).toEqual(event.deviceType);
+    expect(component.uploadInfo.deviceType).toEqual(event.deviceType);
+  })
+
+  it('should handle searchPackage method call',()=>{
+    component.file = new File(['file1'], 'example.txt');
+    const packageService: PackageVersionResourceService
+    = fixture.debugElement.injector.get(PackageVersionResourceService);
+    spyOn(packageService, 'getPackageVersionBySearchParamUsingPOST').and.callThrough();
+
+    component.searchPackage();
+  });
+
+  it('should create file upload request and upload file', () => {
+    component.file = new File(['file1'], 'example.txt');
+    component.uploadInfo = {
+      metaData: 'metaData',
+      packageDataId: 'packageDataId',
+      target: 'target',
+      version: '1',
+      fileName: 'fileName',
+      description: 'description',
+      activationDate: 'activationDate',
+      contentType: 'SOFTWARE',
+      fileUrl: null,
+      applyCampaign: false,
+      fileUploadRequestUuid: null,
+      jobType: 'SW_BUNDLE_PARSER',
+      deviceType: '',
+      title: '',
+      customerId: 1,
+      blobPath: 'sw-manifests/',
+      createdOn: new Date(),
+      fileType: 'SW_BUNDLE_FILE',
+      signingAgent: 'CLIENT_SIGNED',
+      targetType: 'DEVICE',
+      hardwareType: null,
+      deviceTypeId: 55,
+      expiryOn: null
+    };
+    component.fileUploadToAzureUrlPart = 'azure.com/storage';
+    const fileUploadResourcesServ: FileUploadRequestResourceService
+    = fixture.debugElement.injector.get(FileUploadRequestResourceService);
+
+    spyOn(fileUploadResourcesServ, 'createFlUpldReqUsingPOST').and.callThrough();
+
+    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    const dialogRefSpy = spyOn(dialogServ, 'open').and.callThrough();
+
+    const httpServ:HttpClient = fixture.debugElement.injector.get(HttpClient);
+    spyOn(httpServ, 'put').and.callThrough();
+
+    component.uploadSoftwareFile();
+
+    expect(fileUploadResourcesServ.createFlUpldReqUsingPOST).toHaveBeenCalled();
+    expect(dialogRefSpy).toHaveBeenCalled();
+  });
+
+  it('should handle error while uploading file', () => {
+    component.file = new File(['file1'], 'example.txt');
+    component.uploadInfo = {
+      metaData: 'metaData',
+      packageDataId: 'packageDataId',
+      target: 'target',
+      version: '1',
+      fileName: 'fileName',
+      description: 'description',
+      activationDate: 'activationDate',
+      contentType: 'SOFTWARE',
+      fileUrl: null,
+      applyCampaign: false,
+      fileUploadRequestUuid: null,
+      jobType: 'SW_BUNDLE_PARSER',
+      deviceType: '',
+      title: '',
+      customerId: 1,
+      blobPath: 'sw-manifests/',
+      createdOn: new Date(),
+      fileType: 'SW_BUNDLE_FILE',
+      signingAgent: 'CLIENT_SIGNED',
+      targetType: 'DEVICE',
+      hardwareType: null,
+      deviceTypeId: 55,
+      expiryOn: null
+    };
+    component.fileUploadToAzureUrlPart = 'azure.com/storage';
+    const fileUploadResourcesServ: FileUploadRequestResourceService
+    = fixture.debugElement.injector.get(FileUploadRequestResourceService);
+
+    spyOn(fileUploadResourcesServ, 'createFlUpldReqUsingPOST').and.callThrough();
+
+    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialogServ, 'open').and.callThrough();
+
+    const httpServ:HttpClient = fixture.debugElement.injector.get(HttpClient);
+    spyOn(httpServ, 'put').and.returnValue(throwError({status:403}));
+
+    component.uploadSoftwareFile();
+  });
+
+  it('should handle error of createFlUpldReqUsingPOST', () => {
+    component.file = new File(['file1'], 'example.zip');
+    const fileUploadResourcesServ: FileUploadRequestResourceService
+    = fixture.debugElement.injector.get(FileUploadRequestResourceService);
+
+    spyOn(fileUploadResourcesServ, 'createFlUpldReqUsingPOST').and.returnValue(throwError({status:403}));
+
+    const dialogServ:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialogServ, 'open').and.callThrough();
+
+    component.uploadSoftwareFile();
+  });
+
+
+  it('should handle file onUploadClicked correctly', () => {
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.id = 'file_input';
+    fileInput.hidden = true;
+    fileInput.accept = '.zip';
+    const file = new File(['content'], 'test.zip', { type: 'text/zip' });
+    component.isUploading=false;
+
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(file);
+
+    Object.defineProperty(fileInput, 'files', {
+      value: dataTransfer.files,
+    });
+
+    spyOn(document, 'getElementById').and.returnValue(fileInput);
+
+    fileInput.dispatchEvent(new Event('change'));
+    document.body.appendChild(fileInput);
+
+    component.onUploadClicked();
+    // tick(1000);
+
+    const changeEvent = new Event('change');
+    Object.defineProperty(changeEvent, 'target', {
+      value: {
+        files: dataTransfer.files,
+        value: 'test.zip',
+      },
+    });
+    fileInput.dispatchEvent(changeEvent);
+
+    document.body.removeChild(fileInput);
+  });
+
+  it('should show a toaster and return when isUploading is true', () => {
+    const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomServ,'showToaster').and.callThrough();
+
+    component.isUploading = true;
+  
+    component.onUploadClicked();
+  
+    expect(intercomServ.showToaster).not.toHaveBeenCalledWith(
+      'Please wait...',
+      'Please wait while file is uploading',
+      TOASTER_TYPES.WARNING
+    );
+  });
+
+
+  it('should show a toaster and return when isUploading is true - 2', () => {
+    const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomServ,'showToaster').and.callThrough();
+
+    component.isUploading = true;
+  
+    component.uploadSoftwareFile();
+  
+    expect(intercomServ.showToaster).not.toHaveBeenCalledWith(
+      'Please wait...',
+      'Please wait while file is uploading',
+      TOASTER_TYPES.ERROR
+    );
+  });
+
 
   it(`isDisabled has default value`, () => {
     expect(component.isDisabled).toEqual(true);
@@ -206,17 +560,6 @@ describe('UploadTablePackagesComponent', () => {
     });
   });
 
-  // describe('ngOnInit', () => {
-  //   it('makes expected calls', () => {
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(intercomServiceStub, 'setSelectedModule').and.callThrough();
-  //     component.ngOnInit();
-  //     expect(intercomServiceStub.setSelectedModule).toHaveBeenCalled();
-  //   });
-  // });
-
   describe('goBack', () => {
     it('makes expected calls', () => {
       const routerStub: Router = fixture.debugElement.injector.get(Router);
@@ -225,91 +568,6 @@ describe('UploadTablePackagesComponent', () => {
       expect(routerStub.navigateByUrl).toHaveBeenCalled();
     });
   });
-
-  // describe('onUploadClicked', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogStub: MatDialog = fixture.debugElement.injector.get(
-  //       MatDialog
-  //     );
-  //     const fileParserServiceStub: FileParserService = fixture.debugElement.injector.get(
-  //       FileParserService
-  //     );
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(matDialogStub, 'open').and.callThrough();
-  //     spyOn(fileParserServiceStub, 'parseFileData').and.callThrough();
-  //     spyOn(intercomServiceStub, 'showToaster').and.callThrough();
-  //     component.onUploadClicked();
-  //     expect(matDialogStub.open).toHaveBeenCalled();
-  //     expect(fileParserServiceStub.parseFileData).toHaveBeenCalled();
-  //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('searchPackage', () => {
-  //   it('makes expected calls', () => {
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     const packageVersionResourceServiceStub: PackageVersionResourceService = fixture.debugElement.injector.get(
-  //       PackageVersionResourceService
-  //     );
-  //     spyOn(component, 'createPackage').and.callThrough();
-  //     spyOn(component, 'updatePackage').and.callThrough();
-  //     spyOn(component, 'updatePackageVersion').and.callThrough();
-  //     spyOn(component, 'createPackageVersion').and.callThrough();
-  //     spyOn(intercomServiceStub, 'showToaster').and.callThrough();
-  //     spyOn(
-  //       packageVersionResourceServiceStub,
-  //       'getPackageVersionBySearchParamUsingPOST'
-  //     ).and.callThrough();
-  //     component.searchPackage();
-  //     expect(component.createPackage).toHaveBeenCalled();
-  //     expect(component.updatePackage).toHaveBeenCalled();
-  //     expect(component.updatePackageVersion).toHaveBeenCalled();
-  //     expect(component.createPackageVersion).toHaveBeenCalled();
-  //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
-  //     expect(
-  //       packageVersionResourceServiceStub.getPackageVersionBySearchParamUsingPOST
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('createPackage', () => {
-  //   it('makes expected calls', () => {
-  //     const matDialogStub: MatDialog = fixture.debugElement.injector.get(
-  //       MatDialog
-  //     );
-  //     const packageDataResourceServiceStub: PackageDataResourceService = fixture.debugElement.injector.get(
-  //       PackageDataResourceService
-  //     );
-  //     spyOn(matDialogStub, 'open').and.callThrough();
-  //     spyOn(
-  //       packageDataResourceServiceStub,
-  //       'createPackageDataNewUsingPOST'
-  //     ).and.callThrough();
-  //     component.createPackage();
-  //     expect(matDialogStub.open).toHaveBeenCalled();
-  //     expect(
-  //       packageDataResourceServiceStub.createPackageDataNewUsingPOST
-  //     ).toHaveBeenCalled();
-  //   });
-  // });
-
-  // describe('startUploadFlow', () => {
-  //   it('makes expected calls', () => {
-  //     const intercomServiceStub: IntercomService = fixture.debugElement.injector.get(
-  //       IntercomService
-  //     );
-  //     spyOn(component, 'searchPackage').and.callThrough();
-  //     spyOn(intercomServiceStub, 'showToaster').and.callThrough();
-  //     component.startUploadFlow();
-  //     expect(component.searchPackage).toHaveBeenCalled();
-  //     expect(intercomServiceStub.showToaster).toHaveBeenCalled();
-  //   });
-  // });
-
 
     it('should not throw any errors when afterTabSelected() is called', () => {
       expect(() => {
@@ -345,45 +603,6 @@ describe('UploadTablePackagesComponent', () => {
         expect(component.child.showC).toBe(false);
       });
     })
-
-  // it('should update formData and uploadInfo properties when called with event data', () => {
-  //   // Arrange
-  //   const mockEvent = {
-  //     title: 'Test Title',
-  //     description: 'Test Description',
-  //     activationDate: '2023-08-03',
-  //     deviceType: 'Test Device Type'
-  //   };
-  
-  //   // Act
-  //   component.formDataChanged(mockEvent);
-  
-  //   // Assert
-  //   expect(component.formData).toEqual(mockEvent);
-  //   expect(component.uploadInfo.title).toBe(mockEvent.title);
-  //   expect(component.uploadInfo.description).toBe(mockEvent.description);
-  //   expect(component.uploadInfo.activationDate).toBe(mockEvent.activationDate);
-  //   expect(component.uploadInfo.hardwareType).toBe(mockEvent.deviceType);
-  //   expect(component.uploadInfo.deviceType).toBe(mockEvent.deviceType);
-  // });
-  
-  // it('should call updatePackageDataUsingPUT with the correct payload', () => {
-  //   // Arrange
-  //   component.uploadInfo.packageDataId = 'test-id';
-  //   component.uploadInfo.metaData = { key: 'value' };
-  //   component.uploadInfo.title = 'Test Title';
-  
-  //   // Act
-  //   component.updatePackage({}); // Pass any mock data as argument (not used in the method)
-  
-  //   // Assert
-  //   const expectedPayload = {
-  //     id: component.uploadInfo.packageDataId,
-  //     metadata: component.uploadInfo.metaData,
-  //     title: component.uploadInfo.title
-  //   };
-  //   expect(packageDataResourceService.updatePackageDataUsingPUT).not.toHaveBeenCalledWith(expectedPayload);
-  // });
   
   it('should call updatePackageVersionUsingPUT with the correct payload', () => {
     // Arrange
