@@ -1,13 +1,11 @@
-import { AfterViewInit, ChangeDetectorRef, Component, HostListener, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { emailValidator, ErrorHandlingService, IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
-import { Location } from '@angular/common';
+import { emailValidator, ErrorHandlingService, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { AccountResourceService, UnitPreferencesResourceService, UserResourceService } from 'api-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable } from 'rxjs';
 
 @Component({
   selector: 'lib-unit-screen',
@@ -23,7 +21,7 @@ export class UnitScreenComponent implements OnInit {
     // Add more languages and flag URLs as needed
   ];
 
-  unitsTabEnum = 'ROLE_MANAGEMENT.UNIT_SCREEN.ACCOUNT_SETTINGS';
+  unitsTabEnum = 'ROLE_MANAGEMENT.UNIT_SCREEN.ACCOUNT_SETTINGS_TAB';
   mainContentOptions = {
     tabs: [this.unitsTabEnum]
   };
@@ -51,17 +49,15 @@ export class UnitScreenComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private routerEventsService: RouterEventsService,
     private router: Router,
     private dialog: MatDialog,
     private intercomService: IntercomService,
-    private location: Location,
     private unitPreferencesResourceService: UnitPreferencesResourceService,
     public errorHandlingService: ErrorHandlingService,
     private ngxSpinnerService: NgxSpinnerService,
     private userResourceService: UserResourceService,
     private accountResourceService: AccountResourceService,
-    private translateService:TranslateService
+    private translateService: TranslateService
 
   ) {
     this.createForm();
@@ -89,7 +85,7 @@ export class UnitScreenComponent implements OnInit {
     this.userProfileForm = this.formBuilder.group({
       emailId: [{ value: '', disabled: true }, [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]],
       phone: ['', [Validators.pattern(/^(\+\d{1,3}[\s]?)?\d{10}$/), Validators.required]],
-      address: ['']
+      address: ['',Validators.maxLength(100)]
     });
   }
 
@@ -299,16 +295,16 @@ export class UnitScreenComponent implements OnInit {
     this.accountResourceService.updateAccountSettingsUsingPOST(requestObj).subscribe(res => {
 
       let isLanguageChange = false;
-      if(this.userProfileRes?.preferredLang !== this.languageForm.controls['language']?.value?.code){
+      if (this.userProfileRes?.preferredLang !== this.languageForm.controls['language']?.value?.code) {
         isLanguageChange = true;
       }
       this.getUserDetails();
       this.getUserAndDropdownData();
-  
+
       const successPopup = this.dialog.open(PopupComponent, {
         data: {
-          title: 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE',
-          description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED',
+          title: 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_SAVE_SUCCESS_TITLE',
+          description: 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_SAVE_SUCCESS_DESCRIPTION',
           type: TOASTER_TYPES.SUCCESS
         }
       });
@@ -319,23 +315,23 @@ export class UnitScreenComponent implements OnInit {
         } else {
           this.router.navigate(['/screens/role-mgmt/account-settings']).then(() => {
             this.intercomService.setPersist('selectedUserLanguage', this.languageForm.controls['language']?.value);
-            this.translateService.use(this.languageForm.controls['language']?.value?.code);        
+            this.translateService.use(this.languageForm.controls['language']?.value?.code);
             window.location.reload();
           });
         }
       });
-    },(error) => {
-      if(error.error.title){
+    }, (error) => {
+      if (error.error.title) {
         this.intercomService.showToaster('COMMON.ERROR_TITLE', error.error.title, TOASTER_TYPES.ERROR);
       }
-  });
+    });
 
   }
 
   //on cancel click.
   cancelClick() {
     if (this.checkValuesWithOriginals()) {
-      this.manageRedirection();
+      this.router.navigate(['/screens/role-mgmt/account-settings']);
     } else {
       const confirmationPopupForCancel = this.dialog.open(PopupComponent, {
         data: {
@@ -349,19 +345,19 @@ export class UnitScreenComponent implements OnInit {
 
       confirmationPopupForCancel.afterClosed().subscribe((d) => {
         if (d.data === "success") {
-          this.router.navigate(['/screens/role-mgmt/account-settings'])
+          this.router.navigate(['/screens/role-mgmt/account-settings']);
         }
       });
     }
   }
 
-  // if we get previous ref then will go there else go to dashboard.
-  manageRedirection() {
-    let previousUrl = this.routerEventsService.getPreviousUrl();
-    if (previousUrl && previousUrl !== '/screens/role-mgmt/user-settings') {
-      this.location.back();
-    } else {
-      this.router.navigate(['/screens/dashboard'])
-    }
-  }
+  // if we get previous ref then will go there else go to dashboard.(Function not in use anymore)
+  // manageRedirection() {
+  //   let previousUrl = this.routerEventsService.getPreviousUrl();
+  //   if (previousUrl && previousUrl !== '/screens/role-mgmt/user-settings') {
+  //     this.location.back();
+  //   } else {
+  //     this.router.navigate(['/screens/dashboard'])
+  //   }
+  // }
 }

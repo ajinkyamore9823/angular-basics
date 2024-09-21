@@ -139,6 +139,13 @@
 
 .address-input-div {
   margin-top: 51px;
+  display: flex;
+  align-items: flex-start;
+  column-gap: 36px;
+}
+
+.mt-31{
+  margin-top: 31px;
 }
 
 .mr-top-50 {
