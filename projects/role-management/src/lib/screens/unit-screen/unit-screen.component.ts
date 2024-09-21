@@ -85,7 +85,7 @@ export class UnitScreenComponent implements OnInit {
     this.userProfileForm = this.formBuilder.group({
       emailId: [{ value: '', disabled: true }, [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]],
       phone: ['', [Validators.pattern(/^(\+\d{1,3}[\s]?)?\d{10}$/), Validators.required]],
-      address: ['',Validators.maxLength(100)]
+      address: ['', Validators.maxLength(100)]
     });
   }
 
@@ -226,8 +226,18 @@ export class UnitScreenComponent implements OnInit {
     restoreConfirmPopup.afterClosed().subscribe((d) => {
       if (d.data === "success") {
         this.unitForm.setValue(this.systemDefaults);
-        this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+        const restoreSuccessPopup = this.dialog.open(PopupComponent, {
+          data: {
+            title: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE',
+            description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED',
+            type: TOASTER_TYPES.SUCCESS
+          }
+        });
+        setTimeout(() => {
+          restoreSuccessPopup.close();
+        }, 5000);
       }
+
     });
   }
 
@@ -308,6 +318,10 @@ export class UnitScreenComponent implements OnInit {
           type: TOASTER_TYPES.SUCCESS
         }
       });
+
+      setTimeout(() => {
+        successPopup.close();
+      }, 5000);
 
       successPopup.afterClosed().subscribe((d) => {
         if (!isLanguageChange) {
