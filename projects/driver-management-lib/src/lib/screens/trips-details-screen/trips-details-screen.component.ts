@@ -1,4 +1,5 @@
 import {  Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { DriverScoreControllerService } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasService from 'azure-maps-rest';
@@ -30,7 +31,7 @@ export class TripsDetailsScreenComponent implements OnInit, OnChanges {
   @Input() driverId: number;
   userPreDistance = '';
 
-  constructor(private driverScoreControllerService: DriverScoreControllerService) { }
+  constructor(private driverScoreControllerService: DriverScoreControllerService, private translate: TranslateService) { }
 
   ngOnChanges(changes: SimpleChanges): void {
     this.getTripDetailsByDriver()
@@ -48,12 +49,15 @@ export class TripsDetailsScreenComponent implements OnInit, OnChanges {
 
     this.driverScoreControllerService.getAllTripsByDriverIdUsingGET(this.driverId).subscribe(res => {
       this.userPreDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
+      const distanceUnit = this.userPreDistance === 'miles' ? 
+          this.translate.instant('DRIVER_MANAGEMENT.DRIVER_HISTORY.MILES') : 
+          this.translate.instant('DRIVER_MANAGEMENT.DRIVER_HISTORY.KM');
       if(res.trackingTripDetails.length){
         this.totalTrips = res.trackingTripDetails.map(ele => {
           return {
             tripId: ele.trackingSessionId,
             tripName: 'Trip_' + ele.trackingSessionId,
-            distance: ele.distance + ' ' + this.userPreDistance,
+            distance: ele.distance + ' ' + distanceUnit,
             vehicle: ele.registrationNumber,
             vin: ele.vin,
             location : ele.location
