@@ -188,4 +188,27 @@ describe('EpsDataService', () => {
     });
   });  
 
+  it('should update the title and return the response', () => {
+    const oldTitle = 'Old Title';
+    const newTitle = 'New Title';
+    const expectedResponse = { success: true };
+
+    service.updateTitle(oldTitle, newTitle).subscribe(response => {
+      expect(response).toEqual(expectedResponse);
+    });
+
+    // Accessing the private property apiUrl using type assertion
+    const apiUrl = (service as any).apiUrl;
+
+    const req = httpMock.expectOne(`${apiUrl}/edit_title`);
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.headers.get('Content-Type')).toBe('application/json');
+    expect(req.request.body).toEqual(JSON.stringify({
+      old_title: oldTitle,
+      new_title: newTitle,
+    }));
+
+    // Respond with mock data
+    req.flush(expectedResponse);
+  });
 });

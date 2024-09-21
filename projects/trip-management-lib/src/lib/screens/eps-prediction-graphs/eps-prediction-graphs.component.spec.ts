@@ -349,4 +349,5 @@ describe('EpsPredictionGraphsComponent', () => {
     expect(component.silhouetteScores).toEqual([0.5, 0.7]);
     expect(component.createClusterModelChart).toHaveBeenCalled(); // Ensure this method was called
   });
+
 });
