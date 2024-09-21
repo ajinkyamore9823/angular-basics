@@ -3,6 +3,7 @@ import { HttpClientTestingModule, HttpTestingController } from '@angular/common/
 import { StateDefinerDTO } from '../model/stateDefinerDTO';
 import { TblStateDefiner } from '../model/tblStateDefiner';
 import { StateDefinerResourceService } from './stateDefinerResource.service';
+import { Configuration } from 'api-lib/configuration';
 
 describe('StateDefinerResourceService', () => {
   let service: StateDefinerResourceService;
@@ -99,5 +100,26 @@ describe('StateDefinerResourceService', () => {
       const consumes = ['application/json'];
       expect(service['canConsumeForm'](consumes)).toBeFalsy();
     });
+  });
+  it('should set basePath correctly when provided', () => {
+    const testBasePath = 'http://test.com';
+    const testService = new StateDefinerResourceService(httpMock as any, testBasePath, null);
+    expect((testService as any).basePath).toBe('http://test.com');
+  });
+
+  it('should set configuration correctly when provided', () => {
+    const testConfig: Configuration = {
+      apiKeys: { test: 'key' },
+      username: 'testuser',
+      password: 'testpass',
+      accessToken: 'testtoken',
+      basePath: 'http://test.com',
+      withCredentials: true,
+      selectHeaderContentType: (contentTypes: string[]) => contentTypes[0],
+      selectHeaderAccept: (accepts: string[]) => accepts[0],
+      isJsonMime: (mime: string) => /^application\/json/.test(mime)
+    };
+    const testService = new StateDefinerResourceService(httpMock as any, null, testConfig);
+    expect((testService as any).configuration).toEqual(testConfig);
   });
 });

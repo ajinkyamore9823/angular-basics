@@ -9,10 +9,13 @@ import { UpdateScheduleRequestDTO } from '../model/updateScheduleRequestDTO';
 import { UpdateScheduleResponseDTO } from '../model/updateScheduleResponseDTO';
 import { ActivateDeactivateScheduleResponseDTO } from '../model/activateDeactivateScheduleResponseDTO';
 import { RecepientDetailsDTO } from '../model/recepientDetailsDTO';
+import { Configuration } from 'api-lib/configuration';
+import { HttpTestingController } from '@angular/common/http/testing';
 
 describe('TblScheduleControllerService', () => {
   let service: TblScheduleControllerService;
   let httpClientSpy: jasmine.SpyObj<HttpClient>;
+  let httpMock: HttpTestingController;
 
   beforeEach(() => {
     httpClientSpy = jasmine.createSpyObj('HttpClient', ['get', 'post', 'put', 'delete']);
@@ -198,5 +201,26 @@ describe('TblScheduleControllerService', () => {
       const consumes = ['application/json'];
       expect(service['canConsumeForm'](consumes)).toBeFalsy();
     });
+  });
+  it('should set basePath correctly when provided', () => {
+    const testBasePath = 'http://test.com';
+    const testService = new TblScheduleControllerService(httpMock as any, testBasePath, null);
+    expect((testService as any).basePath).toBe('http://test.comgeofencing');
+  });
+
+  it('should set configuration correctly when provided', () => {
+    const testConfig: Configuration = {
+      apiKeys: { test: 'key' },
+      username: 'testuser',
+      password: 'testpass',
+      accessToken: 'testtoken',
+      basePath: 'http://test.com',
+      withCredentials: true,
+      selectHeaderContentType: (contentTypes: string[]) => contentTypes[0],
+      selectHeaderAccept: (accepts: string[]) => accepts[0],
+      isJsonMime: (mime: string) => /^application\/json/.test(mime)
+    };
+    const testService = new TblScheduleControllerService(httpMock as any, null, testConfig);
+    expect((testService as any).configuration).toEqual(testConfig);
   });
 });

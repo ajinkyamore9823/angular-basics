@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { ProgramDataResourceService } from './programDataResource.service';
 import { CreateProgramDTO, EmulatorCreateDTO, ProjectProgramMappingDTO, CreateProgramUserDTO, ThisModelUsedAsRequestToModifyPrjectAndProgramMapping, RequestBodyToCreateDocument, GetProgramDTO, PageOfGetProgramDTO, ProgramRespDTO } from '../model/models';
+import { Configuration } from 'api-lib/configuration';
 
 describe('ProgramDataResourceService', () => {
   let service: ProgramDataResourceService;
@@ -427,5 +428,26 @@ describe('ProgramDataResourceService', () => {
       const consumes = ['application/json'];
       expect(service['canConsumeForm'](consumes)).toBeFalsy();
     });
+  });
+  it('should set basePath correctly when provided', () => {
+    const testBasePath = 'http://test.com';
+    const testService = new ProgramDataResourceService(httpMock as any, testBasePath, null);
+    expect((testService as any).basePath).toBe('http://test.cominfotainmentmgmt');
+  });
+
+  it('should set configuration correctly when provided', () => {
+    const testConfig: Configuration = {
+      apiKeys: { test: 'key' },
+      username: 'testuser',
+      password: 'testpass',
+      accessToken: 'testtoken',
+      basePath: 'http://test.com',
+      withCredentials: true,
+      selectHeaderContentType: (contentTypes: string[]) => contentTypes[0],
+      selectHeaderAccept: (accepts: string[]) => accepts[0],
+      isJsonMime: (mime: string) => /^application\/json/.test(mime)
+    };
+    const testService = new ProgramDataResourceService(httpMock as any, null, testConfig);
+    expect((testService as any).configuration).toEqual(testConfig);
   });
 });

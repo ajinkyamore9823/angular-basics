@@ -6,6 +6,7 @@ import { AssetListDTO } from '../model/assetListDTO';
 import { AssetFaultDto } from '../model/assetFaultDto';
 import { BASE_PATH } from '../variables';
 import { TblFaultMaster, TblStatusMaster } from 'api-lib';
+import { Configuration } from '../configuration';
 
 describe('TblFaultResourceService', () => {
   let service: TblFaultResourceService;
@@ -254,5 +255,37 @@ describe('TblFaultResourceService', () => {
     expect(() => {
       service.getFaultByAreaUsingGET('40.7128', '-74.0060', null);
     }).toThrowError('Required parameter radius was null or undefined when calling getFaultByAreaUsingGET.');
+  });
+  describe('canConsumeForm', () => {
+    it('should return true if consumes contains "multipart/form-data"', () => {
+      const consumes = ['multipart/form-data', 'application/json'];
+      expect(service['canConsumeForm'](consumes)).toBeTruthy();
+    });
+
+    it('should return false if consumes does not contain "multipart/form-data"', () => {
+      const consumes = ['application/json'];
+      expect(service['canConsumeForm'](consumes)).toBeFalsy();
+    });
+  });
+  it('should set basePath correctly when provided', () => {
+    const testBasePath = 'http://test.com';
+    const testService = new TblFaultResourceService(httpMock as any, testBasePath, null);
+    expect((testService as any).basePath).toBe('http://test.comhealthmonitoring-management');
+  });
+
+  it('should set configuration correctly when provided', () => {
+    const testConfig: Configuration = {
+      apiKeys: { test: 'key' },
+      username: 'testuser',
+      password: 'testpass',
+      accessToken: 'testtoken',
+      basePath: 'http://test.com',
+      withCredentials: true,
+      selectHeaderContentType: (contentTypes: string[]) => contentTypes[0],
+      selectHeaderAccept: (accepts: string[]) => accepts[0],
+      isJsonMime: (mime: string) => /^application\/json/.test(mime)
+    };
+    const testService = new TblFaultResourceService(httpMock as any, null, testConfig);
+    expect((testService as any).configuration).toEqual(testConfig);
   });
 });

@@ -3,10 +3,13 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { of } from 'rxjs';
 import { ResetFaultResourceService } from './resetFaultResource.service';
 import { ResetActionDto, ResetResponseDto } from '../model/models';
+import { Configuration } from 'api-lib/configuration';
+import { HttpTestingController } from '@angular/common/http/testing';
 
 describe('ResetFaultResourceService', () => {
   let service: ResetFaultResourceService;
   let httpClientSpy: jasmine.SpyObj<HttpClient>;
+  let httpMock: HttpTestingController;
 
   beforeEach(() => {
     httpClientSpy = jasmine.createSpyObj('HttpClient', ['get', 'put']);
@@ -106,5 +109,26 @@ describe('ResetFaultResourceService', () => {
       const consumes = ['application/json'];
       expect(service['canConsumeForm'](consumes)).toBeFalsy();
     });
+  });
+  it('should set basePath correctly when provided', () => {
+    const testBasePath = 'http://test.com';
+    const testService = new ResetFaultResourceService(httpMock as any, testBasePath, null);
+    expect((testService as any).basePath).toBe('http://test.comhealthmonitoring-management');
+  });
+
+  it('should set configuration correctly when provided', () => {
+    const testConfig: Configuration = {
+      apiKeys: { test: 'key' },
+      username: 'testuser',
+      password: 'testpass',
+      accessToken: 'testtoken',
+      basePath: 'http://test.com',
+      withCredentials: true,
+      selectHeaderContentType: (contentTypes: string[]) => contentTypes[0],
+      selectHeaderAccept: (accepts: string[]) => accepts[0],
+      isJsonMime: (mime: string) => /^application\/json/.test(mime)
+    };
+    const testService = new ResetFaultResourceService(httpMock as any, null, testConfig);
+    expect((testService as any).configuration).toEqual(testConfig);
   });
 });

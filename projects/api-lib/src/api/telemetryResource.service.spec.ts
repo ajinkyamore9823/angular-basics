@@ -6,6 +6,7 @@ import { LocalStorageService, CryptoServiceService } from 'common-lib';
 import { TblTelemetry } from '../model/tblTelemetry';
 import { GeofenceDTO } from '../model/geofenceDTO';
 import { HttpClient } from '@angular/common/http';
+import { Configuration } from 'api-lib/configuration';
 
 describe('TelemetryResourceService', () => {
   let service: TelemetryResourceService;

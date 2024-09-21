@@ -5,6 +5,7 @@ import { ProtocolReqDTO } from 'api-lib/model/protocolReqDTO';
 import { ProtocolDTO } from 'api-lib/model/protocolDTO';
 import { PageOfProtocolDTO } from 'api-lib/model/pageOfProtocolDTO';
 import { ProtocolUpdateDTO } from 'api-lib/model/protocolUpdateDTO';
+import { Configuration } from 'api-lib/configuration';
 
 describe('ProtocolResourceService', () => {
   let service: ProtocolResourceService;
@@ -121,5 +122,26 @@ describe('ProtocolResourceService', () => {
       const consumes = ['application/json'];
       expect(service['canConsumeForm'](consumes)).toBeFalsy();
     });
+  });
+  it('should set basePath correctly when provided', () => {
+    const testBasePath = 'http://test.com';
+    const testService = new ProtocolResourceService(httpMock as any, testBasePath, null);
+    expect((testService as any).basePath).toBe('http://test.comdevice-management');
+  });
+
+  it('should set configuration correctly when provided', () => {
+    const testConfig: Configuration = {
+      apiKeys: { test: 'key' },
+      username: 'testuser',
+      password: 'testpass',
+      accessToken: 'testtoken',
+      basePath: 'http://test.com',
+      withCredentials: true,
+      selectHeaderContentType: (contentTypes: string[]) => contentTypes[0],
+      selectHeaderAccept: (accepts: string[]) => accepts[0],
+      isJsonMime: (mime: string) => /^application\/json/.test(mime)
+    };
+    const testService = new ProtocolResourceService(httpMock as any, null, testConfig);
+    expect((testService as any).configuration).toEqual(testConfig);
   });
 });

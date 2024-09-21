@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { PackageVersionResourceService } from './packageVersionResource.service';
 import { CreatePackageVersionDTO, PackageVersionResultDTO, PackageVersionFilterDTO, PageOfPackageVersionNewResponseDTO, PackageVersionSearchParamDTO, PackageVersionInfoDTO, UpdatePackageVersionDTO, UpdatePackageVersionRespDTO, IPackageVersion, IPackageSearchVersion } from '../model/models';
+import { Configuration } from 'api-lib/configuration';
 
 // Mock interfaces that were not found
 interface PageOfPackagesVersionDTO {
@@ -533,5 +534,26 @@ describe('PackageVersionResourceService', () => {
              request.params.get('title') === title;
     });
     expect(req.request.method).toBe('POST');
+  });
+  it('should set basePath correctly when provided', () => {
+    const testBasePath = 'http://test.com';
+    const testService = new PackageVersionResourceService(httpMock as any, testBasePath, null);
+    expect((testService as any).basePath).toBe(testBasePath + 'packaging');
+  });
+
+  it('should set configuration correctly when provided', () => {
+    const testConfig: Configuration = {
+      apiKeys: { test: 'key' },
+      username: 'testuser',
+      password: 'testpass',
+      accessToken: 'testtoken',
+      basePath: 'http://test.com',
+      withCredentials: true,
+      selectHeaderContentType: (contentTypes: string[]) => contentTypes[0],
+      selectHeaderAccept: (accepts: string[]) => accepts[0],
+      isJsonMime: (mime: string) => /^application\/json/.test(mime)
+    };
+    const testService = new PackageVersionResourceService(httpMock as any, null, testConfig);
+    expect((testService as any).configuration).toEqual(testConfig);
   });
 });

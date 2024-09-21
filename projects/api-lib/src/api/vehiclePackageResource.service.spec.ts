@@ -3,6 +3,7 @@ import { HttpClientTestingModule, HttpTestingController } from '@angular/common/
 import { VehiclePackageResourceService } from './vehiclePackageResource.service';
 import { VehiclePackage } from '../model/vehiclePackage';
 import { PackageData } from '../model/packageData';
+import { Configuration } from 'api-lib/configuration';
 
 describe('VehiclePackageResourceService', () => {
   let service: VehiclePackageResourceService;
@@ -131,5 +132,68 @@ describe('VehiclePackageResourceService', () => {
       const consumes = ['application/json'];
       expect(service['canConsumeForm'](consumes)).toBeFalsy();
     });
+  });
+
+  it('should set basePath correctly when provided', () => {
+    const testBasePath = 'http://test.com';
+    const testService = new VehiclePackageResourceService(httpMock as any, testBasePath, null);
+    expect((testService as any).basePath).toBe(testBasePath + 'packaging');
+  });
+
+  it('should set configuration correctly when provided', () => {
+    const testConfig: Configuration = {
+      apiKeys: { test: 'key' },
+      username: 'testuser',
+      password: 'testpass',
+      accessToken: 'testtoken',
+      basePath: 'http://test.com',
+      withCredentials: true,
+      selectHeaderContentType: (contentTypes: string[]) => contentTypes[0],
+      selectHeaderAccept: (accepts: string[]) => accepts[0],
+      isJsonMime: (mime: string) => /^application\/json/.test(mime)
+    };
+    const testService = new VehiclePackageResourceService(httpMock as any, null, testConfig);
+    expect((testService as any).configuration).toEqual(testConfig);
+  });
+
+  it('should handle null vehiclePackage in createVehiclePackageUsingPOST', () => {
+    expect(() => service.createVehiclePackageUsingPOST(null as any)).toThrowError('Required parameter vehiclePackage was null or undefined when calling createVehiclePackageUsingPOST.');
+  });
+
+  it('should handle null id in deleteVehiclePackageUsingDELETE', () => {
+    expect(() => service.deleteVehiclePackageUsingDELETE(null as any)).toThrowError('Required parameter id was null or undefined when calling deleteVehiclePackageUsingDELETE.');
+  });
+
+  it('should handle pagination parameters in getAllVehiclePackagesUsingGET', () => {
+    const page = 1;
+    const size = 10;
+    const sort = ['name,asc'];
+
+    service.getAllVehiclePackagesUsingGET(page, size, sort).subscribe();
+
+    const req = httpMock.expectOne(`${basePath}/api/vehicle-packages?page=1&size=10&sort=name,asc`);
+    expect(req.request.method).toBe('GET');
+    req.flush([]);
+  });
+
+  it('should handle null parameters in getAllVehiclePackagesUsingGET', () => {
+    service.getAllVehiclePackagesUsingGET(null, null, null).subscribe();
+
+    const req = httpMock.expectOne(`${basePath}/api/vehicle-packages`);
+    expect(req.request.method).toBe('GET');
+    req.flush([]);
+  });
+
+  it('should handle null id in getVehiclePackageUsingGET', () => {
+    expect(() => service.getVehiclePackageUsingGET(null as any)).toThrowError('Required parameter id was null or undefined when calling getVehiclePackageUsingGET.');
+  });
+
+  it('should handle null vehiclePackage in updateVehiclePackageUsingPUT', () => {
+    expect(() => service.updateVehiclePackageUsingPUT(null as any)).toThrowError('Required parameter vehiclePackage was null or undefined when calling updateVehiclePackageUsingPUT.');
+  });
+
+  it('should return false for canConsumeForm when consumes does not contain multipart/form-data', () => {
+    const consumes = ['application/json'];
+    expect((service as any).canConsumeForm(consumes)).toBeFalsy();
   });
 });

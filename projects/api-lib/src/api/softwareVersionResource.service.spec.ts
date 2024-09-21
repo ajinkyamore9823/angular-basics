@@ -5,6 +5,7 @@ import { SoftwareVersionResourceService } from './softwareVersionResource.servic
 import { SoftwareVersionDTO } from 'api-lib/model/softwareVersionDTO';
 import { SoftwareVersion } from 'api-lib/model/softwareVersion';
 import { SoftwareVersionRespDTO } from '../model/softwareVersionRespDTO';
+import { Configuration } from 'api-lib/configuration';
 
 describe('SoftwareVersionResourceService', () => {
   let service: SoftwareVersionResourceService;
@@ -135,5 +136,26 @@ describe('SoftwareVersionResourceService', () => {
       const consumes = ['application/json'];
       expect(service['canConsumeForm'](consumes)).toBeFalsy();
     });
+  });
+  it('should set basePath correctly when provided', () => {
+    const testBasePath = 'http://test.com';
+    const testService = new SoftwareVersionResourceService(httpMock as any, testBasePath, null);
+    expect((testService as any).basePath).toBe('http://test.compackaging');
+  });
+
+  it('should set configuration correctly when provided', () => {
+    const testConfig: Configuration = {
+      apiKeys: { test: 'key' },
+      username: 'testuser',
+      password: 'testpass',
+      accessToken: 'testtoken',
+      basePath: 'http://test.com',
+      withCredentials: true,
+      selectHeaderContentType: (contentTypes: string[]) => contentTypes[0],
+      selectHeaderAccept: (accepts: string[]) => accepts[0],
+      isJsonMime: (mime: string) => /^application\/json/.test(mime)
+    };
+    const testService = new SoftwareVersionResourceService(httpMock as any, null, testConfig);
+    expect((testService as any).configuration).toEqual(testConfig);
   });
 });

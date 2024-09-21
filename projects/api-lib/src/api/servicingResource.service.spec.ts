@@ -8,6 +8,7 @@ import { TblServicing } from '../model/tblServicing';
 import { AssetListDTO } from '../model/assetListDTO';
 import { TblServicingDto } from '../model/tblServicingDto';
 import { HttpClient } from '@angular/common/http';
+import { Configuration } from 'api-lib/configuration';
 
 describe('ServicingResourceService', () => {
   let service: ServicingResourceService;
