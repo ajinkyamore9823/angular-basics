@@ -2,11 +2,12 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
-import { CommandResourceService } from 'api-lib';
+import { CommandResourceService, StatusResponseDTO } from 'api-lib';
 import { DeviceMonCmdHistComponent } from './device-mon-cmd-hist.component';
 import { MatTableDataSource } from '@angular/material/table';
 import { of, throwError } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { HttpResponse } from '@angular/common/http';
 
 describe('DeviceMonCmdHistComponent', () => {
   let component: DeviceMonCmdHistComponent;
@@ -127,5 +128,13 @@ describe('DeviceMonCmdHistComponent', () => {
     expect(component.dataSource.data).toEqual(mockresponse)
         
   });
+
+
+
+
+
+
+
+
 
 });

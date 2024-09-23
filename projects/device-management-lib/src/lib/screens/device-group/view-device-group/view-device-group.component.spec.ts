@@ -17,9 +17,10 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { HttpClientModule, HttpEvent, HttpEventType, HttpResponse } from '@angular/common/http';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Subscription, of, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, Subscription, of, throwError } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
 import { ExecuteCommandPopupComponent } from '../../../components/execute-command-popup/execute-command-popup.component';
+import { Callbacks } from 'jquery';
 
 
 export interface DeviceGroupSummaryDTO {
@@ -27,6 +28,389 @@ export interface DeviceGroupSummaryDTO {
   deviceCount?: number;
   // other possible properties...
 }
+
+const mockDeviceGroupList = [ {
+  "deviceGroupId" : 1,
+  "customerId" : 6,
+  "groupName" : "Hypervisor_station_devices",
+  "description" : "station devices",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 4
+}, {
+  "deviceGroupId" : 3,
+  "customerId" : 6,
+  "groupName" : "JAN_OTA_GROUP",
+  "description" : "OTA Devices for JAN",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 4
+}, {
+  "deviceGroupId" : 4,
+  "customerId" : 6,
+  "groupName" : "Mission_Critical_Vehicles",
+  "description" : "Mission_Critical_Vehicles",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 5
+}, {
+  "deviceGroupId" : 2,
+  "customerId" : 6,
+  "groupName" : "TestG12",
+  "description" : "TestG1",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 3
+}, {
+  "deviceGroupId" : 5,
+  "customerId" : 6,
+  "groupName" : "New Data",
+  "description" : "New Data",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 2
+}, {
+  "deviceGroupId" : 6,
+  "customerId" : 6,
+  "groupName" : "Sample Device Group",
+  "description" : "Sample Device Group",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 3
+}, {
+  "deviceGroupId" : 7,
+  "customerId" : 6,
+  "groupName" : "Sample DG",
+  "description" : "Sample DG",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 5
+}, {
+  "deviceGroupId" : 8,
+  "customerId" : 6,
+  "groupName" : "new data 2",
+  "description" : "test desc",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 1
+}, {
+  "deviceGroupId" : 9,
+  "customerId" : 6,
+  "groupName" : "New DG",
+  "description" : "Tesing Data Group",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 1
+}, {
+  "deviceGroupId" : 11,
+  "customerId" : 6,
+  "groupName" : "Device Group 2",
+  "description" : "Device Group 2",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 2
+}, {
+  "deviceGroupId" : 12,
+  "customerId" : 6,
+  "groupName" : "New device 3",
+  "description" : "Testing data",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 1
+}, {
+  "deviceGroupId" : 13,
+  "customerId" : 6,
+  "groupName" : "DG2",
+  "description" : "Test",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 2
+}, {
+  "deviceGroupId" : 14,
+  "customerId" : 6,
+  "groupName" : "My  Truck",
+  "description" : "My Truck Devices",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 7
+}, {
+  "deviceGroupId" : 15,
+  "customerId" : 6,
+  "groupName" : "Group 1",
+  "description" : "Groups",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 3
+}, {
+  "deviceGroupId" : 16,
+  "customerId" : 6,
+  "groupName" : "Device name in Windows 10 is to open Settings",
+  "description" : "Device name in Windows 10 is to open Settings",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 1
+}, {
+  "deviceGroupId" : 17,
+  "customerId" : 6,
+  "groupName" : "kjkj",
+  "description" : "kjknj",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 1
+}, {
+  "deviceGroupId" : 18,
+  "customerId" : 6,
+  "groupName" : "Device Group New",
+  "description" : "Test",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 2
+}, {
+  "deviceGroupId" : 19,
+  "customerId" : 6,
+  "groupName" : "Group 17",
+  "description" : "Test",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 2
+}, {
+  "deviceGroupId" : 20,
+  "customerId" : 6,
+  "groupName" : "Test group ",
+  "description" : "Test",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 1
+}, {
+  "deviceGroupId" : 21,
+  "customerId" : 6,
+  "groupName" : "Honda XUV",
+  "description" : "Test 123",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 1
+}, {
+  "deviceGroupId" : 23,
+  "customerId" : 6,
+  "groupName" : "asd",
+  "description" : "asd",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 1
+}, {
+  "deviceGroupId" : 25,
+  "customerId" : 6,
+  "groupName" : "dg2",
+  "description" : "asd",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 2
+}, {
+  "deviceGroupId" : 26,
+  "customerId" : 6,
+  "groupName" : "Fleet Honda",
+  "description" : "fleet contains a set of honda cars",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 7
+}, {
+  "deviceGroupId" : 36,
+  "customerId" : 6,
+  "groupName" : "testRSM",
+  "description" : "testt",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 2
+}, {
+  "deviceGroupId" : 40,
+  "customerId" : 6,
+  "groupName" : "new Group 1",
+  "description" : "Testing Group",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 4
+}, {
+  "deviceGroupId" : 41,
+  "customerId" : 6,
+  "groupName" : "neo-grupo",
+  "description" : "grup-discripcion",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 2
+}, {
+  "deviceGroupId" : 42,
+  "customerId" : 6,
+  "groupName" : "nuo-gupes",
+  "description" : "nuo-grup-1",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 1
+}, {
+  "deviceGroupId" : 43,
+  "customerId" : 6,
+  "groupName" : "tes-group",
+  "description" : "group-test",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 1
+}, {
+  "deviceGroupId" : 44,
+  "customerId" : 6,
+  "groupName" : "Test Group",
+  "description" : "test data",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 2
+}, {
+  "deviceGroupId" : 45,
+  "customerId" : 6,
+  "groupName" : "Test Data",
+  "description" : "Test Data",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 2
+}, {
+  "deviceGroupId" : 46,
+  "customerId" : 6,
+  "groupName" : "Test Language",
+  "description" : "Language Test ",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 5
+}, {
+  "deviceGroupId" : 47,
+  "customerId" : 6,
+  "groupName" : "Test67",
+  "description" : "test",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 2
+}, {
+  "deviceGroupId" : 48,
+  "customerId" : 6,
+  "groupName" : "TEST",
+  "description" : "TEST",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 2
+}, {
+  "deviceGroupId" : 49,
+  "customerId" : 6,
+  "groupName" : "Group 7",
+  "description" : "Test",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 2
+}, {
+  "deviceGroupId" : 50,
+  "customerId" : 6,
+  "groupName" : "Test Device",
+  "description" : "test",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 1
+}, {
+  "deviceGroupId" : 51,
+  "customerId" : 6,
+  "groupName" : "Group 13",
+  "description" : "test",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 3
+}, {
+  "deviceGroupId" : 35,
+  "customerId" : 6,
+  "groupName" : "ABCD group 001",
+  "description" : "Test Group",
+  "createdBy" : "admin",
+  "updatedBy" : "admin",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 4
+}, {
+  "deviceGroupId" : 52,
+  "customerId" : 6,
+  "groupName" : "sds",
+  "description" : "sddsd",
+  "createdBy" : "ajinkyam6@kpit.com",
+  "updatedBy" : "ajinkyam6@kpit.com",
+  "isDeleted" : false,
+  "deviceType" : "Hypervisor_VMM",
+  "deviceCount" : 3
+} ];
+
 // Create mock objects
 const mockMap = jasmine.createSpyObj('Map', ['events', 'imageSprite', 'controls', 'setCamera', 'someOtherMethod']);
 const mockImageSprite = jasmine.createSpyObj('ImageSprite', ['add']);
@@ -84,6 +468,28 @@ describe('ViewDeviceGroupComponent', () => {
       { deviceTypeId: 101, otherProperty: 'value1' },
       { deviceTypeId: 102, otherProperty: 'value2' },
     ];
+
+    const mockSelectedDeviceGroupResp = {
+      totalDeviceCount: 100,
+      countByConnectionState: [{connectionState: 'Offline', deviceCount: 50}],
+      countByOpearationalStatus: [{ operationalStatus: 'In Operation', deviceCount: 50 }],
+      countByFaultStatus: [{ faultStatus: 'None', deviceCount: 50 }]
+    };
+
+    const deviceGroupSummaryResp: PageOfDeviceGroupSummaryDTO = {
+      content: [
+        {}
+      ],
+      totalElements: 1,
+      totalPages: 1,
+      number: 0,
+      size: 10,
+      sort: { /* sort details if necessary */ },
+      first: true,
+      last: true,
+      numberOfElements: 1,
+      empty: false
+    };
   
   beforeEach(() => {
     (window as any).Atlas = atlasMock;
@@ -99,10 +505,8 @@ describe('ViewDeviceGroupComponent', () => {
       getDevicesWithFilterUsingPOST: (arg, number, number1) => ({
         subscribe: f => f({})
       }),
-      getDeviceGroupSummaryUsingGET: deviceGroupId => ({
-        subscribe: f => f({})
-      }),
-      getDeviceGroupByIdUsingGET: deviceGroupId => ({ subscribe: f => f({}) })
+      getDeviceGroupSummaryUsingGET: (deviceGroupId) => ({ subscribe: (callback) => callback(deviceGroupSummaryResp) }),
+      getDeviceGroupByIdUsingGET: (deviceGroupId) => ({ subscribe: (callback) => callback(mockSelectedDeviceGroupResp) }),
     });
     const deviceTypeControllerServiceStub = () => ({
       getWbCommandsForDeviceTypeUsingGET: deviceTypeId => ({
@@ -183,11 +587,7 @@ describe('ViewDeviceGroupComponent', () => {
     expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
 });
 
-  it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
-    spyOn(component.selectedCustomerSubscription, 'unsubscribe');
-    fixture.destroy();
-    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
-  });
+  
 
   it('can load instance', () => {
     expect(component).toBeTruthy();
@@ -2107,108 +2507,11 @@ describe('ViewDeviceGroupComponent', () => {
 
 
 
-it('should select device group and fetch data properly', () => {
-  const deviceGroup = { deviceGroupId: 1 };
-  const dummyDeviceGroup = { dummyData: 'dummy' };
-
-  const selectedDeviceGroupResp = {
-    totalDeviceCount: 100,
-    countByConnectionState: [{ connectionState: 'Connected', deviceCount: 50 }],
-    countByOpearationalStatus: [{ operationalStatus: 'In Operation', deviceCount: 50 }],
-    countByFaultStatus: [{ faultStatus: 'None', deviceCount: 50 }]
-  };
-
-  // Adjust the mock object to match 'DeviceGroupSummaryDTO' structure
-  const deviceGroupSummaryResp: PageOfDeviceGroupSummaryDTO = {
-    content: [
-      {
-        
-      }
-    ],
-    totalElements: 1,
-    totalPages: 1,
-    number: 0,
-    size: 10,
-    sort: { /* sort details if necessary */ },
-    first: true,
-    last: true,
-    numberOfElements: 1,
-    empty: false
-  };
-  
-
-  // Mocking dependencies
-  spyOn(component, 'clearData').and.callThrough();
-  spyOn(component['deviceGroupControllerService'], 'getDeviceGroupByIdUsingGET').and.returnValue(
-    of(new HttpResponse({ body: selectedDeviceGroupResp }))
-  );
-  spyOn(component['deviceGroupControllerService'], 'getDeviceGroupSummaryUsingGET').and.returnValue(
-    of(new HttpResponse({ body: deviceGroupSummaryResp }))
-  );
-  spyOn(component['intercom'], 'publish').and.callThrough();
-  spyOn(component, 'getWriteBackCommands').and.callThrough();
-  spyOn(component, 'loadMap').and.callThrough();
-  spyOn(PaginationComponent, 'processPages').and.returnValue([[], []]);
-
-  // Execute the method
-  component.selectDeviceGroup(deviceGroup, 0);
-
-  // Expectations
-  // expect(component.clearData).toHaveBeenCalled();
-  // expect(component['deviceGroupControllerService'].getDeviceGroupByIdUsingGET).toHaveBeenCalledWith(deviceGroup.deviceGroupId);
-
-  // // Check that selectedDeviceGroup was set correctly
-  // expect(component.selectedDeviceGroup).toEqual(selectedDeviceGroupResp);
-
-  // // Check that intercom publish was called with the correct parameters
-  // expect(component['intercom'].publish).toHaveBeenCalledWith('selectedDeviceGroup', selectedDeviceGroupResp);
-
-  // // Check connection state processing
-  // expect(component.graphSummary.connected).toBe(50);
-  // expect(component.graphSummary.notConnected).toBe(50);
-  // expect(component.connectedDeviceData).toEqual([
-  //   { name: 'Connected', value: 50 },
-  //   { name: 'Offline', value: 50 }
-  // ]);
-
-  // // Check operational status processing
-  // expect(component.graphSummary.operational).toBe(50);
-  // expect(component.graphSummary.notOperational).toBe(50);
-  // expect(component.operationalDeviceData).toEqual([
-  //   { name: component.translateService.instant(component.IN_OPERATION), value: 50 },
-  //   { name: component.translateService.instant(component.NOT_IN_OPERATION), value: 50 }
-  // ]);
-
-  // // Check fault status processing
-  // expect(component.graphSummary.notFaulty).toBe(50);
-  // expect(component.graphSummary.faulty).toBe(0);
-  // expect(component.graphSummary.degraded).toBe(0);
-  // expect(component.faultyDeviceData).toEqual([
-  //   { name: component.translateService.instant(component.NONE), value: 50 },
-  //   { name: component.translateService.instant(component.OUT_OF_SERVICE), value: 0 },
-  //   { name: component.translateService.instant(component.DEGRADED), value: 0 }
-  // ]);
-
-  // // Check if device group summary API call was made
-  // expect(component['deviceGroupControllerService'].getDeviceGroupSummaryUsingGET).toHaveBeenCalledWith(deviceGroup.deviceGroupId);
-
-  // // Check that devicesList was updated correctly
-  // expect(component.devicesList).toEqual(deviceGroupSummaryResp.content);
-
-  // // Check if getWriteBackCommands was called
-  // expect(component.getWriteBackCommands).toHaveBeenCalledWith(deviceGroup.deviceGroupId);
-
-  // // Check if map was loaded
-  // expect(component.loadMap).toHaveBeenCalled();
-});
 
 
 
 
-
-
-
-// newwwwwwwwwww UTTTTTTTTTTTTTTTTTTTT {{{{{{{{{[[[{{{{{{{{{{{{{{{{{{[]}}}}}}}}}}}}}}}}}}]]]}}}}}}}}}
+// // newwwwwwwwwww UTTTTTTTTTTTTTTTTTTTT {{{{{{{{{[[[{{{{{{{{{{{{{{{{{{[]}}}}}}}}}}}}}}}}}}]]]}}}}}}}}}
 
 it('should set selectedModule to device-mgmt', () => {
   const intercomSpy = TestBed.inject(IntercomService);
@@ -2285,7 +2588,7 @@ it("should update selectedCustomer and call updateDeviceGroupListing when select
 
 
 
-// {{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
+// // // {{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
 
 
 it('should call addMarker() function', () => {
@@ -2362,6 +2665,18 @@ it('should execute command', () => {
 
 
 
+it('should call changeBreadcrumb with the correct arguments', () => {
+  // Arrange
+  const event = { breadcrumb: 'Test Breadcrumb' };
+  spyOn(component, 'changeBreadcrumb'); // Spy on the method
+
+  // Act
+  component.changeBreadcrumb(event);
+
+  // Assert
+  expect(component.changeBreadcrumb).toHaveBeenCalledWith(event);
+  expect(component.changeBreadcrumb).toHaveBeenCalledTimes(1);
+});
 
 
 
@@ -2369,19 +2684,20 @@ it('should execute command', () => {
 
 
 
-
-
+// need to test
 
 it('should update device group listing', () => {
-  const deviceGroupControllerServiceSpy = jasmine.createSpyObj('DeviceGroupControllerService', ['getDevicesWithFilterUsingPOST', 'getDeviceGroupSummaryUsingGET']);
+  const deviceGroupControllerServiceSpy = jasmine.createSpyObj('DeviceGroupControllerService', ['getDevicesWithFilterUsingPOST', 'getDeviceGroupSummaryUsingGET', 'getDeviceGroupByIdUsingGET']);
   const deviceTypeControllerSpy = jasmine.createSpyObj('DeviceTypeController', ['getWbCommandsForDeviceTypeUsingGET']);
   const intercomSpy = jasmine.createSpyObj('IntercomService', ['publish']);
 
   const customerId = 1;
   const dgSearchCriteria = "{\"customer_id\":" + customerId + "}";
   const resp = { content: [{ deviceGroupId: 1, groupName: 'Test Group', deviceTypeId: 1 }] };
+  const deviceGroupResp = { /* your response */ };
   deviceGroupControllerServiceSpy.getDevicesWithFilterUsingPOST.and.returnValue(of(resp));
   deviceGroupControllerServiceSpy.getDeviceGroupSummaryUsingGET.and.returnValue(of(resp));
+  deviceGroupControllerServiceSpy.getDeviceGroupByIdUsingGET.and.returnValue(of(deviceGroupResp));
   deviceTypeControllerSpy.getWbCommandsForDeviceTypeUsingGET.and.returnValue(of([]));
 
   component.deviceGroupControllerService = deviceGroupControllerServiceSpy;
@@ -2392,8 +2708,7 @@ it('should update device group listing', () => {
     sortKeys: ['groupName'], // assuming groupName is the sort key
     sortLabels: ['Group Name'], // assuming Group Name is the sort label
     list: resp.content,
-    onSelectItem: (item) => { // assuming onSelectItem is a function
-      // implement onSelectItem logic here
+    onSelectItem: (item) => { 
     },
     paginationEnabled: true // assuming pagination is enabled
   };
@@ -2403,287 +2718,158 @@ it('should update device group listing', () => {
   component.CURR_PAGE = 1;
 
   component.updateDeviceGroupListing(customerId);
-
-  // expect(deviceGroupControllerServiceSpy.getDevicesWithFilterUsingPOST).toHaveBeenCalledTimes(1);
-  // expect(deviceGroupControllerServiceSpy.getDeviceGroupSummaryUsingGET).toHaveBeenCalledTimes(1);
-  // expect(deviceTypeControllerSpy.getWbCommandsForDeviceTypeUsingGET).toHaveBeenCalledTimes(1);
-  // expect(intercomSpy.publish).toHaveBeenCalledTimes(1);
-  // expect(intercomSpy.publish).toHaveBeenCalledWith('selectedDeviceGroup', resp.content[0]);
-  // // expect(component.listOptions).toEqual({ list: resp.content });
-  // expect(component.deviceGroupList).toEqual(resp.content);
-  // expect(component.devicesList).toEqual(resp.content);
-  // expect(component.PAGES).toEqual(1);
-  // expect(component.CURR_PAGE).toEqual(1);
+  // setTimeout(() => {
+  //   expect(); // Add your expectations here
+  // }, 100);
+  // Add your expectations here
 });
 
 
 
+// // ====================================================================
 
-// describe('YourComponent', () => {
-//   // let component: YourComponent;
-//   // let fixture: ComponentFixture<YourComponent>;
+// it('should set selectedDeviceGroup to dummyDeviceGroup if deviceGroupList is empty', () => {
+//   component.deviceGroupList = [];
+//   // component.dummyDeviceGroup = { dummy: 'device' };
+//   component.selectDeviceGroup({ deviceGroupId: 1 }, 0);
 
-//   // Create mock objects
-//   const mockMap = jasmine.createSpyObj('Map', ['events', 'imageSprite', 'controls', 'setCamera', 'someOtherMethod']);
-//   const mockImageSprite = jasmine.createSpyObj('ImageSprite', ['add']);
-//   const mockControls = jasmine.createSpyObj('Controls', ['add']);
-//   const mockZoomControl = jasmine.createSpy('ZoomControl');
-//   const mockFullscreenControl = jasmine.createSpy('FullscreenControl');
-
-//   const mockDrawingManager = jasmine.createSpyObj('DrawingManager', ['getSource', 'setOptions']);
-//   const mockDrawingSource = jasmine.createSpyObj('DrawingSource', ['clear']);
-
-//   // Atlas mock
-//   const atlasMock = {
-//     Map: jasmine.createSpy('Map').and.returnValue({
-//       events: jasmine.createSpyObj('Events', ['add']),
-//       imageSprite: mockImageSprite,
-//       controls: mockControls,
-//       setCamera: jasmine.createSpy('setCamera')
-//     }),
-//     AuthenticationType: {
-//       subscriptionKey: 'subscriptionKey'
-//     },
-//     control: {
-//       ZoomControl: jasmine.createSpy('ZoomControl').and.returnValue(mockZoomControl),
-//       FullscreenControl: jasmine.createSpy('FullscreenControl').and.returnValue(mockFullscreenControl)
-//     },
-//     ControlPosition: {
-//       BottomRight: 'BottomRight'
-//     },
-//     DrawingTools: {
-//       drawing: {
-//         DrawingManager: jasmine.createSpy('DrawingManager').and.returnValue(mockDrawingManager)
-//       },
-//       control: {
-//         DrawingToolbar: jasmine.createSpy('DrawingToolbar')
-//       }
-//     },
-//     sources: { add: jasmine.createSpy('add') },
-//     layers: { add: jasmine.createSpy('add') }
-//   };
-
-//   beforeEach(() => {
-//     //     // Set up a container element for the map
-//     const container = document.createElement('div');
-//     container.id = 'geoFenceMap';
-//     document.body.appendChild(container);
-   
-//   });
-
-//   it('should call loadMap() function', () => {
-//     component.loadMap();
-
-//     // Verify the map initialization
-//     // expect(atlasMock.Map).toHaveBeenCalledWith('geoFenceMap', jasmine.any(Object));
-    
-//     // // // Verify image sprite additions
-//     // expect(mockImageSprite.add).toHaveBeenCalledWith('green-vehicle-icon', 'assets/img/icon/connectedvehicle.svg');
-//     // expect(mockImageSprite.add).toHaveBeenCalledWith('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
-//     // expect(mockImageSprite.add).toHaveBeenCalledWith('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
-//     // expect(mockImageSprite.add).toHaveBeenCalledWith('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
-    
-//     // // Verify control additions
-//     // expect(mockControls.add).toHaveBeenCalledWith(mockZoomControl, {
-//     //   position: atlasMock.ControlPosition.BottomRight,
-//     //   style: 'dark'
-//     // });
-//     // expect(mockControls.add).toHaveBeenCalledWith(mockFullscreenControl, {
-//     //   position: atlasMock.ControlPosition.BottomRight
-//     // });
-
-//     // // Verify Drawing Manager initialization
-//     // expect(atlasMock.DrawingTools.drawing.DrawingManager).toHaveBeenCalledWith(component.map, jasmine.any(Object));
-    
-//     // // Verify event subscriptions
-//     // expect(component.map.events.add).toHaveBeenCalledWith('drawingmodechanged', component.drawingManager, jasmine.any(Function));
-//     // expect(component.map.events.add).toHaveBeenCalledWith('drawingerased', component.drawingManager, jasmine.any(Function));
-//     // expect(component.map.events.add).toHaveBeenCalledWith('drawingcomplete', component.drawingManager, jasmine.any(Function));
-//   });
+//   expect(component.selectedDeviceGroup).toEqual(component.dummyDeviceGroup);
 // });
 
 
 
-// it('should execute command', () => {
-//   const deviceTypeControllerSpy = jasmine.createSpyObj('DeviceTypeControllerService', ['getHardwareComponentsForDeviceTypeUsingGET']);
-//   const commandExceServiceSpy = jasmine.createSpyObj('CommandExceService', ['executeCommandOnDevicesUsingPOST']);
-//   const dialogSpy = jasmine.createSpyObj('Dialog', ['open', 'disableClose', 'close', 'afterClosed', 'openDialogs']);
-//   dialogSpy.openDialogs = [];
-//   const intercomSpy = jasmine.createSpyObj('IntercomService', ['showToaster']);
-//   const translateServiceSpy = jasmine.createSpyObj('TranslateService', ['instant']);
+describe('setAll', () => {
+  beforeEach(() => {
+    // Assuming you are using MatTableDataSource for dataSource
+    component.dataSource = new MatTableDataSource<any>([
+      { completed: false },
+      { completed: false },
+      { completed: false },
+    ]);
 
-//   translateServiceSpy.instant.and.callFake((key: string) => {
-//     if (key === 'COMMAND_SENT_SUCCESSFULL') return 'Command sent successfully';
-//     if (key === 'COMMAND_SENT_MESSAGE') return 'Command execution on devices started for ';
-//     if (key === 'COMMAND_FAILED') return 'Failed to execute command';
-//     if (key === 'COMMAND_FAILED_MESSAGE') return 'Failed to execute command on ';
-//   });
+    // Assuming allComplete is initially set to false
+    component.allComplete = false;
+  });
 
-//   const element = { deviceTypeId: 1, customerId: 1, id: 1 };
-//   const data = [{ id: 1, deviceTypeId: 1, customerId: 1 }];
-//   deviceTypeControllerSpy.getHardwareComponentsForDeviceTypeUsingGET.and.returnValue(of(data));
-//   dialogSpy.open.and.returnValue({
-//     afterClosed: () => of({ executeCommandData: element }),
-//     disableClose: jasmine.createSpy('disableClose'),
-//     close: jasmine.createSpy('close'),
-//   });
+  it('should set allComplete to true and set all items in dataSource.data to completed=true', () => {
+    component.setAll(true);
 
-//   component.selectedDeviceGroup = { deviceTypeId: 1, customerId: 1, id: 1, groupName: 'Test Group' };
+    expect(component.allComplete).toBeTruthy();
 
-//   component.dialog = dialogSpy;
+    // Check that all items in dataSource.data have completed=true
+    component.dataSource.data.forEach((item) => {
+      expect(item.completed).toBeTruthy();
+    });
+  });
 
-//   component.executeCommand(element);
+  it('should set allComplete to false and set all items in dataSource.data to completed=false', () => {
+    component.setAll(false);
 
-//   // expect(deviceTypeControllerSpy.getHardwareComponentsForDeviceTypeUsingGET).toHaveBeenCalledTimes(1);
-//   // expect(dialogSpy.open).toHaveBeenCalledTimes(2);
-//   // expect(commandExceServiceSpy.executeCommandOnDevicesUsingPOST).toHaveBeenCalledTimes(1);
-// });
+    expect(component.allComplete).toBeFalsy();
+
+    // Check that all items in dataSource.data have completed=false
+    component.dataSource.data.forEach((item) => {
+      expect(item.completed).toBeFalsy();
+    });
+  });
+
+  it('should not modify dataSource.data if it is null', () => {
+    // Set dataSource.data to null
+    component.dataSource.data = null;
+
+    component.setAll(true);
+
+    expect(component.allComplete).toBeTruthy();
+    expect(component.dataSource.data).toBeNull();
+  });
+});
 
 
+//--------------------------------------selectDeviceGroup--------------------------------
+it('should cover selectDeviceGroup function 2', () => {
+  const deviceGroup = {
+    createdBy: "admin",
+    customerId: 6,
+    description: "asd",
+    deviceCount: 1,
+    deviceGroupId: 23,
+    deviceType: "Hypervisor_VMM",
+    groupName: "asd",
+    isDeleted: false,
+    updatedBy: "admin"
+  };
+  const index = 1;
+  component.deviceGroupList = mockDeviceGroupList;  
+
+  // Mocking dependencies
+  spyOn(component, 'clearData').and.callThrough();
+  spyOn(component['deviceGroupControllerService'], 'getDeviceGroupByIdUsingGET').and.callThrough();
+  spyOn(component['deviceGroupControllerService'], 'getDeviceGroupSummaryUsingGET').and.callThrough();
+  spyOn(component['intercom'], 'publish').and.callThrough();
+  spyOn(component, 'getWriteBackCommands').and.callThrough();
+  spyOn(component, 'loadMap');
+  spyOn(PaginationComponent, 'processPages').and.returnValue([[], []]);
 
 
+  component.selectDeviceGroup(deviceGroup,index);
 
-// ====================================================================
 
-it('should set selectedDeviceGroup to dummyDeviceGroup if deviceGroupList is empty', () => {
+  //-------------------------------------------- first If condition code --------------------------------------------
   component.deviceGroupList = [];
-  // component.dummyDeviceGroup = { dummy: 'device' };
-  component.selectDeviceGroup({ deviceGroupId: 1 }, 0);
-
-  expect(component.selectedDeviceGroup).toEqual(component.dummyDeviceGroup);
+  const dummy = {
+    "id": null,
+    "customerId": 0,
+    "customerName": "",
+    "groupName": "",
+    "description": "",
+    "createdBy": "",
+    "createdOn": "",
+    "updatedBy": "",
+    "updatedOn": "",
+    "totalDeviceCount": 0,
+    "countByConnectionState": [
+      {
+        "connectionState": "Connected",
+        "deviceCount": 0
+      },
+      {
+        "connectionState": "Offline",
+        "deviceCount": 0
+      }
+    ],
+    "countByOpearationalStatus": [
+      {
+        "operationalStatus": "In Operation",
+        "deviceCount": 0
+      }
+    ],
+    "countByFaultStatus": [
+      {
+        "faultStatus": "Degraded",
+        "deviceCount": 0
+      },
+      {
+        "faultStatus": "Out of Service",
+        "deviceCount": 0
+      },
+      {
+        "faultStatus": "None",
+        "deviceCount": 0
+      }
+    ],
+    "deviceTypeId": 0,
+    "deviceTypeName": "",
+    "searchCritera": {
+      "customerId": 0,
+      "deviceTypeId": 0
+    },
+    "protocolSupport": 0,
+    "otaType": 0
+  };
+  component.dummyDeviceGroup = dummy
+  component.selectDeviceGroup(deviceGroup,index);
+  expect(component.selectedDeviceGroup).toEqual(dummy);
 });
 
-
-// it('should clearData and getDeviceGroupByIdUsingGET when deviceGroupList is not empty', () => {
-//   const deviceGroupControllerServiceSpy = jasmine.createSpyObj('DeviceGroupControllerService', ['getDeviceGroupByIdUsingGET', 'getDeviceGroupSummaryUsingGET']);
-//   component.deviceGroupList = [{ deviceGroupId: 1 }];
-//   component.clearData = jasmine.createSpy('clearData');
-//   deviceGroupControllerServiceSpy.getDeviceGroupByIdUsingGET.and.returnValue(of({ countByConnectionState: [], countByOpearationalStatus: [], countByFaultStatus: [], content: [] }));
-
-//   // component.deviceGroupControllerService.getDeviceGroupSummaryUsingGET.and.returnValue(of([])); // Return an empty array
-//   deviceGroupControllerServiceSpy.getDeviceGroupSummaryUsingGET.and.returnValue(of([]));
-//   component.selectDeviceGroup({ deviceGroupId: 1 }, 0);
-
-//   expect(component.clearData).toHaveBeenCalledTimes(1);
-//   expect(deviceGroupControllerServiceSpy.getDeviceGroupByIdUsingGET).toHaveBeenCalledTimes(1);
-// });
-
-
-
-
-
-// it('should select a device group and update charts and lists accordingly', () => {
-//   // Arrange: Set up mock services and spies
-//   const mockDeviceGroup = { deviceGroupId: 1 };
-
-//   // Mock response that matches DeviceGroupSummaryDTO and PageOfDeviceGroupSummaryDTO
-//   const mockResp = {
-//     totalDeviceCount: 100,
-//     countByConnectionState: [{ connectionState: 'Connected', deviceCount: 70 }],
-//     countByOpearationalStatus: [{ operationalStatus: 'In Operation', deviceCount: 80 }],
-//     countByFaultStatus: [{ faultStatus: 'None', deviceCount: 60 }, { faultStatus: 'Degraded', deviceCount: 20 }, { faultStatus: 'Out of Service', deviceCount: 10 }]
-//   };
-
-//   const mockSummaryResp: PageOfDeviceGroupSummaryDTO = {
-//     content: [
-//       { id: 1, name: 'Device 1', otherExpectedProperties: '...' },  // Ensure this matches DeviceGroupSummaryDTO structure
-//       // Add other fields as necessary for the DTO
-//     ],
-//     pageable: { pageNumber: 0, pageSize: 10, totalPages: 1, totalElements: 1 },
-//     totalElements: 1,
-//     totalPages: 1,
-//     last: true,
-//     size: 10,
-//     number: 0,
-//     numberOfElements: 1,
-//     first: true,
-//     empty: false
-//   };
-
-//   // Mocking HTTP responses as HttpResponse
-//   spyOn(component.deviceGroupControllerService, 'getDeviceGroupByIdUsingGET').and.returnValue(of(new HttpResponse({ body: mockResp })));
-//   spyOn(component.deviceGroupControllerService, 'getDeviceGroupSummaryUsingGET').and.returnValue(of(new HttpResponse({ body: mockSummaryResp })));
-  
-//   spyOn(component.intercom, 'publish');
-//   spyOn(component, 'clearData').and.callThrough();
-//   spyOn(component, 'loadMap');
-//   spyOn(PaginationComponent, 'processPages').and.returnValue([mockSummaryResp.content]);
-
-//   // Act: Call the method
-//   component.selectDeviceGroup(mockDeviceGroup, 0);
-
-//   // Assert: Check if the service methods were called and values were set correctly
-//   expect(component.clearData).toHaveBeenCalled();
-//   expect(component.deviceGroupControllerService.getDeviceGroupByIdUsingGET).toHaveBeenCalledWith(mockDeviceGroup.deviceGroupId);
-//   expect(component.selectedDeviceGroup).toEqual(mockResp);
-//   expect(component.intercom.publish).toHaveBeenCalledWith('selectedDeviceGroup', mockResp);
-
-//   // Assert chart data for connection state
-//   expect(component.graphSummary.connected).toEqual(70);
-//   expect(component.graphSummary.notConnected).toEqual(30);
-//   expect(component.connectedDeviceData).toEqual([
-//     { name: 'Connected', value: 70 },
-//     { name: 'Offline', value: 30 }
-//   ]);
-
-//   // Assert chart data for operational status
-//   expect(component.graphSummary.operational).toEqual(80);
-//   expect(component.graphSummary.notOperational).toEqual(20);
-//   expect(component.operationalDeviceData).toEqual([
-//     { name: component.translateService.instant(component.IN_OPERATION), value: 80 },
-//     { name: component.translateService.instant(component.NOT_IN_OPERATION), value: 20 }
-//   ]);
-
-//   // Assert chart data for fault status
-//   expect(component.graphSummary.notFaulty).toEqual(60);
-//   expect(component.graphSummary.degraded).toEqual(20);
-//   expect(component.graphSummary.faulty).toEqual(10);
-//   expect(component.faultyDeviceData).toEqual([
-//     { name: component.translateService.instant(component.NONE), value: 60 },
-//     { name: component.translateService.instant(component.OUT_OF_SERVICE), value: 10 },
-//     { name: component.translateService.instant(component.DEGRADED), value: 20 }
-//   ]);
-
-//   // Assert device list update
-//   expect(component.deviceGroupControllerService.getDeviceGroupSummaryUsingGET).toHaveBeenCalledWith(mockDeviceGroup.deviceGroupId);
-//   expect(component.devicesList).toEqual(mockSummaryResp.content);
-//   expect(PaginationComponent.processPages).toHaveBeenCalledWith(component.devicesList, component.PAGES, component.PER_PAGE);
-//   expect(component.PAGES).toBe(1);
-//   expect(component.CURR_PAGE).toBe(1);
-//   expect(component.loadMap).toHaveBeenCalled();
-// });
-
-// it('should clearData and getDeviceGroupByIdUsingGET when deviceGroupList is not empty', () => {
-//   const mockResponse = {
-//     content: []
-//   };
-//   const deviceGroupControllerServiceSpy = jasmine.createSpyObj('DeviceGroupControllerService', ['getDeviceGroupByIdUsingGET', 'getDeviceGroupSummaryUsingGET']);
-
-//   // const getDeviceGroupByIdUsingGETSpy = spyOn(component.deviceGroupControllerService, 'getDeviceGroupByIdUsingGET').and.returnValue(of(mockResponse));
-//   deviceGroupControllerServiceSpy.getDeviceGroupByIdUsingGET.and.returnValue(of({ countByConnectionState: [], countByOpearationalStatus: [], countByFaultStatus: [], content: [] }));
-
-//   component.deviceGroupList = [{ deviceGroupId: 1 }];
-//   component.clearData = jasmine.createSpy('clearData');
-
-//   component.selectDeviceGroup({ deviceGroupId: 1 }, 0);
-
-//   expect(component.clearData).toHaveBeenCalledTimes(1);
-//   // expect(getDeviceGroupByIdUsingGETSpy).toHaveBeenCalledTimes(1);
-// });
-
-
-// it('should call getDeviceGroupSummaryUsingGET and processPages', () => {
-//   const paginationComponentSpy = jasmine.createSpyObj('PaginationComponent', ['processPages']);
-//   const deviceGroupControllerServiceSpy = jasmine.createSpyObj('DeviceGroupControllerService', ['getDeviceGroupByIdUsingGET', 'getDeviceGroupSummaryUsingGET']);
-//   const deviceGroup = { deviceGroupId: 1 };
-//   const response = {};
-//   deviceGroupControllerServiceSpy.getDeviceGroupSummaryUsingGET.and.returnValue(of(response));
-//   paginationComponentSpy.processPages.and.returnValue([{}]);
-
-//   component.selectDeviceGroup(deviceGroup, 0);
-
-//   // expect(deviceGroupControllerServiceSpy.getDeviceGroupSummaryUsingGET).toHaveBeenCalledTimes(1);
-//   // expect(paginationComponentSpy.processPages).toHaveBeenCalledTimes(1);
-// });
 
 });

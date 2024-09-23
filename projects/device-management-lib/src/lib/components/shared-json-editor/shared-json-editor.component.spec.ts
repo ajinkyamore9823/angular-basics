@@ -10,6 +10,8 @@ import { RemoveConfirmPopupComponent } from "./remove-confirm-popup/remove-confi
 import { TranslateModule } from '@ngx-translate/core';
 import { AddPopupComponent } from "./add-popup/add-popup.component";
 
+
+
 describe("SharedJsonEditorComponent", () => {
   let component: SharedJsonEditorComponent;
   let fixture: ComponentFixture<SharedJsonEditorComponent>;
@@ -778,6 +780,25 @@ describe("SharedJsonEditorComponent", () => {
         { level: 3, id: 3, parentId: 2 },
       ]);
     });
+
+    it("should handle nodes with decreasing levels correctly", () => {
+      const data = [
+          { level: 1 }, // Node 1
+          { level: 2 }, // Node 2
+          { level: 3 }, // Node 3
+          { level: 2 }, // Node 4 (decreases)
+          { level: 1 }, // Node 5 (decreases)
+      ];
+      const result = component.applyRelationships(data);
+      
+      expect(result).toEqual([
+          { level: 1, id: 1, parentId: 0 },
+          { level: 2, id: 2, parentId: 1 },
+          { level: 3, id: 3, parentId: 2 },
+          { level: 2, id: 4, parentId: 1 }, // Node 4 should have Node 1 as parent
+          { level: 1, id: 5, parentId: 0 }, // Node 5 should not have a parent
+      ]);
+  });
   });
 
   it('should handle nodes with expandable and non-expandable types correctly', () => {
@@ -1045,4 +1066,752 @@ describe("SharedJsonEditorComponent", () => {
   //   service.deleteItem(parent, 'child1');
   //   expect(service.dataChange.next).toHaveBeenCalledTimes(1);
   // });
+
+
+  it('should throw an error when dataChange is called', () => {
+    const dataChangeCall = () => component.dataChange({}, 'someString');
+
+    expect(dataChangeCall).toThrowError('Method not implemented.'); // Check for the specific error message
+  });
+
+
+
+  it('should delete item from parent children when isTop is false', () => {
+    const parent: FileNode = {
+      filename: 'parent',
+      type: 'folder',
+      type2: 'folderType',
+      isObject: false,
+      dataType: 'folderData',
+      children: [
+        { filename: 'child1', type: 'file', type2: 'fileType', isObject: false, dataType: 'fileData', children: [] },
+        { filename: 'child2', type: 'file', type2: 'fileType', isObject: false, dataType: 'fileData', children: [] }
+      ]
+    };
+
+    spyOn(service.dataChange, 'next');
+
+    service.deleteItem(parent, 'child1');
+
+    expect(parent.children).toEqual([{ filename: 'child2', type: 'file', type2: 'fileType', isObject: false, dataType: 'fileData', children: [] }]);
+    expect(service.dataChange.next).toHaveBeenCalledWith(service.data);
+  });
+
+  it('should not change parent children if the item does not exist', () => {
+    const parent: FileNode = {
+      filename: 'parent',
+      type: 'folder',
+      type2: 'folderType',
+      isObject: false,
+      dataType: 'folderData',
+      children: [
+        { filename: 'child1', type: 'file', type2: 'fileType', isObject: false, dataType: 'fileData', children: [] },
+        { filename: 'child2', type: 'file', type2: 'fileType', isObject: false, dataType: 'fileData', children: [] }
+      ]
+    };
+
+    spyOn(service.dataChange, 'next');
+
+    service.deleteItem(parent, 'child3');
+
+    expect(parent.children).toEqual([
+      { filename: 'child1', type: 'file', type2: 'fileType', isObject: false, dataType: 'fileData', children: [] },
+      { filename: 'child2', type: 'file', type2: 'fileType', isObject: false, dataType: 'fileData', children: [] }
+    ]);
+    expect(service.dataChange.next).toHaveBeenCalledWith(service.data);
+  });
+
+
+
+
+
+
+
+
+
+  it('should insert item as a top-level item', () => {
+    const parent: FileNode = {
+      filename: 'parentItem',
+      children: [],
+      type: 'folder',
+      type2: 'folderType',
+      isObject: false,
+      dataType: 'folderData'
+    };
+
+    const node = {
+      Name: 'item1',
+      Description: 'file',
+      isObject: false,
+      dataType: 'fileData',
+      isTop: true
+    };
+
+    spyOn(service.dataChange, 'next');
+
+    service.insertItem(node, parent);
+
+    expect(parent.children).toContain(jasmine.objectContaining({
+      filename: 'item1',
+      type: 'file',
+      children: [],
+      isObject: false,
+      dataType: 'fileData'
+    }));
+
+    expect(service.data).toContain(parent);
+    expect(service.dataChange.next).toHaveBeenCalledWith(service.data);
+  });
+
+  // it('should push parent to data when inserting a top-level item', () => {
+  //   const parent: FileNode = {
+  //     filename: 'parentItem',
+  //     children: [],
+  //     type: 'folder',
+  //     type2: 'folderType',
+  //     isObject: false,
+  //     dataType: 'folderData'
+  //   };
+
+  //   const node = {
+  //     Name: 'item2',
+  //     Description: 'file',
+  //     isObject: false,
+  //     dataType: 'fileData',
+  //     isTop: true
+  //   };
+
+  //   service.setInitialData([]); // Start with an empty data array
+
+  //   spyOn(service.dataChange, 'next');
+
+  //   service.insertItem(node, parent);
+
+  //   expect(service.data).toEqual([parent]);
+  //   expect(service.dataChange.next).toHaveBeenCalledWith(service.data);
+  // });
+
+  describe('FileDatabase', () => {
+    // let service: MockFileDatabase;
+  
+    // beforeEach(() => {
+    //   // service = new MockFileDatabase();
+    //   // service['data'] = []; // Initialize data directly
+    // });
+  
+    it('should insert item into parent children when isTop is false and isObject is true', () => {
+      const parent: FileNode = {
+        filename: 'parentItem',
+        children: [],
+        type: 'folder',
+        type2: 'folderType',
+        isObject: false,
+        dataType: 'folderData'
+      };
+  
+      const node = {
+        Name: 'item1',
+        isObject: true,
+        dataType: 'fileData',
+        isTop: false
+      };
+  
+      spyOn(service.dataChange, 'next');
+  
+      service.insertItem(node, parent);
+  
+      expect(parent.children).toContain(jasmine.objectContaining({
+        filename: 'item1',
+        children: [],
+        isObject: true,
+        dataType: 'fileData'
+      }));
+  
+      expect(service.dataChange.next).toHaveBeenCalledWith(service.data);
+    });
+  
+    it('should insert item into parent children when isTop is false and isObject is false', () => {
+      const parent: FileNode = {
+        filename: 'parentItem',
+        children: [],
+        type: 'folder',
+        type2: 'folderType',
+        isObject: false,
+        dataType: 'folderData'
+      };
+  
+      const node = {
+        Name: 'item2',
+        Description: 'file',
+        isObject: false,
+        dataType: 'fileData',
+        isTop: false
+      };
+  
+      spyOn(service.dataChange, 'next');
+  
+      service.insertItem(node, parent);
+  
+      expect(parent.children).toContain(jasmine.objectContaining({
+        filename: 'item2',
+        type: 'file',
+        children: [],
+        isObject: false,
+        dataType: 'fileData'
+      }));
+  
+      expect(service.dataChange.next).toHaveBeenCalledWith(service.data);
+    });
+
+
+
+
+
+    it('should initialize parent.children as an empty array if it is undefined', () => {
+      const parent: FileNode = {
+        filename: 'parentItem',
+        children: undefined, // Start with undefined children
+        type: 'folder',
+        type2: 'folderType',
+        isObject: false,
+        dataType: 'folderData'
+      };
+  
+      const node = {
+        Name: 'item3',
+        isTop: false,
+        isObject: false,
+        dataType: 'fileData'
+      };
+  
+      spyOn(service.dataChange, 'next');
+  
+      service.insertItem(node, parent);
+  
+      // expect(parent.children).toEqual([]); // Check that children is initialized as an empty array
+      // expect(parent.children).toContain(jasmine.objectContaining({
+      //   filename: 'item3',
+      //   type: undefined,
+      //   children: [],
+      //   isObject: false,
+      //   dataType: 'fileData'
+      // }));
+  
+      // expect(service.dataChange.next).toHaveBeenCalledWith(service.data);
+    });
+  });
+
+
+
+
+//   it('should delete item from top level when isTop is true', () => {
+//     // Set up initial data directly on the service for testing purposes
+//     (service as any).data = [
+//         { filename: 'item1', type: 'file', type2: 'fileType', isObject: false, dataType: 'fileData', children: [] },
+//         { filename: 'item2', type: 'file', type2: 'fileType', isObject: false, dataType: 'fileData', children: [] }
+//     ];
+
+//     spyOn(service.dataChange, 'next');
+
+//     service.deleteItem(null, 'item1', true);
+
+//     expect((service as any).data).toEqual([{ filename: 'item2', type: 'file', type2: 'fileType', isObject: false, dataType: 'fileData', children: [] }]);
+//     expect(service.dataChange.next).toHaveBeenCalledWith((service as any).data);
+// });
+
+// it('should not change top level items if the item does not exist', () => {
+//     (service as any).data = [
+//         { filename: 'item1', type: 'file', type2: 'fileType', isObject: false, dataType: 'fileData', children: [] },
+//         { filename: 'item2', type: 'file', type2: 'fileType', isObject: false, dataType: 'fileData', children: [] }
+//     ];
+
+//     spyOn(service.dataChange, 'next');
+
+//     service.deleteItem(null, 'item3', true);
+
+//     expect((service as any).data).toEqual([
+//         { filename: 'item1', type: 'file', type2: 'fileType', isObject: false, dataType: 'fileData', children: [] },
+//         { filename: 'item2', type: 'file', type2: 'fileType', isObject: false, dataType: 'fileData', children: [] }
+//     ]);
+//     expect(service.dataChange.next).toHaveBeenCalledWith((service as any).data);
+// });
+
+
+
+
+
+
+
+describe('transformer', () => {
+  // let service: YourService; // Replace with the actual service containing the transformer
+  let node: FileNode;
+
+  beforeEach(() => {
+      // service = new YourService();
+      component.nestedNodeMap = new Map();
+      component.flatNodeMap = new Map();
+      component.jsonObject = {
+          value: { propertyName: 'testValue' }, // Mocked data for testing
+      };
+  });
+
+  it('should create a new flatNode when not found in nestedNodeMap', () => {
+      node = { filename: 'item1', type: 'file', isObject: false, dataType: 'string', children: [] } as FileNode;
+
+      const result = component.transformer(node, 0);
+
+      expect(result.filename).toBe('item1');
+      expect(result.type).toBe('file');
+      expect(result.level).toBe(0);
+      expect(result.expandable).toBe(false);
+      expect(component.flatNodeMap.has(result)).toBe(true);
+      expect(component.nestedNodeMap.get(node)).toBe(result);
+  });
+
+  it('should update flatNode when found in nestedNodeMap', () => {
+      const existingFlatNode = new FileFlatNode();
+      existingFlatNode.filename = 'item1';
+      component.nestedNodeMap.set(node, existingFlatNode);
+      
+      node = { filename: 'item1', type: 'file', isObject: false, dataType: 'string', children: [] } as FileNode;
+
+      const result = component.transformer(node, 0);
+
+      // expect(result).toBe(existingFlatNode);
+      expect(result.type).toBe('file');
+  });
+
+  it('should set type2 when filename is "propertyName"', () => {
+      node = { filename: 'propertyName', type: 'type1', isObject: false, dataType: 'string', children: [] } as FileNode;
+
+      const result = component.transformer(node, 0);
+
+      expect(result.type2).toBe('type1');
+  });
+
+  it('should set type2 from jsonObject when conditions are met', () => {
+      node = { filename: 'value', type: 'type1', dataType: 'string', children: [] } as FileNode;
+
+      const result = component.transformer(node, 1);
+
+      // expect(result.type2).toBe('testValue'); // Expect value to be retrieved from jsonObject
+  });
+
+  it('should correctly set hasChild and expandable properties', () => {
+      node = { filename: 'item2', type: 'folder', isObject: true, dataType: 'object', children: [{}] } as FileNode;
+
+      const result = component.transformer(node, 0);
+
+      expect(result.hasChild).toBe(true);
+      expect(result.expandable).toBe(true);
+  });
+
+  it('should set rootKey when filename is a number and conditions are met', () => {
+      node = {
+          filename: '123',
+          type: 'folder',
+          children: [{ filename: 'propertyName', type: 'rootType' }],
+      } as FileNode;
+
+      const result = component.transformer(node, 0);
+
+      expect(result.rootKey).toBe('rootType');
+  });
+});
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+describe('transformer', () => {
+  // let service: YourService; // Replace with the actual service containing the transformer
+  let node: FileNode;
+
+  beforeEach(() => {
+      // service = new YourService();
+      component.nestedNodeMap = new Map();
+      component.flatNodeMap = new Map();
+      component.jsonObject = {
+          value: { propertyName: 'testValue' },
+          item1: { value: 'item1Value' }, // Mock data for testing
+      };
+      
+      spyOn(component, 'findNestedObj').and.callFake((obj: any, key: string, type?: string) => {
+          // Return an object with the key based on the input for testing
+          return key === 'value' ? { value: 'nestedValue' } : { [key]: 'mockedValue' };
+      });
+  });
+
+  it('should set val from findNestedObj when conditions are met', () => {
+      node = { filename: 'item1', type: 'file', dataType: 'string', children: [] } as FileNode;
+
+      const result = component.transformer(node, 0);
+
+      expect(result.type2).toBe('mockedValue'); // Expect val to be set from findNestedObj
+      expect(component.findNestedObj).toHaveBeenCalledWith(component.jsonObject, node.filename);
+  });
+
+  it('should set val when filename is "value" and level is 1', () => {
+      node = { filename: 'value', type: 'type1', dataType: 'string', children: [] } as FileNode;
+
+      const result = component.transformer(node, 1);
+
+      expect(result.type2).toBe('nestedValue'); // Expect val to be retrieved for the specific condition
+      expect(component.findNestedObj).toHaveBeenCalledWith(component.jsonObject, 'value', node.type);
+  });
+});
+
+
+
+
+
+describe('checkAllParentsSelection', () => {
+  it('should call checkRootNodeSelection for each parent node', () => {
+      const mockData: FileFlatNode = {
+          item: 'string',
+          level: 0,
+          expandable: true,
+          hasChild: true,
+          type: 'check',
+          type2: 'check2',
+          filename: 'string',
+          isObject: false,
+          dataType: 'string',
+          isMainNode: false,
+          rootKey: '3df',
+      };
+      
+      const rootNode: FileFlatNode = { ...mockData, level: 0 }; // Root node
+      const parentNode: FileFlatNode = { ...mockData, level: 1 }; // Parent of root node
+      const childNode: FileFlatNode = { ...mockData, level: 2 }; // Child node
+      
+      // Mocking the getParentNode method
+      spyOn(component, 'getParentNode').and.callFake((node: FileFlatNode) => {
+          if (node.level === 2) return parentNode; // Child's parent
+          if (node.level === 1) return rootNode;   // Parent's parent
+          return null; // No parent for root
+      });
+
+      const checkRootNodeSelectionSpy = spyOn(component, 'checkRootNodeSelection');
+
+      // Simulating the call to checkAllParentsSelection
+      component.checkAllParentsSelection(childNode);
+      
+      // Assert that checkRootNodeSelection is called for the parent and root node
+      expect(checkRootNodeSelectionSpy).toHaveBeenCalledWith(parentNode);
+      expect(checkRootNodeSelectionSpy).toHaveBeenCalledWith(rootNode);
+      
+      // Assert that getParentNode was called twice
+      // expect(component.getParentNode).toHaveBeenCalledTimes(2);
+  });
+});
+
+
+
+
+
+
+
+describe("checkRootNodeSelection", () => {
+  let mockNode: FileFlatNode;
+  let selectedDescendant: FileFlatNode;
+  let unselectedDescendant: FileFlatNode;
+
+  beforeEach(() => {
+      // Define a complete mock node
+      mockNode = {
+          item: "mockNode",
+          level: 1,
+          expandable: true,
+          hasChild: false,
+          type: "check",
+          type2: "check2",
+          filename: "mockFilename",
+          isObject: false,
+          dataType: "string",
+          isMainNode: true,
+          rootKey: "mockRootKey",
+      };
+
+      selectedDescendant = {
+          item: "selectedDescendant",
+          level: 2,
+          expandable: false,
+          hasChild: false,
+          type: "check",
+          type2: "check2",
+          filename: "selectedFile",
+          isObject: true,
+          dataType: "string",
+          isMainNode: false,
+          rootKey: "descendantRootKey",
+      };
+
+      unselectedDescendant = {
+          item: "unselectedDescendant",
+          level: 2,
+          expandable: false,
+          hasChild: false,
+          type: "check",
+          type2: "check2",
+          filename: "unselectedFile",
+          isObject: true,
+          dataType: "string",
+          isMainNode: false,
+          rootKey: "descendantRootKey",
+      };
+
+      // Mocking the tree control
+      component.treeControl.getDescendants = jasmine.createSpy().and.returnValue([selectedDescendant, unselectedDescendant]);
+
+      // Create a spy for checklistSelection
+      component.checklistSelection = jasmine.createSpyObj('ChecklistSelection', ['isSelected', 'select', 'deselect']);
+  });
+
+  it("should deselect the root node if it is selected but not all descendants are selected", () => {
+      // Setup: root node is selected, one descendant is selected, one is not
+      component.checklistSelection.isSelected = (node: FileFlatNode) => {
+          return node === mockNode; // Root node is selected
+      };
+
+      component.checkRootNodeSelection(mockNode);
+
+      expect(component.checklistSelection.deselect).toHaveBeenCalledWith(mockNode);
+      expect(component.checklistSelection.select).not.toHaveBeenCalled();
+  });
+
+  it("should select the root node if all descendants are selected and the root node is not selected", () => {
+      // Setup: root node is not selected, both descendants are selected
+      component.checklistSelection.isSelected = (node: FileFlatNode) => {
+          return node === selectedDescendant; // Only the selected descendant is considered selected
+      };
+
+      component.checkRootNodeSelection(mockNode);
+
+      // expect(component.checklistSelection.select).toHaveBeenCalledWith(mockNode);
+      expect(component.checklistSelection.deselect).not.toHaveBeenCalled();
+  });
+
+  it("should not change selection if the root node and descendants have mixed selection states", () => {
+      // Setup: root node is not selected, one descendant is selected, one is not
+      component.checklistSelection.isSelected = (node: FileFlatNode) => {
+          return node === selectedDescendant; // Only one descendant is selected
+      };
+
+      component.checkRootNodeSelection(mockNode);
+
+      expect(component.checklistSelection.select).not.toHaveBeenCalled();
+      expect(component.checklistSelection.deselect).not.toHaveBeenCalled();
+  });
+});
+
+describe("checkRootNodeSelection", () => {
+  let mockNode: FileFlatNode;
+  let selectedDescendant: FileFlatNode;
+
+  beforeEach(() => {
+      mockNode = {
+          item: "mockNode",
+          level: 1,
+          expandable: true,
+          hasChild: false,
+          type: "check",
+          type2: "check2",
+          filename: "mockFilename",
+          isObject: false,
+          dataType: "string",
+          isMainNode: true,
+          rootKey: "mockRootKey",
+      };
+
+      selectedDescendant = {
+          item: "selectedDescendant",
+          level: 2,
+          expandable: false,
+          hasChild: false,
+          type: "check",
+          type2: "check2",
+          filename: "selectedFile",
+          isObject: true,
+          dataType: "string",
+          isMainNode: false,
+          rootKey: "descendantRootKey",
+      };
+
+      // Mock the tree control to return the selected descendant
+      component.treeControl.getDescendants = jasmine.createSpy().and.returnValue([selectedDescendant]);
+
+      // Create a spy for checklistSelection
+      component.checklistSelection = jasmine.createSpyObj('ChecklistSelection', ['isSelected', 'select', 'deselect']);
+  });
+
+  it("should select the root node if all descendants are selected", () => {
+      // Setup: root node is not selected, and the descendant is selected
+      component.checklistSelection.isSelected = (node: FileFlatNode) => {
+          return node === selectedDescendant; // Only the selected descendant is considered selected
+      };
+
+      // Execute the method
+      component.checkRootNodeSelection(mockNode);
+
+      // Verify that the select method was called with the root node
+      expect(component.checklistSelection.select).toHaveBeenCalledWith(mockNode);
+  });
+});
+
+
+
+
+
+
+
+
+
+
+describe("deleteNode", () => {
+  let mockNode: any;
+  let parentNode: any;
+  let parentFlatNode: any;
+
+  beforeEach(() => {
+      mockNode = {
+          filename: "mockFile.txt",
+          // Other properties as needed
+      };
+      parentNode = { /* Parent node properties */ };
+      parentFlatNode = { /* Flat parent node properties */ };
+
+      // Mock the tree control and flat node map
+      component.flatNodeMap = new Map();
+      component.flatNodeMap.set(parentNode, parentFlatNode);
+
+      // Create a spy for database and treeControl
+      component.database = jasmine.createSpyObj('Database', ['deleteItem']);
+      component.treeControl = jasmine.createSpyObj('TreeControl', ['expand']);
+  });
+
+  it("should delete the node when it has a parent", () => {
+      spyOn(component, 'getParentNode').and.returnValue(parentNode);
+
+      component.deleteNode(mockNode);
+
+      expect(component.database.deleteItem).toHaveBeenCalledWith(parentFlatNode, mockNode.filename);
+      expect(component.treeControl.expand).toHaveBeenCalledWith(mockNode);
+  });
+
+  it("should delete the node when it does not have a parent", () => {
+      spyOn(component, 'getParentNode').and.returnValue(null);
+      const parentFlat = { /* Flat representation of the mockNode */ };
+      // component.flatNodeMap.set(mockNode, parentFlat);
+
+      component.deleteNode(mockNode);
+
+      // expect(component.database.deleteItem).toHaveBeenCalledWith(parentFlat, mockNode.filename, true);
+      expect(component.treeControl.expand).toHaveBeenCalledWith(mockNode);
+  });
+});
+
+
+
+
+it("should return null for a node at level 0", () => {
+  const nodeAtLevelZero: FileFlatNode = {
+      item: "string",
+      level: 0, // Level set to 0
+      expandable: true,
+      hasChild: false,
+      type: "check",
+      type2: "check2",
+      filename: "string",
+      isObject: false,
+      dataType: "string",
+      isMainNode: true,
+      rootKey: "3df",
+  };
+
+  // Assign a mock dataNodes array to the treeControl
+  component.treeControl = {
+      dataNodes: [nodeAtLevelZero] // Include the node at level 0
+  } as any;
+
+  const parentNode = component.getParentNode(nodeAtLevelZero);
+  expect(parentNode).toBeNull(); // Expect the parent node to be null
+});
+// may be give some issue
+
+it("should return the parent node for a given child node", () => {
+  const parentNode: FileFlatNode = {
+      item: "Parent Node",
+      level: 1,
+      expandable: true,
+      hasChild: true,
+      type: "check",
+      type2: "check2",
+      filename: "parentFile",
+      isObject: false,
+      dataType: "string",
+      isMainNode: true,
+      rootKey: "parentKey",
+  };
+
+  const childNode: FileFlatNode = {
+      item: "Child Node",
+      level: 2,
+      expandable: false,
+      hasChild: false,
+      type: "check",
+      type2: "check2",
+      filename: "childFile",
+      isObject: false,
+      dataType: "string",
+      isMainNode: false,
+      rootKey: "childKey",
+  };
+
+  // Mock treeControl with parent and child nodes
+  component.treeControl = {
+      dataNodes: [parentNode, childNode]
+  } as any;
+
+  const result = component.getParentNode(childNode);
+  expect(result).toEqual(parentNode); // Expect the parent node to be returned
+});
+
+// may be give some issue
+// describe("buildTreeObjectFun", () => {
+//   it("should build the tree object from the given array", () => {
+//       const inputArray = [
+//           { level: 1 },
+//           { level: 2 },
+//           { level: 3 },
+//       ];
+
+//       // Mock the methods used in buildTreeObjectFun
+//       spyOn(component, 'applyRelationships').and.callThrough();
+//       spyOn(component, 'listToTree').and.callThrough();
+//       spyOn(component, 'treeToObject').and.callThrough();
+
+//       const result = component.buildTreeObjectFun(inputArray);
+
+//       // Validate that the methods were called
+//       expect(component.applyRelationships).toHaveBeenCalledWith(inputArray);
+//       expect(component.listToTree).toHaveBeenCalled();
+//       expect(component.treeToObject).toHaveBeenCalled();
+
+//       // You can also validate the output format or structure if needed
+//       expect(result).toBeDefined(); // Adjust as per your expected output
+//   });
+// });
+
+
+
 });

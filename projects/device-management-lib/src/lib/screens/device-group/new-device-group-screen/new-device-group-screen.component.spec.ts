@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, fakeAsync, flush, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { COMPONENT_STATE, ErrorHandlingService } from 'common-lib';
+import { COMPONENT_STATE, ErrorHandlingService, TOASTER_TYPES } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { DeviceControllerService, PageOfBusPositionDTO } from 'api-lib';
@@ -5549,6 +5549,18 @@ it('should clear drawn shapes and set drawingManager options to idle', () => {
       });
     });
     
+
+
+
+    
+
+
+
+
+
+
+
+
     
 });
 

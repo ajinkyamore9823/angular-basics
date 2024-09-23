@@ -13,8 +13,11 @@ import { TrackingTripDetails } from './trackingTripDetails';
 
 
 export interface DriverTripsResponseDTO { 
+    displayUnitDistance?: string;
     driverId?: number;
     driverName?: string;
+    systemDefaultUnitDistance?: string;
     totalTripsCounts?: number;
     trackingTripDetails?: Array<TrackingTripDetails>;
+    userPrefUnitDistance?: string;
 }

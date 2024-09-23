@@ -4,10 +4,10 @@ stages:
   - build-az-dev
   - build-aws-dev
   - test
+  - deploy
   - TEST
   - KATAPULT
   - POSTBUILD
-  - deploy
 
 # Including Katapult Jobs
 include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
