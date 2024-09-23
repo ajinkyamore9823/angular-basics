@@ -20,11 +20,11 @@
                 {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.VEHICLES'|translate}} {{totalVehicles}} </div>
             </div>
             <div class="btn-container">
-              <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+              <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="totalVehicles === 0"
                 (click)="onDownloadClick('XLS')">XLS</button>
-              <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+              <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="totalVehicles === 0"
                 (click)="onDownloadClick('CSV')">CSV</button>
-              <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+              <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="totalVehicles === 0"
                 (click)="onDownloadClick('PDF')">PDF</button>
               </div>
 
@@ -207,7 +207,7 @@
             </tabs>
           </div>
   
-          <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
+          <div *ngIf="totalVehicles !== 0" class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
             <ng-container *hasPermission="enableTrackingPermission">
               <app-button *ngIf="selectedTripDetails['ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.STATUS'] === 'TERMINATED'; else isDisable;" class="newBtn enable-btn"
                 (click)="openConfirmPopup();">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING'|translate}}</app-button>
