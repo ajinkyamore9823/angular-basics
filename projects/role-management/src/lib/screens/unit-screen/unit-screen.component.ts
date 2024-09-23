@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { emailValidator, ErrorHandlingService, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { emailValidator, ErrorHandlingService, IntercomService, LANGUAGE_CODE, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { AccountResourceService, UnitPreferencesResourceService, UserResourceService } from 'api-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { TranslateService } from '@ngx-translate/core';
@@ -14,12 +14,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class UnitScreenComponent implements OnInit {
 
-  languages = [
-    { code: 'en', name: 'English', flagUrl: 'assets/img/English.png' },
-    { code: 'es', name: 'Spanish', flagUrl: 'assets/img/Spanish.png' },
-    { code: 'fr', name: 'French', flagUrl: 'assets/img/French.png' },
-    // Add more languages and flag URLs as needed
-  ];
+  languages = LANGUAGE_CODE;
 
   unitsTabEnum = 'ROLE_MANAGEMENT.UNIT_SCREEN.ACCOUNT_SETTINGS_TAB';
   mainContentOptions = {
