@@ -210,7 +210,7 @@ it('should extract filename from a valid URL', () => {
   expect(result).toBe('report.pdf');
 });
 
-xit('should handle URL with multiple slashes', () => {
+it('should handle URL with multiple slashes', () => {
   const url = 'http://example.com/dir1/dir2/dir3/file.txt';
   const result = component.parseFileName(url);
   expect(result).toBe('file.txt');
@@ -232,7 +232,22 @@ it('should return empty string for null input', () => {
   const result = component.parseFileName(null as any);
   expect(result).toBe('');
 });
+
+it('should extract the substring after the last slash and cover the substring logic', () => {
+  const url = 'http://example.com/somefolder/subfolder/file.txt';
+  const result = component.parseFileName(url);
+
+  // This tests the substring logic to get the part after the last slash
+  expect(result).toBe('file.txt');
+});
+
+
+
+
+
+
 })
+
 
 describe('lastBlanks', () => {
   it('should return an array of length 7 when lastRow is empty', () => {

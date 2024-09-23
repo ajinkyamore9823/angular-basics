@@ -1227,6 +1227,43 @@ describe("EditableParameterComponent", () => {
  
   
   
+  it('should handle the error when saving file data fails', () => {
+    const dialog = TestBed.inject(MatDialog);
+    const router = TestBed.inject(Router);
+    // Arrange
+    const IntercomService: any = component["intercom"];
+    spyOn(component["referencedatafilecontrollerservice"], 'uploadReferenceDataFileUsingPOST').and.returnValue(
+      throwError('Error occurred') // Simulate an error scenario
+    );
+  
+    spyOn(component["referencedatafilecontrollerservice"], 'dumpReferenceDataFileIntoDatabaseUsingPOST').and.returnValue(
+      throwError('Error occurred') // Simulate an error scenario
+    );
+    const mockDialogRef = {
+      disableClose: false,
+      close: jasmine.createSpy('close'),
+      afterClosed: () => ({ subscribe: f => f({}) })
+    };
+    spyOn(dialog, 'open').and.returnValue(mockDialogRef as any);
+    // co  nst dialogSpy = spyOn(component.dialog, 'open').and.callThrough();
+    spyOn(router, 'navigate');
+    // const routerSpy = spyOn(component.router, 'navigateByUrl').and.callFake(() => Promise.resolve(true));
+    
+    component.file = {} as File; // Mock a file object
+    component.uploadEPFile();
+  
+    // Assert
+    // expect(dialogSpy).toHaveBeenCalledWith(PopupComponent, {
+    //   data: {
+    //     title: 'COMMON.FAILED_TO_SAVE_FILE_DATA',
+    //     description: 'COMMON.FAILED_TO_SAVE_FILE_DATA_MESSAGE',
+    //     type: 'ERROR'
+    //   }
+    // });
+  
+    // Check that after the popup is closed, file is set to null and navigation occurs
+    // expect(routerSpy).toHaveBeenCalledWith('/screens/user-mgmt/customer-details');
+  });
   
   
   

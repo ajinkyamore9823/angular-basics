@@ -13,8 +13,11 @@ import { VehicleDetails } from './vehicleDetails';
 
 
 export interface DriverVehiclesResponseDTO { 
+    displayUnitDistance?: string;
     driverId?: number;
     driverName?: string;
+    systemDefaultUnitDistance?: string;
+    userPrefUnitDistance?: string;
     vehicleDetails?: Array<VehicleDetails>;
     vehiclesCount?: number;
 }

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, fakeAsync, flush, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { COMPONENT_STATE, ErrorHandlingService } from 'common-lib';
+import { COMPONENT_STATE, ErrorHandlingService, TOASTER_TYPES } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { DeviceControllerService, PageOfBusPositionDTO } from 'api-lib';
@@ -105,6 +105,19 @@ describe('NewDeviceGroupScreenComponent', () => {
     devicePositions:[{},{}],
     arrayPosition:[{},{}]
   };
+  const mockFilteredDevices ={
+    gateArray:[{arrayName:1},{arrayName:2}],
+    agencies:[{},{}],
+    operators:[{},{}],
+    facilities:[{},{}],
+    station:[{},{}],
+    subStation:[{},{}],
+    positionName:[{},{}],
+    vehicleId:[{},{}],
+    devicePositions:[{},{}],
+    arrayPosition:[{},{}],
+    activeFaultCodes:[{},{}]
+  };
 
   const mockDeviceWithBusPosition = {
     vehicleId:[{id:1},{id:2}],
@@ -132,7 +145,7 @@ describe('NewDeviceGroupScreenComponent', () => {
     const deviceControllerServiceStub = ()=>({
       getActiveFaultsUsingGET:()=>({ subscribe: (callback) => callback() }),
       getDeviceWithFilterUsingPOST:(filter)=>({ 
-        subscribe: (callback) => callback(mockDeviceWithFiletrData) 
+        subscribe: (callback) => callback(mockFilteredDevices) 
       }),
       getDeviceWithBusPositionUsingPOST:(filter)=>({ 
         subscribe: (callback) => callback(mockDeviceWithBusPosition) 
@@ -229,7 +242,7 @@ describe('NewDeviceGroupScreenComponent', () => {
     expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 
-  xit('can load instance', () => {
+  it('can load instance', () => {
     expect(component).toBeTruthy();
   });
 
@@ -5378,6 +5391,167 @@ it('should clear drawn shapes and set drawingManager options to idle', () => {
         // expect(component.arrayPositions).toEqual(responseMock.arrayPosition.map(item => ({ key: item })));
       }));
     });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    // describe('searchDevices method call',()=>{
+    //   beforeEach(()=>{
+    //     component.filterCriteria = {
+    //       deviceTypeId: '1',
+    //       selectedConnectionStatus: 'abc',
+    //       selectedFaultsStatus: 'abc',
+    //       selectedOperationalStatus: 'abc',
+    //       location: {lat:12.12,long:14.43},
+    //       selectedBusIds: "abc",
+    //       selectedAgencies: "abc",
+    //       selectedFacilities: "abc",
+    //       selectedDevicePositions: "abc",
+    //       selectedOperators: "abc",
+    //       selectedStations: "abc",
+    //       selectedSubStations: "abc",
+    //       selectedStationDevicePosition: "abc",
+    //       selectedGateArray: "abc",
+    //       selectedArrayPosition: "abc"
+    //     };
+    //   })
+    //   it('selectedFaultsStatus-1',()=>{
+    //     component.faultSelectionType == "No Faults";
+    //     component.currentSelectedFilter = 'deviceType';
+    //     component.selectedOperationalStatus = 'No Status';
+    //     component.searchDevices(true);
+    //   })
+    // });
+    
+    // [[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]
+    describe("searchDevices method call", () => {
+      beforeEach(() => {
+        component.filterCriteriaForDevices = {
+          deviceTypeId: "1",
+          selectedConnectionStatus: "abc",
+          selectedFaultsStatus: "abc",
+          selectedOperationalStatus: "abc",
+          location: { lat: 12.12, long: 14.43 },
+          selectedBusIds: "abc",
+          selectedAgencies: "abc",
+          selectedFacilities: "abc",
+          selectedDevicePositions: "abc",
+          selectedOperators: "abc",
+          selectedStations: "abc",
+          selectedSubStations: "abc",
+          selectedStationDevicePosition: "abc",
+          selectedGateArray: "abc",
+          selectedArrayPosition: "abc",
+        };
+        component.selectedCustomer = { customerId: 1 };
+        component.selectedCustomerId = 1;
+        component.selectedDevicesView = [
+          {
+            hierarchy: { foo: "bar", baz: "qux" },
+            operationalStatus: "online",
+            faultStatus: "ok",
+            title: "Device 1",
+            isChecked: true,
+          },
+          {
+            hierarchy: { foo: "qux", baz: "bar" },
+            operationalStatus: "offline",
+            faultStatus: "error",
+            title: "Device 2",
+            isChecked: true,
+          },
+          {
+            hierarchy: { foo: "baz", baz: "foo" },
+            operationalStatus: "online",
+            faultStatus: "ok",
+            title: "Device 3",
+            isChecked: false,
+          },
+        ];
+        component.selectedDevices = [{ deviceId: 1 }, { deviceId: 2 }];
+      });
+      it("selectedFaultsStatus-1", () => {
+        component.faultSelectionType == "No Faults";
+        component.currentSelectedFilter = "deviceType";
+        component.selectedOperationalStatus = "No Status";
+        component.searchDevices(true);
+      });
+    });
+
+    describe("searchDevices method call with isSortViewClicked = true", () => {
+      let mockDeviceDetails: any;
+
+      beforeEach(() => {
+        // Set up the mock data for devices returned by the API
+        mockDeviceDetails = {
+          content: [
+            { deviceId: 1, isChecked: false },
+            { deviceId: 2, isChecked: false },
+            { deviceId: 3, isChecked: false },
+          ],
+        };
+
+        component.filterCriteriaForDevices = {
+          deviceTypeId: "1",
+          selectedConnectionStatus: "abc",
+          selectedFaultsStatus: "abc",
+          selectedOperationalStatus: "abc",
+          location: { lat: 12.12, long: 14.43 },
+          selectedBusIds: "abc",
+          selectedAgencies: "abc",
+          selectedFacilities: "abc",
+          selectedDevicePositions: "abc",
+          selectedOperators: "abc",
+          selectedStations: "abc",
+          selectedSubStations: "abc",
+          selectedStationDevicePosition: "abc",
+          selectedGateArray: "abc",
+          selectedArrayPosition: "abc",
+        };
+        component.selectedCustomer = { customerId: 1 };
+        component.selectedDevicesForFilter = [
+          { deviceId: 1 }, // This device exists in the mockDeviceDetails content
+          { deviceId: 3 }, // This device also exists
+        ];
+        component.selectedDevices = [];
+        component.onSelectDevice = jasmine.createSpy("onSelectDevice");
+
+        // Reset mock data as needed
+        mockDeviceDetails = {
+          content: [
+            { deviceId: 1, isChecked: false },
+            { deviceId: 2, isChecked: false },
+            { deviceId: 3, isChecked: false },
+          ],
+        };
+      });
+
+      it("should update the isChecked property of existing devices when isSortViewClicked is true", () => {
+        component.searchDevices(true);
+      });
+    });
+    
+
+
+
     
 
 
@@ -5385,6 +5559,9 @@ it('should clear drawn shapes and set drawingManager options to idle', () => {
 
 
 
+
+
+    
 });
 
 

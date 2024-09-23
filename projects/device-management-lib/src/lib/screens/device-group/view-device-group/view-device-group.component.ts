@@ -44,13 +44,13 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
 
 
   constructor(
-    private dialog: MatDialog,
-    private deviceTypeController: DeviceTypeControllerService,
-    private intercom: IntercomService,
+    public dialog: MatDialog,
+    public deviceTypeController: DeviceTypeControllerService,
+    public intercom: IntercomService,
     private searchService: SearchService,
     private weatherService: WeatherService,
     private commandExceService: CommandExecutionResourceService,
-    private deviceGroupControllerService: DeviceGroupControllerService,
+    public deviceGroupControllerService: DeviceGroupControllerService,
     private router: Router,
     public cmdResourceService: CommandResourceService,
     public menuService: MenuService,
@@ -467,9 +467,9 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
           );
           this.faultyDeviceData = [...chartData];
           this.faultyDeviceData = [...chartData];
-          console.log(this.faultyDeviceData);
+          // console.log(this.faultyDeviceData);
           this.faultyDeviceData = [...chartData];
-          console.log(this.faultyDeviceData);
+          // console.log(this.faultyDeviceData);
         }
         this.deviceGroupControllerService.getDeviceGroupSummaryUsingGET(deviceGroup.deviceGroupId).subscribe((resp: any) => {
           if (resp.content != null) {
@@ -912,13 +912,13 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
                   device_group_id: this.selectedDeviceGroup.id
                 })
               ,
-              commandParam: d.commandParam.map(s => {
+              commandParam: Array.isArray(d.commandParam) ? d.commandParam.map(s => {
                 return {
                   paramName: s.paramName,
                   paramType: s.paramType,
                   defaultValue: s.defaultValue
                 };
-              })
+              }) : []
             };
             const dialogRef1 = this.dialog.open(PopupComponent, {
               data: {

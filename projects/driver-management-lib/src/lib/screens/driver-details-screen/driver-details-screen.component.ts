@@ -40,6 +40,7 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
   driverList: any;
+  userPreDistance = '';
 
   constructor(
     private intercom: IntercomService,
@@ -244,6 +245,7 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
 
   fetchDriverStats(){
     this.driverService.getDriverStatsByDriverIdUsingGET(this.selectedDriver.driverId).subscribe(res => {
+      this.userPreDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
       const score = (res.driverScore / 10).toFixed(1);
       this.setFinalDriverScore(score);
       this.tripCount = this.driverList.length > 0 ? res.tripCount : 0 ;
