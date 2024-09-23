@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { EventEmitter, NO_ERRORS_SCHEMA } from '@angular/core';
 import { SimpleChanges } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { DialogData } from './../tree-data.model';
@@ -7,6 +7,7 @@ import { MatDialogRef } from '@angular/material/dialog';
 import { FormsModule } from '@angular/forms';
 import { NodePopupComponent } from './node-popup.component';
 import { AddNodeDialog } from './node-popup.component';
+import { of } from 'rxjs';
 
 describe('NodePopupComponent', () => {
   let component: NodePopupComponent;
@@ -40,6 +41,85 @@ describe('NodePopupComponent', () => {
   it('can load instance', () => {
     expect(component).toBeTruthy();
   });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  describe('openDialog', () => {
+    let mockDialogRef: jasmine.SpyObj<MatDialogRef<AddNodeDialog>>;
+    let mockEmit: jasmine.Spy;
+
+    beforeEach(() => {
+      mockDialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+      mockEmit = jasmine.createSpy('emit');
+  
+      // Create a more complete mock for the EventEmitter
+      component.addedNode = new EventEmitter<any>();
+      spyOn(component.addedNode, 'emit').and.callFake(mockEmit); // Spy on the emit method
+  
+      // Create mocks for services
+      component.dialog = {
+          open: jasmine.createSpy('open').and.returnValue(mockDialogRef)
+      } as any; // Cast to any to satisfy TypeScript
+  
+      // Set component properties
+      component.isTop = true; // Change this value for different tests
+  });
+
+    it('should emit node when isTop is true', () => {
+        const mockResponse = { nodeName: 'Test Node', nodeDescription: 'Test Description' };
+        mockDialogRef.afterClosed.and.returnValue(of(mockResponse)); // Simulate dialog closing with a response
+
+        component.openDialog('Add Key Value');
+
+        expect(mockEmit).toHaveBeenCalledWith({ node: jasmine.objectContaining({
+            Id: null,
+            Name: 'Test Node',
+            Description: 'Test Description',
+            Children: [],
+            isObject: false,
+            nodeType: 'Add Key Value',
+            dataType: 'string',
+            isTop: true
+        }) });
+    });
+
+    it('should emit currentNode and node when isTop is false', () => {
+        component.isTop = false; // Set isTop to false
+        component.currentNode = { Id: 123 }; // Mock currentNode
+
+        const mockResponse = { nodeName: 'Test Node', nodeDescription: 'Test Description' };
+        mockDialogRef.afterClosed.and.returnValue(of(mockResponse)); // Simulate dialog closing with a response
+
+        component.openDialog('Add Key Value');
+
+        expect(mockEmit).toHaveBeenCalledWith({ currentNode: component.currentNode, node: jasmine.objectContaining({
+            Id: null,
+            Name: 'Test Node',
+            Description: 'Test Description',
+            Children: [],
+            isObject: false,
+            nodeType: 'Add Key Value',
+            dataType: 'string',
+            isTop: false
+        }) });
+    });
+});
+
+
+
+
+
 
 //   it('should log the component instance', () => {
     
@@ -122,6 +202,10 @@ describe('NodePopupComponent', () => {
     component.onClose();
     expect(component.onClose).toHaveBeenCalled();
   });
+
+
+
+  
 });
 
 describe('AddNodeDialog', () => {
@@ -153,6 +237,94 @@ describe('AddNodeDialog', () => {
   it('can load instance', () => {
     expect(component).toBeTruthy();
   });
+
+
+  describe('open', () => {
+    let mockDialogRef: jasmine.SpyObj<MatDialogRef<AddNodeDialog>>;
+    let mockEmitAddedNode: jasmine.Spy;
+    let mockEmitToggleShowMenu: jasmine.Spy;
+
+    beforeEach(() => {
+        mockDialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+        mockEmitAddedNode = jasmine.createSpy('emit');
+        mockEmitToggleShowMenu = jasmine.createSpy('emit');
+
+        // Mock the dialog service
+        component.dialog = {
+            open: jasmine.createSpy('open').and.returnValue(mockDialogRef)
+        } as any;
+
+        // Mock EventEmitter
+        component.addedNode = new EventEmitter();
+        spyOn(component.addedNode, 'emit').and.callFake(mockEmitAddedNode);
+        component.toggleShowMenu = new EventEmitter();
+        spyOn(component.toggleShowMenu, 'emit').and.callFake(mockEmitToggleShowMenu);
+
+        // Set properties needed for the test
+        component.isTop = true; // Change to false for the other test
+    });
+
+    it('should emit addedNode with node when result contains nodeName and isTop is true', () => {
+        // Arrange
+        const nodeType = 'Add Key Value';
+        const mockResult = {
+            nodeName: 'New Node',
+            nodeDescription: 'Description of new node'
+        };
+
+        mockDialogRef.afterClosed.and.returnValue(of(mockResult));
+
+        // Act
+        component.open(nodeType);
+
+        // Assert
+        expect(mockEmitAddedNode).toHaveBeenCalledWith({
+            node: {
+                Id: null,
+                Name: 'New Node',
+                Description: 'Description of new node',
+                Children: [],
+                isObject: false,
+                nodeType: nodeType,
+                dataType: 'string',
+                isTop: component.isTop
+            }
+        });
+        expect(mockEmitToggleShowMenu).toHaveBeenCalled();
+    });
+
+    it('should emit addedNode with currentNode when result contains nodeName and isTop is false', () => {
+        // Arrange
+        const nodeType = 'Add Key Value';
+        const mockResult = {
+            nodeName: 'New Node',
+            nodeDescription: 'Description of new node'
+        };
+
+        mockDialogRef.afterClosed.and.returnValue(of(mockResult));
+        component.isTop = false; // Set to false for this test
+
+        // Act
+        component.open(nodeType);
+
+        // Assert
+        expect(mockEmitAddedNode).toHaveBeenCalledWith({
+            currentNode: component.currentNode,
+            node: {
+                Id: null,
+                Name: 'New Node',
+                Description: 'Description of new node',
+                Children: [],
+                isObject: false,
+                nodeType: nodeType,
+                dataType: 'string',
+                isTop: component.isTop
+            }
+        });
+        expect(mockEmitToggleShowMenu).toHaveBeenCalled();
+    });
+});
+
 
   // it(`nodeTypOptions has default value`, () => {
   //   expect(component.nodeTypOptions).toEqual([,]);
