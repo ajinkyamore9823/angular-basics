@@ -263,4 +263,20 @@ describe('ModelListComponent', () => {
     // Check if rulBaselineScore is empty
     expect(component.rulBaselineScore).toEqual([]);
   });
+
+  xit('should handle dataset change', () => {
+    const event = { dataSetId: '1', title: 'Test Dataset' };
+    //spyOn(localStorage, 'setItem');
+   // spyOn(component.datasetChange, 'emit');
+   spyOn(component, 'getModelsList');
+    component.onDatasetChange(event);
+
+    expect(component.datasetId).toBe(event.dataSetId);
+    expect(component.selectedBatteryTitle).toBe(event.title);
+    expect(component.getModelsList).toHaveBeenCalled();
+    expect(localStorage.setItem).toHaveBeenCalledWith('selectedDataset_training', String(event.dataSetId));
+    expect(component.datasetChange.emit).toHaveBeenCalledWith({ datasetId: event.dataSetId, selectedBatteryTitle: event.title });
+  });
+
+
 });

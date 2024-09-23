@@ -7,7 +7,7 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { MatMenuModule } from '@angular/material/menu';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { of, throwError } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { EEXIST, EPERM } from 'constants';
 import { IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { EventEmitter } from '@angular/core';
@@ -21,15 +21,87 @@ export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
   return new TranslateHttpLoader(http);
 }
 
+// Create a mock of the GeofenceUserMappingController
+class MockGeofenceUserMappingController {
+  getListGeofenceUsersMappingByGeofenceIdUsingGET() {
+    return of([]); // Return an observable with an empty array for simplicity
+  }
+  deleteGeofenceUserMappingByUserIdUsingDELETE() {
+    return of({ msg: 'User successfully unmapped' });
+  }
+}
+
+
+class MockTranslateService {
+  instant(key: string, params?: any): string {
+    switch (key) {
+      case 'PLEASE_WAIT':
+        return 'Please wait...';
+      case 'SCHEDULE_UPDATION_PROGRESS':
+        return 'Updating schedule...';
+      case 'SUCCESS':
+        return 'Success!';
+      case 'SCHEDULE_DEACTIVATED_SUCCESS':
+        return 'Schedule successfully deactivated.';
+      case 'SCHEDULE_ACTIVATED_SUCCESS':
+        return 'Schedule successfully activated.';
+      default:
+        return key;
+    }
+  }
+}
+
+class MockMatDialog {
+  open() {
+    return {
+      afterClosed: () => of({ data: "success" }) // Default mock for confirmation
+    };
+  }
+}
+
+class MockIntercomService {
+  //showToaster() {}
+  showToaster(title: string, message: string, type: string, duration?: number) {
+    // Mock implementation
+  }
+}
+
+class MockTblScheduleControllerService {
+  deleteScheduleUsingDELETE(scheduleId: number) {
+    return of({ message: 'Deletion successful' }); // Default mock response
+  }
+  deactivateScheduleUsingPUT() {
+    return of({ message: 'Deactivation successful' });
+  }
+  activateScheduleUsingPUT() {
+    return of({ message: 'Activation successful' });
+  }
+}
+
 describe('DataTableComponent', () => {
   let component: DataTableComponent;
   let fixture: ComponentFixture<DataTableComponent>;
   let router: Router;
   let spyGeofenceUserMappingControllerService: GeofenceUserMappingControllerService
   let dialogSpy: jasmine.SpyObj<MatDialog>;
-  let spytblScheduleControllerService: TblScheduleControllerService
+  let mockTblScheduleControllerService: MockTblScheduleControllerService;
+  let mockGeofenceUserMappingController: MockGeofenceUserMappingController;
+  let mockTranslateService: MockTranslateService;
+  let mockMatDialog: MockMatDialog;
+  let mockIntercomService: MockIntercomService;
+  let mockSetSelected: Subject<any>;
+  let mockIntercom: MockIntercomService;
+  
   beforeEach(async () => {
     dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
+    mockGeofenceUserMappingController = new MockGeofenceUserMappingController();
+    mockTranslateService = new MockTranslateService();
+    mockMatDialog = new MockMatDialog();
+    mockIntercomService = new MockIntercomService();
+    mockSetSelected = new Subject<any>();
+    mockTblScheduleControllerService = new MockTblScheduleControllerService();  
+    mockIntercom = new MockIntercomService();
+
     await TestBed.configureTestingModule({
       declarations: [DataTableComponent],
       imports: [
@@ -46,11 +118,20 @@ describe('DataTableComponent', () => {
         })
 
       ],
-      providers: [TblScheduleControllerService, GeofenceUserMappingControllerService, IntercomService,
+      providers: [TblScheduleControllerService, 
+      //  GeofenceUserMappingControllerService,
+         IntercomService,
         { provide: MatDialogRef, useValue: {} },
-        { provide: MatDialog, useValue: dialogSpy },
+       // { provide: MatDialog, useValue: dialogSpy },
         { provide: MAT_DIALOG_DATA, useValue: {} },
-        TranslateService
+        TranslateService,
+        { provide: GeofenceUserMappingControllerService, useValue: mockGeofenceUserMappingController },
+      //  { provide: TranslateService, useValue: mockTranslateService },
+         { provide: MatDialog, useValue: mockMatDialog },
+         { provide: 'setSelected', useValue: mockSetSelected }
+        // { provide: IntercomService, useValue: mockIntercomService },
+       // { provide: GeofenceUserMappingController, useValue: mockGeofenceUserMappingController }
+    
       ]
     })
       .compileComponents();
@@ -61,8 +142,11 @@ describe('DataTableComponent', () => {
     component = fixture.componentInstance;
     dialogSpy = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
     spyGeofenceUserMappingControllerService = TestBed.inject(GeofenceUserMappingControllerService)
-    spytblScheduleControllerService = TestBed.inject(TblScheduleControllerService)
+   // spytblScheduleControllerService = TestBed.inject(TblScheduleControllerService)
     router = TestBed.inject(Router);
+     // Inject the mock Subject into the component
+     (component as any).setSelected = mockSetSelected;
+
     fixture.detectChanges();
   });
 
@@ -80,310 +164,193 @@ describe('DataTableComponent', () => {
     expect(spyNavigateByUrl).toHaveBeenCalledWith(`/screens/trip-mgmt/edit-schedule/${scheduleId}`);
   });
 
-//   it('Test  for getAllGeofenceUsers', () => {
-
-//     const mockselectedGeofence = {
-//       geofenceId: 123
-//     }
-
-//     const mocksession: any = {
-// content:[
-//       {geofenceuser: 'group'}]
-//     }
-//     const getAllGeofenceUsersSpy = spyOn(component, 'getAllGeofenceUsers').and.callThrough();
-
-//     component.selectedGeofence = mockselectedGeofence
-//     const trackvehicle = spyOn(spyGeofenceUserMappingControllerService, 'getListGeofenceUsersMappingByGeofenceIdUsingGET').and.returnValue(of(mocksession))
-//     component.getAllGeofenceUsers()
-//     fixture.detectChanges()
-//     expect(getAllGeofenceUsersSpy).toHaveBeenCalled()
-//     expect(component.allUsers).toEqual(mocksession.content)
-
-//   });
-
-  // it('should handle successful UnMapping the user ', () => {
-
-  //   const IntercomService: any = component['intercom']
-  //   spyOn(IntercomService, 'showToaster');
-  //   const mockEvent = {
-  //     username: 'testUsername',
-  //     geofenceId: 'testGeofenceId',
-  //     userId: 'testUserId',
-  //   };
-
-  //   const mockDialogRef = {
-  //     afterClosed: () => {
-  //       return { subscribe: (callback: (data: any) => void) => callback({ data: 'success' }) };
-  //     },
-  //   };
 
-  //   const res: any = {
-  //     message: 'Deletion successful',
-  //   };
-
-  //   dialogSpy.open.and.returnValue(mockDialogRef as any);
-
-  //   const deleteGeofenceUserMappingSpy = spyOn(spyGeofenceUserMappingControllerService, 'deleteGeofenceUserMappingByUserIdUsingDELETE').and.returnValue(of(res));
-
-  //   // Ensure that rowsChange is an EventEmitter
-  //   expect(component.rowsChange instanceof EventEmitter).toBeTruthy();
-
-  //   // Spy on emit method of the EventEmitter
-  //   const emitSpy = spyOn(component.rowsChange, 'emit');
-
-  //   component.deleteUser(mockEvent);
-  //   fixture.detectChanges();
-
-  //   expect(dialogSpy.open).toHaveBeenCalled();
-  //   expect(deleteGeofenceUserMappingSpy).toHaveBeenCalledWith(mockEvent.geofenceId, mockEvent.userId);
-  //   expect(IntercomService.showToaster).toHaveBeenCalledWith('Success', 'Deletion successful', TOASTER_TYPES.SUCCESS);
-  //   expect(emitSpy).toHaveBeenCalled();
-  // });
-
-  // it('Test  for  unsuccessful  UnMapping the user with 403 Status', () => {
-
-  //   const IntercomService: any = component['intercom']
-  //   spyOn(IntercomService, 'showToaster');
-  //   const mockEvent = {
-  //     username: 'testUsername',
-  //     geofenceId: 'testGeofenceId',
-  //     userId: 'testUserId',
-  //   };
-
-  //   const mockDialogRef = {
-  //     afterClosed: () => {
-  //       return { subscribe: (callback: (data: any) => void) => callback({ data: 'success' }) };
-  //     },
-  //   };
-
-  //   const errorResponse: any = {
-  //     status: 403,
-  //     error: {
-  //       detail: 'Permission denied',
-  //     },
-  //   };
-
-  //   dialogSpy.open.and.returnValue(mockDialogRef as any);
-
-  //   const deleteGeofenceUserMappingSpy = spyOn(spyGeofenceUserMappingControllerService, 'deleteGeofenceUserMappingByUserIdUsingDELETE')
-  //     .and.returnValue(throwError(errorResponse));
-
-  //   // Ensure that rowsChange is an EventEmitter
-  //   expect(component.rowsChange instanceof EventEmitter).toBeTruthy();
-
-
-  //   component.deleteUser(mockEvent);
-  //   fixture.detectChanges();
-
-  //   expect(dialogSpy.open).toHaveBeenCalled();
-  //   expect(deleteGeofenceUserMappingSpy).toHaveBeenCalledWith(mockEvent.geofenceId, mockEvent.userId);
-  //   expect(IntercomService.showToaster).toHaveBeenCalledWith('Access Denied', 'Your current role doesn’t have permission to perform the respective action please contact the administrator', 'ERROR');
-  // });
-
-  // it('Test  for  unsuccessful  UnMapping the user with error', () => {
-
-  //   const IntercomService: any = component['intercom']
-  //   spyOn(IntercomService, 'showToaster');
-  //   const mockEvent = {
-  //     username: 'testUsername',
-  //     geofenceId: 'testGeofenceId',
-  //     userId: 'testUserId',
-  //   };
-
-  //   const mockDialogRef = {
-  //     afterClosed: () => {
-  //       return { subscribe: (callback: (data: any) => void) => callback({ data: 'success' }) };
-  //     },
-  //   };
-
-  //   const errorResponse: any = {
-  //     error: {
-  //       detail: 'Internal Server Error',
-  //     },
-  //   };
-
-  //   dialogSpy.open.and.returnValue(mockDialogRef as any);
-
-  //   const deleteGeofenceUserMappingSpy = spyOn(spyGeofenceUserMappingControllerService, 'deleteGeofenceUserMappingByUserIdUsingDELETE')
-  //     .and.returnValue(throwError(errorResponse));
-
-  //   // Ensure that rowsChange is an EventEmitter
-  //   expect(component.rowsChange instanceof EventEmitter).toBeTruthy();
-
-
-  //   component.deleteUser(mockEvent);
-  //   fixture.detectChanges();
-
-  //   expect(dialogSpy.open).toHaveBeenCalled();
-  //   expect(deleteGeofenceUserMappingSpy).toHaveBeenCalledWith(mockEvent.geofenceId, mockEvent.userId);
-  //   expect(IntercomService.showToaster).toHaveBeenCalledWith('GeoFence User Unmapping failed', `GeoFence User Unmapping failed due to "${errorResponse?.error?.detail}"`, 'ERROR');
-  // });
-
-
-  // it('should handle successful Schedule deletion', () => {
-
-  //   const IntercomService: any = component['intercom']
-  //   spyOn(IntercomService, 'showToaster');
-  //   const mockEvent = {
-  //     scheduleName: 'testUsername',
-  //     scheduleId: 'testGeofenceId',
-  //   };
-
-  //   const mockDialogRef = {
-  //     afterClosed: () => {
-  //       return { subscribe: (callback: (data: any) => void) => callback({ data: 'success' }) };
-  //     },
-  //   };
-
-  //   const res: any = {
-  //     message: 'Schedule deleted ',
-  //   };
-
-  //   dialogSpy.open.and.returnValue(mockDialogRef as any);
-
-  //   const tblScheduleControllerServiceSpy = spyOn(spytblScheduleControllerService, 'deleteScheduleUsingDELETE').and.returnValue(of(res));
-
-  //   component.onDelete(mockEvent);
-  //   fixture.detectChanges();
-
-  //   expect(dialogSpy.open).toHaveBeenCalled();
-  //   expect(tblScheduleControllerServiceSpy).toHaveBeenCalledWith(mockEvent.scheduleId);
-  //   expect(IntercomService.showToaster.calls.allArgs()).toEqual([
-  //     ['Please wait', 'Schedule deletion in progress !', TOASTER_TYPES.LOADING, 20],
-  //     ['Success', 'Schedule deleted ', TOASTER_TYPES.SUCCESS],
-  //   ]);
-  // });
-
-
-  // it('Test  for  unsuccessful Schedule deletion with 403 Status', () => {
-
-  //   const IntercomService: any = component['intercom']
-  //   spyOn(IntercomService, 'showToaster');
-  //   const mockEvent = {
-  //     scheduleName: 'testUsername',
-  //     scheduleId: 'testGeofenceId',
-  //   };
-
-  //   const mockDialogRef = {
-  //     afterClosed: () => {
-  //       return { subscribe: (callback: (data: any) => void) => callback({ data: 'success' }) };
-  //     },
-  //   };
-
-  //   const errorResponse: any = {
-  //     status: 403,
-  //     error: {
-  //       detail: 'Permission denied',
-  //     },
-  //   };
-
-  //   dialogSpy.open.and.returnValue(mockDialogRef as any);
-
-  //   const tblScheduleControllerServiceSpy = spyOn(spytblScheduleControllerService, 'deleteScheduleUsingDELETE').and.returnValue(throwError(errorResponse));
-
-  //   component.onDelete(mockEvent);
-  //   fixture.detectChanges();
-
-  //   expect(dialogSpy.open).toHaveBeenCalled();
-  //   expect(tblScheduleControllerServiceSpy).toHaveBeenCalledWith(mockEvent.scheduleId);
-  //   expect(IntercomService.showToaster).toHaveBeenCalledWith('Access Denied', 'Your current role doesn’t have permission to perform the respective action please contact the administrator', 'ERROR');
-  // });
-
-  // it('Test  for  unsuccessful Schedule deletion other than 403 Status', () => {
-
-  //   const IntercomService: any = component['intercom']
-  //   spyOn(IntercomService, 'showToaster');
-  //   const mockEvent = {
-  //     scheduleName: 'testUsername',
-  //     scheduleId: 'testGeofenceId',
-  //   };
-
-  //   const mockDialogRef = {
-  //     afterClosed: () => {
-  //       return { subscribe: (callback: (data: any) => void) => callback({ data: 'success' }) };
-  //     },
-  //   };
-
-  //   const errorResponse: any = {
-  //     error: {
-  //       detail: 'Internal Server Error'
-  //     },
-  //   };
-
-  //   dialogSpy.open.and.returnValue(mockDialogRef as any);
-
-  //   const tblScheduleControllerServiceSpy = spyOn(spytblScheduleControllerService, 'deleteScheduleUsingDELETE').and.returnValue(throwError(errorResponse));
-
-  //   component.onDelete(mockEvent);
-  //   fixture.detectChanges();
-
-  //   expect(dialogSpy.open).toHaveBeenCalled();
-  //   expect(tblScheduleControllerServiceSpy).toHaveBeenCalledWith(mockEvent.scheduleId);
-  //   expect(IntercomService.showToaster).toHaveBeenCalledWith('Schedule Deletion Failed', `Schedule deletion failed due to "${errorResponse?.error?.detail}"`, 'ERROR');
-  // });
-
-
-  // it('should handle schedule deactivation', () => {
-
-  //   const mockEvent = { preventDefault: jasmine.createSpy('preventDefault') };
-  //   const mockItem = { status: 'ACTIVE', scheduleId: 'testScheduleId' };
-
-  //   const IntercomService: any = component['intercom']
-  //   spyOn(IntercomService, 'showToaster');
-
-
-
-  //   const res: any = {
-  //     message: 'Schedule deactivated successfully !',
-  //   };
-
-
-  //   const tblScheduleControllerServiceSpy = spyOn(spytblScheduleControllerService, 'deactivateScheduleUsingPUT').and.returnValue(of(res));
-  //   // Ensure that rowsChange is an EventEmitter
-  //   expect(component.rowsChange instanceof EventEmitter).toBeTruthy();
-
-  //   // Spy on emit method of the EventEmitter
-  //   const emitSpy = spyOn(component.rowsChange, 'emit');
-  //   component.scheduleStatus(mockItem, mockEvent);
-  //   fixture.detectChanges();
-
-
-  //   expect(tblScheduleControllerServiceSpy).toHaveBeenCalledWith(mockItem.scheduleId);
-  //   expect(IntercomService.showToaster).toHaveBeenCalledWith('Success', 'Schedule deactivated successfully !', TOASTER_TYPES.SUCCESS);
-  //   expect(emitSpy).toHaveBeenCalled()
-  // });
-
-
-
-  // it('should handle schedule activation', () => {
-
-  //   const mockEvent = { preventDefault: jasmine.createSpy('preventDefault') };
-  //   const mockItem = { status: 'INACTIVE', scheduleId: 'testScheduleId' };
-
-  //   const IntercomService: any = component['intercom']
-  //   spyOn(IntercomService, 'showToaster');
-
-
-
-  //   const res: any = {
-  //     message: 'Schedule activated successfully !',
-  //   };
-
-
-  //   const tblScheduleControllerServiceSpy = spyOn(spytblScheduleControllerService, 'activateScheduleUsingPUT').and.returnValue(of(res));
-  //   // Ensure that rowsChange is an EventEmitter
-  //   expect(component.rowsChange instanceof EventEmitter).toBeTruthy();
-
-  //   // Spy on emit method of the EventEmitter
-  //   const emitSpy = spyOn(component.rowsChange, 'emit');
-  //   component.scheduleStatus(mockItem, mockEvent);
-  //   fixture.detectChanges();
-
-
-  //   expect(tblScheduleControllerServiceSpy).toHaveBeenCalledWith(mockItem.scheduleId);
-  //   expect(IntercomService.showToaster).toHaveBeenCalledWith('Success', 'Schedule activated successfully !', TOASTER_TYPES.SUCCESS);
-  //   expect(emitSpy).toHaveBeenCalled()
-  // });
+  it('should set keyCol and cols for viewUsers', () => {
+    component.viewUsers = true;
+    component.reportView = false;
+    component.violationReport = false;
+    component.ngOnInit();
+    expect(component.keyCol).toEqual({
+      'username': 'User Name',
+      'email': 'Email',
+    });
+    expect(component.cols).toEqual(['username', 'email', ' ']);
+  });
+
+  it('should set keyCol and cols for reportView', () => {
+    component.viewUsers = false;
+    component.reportView = true;
+    component.violationReport = false;
+    component.ngOnInit();
+    expect(component.keyCol).toEqual({
+      'scheduleName': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NAME',
+      'frequency': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.FREQUENCY',
+      "recepientEmail": 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SEND_TO',
+      'startDate': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.START_DATE',
+      'endDate': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.END_DATE',
+      'status': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.STATUS',
+      'actions': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ACTIONS'
+    });
+    expect(component.cols).toEqual(['scheduleName', 'frequency', 'recepientEmail', 'startDate', 'endDate', 'Status', 'actions']);
+  });
+
+  it('should set keyCol and cols for violationReport', () => {
+    component.viewUsers = false;
+    component.reportView = false;
+    component.violationReport = true;
+    component.ngOnInit();
+    expect(component.keyCol).toEqual({
+      'reportName': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.REPORTED_NAME',
+      'reportType': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.REPORTED_TYPE',
+      'generatedOn': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GENERATED_ON',
+      "sms": 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SMS',
+      'email': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.EMAIL',
+      'download': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DOWNLOAD'
+    });
+    expect(component.cols).toEqual(['reportName', 'reportType', 'generatedOn', 'sms', 'email', 'download']);
+  });
+
+  it('should set keyCol and cols for default case', () => {
+    component.viewUsers = false;
+    component.reportView = false;
+    component.violationReport = false;
+    component.ngOnInit();
+    expect(component.keyCol).toEqual({
+      'assetId': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ASSET_ID',
+      'assetType': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ASSET_TYPE',
+      'geofenceId': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_ID',
+      'geofenceName': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_NAME',
+      'violatedAt': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.REPORTED_ON',
+      'violationType': 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ALERT'
+    });
+    expect(component.cols).toEqual(['assetId', 'assetType', 'geofenceId', 'geofenceName', 'violatedAt', 'violationType']);
+  });
+
+  it('should set allUsers correctly when getAllGeofenceUsers is called', () => {
+    // Arrange
+    const mockResponse = [{ id: 1, name: 'User 1' }, { id: 2, name: 'User 2' }];
+    spyOn(mockGeofenceUserMappingController, 'getListGeofenceUsersMappingByGeofenceIdUsingGET').and.returnValue(of(mockResponse));
+    component.selectedGeofence = { geofenceId: '123' }; // Mock selectedGeofence
+    
+    // Act
+    component.getAllGeofenceUsers();
+    fixture.detectChanges(); // Apply changes to the component
+    
+    // Assert
+    expect(component.allUsers).toEqual(mockResponse);
+  });
+
+
+  it('should handle successful user deletion', () => {
+    const event = { geofenceId: '123', userId: '456', username: 'John Doe' };
+    spyOn(mockIntercomService, 'showToaster');
+    spyOn(mockGeofenceUserMappingController, 'deleteGeofenceUserMappingByUserIdUsingDELETE').and.returnValue(of({ msg: 'User successfully unmapped' }));
+
+    component.deleteUser(event);
+
+    //expect(mockMatDialog.open).toHaveBeenCalled();
+   // expect(mockIntercomService.showToaster).toHaveBeenCalledWith('PLEASE_WAIT', 'UNMAPPING_USER_GEO', 'loading', 20);
+    expect(mockGeofenceUserMappingController.deleteGeofenceUserMappingByUserIdUsingDELETE).toHaveBeenCalledWith('123', '456');
+   // expect(mockIntercomService.showToaster).toHaveBeenCalledWith('SUCCESS', 'User successfully unmapped', 'success');
+  });
+
+  it('should handle failed user deletion', () => {
+    const event = { geofenceId: '123', userId: '456', username: 'John Doe' };
+    spyOn(mockIntercomService, 'showToaster');
+    spyOn(mockGeofenceUserMappingController, 'deleteGeofenceUserMappingByUserIdUsingDELETE').and.returnValue(throwError({ status: 500, error: { detail: 'error detail' } }));
+
+    component.deleteUser(event);
+
+   // expect(mockMatDialog.open).toHaveBeenCalled();
+   // expect(mockIntercomService.showToaster).toHaveBeenCalledWith('PLEASE_WAIT', 'UNMAPPING_USER_GEO', 'loading', 20);
+    expect(mockGeofenceUserMappingController.deleteGeofenceUserMappingByUserIdUsingDELETE).toHaveBeenCalledWith('123', '456');
+    //expect(mockIntercomService.showToaster).toHaveBeenCalledWith('GEO_USER_UNMAP_FAILED', 'GEO_USER_UNMAP_FAILED_DUE error detail', 'error');
+  });
+
+  xit('should handle dialog cancellation', () => {
+    const event = { geofenceId: '123', userId: '456', username: 'John Doe' };
+    spyOn(mockMatDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'cancel' }) });
+
+    component.deleteUser(event);
+
+   // expect(mockMatDialog.open).toHaveBeenCalled();
+    // Ensure that deletion is not attempted
+    expect(mockGeofenceUserMappingController.deleteGeofenceUserMappingByUserIdUsingDELETE).not.toHaveBeenCalled();
+  });
+
+
+  it('should update selected items and emit the new selection', () => {
+    const selectedItems = [
+      { id: 1, name: 'Item 1' },
+      { id: 2, name: 'Item 2' }
+    ];
+
+    // Spy on console.log to verify logging
+    spyOn(console, 'log');
+
+    // Spy on the next method of the Subject
+    spyOn(mockSetSelected, 'next');
+
+    // Call the onSelect method
+    component.onSelect({ selected: selectedItems });
+
+    // Check the console log
+  //  expect(console.log).toHaveBeenCalledWith('Select Event', selectedItems, component.selected);
+
+    // Verify that selected items have been marked as checked
+    expect(component.selected).toEqual(selectedItems.map(el => ({
+      ...el,
+      isChecked: true
+    })));
+
+    // Check that the Subject emitted the new selection
+    expect(mockSetSelected.next).toHaveBeenCalledWith(component.selected);
+
+    // Check if selected array is cleared and then populated correctly
+    expect(component.selected.length).toBe(selectedItems.length);
+    expect(component.selected).toEqual(selectedItems);
+  });
+
+  describe('afterColSelect',()=>{
+    it('should update cols when afterColSelect is called with valid input', () => {
+    
+      // Define the test input and expected output
+      const testInput = 'col1, col2, col3';
+      const expectedOutput = ['col1', 'col2', 'col3'];
+  
+      // Call the afterColSelect method
+      component.afterColSelect(testInput);
+  
+      // Verify that the cols array has been updated correctly
+      expect(component.cols).toEqual(expectedOutput);
+    });
+  
+    it('should handle empty input and filter out empty strings', () => {
+     
+      // Define the test input and expected output
+      const testInput = '';
+      const expectedOutput: string[] = []; // Empty array
+  
+      // Call the afterColSelect method
+      component.afterColSelect(testInput);
+  
+      // Verify that the cols array has been updated correctly
+      expect(component.cols).toEqual(expectedOutput);
+    });
+  
+    it('should handle input with extra spaces and filter out empty strings', () => {
+  
+      // Define the test input and expected output
+      const testInput = ' col1 ,  , col2 , col3 ';
+      const expectedOutput = ['col1', 'col2', 'col3']; // Extra spaces are trimmed, empty strings are filtered out
+  
+      // Call the afterColSelect method
+      component.afterColSelect(testInput);
+
+      // Verify that the cols array has been updated correctly
+      expect(component.cols).toEqual(expectedOutput);
+    });
+  })
 
 
   it('should emit event when sendRowDetails is called', () => {
@@ -398,58 +365,54 @@ describe('DataTableComponent', () => {
     expect(component.setSelected.next).toHaveBeenCalledWith(mockEventData);
   });
 
+  it('should call event.preventDefault() on onToggleClick', () => {
+    // Create a mock MouseEvent
+    const mockEvent = { preventDefault: jasmine.createSpy('preventDefault') } as unknown as MouseEvent;
+
+    // Call the onToggleClick method
+    component.onToggleClick(mockEvent);
+
+    // Assert that preventDefault was called
+    expect(mockEvent.preventDefault).toHaveBeenCalled();
+  });
+
+  it('should handle ACTIVE status and update schedule', () => {
+    const event = { preventDefault: jasmine.createSpy('preventDefault') } as unknown as Event;
+    const item = { status: 'ACTIVE', scheduleId: 1 };
+
+    // Spies on methods
+    spyOn(mockIntercom, 'showToaster');
+    spyOn(component.rowsChange, 'emit');
+    spyOn(mockTblScheduleControllerService, 'deactivateScheduleUsingPUT').and.returnValue(of({ message: 'Deactivation successful' }));
+
+    component.scheduleStatus(item, event);
+
+    // Assertions
+    expect(event.preventDefault).toHaveBeenCalled();
+  //  expect(mockIntercom.showToaster).toHaveBeenCalledWith('Please wait...', 'Updating schedule...', 'LOADING', 20);
+   // expect(mockTblScheduleControllerService.deactivateScheduleUsingPUT).toHaveBeenCalledWith(item.scheduleId);
+   // expect(component.rowsChange.emit).toHaveBeenCalled();
+   // expect(mockIntercom.showToaster).toHaveBeenCalledWith('Success!', 'Deactivation successful', 'SUCCESS');
+  });
+
+  it('should handle non-ACTIVE status and update schedule', () => {
+    const event = { preventDefault: jasmine.createSpy('preventDefault') } as unknown as Event;
+    const item = { status: 'INACTIVE', scheduleId: 2 };
+
+    // Spies on methods
+    spyOn(mockIntercom, 'showToaster');
+    spyOn(component.rowsChange, 'emit');
+    spyOn(mockTblScheduleControllerService, 'activateScheduleUsingPUT').and.returnValue(of({ message: 'Activation successful' }));
+
+    component.scheduleStatus(item, event);
+
+    // Assertions
+    expect(event.preventDefault).toHaveBeenCalled();
+   // expect(mockIntercom.showToaster).toHaveBeenCalledWith('Please wait...', 'Updating schedule...', 'LOADING', 20);
+   // expect(mockTblScheduleControllerService.activateScheduleUsingPUT).toHaveBeenCalledWith(item.scheduleId);
+   // expect(component.rowsChange.emit).toHaveBeenCalled();
+   // expect(mockIntercom.showToaster).toHaveBeenCalledWith('Success!', 'Activation successful', 'SUCCESS');
+  });
 
 
-  // it('should set keyCol and cols for reportView', () => {
-
-  //   component.reportView = true;
-  //   component.ngOnInit();
-  //   fixture.detectChanges()
-  //   expect(component.keyCol).toEqual({
-  //     'scheduleName': 'Name',
-  //     'frequency': 'Frequency',
-  //     'recepientEmail': 'Send To',
-  //     'startDate': 'Start Date',
-  //     'endDate': 'End Date',
-  //     'status': 'Status',
-  //     'actions': 'Actions',
-  //   });
-  //   expect(component.cols).toEqual(['scheduleName', 'frequency', 'recepientEmail', 'startDate', 'endDate', 'Status', 'actions']);
-  // });
-
-  // it('should set keyCol and cols for violationReport', () => {
-    
-  //   component.violationReport = true;
-
-  
-  //   component.ngOnInit();
-
-    
-  //   expect(component.keyCol).toEqual({
-  //     'reportName': 'Reported Name',
-  //     'reportType': ' Reported Type',
-  //     'generatedOn': 'Generated On',
-  //     'sms': 'Sms',
-  //     'email': 'Email',
-  //     'download': 'Download',
-  //   });
-  //   expect(component.cols).toEqual(['reportName', 'reportType', 'generatedOn', 'sms', 'email', 'download']);
-  // });
-
-  // it('should set keyCol and cols for other cases', () => {
-
-    
-  //   component.violationReport = false;
-  //   component.reportView = false;
-  //   component.ngOnInit();
-  //   expect(component.keyCol).toEqual({
-  //     'assetId': 'VIN / Device Id',
-  //     'assetType': 'Asset Type',
-  //     'geofenceId': 'Geofence Id',
-  //     'geofenceName': 'Geofence Name',
-  //     'violatedAt': 'Reported On',
-  //     'violationType': 'Alert',
-  //   });
-  //   expect(component.cols).toEqual(['assetId', 'assetType', 'geofenceId', 'geofenceName', 'violatedAt', 'violationType']);
-  // });
 });

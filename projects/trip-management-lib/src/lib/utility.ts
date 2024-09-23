@@ -3,7 +3,16 @@
 */
 export class Utility {
   static getProfileLetters(firstName = " ", lastName = " ") {
-      return (firstName[0] + lastName[0]).trim().toUpperCase()
+     // Trim both names to handle leading or trailing spaces
+    firstName = firstName.trim();
+    lastName = lastName.trim();
+    
+    // Use safe indexing to avoid errors with empty strings
+    const firstInitial = firstName.charAt(0).toUpperCase();
+    const lastInitial = lastName.charAt(0).toUpperCase();
+
+    // Combine initials and return the result
+    return (firstInitial + lastInitial).trim();
   }
 
   getSelectedEntityById(key) {

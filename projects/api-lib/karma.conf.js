@@ -28,7 +28,7 @@ module.exports = function (config) {
     }, 
     reporters: ['progress', 'junit', 'kjhtml'],
     junitReporter: {reporters: ['progress', 'kjhtml'],
-      outputDir: require('path').join(__dirname, '../../coverage/authentication-lib/api-lib'), // choose the directory you want to save your report to
+      outputDir: require('path').join(__dirname, '../../coverage/api-lib/test-results'), // choose the directory you want to save your report to
       outputFile: 'test-results.xml', // choose the name of your report file
       suite: '', // suite will become the package name attribute in xml testsuite element
       useBrowserName: false // add browser name to report and classes names
