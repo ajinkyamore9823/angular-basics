@@ -15,6 +15,7 @@ import { TranslateService } from '@ngx-translate/core';
 export class UnitScreenComponent implements OnInit {
 
   languages = LANGUAGE_CODE;
+  isCancelConfirmClicked = false;
 
   unitsTabEnum = 'ROLE_MANAGEMENT.UNIT_SCREEN.ACCOUNT_SETTINGS_TAB';
   mainContentOptions = {
@@ -354,9 +355,18 @@ export class UnitScreenComponent implements OnInit {
 
       confirmationPopupForCancel.afterClosed().subscribe((d) => {
         if (d.data === "success") {
+          this.isCancelConfirmClicked = true;
           this.router.navigate(['/screens/role-mgmt/account-settings']);
         }
       });
+    }
+  }
+
+  managePageLeaveForAccount(){
+    if(this.isCancelConfirmClicked){
+      return true;
+    }else{
+      return this.checkValuesWithOriginals();
     }
   }
 

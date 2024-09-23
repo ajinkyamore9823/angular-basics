@@ -17,7 +17,7 @@ export class EditAccountDeactivateGuard implements CanDeactivate<UnitScreenCompo
     currentRoute: ActivatedRouteSnapshot,
     currentState: RouterStateSnapshot,
     nextState?: RouterStateSnapshot): Observable<boolean> | boolean {
-    if (!component.checkValuesWithOriginals()) {
+    if (!component.managePageLeaveForAccount()) {
       const restoreConfirmPopup = this.dialog.open(PopupComponent, {
         data: {
           title: 'COMMON.PAGE_LEAVE_TITLE',
