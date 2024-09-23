@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 
 import { ModelListComponent } from './model-list.component';
 import { BatteryRangeControllerService } from 'api-lib';
@@ -30,6 +30,14 @@ describe('ModelListComponent', () => {
     fixture = TestBed.createComponent(ModelListComponent);
     component = fixture.componentInstance;
     batteryRangeControllerService = TestBed.inject(BatteryRangeControllerService) as jasmine.SpyObj<BatteryRangeControllerService>;
+
+    // spyOn(component, 'refreshArray');
+    // spyOn(component, 'createChartForSOH');
+    // spyOn(component, 'createChartForRUL');
+    // spyOn(component, 'sohFeatureData');
+    // spyOn(component, 'rulFeatureData');
+    // spyOn(component, 'chartForSOHFeatureImportance');
+    // spyOn(component, 'chartForRULFeatureImportance');
     fixture.detectChanges();
   });
 
@@ -277,6 +285,73 @@ describe('ModelListComponent', () => {
     expect(localStorage.setItem).toHaveBeenCalledWith('selectedDataset_training', String(event.dataSetId));
     expect(component.datasetChange.emit).toHaveBeenCalledWith({ datasetId: event.dataSetId, selectedBatteryTitle: event.title });
   });
+  it('should handle dataset change', fakeAsync(() => {
+    const event = { dataSetId: '1', title: 'Test Dataset' };
+    spyOn(localStorage, 'setItem');
+    spyOn(component.datasetChange, 'emit');
+    spyOn(component, 'getModelsList');
+    spyOn(component, 'refreshArray');
+    spyOn(component, 'createChartForSOH');
+    spyOn(component, 'createChartForRUL');
+    spyOn(component, 'chartForSOHFeatureImportance');
+    spyOn(component, 'chartForRULFeatureImportance');
+    component.trainModelDropdown = { resetLabel: jasmine.createSpy('resetLabel') };
 
+    component.onDatasetChange(event);
+
+    expect(component.datasetId).toBe(event.dataSetId);
+    expect(component.selectedBatteryTitle).toBe(event.title);
+    expect(localStorage.setItem).toHaveBeenCalledWith('selectedDataset_training', event.dataSetId);
+    expect(component.datasetChange.emit).toHaveBeenCalledWith({ datasetId: event.dataSetId, selectedBatteryTitle: event.title });
+    expect(component.getModelsList).toHaveBeenCalled();
+    expect(component.trainModelDropdown.resetLabel).toHaveBeenCalled();
+    expect(component.refreshArray).toHaveBeenCalled();
+    expect(component.createChartForSOH).toHaveBeenCalled();
+    expect(component.createChartForRUL).toHaveBeenCalled();
+    expect(component.chartForSOHFeatureImportance).toHaveBeenCalled();
+    expect(component.chartForRULFeatureImportance).toHaveBeenCalled();
+  }));
+
+
+  it('should handle window resize', () => {
+    spyOn(component, 'createChartForSOH');
+    spyOn(component, 'createChartForRUL');
+    spyOn(component, 'chartForSOHFeatureImportance');
+    spyOn(component, 'chartForRULFeatureImportance');
+
+    component.sohActualResult = [1, 2, 3];
+    component.sohScore = [4, 5, 6];
+    component.rulScore = [7, 8, 9];
+
+    component.onResized(new Event('resize'));
+
+    expect(component.createChartForSOH).toHaveBeenCalled();
+    expect(component.createChartForRUL).toHaveBeenCalled();
+    expect(component.chartForSOHFeatureImportance).toHaveBeenCalled();
+    expect(component.chartForRULFeatureImportance).toHaveBeenCalled();
+  });
+
+  it('should refresh arrays', () => {
+    component.rulActualResult = [1, 2, 3];
+    component.rulPredictedResult = [4, 5, 6];
+    component.sohActualResult = [7, 8, 9];
+    component.sohPredictedResult = [10, 11, 12];
+    component.sohFeature = ['a', 'b', 'c'];
+    component.sohScore = [13, 14, 15];
+    component.rulFeature = ['x', 'y', 'z'];
+    component.rulScore = [16, 17, 18];
+
+    component.refreshArray();
+
+    expect(component.rulActualResult).toEqual([]);
+    expect(component.rulPredictedResult).toEqual([]);
+    expect(component.sohActualResult).toEqual([]);
+    expect(component.sohPredictedResult).toEqual([]);
+    expect(component.sohFeature).toEqual([]);
+    expect(component.sohScore).toEqual([]);
+    expect(component.rulFeature).toEqual([]);
+    expect(component.rulScore).toEqual([]);
+  });
+  
 
 });
