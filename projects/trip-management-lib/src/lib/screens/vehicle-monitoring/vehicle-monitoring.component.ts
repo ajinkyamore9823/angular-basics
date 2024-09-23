@@ -1958,7 +1958,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
             let fileformat = this.getExtension(format)
             const downloadLink = document.createElement('a');
             downloadLink.href = URL.createObjectURL(resp);
-            downloadLink.download = `${this.totalVehicles}.${fileformat}`;
+            downloadLink.download = `Total-Vehicle-${this.totalVehicles}.${fileformat}`;
             downloadLink.click();
             this.intercom.showToaster(
               this.translateService.instant('COMMON.SUCCESS'),
