@@ -592,39 +592,72 @@ describe('DeviceMessageComponent', () => {
   
 
 
-
-
-
-
-
-
-
-
-  // it('should set dateObject when value is provided', () => {
-  //   // Arrange
-  //   const value = '2024-09-13T00:00:00Z';
-  //   component.value = value;
-
-  //   // Spy on moment to avoid actual dependency
-  //   // spyOn(moment, 'fn').and.callThrough();
-
-  //   // Act
-  //   component.ngOnInit();
-
-  //   // Assert
-  //   expect(component.dateObject).toEqual(moment(value));
-  //   expect(moment).toHaveBeenCalledWith(value);
-  // });
-
-  // it('should not set dateObject when value is not provided', () => {
-  //   // Arrange
-  //   component.value = undefined;
-
-  //   // Act
-  //   component.ngOnInit();
-
-  //   // Assert
-  //   // expect(component.dateObject).toBeUndefined();
+  it('should call checkDateRange and format fromDate and toDate using moment', () => {
+    const mockFromDate = new Date(2024, 7, 1); // August 1, 2024
+    const mockToDate = new Date(2024, 7, 7);   // August 7, 2024
+  
+    // Assign valid dates to fromDate and toDate to avoid early returns
+    component.fromDate = mockFromDate;
+    component.toDate = mockToDate;
+  
+    // Create a mock response that simulates the expected output
+    const mockResponseBody: MessageDTO[] = [
+      { id: '1' },  // Ensure this matches the properties of MessageDTO
+      { id: '2' },
+    ];
+  
+    // Mocking the service call
+    spyOn((component as any).deviceResourcesService, 'getWithFilterCriteriaUsingPOST2')
+      .and.returnValue(of(mockResponseBody));  // Return the body directly as an observable
+  
+    // Spy on checkDateRange
+    const checkDateRangeSpy = spyOn(component, 'checkDateRange').and.callThrough();
+  
+    // Spy on moment's format method for both fromDate and toDate
+    const momentSpy = spyOn(moment.prototype, 'format').and.returnValue('mocked-formatted-date');
+  
+    // Call the method
+    component.afterSelectingMessageType({ value: 'assetReport' });
+  
+    // Verify checkDateRange is called
+    expect(checkDateRangeSpy).toHaveBeenCalled();
+  
+    // Verify moment().format() is called for both fromDate and toDate
+    expect(momentSpy).toHaveBeenCalledWith('YYYY-MM-DD HH:mm:ss');
+    expect(momentSpy).toHaveBeenCalledTimes(2);
+  
+    // Check if fileDetails are set correctly
+    expect(component.fileDetails).toEqual(mockResponseBody); // Ensure it checks against the array
+  });
+  
+  // it('should call checkDateRange and format fromDate and toDate using moment', () => {
+  //   // Mock valid dates for fromDate and toDate
+  //   const mockFromDate = new Date(2024, 7, 1); // August 1, 2024
+  //   const mockToDate = new Date(2024, 7, 7);   // August 7, 2024
+  
+  //   // Assign valid dates to fromDate and toDate to avoid early returns
+  //   component.fromDate = mockFromDate;
+  //   component.toDate = mockToDate;
+  
+  //   // Spy on checkDateRange
+  //   const checkDateRangeSpy = spyOn(component, 'checkDateRange').and.callThrough();
+  
+  //   // Spy on moment's format method for both fromDate and toDate
+  //   const momentSpy = spyOn(moment.prototype, 'format').and.returnValue('mocked-formatted-date');
+  
+  //   // Call the method
+  //   component.afterSelectingMessageType({ value: 'assetReport' });
+  
+  //   // Verify checkDateRange is called
+  //   expect(checkDateRangeSpy).toHaveBeenCalled();
+  
+  //   // Verify moment().format() is called for both fromDate and toDate
+  //   expect(momentSpy).toHaveBeenCalledWith('YYYY-MM-DD HH:mm:ss');
+  //   expect(momentSpy).toHaveBeenCalledTimes(2);
+  
+  //   // Ensure the formatted dates are correctly assigned
+  //   expect(component.fromDate).toEqual(mockFromDate);
+  //   expect(component.toDate).toEqual(mockToDate);
   // });
   
 });

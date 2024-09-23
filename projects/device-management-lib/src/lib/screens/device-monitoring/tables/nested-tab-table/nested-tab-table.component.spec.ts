@@ -134,4 +134,58 @@ describe('NestedTabTableComponent', () => {
     // Check if result is undefined when data is falsy or empty
     expect(result).toBeUndefined();
   });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  it('should toggle expandedElement to null if expandedElement is the same as index', () => {
+    // Arrange
+    const testElement = { name: 'Parent 1', children: ['Child 1'] }; // Element with 'children'
+    const testIndex = 0;
+    component.expandedElement = testIndex; // Set expandedElement to the same index
+  
+    // Act
+    component.toggleRow(testElement, testIndex);
+  
+    // Assert
+    // Check if expandedElement is set to null when it is the same as the index
+    expect(component.expandedElement).toBeNull();
+  });
+  
+  it('should set expandedElement to index if expandedElement is different from index', () => {
+    // Arrange
+    const testElement = { name: 'Parent 1', children: ['Child 1'] }; // Element with 'children'
+    const testIndex = 1;
+    component.expandedElement = 0; // Set expandedElement to a different index
+  
+    // Act
+    component.toggleRow(testElement, testIndex);
+  
+    // Assert
+    // Check if expandedElement is set to the current index when it's different
+    expect(component.expandedElement).toBe(testIndex);
+  });
+  
+  
 });
