@@ -348,7 +348,99 @@ describe('getDeviceTypeHardwareComponentsByID', () => {
   });
 
 
+  describe('getProtocolList', () => {
+    it('should return a list of protocols', (done) => {
+      const mockProtocols = [
+        { protocolName: 'Protocol 1', protocolId: 1 },
+        { protocolName: 'Protocol 2', protocolId: 2 }
+      ];
+      
+      const mockResponse = {
+        pipe: () => of(mockProtocols)
+      };
+ 
+      protocolResourceSpy.getAllVehicleProtocolUsingGET.and.returnValue(mockResponse as any);
+ 
+      service.getProtocolList().subscribe({
+        next: (protocols) => {
+          expect(protocols).toEqual(mockProtocols);
+          done();
+        },
+        error: done.fail
+      });
+    });
+ 
+    it('should handle empty response', (done) => {
+      const mockResponse = {
+        pipe: () => of([])
+      };
+ 
+      protocolResourceSpy.getAllVehicleProtocolUsingGET.and.returnValue(mockResponse as any);
+ 
+      service.getProtocolList().subscribe({
+        next: (protocols) => {
+          expect(protocols).toEqual([]);
+          done();
+        },
+        error: done.fail
+      });
+    });
+  });
+ 
+  describe('getOTAListList', () => {
+    it('should return a list of OTA types', (done) => {
+      const mockOtaTypes = [
+        { otaTypeId: 1, otaTypeName: 'OTA 1' },
+        { otaTypeId: 2, otaTypeName: 'OTA 2' }
+      ];
+      
+      const mockResponse = {
+        pipe: () => of(mockOtaTypes)
+      };
+ 
+      otaTypeResourceSpy.getAllOtaTypeUsingGET.and.returnValue(mockResponse as any);
+ 
+      service.getOTAListList().subscribe({
+        next: (otaTypes) => {
+          expect(otaTypes).toEqual(mockOtaTypes);
+          done();
+        },
+        error: done.fail
+      });
+    });
+ 
+    it('should handle empty response', (done) => {
+      const mockResponse = {
+        pipe: () => of([])
+      };
+ 
+      otaTypeResourceSpy.getAllOtaTypeUsingGET.and.returnValue(mockResponse as any);
+ 
+      service.getOTAListList().subscribe({
+        next: (otaTypes) => {
+          expect(otaTypes).toEqual([]);
+          done();
+        },
+        error: done.fail
+      });
+    });
+  });
+
+  
+
+
+
+
+
+
+
+
+
+
+
 
 
   
+
+
 });

@@ -77,7 +77,9 @@
       <div class="d-flex flex align-items-center justify-content-around">
         <div>
           <label>{{totalDistance || ' 0 ' }}</label>
-          <p>{{'DRIVER_MANAGEMENT.DRIVER_HISTORY.KM' | translate}}</p>
+          <p>{{ userPreDistance?.toLowerCase() === 'miles' 
+            ? ('DRIVER_MANAGEMENT.DRIVER_HISTORY.MILES' | translate) 
+            : ('DRIVER_MANAGEMENT.DRIVER_HISTORY.KM' | translate) }}</p>
         </div>
       </div>
       <div>
