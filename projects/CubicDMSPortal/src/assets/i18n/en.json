@@ -1596,7 +1596,7 @@
     "VEHICLE_MONITORING": {
       "DASHBOARD": {
         "VEHICLE_MONITORING": "Vehicle Monitoring",
-        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring",
+        "BREADCRUMB": "Route Management > Vehicle Monitoring",
         "ENABLE_TRACKING": "Enable Tracking",
         "DISABLE_TRACKING": "Disable Tracking",
         "STATUS": "Status",
@@ -1614,7 +1614,7 @@
         "NO_DATA_AVAILABLE": "No data available",
         "ERROR": "Error !",
         "START_END_DATE": "start date & time should occur before end date & time.",
-        "TRACKING_STARTED_SUCCESSFULLY": "Trip_{{trackingSessionId}} Tracking started successfully",
+        "TRACKING_STARTED_SUCCESSFULLY": "Tracking started successfully for Trip_{{id}}",
         "FILTERS": "FILTERS",
         "SELECT_VEHICLE_TYPE": "Select Vehicle Type",
         "SELECT": "Select",
@@ -1722,7 +1722,7 @@
         "NO_DATA": "Currently there is no data in Trip Details to download! Please try again later.",
         "TRACKING_STARTED": "Tracking started successfully",
         "VEHICLE_ACTIVE": "Vehicle active track session already exist.",
-        "TRACKING_STOPPED": "Tracking stopped successfully for Trip_",
+        "TRACKING_STOPPED": "Tracking stopped successfully for Trip_{{id}}",
         "TRIP_MANAGEMENT":"Trip Management",
         "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Trip Management >> Trip Details >> Route",
         "VIEW_DRIVER_SCORE":"View Driver Score",
@@ -1767,7 +1767,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Vehicle Monitoring",
-        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring > Status > Components List",
+        "BREADCRUMB": "Route Management > Vehicle Monitoring > Status > Components List",
         "COMPONENTS_LIST": "Components List",
         "CONFIRM_DOWNLOAD": "Confirm Download",
         "SORT_BY": "Sort by",
