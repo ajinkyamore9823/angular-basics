@@ -126,7 +126,7 @@ describe('VehicleComponentListComponent', () => {
   it('should update selectedSortType to alphabetical on filterClickHandle', () => {
     const selectedVehicleId = 27;
     component.selectedVehicleId = selectedVehicleId;
-    component.activeSortBy = component.ALPHABETICAL_ORDER;
+    component.activeSortBy = component.ALPHABETICAL_ORDER_A_TO_Z;
     spyOn(component, 'fetchComponentData');
     component.filterClickHandle(component.activeSortBy);
     expect(component.selectedSortType).toEqual('alphabetical');
