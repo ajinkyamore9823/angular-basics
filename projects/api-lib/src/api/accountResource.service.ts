@@ -42,6 +42,7 @@ import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables'
 import { Configuration }                                     from '../configuration';
 import { AccountSettingsReqDTO } from '../model/accountSettingsReqDTO';
 import { APIResponseDTO } from '../model/aPIResponseDTO';
+import { PreferredLanguageRespDTO } from '../model/preferredLanguageRespDTO';
 
 
 @Injectable()
@@ -113,6 +114,42 @@ export class AccountResourceService {
 
         return this.httpClient.post<TblRole>(`${this.basePath}/api/v1/profile/roles`,
             newRoleDetails,
+            {
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Retrieve a user&#39;s preferred language using the access token
+     * This API retrieves the preferred language for a user.  It decrypts the access token to extract user details and checks if the user exists in the database.  If the user exists, it returns the preferred language in the response DTO with HTTP status (200).  If the user is not found, it throws a &#x60;User Not Found&#x60; error with HTTP status (404).
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getPreferredLanguageUsingGET(observe?: 'body', reportProgress?: boolean): Observable<PreferredLanguageRespDTO>;
+    public getPreferredLanguageUsingGET(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PreferredLanguageRespDTO>>;
+    public getPreferredLanguageUsingGET(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PreferredLanguageRespDTO>>;
+    public getPreferredLanguageUsingGET(observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<PreferredLanguageRespDTO>(`${this.basePath}/api/v1/profile/user-preferred-lang`,
             {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
