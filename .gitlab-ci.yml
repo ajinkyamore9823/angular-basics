@@ -5,12 +5,12 @@ stages:
   - build-aws-dev
   - test
   - deploy
-  - TEST
-  - KATAPULT
-  - POSTBUILD
+  # - TEST
+  # - KATAPULT
+  # - POSTBUILD
 
 # Including Katapult Jobs
-include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
+# include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
 
 cache: &global_npm_cache
   key:
@@ -46,8 +46,7 @@ NPM-INSTALL:
       - feat/pipeline-optimization
       - development
   tags:
-    - shell_fmp_04
-
+    - dp_shell_01
 
 BUILD-LIBS:
   stage: build-libs
@@ -63,7 +62,7 @@ BUILD-LIBS:
       - dist/
     expire_in: 1 day
   tags:
-    - shell_fmp_04
+    - dp_shell_01
 
 
 BUILD-AZ-DEV:
@@ -81,7 +80,7 @@ BUILD-AZ-DEV:
       - dist/CubicDMSPortal/azure-dev
     expire_in: 1 day
   tags:
-    - shell_fmp_04
+    - dp_shell_01
 
 
 BUILD-AWS-DEV:
@@ -99,7 +98,7 @@ BUILD-AWS-DEV:
       - dist/CubicDMSPortal/aws-dev
     expire_in: 1 day
   tags:
-    - shell_fmp_04
+    - dp_shell_01
 
 
 # Test job using karma framework
@@ -119,7 +118,7 @@ test:karma:
     expire_in: 5 days
   when: manual
   tags:
-    - shell_fmp_04
+    - dp_shell_01
 
 
 UT & COVERAGE INIT:
@@ -148,7 +147,7 @@ DEPLOY-AZ-DEV:
   only:
     - development
   tags:
-    - shell_fmp_04
+    - dp_shell_01
 
 
 DEPLOY-AWS-DEV:
@@ -173,5 +172,5 @@ DEPLOY-AWS-DEV:
   only:
     - development
   tags:
-    - shell_fmp_04
+    - dp_shell_01
 
