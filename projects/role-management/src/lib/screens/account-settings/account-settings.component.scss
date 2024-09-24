@@ -1,0 +1,86 @@
+.account-setting-page {
+  padding: 0px 30px;
+}
+
+.page-body-div {
+  margin: 35px 75px 20px 90px;
+
+}
+
+.card-heading {
+  font-family: var(--application-primary-font-bold);
+  font-size: 20px;
+}
+
+.account-card-div {
+  background: var(--application-background-color-layer-3);
+  border-radius: 10px;
+  height: auto;
+}
+
+.account-card-div {
+  margin: 15px 0;
+}
+
+.inside-card-for-item {
+  display: flex;
+  padding: 30px 30px 30px 40px;
+  column-gap: 16px;
+}
+
+.circle-name-initial {
+  height: 42px;
+  width: 42px;
+  border-radius: 50%;
+  background-color: #CCCCCC;
+
+  color: #000;
+  font-family: var(--application-primary-font-medium);
+  font-size: 16px;
+  line-height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.img-icon-outside-border {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #BBBDC0;
+  height: 42px;
+  width: 42px;
+  border-radius: 50%;
+
+}
+
+
+.account-page-label {
+  color: #BBBDC0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.account-data-div {
+  display: flex;
+  flex-direction: column;
+  row-gap: 3px;
+}
+
+.account-page-value {
+  color: #FFF;
+  font-size: 16px;
+}
+
+.account-br-top{
+  border-top: 1px solid rgba(62, 65, 68, 0.40);
+}
+.account-br-right {
+  border-right: 1px solid rgba(62, 65, 68, 0.40);
+}
+.account-br-bottom{
+  border-bottom: 1px solid rgba(62, 65, 68, 0.40);
+}
+.account-br-left{
+  border-left: 1px solid rgba(62, 65, 68, 0.40);
+}

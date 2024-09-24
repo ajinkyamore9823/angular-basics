@@ -101,8 +101,12 @@ export class PopupComponent implements OnInit, AfterViewInit {
   }
 
   onconfirmClicked(){
-    this.dialogRef.close({data: "success"});
-    this.OnSelectionDone.emit();
+    if(this.type === TOASTER_TYPES.PAGE_LEAVE_CONFIRMATION){
+      this.dialogRef.close(true);
+    }else{
+      this.dialogRef.close({data: "success"});
+      this.OnSelectionDone.emit();
+    }
   }
 
   serverCall() {
