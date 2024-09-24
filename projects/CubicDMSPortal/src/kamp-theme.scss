@@ -609,17 +609,23 @@ textarea::placeholder {
     opacity: 0.5;
   }
 
+  .no-initial-height{
+    height: unset !important;
+  }
+
   .kamp-input,
   .kamp-input:focus,
+  .kamp-input:focus-visible,
   .kamp-input:active {
     padding: 12px;
     border-radius: 8px;
     border: 1px solid var(--input-border);
     background-color: var(--input-background);
     color: var(--input-text-color);
-    height: 48px;
-    width: 218px;
+    height: 45px;
+    width: auto;
     font-size: 16px;
+    outline: none;
   }
 
   .kamp-input:disabled,
