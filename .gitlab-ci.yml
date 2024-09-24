@@ -42,9 +42,9 @@ NPM-INSTALL:
   only:
     changes:
       - package-lock.json
-    refs:
-      - feat/pipeline-optimization
-      - development
+    # refs:
+    #   - feat/pipeline-optimization
+    #   - development
   tags:
     - dp_shell_01
 
