@@ -132,7 +132,7 @@ export class LoginComponent implements OnInit {
         this.formControls.password.value)
       .then(() => {
         this.accountResourceService.getPreferredLanguageUsingGET().subscribe(res => {
-          let userResponseLanguage = LANGUAGE_CODE.find(ele => ele.code === res.preferredLang	);
+          let userResponseLanguage = LANGUAGE_CODE.find(ele => ele.code === (res.preferredLang || 'en')	);
           this.intercomService.setPersist('selectedUserLanguage', userResponseLanguage);
           this.spinnerService.hide();
           this.message = null;
