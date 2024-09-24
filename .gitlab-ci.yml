@@ -40,9 +40,9 @@ NPM-INSTALL:
     - nvm use 14.15.0
   script:
     - npm ci --cache .npm --prefer-offline
-  # only:
-  #   changes:
-  #     - package-lock.json
+  only:
+    changes:
+      - package-lock.json
     # refs:
     #   - feat/pipeline-optimization
     #   - development
@@ -57,14 +57,7 @@ BUILD-LIBS:
   script:
     - export NODE_OPTIONS="--max-old-space-size=8192"
     - rm -rf ./dist/*
-    # - npm run build-libs
-    - npm run build-libs1
-    - npm run build-libs2
-    - npm run build-libs3
-    - npm run build-libs4
-    - npm run build-libs6
-    - npm run build-libs8
-    - npm run build-libs10
+    - npm run build-libs
   artifacts:
     paths:
       - dist/
