@@ -131,13 +131,15 @@ export class LoginComponent implements OnInit {
     this.authService.signIn(this.formControls.username.value.replace(/ /g, ''),
         this.formControls.password.value)
       .then(() => {
-        let userResponseLanguage = LANGUAGE_CODE.find(ele => ele.code === 'en');
-        this.intercomService.setPersist('selectedUserLanguage', userResponseLanguage);
-        this.spinnerService.hide();
-        this.message = null;
-        this.msgType = null;
-        this.isLoading = false;
-        this.getAccountDetailsAndRedirectToDashboard();
+        this.accountResourceService.getPreferredLanguageUsingGET().subscribe(res => {
+          let userResponseLanguage = LANGUAGE_CODE.find(ele => ele.code === res.preferredLang	);
+          this.intercomService.setPersist('selectedUserLanguage', userResponseLanguage);
+          this.spinnerService.hide();
+          this.message = null;
+          this.msgType = null;
+          this.isLoading = false;
+          this.getAccountDetailsAndRedirectToDashboard();  
+        });
        
       }).catch(err => {
         this.spinnerService.hide();
