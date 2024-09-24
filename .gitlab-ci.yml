@@ -58,7 +58,13 @@ BUILD-LIBS:
     - export NODE_OPTIONS="--max-old-space-size=8192"
     - rm -rf ./dist/*
     # - npm run build-libs
-    - npm run build-libs-all
+    - npm run build-libs1
+    - npm run build-libs2
+    - npm run build-libs3
+    - npm run build-libs4
+    - npm run build-libs6
+    - npm run build-libs8
+    - npm run build-libs10
   artifacts:
     paths:
       - dist/
