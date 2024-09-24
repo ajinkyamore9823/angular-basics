@@ -18,6 +18,7 @@ describe('BatteryRangePredicitionComponent', () => {
   let component: BatteryRangePredicitionComponent;
   let fixture: ComponentFixture<BatteryRangePredicitionComponent>;
   let spybatteryRangeControllerService: BatteryRangeControllerService
+  let httpTestingController: HttpTestingController;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -44,7 +45,13 @@ describe('BatteryRangePredicitionComponent', () => {
     fixture = TestBed.createComponent(BatteryRangePredicitionComponent);
     component = fixture.componentInstance;
     spybatteryRangeControllerService = TestBed.inject(BatteryRangeControllerService)
+    httpTestingController = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    // Verify that there are no outstanding requests
+   // httpTestingController.verify();
   });
 
   it('should create', () => {
@@ -179,4 +186,38 @@ describe('BatteryRangePredicitionComponent', () => {
     // Assert that Highcharts.chart is called with the expected arguments
     expect(Highcharts.chart).toHaveBeenCalledWith('container', jasmine.any(Object));
   });
+
+
+  it('should return formatted location name for valid coordinates', () => {
+    const latitude = 51.5074;
+    const longitude = -0.1278;
+    const mockResponse = {
+      address: {
+        city: 'London',
+        state: 'England',
+        country: 'United Kingdom'
+      }
+    };
+
+    component.reverseGeocodeLocation(latitude, longitude).subscribe(locationName => {
+      expect(locationName).toEqual('London, England, United Kingdom');
+    });
+
+    const req = httpTestingController.expectOne(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`);
+    expect(req.request.method).toEqual('GET');
+    req.flush(mockResponse);
+  });
+
+  it('should handle unknown locations gracefully', () => {
+    const latitude = 51.5074;
+    const longitude = -0.1278;
+
+    component.reverseGeocodeLocation(latitude, longitude).subscribe(locationName => {
+      expect(locationName).toEqual('Unknown Location');
+    });
+
+    const req = httpTestingController.expectOne(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`);
+    req.error(new ErrorEvent('Network error'));
+  });
+  
 });
