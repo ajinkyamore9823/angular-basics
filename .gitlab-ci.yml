@@ -121,14 +121,14 @@ test:karma:
     - dp_shell_01
 
 
-UT & COVERAGE INIT:
-  stage: TEST
-  cache: []
+# UT & COVERAGE INIT:
+#   stage: TEST
+#   cache: []
 
-JSCPD:
-  stage: KATAPULT
-  dependencies: []
-  cache: []
+# JSCPD:
+#   stage: KATAPULT
+#   dependencies: []
+#   cache: []
 
 
 DEPLOY-AZ-DEV:
