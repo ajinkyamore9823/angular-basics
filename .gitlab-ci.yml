@@ -58,7 +58,7 @@ BUILD-LIBS:
   #   - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
   #   - nvm use 14.15.0
   script:
-    *node_script
+    - *node_script
     - export NODE_OPTIONS="--max-old-space-size=10240"
     - rm -rf ./dist/*
     - node_modules/.bin/ngcc
@@ -80,7 +80,7 @@ BUILD-AZ-DEV:
   #   - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
   #   - nvm use 14.15.0
   script:
-    *node_script
+    - *node_script
     - export NODE_OPTIONS="--max-old-space-size=8192"
     - npm run build:az-dev
   artifacts:
@@ -99,7 +99,7 @@ BUILD-AWS-DEV:
   #   - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
   #   - nvm use 14.15.0
   script:
-    *node_script
+    - *node_script
     - export NODE_OPTIONS="--max-old-space-size=8192"
     - npm run build:aws-dev
   artifacts:
