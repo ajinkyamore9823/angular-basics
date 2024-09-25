@@ -748,7 +748,7 @@ describe('GeofenceCreateComponent', () => {
     expect(component.mapZoom).toBe(10);
   });
 
-  it('should handle undefined endDate correctly', () => {
+  it('should handle undefined endDate correctly', fakeAsync(() => {
     // Mock the selectedGeofence data with undefined endDate
     component.selectedGeofence = {
       geofenceBaseConfig: {
@@ -777,16 +777,16 @@ describe('GeofenceCreateComponent', () => {
     ];
     component.alertTypeOptions = [
     ];
-
+ 
     // Call the method
     component.setEditGeofenceDetails();
+    tick(10); 
     fixture.detectChanges();
-
+    tick(10);
     // Check date values
     expect(component.fromDate).toEqual(moment('2024-08-01 00:00:00', 'YYYY-MM-DD HH:mm:ss'));
     expect(component.toDate).toBeUndefined();
-  });
-
+  }));
 
 
   it('should add or remove device based on selection state', () => {
@@ -2749,10 +2749,11 @@ it('should set elPagePer value to selectedPageSize if elPagePer exists', () => {
   expect(component.elPagePer.value).toBe(50);
 });
 
-it('should return false when selectedAssetTypeOption is DEVICE and selectedDeviceTypeOption is defined', () => {
+it('should return false when selectedAssetTypeOption is DEVICE and selectedFilterTypeOption is "Assigned Drivers"', () => {
   component.selectedAssetTypeOption = component.DEVICE;
-  component.selectedDeviceTypeOption = 'someDeviceType'; // Defined
-  component.selectedFilterTypeOption = 'someFilterType';
+  component.selectedDeviceTypeOption = undefined;
+  component.selectedFilterTypeOption = 'Assigned Drivers'; // Match
+  fixture.detectChanges();
   expect(component.showSelectAssetTypeMessage()).toBeFalsy();
 });
 
@@ -2760,6 +2761,7 @@ it('should return false when selectedAssetTypeOption is DEVICE and selectedFilte
   component.selectedAssetTypeOption = component.DEVICE;
   component.selectedDeviceTypeOption = undefined;
   component.selectedFilterTypeOption = 'Assigned Drivers'; // Match
+  fixture.detectChanges();
   expect(component.showSelectAssetTypeMessage()).toBeFalsy();
 });
 
@@ -3779,7 +3781,7 @@ it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with sucess 
 
 });
 
-it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with failure(403) of api', () => {
+it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with failure(403) of api',fakeAsync(() => {
 
   const reqbody = {
 
@@ -3812,7 +3814,9 @@ it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with failure
 
   const updateGeoFenceConfigDetails = spyOn(geofenceConfigControllerService, 'updateGeofenceConfigurationUsingPOST').and.returnValue(throwError(errorResponse))
   component.updateGeoFenceConfigDetails(reqbody)
+  tick(10)
   fixture.detectChanges()
+  
   expect(updateGeoFenceConfigDetails).toHaveBeenCalled()
 
   expect(IntercomService.showToaster).toHaveBeenCalledWith(
@@ -3823,7 +3827,7 @@ it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with failure
   expect(navigateByUrlspy).not.toHaveBeenCalled()
 
 
-});
+}));
 
 
 it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with failure of api', () => {

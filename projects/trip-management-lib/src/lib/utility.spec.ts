@@ -2,6 +2,171 @@ import { Utility, sortAscTable, sortDescTable } from './utility'; // Adjust the 
 
 describe('Utility Class', () => {
 
+  //start
+
+  describe('sortAscTable', () => {
+    it('should sort an array of objects in ascending order by a given key', () => {
+      const list = [
+        { name: 'John', age: 30 },
+        { name: 'Alice', age: 25 },
+        { name: 'Bob', age: 40 }
+      ];
+      const sortedList = sortAscTable(list, 'age');
+      expect(sortedList).toEqual([
+        { name: 'Alice', age: 25 },
+        { name: 'John', age: 30 },
+        { name: 'Bob', age: 40 }
+      ]);
+    });
+  
+    it('should sort an array of objects in ascending order by a given key when the values are strings', () => {
+      const list = [
+        { name: 'John', city: 'New York' },
+        { name: 'Alice', city: 'London' },
+        { name: 'Bob', city: 'Paris' }
+      ];
+      const sortedList = sortAscTable(list, 'city');
+      expect(sortedList).toEqual([
+        { name: 'Alice', city: 'London' },
+        { name: 'John', city: 'New York' },
+        { name: 'Bob', city: 'Paris' }
+      ]);
+    });
+  
+    it('should sort an array of objects in ascending order by a given key when the values are numbers and include negative numbers', () => {
+      const list = [
+        { name: 'John', score: -30 },
+        { name: 'Alice', score: 25 },
+        { name: 'Bob', score: -10 }
+      ];
+      const sortedList = sortAscTable(list, 'score');
+      expect(sortedList).toEqual([
+        { name: 'John', score: -30 },
+        { name: 'Bob', score: -10 },
+        { name: 'Alice', score: 25 }
+      ]);
+    });
+  
+    it('should sort an array of objects in ascending order by a given key when the values are numbers and include decimal numbers', () => {
+      const list = [
+        { name: 'John', score: 30.5 },
+        { name: 'Alice', score: 25.2 },
+        { name: 'Bob', score: 40.8 }
+      ];
+      const sortedList = sortAscTable(list, 'score');
+      expect(sortedList).toEqual([
+        { name: 'Alice', score: 25.2 },
+        { name: 'John', score: 30.5 },
+        { name: 'Bob', score: 40.8 }
+      ]);
+    });
+  
+    it('should return the original array when it is already sorted in ascending order by the given key', () => {
+      const list = [
+        { name: 'Alice', age: 25 },
+        { name: 'John', age: 30 },
+        { name: 'Bob', age: 40 }
+      ];
+      const sortedList = sortAscTable(list, 'age');
+      expect(sortedList).toBe(list);
+    });
+  
+    it('should return an empty array when the input array is empty', () => {
+      const list = [];
+      const sortedList = sortAscTable(list, 'age');
+      expect(sortedList).toEqual([]);
+    });
+  });
+
+  describe('sortDescTable', () => {
+    it('should sort an array of objects in descending order by a given key', () => {
+      const list = [
+        { name: 'John', age: 30 },
+        { name: 'Alice', age: 25 },
+        { name: 'Bob', age: 40 }
+      ];
+      const sortedList = sortDescTable(list, 'age');
+      expect(sortedList).toEqual([
+        { name: 'Bob', age: 40 },
+        { name: 'John', age: 30 },
+        { name: 'Alice', age: 25 }
+      ]);
+    });
+  
+    it('should sort an array of objects in descending order by a given key when the values are strings', () => {
+      const list = [
+        { name: 'John', city: 'New York' },
+        { name: 'Alice', city: 'London' },
+        { name: 'Bob', city: 'Paris' }
+      ];
+      const sortedList = sortDescTable(list, 'city');
+      expect(sortedList).toEqual([
+        { name: 'Bob', city: 'Paris' },
+        { name: 'John', city: 'New York' },
+        { name: 'Alice', city: 'London' }
+      ]);
+    });
+  
+    it('should sort an array of objects in descending order by a given key when the values are numbers and include negative numbers', () => {
+      const list = [
+        { name: 'John', score: -30 },
+        { name: 'Alice', score: 25 },
+        { name: 'Bob', score: -10 }
+      ];
+      const sortedList = sortDescTable(list, 'score');
+      expect(sortedList).toEqual([
+        { name: 'Alice', score: 25 },
+        { name: 'Bob', score: -10 },
+        { name: 'John', score: -30 }
+      ]);
+    });
+  
+    it('should sort an array of objects in descending order by a given key when the values are numbers and include decimal numbers', () => {
+      const list = [
+        { name: 'John', score: 30.5 },
+        { name: 'Alice', score: 25.2 },
+        { name: 'Bob', score: 40.8 }
+      ];
+      const sortedList = sortDescTable(list, 'score');
+      expect(sortedList).toEqual([
+        { name: 'Bob', score: 40.8 },
+        { name: 'John', score: 30.5 },
+        { name: 'Alice', score: 25.2 }
+      ]);
+    });
+  
+    it('should return the original array when it is already sorted in descending order by the given key', () => {
+      const list = [
+        { name: 'Bob', age: 40 },
+        { name: 'John', age: 30 },
+        { name: 'Alice', age: 25 }
+      ];
+      const sortedList = sortDescTable(list, 'age');
+      expect(sortedList).toBe(list);
+    });
+  
+    it('should return an empty array when the input array is empty', () => {
+      const list = [];
+      const sortedList = sortDescTable(list, 'age');
+      expect(sortedList).toEqual([]);
+    });
+  
+    // it('should throw an error when the input array is not an array', () => {
+    //   expect(() => sortDescTable('hello', 'age')).toThrowError();
+    // });
+  
+    // it('should throw an error when the key is not a string', () => {
+    //   expect(() => sortDescTable([{ age: 30 }], 123)).toThrowError();
+    // });
+  });
+
+  //end
+
+  it('getSelectedEntityById method call',()=>{
+    const ut = new Utility;
+    ut.getSelectedEntityById('abc');
+  });
+
   // Tests for getProfileLetters method
   describe('getProfileLetters', () => {
     it('should return initials of both names', () => {

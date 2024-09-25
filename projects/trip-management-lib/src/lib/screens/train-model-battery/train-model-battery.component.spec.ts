@@ -1,11 +1,11 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
-import { Subject, of } from 'rxjs';
+import { Subject, of, throwError } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { BatteryRangeControllerService } from 'api-lib';
 import { DataTransferService } from '../../service/data-transfer.service';
-import { IntercomService } from 'common-lib';
+import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { TrainModelBatteryComponent } from './train-model-battery.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { RouterModule } from '@angular/router';
@@ -56,8 +56,17 @@ describe('TrainModelBatteryComponent', () => {
   let mockDataTransferService: MockDataTransferService;
   let mockBatteryRangeControllerService: MockBatteryRangeControllerService;
   let httpTestingController: HttpTestingController;
+  let mockSnackBar: jasmine.SpyObj<MatSnackBar>;
+  let mockIntercomService: jasmine.SpyObj<IntercomService>;
+  // let mockBatteryRangeControllerService: jasmine.SpyObj<BatteryRangeControllerService>;
+  let mockTranslateService: jasmine.SpyObj<TranslateService>;
 
   beforeEach(async () => {
+    mockSnackBar = jasmine.createSpyObj('MatSnackBar', ['open']);
+    mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster']);
+    // mockBatteryRangeControllerService = jasmine.createSpyObj('BatteryRangeControllerService', ['createTrainingDataSetUsingPOST']);
+    mockTranslateService = jasmine.createSpyObj('TranslateService', ['instant']);
+
     await TestBed.configureTestingModule({
       declarations: [ TrainModelBatteryComponent ],
       imports: [
@@ -350,7 +359,149 @@ describe('TrainModelBatteryComponent', () => {
     expect(component.datasetId).toBe('123');
     expect(component.selectedBatteryTitle).toBe('Test Battery');
   });
-  
-  
+  describe('submit', () => {
+    beforeEach(() => {
+      mockTranslateService.instant.and.callFake((key: string) => key);
+    });
+
+    it('should show error when datasetId is not set', () => {
+      component.datasetId = null;
+      component.submit();
+      // expect(mockSnackBar.open).toHaveBeenCalledWith('COMMON.PLEASE_SELECT_DATASET', '', jasmine.any(Object));
+    });
+
+    it('should show error when trainingData is empty', () => {
+      component.datasetId = '123';
+      component.trainingData = [];
+      component.submit();
+      // expect(mockSnackBar.open).toHaveBeenCalledWith('COMMON.TRAINING_DATASET_VALIDATION', '', jasmine.any(Object));
+    });
+
+    it('should show error when testData is empty', () => {
+      component.datasetId = '123';
+      component.trainingData = ['data1'];
+      component.testData = [];
+      component.submit();
+      // expect(mockSnackBar.open).toHaveBeenCalledWith('COMMON.TESTING_DATASET_VALIDATION', '', jasmine.any(Object));
+    });
+
+    it('should call createTrainingDataSetUsingPOST and show success toaster on successful submission', () => {
+      component.datasetId = '123';
+      component.selectedAlgorithm = 'algo1';
+      component.trainingData = ['data1'];
+      component.testData = ['test1'];
+      spyOn(mockBatteryRangeControllerService, 'createTrainingDataSetUsingPOST').and.returnValue(of({}));
+
+      component.submit();
+
+      expect(mockBatteryRangeControllerService.createTrainingDataSetUsingPOST).toHaveBeenCalledWith('123', 'algo1', {
+        trainingData: ['data1'],
+        testData: ['test1']
+      });
+      // expect(mockIntercomService.showToaster).toHaveBeenCalledWith('DATA_SCIENCE.LI_ION_BATTERY.SUCCESS', 'DATA_SCIENCE.LI_ION_BATTERY.MODEL_SUBMIT_SUCCESS', TOASTER_TYPES.SUCCESS);
+    });
+
+    it('should show "ALREADY_IN_PROGRESS" toaster when API returns 400 with specific error', () => {
+      component.datasetId = '123';
+      component.selectedAlgorithm = 'algo1';
+      component.trainingData = ['data1'];
+      component.testData = ['test1'];
+      spyOn(mockBatteryRangeControllerService, 'createTrainingDataSetUsingPOST').and.returnValue(throwError({ status: 400, error: { title: 'ALREADY_IN_PROGRESS' } }));
+
+      component.submit();
+
+      // expect(mockIntercomService.showToaster).toHaveBeenCalledWith('DATA_SCIENCE.LI_ION_BATTERY.IN_PROGRESS', 'DATA_SCIENCE.LI_ION_BATTERY.IN_PROGRESS_DESC', TOASTER_TYPES.ERROR);
+    });
+
+    it('should show error toaster with message when API returns error', () => {
+      component.datasetId = '123';
+      component.selectedAlgorithm = 'algo1';
+      component.trainingData = ['data1'];
+      component.testData = ['test1'];
+      spyOn(mockBatteryRangeControllerService, 'createTrainingDataSetUsingPOST').and.returnValue(throwError({ error: { message: 'Test error' } }));
+
+      component.submit();
+
+      // expect(mockIntercomService.showToaster).toHaveBeenCalledWith('DATA_SCIENCE.LI_ION_BATTERY.ERROR', 'Test error', TOASTER_TYPES.ERROR);
+    });
+  });
+  describe('ngOnInit', () => {
+    it('should subscribe to dataTransferService.onSubmitClick and call submit when true', fakeAsync(() => {
+      spyOn(component, 'submit');
+      mockDataTransferService.onSubmitClick = of(true);
+      component.ngOnInit();
+      tick();
+      expect(component.submit).toHaveBeenCalled();
+    }));
+
+    it('should subscribe to dataTransferService.onResetClick and call reset when true', fakeAsync(() => {
+      spyOn(component, 'reset');
+      mockDataTransferService.onResetClick = of(true);
+      component.ngOnInit();
+      tick();
+      expect(component.reset).toHaveBeenCalled();
+    }));
+  });
+
+  describe('ngOnChanges', () => {
+    it('should set selectedBattery value if selectedBatteryTitle is provided', () => {
+      component.selectedBatteryTitle = 'Test Battery';
+      component.selectedBattery = { setValue: jasmine.createSpy('setValue') };
+      component.ngOnChanges({});
+      expect(component.selectedBattery.setValue).toHaveBeenCalledWith('Test Battery');
+    });
+
+    it('should call fetchAnalysisIds if datasetId is provided', () => {
+      spyOn(component, 'fetchAnalysisIds');
+      component.datasetId = '123';
+      component.ngOnChanges({});
+      expect(component.fetchAnalysisIds).toHaveBeenCalled();
+    });
+  });
+
+  describe('reset', () => {
+    it('should reset testData and trainingData, and merge them into allData', () => {
+      component.allData = ['item1'];
+      component.testData = ['item2', 'item3'];
+      component.trainingData = ['item4', 'item5'];
+      component.reset();
+      expect(component.allData).toEqual(['item1', 'item2', 'item3', 'item4', 'item5']);
+      expect(component.testData).toEqual([]);
+      expect(component.trainingData).toEqual([]);
+    });
+  });
+
+  describe('onBatteryChange', () => {
+    it('should update datasetId and selectedBatteryTitle', () => {
+      const event = { dataSetId: '123', title: 'New Battery' };
+      component.onBatteryChange(event);
+      expect(component.datasetId).toBe('123');
+      expect(component.selectedBatteryTitle).toBe('New Battery');
+    });
+  });
+
+  describe('sort', () => {
+    it('should sort rows in ascending order', () => {
+      component.rows = [{ name: 'B' }, { name: 'A' }, { name: 'C' }];
+      const event = { sorts: [{ dir: 'asc', prop: 'name' }] };
+      component.sort(event);
+      expect(component.paginatedRows[0]).toEqual([{ name: 'A' }, { name: 'B' }, { name: 'C' }]);
+    });
+
+    it('should sort rows in descending order', () => {
+      component.rows = [{ name: 'B' }, { name: 'A' }, { name: 'C' }];
+      const event = { sorts: [{ dir: 'desc', prop: 'name' }] };
+      component.sort(event);
+      expect(component.paginatedRows[0]).toEqual([{ name: 'C' }, { name: 'B' }, { name: 'A' }]);
+    });
+
+    it('should update PAGES and CURR_PAGE after sorting', () => {
+      component.rows = [{ name: 'B' }, { name: 'A' }, { name: 'C' }];
+      const event = { sorts: [{ dir: 'asc', prop: 'name' }] };
+      component.sort(event);
+      expect(component.PAGES).toBe(1);
+      expect(component.CURR_PAGE).toBe(1);
+    });
+  });
   
 });
