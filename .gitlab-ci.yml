@@ -54,7 +54,7 @@ BUILD-LIBS:
     policy: pull-push
   script:
     - *node_script
-    - export NODE_OPTIONS="--max-old-space-size=10240"
+    - export NODE_OPTIONS="--max-old-space-size=8192"
     - rm -rf ./dist/*
     - node_modules/.bin/ngcc
     - npm run build-libs-all
