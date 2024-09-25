@@ -292,3 +292,7 @@
   }
 
 }
+
+::ng-deep .mat-menu-panel  {
+  max-width: fit-content !important;
+}
