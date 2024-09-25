@@ -46,6 +46,10 @@ NPM-INSTALL:
 
 BUILD-LIBS:
   stage: build-libs
+  cache:
+    <<: *global_npm_cache
+    when: on_success
+    policy: pull-push
   before_script:
     - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
     - nvm use 14.15.0
@@ -67,9 +71,9 @@ BUILD-AZ-DEV:
   stage: build-az-aws
   dependencies:
     - BUILD-LIBS
-  before_script:
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-    - nvm use 14.15.0
+  # before_script:
+  #   - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+  #   - nvm use 14.15.0
   script:
     - export NODE_OPTIONS="--max-old-space-size=8192"
     - npm run build:az-dev
@@ -85,9 +89,9 @@ BUILD-AWS-DEV:
   stage: build-az-aws
   dependencies:
     - BUILD-LIBS
-  before_script:
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-    - nvm use 14.15.0
+  # before_script:
+  #   - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+  #   - nvm use 14.15.0
   script:
     - export NODE_OPTIONS="--max-old-space-size=8192"
     - npm run build:aws-dev
@@ -102,6 +106,8 @@ BUILD-AWS-DEV:
 # Test job using karma framework
 test:karma:
   stage: test
+  dependencies:
+    - BUILD-LIBS
   before_script:
     - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
     - nvm use 14.15.0
