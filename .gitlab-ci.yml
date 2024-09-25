@@ -42,6 +42,7 @@ NPM-INSTALL:
   only:
     changes:
       - package-lock.json
+  when: manual
   tags:
     - shell_fmp_04
 
