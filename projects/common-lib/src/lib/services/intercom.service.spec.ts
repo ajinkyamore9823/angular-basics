@@ -1,5 +1,5 @@
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog , MatDialogRef } from '@angular/material/dialog';
 import { Router, ActivatedRoute, convertToParamMap } from '@angular/router';
 import { IntercomService } from './intercom.service';
 import { LocalStorageService } from './local-storage.service';
@@ -22,6 +22,8 @@ describe('IntercomService', () => {
   beforeEach(() => {
     const localStorageSpy = jasmine.createSpyObj('LocalStorageService', ['setItem', 'getItem']);
     matDialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
+    const dialogAfterClosed = jasmine.createSpyObj('MatDialogRef',['close']);
+    matDialogSpy.open.and.returnValue(dialogAfterClosed);
     routerSpy = jasmine.createSpyObj('Router', ['navigate']);
     activatedRouteSpy = jasmine.createSpyObj('ActivatedRoute', ['snapshot', 'queryParamMap']);
     

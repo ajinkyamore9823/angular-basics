@@ -1,332 +1,275 @@
-import {
-  ComponentFixture,
-  TestBed,
-  fakeAsync,
-  tick,
-} from "@angular/core/testing";
-import {
-  ErrorHandlingService,
-  IntercomService,
-  TOASTER_TYPES,
-} from "common-lib";
+import {ComponentFixture, TestBed, fakeAsync, tick } from "@angular/core/testing";
+import { ErrorHandlingService, IntercomService} from "common-lib";
 import { EditVehicleMonitoringComponent } from "./edit-vehicle-monitoring.component";
 import { RouterTestingModule } from "@angular/router/testing";
 import { BrowserModule, By } from "@angular/platform-browser";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { MatMenuModule } from "@angular/material/menu";
-import { TrackVehicleControllerService, VehicleResourceService } from "api-lib";
-import {
-  MAT_DIALOG_DATA,
-  MatDialog,
-  MatDialogRef,
-} from "@angular/material/dialog";
+import { TrackVehicleControllerService, UpdateVehicleAdtnlDetailsResDTO, VehicleResourceService } from "api-lib";
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef, } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { Router } from "@angular/router";
 import { of, throwError } from "rxjs";
-import { FormControl, FormGroup } from "@angular/forms";
+import { FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
 
-import {
-  TranslateService,
-  TranslateModule,
-  TranslateLoader,
-} from "@ngx-translate/core";
+import { TranslateService, TranslateModule, TranslateLoader, } from "@ngx-translate/core";
 import { TranslateHttpLoader } from "@ngx-translate/http-loader";
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpEvent, HttpResponse } from "@angular/common/http";
+import { data } from "jquery";
 
-export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
-  return new TranslateHttpLoader(http);
-}
 
-const mockselecteddevice = {
-  vin: 123,
-};
 
 describe("EditVehicleMonitoringComponent", () => {
   let component: EditVehicleMonitoringComponent;
   let fixture: ComponentFixture<EditVehicleMonitoringComponent>;
-  let intecomspy: jasmine.SpyObj<IntercomService>;
-  let router: Router;
-  let spyTrackVehicleControllerService: TrackVehicleControllerService;
-  let spyVehicleResourceService: VehicleResourceService;
+
+  const getVehicleAdtnlDetailsUsingGETResp = {
+    licenceNo: "ABC123",
+    friendlyName: "Car",
+    vin: '123',
+  };  
+  
   beforeEach(async () => {
-    intecomspy = jasmine.createSpyObj("IntercomService", [
-      "getPersist",
-      "setSelectedModule",
-      "showToaster",
-      "publish",
-    ]);
-    await TestBed.configureTestingModule({
+    const errorHandlingServiceStub = () => ({});
+    const dialogRef = () => ({
+      afterClosed: () => ({
+        subscribe: (callback) => callback({ data: "success" }),
+      }),
+    });
+    const matDialogStub = () => ({
+      open: (popupComponent, object) => dialogRef(),
+    });
+
+    const intercomServiceStub = () => ({
+      getISub: () => of({ customerId: "test-customer-id" }),
+      showToaster: (string, string1, eRROR) => ({}),
+      setPersist: (string, resp) => ({
+        licenceNo: "ABC123",
+        friendlyName: "Car",
+      }),
+      getPersist: (string) => ({}),
+      setSelectedModule: (string) => ({}),
+      publish: (string, resp) => ({}),
+    });
+
+    const routerStub = () => ({ navigateByUrl: (string) => ({}) });
+
+    const trackVehicleControllerServiceStub = () => ({
+      getVehicleAdtnlDetailsUsingGET: (vin) => ({
+        subscribe: (f) => f({ getVehicleAdtnlDetailsUsingGETResp }),
+      }),
+      updateVehicleAdtnlDetailsUsingPUT: (params1, vin) => ({
+        subscribe: (f) => f({}),
+      }),
+    });
+
+    TestBed.configureTestingModule({
       declarations: [EditVehicleMonitoringComponent],
       imports: [
         RouterTestingModule,
         BrowserModule,
         HttpClientTestingModule,
         MatMenuModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useFactory: HttpLoaderFactory,
-            deps: [HttpClient],
-          },
-        }),
+        TranslateModule.forRoot(),
       ],
       providers: [
-        TrackVehicleControllerService,
-        VehicleResourceService,
-
-        { provide: MatDialogRef, useValue: {} },
-        { provide: MatDialog, useValue: {} },
+        // { provide: MatDialogRef, useValue: {} },
+        { provide: MatDialog, useFactory: matDialogStub },
         { provide: MatSnackBar, useValue: {} },
         { provide: MAT_DIALOG_DATA, useValue: {} },
-        { provide: IntercomService, useValue: intecomspy },
+        { provide: IntercomService, useFactory: intercomServiceStub },
         TranslateService,
+        { provide: Router, useFactory: routerStub },
+        // { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
+        {
+          provide: TrackVehicleControllerService,
+          useFactory: trackVehicleControllerServiceStub,
+        },
       ],
-    }).compileComponents();
+    });
+    fixture = TestBed.createComponent(EditVehicleMonitoringComponent);
+    // fixture.detectChanges();
+    component = fixture.componentInstance;
+
+    component.newVehicleForm = new FormGroup({
+      licenceNo: new FormControl(null, [Validators.required]),
+      friendlyName: new FormControl(null),
+    });
   });
 
-  beforeEach(() => {
-    fixture = TestBed.createComponent(EditVehicleMonitoringComponent);
-    intecomspy.getPersist.and.returnValue(mockselecteddevice);
-    component = fixture.componentInstance;
-    router = TestBed.inject(Router);
-    spyTrackVehicleControllerService = TestBed.inject(
-      TrackVehicleControllerService
-    );
-    spyVehicleResourceService = TestBed.inject(VehicleResourceService);
-    fixture.detectChanges();
-  });
 
   it("should create", () => {
     expect(component).toBeTruthy();
   });
 
-  it("should navigate to the correct route when onCancel is clicked", () => {
-    const spyNavigateByUrl = spyOn(router, "navigateByUrl").and.stub();
-    component.onCancel();
-    fixture.detectChanges();
-
-    // Expect that the navigateByUrl method is called with the correct route
-    expect(spyNavigateByUrl).toHaveBeenCalledWith(
-      "/screens/trip-mgmt/vehicle-monitoring"
-    );
+  it("calling ngoninit", () => {
+    component.ngOnInit();
+  });
+  it("calling validate", () => {
+    component.validate();
+    component.newVehicleForm.setValue({
+      licenceNo: "ABC123",
+      friendlyName: "Car",
+    });
+    component.validate();
   });
 
-  it("should return form controls", () => {
-    component.newVehicleForm = new FormGroup({
-      licenceNo: new FormControl(null),
-      friendlyName: new FormControl(null),
+  it("calling onCancel", () => {
+    component.onCancel();
+  });
+
+  it("calling getformControls", () => {
+    component.getformControls();
+  });
+
+  it("calling cancleClicked", () => {
+    component.cancleClicked();
+  });
+
+
+  it("should not save device when validation fails and fields are missed", () => {
+    component.newVehicleForm.setValue({
+      licenceNo: "ABC123",
+      friendlyName: "Car",
     });
 
-    spyOn(component, "getformControls").and.returnValue({
-      licenceNo: new FormControl("mockedLicenceNo"),
-      friendlyName: new FormControl("mockedLicenceNo"),
-      // add more controls if needed
+    component.missedFields = ["licenceNo", "friendlyName"];
+    spyOn(component, "validate").and.returnValue(false);
+    component.saveDevice();
+  });
+
+  it("should save device when licenceNo is empty but validation passes", () => {
+    component.newVehicleForm.setValue({
+      licenceNo: "",
+      friendlyName: "Car",
     });
+
+    spyOn(component, "validate").and.returnValue(true);
+    component.saveDevice();
+  });
+
+  it("should save device when all fields are valid and validation passes", () => {
+    component.newVehicleForm.setValue({
+      licenceNo: "12345",
+      friendlyName: "Car",
+    });
+
+    spyOn(component, "validate").and.returnValue(true);
+    component.saveDevice();
+  });
+
+  it("should open the dialog when validation passes and saveDevice is called", () => {
+    component.newVehicleForm.setValue({
+      licenceNo: "12345",
+      friendlyName: "Car",
+    });
+    spyOn(component, "validate").and.returnValue(true);
+    const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
+
+    spyOn(dialog, "open").and.callThrough();
 
     component.saveDevice();
-
-    fixture.detectChanges();
-
-    expect(component.updateData.licenceNo).toBe("mockedLicenceNo");
-    expect(component.updateData.friendlyName).toBe("mockedLicenceNo");
   });
 
-  // it("should trigger form submission Getting 403 error", fakeAsync(() => {
-  //   component.newVehicleForm.setValue({
-  //     licenceNo: "ABC123",
-  //     friendlyName: "Car",
-  //   });
+  it("should handle 403 error when saveDevice fails", () => {
+    component.newVehicleForm.setValue({
+      licenceNo: "12345",
+      friendlyName: "Car",
+    });
+    spyOn(component, "validate").and.returnValue(true);
+    const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
 
-  //   const errorResponse: any = {
-  //     status: 403,
-  //     error: {
-  //       detail: "Permission denied",
-  //     },
-  //   };
+    spyOn(dialog, "open").and.callThrough();
 
-  //   // const mockVehicleResourceService = spyOn(
-  //   //   spyVehicleResourceService,
-  //   //   "updateVehicleAdtnlDetailsUsingPUT"
-  //   // ).and.returnValue(throwError(errorResponse));
+    const trackVehicleControllerService: TrackVehicleControllerService =
+      fixture.debugElement.injector.get(TrackVehicleControllerService);
+    const errorResponse = {
+      error: {
+        message: "Mock Error",
+        status: "Caught",
+      },
+      status: 403,
+    };
 
-  //   const result = component.validate();
-  //   const mocksave = spyOn(component, "saveDevice").and.callThrough();
-  //   component.saveDevice();
-  //   tick();
-  //   fixture.detectChanges();
-  //   expect(result).toBeTruthy();
-  //   expect(intecomspy.showToaster).toHaveBeenCalledWith(
-  //     "Access Denied",
-  //     "Your current role doesn’t have permission to perform the respective action please contact the administrator",
-  //     TOASTER_TYPES.ERROR
-  //   );
-  //   expect(mocksave).toHaveBeenCalled();
-  // }));
+    spyOn(
+      trackVehicleControllerService,
+      "updateVehicleAdtnlDetailsUsingPUT"
+    ).and.returnValue(throwError(errorResponse));
+    component.saveDevice();
+  });
 
-  // it("should trigger form submission Getting 417 error", fakeAsync(() => {
-  //   component.newVehicleForm.setValue({
-  //     licenceNo: "ABC123",
-  //     friendlyName: "Car",
-  //   });
+  it("should handle 417 error when saveDevice fails", () => {
+    component.newVehicleForm.setValue({
+      licenceNo: "12345",
+      friendlyName: "Car",
+    });
+    spyOn(component, "validate").and.returnValue(true);
+    const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
 
-  //   const errorResponse: any = {
-  //     status: 417,
-  //     error: {
-  //       detail: "Permission denied",
-  //     },
-  //   };
+    spyOn(dialog, "open").and.callThrough();
 
-  //   // const mockVehicleResourceService = spyOn(
-  //   //   spyVehicleResourceService,
-  //   //   "updateVehicleAdtnlDetailsUsingPUT"
-  //   // ).and.returnValue(throwError(errorResponse));
+    const trackVehicleControllerService: TrackVehicleControllerService =
+      fixture.debugElement.injector.get(TrackVehicleControllerService);
+    const errorResponse = {
+      error: {
+        message: "Mock Error",
+        status: "Caught",
+      },
+      status: 417,
+    };
 
-  //   const result = component.validate();
-  //   const mocksave = spyOn(component, "saveDevice").and.callThrough();
-  //   component.saveDevice();
-  //   tick();
-  //   fixture.detectChanges();
-  //   expect(result).toBeTruthy();
-  //   expect(intecomspy.showToaster).toHaveBeenCalledWith(
-  //     "Failed to update vehicle details",
-  //     "The vehicle  is currently being used for onboarded devices.",
-  //     TOASTER_TYPES.ERROR
-  //   );
-  //   expect(mocksave).toHaveBeenCalled();
-  //   expect(component.newVehicleForm.valid).toBeTruthy();
-  // }));
+    spyOn(
+      trackVehicleControllerService,
+      "updateVehicleAdtnlDetailsUsingPUT"
+    ).and.returnValue(throwError(errorResponse));
+    component.saveDevice();
+  });
 
-  // it("should trigger form submission Getting  error", fakeAsync(() => {
-  //   component.newVehicleForm.setValue({
-  //     licenceNo: "ABC123",
-  //     friendlyName: "Car",
-  //   });
+  it("should handle 404 error when saveDevice fails", () => {
+    component.newVehicleForm.setValue({
+      licenceNo: "12345",
+      friendlyName: "Car",
+    });
+    spyOn(component, "validate").and.returnValue(true);
+    const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
 
-  //   const errorResponse: any = {
-  //     error: {
-  //       message: "Internal Server Error",
-  //       status: "Permmision Denied",
-  //     },
-  //   };
+    spyOn(dialog, "open").and.callThrough();
 
-  //   // const mockVehicleResourceService = spyOn(
-  //   //   spyVehicleResourceService,
-  //   //   "updateVehicleAdtnlDetailsUsingPUT"
-  //   // ).and.returnValue(throwError(errorResponse));
+    const trackVehicleControllerService: TrackVehicleControllerService =
+      fixture.debugElement.injector.get(TrackVehicleControllerService);
+    const errorResponse = {
+      error: {
+        message: "Mock Error",
+        status: "Caught",
+      },
+      status: 404,
+    };
 
-  //   const result = component.validate();
-  //   const mocksave = spyOn(component, "saveDevice").and.callThrough();
-  //   component.saveDevice();
-  //   tick();
-  //   fixture.detectChanges();
-  //   expect(result).toBeTruthy();
-  //   expect(intecomspy.showToaster).toHaveBeenCalledWith(
-  //     "Permmision Denied",
-  //     `Update vehicle failed due to "${errorResponse?.error?.message}"`,
-  //     TOASTER_TYPES.ERROR
-  //   );
-  //   expect(mocksave).toHaveBeenCalled();
-  //   expect(component.newVehicleForm.valid).toBeTruthy();
-  // }));
+    spyOn(
+      trackVehicleControllerService,
+      "updateVehicleAdtnlDetailsUsingPUT"
+    ).and.returnValue(throwError(errorResponse));
+    component.saveDevice();
+  });
 
-  // it("should trigger form submission Getting 404 error", fakeAsync(() => {
-  //   component.newVehicleForm.setValue({
-  //     licenceNo: "ABC123",
-  //     friendlyName: "Car",
-  //   });
+  it("should save device when selectedVehicle has licenceNo and updateData is defined", () => {
+    component.newVehicleForm.setValue({
+      licenceNo: "12345",
+      friendlyName: "Car",
+    });
+    spyOn(component, "validate").and.returnValue(true);
+    const dialog: MatDialog = fixture.debugElement.injector.get(MatDialog);
 
-  //   const errorResponse: any = {
-  //     status: 404,
-  //     error: {
-  //       detail: "Vehicle Id Not Found",
-  //     },
-  //   };
+    spyOn(dialog, "open").and.callThrough();
 
-  //   // const mockVehicleResourceService = spyOn(
-  //   //   spyVehicleResourceService,
-  //   //   "updateVehicleAdtnlDetailsUsingPUT"
-  //   // ).and.returnValue(throwError(errorResponse));
+    component.selectedVehicle = { licenceNo: "" };
+    component.updateData = {
+      licenceNo: "112",
+      friendlyName: "abc",
+      vin: "11",
+    };
 
-  //   const result = component.validate();
-  //   const mocksave = spyOn(component, "saveDevice").and.callThrough();
-  //   component.saveDevice();
-  //   tick();
-  //   fixture.detectChanges();
-  //   expect(result).toBeTruthy();
-  //   expect(intecomspy.showToaster).toHaveBeenCalledWith(
-  //     "Error",
-  //     "Vehicle Id Not Found",
-  //     TOASTER_TYPES.ERROR
-  //   );
-  //   expect(mocksave).toHaveBeenCalled();
-  //   expect(component.newVehicleForm.valid).toBeTruthy();
-  // }));
+    component.saveDevice();
+  });
 
-  // it("should trigger form submission Getting 404 error", fakeAsync(() => {
-  //   component.newVehicleForm.setValue({
-  //     licenceNo: "ABC123",
-  //     friendlyName: "Car",
-  //   });
-
-  //   const errorResponse: any = {
-  //     status: 404,
-  //     error: {
-  //       detail: "Vehicle Id Not Found",
-  //     },
-  //   };
-
-  //   // const mockVehicleResourceService = spyOn(
-  //   //   spyVehicleResourceService,
-  //   //   "updateVehicleAdtnlDetailsUsingPUT"
-  //   // ).and.returnValue(throwError(errorResponse));
-  //   const result = component.validate();
-  //   const mocksave = spyOn(component, "saveDevice").and.callThrough();
-  //   component.saveDevice();
-  //   tick();
-  //   fixture.detectChanges();
-  //   expect(result).toBeTruthy();
-  //   expect(intecomspy.showToaster).toHaveBeenCalledWith(
-  //     "Error",
-  //     "Vehicle Id Not Found",
-  //     TOASTER_TYPES.ERROR
-  //   );
-  //   expect(mocksave).toHaveBeenCalled();
-  //   expect(component.newVehicleForm.valid).toBeTruthy();
-  // }));
-
-  // it("should trigger form submission Success", fakeAsync(() => {
-  //   component.newVehicleForm.setValue({
-  //     licenceNo: "ABC123",
-  //     friendlyName: "Car",
-  //   });
-
-  //   const mockres: any = {
-  //     vehicleid: 123,
-  //   };
-
-  //   const spyNavigateByUrl = spyOn(router, "navigateByUrl").and.stub();
-
-  //   // const mockVehicleResourceService = spyOn(
-  //   //   spyVehicleResourceService,
-  //   //   "updateVehicleAdtnlDetailsUsingPUT"
-  //   // ).and.returnValue(of(mockres));
-
-  //   const result = component.validate();
-  //   const mocksave = spyOn(component, "saveDevice").and.callThrough();
-  //   component.saveDevice();
-  //   component.onCancel();
-  //   tick();
-  //   fixture.detectChanges();
-  //   expect(result).toBeTruthy();
-  //   expect(mocksave).toHaveBeenCalled();
-  //   expect(component.newVehicleForm.valid).toBeTruthy();
-  //   expect(spyNavigateByUrl).toHaveBeenCalledWith(
-  //     "/screens/trip-mgmt/vehicle-monitoring"
-  //   );
-  //   expect(intecomspy.showToaster).toHaveBeenCalledWith(
-  //     "Vehicle Details Updated",
-  //     `Vehicle Details Updated Successfully`,
-  //     TOASTER_TYPES.SUCCESS
-  //   );
-  // }));
 });

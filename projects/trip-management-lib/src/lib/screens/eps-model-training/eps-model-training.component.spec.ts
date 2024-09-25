@@ -1,14 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { EpsModelTrainingComponent } from './eps-model-training.component';
 import { EpsDataService } from '../../service/eps-data.service';
 import { HttpClientModule } from '@angular/common/http';
-import { MatDialogModule } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { RouterTestingModule } from '@angular/router/testing';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { of, Subject } from 'rxjs';
-import { PaginationComponent } from 'common-lib';
+import { of, Subject, throwError } from 'rxjs';
+import { PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { DataTransferService } from '../../service/data-transfer.service';
+import { IntercomService } from 'projects/common-lib/src/public-api';
 
 class MockDataTransferService {
   private submitClickSubject = new Subject<boolean>();
@@ -32,11 +33,23 @@ describe('EpsModelTrainingComponent', () => {
   let epsDataService: EpsDataService;
   let processPagesSpy: jasmine.Spy;
   let mockDataTransferService: MockDataTransferService;
+  let intercomService: jasmine.SpyObj<IntercomService>;
+  let translateService: jasmine.SpyObj<TranslateService>;
+  let dialog: jasmine.SpyObj<MatDialog>;
+  let snackBar: jasmine.SpyObj<MatSnackBar>;
   
   beforeEach(async () => {
+    const epsDataServiceSpy = jasmine.createSpyObj('EpsDataService', ['submitModelTrainingData']);
+    const intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['showToaster']);
+    // const translateServiceSpy = jasmine.createSpyObj('TranslateService', ['instant'],);
+    const dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
+    const snackBarSpy = jasmine.createSpyObj('MatSnackBar', ['open']);
     await TestBed.configureTestingModule({
       declarations: [ EpsModelTrainingComponent ],
-      providers: [EpsDataService, TranslateService,{provide: DataTransferService, useClass: MockDataTransferService }],
+      providers: [EpsDataService, TranslateService,{provide: DataTransferService, useClass: MockDataTransferService }, { provide: IntercomService, useValue: intercomServiceSpy },
+        // { provide: TranslateService, useValue: translateServiceSpy },
+        { provide: MatDialog, useValue: dialogSpy },
+        { provide: MatSnackBar, useValue: snackBarSpy },],
       imports: [HttpClientModule, MatDialogModule, RouterTestingModule, MatSnackBarModule, TranslateModule.forRoot()]
     })
     .compileComponents();
@@ -47,6 +60,12 @@ describe('EpsModelTrainingComponent', () => {
     component = fixture.componentInstance;
     epsDataService = TestBed.inject(EpsDataService);
     mockDataTransferService = TestBed.inject(DataTransferService) as unknown as MockDataTransferService;
+    epsDataService = TestBed.inject(EpsDataService) as jasmine.SpyObj<EpsDataService>;
+    intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
+    translateService = TestBed.inject(TranslateService) as jasmine.SpyObj<TranslateService>;
+    dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
+    snackBar = TestBed.inject(MatSnackBar) as jasmine.SpyObj<MatSnackBar>;
+
     // component.rows = [
     //   { dateCreated: '2023-09-12T12:00:00Z', status: 'Pending' },
     //   { dateCreated: '2023-09-11T12:00:00Z', status: 'Completed' }
@@ -59,6 +78,7 @@ describe('EpsModelTrainingComponent', () => {
     spyOn(localStorage, 'setItem');
     spyOn(component.datasetChange, 'emit');
     //spyOn(component, 'fetchAnalysisIds').and.callThrough();
+    
     fixture.detectChanges();  
   });
 
@@ -279,6 +299,101 @@ describe('EpsModelTrainingComponent', () => {
     const simpleChanges = {}
     component.ngOnChanges(simpleChanges);
     expect(component.fetchAnalysisIds).toHaveBeenCalled();
+  });
+  describe('submit', () => {
+    beforeEach(() => {
+      // translateService.instant.and.callFake((key: string) => key);
+      component.datasetId = 'testDatasetId';
+      component.trainingData = ['train1', 'train2'];
+      component.testData = ['test1', 'test2'];
+    });
+
+    it('should show error if dataset is not selected', () => {
+      component.datasetId = null;
+      component.submit();
+      expect(snackBar.open).toHaveBeenCalledWith('COMMON.PLEASE_SELECT_DATASET', '', jasmine.any(Object));
+    });
+
+    it('should show error if training data is empty', () => {
+      component.trainingData = [];
+      component.submit();
+      expect(snackBar.open).toHaveBeenCalledWith('COMMON.TRAINING_DATASET_VALIDATION', '', jasmine.any(Object));
+    });
+
+    it('should show error if test data is empty', () => {
+      component.testData = [];
+      component.submit();
+      expect(snackBar.open).toHaveBeenCalledWith('COMMON.TESTING_DATASET_VALIDATION', '', jasmine.any(Object));
+    });
+
+    it('should open confirmation dialog and submit data on success', fakeAsync(() => {
+      const dialogRefSpyObj = jasmine.createSpyObj({ afterClosed: of({ data: 'success' }), close: null });
+      dialog.open.and.returnValue(dialogRefSpyObj);
+      
+      spyOn(epsDataService, 'submitModelTrainingData').and.returnValue(of({}));
+
+      component.submit();
+      tick();
+
+      expect(dialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.any(Object));
+      expect(epsDataService.submitModelTrainingData).toHaveBeenCalledWith('testDatasetId', ['train1', 'train2'], ['test1', 'test2']);
+      // expect(intercomService.showToaster).toHaveBeenCalledWith(
+      //   'DATA_SCIENCE.ELECTRIC_POWER_STEERING.PLEASE_WAIT',
+      //   'DATA_SCIENCE.ELECTRIC_POWER_STEERING.UPLOADING_NEW_DATA',
+      //   TOASTER_TYPES.LOADING,
+      //   20
+      // );
+      // expect(intercomService.showToaster).toHaveBeenCalledWith(
+      //   'DATA_SCIENCE.LI_ION_BATTERY.SUCCESS',
+      //   'DATA_SCIENCE.LI_ION_BATTERY.MODEL_SUBMIT_SUCCESS',
+      //   TOASTER_TYPES.SUCCESS
+      // );
+    }));
+
+    it('should handle ALREADY_IN_PROGRESS error', fakeAsync(() => {
+      const dialogRefSpyObj = jasmine.createSpyObj({ afterClosed: of({ data: 'success' }), close: null });
+      dialog.open.and.returnValue(dialogRefSpyObj);
+      
+      spyOn(epsDataService, 'submitModelTrainingData').and.returnValue(throwError({ status: 400, error: { title: 'ALREADY_IN_PROGRESS' } }));
+
+      component.submit();
+      tick();
+
+      // expect(intercomService.showToaster).toHaveBeenCalledWith(
+      //   'DATA_SCIENCE.LI_ION_BATTERY.IN_PROGRESS',
+      //   'DATA_SCIENCE.LI_ION_BATTERY.IN_PROGRESS_DESC',
+      //   TOASTER_TYPES.ERROR
+      // );
+    }));
+
+    it('should handle other errors', fakeAsync(() => {
+      const dialogRefSpyObj = jasmine.createSpyObj({ afterClosed: of({ data: 'success' }), close: null });
+      dialog.open.and.returnValue(dialogRefSpyObj);
+      
+      const errorMessage = 'Test error message';
+      spyOn(epsDataService, 'submitModelTrainingData').and.returnValue(throwError({ error: { message: errorMessage } }));
+
+      component.submit();
+      tick();
+
+      // expect(intercomService.showToaster).toHaveBeenCalledWith(
+      //   'DATA_SCIENCE.LI_ION_BATTERY.ERROR',
+      //   errorMessage,
+      //   TOASTER_TYPES.ERROR
+      // );
+    }));
+
+    it('should not submit if dialog is dismissed', fakeAsync(() => {
+      const dialogRefSpyObj = jasmine.createSpyObj({ afterClosed: of(undefined), close: null });
+      dialog.open.and.returnValue(dialogRefSpyObj);
+
+      spyOn(epsDataService, 'submitModelTrainingData');
+
+      component.submit();
+      tick();
+
+      expect(epsDataService.submitModelTrainingData).not.toHaveBeenCalled();
+    }));
   });
 
 });
