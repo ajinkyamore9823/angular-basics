@@ -103,7 +103,7 @@ BUILD-AWS-DEV:
     - dp_shell_01
 
 
-Test job using karma framework
+# Test job using karma framework
 test:karma:
   stage: test
   before_script:
