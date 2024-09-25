@@ -1,7 +1,7 @@
 stages:
   - install
   - build-libs
-  # - build-az-aws
+  - build-az-aws
   # - build-az-dev
   # - build-aws-dev
   # - test
@@ -67,42 +67,42 @@ BUILD-LIBS:
     - dp_shell_01
 
 
-# BUILD-AZ-DEV:
-#   # stage: build-az-dev
-#   stage: build-az-aws
-#   dependencies:
-#     - BUILD-LIBS
-#   before_script:
-#     - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-#     - nvm use 14.15.0
-#   script:
-#     - export NODE_OPTIONS="--max-old-space-size=8192"
-#     - npm run build:az-dev
-#   artifacts:
-#     paths:
-#       - dist/CubicDMSPortal/azure-dev
-#     expire_in: 1 day
-#   tags:
-#     - dp_shell_01
+BUILD-AZ-DEV:
+  # stage: build-az-dev
+  stage: build-az-aws
+  dependencies:
+    - BUILD-LIBS
+  before_script:
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    - nvm use 14.15.0
+  script:
+    - export NODE_OPTIONS="--max-old-space-size=8192"
+    - npm run build:az-dev
+  artifacts:
+    paths:
+      - dist/CubicDMSPortal/azure-dev
+    expire_in: 1 day
+  tags:
+    - dp_shell_01
 
 
-# BUILD-AWS-DEV:
-#   # stage: build-aws-dev
-#   stage: build-az-aws
-#   dependencies:
-#     - BUILD-LIBS
-#   before_script:
-#     - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-#     - nvm use 14.15.0
-#   script:
-#     - export NODE_OPTIONS="--max-old-space-size=8192"
-#     - npm run build:aws-dev
-#   artifacts:
-#     paths:
-#       - dist/CubicDMSPortal/aws-dev
-#     expire_in: 1 day
-#   tags:
-#     - dp_shell_01
+BUILD-AWS-DEV:
+  # stage: build-aws-dev
+  stage: build-az-aws
+  dependencies:
+    - BUILD-LIBS
+  before_script:
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    - nvm use 14.15.0
+  script:
+    - export NODE_OPTIONS="--max-old-space-size=8192"
+    - npm run build:aws-dev
+  artifacts:
+    paths:
+      - dist/CubicDMSPortal/aws-dev
+    expire_in: 1 day
+  tags:
+    - dp_shell_01
 
 
 # Test job using karma framework
