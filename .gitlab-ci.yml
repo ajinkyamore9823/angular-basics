@@ -42,9 +42,6 @@ NPM-INSTALL:
   only:
     changes:
       - package-lock.json
-    refs:
-      - feat/pipeline-optimization
-      - development
   tags:
     - shell_fmp_04
 
