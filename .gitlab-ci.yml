@@ -2,9 +2,7 @@ stages:
   - install
   - build-libs
   - build-az-aws
-  # - build-az-dev
-  # - build-aws-dev
-  # - test
+  - test
   # - deploy
   # - TEST
   # - KATAPULT
@@ -70,7 +68,6 @@ BUILD-LIBS:
 
 
 BUILD-AZ-DEV:
-  # stage: build-az-dev
   stage: build-az-aws
   dependencies:
     - BUILD-LIBS
@@ -89,7 +86,6 @@ BUILD-AZ-DEV:
 
 
 BUILD-AWS-DEV:
-  # stage: build-aws-dev
   stage: build-az-aws
   dependencies:
     - BUILD-LIBS
@@ -107,24 +103,24 @@ BUILD-AWS-DEV:
     - dp_shell_01
 
 
-# Test job using karma framework
-# test:karma:
-#   stage: test
-#   before_script:
-#     - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-#     - nvm use 14.15.0
-#   script:
-#     - npm run tests-libs > tests-libs.log
-#   coverage: '/Lines \W+: (\d+\.\d+)%.*/'
-#   artifacts:
-#     paths:
-#       - coverage/
-#       - tests-libs.log
-#     when: always
-#     expire_in: 5 days
-#   when: manual
-#   tags:
-#     - dp_shell_01
+Test job using karma framework
+test:karma:
+  stage: test
+  before_script:
+    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+    - nvm use 14.15.0
+  script:
+    - npm run tests-libs > tests-libs.log
+  coverage: '/Lines \W+: (\d+\.\d+)%.*/'
+  artifacts:
+    paths:
+      - coverage/
+      - tests-libs.log
+    when: always
+    expire_in: 5 days
+  when: manual
+  tags:
+    - dp_shell_01
 
 
 # UT & COVERAGE INIT:
