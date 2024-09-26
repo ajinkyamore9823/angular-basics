@@ -25,6 +25,7 @@ cache: &global_npm_cache
   - nvm use 14.15.0
   - export NODE_OPTIONS="--max-old-space-size=8192"
 
+
 NPM-INSTALL:
   stage: install
   cache:
@@ -45,6 +46,7 @@ NPM-INSTALL:
       - package-lock.json
   tags:
     - dp_shell_01
+
 
 BUILD-LIBS:
   stage: build-libs
