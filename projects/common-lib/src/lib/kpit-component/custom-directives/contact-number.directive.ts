@@ -20,7 +20,7 @@ export class ContactNumberDirective {
   @HostListener('keypress', ['$event']) onInput(event) {
 
     const charCode = (event.which) ? event.which : event.keyCode;
-    if (charCode > 31 && (charCode < 48 || charCode > 57) && charCode !== 43 && charCode !== 32) {
+    if (charCode > 31 && (charCode < 48 || charCode > 57)) {
       return false;
     }
     return true;

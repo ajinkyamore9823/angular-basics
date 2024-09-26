@@ -41,11 +41,12 @@ export class UnitScreenComponent implements OnInit {
   distanceArr = [];
   volumeArr = [];
   temperatureArr = [];
-
+  savedUserMobileCode;
+  selectedCountry;
 
   constructor(
     private formBuilder: FormBuilder,
-    private router: Router,
+    public router: Router,
     private dialog: MatDialog,
     private intercomService: IntercomService,
     private unitPreferencesResourceService: UnitPreferencesResourceService,
@@ -80,8 +81,8 @@ export class UnitScreenComponent implements OnInit {
 
     this.userProfileForm = this.formBuilder.group({
       emailId: [{ value: '', disabled: true }, [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]],
-      phone: ['', [Validators.pattern(/^(\+\d{1,3}[\s]?)?\d{10}$/), Validators.required]],
-      address: ['', Validators.maxLength(100)]
+      phone: [''],
+      address: ['', Validators.maxLength(100)],
     });
   }
 
@@ -93,8 +94,13 @@ export class UnitScreenComponent implements OnInit {
       let userProfileObj = {
         emailId: this.userProfileRes.email,
         phone: this.userProfileRes.phoneNo,
-        address: this.userProfileRes.address
+        address: this.userProfileRes.address,
       };
+
+      this.savedUserMobileCode = {
+        dialCode: this.userProfileRes.dialCode || '+1',
+        countryCode: this.userProfileRes.countryCode || 'US'
+      }
 
       this.userProfileForm.setValue(userProfileObj);
       let userLanguagePref = this.languages.find(ele => ele.code === this.userProfileRes.preferredLang);
@@ -163,6 +169,9 @@ export class UnitScreenComponent implements OnInit {
       phone: this.userProfileRes?.phoneNo,
       address: this.userProfileRes?.address,
       language: this.userProfileRes?.preferredLang,
+      dialCode: this.userProfileRes?.dialCode || '+1',
+      countryCode: this.userProfileRes?.countryCode || 'US'
+
     }
 
     let currentFormValues = {
@@ -173,6 +182,9 @@ export class UnitScreenComponent implements OnInit {
       phone: this.userProfileForm.controls['phone']?.value,
       address: this.userProfileForm.controls['address']?.value,
       language: this.languageForm.controls['language']?.value?.code,
+      dialCode: this.selectedCountry?.dialCode,
+      countryCode: this.selectedCountry?.countryCode
+
     }
 
     if (JSON.stringify(originalDataObj) === JSON.stringify(currentFormValues)) {
@@ -291,6 +303,8 @@ export class UnitScreenComponent implements OnInit {
       email: this.userProfileForm.controls['emailId'].value,
       phoneNo: this.userProfileForm.controls['phone'].value,
       preferredLang: this.languageForm.controls['language'].value.code,
+      dialCode: this.userProfileForm.controls['phone'].value ? this.selectedCountry.dialCode : null,
+      countryCode: this.userProfileForm.controls['phone'].value ? this.selectedCountry.countryCode : null,
       unitConversion: {
         userId: userId,
         userPrefs: userPref,
@@ -351,7 +365,7 @@ export class UnitScreenComponent implements OnInit {
           confirmButtonText: 'COMMON.CONFIRM',
           type: TOASTER_TYPES.CONFIRMATION
         }
-      });
+      }); 8
 
       confirmationPopupForCancel.afterClosed().subscribe((d) => {
         if (d.data === "success") {
@@ -362,10 +376,10 @@ export class UnitScreenComponent implements OnInit {
     }
   }
 
-  managePageLeaveForAccount(){
-    if(this.isCancelConfirmClicked){
+  managePageLeaveForAccount() {
+    if (this.isCancelConfirmClicked) {
       return true;
-    }else{
+    } else {
       return this.checkValuesWithOriginals();
     }
   }
@@ -379,4 +393,11 @@ export class UnitScreenComponent implements OnInit {
   //     this.router.navigate(['/screens/dashboard'])
   //   }
   // }
+
+  changeCountryCode(event) {
+    this.selectedCountry = event;
+    this.userProfileForm.get('phone').setValidators([Validators.minLength(event.minMobileNumber), Validators.maxLength(event.maxMobileNumber)]);
+    this.userProfileForm.get('phone').updateValueAndValidity();
+  }
+
 }

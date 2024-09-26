@@ -29,7 +29,7 @@ describe('ContactNumberDirective', () => {
         fixture.detectChanges();
         expect(directive.onInput( { key: '1' })).toBeTruthy();
         expect(directive.onInput( { keyCode: 30 })).toBeTruthy();
-        expect(directive.onInput( { keyCode: 43 })).toBeTruthy();
+        expect(directive.onInput( { keyCode: 43 })).toBeFalsy();
     });
 
     it('should return false for special characters', () => {
