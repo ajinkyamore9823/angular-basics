@@ -2,14 +2,13 @@ import { ComponentFixture, fakeAsync, flush, TestBed, tick } from '@angular/core
 
 import { UnitScreenComponent } from './unit-screen.component';
 import { FormBuilder, FormControl, FormGroup, FormsModule, NG_VALUE_ACCESSOR, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { ErrorHandlingService, IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
-import { Location } from '@angular/common';
 import { of, throwError } from 'rxjs';
 import { RouterTestingModule } from '@angular/router/testing';
-import { UnitPreferencesResourceService } from 'api-lib';
+import { AccountResourceService, UnitPreferencesResourceService, UserResourceService } from 'api-lib';
 
 
 class MockMatDialog {
@@ -27,7 +26,7 @@ describe('UnitScreenComponent', () => {
   let routerEventsService: jasmine.SpyObj<RouterEventsService>;
   let routerSpy: jasmine.SpyObj<Router>;
   let mockDialog: MockMatDialog;
-  let location: Location;
+  let translateService: jasmine.SpyObj<TranslateService>;
 
   let distanceArr = [
     {
@@ -145,8 +144,12 @@ describe('UnitScreenComponent', () => {
 
   beforeEach(async () => {
     const router = jasmine.createSpyObj('Router', ['navigate']);
+    router.navigate.and.returnValue(Promise.resolve(true));
 
     const routerEventsServiceStub = () => ({ getPreviousUrl: string => ({}) });
+
+    const translateServiceStub = () => ({ use: string => ({}) });
+
 
     const intercomServiceStub = () => ({
       showToaster: (string, string1, eRROR) => ({}),
@@ -155,8 +158,16 @@ describe('UnitScreenComponent', () => {
 
     const unitPreferencesResourceServiceStub = () => ({
       getAllSystemUnitPreferencesUsingGET: (userId) => ({ subscribe: (callback) => callback(apiResponse) }),
-      saveUserUnitPreferencesUsingPOST:() => ({ subscribe: (callback) => callback({}) }),
+      saveUserUnitPreferencesUsingPOST: () => ({ subscribe: (callback) => callback({}) }),
       deleteUserPreferencesUsingDELETE: (userId) => ({ subscribe: (callback) => callback({}) }),
+    });
+
+    const userResourceServiceStub = () => ({
+      getUserDetailsByIdUsingGET: (userId) => ({ subscribe: (callback) => callback({}) }),
+    });
+
+    const accountResourceServiceStub = () => ({
+      updateAccountSettingsUsingPOST: () => ({ subscribe: (callback) => callback({}) }),
     });
 
     const errorHandlingServiceStub = () => ({});
@@ -169,17 +180,22 @@ describe('UnitScreenComponent', () => {
         { provide: MatDialog, useClass: MockMatDialog },
         { provide: Router, useValue: router },
         { provide: RouterEventsService, useFactory: routerEventsServiceStub },
+        { provide: TranslateService, useFactory: translateServiceStub },
         { provide: IntercomService, useFactory: intercomServiceStub },
         {
           provide: NG_VALUE_ACCESSOR,
           multi: true,
           useExisting: UnitScreenComponent,
         },
-        { provide: Location, useClass: Location },
         { provide: UnitPreferencesResourceService, useFactory: unitPreferencesResourceServiceStub },
+
+        { provide: UserResourceService, useFactory: userResourceServiceStub },
+        { provide: AccountResourceService, useFactory: accountResourceServiceStub },
+
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
 
         FormBuilder,
+        TranslateService
       ]
     }).compileComponents();
 
@@ -191,14 +207,25 @@ describe('UnitScreenComponent', () => {
     formBuilder = TestBed.inject(FormBuilder);
     intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
     routerEventsService = TestBed.inject(RouterEventsService) as jasmine.SpyObj<RouterEventsService>;
+    translateService = TestBed.inject(TranslateService) as jasmine.SpyObj<TranslateService>;
     routerSpy = TestBed.inject(Router) as jasmine.SpyObj<Router>;
-    location = TestBed.inject(Location);
 
     component.unitForm = formBuilder.group({
       distance: [''],
       volume: [''],
       temperature: ['']
     });
+
+    component.languageForm = formBuilder.group({
+      language: []
+    });
+
+    component.userProfileForm = formBuilder.group({
+      emailId: [''],
+      phone: [''],
+      address: ['', Validators.maxLength(100)],
+    });
+
 
     // fixture.detectChanges(); //this is giving error(https://github.com/help-me-mom/ng-mocks/issues/157)
 
@@ -212,7 +239,7 @@ describe('UnitScreenComponent', () => {
 
 
   it('should initialize unitsTabEnum', () => {
-    expect(component.unitsTabEnum).toBe('ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE');
+    expect(component.unitsTabEnum).toBe('ROLE_MANAGEMENT.UNIT_SCREEN.ACCOUNT_SETTINGS_TAB');
   });
 
   it('should initialize mainContentOptions', () => {
@@ -247,7 +274,9 @@ describe('UnitScreenComponent', () => {
 
   it('should call createForm on init', () => {
     spyOn(component, 'getUserAndDropdownData');
+    spyOn(component, 'getUserDetails');
     component.ngOnInit();
+    expect(component.getUserDetails).toHaveBeenCalledTimes(1);
     expect(component.getUserAndDropdownData).toHaveBeenCalledTimes(1);
   });
 
@@ -429,8 +458,22 @@ describe('UnitScreenComponent', () => {
       volume: 'litres',
       temperature: 'celsius'
     };
+    const userProfileRes = {
+      email: 'abc',
+      phoneNo: '111',
+      address: 'pune',
+      preferredLang: 'en',
+      dialCode: '+91',
+      countryCode: 'IN'
+    }
+    const selectedCountry = {
+      dialCode: '+91',
+      countryCode: 'IN'
+    }
 
     component.originalUserUnitPref = originalUserUnitPref;
+    component.userProfileRes = userProfileRes;
+    component.selectedCountry = selectedCountry;
 
     const unitForm = new FormGroup({
       distance: new FormControl('km'),
@@ -438,7 +481,26 @@ describe('UnitScreenComponent', () => {
       temperature: new FormControl('celsius')
     });
 
+    const languageObj = {
+      code: "en",
+      name: "English",
+      flagUrl: "assets/img/English.png"
+    }
+
+    const languageForm = new FormGroup({
+      language: new FormControl(languageObj),
+    });
+
+    const userProfileForm = new FormGroup({
+      emailId: new FormControl('abc'),
+      phone: new FormControl('111'),
+      address: new FormControl('pune')
+    });
+
     component.unitForm = unitForm;
+    component.languageForm = languageForm;
+    component.userProfileForm = userProfileForm;
+
     expect(component.checkValuesWithOriginals()).toBe(true);
 
     // modify one of the form control values
@@ -536,38 +598,24 @@ describe('UnitScreenComponent', () => {
       confirmButtonText: 'COMMON.CONFIRM',
       type: TOASTER_TYPES.CONFIRMATION
     }
-    spyOn(component, 'manageRedirection');
-    spyOn(component,'checkValuesWithOriginals').and.returnValue(false);
+    spyOn(component, 'checkValuesWithOriginals').and.returnValue(false);
     spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
 
     component.cancelClick();
 
     expect(mockDialog.open).toHaveBeenCalledTimes(1);
     expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ data: mockDialogData }));
-    expect(component.manageRedirection).toHaveBeenCalled()
   });
 
 
 
   it('should not open confirmation dialog on cancelClick and redirect direct if there are no changes', () => {
-    spyOn(component, 'manageRedirection');
-    spyOn(component,'checkValuesWithOriginals').and.returnValue(true);
+    spyOn(component, 'checkValuesWithOriginals').and.returnValue(true);
 
     component.cancelClick();
 
-    expect(component.manageRedirection).toHaveBeenCalled()
   });
 
-
-  it('should navigate to previous page on manageRedirection', () => {
-    spyOn(routerEventsService, 'getPreviousUrl').and.returnValue('/screens/role-mgmt/user-settings');
-
-    component.manageRedirection();
-
-    expect(routerEventsService.getPreviousUrl).toHaveBeenCalled();
-    expect(routerSpy.navigate).toHaveBeenCalled();
-
-  });
 
   it('should open confirmation dialog on restoreClick', () => {
     const mockDialogData = {
@@ -586,44 +634,15 @@ describe('UnitScreenComponent', () => {
 
     spyOn(mockDialog, 'open').and.returnValue(dialogRef);
     spyOn(component.unitForm, 'setValue');
-    spyOn(intercomService1, 'showToaster').and.callThrough();
 
     component.restoreClick();
 
-    expect(mockDialog.open).toHaveBeenCalledTimes(1);
+    expect(mockDialog.open).toHaveBeenCalledTimes(2);
     expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ data: mockDialogData }));
     expect(component.unitForm.setValue).toHaveBeenCalled();
-    expect(intercomService1.showToaster).toHaveBeenCalled();
 
   });
 
-  it('should open confirmation dialog on restoreClick', () => {
-    const mockDialogData = {
-      title: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE',
-      description: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_DESCRIPTION',
-      confirmationMsg: 'ROLE_MANAGEMENT.UNIT_SCREEN.CONFIRMATION_CONTINUE_MSG',
-      confirmButtonText: 'COMMON.CONFIRM',
-      type: TOASTER_TYPES.CONFIRMATION
-    }
-    const dialogRef = { afterClosed: () => of({ data: 'success' }) };
-    component.apiResponse.userPrefs = [{
-      "ms_type": "I",
-      "unitType": "DISTANCE",
-      "unit": "mi",
-      "displayUnit": "Miles",
-      "isSystemDefault": true
-    }];
-
-    spyOn(mockDialog, 'open').and.returnValue(dialogRef);
-    spyOn(component,'deleteUserPrefsForRestore');
-
-    component.restoreClick();
-
-    expect(mockDialog.open).toHaveBeenCalledTimes(1);
-    expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ data: mockDialogData }));
-    expect(component.deleteUserPrefsForRestore).toHaveBeenCalled();
-
-  });
 
 
   it('should call getAllSystemUnitPreferencesUsingGET with user id', () => {
@@ -687,26 +706,125 @@ describe('UnitScreenComponent', () => {
       volume: new FormControl('litres'),
       temperature: new FormControl('celsius')
     });
+    const languageObj = {
+      code: "en",
+      name: "English",
+      flagUrl: "assets/img/English.png"
+    }
+    const languageForm = new FormGroup({
+      language: new FormControl(languageObj),
+    });
+    const userProfileForm = new FormGroup({
+      emailId: new FormControl('abc'),
+      phone: new FormControl('111'),
+      address: new FormControl('pune')
+    });
+    const selectedCountry = {
+      dialCode: '+91',
+      countryCode: 'IN'
+    }
+    const userProfileRes = {
+      preferredLang: 'en'
+    }
+
+    component.userProfileRes = userProfileRes;
+    component.selectedCountry = selectedCountry;
     component.unitForm = unitForm;
+    component.languageForm = languageForm;
+    component.userProfileForm = userProfileForm;
     component.apiResponse = apiResponse;
-    
+
     const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
-    spyOn(intercomService1, 'showToaster').and.callThrough();
     spyOn(intercomService1, 'getPersist').and.returnValue(72);
 
-    
-    const unitPreferencesResourceServiceStub: UnitPreferencesResourceService = fixture.debugElement.injector.get(
-      UnitPreferencesResourceService
+
+    const accountResourceServiceStub: AccountResourceService = fixture.debugElement.injector.get(
+      AccountResourceService
     );
-    spyOn(unitPreferencesResourceServiceStub, 'saveUserUnitPreferencesUsingPOST').and.callThrough();
+    spyOn(accountResourceServiceStub, 'updateAccountSettingsUsingPOST').and.callThrough();
+
+    const mockDialogData = {
+      title: 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_SAVE_SUCCESS_TITLE',
+      description: 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_SAVE_SUCCESS_DESCRIPTION',
+      type: TOASTER_TYPES.SUCCESS
+    };
+    spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
+    spyOn(component, 'getUserDetails');
+    spyOn(component, 'getUserAndDropdownData');
+
 
     component.updateUserSettings();
 
     expect(intercomService1.getPersist).toHaveBeenCalled();
-    expect(unitPreferencesResourceServiceStub.saveUserUnitPreferencesUsingPOST).toHaveBeenCalled();
-    expect(component.originalUserUnitPref).toEqual(component.unitForm.value);
-    expect(intercomService1.showToaster).toHaveBeenCalledWith('ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+    expect(accountResourceServiceStub.updateAccountSettingsUsingPOST).toHaveBeenCalled();
+    expect(component.getUserDetails).toHaveBeenCalled();
+    expect(component.getUserAndDropdownData).toHaveBeenCalled();
+    expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ data: mockDialogData }));
   });
+
+
+  it('should call updateUserSettings and should update data - case 2 (language change)', () => {
+    const unitForm = new FormGroup({
+      distance: new FormControl('km'),
+      volume: new FormControl('litres'),
+      temperature: new FormControl('celsius')
+    });
+    const languageObj = {
+      code: "en",
+      name: "English",
+      flagUrl: "assets/img/English.png"
+    }
+    const languageForm = new FormGroup({
+      language: new FormControl(languageObj),
+    });
+    const userProfileForm = new FormGroup({
+      emailId: new FormControl('abc'),
+      phone: new FormControl('111'),
+      address: new FormControl('pune')
+    });
+    const selectedCountry = {
+      dialCode: '+91',
+      countryCode: 'IN'
+    }
+    const userProfileRes = {
+      preferredLang: 'fr'
+    }
+
+    component.userProfileRes = userProfileRes;
+    component.selectedCountry = selectedCountry;
+    component.unitForm = unitForm;
+    component.languageForm = languageForm;
+    component.userProfileForm = userProfileForm;
+    component.apiResponse = apiResponse;
+
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomService1, 'getPersist').and.returnValue(72);
+
+    const accountResourceServiceStub: AccountResourceService = fixture.debugElement.injector.get(
+      AccountResourceService
+    );
+    spyOn(accountResourceServiceStub, 'updateAccountSettingsUsingPOST').and.callThrough();
+    const mockDialogData = {
+      title: 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_SAVE_SUCCESS_TITLE',
+      description: 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_SAVE_SUCCESS_DESCRIPTION',
+      type: TOASTER_TYPES.SUCCESS
+    };
+    spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
+    spyOn(component, 'getUserDetails');
+    spyOn(component, 'getUserAndDropdownData');
+    spyOn(translateService, 'use');
+
+
+    component.updateUserSettings();
+
+    expect(intercomService1.getPersist).toHaveBeenCalled();
+    expect(accountResourceServiceStub.updateAccountSettingsUsingPOST).toHaveBeenCalled();
+    expect(component.getUserDetails).toHaveBeenCalled();
+    expect(component.getUserAndDropdownData).toHaveBeenCalled();
+    expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ data: mockDialogData }));
+  });
+
+
 
   it('should call updateUserSettings and on error show popup', () => {
     const unitForm = new FormGroup({
@@ -714,16 +832,41 @@ describe('UnitScreenComponent', () => {
       volume: new FormControl('litres'),
       temperature: new FormControl('celsius')
     });
+    const languageObj = {
+      code: "en",
+      name: "English",
+      flagUrl: "assets/img/English.png"
+    }
+    const languageForm = new FormGroup({
+      language: new FormControl(languageObj),
+    });
+    const userProfileForm = new FormGroup({
+      emailId: new FormControl('abc'),
+      phone: new FormControl('111'),
+      address: new FormControl('pune')
+    });
+    const selectedCountry = {
+      dialCode: '+91',
+      countryCode: 'IN'
+    }
+    const userProfileRes = {
+      preferredLang: 'fr'
+    }
+
+    component.userProfileRes = userProfileRes;
+    component.selectedCountry = selectedCountry;
     component.unitForm = unitForm;
+    component.languageForm = languageForm;
+    component.userProfileForm = userProfileForm;
     component.apiResponse = apiResponse;
-    
+
     const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
     spyOn(intercomService1, 'showToaster').and.callThrough();
     spyOn(intercomService1, 'getPersist').and.returnValue(72);
 
-    
-    const unitPreferencesResourceServiceStub: UnitPreferencesResourceService = fixture.debugElement.injector.get(
-      UnitPreferencesResourceService
+
+    const accountResourceServiceStub: AccountResourceService = fixture.debugElement.injector.get(
+      AccountResourceService
     );
     const errorObject = {
       error: {
@@ -732,35 +875,24 @@ describe('UnitScreenComponent', () => {
       },
       status: 500
     };
-    spyOn(unitPreferencesResourceServiceStub, 'saveUserUnitPreferencesUsingPOST').and.returnValue(throwError(() => errorObject));
+    spyOn(accountResourceServiceStub, 'updateAccountSettingsUsingPOST').and.returnValue(throwError(() => errorObject));
 
     component.updateUserSettings();
 
     expect(intercomService1.getPersist).toHaveBeenCalled();
-    expect(unitPreferencesResourceServiceStub.saveUserUnitPreferencesUsingPOST).toHaveBeenCalled();
+    expect(accountResourceServiceStub.updateAccountSettingsUsingPOST).toHaveBeenCalled();
     expect(intercomService1.showToaster).toHaveBeenCalledWith('COMMON.ERROR_TITLE', errorObject.error.title, TOASTER_TYPES.ERROR);
   });
 
 
-  it('should navigate to previous page on manageRedirection', () => {
-    spyOn(routerEventsService, 'getPreviousUrl').and.returnValue('/screens/role-mgmt/edit-role');
-    spyOn(location, 'back');
-
-    component.manageRedirection();
-
-    expect(routerEventsService.getPreviousUrl).toHaveBeenCalled();
-    expect(location.back).toHaveBeenCalled();
-
-  });
-
 
   it('should call deleteUserPrefsForRestore and should delete data', () => {
-    
+
     const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
     spyOn(intercomService1, 'getPersist').and.returnValue(72);
-    spyOn(component,'getUserAndDropdownData');
+    spyOn(component, 'getUserAndDropdownData');
 
-    
+
     const unitPreferencesResourceServiceStub: UnitPreferencesResourceService = fixture.debugElement.injector.get(
       UnitPreferencesResourceService
     );
@@ -779,7 +911,7 @@ describe('UnitScreenComponent', () => {
     spyOn(intercomService1, 'showToaster').and.callThrough();
     spyOn(intercomService1, 'getPersist').and.returnValue(72);
 
-    
+
     const unitPreferencesResourceServiceStub: UnitPreferencesResourceService = fixture.debugElement.injector.get(
       UnitPreferencesResourceService
     );
@@ -797,6 +929,29 @@ describe('UnitScreenComponent', () => {
     expect(intercomService1.getPersist).toHaveBeenCalled();
     expect(unitPreferencesResourceServiceStub.deleteUserPreferencesUsingDELETE).toHaveBeenCalled();
     expect(intercomService1.showToaster).toHaveBeenCalledWith('COMMON.ERROR_TITLE', errorObject.error.title, TOASTER_TYPES.ERROR);
+  });
+
+
+  it('managePageLeaveForAccount function call and handle page leave', () => {
+    component.isCancelConfirmClicked = true;
+    expect(component.managePageLeaveForAccount()).toBe(true);
+    component.isCancelConfirmClicked = false;
+    spyOn(component, 'checkValuesWithOriginals').and.returnValue(true);
+    expect(component.managePageLeaveForAccount()).toBe(true);
+  });
+
+
+  it('changeCountryCode function call and should handle change in Country Code', () => {
+    
+    
+    const mockCountryEvent = {
+      name: "United Kingdom",
+      dialCode: "+44",
+      countryCode: "GB",
+      minMobileNumber: 10,
+      maxMobileNumber: 11
+    }
+    component.changeCountryCode({ mockCountryEvent })
   });
 
 
