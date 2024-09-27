@@ -122,6 +122,7 @@ DEPLOY-AZ-DEV:
   stage: deploy
   environment:
     name: $CI_COMMIT_REF_SLUG
+    url: https://kamp-ui-demo.azurefd.net
   cache: []
   dependencies:
     - BUILD-AZ-DEV
@@ -140,6 +141,7 @@ DEPLOY-AWS-DEV:
   stage: deploy
   environment:
     name: $CI_COMMIT_REF_SLUG
+    url: https://d25yncogb7s0sn.cloudfront.net
   cache: []
   dependencies:
     - BUILD-AWS-DEV
