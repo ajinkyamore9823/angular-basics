@@ -72,6 +72,9 @@ BUILD-AZ-DEV:
   dependencies:
     - BUILD-LIBS
   script:
+    - echo date
+    - echo $CI_COMMIT_BRANCH
+    - echo $CI_COMMIT_REF_SLUG
     - *node_script
     - npm run build:az-dev
   artifacts:
@@ -87,6 +90,9 @@ BUILD-AWS-DEV:
   dependencies:
     - BUILD-LIBS
   script:
+    - echo date
+    - echo $CI_COMMIT_BRANCH
+    - echo $CI_COMMIT_REF_SLUG
     - *node_script
     - npm run build:aws-dev
   artifacts:
