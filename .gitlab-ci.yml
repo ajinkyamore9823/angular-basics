@@ -21,6 +21,7 @@ cache: &global_npm_cache
 
 .node_script:
   &node_script
+  - date
   - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
   - nvm use 14.15.0
   - export NODE_OPTIONS="--max-old-space-size=8192"
@@ -72,9 +73,6 @@ BUILD-AZ-DEV:
   dependencies:
     - BUILD-LIBS
   script:
-    - echo date
-    - echo $CI_COMMIT_BRANCH
-    - echo $CI_COMMIT_REF_SLUG
     - *node_script
     - npm run build:az-dev
   artifacts:
@@ -90,9 +88,6 @@ BUILD-AWS-DEV:
   dependencies:
     - BUILD-LIBS
   script:
-    - echo date
-    - echo $CI_COMMIT_BRANCH
-    - echo $CI_COMMIT_REF_SLUG
     - *node_script
     - npm run build:aws-dev
   artifacts:
@@ -125,10 +120,13 @@ test:karma:
 
 DEPLOY-AZ-DEV:
   stage: deploy
+  deployment:
+    name: $CI_COMMIT_REF_SLUG
   cache: []
   dependencies:
     - BUILD-AZ-DEV
   script:
+    - date
     - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
     - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/azure-dev/ --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
   when: manual
@@ -140,10 +138,13 @@ DEPLOY-AZ-DEV:
 
 DEPLOY-AWS-DEV:
   stage: deploy
+  deployment:
+    name: $CI_COMMIT_REF_SLUG
   cache: []
   dependencies:
     - BUILD-AWS-DEV
   script:
+    - date
     - set -o allexport
     - echo ${DP_AWS_DEV_AS1_INFRA_ENV} > ${CI_PROJECT_DIR}/.dev-aws-infra.env ; source ${CI_PROJECT_DIR}/.dev-aws-infra.env ; rm ${CI_PROJECT_DIR}/.dev-aws-infra.env
     - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
