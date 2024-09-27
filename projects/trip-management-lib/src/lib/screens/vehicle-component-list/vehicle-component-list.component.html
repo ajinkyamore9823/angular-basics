@@ -167,8 +167,8 @@
             <ngx-datatable-column
               name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.REMAINING_USEFUL_LIFE'|translate}}"
               prop="remainingMiles" [draggable]="false" [resizeable]="false" [sortable]="false">
-              <ng-template let-value="value" ngx-datatable-cell-template>
-                {{value}}
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                {{userPreDistance === 'miles' ? row.remainingMiles : row.remainingKilometers}}
               </ng-template>
             </ngx-datatable-column>
             
