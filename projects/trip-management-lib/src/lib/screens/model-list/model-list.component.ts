@@ -95,14 +95,27 @@ export class ModelListComponent implements OnInit, OnChanges {
     // jscpd:ignore-end
   */
 
-  getModelsList() {
-    this.rows = [];
-    this.batteryRangeControllerService.getModelsByAlgorithmIdAndDatSetIdUsingGET(this.datasetId, this.selectedAlgorithm).subscribe((response) => {
-      this.rows = response.content;
-      this.rows = [...this.rows];
-      window.dispatchEvent(new Event('resize'));
-    });
-  }
+  // getModelsList() {
+  //   this.rows = [];
+  //   this.batteryRangeControllerService.getModelsByAlgorithmIdAndDatSetIdUsingGET(this.datasetId, this.selectedAlgorithm).subscribe((response) => {
+  //     this.rows = response.content;
+  //     this.rows = [...this.rows];
+  //     window.dispatchEvent(new Event('resize'));
+  //   });
+  // }
+
+  getModelsList(): void {
+    this.rows = []; // Clear existing rows
+    this.batteryRangeControllerService
+        .getModelsByAlgorithmIdAndDatSetIdUsingGET(this.datasetId, this.selectedAlgorithm)
+        .subscribe(
+            response => {
+                this.rows = response.content || []; // Set rows to the response content
+                window.dispatchEvent(new Event('resize')); // Trigger a resize event
+            }
+        );
+}
+
 
   @HostListener('window:resize', ['$event'])
   onResized(event: Event) {
