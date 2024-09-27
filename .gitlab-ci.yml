@@ -120,7 +120,7 @@ test:karma:
 
 DEPLOY-AZ-DEV:
   stage: deploy
-  deployment:
+  environment:
     name: $CI_COMMIT_REF_SLUG
   cache: []
   dependencies:
@@ -138,7 +138,7 @@ DEPLOY-AZ-DEV:
 
 DEPLOY-AWS-DEV:
   stage: deploy
-  deployment:
+  environment:
     name: $CI_COMMIT_REF_SLUG
   cache: []
   dependencies:
