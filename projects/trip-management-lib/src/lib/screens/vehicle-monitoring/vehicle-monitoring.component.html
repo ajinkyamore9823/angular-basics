@@ -423,7 +423,7 @@
                     <div class="progress-bar" [ngClass]="comp.status.toLowerCase()" [style.width.%]="comp.remainingLifePercentage"></div>
                   </div>
                   <div class="component-info">
-                    <div class="component-remaining">{{ comp.remainingMiles }} </div>
+                    <div class="component-remaining">{{ userPreDistance === 'miles' ? comp.remainingMiles : comp.remainingKilometers }} </div>
                     <div class="component-version">{{ comp.version }}</div>
                   </div>
                 

@@ -69,6 +69,7 @@ export class VehicleComponentListComponent implements OnInit {
    ];
    paginatedComponents: any[] = [];
    modelName: '';
+   userPreDistance = '';
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -98,6 +99,7 @@ export class VehicleComponentListComponent implements OnInit {
       this.activeFilterStatus ? this.activeFilterStatus : undefined,
     ).subscribe((resp: any) => {
       // this.filteredComponents = resp.componentDetailsDTO;
+      this.userPreDistance = resp.userPrefUnitDistance;
       this.filteredComponents = resp.componentDetailsDTO.map(component => ({
         ...component,
         progressBarData: {

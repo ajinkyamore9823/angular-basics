@@ -754,6 +754,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     //   this.vehicleHealthStatus = res.vehicleHealthStatus
     // })
     this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(this.selectedCustomerId,vehicleData.vehicleId).subscribe((resp:any) => {
+      this.userPreDistance = resp.userPrefUnitDistance;
       this.filteredComponents = resp.componentDetailsDTO;
     });
   }
