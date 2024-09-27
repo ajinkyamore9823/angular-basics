@@ -4,12 +4,12 @@ stages:
   - build-az-aws
   - test
   - deploy
-  # - TEST
-  # - KATAPULT
-  # - POSTBUILD
+  - TEST
+  - KATAPULT
+  - POSTBUILD
 
 # Including Katapult Jobs
-# include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
+include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
 
 cache: &global_npm_cache
   key:
@@ -121,7 +121,7 @@ test:karma:
 DEPLOY-AZ-DEV:
   stage: deploy
   environment:
-    name: $CI_COMMIT_REF_SLUG
+    name: $CI_COMMIT_REF_SLUG-az
     url: https://kamp-ui-demo.azurefd.net
   cache: []
   dependencies:
@@ -140,7 +140,7 @@ DEPLOY-AZ-DEV:
 DEPLOY-AWS-DEV:
   stage: deploy
   environment:
-    name: $CI_COMMIT_REF_SLUG
+    name: $CI_COMMIT_REF_SLUG-aws
     url: https://d25yncogb7s0sn.cloudfront.net
   cache: []
   dependencies:
@@ -162,11 +162,11 @@ DEPLOY-AWS-DEV:
     - dp_shell_01
 
 
-# UT & COVERAGE INIT:
-#   stage: TEST
-#   cache: []
+UT & COVERAGE INIT:
+  stage: TEST
+  cache: []
 
-# JSCPD:
-#   stage: KATAPULT
-#   dependencies: []
-#   cache: []
+JSCPD:
+  stage: KATAPULT
+  dependencies: []
+  cache: []
