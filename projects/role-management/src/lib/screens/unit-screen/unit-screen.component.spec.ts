@@ -9,7 +9,7 @@ import { ErrorHandlingService, IntercomService, PopupComponent, RouterEventsServ
 import { of, throwError } from 'rxjs';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AccountResourceService, UnitPreferencesResourceService, UserResourceService } from 'api-lib';
-
+import { Component } from '@angular/core';
 
 class MockMatDialog {
   open() {
@@ -141,6 +141,19 @@ describe('UnitScreenComponent', () => {
     ]
   };
 
+  let getUserDetailsResponse = {
+    "userId": 72,
+    "email": "kowshik.s@kpit.com",
+    "firstName": "Sergio",
+    "lastName": "Massimo",
+    "phoneNo": "9999999985",
+    "dialCode": "",
+    "countryCode": "",
+    "userDetails": "test user details",
+    "address": "KPIT pune",
+    "preferredLang": "",
+    "active": true
+  };
 
   beforeEach(async () => {
     const router = jasmine.createSpyObj('Router', ['navigate']);
@@ -150,10 +163,10 @@ describe('UnitScreenComponent', () => {
 
     const translateServiceStub = () => ({ use: string => ({}) });
 
-
     const intercomServiceStub = () => ({
       showToaster: (string, string1, eRROR) => ({}),
       getPersist: (string) => ({ id: 72 }),
+      // setPersist: (string, resp) => ({}),
     });
 
     const unitPreferencesResourceServiceStub = () => ({
@@ -163,7 +176,7 @@ describe('UnitScreenComponent', () => {
     });
 
     const userResourceServiceStub = () => ({
-      getUserDetailsByIdUsingGET: (userId) => ({ subscribe: (callback) => callback({}) }),
+      getUserDetailsByIdUsingGET: (userId) => ({ subscribe: (callback) => callback(getUserDetailsResponse) }),
     });
 
     const accountResourceServiceStub = () => ({
@@ -193,7 +206,6 @@ describe('UnitScreenComponent', () => {
         { provide: AccountResourceService, useFactory: accountResourceServiceStub },
 
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
-
         FormBuilder,
         TranslateService
       ]
@@ -617,7 +629,7 @@ describe('UnitScreenComponent', () => {
   });
 
 
-  it('should open confirmation dialog on restoreClick', () => {
+  it('should open confirmation dialog on restoreClick', fakeAsync(() => {
     const mockDialogData = {
       title: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE',
       description: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_DESCRIPTION',
@@ -629,8 +641,10 @@ describe('UnitScreenComponent', () => {
     component.volumeArr = volumeArr;
     component.temperatureArr = temperatureArr;
 
-    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
-    const dialogRef = { afterClosed: () => of({ data: 'success' }) };
+    const dialogRef = {
+      close:jasmine.createSpy('close'), 
+      afterClosed: () => of({ data: 'success' }) 
+    };
 
     spyOn(mockDialog, 'open').and.returnValue(dialogRef);
     spyOn(component.unitForm, 'setValue');
@@ -640,8 +654,10 @@ describe('UnitScreenComponent', () => {
     expect(mockDialog.open).toHaveBeenCalledTimes(2);
     expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ data: mockDialogData }));
     expect(component.unitForm.setValue).toHaveBeenCalled();
-
-  });
+    tick(5000);
+    expect(dialogRef.close).toHaveBeenCalled();
+    flush();
+  }));
 
 
 
@@ -700,7 +716,7 @@ describe('UnitScreenComponent', () => {
 
 
 
-  it('should call updateUserSettings and should update data', () => {
+  it('should call updateUserSettings and should update data', fakeAsync(() => {
     const unitForm = new FormGroup({
       distance: new FormControl('km'),
       volume: new FormControl('litres'),
@@ -748,7 +764,13 @@ describe('UnitScreenComponent', () => {
       description: 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_SAVE_SUCCESS_DESCRIPTION',
       type: TOASTER_TYPES.SUCCESS
     };
-    spyOn(mockDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'success' }) });
+
+    const dialogRef = {
+      close:jasmine.createSpy('close'), 
+      afterClosed: () => of({ data: 'success' }) 
+    };
+
+    spyOn(mockDialog, 'open').and.returnValue(dialogRef);
     spyOn(component, 'getUserDetails');
     spyOn(component, 'getUserAndDropdownData');
 
@@ -760,9 +782,13 @@ describe('UnitScreenComponent', () => {
     expect(component.getUserDetails).toHaveBeenCalled();
     expect(component.getUserAndDropdownData).toHaveBeenCalled();
     expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, jasmine.objectContaining({ data: mockDialogData }));
-  });
+    tick(5000);
+    expect(dialogRef.close).toHaveBeenCalled();
+    flush();
+  }));
 
 
+  //this is fail UT (Do not touch this UT).
   it('should call updateUserSettings and should update data - case 2 (language change)', () => {
     const unitForm = new FormGroup({
       distance: new FormControl('km'),
@@ -942,8 +968,8 @@ describe('UnitScreenComponent', () => {
 
 
   it('changeCountryCode function call and should handle change in Country Code', () => {
-    
-    
+
+
     const mockCountryEvent = {
       name: "United Kingdom",
       dialCode: "+44",
@@ -952,6 +978,27 @@ describe('UnitScreenComponent', () => {
       maxMobileNumber: 11
     }
     component.changeCountryCode({ mockCountryEvent })
+  });
+
+  it('getUserDetails() function call  ', () => {
+    const intercomService1: IntercomService = fixture.debugElement.injector.get(IntercomService);
+    spyOn(intercomService1, 'getPersist').and.returnValue(72);
+
+    const userResourceServiceStub: UserResourceService = fixture.debugElement.injector.get(
+      UserResourceService
+    );
+    spyOn(userResourceServiceStub, 'getUserDetailsByIdUsingGET').and.callThrough();
+
+    component.getUserDetails();
+
+    expect(userResourceServiceStub.getUserDetailsByIdUsingGET).toHaveBeenCalled()
+  });
+
+  it('createSystemDefaults() should call function', () => {
+    component.distanceArr = distanceArr;
+    component.volumeArr = volumeArr;
+    component.temperatureArr = temperatureArr;
+    component.createSystemDefaults();
   });
 
 
