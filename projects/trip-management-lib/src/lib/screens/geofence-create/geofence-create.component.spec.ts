@@ -4343,6 +4343,72 @@ it("should display appropriate error messages for specific invalid fields and ca
     "ERROR"
   );
 });
+describe('ngOnInit', () => {
+  beforeEach(() => {
+    spyOn(component, 'getDeviceTypes');
+    spyOn(component, 'fetchMap');
+  });
+
+  it('should initialize selectedCustomer and set up subscription', () => {
+    const mockSelectedCustomer = { customerId: 123 };
+    spyOn(component['intercom'], 'getPersist').and.returnValue(mockSelectedCustomer);
+    
+    const mockSubscription = new BehaviorSubject<any>(null);
+    spyOn(component['intercom'], 'getISub').and.returnValue(mockSubscription);
+
+    component.ngOnInit();
+
+    expect(component.selectedCustomer).toEqual(mockSelectedCustomer);
+    
+    // Simulate data coming through the subscription
+    mockSubscription.next({ customerId: 456 });
+    
+    expect(component.selectedCustomerId).toBe(456);
+  });
+
+  it('should handle undefined data in subscription', () => {
+    spyOn(component['intercom'], 'getPersist').and.returnValue({});
+    
+    const mockSubscription = new BehaviorSubject<any>(undefined);
+    spyOn(component['intercom'], 'getISub').and.returnValue(mockSubscription);
+
+    component.ngOnInit();
+
+    expect(component.selectedCustomerId).toBeUndefined();
+  });
+
+  // it('should check if edit page is open', () => {
+  //   spyOn(component, 'checkEditPageOpen').and.returnValue(true);
+  //   const mockSelectedGeofence = { /* mock geofence data */ };
+  //   spyOn(component['intercom'], 'getPersist').and.returnValues({}, mockSelectedGeofence);
+
+  //   component.ngOnInit();
+
+  //   expect(component.editPageOpen).toBeTruthy();
+  //   expect(component.selectedGeofence).toEqual(mockSelectedGeofence);
+  //   expect(component.contentOptions.tab).toEqual(['Edit GeoFence']);
+  // });
+
+  it('should call setEditGeofenceDetails when edit page is open', () => {
+    spyOn(component, 'checkEditPageOpen').and.returnValue(true);
+    spyOn(component, 'setEditGeofenceDetails');
+    spyOn(component['intercom'], 'getPersist').and.returnValues({}, {});
+
+    component.ngOnInit();
+
+    expect(component.setEditGeofenceDetails).toHaveBeenCalled();
+  });
+
+  it('should set up click event listeners', () => {
+    const addEventListenerSpy = spyOn(document, 'addEventListener');
+
+    component.ngOnInit();
+
+    expect(addEventListenerSpy).toHaveBeenCalledTimes(2);
+    expect(addEventListenerSpy.calls.argsFor(0)[0]).toBe('click');
+    expect(addEventListenerSpy.calls.argsFor(1)[0]).toBe('click');
+  });
+});
 
 
 });

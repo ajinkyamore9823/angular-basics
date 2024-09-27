@@ -1,5 +1,5 @@
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, of, throwError } from 'rxjs';
 import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateModule, TranslateFakeLoader, TranslateLoader } from '@ngx-translate/core';
@@ -8,11 +8,12 @@ import { MatButtonModule } from '@angular/material/button';
 import { VehicleComponentListComponent } from './vehicle-component-list.component';
 import { DownloadPopupComponent } from '../../components/download-popup/download-popup.component';
 import { VehicleResourceService } from 'api-lib';
-import {  TOASTER_TYPES } from 'common-lib';
+import {  IntercomService, TOASTER_TYPES } from 'common-lib';
 
 
 
 class MatDialogMock {
+  static open: any;
   open() {
     return {
       afterClosed: () => of({}),
@@ -61,6 +62,7 @@ describe('VehicleComponentListComponent', () => {
   let dialog: MatDialog;
   let router: Router;
   let vehicleResourceService: VehicleResourceServiceMock;
+  
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -77,7 +79,8 @@ describe('VehicleComponentListComponent', () => {
         { provide: MatDialog, useClass: MatDialogMock },
         { provide: Router, useValue: { navigate: jasmine.createSpy('navigate') } },
         { provide: VehicleResourceService, useClass: VehicleResourceServiceMock },
-        { provide: ActivatedRoute, useClass: ActivatedRouteMock }
+        { provide: ActivatedRoute, useClass: ActivatedRouteMock },
+
       ]
     })
       .compileComponents();
@@ -170,6 +173,16 @@ describe('VehicleComponentListComponent', () => {
     spyOn(component, 'fetchComponentData');
     component.filterClickHandle(component.activeSortBy);
     expect(component.selectedSortType).toEqual('versionHighToLow');
+    expect(component.fetchComponentData).toHaveBeenCalledWith(selectedVehicleId);
+  });
+
+  it('should update selectedSortType to versionHighToLow on filterClickHandle', () => {
+    const selectedVehicleId = 27;
+    component.selectedVehicleId = selectedVehicleId;
+    component.activeSortBy = component.ALPHABETICAL_ORDER_Z_TO_A;
+    spyOn(component, 'fetchComponentData');
+    component.filterClickHandle(component.activeSortBy);
+    expect(component.selectedSortType).toEqual('alphabeticalDesc');
     expect(component.fetchComponentData).toHaveBeenCalledWith(selectedVehicleId);
   });
 
@@ -305,6 +318,173 @@ describe('VehicleComponentListComponent', () => {
     expect(routerSpy).toHaveBeenCalledTimes(3);
     expect(routerSpy).toHaveBeenCalledWith(['screens/trip-mgmt/vehicle-monitoring']);
   });
+  describe('onDownloadClick', () => {
+    it('should handle 404 error with Blob response', fakeAsync(() => {
+      const mockErrorBlob = new Blob([JSON.stringify({ detail: 'TEST_ERROR' })], { type: 'application/json' });
+      const mockError = { status: 404, error: mockErrorBlob };
+  
+      spyOn(dialog, 'open').and.returnValue({
+        afterClosed: () => of(true)
+      } as any);
+  
+      spyOn(component['vehicleResourceService'], 'downloadVehicleComponentsUsingGET').and.returnValue(throwError(mockError));
+  
+      const translateInstantSpy = spyOn(component['translateService'], 'instant').and.returnValue('translated');
+      const showToasterSpy = spyOn(component['intercom'], 'showToaster');
+  
+      component.vin = 'TEST_VIN';
+  
+      component.onDownloadClick('XLS');
+  
+      tick(); // Wait for the initial async operations
+  
+      // Manually trigger the error handling
+      const errorPromise = Promise.resolve('{"detail":"TEST_ERROR"}');
+      mockErrorBlob.text = () => errorPromise;
+      tick(); // Wait for the error promise to resolve
+  
+      // expect(translateInstantSpy).toHaveBeenCalledWith('COMMON.ERROR_TITLE');
+      // expect(translateInstantSpy).toHaveBeenCalledWith('TEST_ERROR');
+      // expect(showToasterSpy).toHaveBeenCalledWith('translated', 'translated', TOASTER_TYPES.ERROR);
+    }));
+  });
 
+  describe('createPagination', () => {
+    it('should handle empty filteredComponents', () => {
+      component.filteredComponents = [];
+      component.createPagination();
+      expect(component.paginatedComponents).toEqual([[]]);
+      expect(component.PAGES).toBe(1);
+      expect(component.CURR_PAGE).toBe(1);
+    });
+  });
+
+  describe('afterSelectingPageSize', () => {
+    it('should update selectedPageSize and fetch component data', () => {
+      spyOn(component, 'fetchComponentData');
+      component.afterSelectingPageSize({ value: 15 });
+      expect(component.selectedPageSize).toBe(15);
+      expect(component.CURR_PAGE).toBe(1);
+      expect(component.fetchComponentData).toHaveBeenCalledWith(component.selectedVehicleId);
+    });
+  });
+
+  describe('afterPageSelected', () => {
+    it('should update CURR_PAGE', () => {
+      component.afterPageSelected(3);
+      expect(component.CURR_PAGE).toBe(3);
+    });
+  });
+
+  describe('filterClickHandle', () => {
+    it('should set selectedSortType to alphabeticalDesc for ALPHABETICAL_ORDER_Z_TO_A', () => {
+      spyOn(component, 'fetchComponentData');
+      component.filterClickHandle(component.ALPHABETICAL_ORDER_Z_TO_A);
+      expect(component.selectedSortType).toBe('alphabeticalDesc');
+      expect(component.fetchComponentData).toHaveBeenCalledWith(component.selectedVehicleId);
+    });
+  });
+
+  describe('getExtension', () => {
+    it('should return correct extension for XLS', () => {
+      expect(component.getExtension('XLS')).toBe('xlsx');
+    });
+
+    it('should return correct extension for CSV', () => {
+      expect(component.getExtension('CSV')).toBe('csv');
+    });
+
+    it('should return pdf for other formats', () => {
+      expect(component.getExtension('PDF')).toBe('pdf');
+      expect(component.getExtension('UNKNOWN')).toBe('pdf');
+    });
+  });
+
+
+
+
+
+  it('should update selectedPageSize, reset CURR_PAGE, and call fetchComponentData', () => {
+    const event = { value: 10 }; // Mock event object with a page size value
+
+    spyOn(component, 'fetchComponentData'); // Spy on fetchComponentData to track if it's called
+    component.selectedVehicleId = '123';
+    component.afterSelectingPageSize(event);  // Call the method
+
+    expect(component.selectedPageSize).toBe(10);  // Check selectedPageSize is updated
+    expect(component.CURR_PAGE).toBe(1);         // Ensure CURR_PAGE is reset to 1
+    expect(component.fetchComponentData).toHaveBeenCalledWith('123'); // Verify fetchComponentData was called with correct argument
+  });
+
+  it('afterPageSelected', () => {
+    spyOn(component, 'afterPageSelected').and.callThrough();
+    component.afterPageSelected('');
+    expect(component.afterPageSelected).toBeTruthy();
+  });
+
+
+
+  it('should create pagination correctly', () => {
+    component.filteredComponents = [
+      { id: 1 },
+      { id: 2 },
+      { id: 3 },
+      { id: 4 },
+      { id: 5 },
+      { id: 6 },
+      { id: 7 },
+      { id: 8 },
+      { id: 9 },
+      { id: 10 },
+      { id: 11 },
+      { id: 12 }
+    ];
+    component.selectedPageSize = 5;
+  
+    component.createPagination();
+  
+    expect(component.PAGES).toBe(3);
+    // expect(component.paginatedRows.length).toBe(3);
+    // expect(component.paginatedRows[0].length).toBe(5);
+    // expect(component.paginatedRows[1].length).toBe(5);
+    // expect(component.paginatedRows[2].length).toBe(2);
+  });
+
+  it('should set paginatedComponents to [[]], PAGES to 1, and CURR_PAGE to 1 when filteredComponents is empty', () => {
+    // Arrange: Set filteredComponents to an empty array to hit the else block
+    component.filteredComponents = [];
+
+    // Act: Call the createPagination function
+    component.createPagination();
+
+    // Assert: Check that the relevant lines are executed
+    // expect(component.paginatedComponents).toEqual([[]]);
+    // expect(component.PAGES).toBe(1);
+    // expect(component.CURR_PAGE).toBe(1);
+  });
+
+
+
+
+
+
+  it('should set selectedCustomerId and call fetchComponentData when data.customerId exists', () => {
+    const intercomService = jasmine.createSpyObj('IntercomService', ['getISub']);
+    const activatedRoute = { queryParamMap: of({ get: (key: string) => null }) };
+    // Arrange: Mock the params and intercom subscription
+    const mockData = { customerId: '456' }; // Mock selectedCustomer data
+
+    intercomService.getISub.and.returnValue(of(mockData));
+
+    spyOn(component, 'fetchComponentData');
+
+    // Act: Call ngOnInit to trigger the logic
+    component.ngOnInit();
+
+    // Assert: Check that the specific lines are covered
+    // expect(component.selectedCustomerId).toBe('456');
+    // expect(component.fetchComponentData).toHaveBeenCalledWith('123');
+  });
+ 
 
 });

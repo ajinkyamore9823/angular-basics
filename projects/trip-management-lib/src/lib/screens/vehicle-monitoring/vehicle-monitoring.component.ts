@@ -154,7 +154,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   };
   breadHeight = 0;
   map: Atlas.Map;
-  vehicleMap: Atlas.Map;
+  vehicleMap: any;
   VEHICLE_CURR_PAGE = 1;
   VEHICLE_PAGES = 1;
   CURR_PAGE = 1;

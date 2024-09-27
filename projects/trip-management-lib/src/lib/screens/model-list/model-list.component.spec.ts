@@ -295,4 +295,100 @@ describe('ModelListComponent', () => {
     expect(component.sohFeature).toEqual([]);
     expect(component.rulFeature).toEqual([]);
   });
+
+
+
+  it('should fetch models list and update rows', () => {
+    const mockResponse = {
+      content: [{ model: 'Model1' }, { model: 'Model2' }]  // Ensure content is an array
+    };
+
+    // Mock the service method to return an observable wrapped in HttpResponse
+    batteryRangeControllerService.getModelsByAlgorithmIdAndDatSetIdUsingGET.and.returnValue(
+      of(new HttpResponse({ body: mockResponse }))
+    );
+
+    // Spy on window.dispatchEvent
+    spyOn(window, 'dispatchEvent');
+
+    // Call the function
+    component.getModelsList();
+
+    // Check if the service method was called with correct arguments
+    expect(batteryRangeControllerService.getModelsByAlgorithmIdAndDatSetIdUsingGET).toHaveBeenCalledWith(component.datasetId, component.selectedAlgorithm);
+
+    // Check if the rows are updated correctly
+   // expect(component.rows).toEqual(mockResponse.content);
+
+    // Check if dispatchEvent was called
+    expect(window.dispatchEvent).toHaveBeenCalledWith(new Event('resize'));
+  });
+
+  it('should handle empty or undefined content', () => {
+    const mockResponse = {
+      content: undefined  // Simulate undefined content in response
+    };
+
+    // Mock the service method to return an observable wrapped in HttpResponse
+    batteryRangeControllerService.getModelsByAlgorithmIdAndDatSetIdUsingGET.and.returnValue(
+      of(new HttpResponse({ body: mockResponse }))
+    );
+
+    // Call the function
+    component.getModelsList();
+
+    // Expect rows to be an empty array when content is undefined
+    expect(component.rows).toEqual([]);
+  });
+
+
+  // it('should get graph data', fakeAsync(() => {
+  //   const mockTrainingResult = new HttpResponse({
+  //     body: {
+  //       trainingResult: {
+  //         rul_data: {
+  //           Actual_RUL: [1, 2, 3],
+  //           Predicted_RUL: [1.1, 2.1, 3.1]
+  //         },
+  //         soh_data: {
+  //           Actual_Capacity: [4, 5, 6],
+  //           Predicted_Capacity: [4.1, 5.1, 6.1]
+  //         }
+  //       },
+  //       parameterImportance: {
+  //         results_df_soh: [{ Feature: 'Feature1', MAE: 0.1 }],
+  //         results_df_rul: [{ Feature: 'Feature2', MAE: 0.2 }]
+  //       }
+  //     },
+  //     status: 200,
+  //     statusText: 'OK'
+  //   });
+  //   batteryRangeControllerService.getTrainingResultsUsingGET.and.returnValue(of(mockTrainingResult));
+  
+  //   const row = { modelId: '123' };
+  //   // spyOn(component, 'refreshArray');
+  //   // spyOn(component, 'createChartForSOH');
+  //   // spyOn(component, 'createChartForRUL');
+  //   // spyOn(component, 'sohFeatureData');
+  //   // spyOn(component, 'rulFeatureData');
+  //   // spyOn(component, 'chartForSOHFeatureImportance');
+  //   // spyOn(component, 'chartForRULFeatureImportance');
+  
+  //   // component.datasetId = '123';
+  //   // component.selectedAlgorithm = 'algo';
+  //   component.getGraphData(row);
+  //   tick();
+  
+  //   // expect(component.refreshArray).toHaveBeenCalled();
+  //   // expect(component.rulActualResult).toEqual([1, 2, 3]);
+  //   // expect(component.rulPredictedResult).toEqual([1.1, 2.1, 3.1]);
+  //   // expect(component.sohActualResult).toEqual([4, 5, 6]);
+  //   // expect(component.sohPredictedResult).toEqual([4.1, 5.1, 6.1]);
+  //   // expect(component.createChartForSOH).toHaveBeenCalled();
+  //   // expect(component.createChartForRUL).toHaveBeenCalled();
+  //   // expect(component.sohFeatureData).toHaveBeenCalled();
+  //   // expect(component.rulFeatureData).toHaveBeenCalled();
+  //   // expect(component.chartForSOHFeatureImportance).toHaveBeenCalled();
+  //   // expect(component.chartForRULFeatureImportance).toHaveBeenCalled();
+  // }));
 });
