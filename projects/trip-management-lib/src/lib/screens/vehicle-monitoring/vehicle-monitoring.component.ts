@@ -53,6 +53,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   DISTANCE_IN_MILES = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_MILES';
   AVG_SPEED_MPH = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_MPH';
   AVG_SPEED_KPH = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH';
+  MILES = 'DRIVER_MANAGEMENT.DRIVER_HISTORY.MILES';
+  KM = 'DRIVER_MANAGEMENT.DRIVER_HISTORY.KM';
 
   vehicleHealthArray = [];
   vehicleHealthStatus;
@@ -690,7 +692,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     // this.intercom.getPersist('selectedVehicle')
     if (event && event.vehicleId) {
       this.vehicleResourceService.getVehicleUsingGET(event.vehicleId).subscribe(response => {
-        if (this.topicSubscription != undefined) {
+        this.userPreDistance = this.selectedVehicle.userPrefUnitDistance || this.selectedVehicle.systemDefaultUnitDistance;        if (this.topicSubscription != undefined) {
           this.unSubscribeLiveLocation();
         }
         this.selectedVehicle = response[0];
@@ -1782,7 +1784,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   getBatteryFuelVal(vin) {
     if (this.selectedVehicle) {
       if (this.high.includes(vin)) {
-        return 200 - this.content?.length + ' km'
+        const unit = this.selectedVehicle.userPrefUnitDistance === 'miles' ? this.translateService.instant(this.MILES) : this.translateService.instant(this.KM);
+        return 200 - this.content?.length + ' ' + unit
       } else {
         return 50 - this.content?.length + '%'
       }

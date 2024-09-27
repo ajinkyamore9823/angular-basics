@@ -316,7 +316,9 @@
                           {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MILEAGE'|translate}}
                         </span>
                         <div class="card-value-div">
-                          {{ selectedVehicle?.currentOdometerReading || 0 }} </div>
+                          {{ selectedVehicle?.currentOdometerReading || 0 }} {{ selectedVehicle?.userPrefUnitDistance === 'miles' 
+                          ? ('DRIVER_MANAGEMENT.DRIVER_HISTORY.MILES' | translate) 
+                          : ('DRIVER_MANAGEMENT.DRIVER_HISTORY.KM' | translate) }} </div>
                       </div>
                     </div>
 
