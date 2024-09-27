@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { AccountResourceService } from "./accountResource.service";
 import { HttpClient } from '@angular/common/http';
 import { BASE_PATH, Configuration, CreateRoleDTO, LoginUserDTO, ResetEmailDTO, ReTokenDTO, TenantDTO, TenantUpdateDTO, UpdateRoleRequestDTO, UserAccountDTO, UserPasswordResetDto, UserRegisterDTO, VerifyUserOtp } from 'api-lib';
+import { AccountSettingsReqDTO } from '../model/accountSettingsReqDTO';
 
 describe("AccountResourceService", () => {
   let service: AccountResourceService;
@@ -48,6 +49,30 @@ describe("AccountResourceService", () => {
 
     const newRoleDetails2:CreateRoleDTO = null;
     expect(() => service.createNewRoleUsingPOST(newRoleDetails2)).toThrowError('Required parameter newRoleDetails was null or undefined when calling createNewRoleUsingPOST.');
+  });
+
+  it('should handle getPreferredLanguageUsingGET method call',()=>{
+    service.getPreferredLanguageUsingGET();
+  });
+
+  it('should handle updateAccountSettingsUsingPOST method call',()=>{
+    const reqObj:AccountSettingsReqDTO = {
+      address: 'string',
+      email: 'string',
+      phoneNo: 'string',
+      preferredLang: 'string',
+      unitConversion: {
+        userId:71,
+        userPrefs:[
+          {unit:'KM',unitType:'KM'}
+        ]
+      },
+      userId: 71,
+      }
+    service.updateAccountSettingsUsingPOST(reqObj)
+
+    const reqObj2:AccountSettingsReqDTO = null;
+    expect(() => service.updateAccountSettingsUsingPOST(reqObj2)).toThrowError('Required parameter accountSettingsRequestDTO was null or undefined when calling updateAccountSettingsUsingPOST.');
   });
 
   it('should handle getAccountDetailsUsingGET method call',()=>{

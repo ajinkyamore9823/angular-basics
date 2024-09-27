@@ -102,6 +102,7 @@ import { TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
 import { ErrorHandlingService } from './services/error-handling.service';
+import { MobileCodeDropdownComponent } from './kpit-component/mobile-code-dropdown/mobile-code-dropdown.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -185,7 +186,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     CardListSidebarComponent,
     HasPermissionDirective,
     SuccessPopup,
-    ErrorPopup
+    ErrorPopup,
+    MobileCodeDropdownComponent
   ],
   imports: [
     TranslateModule.forRoot({
@@ -289,7 +291,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     MultiSelectTableVehicleComponent,
     HasPermissionDirective,
     SuccessPopup,
-    ErrorPopup
+    ErrorPopup,
+    MobileCodeDropdownComponent
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
@@ -299,7 +302,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent, DataTableLibComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
     TabsContentAreaComponent, SimplePopupComponent, AlertComponent, DashboardComponent,
-    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent, HasPermissionDirective, SuccessPopup, ErrorPopup
+    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent, HasPermissionDirective, SuccessPopup, ErrorPopup,MobileCodeDropdownComponent
   ],
   providers: [
     ErrorHandlingService,

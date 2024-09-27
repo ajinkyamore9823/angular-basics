@@ -1,0 +1,45 @@
+<form [formGroup]="countryForm">
+    <mat-form-field class="filter-dropdown-form-field country-root-dropdown" [floatLabel]="'never'">
+
+        <mat-select [disableOptionCentering]="true" panelClass="dropdown-with-search countries-below-dropdown-class"
+            formControlName="country" #countryCodeDropdown (selectionChange)="afterSelectingCountry($event)"
+            (closed)="onCountryDropdownClose()">
+
+            <mat-select-trigger>
+                <div class="country-select-trigger">
+                    <span>
+                        <img [src]="getCountryUrl()" alt="" class="country-flag-img">
+                    </span>
+                    <span class="selected-country-code-display">
+                        {{countryForm?.get('country')?.value?.dialCode}}
+                    </span>
+                </div>
+            </mat-select-trigger>
+
+            <div class="col search-wrapper">
+                <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search"
+                    (keyup)="filterCountry($event.target.value)" (keydown)="$event.stopPropagation()"
+                    formControlName="searchText">
+                <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+            </div>
+
+            <mat-option *ngIf="!countryListArray.length" [disabled]="true">
+                {{'COMMON.NO_ENTRIES_FOUND'|translate}} </mat-option>
+
+            <mat-option *ngFor="let item of countryListArray" [value]="item">
+                <div class="option-name-class">
+                    <span *ngIf="item.countryCode == countryForm?.get('country')?.value?.countryCode">
+                        <img src="assets/img/trip_selected_driver.png" alt="">
+                    </span>
+                    {{item.dialCode}} {{item.name}}
+                </div>
+            </mat-option>
+
+        </mat-select>
+
+        <img *ngIf="!countryCodeDropdown.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+        <img *ngIf="countryCodeDropdown.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+
+    </mat-form-field>
+
+</form>

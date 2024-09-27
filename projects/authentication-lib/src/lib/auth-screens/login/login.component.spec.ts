@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DebugElement, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LocalStorageService } from 'common-lib';
+import { IntercomService, LocalStorageService } from 'common-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { CryptoServiceService } from 'common-lib';
 import { AuthenticationService } from '../../authentication/authentication.service';
@@ -20,6 +20,7 @@ describe('LoginComponent', () => {
   let router: jasmine.SpyObj<Router>;
   const user = { username: 'sandeep', password: 'Qwert@1234' };
   let dialog: jasmine.SpyObj<MatDialog>;
+  let intercomService: jasmine.SpyObj<IntercomService>;
 
   beforeEach(() => {
     dialog = jasmine.createSpyObj('MatDialog', ['open']);
@@ -33,6 +34,13 @@ describe('LoginComponent', () => {
       getAllTenant: () => ({}),
       signIn: (arg, value1) => ({ then: () => ({ catch: () => ({}) }) })
     });
+
+    const intercomServiceStub = () => ({
+      showToaster: (string, string1, eRROR) => ({}),
+      getPersist: (string) => ({ id: 72 }),
+    });
+
+
     const routerStub = () => ({ navigate: array => ({}) });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
@@ -48,7 +56,9 @@ describe('LoginComponent', () => {
         },
         { provide: Router, useFactory: routerStub },
         { provide: MatDialog, useValue: dialog },
-        { provide: AccountResourceService, useFactory: errorHandlingServiceStub }
+        { provide: AccountResourceService, useFactory: errorHandlingServiceStub },
+        { provide: IntercomService, useFactory: intercomServiceStub },
+
       ]
     });
     spyOn(LoginComponent.prototype, 'initForm');
@@ -61,6 +71,8 @@ describe('LoginComponent', () => {
     component.initForm(); // Initialize the login form
     // fixture.detectChanges();
     authService = TestBed.inject(AuthenticationService) as jasmine.SpyObj<AuthenticationService>;
+    intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
+
     router = TestBed.inject(Router) as jasmine.SpyObj<Router>;
   });
 

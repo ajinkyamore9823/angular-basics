@@ -70,17 +70,26 @@
                   <div class="account-input-label mt-12">
                     {{'ROLE_MANAGEMENT.UNIT_SCREEN.PHONE' | translate}}
                   </div>
-                  <div class="col-9">
-                    <div class="kamp-input-box">
-                      <input
-                        [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(userProfileForm.get('phone')).hasError}"
-                        [placeholder]="'ROLE_MANAGEMENT.UNIT_SCREEN.ENTER_PHONE' | translate" id="phone-number"
-                        class="kamp-input" formControlName="phone">
-                      <small class="form-text text-danger font-12"
-                        *ngIf="errorHandlingService.getErrorMsgsForFields(userProfileForm.get('phone')).hasError">
-                        {{ errorHandlingService.getErrorMsgsForFields(userProfileForm.get('phone')).getErrorMsg |
-                        translate}}
-                      </small>
+
+                  <div class="col-9 row">
+                    <div class="mobile-drop-div unit-p-0">
+                      <lib-mobile-code-dropdown [userSavedCountryCode]="savedUserMobileCode"
+                        (onCountrySelectionChange)="changeCountryCode($event)"></lib-mobile-code-dropdown>
+                    </div>
+
+
+                    <div class="col">
+                      <div class="kamp-input-box">
+                        <input
+                          [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(userProfileForm.get('phone')).hasError}"
+                          [placeholder]="'ROLE_MANAGEMENT.UNIT_SCREEN.ENTER_PHONE' | translate" id="phone-number"
+                          class="kamp-input" formControlName="phone" type="tel" ContactNumber>
+                        <small class="form-text text-danger font-12"
+                          *ngIf="errorHandlingService.getErrorMsgsForFields(userProfileForm.get('phone')).hasError">
+                          {{ errorHandlingService.getErrorMsgsForFields(userProfileForm.get('phone')).getErrorMsg |
+                          translate}}
+                        </small>
+                      </div>
                     </div>
                   </div>
                 </div>
