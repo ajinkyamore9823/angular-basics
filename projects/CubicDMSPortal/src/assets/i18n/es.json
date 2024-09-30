@@ -1755,6 +1755,7 @@
         "STATUS": "Estado",
         "TRIPS": "Excursiones",
         "DATA": "Datos",
+        "SERVICE_HISTORY": "Historial de servicio",
         "TOTAL": "Total:",
         "FILES": "Archivos",
         "ENABLE_MESSAGE": "¿Quieres rastrear el dispositivo seleccionado? Haga clic en Sí para continuar.",
@@ -1892,6 +1893,14 @@
         "IMAGES": "Imágenes",
         "VIDEOS": "Vídeos",
         "OTHERS": "Otras"
+      },
+      "SERVICE_HISTORY": {
+        "TOTAL_COUNT": "Recuento total",
+        "DATE": "FECHA",
+        "SERVICE_TYPE": "TIPO DE SERVICIO",
+        "ODOMETER": "CUENTAKILÓMETROS",
+        "STATUS": "ESTADO",
+        "TECHNICIAN": "TÉCNICA"
       },
       "EDIT": {
         "VEHICLE_MANAGEMENT": "Gestión de vehículos",

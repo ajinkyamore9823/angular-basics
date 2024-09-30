@@ -6,7 +6,7 @@ import { PackageVersionResourceService, VehicleResourceService, TrackVehicleCont
 import { ConfirmationPopupComponent } from '../../components/confirmation-popup/confirmation-popup.component';
 import { SuccessPopupComponent } from '../../components/success-popup/success-popup.component';
 import * as _moment from 'moment';
-import { SelectionType } from '@swimlane/ngx-datatable';
+import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { saveAs } from 'file-saver';
 
@@ -32,9 +32,11 @@ import { MatSelect } from '@angular/material/select';
 })
 export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
+  ColumnMode = ColumnMode;
   STATUS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.STATUS';
   TRIPS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.TRIPS';
   DATA = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DATA';
+  SERVICE_HISTORY = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SERVICE_HISTORY'
   ALL = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.ALL';
   IMAGES = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.IMAGES';
   VIDEOS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.VIDEOS';
@@ -144,7 +146,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   // selectedDevice: any;
   mainContentOptions = {
     createBtn: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING',
-    tabs: [this.STATUS, this.TRIPS, this.DATA],
+    tabs: [this.STATUS, this.TRIPS, this.DATA, this.SERVICE_HISTORY],
     onEditClicked: this.onEditClicked.bind(this),
     permissions: [UserAuthority.USER.CREATE_USER],
   };
@@ -279,6 +281,19 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   selectedCustomerId;
   fleetId;
   userPreDistance = '';
+  // pagination
+  HISTORY_CURR_PAGE = 1;
+  HISTORY_PAGES = 0;
+  selectedPageSize = 10;
+  pageSizeOptions = [
+    { value: "5" },
+    { value: "10" },
+    { value: "15" },
+    { value: "20" },
+    { value: "25" },
+  ];
+  paginatedTableData = [];
+  tableData = [];
 
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
@@ -373,6 +388,43 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   afterPageSelectedSidebar(page:any){
     this.VEHICLE_CURR_PAGE = page;
     this.getFilterVehicles();
+  }
+
+  //Service History Tab
+  serviceHistoryTableData() {
+    this.vehicleResourceService.getLatestServiceHistoriesByVehicleIdUsingGET(this.selectedCustomerId, this.selectedVehicle.vehicleId).subscribe((resp: any) => {
+      this.tableData = resp.content;
+      this.createPagination();
+    }, (err) => {
+        const errorDetail = err?.error.detail || 'undefined';
+        const title = this.translateService.instant('COMMON.ERROR_TITLE');
+        const desc = this.translateService.instant(errorDetail);
+        this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        this.tableData = [];
+        this.paginatedTableData = [];
+        this.HISTORY_PAGES = 0;
+    });
+  }
+
+  createPagination() {
+    if (this.tableData.length) {
+      this.paginatedTableData = PaginationComponent.processPages(this.tableData, this.HISTORY_PAGES, this.selectedPageSize);
+      this.HISTORY_PAGES = this.paginatedTableData.length;
+    } else {
+      this.paginatedTableData = [[]];
+      this.HISTORY_PAGES = this.paginatedTableData.length;
+      this.HISTORY_CURR_PAGE = 1;
+    }
+  }
+
+  afterSelectingPageSize(event) {
+    this.selectedPageSize = event.value;
+    this.HISTORY_CURR_PAGE = 1;
+    this.serviceHistoryTableData();
+  }
+
+  afterTablePageSelected(page: any) {
+    this.HISTORY_CURR_PAGE = page;
   }
 
   faluts() {
@@ -717,6 +769,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       });
       this.intercom.setPersist('selectedVehicle', event);
       this.getTripSessions();
+      if(this.activeSlide === this.SERVICE_HISTORY) {
+        this.serviceHistoryTableData();
+      }
     }
   }
 
@@ -909,6 +964,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     }
     else if (tab === this.DATA) {
       this.getBlobFilesOfVehicle();
+    }
+    else if (tab === this.SERVICE_HISTORY) {
+      this.serviceHistoryTableData();
     }
   }
 
@@ -1786,7 +1844,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     if (this.selectedVehicle) {
       if (this.high.includes(vin)) {
         const unit = this.selectedVehicle.userPrefUnitDistance === 'miles' ? this.translateService.instant(this.MILES) : this.translateService.instant(this.KM);
-        return 200 - this.content?.length + ' ' + unit
+        // return 200 - this.content?.length + ' ' + unit
+        return '10 Gallons';
       } else {
         return 50 - this.content?.length + '%'
       }
