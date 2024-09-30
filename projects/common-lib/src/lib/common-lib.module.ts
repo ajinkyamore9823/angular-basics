@@ -18,7 +18,7 @@ import { TimeConversionPipe } from './kpit-component/pipes/time-conversion.pipe'
 import { AddZeroForSingalDigitPipe } from './kpit-component/pipes/add-zero-for-singal-digit.pipe';
 import { SpinnerComponent } from './kpit-component/spinner/spinner.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { ContactNumberDirective } from './kpit-component/custom-directives/contact-number.directive';
+import { ContactNumberDirective, maximumAllowedInputDirective } from './kpit-component/custom-directives/contact-number.directive';
 import { ZipCodeDirective } from './kpit-component/custom-directives/zip-code.directive';
 import { TextOnlyDirective } from './kpit-component/custom-directives/text-only.directive';
 import { FocusDirective } from './kpit-component/custom-directives/focus.directive';
@@ -129,6 +129,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     AddZeroForSingalDigitPipe,
     SpinnerComponent,
     ContactNumberDirective,
+    maximumAllowedInputDirective,
     ZipCodeDirective,
     TextOnlyDirective,
     TextNumberOnlyDirective,
@@ -238,6 +239,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     AddZeroForSingalDigitPipe,
     SpinnerComponent,
     ContactNumberDirective,
+    maximumAllowedInputDirective,
     ZipCodeDirective,
     TextOnlyDirective,
     TextNumberOnlyDirective,

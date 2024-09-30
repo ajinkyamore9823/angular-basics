@@ -31,3 +31,30 @@ export class ContactNumberDirective {
 /*
     // jscpd:ignore-end
   */
+
+
+
+@Directive({
+  selector: 'input[maximumAllowedInput]'
+})
+
+export class maximumAllowedInputDirective {
+  @Input() maximumAllowedInputLength;
+  constructor() { }
+
+  @HostListener('paste', ['$event']) onPaste(event) {
+    const len = event.target.value?.length;
+    if (len >= this.maximumAllowedInputLength) {
+      return false;
+    }
+    return true;
+  }
+
+  @HostListener('keypress', ['$event']) onInput(event) {
+    const len = event.target.value?.length;
+    if (len >= this.maximumAllowedInputLength) {
+      return false;
+    }
+    return true;
+  }
+}

@@ -29,9 +29,9 @@ import { MatTableModule } from '@angular/material/table';
 import { AzureMapsModule } from 'ng-azure-maps';
 import * as atlas from 'azure-maps-control';
 
-// export function translatePartialLoader(http: HttpClient) {
-//   return new TranslateHttpLoader(http, 'assets/i18n/', `.json`);
-// }
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 
 /* *****************************************************************************/
 
@@ -73,13 +73,13 @@ export function apiConfigFactory(): Configuration {
     KeycloakAngularModule,
     NgxSpinnerModule,
     ApiModule.forRoot(apiConfigFactory),    // TODO: proper api initialisation
-    // TranslateModule.forRoot({
-    //   loader: {
-    //     provide: TranslateLoader,
-    //     useFactory: translatePartialLoader,
-    //     deps: [HttpClient]
-    //   }
-    // }),
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     NgxPermissionsModule.forRoot(),
     AccessControlModule,
     NgOtpInputModule,

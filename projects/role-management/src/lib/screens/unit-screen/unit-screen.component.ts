@@ -82,7 +82,7 @@ export class UnitScreenComponent implements OnInit {
     this.userProfileForm = this.formBuilder.group({
       emailId: [{ value: '', disabled: true }, [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]],
       phone: [''],
-      address: ['', Validators.maxLength(100)],
+      address: ['', [Validators.maxLength(100), Validators.pattern(new RegExp(/^\S(.*\S)?$/))]],
     });
   }
 
@@ -263,10 +263,14 @@ export class UnitScreenComponent implements OnInit {
   submitClick() {
 
     if (this.unitForm.invalid || this.userProfileForm.invalid || this.languageForm.invalid) {
+      if (this.userProfileForm.controls['phone'].invalid || this.userProfileForm.controls['address'].invalid) {
+        this.intercomService.showToaster('COMMON.PLEASE_ENTER_VALID_DETAILS', '', TOASTER_TYPES.ERROR);
+      } else {
+        this.intercomService.showToaster('COMMON.FILL_MISSING_DETAILS', '', TOASTER_TYPES.ERROR);
+      }
       this.unitForm.markAllAsTouched();
       this.userProfileForm.markAllAsTouched();
       this.languageForm.markAllAsTouched();
-      this.intercomService.showToaster('COMMON.FILL_MISSING_DETAILS', '', TOASTER_TYPES.ERROR);
       return;
     }
 

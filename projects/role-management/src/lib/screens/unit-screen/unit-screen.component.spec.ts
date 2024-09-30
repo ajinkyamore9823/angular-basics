@@ -5,7 +5,7 @@ import { FormBuilder, FormControl, FormGroup, FormsModule, NG_VALUE_ACCESSOR, Re
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { ErrorHandlingService, IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
+import { emailValidator, ErrorHandlingService, IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
 import { of, throwError } from 'rxjs';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AccountResourceService, UnitPreferencesResourceService, UserResourceService } from 'api-lib';
@@ -599,6 +599,21 @@ describe('UnitScreenComponent', () => {
 
     expect(component.unitForm.markAllAsTouched).toHaveBeenCalled();
     expect(intercomService1.showToaster).toHaveBeenCalled();
+
+
+    // ---------------------------------- if condition block ---------------------------------- 
+    const userProfileForm = new FormGroup({
+      emailId: new FormControl('test@gmail.com', Validators.required),
+      phone: new FormControl('9999999999'),
+      address: new FormControl(' pune',Validators.pattern(new RegExp(/^\S(.*\S)?$/)))
+    });
+    component.userProfileForm = userProfileForm;
+
+    component.submitClick();
+
+    expect(component.unitForm.markAllAsTouched).toHaveBeenCalled();
+    expect(intercomService1.showToaster).toHaveBeenCalled();
+
 
   });
 
