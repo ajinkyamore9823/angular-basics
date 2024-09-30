@@ -1637,6 +1637,7 @@
         "STATUS": "Status",
         "TRIPS": "Trips",
         "DATA": "Data",
+        "SERVICE_HISTORY": "Service History",
         "TOTAL": "Total:",
         "FILES": "Files",
         "ENABLE_MESSAGE": "Do you want to track the selected device? Please click yes to proceed.",
@@ -1777,6 +1778,14 @@
         "IMAGES": "Images",
         "VIDEOS": "Videos",
         "OTHERS": "Others"
+      },
+      "SERVICE_HISTORY": {
+        "TOTAL_COUNT": "Total Count",
+        "DATE": "Date",
+        "SERVICE_TYPE": "Service Type",
+        "ODOMETER": "Odometer",
+        "STATUS": "Status",
+        "TECHNICIAN": "Technician"
       },
       "EDIT": {
         "VEHICLE_MANAGEMENT": "Vehicle Management",

@@ -150,15 +150,15 @@
 
             <ngx-datatable-column
               name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.COMPONENT_NAME'|translate}}"
-              prop="componentName" [draggable]="false" [resizeable]="false" [sortable]="false">
+              prop="componentName" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="250">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column headerClass="version-class" cellClass="version-class"
+            <ngx-datatable-column
               name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.VERSION'|translate}}" prop="version"
-              [draggable]="false" [resizeable]="false" [sortable]="false" [width]="3">
+              [draggable]="false" [resizeable]="false" [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
               </ng-template>

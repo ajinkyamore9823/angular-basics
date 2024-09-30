@@ -1076,6 +1076,115 @@
       </div>
     </ng-container>
 
+    <ng-container *ngIf="activeSlide == SERVICE_HISTORY">
+      <div class="service-history-section-1">
+        <div class="col-md-4 vehicle-image">
+          <img class="vehicle-img-size" [src]="vehicleImages[selectedVehicle?.tblVehicleType?.vehicleType]">
+        </div>
+        <div class="col display-web">
+          <div class="col-6 vehicle-card-border-right">
+            <div class="col-md-4 card1">
+              <div class="card-inner-div">
+                <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MODEL'|translate}}</span>
+                <div class="card-value-div">
+                  {{ selectedVehicle?.tblVehicleModel&&selectedVehicle?.tblVehicleModel?.model.replace("STREETFIGHTER","SEDAN") || ''}}</div>
+                </div>
+            </div>
+    
+            <div class="col-md-4 card1 br-none">
+              <div class="card-inner-div">
+                <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.REGISTRATION_NO'|translate}}</span>
+                <div class="card-value-div">{{selectedVehicle?.licenceNo ? selectedVehicle?.licenceNo:selectedVehicle?.chassisNo}}</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="col-md-4 card1">
+              <div class="card-inner-div">
+                <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VIN'|translate}}</span>
+                <div class="card-value-div"> {{selectedVehicle?.vin}} </div>
+              </div>
+            </div>
+            <div class="col-md-4 card1 br-none">
+              <div class="card-inner-div">
+                <span class="card-span">{{getVehicleType(selectedVehicle?.vin)}}</span>
+                <div class="card-value-div"> {{getBatteryFuelVal(selectedVehicle?.vin)}} </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-history-section-2">
+        <div class="total-count"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.TOTAL_COUNT'|translate}} : {{tableData.length}} </div>
+        <div class="service-history-table">
+          <ngx-datatable class="bootstrap" [rows]="paginatedTableData[HISTORY_CURR_PAGE - 1]" [limit]="selectedPageSize"
+          [columnMode]="ColumnMode.force" [headerHeight]="44" rowHeight="50">
+
+          <ngx-datatable-column
+            name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.DATE'|translate}}"
+            prop="serviceDate" [draggable]="false" [resizeable]="false" [sortable]="false">
+            <ng-template let-value="value" ngx-datatable-cell-template>
+              {{value}}
+            </ng-template>
+          </ngx-datatable-column>
+
+          <ngx-datatable-column
+            name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.SERVICE_TYPE'|translate}}"
+            prop="serviceType" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="250">
+            <ng-template let-value="value" ngx-datatable-cell-template>
+              {{value}}
+            </ng-template>
+          </ngx-datatable-column>
+
+          <ngx-datatable-column
+            name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.ODOMETER'|translate}}"
+            prop="odometerReading" [draggable]="false" [resizeable]="false" [sortable]="false">
+            <ng-template let-value="value" ngx-datatable-cell-template>
+              {{value}}
+            </ng-template>
+          </ngx-datatable-column>
+
+          <ngx-datatable-column
+            name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.STATUS'|translate}}"
+            prop="status" [draggable]="false" [resizeable]="false" [sortable]="false">
+            <ng-template let-value="value" ngx-datatable-cell-template>
+              <img class="complete-icon" src="assets/img/Group 16.svg"> {{value}}
+            </ng-template>
+          </ngx-datatable-column>
+
+          <ngx-datatable-column
+            name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.TECHNICIAN'|translate}}"
+            prop="technician" [draggable]="false" [resizeable]="false" [sortable]="false">
+            <ng-template let-value="value" ngx-datatable-cell-template>
+              {{value}}
+            </ng-template>
+          </ngx-datatable-column>
+
+          </ngx-datatable>
+
+          <div *ngIf="paginatedTableData.length === 0" class="emptyMsg">
+            {{'COMMON.NO_DATA_FOUND'| translate}}
+          </div>
+
+          <div class="row-sb p-3 vcenter page-container-top br-none remove-right-left-padding">
+            <div *ngIf="tableData?.length > 5" class="page-size-container">
+              <span class="page-size-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROW_PER_PAGE'|translate}}</span>
+              <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
+                [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+              </app-dropdown>
+            </div>
+            <div *ngIf="HISTORY_PAGES > 1">
+              <pagination #ndgFPg [pageCount]="HISTORY_PAGES" [visiblePages]="selectedPageSize"
+                (afterPageSelected)="afterTablePageSelected($event)" [currentPage]="HISTORY_CURR_PAGE">
+              </pagination>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </ng-container>
+
   </div>
 
   <div #popupTemp class="hidden-container-vehicle-monitor">

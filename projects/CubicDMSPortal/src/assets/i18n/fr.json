@@ -1636,6 +1636,7 @@
         "STATUS": "Statut",
         "TRIPS": "Voyages",
         "DATA": "Données",
+        "SERVICE_HISTORY": "Historique des services",
         "TOTAL": "Total:",
         "FILES": "Fichiers",
         "ENABLE_MESSAGE": "Voulez-vous suivre l'appareil sélectionné? Veuillez cliquer sur oui pour continuer.",
@@ -1775,6 +1776,14 @@
         "IMAGES": "Images",
         "VIDEOS": "Vidéos",
         "OTHERS": "Autres"
+      },
+      "SERVICE_HISTORY": {
+        "TOTAL_COUNT": "Nombre total",
+        "DATE": "DATE",
+        "SERVICE_TYPE": "TYPE DE SERVICE",
+        "ODOMETER": "ODOMÈTRE",
+        "STATUS": "STATUT",
+        "TECHNICIAN": "TECHNICIENNE"
       },
       "EDIT": {
         "VEHICLE_MANAGEMENT": "Gestion des véhicules",
