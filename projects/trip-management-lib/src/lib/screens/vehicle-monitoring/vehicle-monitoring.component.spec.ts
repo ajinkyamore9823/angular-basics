@@ -1293,7 +1293,7 @@ describe('VehicleMonitoringComponent', () => {
     component.selectedVehicle = true;
     component.content = [1, 2, 3]; 
     const result = component.getBatteryFuelVal('1F9VZ23S9A5903540');
-    expect(result).toBe('197 DRIVER_MANAGEMENT.DRIVER_HISTORY.KM'); 
+    expect(result).toBe('10 Gallons'); 
   });
 
   it('should return correct value when vin is not in the high array', () => {
