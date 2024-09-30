@@ -10,14 +10,16 @@
     <app-customer-selection-dropdown></app-customer-selection-dropdown>
 
     <div class="cus-name-div">
-      <div [matMenuTriggerFor]="menu" class="row-sb vcenter img-name-div">
+      <div [matMenuTriggerFor]="menu" #logoutMenu="matMenuTrigger" class="row-sb vcenter img-name-div">
         <div *ngIf="loggedInUser.imageUrl" class="profile-round">
           <img src="assets/img/user-profile-placeholder.svg" height="100%" width="100%" alt="User Profile">
         </div>
         <div *ngIf="!loggedInUser.imageUrl" class="user-fab">
           {{ getCustomerProfileLetters(loggedInUser.firstName + ' ' + loggedInUser.lastName) }}
         </div>
-        <mat-icon class="mx-1 expand-more-drop">expand_more</mat-icon>
+        <mat-icon *ngIf="!logoutMenu.menuOpen" class="mx-1 expand-more-drop">expand_more</mat-icon>
+        <mat-icon *ngIf="logoutMenu.menuOpen" class="mx-1 expand-more-drop">expand_less</mat-icon>
+
       </div>
       <mat-menu #menu="matMenu" class="language-filter-box-menu">
         <div>

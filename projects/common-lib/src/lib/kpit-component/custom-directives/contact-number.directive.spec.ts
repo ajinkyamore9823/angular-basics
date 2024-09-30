@@ -1,10 +1,10 @@
-import { ContactNumberDirective } from './contact-number.directive';
+import { ContactNumberDirective, maximumAllowedInputDirective } from './contact-number.directive';
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { Component, DebugElement } from '@angular/core';
 import { By } from '@angular/platform-browser';
 
 @Component({
-    template: '<input type="text" ContactNumber>'
+    template: '<input type="text" ContactNumber maximumAllowedInput [maximumAllowedInputLength]=2>'
 })
 class TestContactNumberDirectiveComponent {
 }
@@ -41,5 +41,37 @@ describe('ContactNumberDirective', () => {
         expect(directive.onInput( { keyCode: 33 })).toBeFalsy();
         expect(directive.onInput( { keyCode: 60 })).toBeFalsy();
         expect(directive.onInput( { keyCode: 95 })).toBeFalsy();
+    });
+});
+
+
+
+
+describe('maximumAllowedInputDirective', () => {
+    let component: TestContactNumberDirectiveComponent;
+    let fixture: ComponentFixture<TestContactNumberDirectiveComponent>;
+    let inputEl: DebugElement;
+
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            declarations: [TestContactNumberDirectiveComponent, maximumAllowedInputDirective]
+        });
+        fixture = TestBed.createComponent(TestContactNumberDirectiveComponent);
+        component = fixture.componentInstance;
+        inputEl = fixture.debugElement.query(By.css('input'));
+    });
+
+    it('should return true for numbers keypress', () => {
+        const directive = new maximumAllowedInputDirective();
+        inputEl.triggerEventHandler('keypress', { key: '1', target:{value:'1'} });
+        fixture.detectChanges();
+        expect(directive.onInput( { key: '1', target:{value:'1'} })).toBeTruthy();
+    });
+
+    it('should return true for numbers paste', () => {
+        const directive = new maximumAllowedInputDirective();
+        inputEl.triggerEventHandler('paste', { key: '1', target:{value:'1'} });
+        fixture.detectChanges();
+        expect(directive.onPaste( { key: '1', target:{value:'1'} })).toBeTruthy();
     });
 });

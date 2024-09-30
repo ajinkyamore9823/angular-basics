@@ -3093,11 +3093,11 @@
     "SELECT_ALL_VEHICLES": "Select all vehicles",
     "SUCCESS":"Success",
     "MUST_BE_BETWEEN_TWO_NUMBERS":"Must be between {{minlength}} and {{maxlength}} characters",
-    "MINIMUM_NUMBER_REQUIRED":"Minimum {{minlength}} numbers required",
+    "MINIMUM_NUMBER_REQUIRED":"Minimum {{minlength}} digits required",
     "MINIMUM_CHAR_REQUIRED":"Minimum {{ minlength }} characters required",
-    "MAXIMUM_NUMBERS_ALLOWED":"Maximum {{ maxlength }} numbers allowed",
+    "MAXIMUM_NUMBERS_ALLOWED":"Maximum {{ maxlength }} digits allowed",
     "MAXIMUM_CHARS_ALLOWED":"Maximum {{ maxlength }} characters allowed",
-    "NO_LEADING_TRAILING_SPACES.":"Please ensure there are no leading or trailing spaces.",
+    "NO_LEADING_TRAILING_SPACES":"Please ensure there are no leading or trailing spaces.",
     "INSTRUCTIONS_PROVIDED":"Please follow naming rules as per instructions provided in (i)",
     "ALPHANUMERIC_DASH_DOT_VALIDATION":"Must contain alphanumeric characters, dash and dot",
     "NO_DATA_TO_DISPLAY":"No data to display",
@@ -3126,8 +3126,9 @@
     "VALID_MOBILE_NUMBER_VALIDATION":"Please enter valid mobile number",
     "PAGE_LEAVE_TITLE":"Changes Not Saved",
     "PAGE_LEAVE_DESCRIPTION":"You have unsaved changes. Please submit your changes or cancel session before proceeding somewhere else.",
-    "PAGE_LEAVE_CONFIRMATION":"Are you sure you want to proceed?"
-
+    "PAGE_LEAVE_CONFIRMATION":"Are you sure you want to proceed?",
+    "LOADING":"Loading...",
+    "PLEASE_ENTER_VALID_DETAILS":"Please enter valid details"
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",

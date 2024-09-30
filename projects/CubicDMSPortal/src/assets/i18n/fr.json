@@ -3095,7 +3095,7 @@
     "MINIMUM_CHAR_REQUIRED": "Minimum {{minlength}} numéros requis",
     "MAXIMUM_NUMBERS_ALLOWED": "Maximum {{ maxlength }} numéros autorisés",
     "MAXIMUM_CHARS_ALLOWED": "Maximum {{ maxlength }} caractères autorisés",
-    "NO_LEADING_TRAILING_SPACES.": "Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin.",
+    "NO_LEADING_TRAILING_SPACES": "Veuillez vous assurer qu'il n'y a pas d'espaces de début ou de fin.",
     "INSTRUCTIONS_PROVIDED": "Veuillez suivre les règles de dénomination conformément aux instructions fournies dans (i)",
     "ALPHANUMERIC_DASH_DOT_VALIDATION": "Doit contenir des caractères alphanumériques, un tiret et un point",
     "PLEASE_SELECT_TODAY_OR_FUTURE_DATE":"Veuillez sélectionner une date d'aujourd'hui ou une date ultérieure comme date d'activation !",
@@ -3124,7 +3124,9 @@
     "VALID_MOBILE_NUMBER_VALIDATION": "Veuillez saisir un numéro de téléphone mobile valide",
     "PAGE_LEAVE_TITLE": "Modifications non enregistrées",
     "PAGE_LEAVE_DESCRIPTION": "Vous avez des modifications non enregistrées. Veuillez soumettre vos modifications ou annuler la session avant de poursuivre ailleurs.",
-    "PAGE_LEAVE_CONFIRMATION": "Êtes-vous sûr de vouloir poursuivre ?"
+    "PAGE_LEAVE_CONFIRMATION": "Êtes-vous sûr de vouloir poursuivre ?",
+    "LOADING":"Chargement...",
+    "PLEASE_ENTER_VALID_DETAILS":"Veuillez saisir des informations valides"
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",

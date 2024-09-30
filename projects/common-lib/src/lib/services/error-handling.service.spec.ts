@@ -177,12 +177,12 @@ describe('ErrorHandlingService', () => {
   });
 
   it('should return "Password requirements not matching" error message', () => {
-    const passwordPattern = '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\\d$@$!%*?&].{0,99}$';
+    const passwordPattern = '(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&].{0,99}';
     const formControl = new FormControl('password', Validators.pattern(passwordPattern));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
-    expect(result.getErrorMsg).toBe('');
+    expect(result.getErrorMsg).toBe('COMMON.USERNAME_REQUIREMENTS_NOT_MATCHING');
   });
 
   it('should return "only letters, numbers, spaces & \\"-\\"" error message', () => {
@@ -400,5 +400,45 @@ describe('ErrorHandlingService', () => {
     expect(result.hasError).toBe(true);
     expect(translateService.instant).toHaveBeenCalledWith('COMMON.ALPHANUMERIC_DASH_DOT_VALIDATION');
     expect(result.getErrorMsg).toBe('COMMON.ALPHANUMERIC_DASH_DOT_VALIDATION');
+  });
+
+  it('should handle mobilePhonePattern error', () => {
+    const mobilePhonePattern = /^(\+\d{1,3}[\s]?)?\d{10}$/;
+    const formControl = new FormControl('invalid_', Validators.pattern(mobilePhonePattern));
+    formControl.markAsTouched();
+
+    const result = service.getErrorMsgsForFields(formControl);
+
+    expect(result.hasError).toBe(true);
+    expect(translateService.instant).toHaveBeenCalledWith('COMMON.VALID_MOBILE_NUMBER_VALIDATION');
+    expect(result.getErrorMsg).toBe('COMMON.VALID_MOBILE_NUMBER_VALIDATION');
+  });
+
+  it('should handle startAlphanumericSpace error', () => {
+    const startAlphanumericSpace = /^(?! )[A-Za-z0-9 ]*$/;
+    const formControl = new FormControl('invalid_@', Validators.pattern(startAlphanumericSpace));
+    formControl.markAsTouched();
+
+    const result = service.getErrorMsgsForFields(formControl);
+
+    expect(result.hasError).toBe(true);
+    expect(translateService.instant).toHaveBeenCalledWith('COMMON.MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS');
+    expect(result.getErrorMsg).toBe('COMMON.MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS');
+  });
+
+  it('should return "minlength Number" error message', () => {
+    const formControl = new FormControl('999', Validators.minLength(5));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl,true,'Number');
+    expect(result.hasError).toBe(true);
+    expect(translateService.instant).toHaveBeenCalled();
+  });
+
+  it('should return "maxlength Number" error message', () => {
+    const formControl = new FormControl('999999', Validators.maxLength(5));
+    formControl.markAsTouched();
+    const result = errorHandlingService.getErrorMsgsForFields(formControl,true,'Number');
+    expect(result.hasError).toBe(true);
+    expect(translateService.instant).toHaveBeenCalled();
   });
 });
