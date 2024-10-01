@@ -44,6 +44,24 @@ describe('VehicleMonitoringComponent', () => {
   let mockEvent: any;
   let httpMock: HttpTestingController;
 
+  const mockServiceHistoryData = {
+    content: [
+      {
+        serviceDate : "Sep 30, 2024, 01:06 PM",
+        serviceType : "Routine Maintenance",
+        odometerReading : "19,946 Miles",
+        technician : "John Smit",
+        status : "Completed"
+      },
+      {
+        serviceDate: "May 23, 2024, 05:07 PM",
+        serviceType: "Routine Maintenance",
+        odometerReading: "17,311 Miles",
+        technician: "John Smith",
+        status: "Completed"
+      }
+    ]
+  }
 
   const mockVehicleResponse = {
     content: [
@@ -162,6 +180,7 @@ describe('VehicleMonitoringComponent', () => {
       publish: (key,value)=>({})
     });
     const vehicleResourceServiceStub = () => ({
+      getLatestServiceHistoriesByVehicleIdUsingGET:(customerId,p1) => ({subscribe: (callback) => callback(mockServiceHistoryData)}),
       getAllVehicleDetailsUsingGET:(customerId,p1,p2,p3,p4,p5,p6,p7,p8) => ({ subscribe: (callback) => callback(mockVehicleResponse) }),
       getVehicleUsingGET:(customerId) => ({ subscribe: (callback) => callback(mockVehicleResponse.content) }),
       getVehicleComponentsByVehicleIdUsingGET:(customerId) => ({ subscribe: (callback) => callback(vehicleHealthResponse) }),
@@ -1566,6 +1585,80 @@ describe('VehicleMonitoringComponent', () => {
 
     expect(component.getFilterVehicles).toHaveBeenCalled(); 
     expect(component.showFilter).toBeTruthy(); 
+  });
+
+
+  it('should fetch service histories successfully and update table data', () => {
+    const selectedCustomerId = 1;
+    const selectedVehicle = { vehicleId: 2 };
+    const vehicleResourceServiceSpy = spyOn(component.vehicleResourceService, 'getLatestServiceHistoriesByVehicleIdUsingGET').and.returnValue(of<any>(mockServiceHistoryData));
+    const createPaginationSpy = spyOn(component, 'createPagination');
+    component.selectedCustomerId = selectedCustomerId;
+    component.selectedVehicle = selectedVehicle;
+  
+    component.serviceHistoryTableData();
+  
+    expect(vehicleResourceServiceSpy).toHaveBeenCalledTimes(1);
+    expect(component.tableData).toEqual(mockServiceHistoryData.content);
+    expect(createPaginationSpy).toHaveBeenCalledTimes(1);
+  });
+  
+  it('should handle service history fetch error and display toast', () => {
+    const selectedCustomerId = 1;
+    const selectedVehicle = { vehicleId: 2 };
+    const errorMock = { error: { detail: 'error.detail' } };
+    const vehicleResourceServiceSpy = spyOn(component.vehicleResourceService, 'getLatestServiceHistoriesByVehicleIdUsingGET').and.returnValue(throwError(() => errorMock));
+  
+    component.selectedCustomerId = selectedCustomerId;
+    component.selectedVehicle = selectedVehicle;
+  
+    component.serviceHistoryTableData();
+  
+    expect(vehicleResourceServiceSpy).toHaveBeenCalledTimes(1);
+    expect(component.tableData).toEqual([]);
+    expect(component.paginatedTableData).toEqual([]);
+    expect(component.HISTORY_PAGES).toBe(0);
+  });
+
+
+  it('should create pagination when tableData is present', () => {
+    const tableData = [1, 2, 3, 4, 5];
+    const selectedPageSize = 2;
+    component.tableData = tableData;
+    component.selectedPageSize = selectedPageSize;
+  
+    component.createPagination();
+  
+    expect(component.paginatedTableData).not.toBeUndefined();
+    expect(component.HISTORY_CURR_PAGE).toBe(1);
+    expect(component.HISTORY_PAGES).toBe(Math.ceil(tableData.length / selectedPageSize));
+  });
+  
+  it('should create pagination when tableData is empty', () => {
+    component.tableData = [];
+  
+    component.createPagination();
+  
+    expect(component.paginatedTableData).toEqual([[]]);
+    expect(component.HISTORY_CURR_PAGE).toBe(1);
+    expect(component.HISTORY_PAGES).toBe(1);
+  });
+
+  it('should update selectedPageSize and call serviceHistoryTableData', () => {
+    const event = { value: 10 }
+    const serviceHistoryTableDataSpy = spyOn(component, 'serviceHistoryTableData');
+  
+    component.afterSelectingPageSize(event);
+  
+    expect(component.selectedPageSize).toBe(event.value);
+    expect(component.HISTORY_CURR_PAGE).toBe(1);
+    expect(serviceHistoryTableDataSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('should update HISTORY_CURR_PAGE', () => {
+    const page = 2;
+    component.afterTablePageSelected(page);
+    expect(component.HISTORY_CURR_PAGE).toBe(page);
   });
   
 });
