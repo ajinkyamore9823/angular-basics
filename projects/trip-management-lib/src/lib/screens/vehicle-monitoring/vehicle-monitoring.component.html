@@ -56,9 +56,8 @@
                   {{'COMMON.NO_DATA_AVAILABLE' | translate}} </mat-option>
                 <mat-option *ngFor="let item of vehicleTypes" [value]="item">
                   <div class="option-name-class">
-                    <span class="panel-checkbox">
-                      <img class="disp-none wd" [class.selection-check]="item == selectedVehicleType" 
-                      src="assets/img/trip_selected_driver.png" alt="">
+                    <span *ngIf="item == selectedVehicleType">
+                      <img src="assets/img/trip_selected_driver.png" class="wd">
                     </span>
                     {{item}}
                   </div>
@@ -79,9 +78,8 @@
                     {{'COMMON.NO_DATA_AVAILABLE' | translate}} </mat-option>
                   <mat-option *ngFor="let item of fuelTypes" [value]="item">
                     <div class="option-name-class">
-                      <span class="panel-checkbox">
-                        <img class="disp-none wd" [class.selection-check]="item == selectedFuelType" 
-                        src="assets/img/trip_selected_driver.png" alt="">
+                      <span *ngIf="item == selectedFuelType" >
+                        <img class="wd" src="assets/img/trip_selected_driver.png" alt="">
                       </span>
                       {{item}}
                     </div>
