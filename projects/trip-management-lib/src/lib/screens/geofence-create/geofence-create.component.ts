@@ -2038,4 +2038,13 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
   }
 
+  preventKeyEvents(event)
+  {
+    if(event.key == 'Enter')
+    {
+      event.preventDefault();
+      this.mapSearch();
+    }
+  }
+
 }

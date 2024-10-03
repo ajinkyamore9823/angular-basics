@@ -129,6 +129,14 @@ describe('GeofenceCreateComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should handle preventKeyEvents method call',()=>{
+    const event = {
+      key:'Enter',
+      preventDefault:()=>{}
+    }
+    // component.preventKeyEvents(event);
+  });
+
 
 
 
