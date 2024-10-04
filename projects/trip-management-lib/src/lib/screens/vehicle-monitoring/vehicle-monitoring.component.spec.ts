@@ -1302,24 +1302,29 @@ describe('VehicleMonitoringComponent', () => {
   });
 
 
-  it('should return undefined if selectedVehicle is not set', () => {
-    component.selectedVehicle = undefined;
-    const result = component.getBatteryFuelVal('1F9VZ23S9A5903540');
-    expect(result).toBeUndefined();
+  
+
+  it('should return battery fuel value with percentage for Electric vehicle', () => {
+    component.selectedVehicle = {
+      vehicleFuelTypeDTO: {
+        fuelBatteryRemaining: 50,
+        fuelTypeName: 'Electric'
+      }
+    };
+    const result = component.getBatteryFuelVal();
+    expect(result).toBe('50 %');
   });
 
-  it('should return correct value when vin is in the high array', () => {
-    component.selectedVehicle = true;
-    component.content = [1, 2, 3]; 
-    const result = component.getBatteryFuelVal('1F9VZ23S9A5903540');
-    expect(result).toBe('10 Gallons'); 
-  });
-
-  it('should return correct value when vin is not in the high array', () => {
-    component.selectedVehicle = true;
-    component.content = [1, 2]; 
-    const result = component.getBatteryFuelVal('ZDMGAHRWXKB002214'); 
-    expect(result).toBe('48%'); 
+  it('should return battery fuel value with unit for non-Electric vehicle', () => {
+    component.selectedVehicle = {
+      vehicleFuelTypeDTO: {
+        fuelBatteryRemaining: 50,
+        fuelTypeName: 'Gas',
+        fuelUnit: 'Gallons'
+      }
+    };
+    const result = component.getBatteryFuelVal();
+    expect(result).toBe('50 Gallons');
   });
 
   it('should return the same array when the number of chunks is 1', () => {
@@ -1539,24 +1544,29 @@ describe('VehicleMonitoringComponent', () => {
   //   expect(component.loading).toBeFalsy();
   // });
 
-  it('should return FUEL translation if selectedVehicle is true and vin is in high array', () => {
-    const vin = '1F9VZ23S9A5903540'; 
-    spyOn(translateService, 'instant').and.callFake((key: string) => key);
 
-    const result = component.getVehicleType(vin);
-
-    expect(translateService.instant).toHaveBeenCalledWith(component.FUEL);
-    expect(result).toBe(component.FUEL);
+  it('should return Battery for Electric vehicle', () => {
+    let selectedVehicle = {
+      vehicleFuelTypeDTO: {
+        fuelTypeName: 'Electric'
+      }
+    };
+    component.selectedVehicle = selectedVehicle;  
+    spyOn(translateService, 'instant').and.callFake(key => key);
+    const result = component.getVehicleType();
+    expect(result).toBe(component.BATTERY);
   });
 
-  it('should return BATTERY translation if selectedVehicle is true and vin is not in high array', () => {
-    const vin = 'ZDMGAHRWXKB002214'; 
-    spyOn(translateService, 'instant').and.callFake((key: string) => key);
-
-    const result = component.getVehicleType(vin);
-
-    expect(translateService.instant).toHaveBeenCalledWith(component.BATTERY);
-    expect(result).toBe(component.BATTERY);
+  it('should return Fuel for Non-Electric vehicle', () => {
+    let selectedVehicle = {
+      vehicleFuelTypeDTO: {
+        fuelTypeName: 'Gas'
+      }
+    };
+    component.selectedVehicle = selectedVehicle;  
+    const result = component.getVehicleType();
+    spyOn(translateService, 'instant').and.callFake(key => key);
+    expect(result).toBe(component.FUEL);
   });
 
   it('should navigate to the vehicle component list page with correct query parameters when vehicleId is present', () => {
