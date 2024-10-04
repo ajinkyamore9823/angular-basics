@@ -744,7 +744,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     // this.intercom.getPersist('selectedVehicle')
     if (event && event.vehicleId) {
       this.vehicleResourceService.getVehicleUsingGET(event.vehicleId).subscribe(response => {
-        this.userPreDistance = this.selectedVehicle.userPrefUnitDistance || this.selectedVehicle.systemDefaultUnitDistance;        if (this.topicSubscription != undefined) {
+        this.userPreDistance = this.selectedVehicle.userPrefUnitDistance || this.selectedVehicle.systemDefaultUnitDistance;        
+        if (this.topicSubscription != undefined) {
           this.unSubscribeLiveLocation();
         }
         this.selectedVehicle = response[0];
@@ -1830,25 +1831,22 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   //   }
   // }
 
-  getVehicleType(vin) {
+  getVehicleType() {
     if (this.selectedVehicle) {
-      if (this.high.includes(vin)) {
-        return this.translateService.instant(this.FUEL)
-      } else {
+      if (this.selectedVehicle.vehicleFuelTypeDTO.fuelTypeName === 'Electric') {
         return this.translateService.instant(this.BATTERY)
+      } else {
+        return this.translateService.instant(this.FUEL)
       }
     } 
   }
 
-  getBatteryFuelVal(vin) {
+  getBatteryFuelVal() {
     if (this.selectedVehicle) {
-      if (this.high.includes(vin)) {
-        const unit = this.selectedVehicle.userPrefUnitDistance === 'miles' ? this.translateService.instant(this.MILES) : this.translateService.instant(this.KM);
-        // return 200 - this.content?.length + ' ' + unit
-        return '10 Gallons';
-      } else {
-        return 50 - this.content?.length + '%'
-      }
+      const value = this.selectedVehicle.vehicleFuelTypeDTO.fuelBatteryRemaining;
+      const unit = this.selectedVehicle.vehicleFuelTypeDTO.fuelTypeName === 'Electric' ? 
+                   '%' : this.selectedVehicle.vehicleFuelTypeDTO.fuelUnit;
+      return value + ' ' + unit;
     }
   }
 
