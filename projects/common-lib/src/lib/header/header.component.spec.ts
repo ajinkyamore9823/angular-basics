@@ -13,9 +13,10 @@ describe('HeaderComponent', () => {
   let localStorageService: Partial<LocalStorageService>;
 
   beforeEach(() => {
-    const intercomServiceStub = () => ({ 
+    const intercomServiceStub = () => ({  
       doLogout: {},
-      getPersist: string => ({ Name: {} })
+      getPersist: string => ({ Name: {} }),
+      publish: (string, any) => ({})
      });
     const localStorageServiceStub = () => ({ getItem: string => ({}) });
     TestBed.configureTestingModule({

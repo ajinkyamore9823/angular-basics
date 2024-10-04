@@ -146,18 +146,16 @@
   display: flex;
   align-items: flex-start;
   column-gap: 36px;
+  min-height: 75px;
 }
 
-.mt-31 {
-  margin-top: 31px;
-}
 
 .mr-top-50 {
   margin-top: 50px;
 }
 
 .width-87 {
-  width: 87.5%;
+  width: 87.6%;
 }
 
 .unit-card-top-title-button {
@@ -165,6 +163,10 @@
   justify-content: space-between;
   align-items: center;
   padding: 30px;
+}
+
+.col-gap-phone{
+  column-gap: 47px;
 }
 
 .unit-card-label {
@@ -214,8 +216,8 @@
   padding: 0;
 }
 
-.address-textarea{
-  resize: none;
+.unit-pr-0 {
+  padding-right: 0;
 }
 
 .min-75-height{
