@@ -1,9 +1,9 @@
-@import "~bootstrap/scss/functions";
-@import "~bootstrap/scss/variables";
-@import "~bootstrap/scss/variables-dark";
-@import "~bootstrap/scss/mixins";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/mixins";
 //@import "~bootstrap/scss/reboot";   //it make custor pointer on buttton
-@import "~bootstrap/scss/grid"; // add the grid
+@import "bootstrap/scss/grid"; // add the grid
 
 .input:-webkit-autofill {
     -webkit-box-shadow: 0 0 0px 1000px white inset;

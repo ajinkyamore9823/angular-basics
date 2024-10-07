@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES, UserAuthority } from 'common-lib';
 // import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
@@ -54,7 +54,7 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {x
     permissions:[UserAuthority.DEVICE.CREATE_COMMAND_DEFINITION,UserAuthority.DEVICE.CREATE_COMMAND_DEFINITION],
   };
 
-  newDeviceForm: FormGroup;
+  newDeviceForm: UntypedFormGroup;
   missedFields: string[] = [];
   selectedProtocolId: number ;
   selectedOTAId = 2;
@@ -187,12 +187,12 @@ export class NewDeviceScreenComponent implements OnInit, OnDestroy {x
       }
     );
    
-    this.newDeviceForm = new FormGroup({
-      deviceTypeName: new FormControl(null,
+    this.newDeviceForm = new UntypedFormGroup({
+      deviceTypeName: new UntypedFormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([-. &_a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(255), Validators.minLength(3)]),
-      deviceType: new FormControl(null,
+      deviceType: new UntypedFormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([_a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(20), Validators.minLength(3)]),
-      acronym: new FormControl(null,
+      acronym: new UntypedFormControl(null,
         [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z0-9])([_a-zA-Z0-9]+[a-zA-Z0-9])?$/)), Validators.maxLength(20), Validators.minLength(2)])
 
     });

@@ -1,5 +1,5 @@
 import { ChangeDetectorRef,Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
 import { ErrorHandlingService, IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from "common-lib";
@@ -8,10 +8,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { MatStepper } from '@angular/material/stepper';
 import { TripSuccessPopupComponent } from '../../components/trip-success-popup/trip-success-popup.component';
 import { MatDialog } from '@angular/material/dialog';
-import * as moment_ from "moment";
+import  moment from "moment";
 import { TranslateService } from '@ngx-translate/core';
 declare let FullscreenControl;
-const moment = moment_;
+// const moment = moment_;
 /*
     // jscpd:ignore-start
   */
@@ -44,7 +44,7 @@ export class EditTripDetailsComponent implements OnInit {
     tabs: [this.ROUTE_DETAILS_EDIT]
   };
   public activeSlide = this.ROUTE_DETAILS_EDIT;
-  public vehicleForm: FormGroup;
+  public vehicleForm: UntypedFormGroup;
   public showCal = false;
   public allGeofenceMap: Atlas.Map;
   public isFindBtnClick = false;
@@ -84,7 +84,7 @@ export class EditTripDetailsComponent implements OnInit {
 
   constructor(
     private intercom: IntercomService,
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     public errorHandlingService: ErrorHandlingService,
     private planTripControllerService: PlanTripControllerService,
     private dialog: MatDialog,

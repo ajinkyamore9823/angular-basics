@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MatStepper } from '@angular/material/stepper';
 import { Router } from '@angular/router';
@@ -30,7 +30,7 @@ export class CreateProgramComponent implements OnInit {
 
   @ViewChild('stepper')  myStepper: MatStepper;
 
-  firstFormGroup: FormGroup;
+  firstFormGroup: UntypedFormGroup;
 
   contentOptions = {
     createBtn: 'INFOTAINMENT_MANAGEMENT.PROGRAM_MANAGEMENT.CREATE_PROGRAM.SUBMIT',
@@ -42,7 +42,7 @@ export class CreateProgramComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private _formBuilder: FormBuilder,
+    private _formBuilder: UntypedFormBuilder,
     private intercom: IntercomService,
     private dialog: MatDialog,
     public programDataResourceService: ProgramDataResourceService,

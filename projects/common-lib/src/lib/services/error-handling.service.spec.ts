@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { SnackBarService } from './snack-bar.service';
 import { Router } from '@angular/router';
 import { ErrorType } from '../kpit-component/models/error-config.model';
-import { AbstractControl, FormControl, Validators } from '@angular/forms';
+import { AbstractControl, UntypedFormControl, Validators } from '@angular/forms';
 import { ErrorHandlingService } from './error-handling.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
@@ -99,14 +99,14 @@ describe('ErrorHandlingService', () => {
   });
 
   it('should return no error message when the form control has not been touched and needTouched is true', () => {
-    const formControl = new FormControl('', Validators.required);
+    const formControl = new UntypedFormControl('', Validators.required);
     const result = errorHandlingService.getErrorMsgsForFields(formControl, true);
     expect(result.hasError).toBe(false);
     expect(result.getErrorMsg).toBe('');
   });
 
   it('should return "Cannot be left blank" error message when the form control is required and touched', () => {
-    const formControl = new FormControl('', Validators.required);
+    const formControl = new UntypedFormControl('', Validators.required);
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -114,7 +114,7 @@ describe('ErrorHandlingService', () => {
   });
 
   it('should return combined error message for minlength and maxlength', () => {
-    const formControl = new FormControl('abcd', [Validators.minLength(5), Validators.maxLength(10)]);
+    const formControl = new UntypedFormControl('abcd', [Validators.minLength(5), Validators.maxLength(10)]);
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -124,7 +124,7 @@ describe('ErrorHandlingService', () => {
   it('should return specific error message for minlength with contactNoPattern', () => {
     const contactNoPattern = '/^[+]?[0-9 ]+$/';
     const patternError = new RegExp(contactNoPattern); // Convert string to RegExp
-    const formControl = new FormControl('123', [Validators.minLength(5), Validators.pattern(patternError)]);
+    const formControl = new UntypedFormControl('123', [Validators.minLength(5), Validators.pattern(patternError)]);
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -132,7 +132,7 @@ describe('ErrorHandlingService', () => {
   });
   
   it('should return specific error message for minlength', () => {
-    const formControl = new FormControl('abcd', Validators.minLength(5));
+    const formControl = new UntypedFormControl('abcd', Validators.minLength(5));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -142,7 +142,7 @@ describe('ErrorHandlingService', () => {
   it('should return specific error message for maxlength with contactNoPattern', () => {
     const contactNoPattern = '/^[+]?[0-9 ]+$/';
     const patternError = new RegExp(contactNoPattern);
-    const formControl = new FormControl('1234567890', [Validators.maxLength(5), Validators.pattern(patternError)]);
+    const formControl = new UntypedFormControl('1234567890', [Validators.maxLength(5), Validators.pattern(patternError)]);
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -150,7 +150,7 @@ describe('ErrorHandlingService', () => {
   });
 
   it('should return "Password mismatch" error message', () => {
-    const formControl = new FormControl('password1');
+    const formControl = new UntypedFormControl('password1');
     formControl.setErrors({ doesMatchPassword: true });
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
@@ -159,7 +159,7 @@ describe('ErrorHandlingService', () => {
   });
 
   it('should return "Invalid email" error message', () => {
-    const formControl = new FormControl('invalidemail');
+    const formControl = new UntypedFormControl('invalidemail');
     formControl.setErrors({ email: true });
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
@@ -168,7 +168,7 @@ describe('ErrorHandlingService', () => {
   });
 
   it('should return "Username requirements not matching" error message', () => {
-    const formControl = new FormControl('username!');
+    const formControl = new UntypedFormControl('username!');
     formControl.setErrors({ Username: true });
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
@@ -177,8 +177,8 @@ describe('ErrorHandlingService', () => {
   });
 
   it('should return "Password requirements not matching" error message', () => {
-    const passwordPattern = '(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&].{0,99}';
-    const formControl = new FormControl('password', Validators.pattern(passwordPattern));
+    const passwordPattern = '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\\d$@$!%*?&].{0,99}$';
+    const formControl = new UntypedFormControl('password', Validators.pattern(passwordPattern));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -187,7 +187,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return "only letters, numbers, spaces & \\"-\\"" error message', () => {
     const alphaNumericSpaceHyphenPattern = /^[a-zA-Z0-9- ]+$/;
-    const formControl = new FormControl('abc@123', Validators.pattern(alphaNumericSpaceHyphenPattern));
+    const formControl = new UntypedFormControl('abc@123', Validators.pattern(alphaNumericSpaceHyphenPattern));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -196,7 +196,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return empty error message when no pattern error', () => {
     const alphaNumericPattern = /^[a-zA-Z0-9]+$/;
-    const formControl = new FormControl('abc123', Validators.pattern(alphaNumericPattern));
+    const formControl = new UntypedFormControl('abc123', Validators.pattern(alphaNumericPattern));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(false);
@@ -205,7 +205,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return "only letters, numbers & spaces" error message', () => {
     const alphaNumericSpacePattern = /^[a-zA-Z0-9 ]+$/;
-    const formControl = new FormControl('abc123@xyz', Validators.pattern(alphaNumericSpacePattern));
+    const formControl = new UntypedFormControl('abc123@xyz', Validators.pattern(alphaNumericSpacePattern));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -214,7 +214,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return "only "+", numbers & spaces" error message', () => {
     const contactNoPattern = /^[+]?[0-9 ]+$/;
-    const formControl = new FormControl('abcd', Validators.pattern(contactNoPattern));
+    const formControl = new UntypedFormControl('abcd', Validators.pattern(contactNoPattern));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -223,7 +223,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return "only letters, special letters & \\"-\\"" error message', () => {
     const alphaNumericHyphenSpecialLettersPattern = /^[a-zA-Z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF-]*$/;
-    const formControl = new FormControl('abc_123', Validators.pattern(alphaNumericHyphenSpecialLettersPattern));
+    const formControl = new UntypedFormControl('abc_123', Validators.pattern(alphaNumericHyphenSpecialLettersPattern));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -232,7 +232,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return "only letters, special letters & spaces" error message', () => {
     const alphaNumericSpacesSpecialLettersPattern = /^[a-zA-Z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF ]*$/;
-    const formControl = new FormControl('abc@123', Validators.pattern(alphaNumericSpacesSpecialLettersPattern));
+    const formControl = new UntypedFormControl('abc@123', Validators.pattern(alphaNumericSpacesSpecialLettersPattern));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -241,7 +241,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return "only numbers & \\".\\"" error message', () => {
     const numberDotsPattern = /^[0-9.]+$/;
-    const formControl = new FormControl('abc', Validators.pattern(numberDotsPattern));
+    const formControl = new UntypedFormControl('abc', Validators.pattern(numberDotsPattern));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -250,7 +250,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return "only letters & numbers" error message', () => {
     const alphaNumericPattern = /^[a-zA-Z0-9]+$/;
-    const formControl = new FormControl('@#$%', Validators.pattern(alphaNumericPattern));
+    const formControl = new UntypedFormControl('@#$%', Validators.pattern(alphaNumericPattern));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -259,7 +259,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return "Email validation failed" error message', () => {
     const emailPattern = /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.\w[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/;
-    const formControl = new FormControl('invalidEmail', Validators.pattern(emailPattern));
+    const formControl = new UntypedFormControl('invalidEmail', Validators.pattern(emailPattern));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -268,7 +268,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return "Email validation failed" error message', () => {
     const emailPattern = /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.\w[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/;
-    const formControl = new FormControl('invalidEmail', Validators.pattern(emailPattern));
+    const formControl = new UntypedFormControl('invalidEmail', Validators.pattern(emailPattern));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -277,7 +277,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return "Must starts & ends with Alphabets and Space are allowed" error message', () => {
     const alphabetsSpaceOnly = /^(?=[a-zA-Z])([ a-zA-Z]+[a-zA-Z])?$/;
-    const formControl = new FormControl('123', Validators.pattern(alphabetsSpaceOnly));
+    const formControl = new UntypedFormControl('123', Validators.pattern(alphabetsSpaceOnly));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -286,7 +286,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return "Alphanumeric and Underscore are allowed" error message', () => {
     const alphaNumericUnderscore = /^(?=[a-zA-Z0-9])([_a-zA-Z0-9]+[a-zA-Z0-9])?$/;
-    const formControl = new FormControl('invalid_@', Validators.pattern(alphaNumericUnderscore));
+    const formControl = new UntypedFormControl('invalid_@', Validators.pattern(alphaNumericUnderscore));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -296,7 +296,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return "Alphanumeric and Special characters (Dot, Hyphen) and Underscore are allowed" error message', () => {
     const alphaDotDashUnderscore = /^(?=[a-zA-Z0-9])([-._a-zA-Z0-9]+[a-zA-Z0-9])?$/;
-    const formControl = new FormControl('invalid@123', Validators.pattern(alphaDotDashUnderscore));
+    const formControl = new UntypedFormControl('invalid@123', Validators.pattern(alphaDotDashUnderscore));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -305,7 +305,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return "only letters are allowed" error message', () => {
     const alphaPattern = /^[a-zA-Z]+$/;
-    const formControl = new FormControl('123', Validators.pattern(alphaPattern));
+    const formControl = new UntypedFormControl('123', Validators.pattern(alphaPattern));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -314,7 +314,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return "only letters are allowed" error message (alphaPattern2)', () => {
     const alphaPattern2 = /^[a-zA-Z ]+$/;
-    const formControl = new FormControl('123', Validators.pattern(alphaPattern2));
+    const formControl = new UntypedFormControl('123', Validators.pattern(alphaPattern2));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);
@@ -323,7 +323,7 @@ describe('ErrorHandlingService', () => {
 
   it('should return "Must starts & ends with Alphabets,Space are allowed" error message', () => {
     const alphabetsSpaceHypenOnly = /^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/;
-    const formControl = new FormControl('123', Validators.pattern(alphabetsSpaceHypenOnly));
+    const formControl = new UntypedFormControl('123', Validators.pattern(alphabetsSpaceHypenOnly));
     formControl.markAsTouched();
     const result = errorHandlingService.getErrorMsgsForFields(formControl);
     expect(result.hasError).toBe(true);

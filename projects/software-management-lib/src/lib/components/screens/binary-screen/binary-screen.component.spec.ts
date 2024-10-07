@@ -11,7 +11,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { RouterTestingModule } from '@angular/router/testing';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
-import { FormBuilder, FormControl, FormGroup, FormsModule, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, FormsModule, Validators, FormBuilder } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { HttpHeaders, HttpResponse } from '@angular/common/http';
@@ -73,6 +73,9 @@ describe('BinaryScreenComponent', () => {
       declarations: [ BinaryScreenComponent ],
       imports: [RouterTestingModule, MatSnackBarModule, MatDialogModule, HttpClientTestingModule, BrowserAnimationsModule,TranslateModule.forRoot()],
       providers: [
+        UntypedFormBuilder,
+        DeviceTypeControllerService,
+        BinaryFileDetailsResourceService,
         FormBuilder,
         { provide: DeviceTypeControllerService, useFactory: deviceTypeControllerStub },
         { provide: BinaryFileDetailsResourceService, useValue: mockBinaryFileDetailsResourceService },
@@ -97,10 +100,10 @@ describe('BinaryScreenComponent', () => {
     routerMock = TestBed.inject(Router) as jasmine.SpyObj<Router>;
     mockDeviceTypeControllerService = TestBed.inject(DeviceTypeControllerService) as jasmine.SpyObj<DeviceTypeControllerService>;
     
-    component.newSWPkgForm = new FormGroup({
-      swName: new FormControl(''), 
-      description: new FormControl(''),
-      esTime: new FormControl('',[Validators.required,Validators.minLength(1)]),
+    component.newSWPkgForm = new UntypedFormControl({
+      swName: new UntypedFormControl(''), 
+      description: new UntypedFormControl(''),
+      esTime: new UntypedFormControl('',[Validators.required,Validators.minLength(1)]),
         });
   });
 
@@ -271,8 +274,8 @@ describe('BinaryScreenComponent', () => {
   });
 
   it('should update activeTab and mark newSWPkgForm as untouched', () => {
-    const formControl = new FormControl();
-    const formBuilder: FormBuilder = TestBed.inject(FormBuilder);
+    const formControl = new UntypedFormControl();
+    const formBuilder: UntypedFormBuilder = TestBed.inject(UntypedFormBuilder);
     component.newSWPkgForm = formBuilder.group({});
     spyOn(formControl, 'markAsUntouched');
     const tab = 'Package Components';
@@ -480,7 +483,7 @@ describe('BinaryScreenComponent', () => {
 
   it('should return null for an empty or undefined value', () => {
     // Arrange
-    const control = new FormControl(null);
+    const control = new UntypedFormControl(null);
 
     // Act
     const result = component.estimateTimeValidator(control);
@@ -491,7 +494,7 @@ describe('BinaryScreenComponent', () => {
 
   it('should return null for a valid value within the range', () => {
     // Arrange
-    const control = new FormControl('42');
+    const control = new UntypedFormControl('42');
 
     // Act
     const result = component.estimateTimeValidator(control);
@@ -502,7 +505,7 @@ describe('BinaryScreenComponent', () => {
 
   it('should return an error for an invalid value (less than 1)', () => {
     // Arrange
-    const control = new FormControl('0');
+    const control = new UntypedFormControl('0');
 
     // Act
     const result = component.estimateTimeValidator(control);
@@ -513,7 +516,7 @@ describe('BinaryScreenComponent', () => {
 
   it('should return an error for an invalid value (greater than 100)', () => {
     // Arrange
-    const control = new FormControl('101');
+    const control = new UntypedFormControl('101');
 
     // Act
     const result = component.estimateTimeValidator(control);
@@ -524,7 +527,7 @@ describe('BinaryScreenComponent', () => {
 
   it('should return an error for an invalid non-numeric value', () => {
     // Arrange
-    const control = new FormControl('abc');
+    const control = new UntypedFormControl('abc');
 
     // Act
     const result = component.estimateTimeValidator(control);

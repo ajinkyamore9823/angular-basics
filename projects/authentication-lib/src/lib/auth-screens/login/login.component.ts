@@ -1,6 +1,6 @@
 import { LocalStorageService, ErrorHandlingService, CryptoServiceService, LoggingService, IntercomService } from 'common-lib';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup , Validators, FormControl } from '@angular/forms';
+import { UntypedFormGroup , Validators, UntypedFormControl } from '@angular/forms';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -17,7 +17,7 @@ import { LANGUAGE_CODE } from 'common-lib';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
-  loginForm: FormGroup;
+  loginForm: UntypedFormGroup;
   isLoading = false;
   hide = true;
   message: string = '';
@@ -82,9 +82,9 @@ export class LoginComponent implements OnInit {
   }
 
   initForm() {
-    this.loginForm = new FormGroup({
-      username: new FormControl(null, [Validators.required, Validators.maxLength(50)]),
-      password: new FormControl(null, [Validators.required, Validators.maxLength(18)])
+    this.loginForm = new UntypedFormGroup({
+      username: new UntypedFormControl(null, [Validators.required, Validators.maxLength(50)]),
+      password: new UntypedFormControl(null, [Validators.required, Validators.maxLength(18)])
     });
   }
 

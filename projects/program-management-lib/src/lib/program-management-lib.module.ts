@@ -88,7 +88,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatStepperModule,
     MatFormFieldModule,
     MatInputModule,
-    FlexLayoutModule,
+    // FlexLayoutModule,
     MatDialogModule,
     MatCheckboxModule,
     MatRadioModule,

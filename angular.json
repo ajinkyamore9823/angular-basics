@@ -228,6 +228,12 @@
               
               
             ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "node_modules"
+              ]
+            },
+
             "scripts": [
               "node_modules/jquery/dist/jquery.js",
               "projects/CubicDMSPortal/src/assets/js/json-viewer.js",

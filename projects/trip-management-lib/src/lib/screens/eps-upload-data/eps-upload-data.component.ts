@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EpsDataService } from '../../service/eps-data.service';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { FileType, IntercomService, PopupComponent, TOASTER_TYPES, ErrorHandlingService, CustomErrorStateMatcher } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
@@ -49,7 +49,7 @@ export class EpsUploadDataComponent implements OnInit {
   selectedDataSetId: any;
   oldTitle: string;
   public docType: FileType = FileType.ZIP;
-  uploadForm: FormGroup;
+  uploadForm: UntypedFormGroup;
   files: any;
   matcher = new CustomErrorStateMatcher();
 
@@ -57,7 +57,7 @@ export class EpsUploadDataComponent implements OnInit {
     private router: Router,
     public dialog: MatDialog,
     private epsDataService: EpsDataService,
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private intercom: IntercomService,
     private route: ActivatedRoute,
     public errorHandlingService: ErrorHandlingService,

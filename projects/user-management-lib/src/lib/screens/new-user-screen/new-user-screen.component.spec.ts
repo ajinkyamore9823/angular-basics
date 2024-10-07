@@ -8,7 +8,7 @@ import { UserResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
 import { NewUserScreenComponent } from './new-user-screen.component';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Subscription, of, throwError } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
@@ -114,9 +114,9 @@ describe('NewUserScreenComponent', () => {
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
     component.selectedCustomers = [];
-    component.newUserForm = new FormGroup({
-      customerName: new FormControl('', Validators.required),
-      email: new FormControl('', Validators.required)
+    component.newUserForm = new UntypedFormGroup({
+      customerName: new UntypedFormControl('', Validators.required),
+      email: new UntypedFormControl('', Validators.required)
     });
   });
 
@@ -292,12 +292,12 @@ describe('NewUserScreenComponent', () => {
   });
 
   it('should create a new user and show success toaster', () => {
-    component.newUserForm = new FormGroup({
-      firstName: new FormControl('John'),
-      lastName: new FormControl('Doe'),
-      email: new FormControl('john@example.com'),
-      selectedCustomers: new FormControl(['Customer 1']),
-      userRoles: new FormControl(['Role 1'])
+    component.newUserForm = new UntypedFormGroup({
+      firstName: new UntypedFormControl('John'),
+      lastName: new UntypedFormControl('Doe'),
+      email: new UntypedFormControl('john@example.com'),
+      selectedCustomers: new UntypedFormControl(['Customer 1']),
+      userRoles: new UntypedFormControl(['Role 1'])
     });
     const patchCustomersSpy = spyOn(component, 'patchCustomers');
     const patchRolesSpy = spyOn(component, 'patchRoles');

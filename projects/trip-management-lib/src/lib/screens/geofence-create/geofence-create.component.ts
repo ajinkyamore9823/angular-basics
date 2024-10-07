@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy, ElementRef, ViewChild, Input, OnDestroy } from '@angular/core';
-import {FormBuilder, FormGroup, FormControl, Validators} from '@angular/forms';
+import {UntypedFormBuilder, UntypedFormGroup, FormControl, Validators} from '@angular/forms';
 import { Router } from '@angular/router';
 import { ErrorHandlingService, IntercomService,PaginationComponent, TOASTER_TYPES, PopupComponent, UserAuthority } from 'common-lib';
 import {STEPPER_GLOBAL_OPTIONS} from '@angular/cdk/stepper';
@@ -8,13 +8,13 @@ import {DeviceControllerService, VehicleResourceService, GeofenceConfigControlle
 import { GeofenceConfigurationRequestDTO, GeofenceAssetMapppingReqDTO } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { MatDialog } from '@angular/material/dialog';
 import * as AtlasRest from 'azure-maps-rest';
 import { Subscription } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 
-const moment = moment_;
+// const moment = moment_;
 
 export interface PeriodicElement {
   name: string;
@@ -138,9 +138,9 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   searchName: any;
   mapShapeJSON: any;
   location = '';
-  firstFormGroup: FormGroup;
-  secondFormGroup: FormGroup;
-  thirdFormGroup: FormGroup;
+  firstFormGroup: UntypedFormGroup;
+  secondFormGroup: UntypedFormGroup;
+  thirdFormGroup: UntypedFormGroup;
   contentOptions = {
     createBtn: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.NEXT',
     cancleBtn: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CANCEL',
@@ -495,7 +495,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   
   constructor(
     private router: Router,
-    private _formBuilder: FormBuilder, 
+    private _formBuilder: UntypedFormBuilder, 
     private dialog: MatDialog,
     public intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,

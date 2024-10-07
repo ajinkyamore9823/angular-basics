@@ -74,7 +74,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatPaginatorModule,
     MatSnackBarModule,
     HttpClientModule,
-    FlexLayoutModule,
+    // FlexLayoutModule,
     ChargingSessionsRoutingModule,
     CommonLibModule
   ],
@@ -82,7 +82,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ChargingSessionsLibComponent,
     ChargingSessionsComponent,
     GraphComponent,
-    FlexLayoutModule,
+    // FlexLayoutModule,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })

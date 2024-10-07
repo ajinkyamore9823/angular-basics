@@ -1,6 +1,6 @@
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatStepper } from '@angular/material/stepper';
 import { ErrorHandlingService } from 'common-lib';
 import { ColumnMode } from '@swimlane/ngx-datatable';
@@ -44,7 +44,7 @@ export class ComponentsForReferenceComponent implements OnInit {
   pageSizeOptions=[5,10,15,20];
   selectedPageSize=5;
   @ViewChild('stepper') private myStepper: MatStepper;
-  exampleForm:FormGroup;
+  exampleForm:UntypedFormGroup;
   names=['John','Name 2','Name 3','Name 4','Name 5','Name 6','Name 7','Name 8','Name 9','Name 10'];
   selectedName=this.names[0];
   showPassword:boolean=false;
@@ -57,7 +57,7 @@ export class ComponentsForReferenceComponent implements OnInit {
 ];
 displayedColumns = ['firstName', 'lastName', 'dateCreated', 'email', 'location'];
   dataSource = new MatTableDataSource<Element>(ELEMENT_DATA);
-  constructor(public errorHandlingService:ErrorHandlingService,private fb:FormBuilder) {}
+  constructor(public errorHandlingService:ErrorHandlingService,private fb:UntypedFormBuilder) {}
   ColumnMode = ColumnMode;
   rows = [];
   rows1: any;

@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, fakeAsync, tick, flush } from '@angular/core
 import { MatSelectSearchComponent } from './mat-select-search.component';
 import { MatSelect, MatSelectModule } from '@angular/material/select';
 import { MatOption } from '@angular/material/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { UntypedFormControl, ReactiveFormsModule } from '@angular/forms';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -36,8 +36,8 @@ class MatSelectSearchTestComponent {
   @ViewChild(MatSelectSearchComponent, { static: true }) matSelectSearch: MatSelectSearchComponent;
 
   banks: Bank[] = [{name: 'Bank A', id: 'A'}, {name: 'Bank B', id: 'B'}, {name: 'Bank C', id: 'C'}, {name: 'Bank DC', id: 'DC'}];
-  bankCtrl: FormControl = new FormControl([]);
-  bankFilterCtrl: FormControl = new FormControl();
+  bankCtrl: UntypedFormControl = new UntypedFormControl([]);
+  bankFilterCtrl: UntypedFormControl = new UntypedFormControl();
   filteredBanks: ReplaySubject<Bank[]> = new ReplaySubject<Bank[]>(1);
 
   ngOnInit() {
