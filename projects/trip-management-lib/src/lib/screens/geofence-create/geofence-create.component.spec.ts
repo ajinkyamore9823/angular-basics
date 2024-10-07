@@ -2951,10 +2951,10 @@ it("should set location details correctly when fetch is successful", async () =>
 
   // Assert
   expect(globalThis.fetch).toHaveBeenCalledWith(
-    "https://atlas.microsoft.com/search/address/reverse/json?&api-version=1.0&subscription-key=c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M&query=47.6205,-122.3493",
+    "https://atlas.microsoft.com/search/address/reverse/json?&api-version=1.0&subscription-key=3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA&query=47.6205,-122.3493",
     {
       headers: {
-        Authorization: "c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M",
+        Authorization: "3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA",
         "x-ms-client-id": "35267128-0f1e-41de-aa97-f7a7ec8c2dbd",
       },
     }
@@ -2989,10 +2989,10 @@ it("should handle fetch errors correctly", async () => {
 
   // Assert
   expect(globalThis.fetch).toHaveBeenCalledWith(
-    "https://atlas.microsoft.com/search/address/reverse/json?&api-version=1.0&subscription-key=c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M&query=47.6205,-122.3493",
+    "https://atlas.microsoft.com/search/address/reverse/json?&api-version=1.0&subscription-key=3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA&query=47.6205,-122.3493",
     {
       headers: {
-        Authorization: "c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M",
+        Authorization: "3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA",
         "x-ms-client-id": "35267128-0f1e-41de-aa97-f7a7ec8c2dbd",
       },
     }
