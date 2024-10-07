@@ -49,6 +49,10 @@
   text-overflow: ellipsis;
   overflow: hidden;
   font-family: var(--application-primary-font-regular);
+
+  ::ng-deep .menu-option-wrapper {
+    top: auto;
+  }
 }
 
 .mat-div-1 {
