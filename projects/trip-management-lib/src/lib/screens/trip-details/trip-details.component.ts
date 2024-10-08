@@ -125,7 +125,7 @@ export class TripDetailsComponent implements OnInit {
   //         autoResize: true,
   //         authOptions: {
   //           authType: Atlas.AuthenticationType.subscriptionKey,
-  //           subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+  //           subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
   //         },
   //         getToken: function (resolve, reject, map) {
   //           //URL to your authentication service that retrieves an Azure Active Directory Token.
@@ -231,7 +231,7 @@ export class TripDetailsComponent implements OnInit {
 
   //         /* Send a request to the route API */
   //         var url = "https://atlas.microsoft.com/route/directions/json?";
-  //         url += "&api-version=1.0&subscription-key=c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M";
+  //         url += "&api-version=1.0&subscription-key=3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA";
   //         url +=
   //           "&query=" +
   //           c[0][1] +
@@ -263,7 +263,7 @@ export class TripDetailsComponent implements OnInit {
             autoResize: true,
             authOptions: {
               authType: Atlas.AuthenticationType.subscriptionKey,
-              subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+              subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
             },
             getToken: function (resolve, reject, map) {
               //URL to your authentication service that retrieves an Azure Active Directory Token.
@@ -369,7 +369,7 @@ export class TripDetailsComponent implements OnInit {
 
             /* Send a request to the route API */
             var url = "https://atlas.microsoft.com/route/directions/json?";
-            url += "&api-version=1.0&subscription-key=c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M";
+            url += "&api-version=1.0&subscription-key=3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA";
             url +=
               "&query=" +
               c[0][1] +
@@ -383,7 +383,7 @@ export class TripDetailsComponent implements OnInit {
             /*Process request*/
             // fetch(url, {
             //   // headers: {
-            //   //   "Authorization" : "c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M", //+ this.map.authentication.getToken(),
+            //   //   "Authorization" : "3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA", //+ this.map.authentication.getToken(),
             //   //   "x-ms-client-id" : "35267128-0f1e-41de-aa97-f7a7ec8c2dbd"
             //   // } 
             // }).then(function (response) {

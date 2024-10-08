@@ -23,8 +23,9 @@
                 <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
 
-            <mat-option *ngIf="!countryListArray.length" [disabled]="true">
-                {{'COMMON.NO_ENTRIES_FOUND'|translate}} </mat-option>
+            <div *ngIf="!countryListArray.length" class="no-entries-div-for-search">
+                {{'COMMON.NO_ENTRIES_FOUND'|translate}}
+            </div>
 
             <mat-option *ngFor="let item of countryListArray" [value]="item">
                 <div class="option-name-class">
