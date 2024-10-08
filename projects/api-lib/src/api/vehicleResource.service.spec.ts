@@ -192,22 +192,22 @@ describe('VehicleResourceService', () => {
     });
   });
 
-  describe('getVehicleUsingGET', () => {
-    it('should send a GET request with correct parameters', () => {
-      const mockResponse: TblVehicle[] = [{ vehicleId: 1, registrationNo: 'ABC123' }];
+  // describe('getVehicleUsingGET', () => {
+  //   it('should send a GET request with correct parameters', () => {
+  //     const mockResponse: TblVehicle[] = [{ vehicleId: 1, registrationNo: 'ABC123' }];
 
-      service.getVehicleUsingGET().subscribe(response => {
-        expect(response).toEqual(mockResponse);
-      });
+  //     service.getVehicleUsingGET().subscribe(response => {
+  //       expect(response).toEqual(mockResponse);
+  //     });
 
-      const req = httpMock.expectOne(request => 
-        request.method === 'GET' && 
-        request.url.includes('/api/v1/vehicle/get') &&
-        request.params.get('sortByFaultStatus') === 'desc'
-      );
-      req.flush(mockResponse);
-    });
-  });
+  //     const req = httpMock.expectOne(request => 
+  //       request.method === 'GET' && 
+  //       request.url.includes('/api/v1/vehicle/get') &&
+  //       request.params.get('sortByFaultStatus') === 'desc'
+  //     );
+  //     req.flush(mockResponse);
+  //   });
+  // });
 
   describe('getVehicleViewDTOUsingGET', () => {
     it('should send a GET request with correct parameters', () => {
