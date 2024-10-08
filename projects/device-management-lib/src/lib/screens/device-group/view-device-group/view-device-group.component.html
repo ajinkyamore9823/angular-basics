@@ -693,6 +693,7 @@
                     </mat-table>
                   </div>
                 </div>
+                <span *ngIf="dataSource.data.length === 0" class="no-record-class">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NO_DATA_AVAILABLE' | translate }}</span>
               </div>
             </div>
           </div>

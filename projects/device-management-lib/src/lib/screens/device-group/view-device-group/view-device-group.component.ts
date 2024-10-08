@@ -874,6 +874,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
     //   console.log('writeback commands', data);
     // });
     this.content = [];
+    this.dataSource.data = [];
     this.cmdResourceService.getByDeviceTypeIDUsingGET(deviceTypeId).subscribe((data: any) => {
       this.dataSource = new MatTableDataSource<any>(data);
       this.content = this.dataSource.data;
