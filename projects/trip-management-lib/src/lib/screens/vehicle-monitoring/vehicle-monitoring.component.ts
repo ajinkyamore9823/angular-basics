@@ -444,7 +444,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       autoResize: true,
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
       }
     });
     this.vehicleMap.events.add('load', () => {
@@ -574,7 +574,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           autoResize: true,
           authOptions: {
             authType: Atlas.AuthenticationType.subscriptionKey,
-            subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+            subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
           },
           getToken: function (resolve, reject, map) {
             //URL to your authentication service that retrieves an Azure Active Directory Token.
@@ -679,7 +679,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
           /* Send a request to the route API */
           var url = "https://atlas.microsoft.com/route/directions/json?";
-          url += "&api-version=1.0&subscription-key=c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M";
+          url += "&api-version=1.0&subscription-key=3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA";
           url +=
             "&query=" +
             c[0][1] +
@@ -693,7 +693,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           /*Process request*/
           // fetch(url, {
           //   // headers: {
-          //   //   "Authorization" : "c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M", //+ this.map.authentication.getToken(),
+          //   //   "Authorization" : "3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA", //+ this.map.authentication.getToken(),
           //   //   "x-ms-client-id" : "35267128-0f1e-41de-aa97-f7a7ec8c2dbd"
           //   // }
           // }).then(function (response) {
@@ -744,7 +744,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     // this.intercom.getPersist('selectedVehicle')
     if (event && event.vehicleId) {
       this.vehicleResourceService.getVehicleUsingGET(event.vehicleId).subscribe(response => {
-        this.userPreDistance = this.selectedVehicle.userPrefUnitDistance || this.selectedVehicle.systemDefaultUnitDistance;        if (this.topicSubscription != undefined) {
+        this.userPreDistance = this.selectedVehicle.userPrefUnitDistance || this.selectedVehicle.systemDefaultUnitDistance;        
+        if (this.topicSubscription != undefined) {
           this.unSubscribeLiveLocation();
         }
         this.selectedVehicle = response[0];
@@ -1830,25 +1831,22 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   //   }
   // }
 
-  getVehicleType(vin) {
+  getVehicleType() {
     if (this.selectedVehicle) {
-      if (this.high.includes(vin)) {
-        return this.translateService.instant(this.FUEL)
-      } else {
+      if (this.selectedVehicle.vehicleFuelTypeDTO.fuelTypeName === 'Electric') {
         return this.translateService.instant(this.BATTERY)
+      } else {
+        return this.translateService.instant(this.FUEL)
       }
     } 
   }
 
-  getBatteryFuelVal(vin) {
+  getBatteryFuelVal() {
     if (this.selectedVehicle) {
-      if (this.high.includes(vin)) {
-        const unit = this.selectedVehicle.userPrefUnitDistance === 'miles' ? this.translateService.instant(this.MILES) : this.translateService.instant(this.KM);
-        // return 200 - this.content?.length + ' ' + unit
-        return '10 Gallons';
-      } else {
-        return 50 - this.content?.length + '%'
-      }
+      const value = this.selectedVehicle.vehicleFuelTypeDTO.fuelBatteryRemaining;
+      const unit = this.selectedVehicle.vehicleFuelTypeDTO.fuelTypeName === 'Electric' ? 
+                   '%' : this.selectedVehicle.vehicleFuelTypeDTO.fuelUnit;
+      return value + ' ' + unit;
     }
   }
 

@@ -490,3 +490,4 @@ export * from './tblVehicleTransmissionTypes';
 export * from './tblVehicleType';
 export * from './tblOtaType';
 export * from './tblVehicleComponent';
+export * from './vehicleFuelTypeDTO';
