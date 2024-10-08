@@ -1,7 +1,8 @@
 stages:
   - install
   - build-libs
-  - build-az-aws
+  - build-az
+  - build-aws
   - test
   - deploy
   - TEST
@@ -71,7 +72,7 @@ BUILD-LIBS:
 
 
 BUILD-AZ-DEV:
-  stage: build-az-aws
+  stage: build-az
   dependencies:
     - BUILD-LIBS
   script:
@@ -87,7 +88,7 @@ BUILD-AZ-DEV:
 
 
 BUILD-AWS-DEV:
-  stage: build-az-aws
+  stage: build-aws
   dependencies:
     - BUILD-LIBS
   script:
