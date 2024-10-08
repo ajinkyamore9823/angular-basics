@@ -13,13 +13,13 @@ import { TblAssetFabrication } from './tblAssetFabrication';
 import { TblFleetVehicleHealth } from './tblFleetVehicleHealth'; 
 import { TblManufacturer } from './tblManufacturer';
 import { TblVehicleComponentMapping } from './tblVehicleComponentMapping'; 
-import { TblVehicleFuelTypes } from './tblVehicleFuelTypes'; 
 import { TblVehicleHealthDetails } from './tblVehicleHealthDetails'; 
 import { TblVehicleModel } from './tblVehicleModel';
 import { TblVehicleModelTypes } from './tblVehicleModelTypes';
 import { TblVehicleTransmissionTypes } from './tblVehicleTransmissionTypes';
 import { TblVehicleType } from './tblVehicleType';
 import { Timestamp } from './timestamp';
+import { VehicleFuelTypeDTO } from './vehicleFuelTypeDTO';
 import { VehicleTags } from './vehicleTags';
 
 
@@ -43,7 +43,6 @@ export interface VehicleDetailsDTO {
     tags: VehicleTags;
     tblFabrication: TblAssetFabrication;
     tblManufacturer: TblManufacturer;
-    tblVehicleFuelTypes: TblVehicleFuelTypes;
     tblVehicleHealth: Array<TblFleetVehicleHealth>;
     tblVehicleHealthDetails: Array<TblVehicleHealthDetails>;
     tblVehicleModel: TblVehicleModel;
@@ -54,6 +53,7 @@ export interface VehicleDetailsDTO {
     updatedBy: string;
     userPrefUnitDistance?: string;
     vehicleFriendlyName: string;
+    vehicleFuelTypeDTO: VehicleFuelTypeDTO;
     vehicleId: number;
     vin: string;
 }
