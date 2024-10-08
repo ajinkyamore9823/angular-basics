@@ -46,7 +46,8 @@ NPM-INSTALL:
     changes:
       - package-lock.json
   tags:
-    - dp_shell_01
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 BUILD-LIBS:
@@ -65,7 +66,8 @@ BUILD-LIBS:
       - dist/
     expire_in: 1 day
   tags:
-    - dp_shell_01
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 BUILD-AZ-DEV:
@@ -80,7 +82,8 @@ BUILD-AZ-DEV:
       - dist/CubicDMSPortal/azure-dev
     expire_in: 1 day
   tags:
-    - dp_shell_01
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 BUILD-AWS-DEV:
@@ -95,7 +98,8 @@ BUILD-AWS-DEV:
       - dist/CubicDMSPortal/aws-dev
     expire_in: 1 day
   tags:
-    - dp_shell_01
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 # Test job using karma framework
@@ -115,7 +119,8 @@ test:karma:
     expire_in: 5 days
   when: manual
   tags:
-    - dp_shell_01
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 DEPLOY-AZ-DEV:
@@ -134,7 +139,8 @@ DEPLOY-AZ-DEV:
   only:
     - development
   tags:
-    - dp_shell_01
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 DEPLOY-AWS-DEV:
@@ -159,7 +165,8 @@ DEPLOY-AWS-DEV:
   only:
     - development
   tags:
-    - dp_shell_01
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 UT & COVERAGE INIT:
