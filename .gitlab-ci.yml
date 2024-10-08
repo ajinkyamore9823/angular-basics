@@ -23,7 +23,7 @@ cache: &global_npm_cache
   &node_script
   - date
   - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-  - nvm use 14.15.0
+  - nvm use 18.19.0
   - export NODE_OPTIONS="--max-old-space-size=8192"
 
 

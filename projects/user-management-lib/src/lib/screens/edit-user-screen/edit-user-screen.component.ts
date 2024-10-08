@@ -83,7 +83,7 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     // this.intercom.selectedUser.subscribe(d => { this.selectedUser = d; });
     this.intercom.setSelectedModule('user-mgmt');
     
-    this.updateUserForm = new UntypedFormControl({
+    this.updateUserForm = new UntypedFormGroup({
       firstName: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
       Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
       lastName: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
