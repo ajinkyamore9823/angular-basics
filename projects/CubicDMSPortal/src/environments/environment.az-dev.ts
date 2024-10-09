@@ -4,7 +4,17 @@
 
 export const environment = {
     production: false,
-    baseUrl: 'https://kamp-backend-demo.azurefd.net/services/'
+    baseUrl: 'https://kamp-backend-demo.azurefd.net/services/',
+    keycloak: {
+      issuer: "https://https://kampdemokeycloak.azurewebsites.net/auth/realms/kamp_demo_keycloak",
+      realm: "kamp_demo_keycloak",
+      clientId: "kamp_demo",
+      responseType: "code",
+      scope: "openid profile email",
+      requireHttps: false,
+      showDebugInformation: true,
+      disableAtHashCheck: true,
+    },
   };
 
   /*
