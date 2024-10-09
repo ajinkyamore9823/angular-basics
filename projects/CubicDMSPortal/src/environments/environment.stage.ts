@@ -4,7 +4,17 @@
 
 export const environment = {
     production: true,
-    baseUrl: 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net'// 'https://api.stg.pioneertelematics.com',
+    baseUrl: 'https://dms-staging-api-bwg3ddccgqakavas.z01.azurefd.net',// 'https://api.stg.pioneertelematics.com',
+    keycloak: {
+      issuer: "https://kampdemokeycloak.azurewebsites.net/auth",
+      realm: "kamp_demo_keycloak",
+      clientId: "kamp_demo",
+      responseType: "code",
+      scope: "openid profile email",
+      requireHttps: false,
+      showDebugInformation: true,
+      disableAtHashCheck: true,
+    },
     // aws_project_region: 'eu-west-1',
     // aws_cognito_region: 'eu-west-1',
     // aws_user_pools_id: 'eu-west-1_EhoedHTg9',
