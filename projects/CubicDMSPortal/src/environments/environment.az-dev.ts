@@ -6,7 +6,7 @@ export const environment = {
     production: false,
     baseUrl: 'https://kamp-backend-demo.azurefd.net/services/',
     keycloak: {
-      issuer: "https://https://kampdemokeycloak.azurewebsites.net/auth/realms/kamp_demo_keycloak",
+      issuer: "https://kampdemokeycloak.azurewebsites.net/auth",
       realm: "kamp_demo_keycloak",
       clientId: "kamp_demo",
       responseType: "code",

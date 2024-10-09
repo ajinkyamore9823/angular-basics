@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { KeycloakService } from 'keycloak-angular';
 import { IntercomService } from 'common-lib';
-import { environment } from 'projects/CubicDMSPortal/src/environments/environment';
 
 // import { KeycloakInstance } from 'keycloak-js';
 
@@ -20,7 +19,16 @@ export class LoginSsoServiceService {
   private _currentRealm;
   public keycloaksList =
    [ 
-    environment.keycloak,
+    {
+      issuer: "https://kampdemokeycloak.azurewebsites.net/auth",
+      realm: "kamp_demo_keycloak",
+      clientId: "kamp_demo",
+      responseType: "code",
+      scope: "openid profile email",
+      requireHttps: false,
+      showDebugInformation: true,
+      disableAtHashCheck: true,
+    },
     {
       issuer: 'https://rsmkeycloakapp.azurewebsites.net/auth/',
       realm: 'cummins_poc',
@@ -37,9 +45,9 @@ export class LoginSsoServiceService {
   constructor(public keycloakService : KeycloakService,private intercom:IntercomService){ 
     this._keycloakInstance = new KeycloakService();
     this._currentRealm = {
-      issuer: environment.keycloak.issuer,
-      realm: environment.keycloak.realm,
-      clientId: environment.keycloak.clientId,
+      issuer: "https://kampdemokeycloak.azurewebsites.net/auth",
+      realm: "kamp_demo_keycloak",
+      clientId: "kamp_demo",
     };
   }
 

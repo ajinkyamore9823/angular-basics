@@ -7,7 +7,7 @@ export const environment = {
   /* ************************************************** */
   envName: "local",
   keycloak: {
-    issuer: "https://https://kampdemokeycloak.azurewebsites.net/auth/realms/kamp_demo_keycloak",
+    issuer: "https://kampdemokeycloak.azurewebsites.net/auth",
     realm: "kamp_demo_keycloak",
     clientId: "kamp_demo",
     responseType: "code",

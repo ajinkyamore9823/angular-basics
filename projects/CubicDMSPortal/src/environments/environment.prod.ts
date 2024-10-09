@@ -6,7 +6,7 @@ export const environment = {
   production: true,
   baseUrl: 'https://dp-ui-prod-1.azurefd.net/services/',// 'https://api.dev.pioneertelematics.com',
   keycloak: {
-    issuer: "https://https://kampdemokeycloak.azurewebsites.net/auth/realms/kamp_demo_keycloak",
+    issuer: "https://kampdemokeycloak.azurewebsites.net/auth",
     realm: "kamp_demo_keycloak",
     clientId: "kamp_demo",
     responseType: "code",
