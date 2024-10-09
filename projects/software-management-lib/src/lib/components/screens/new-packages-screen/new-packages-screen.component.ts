@@ -111,6 +111,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   deviceTypeListData = [];
   versionNumber: any;
+  uploadDialogRef: any
   
   fileUploadToAzureUrlPart = 'blob.core.windows.net';
   fileUploadToAWSUrlPart = 'kamp-ota-bucket';
@@ -391,7 +392,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
         this.uploadInfo.packageDataId = data.packageDataId;
 
         if ((!data.packageDataId || !data.packageVersionId)) {
-          this.createPackage();
+          this.createPackage(); 
         } else {
           if (data.packageDataId) {
             this.updatePackage(data)           
@@ -453,7 +454,6 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
       }
     });
   }
-
   startUploadFlow() {
     const updated_no_package_name_provided = this.translateService.instant(this.NO_PACKAGE_NAME_PROVIDED);
     const updated_enter_pkg_name = this.translateService.instant(this.ENTER_PKG_NAME);
@@ -503,20 +503,16 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
       return;
     }
     console.log('form clear no error');
+    this.uploadDialogRef = this.dialog.open(PopupComponent, {
+      data: {
+        title: this.uploadInfo.title,
+        description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PROCESSING',
+        fileName: this.uploadInfo.title,
+        showLoading: true,
+        type:TOASTER_TYPES.LOADING
+      }
+    });
     this.searchPackage();
-    // const dialogRef = this.dialog.open(PopupComponent, {
-    //   data: {
-    //     title: this.uploadInfo.title,
-    //     description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PROCESSING',
-    //     fileName: this.uploadInfo.title,
-    //     showLoading: true,
-    //     type:TOASTER_TYPES.LOADING
-    //   }
-    // });
-    // setTimeout(() => {
-    //   this.loading = false;
-    //   dialogRef.close();
-    // }, 1000);
   }
 
   /*
@@ -555,16 +551,17 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
     };
     this.packageService.updatePackageVersionUsingPUT(payload as any).subscribe((data: any) => {
       console.log('package update', data);
-      const successPopup = this.dialog.open(PopupComponent, {
+      this.uploadDialogRef.close();
+      this.uploadDialogRef = this.dialog.open(PopupComponent, {
         data: {
           title: this.uploadInfo.title,
           description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFT_PKG_UPLOADED_SUCCESS',
-          showLoading: false,
-          showCompleted: true,
+          showLoading: true,
+          showCompleted: false,
           type:TOASTER_TYPES.LOADING_COMPLETE
         }
       });
-      successPopup.afterClosed().subscribe(() => {
+      this.uploadDialogRef.afterClosed().subscribe(() => {
         this.router.navigate(['/screens/package-management/packages']);
       });
     }, error => {
