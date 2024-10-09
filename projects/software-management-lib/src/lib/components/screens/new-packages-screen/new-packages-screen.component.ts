@@ -504,19 +504,19 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
     }
     console.log('form clear no error');
     this.searchPackage();
-    const dialogRef = this.dialog.open(PopupComponent, {
-      data: {
-        title: this.uploadInfo.title,
-        description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PROCESSING',
-        fileName: this.uploadInfo.title,
-        showLoading: true,
-        type:TOASTER_TYPES.LOADING
-      }
-    });
-    setTimeout(() => {
-      this.loading = false;
-      dialogRef.close();
-    }, 1000);
+    // const dialogRef = this.dialog.open(PopupComponent, {
+    //   data: {
+    //     title: this.uploadInfo.title,
+    //     description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PROCESSING',
+    //     fileName: this.uploadInfo.title,
+    //     showLoading: true,
+    //     type:TOASTER_TYPES.LOADING
+    //   }
+    // });
+    // setTimeout(() => {
+    //   this.loading = false;
+    //   dialogRef.close();
+    // }, 1000);
   }
 
   /*
