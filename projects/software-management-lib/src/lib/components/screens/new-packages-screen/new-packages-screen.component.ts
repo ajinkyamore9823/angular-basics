@@ -516,7 +516,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
     setTimeout(() => {
       this.loading = false;
       dialogRef.close();
-    }, 4000);
+    }, 1000);
   }
 
   /*
@@ -558,7 +558,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
       const successPopup = this.dialog.open(PopupComponent, {
         data: {
           title: this.uploadInfo.title,
-          description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFT_PKG_UPDATED_SUCESS',
+          description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFT_PKG_UPLOADED_SUCCESS',
           showLoading: false,
           showCompleted: true,
           type:TOASTER_TYPES.LOADING_COMPLETE
