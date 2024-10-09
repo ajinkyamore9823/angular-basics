@@ -253,18 +253,18 @@ export class EditTripDetailsComponent implements OnInit {
     return false;
   }
 
-//   isDatesValid() {
+  isDatesValid() {
 
-//     const updated_error =  this.translateService.instant(this.ERROR_TITLE);
-//     const updated_select_valid_start_end = this.translateService.instant(this.SELECT_VALID_START_END);
+    const updated_error =  this.translateService.instant(this.ERROR_TITLE);
+    const updated_select_valid_start_end = this.translateService.instant(this.SELECT_VALID_START_END);
    
-//     if (!this.fromDate || !this.tripEndDate || moment(this.fromDate).isBefore(moment(), 'day') || moment(this.tripEndDate).isBefore(moment(), 'day')) {
+    if (!this.fromDate || !this.tripEndDate || moment(this.fromDate).isBefore(moment(), 'day') || moment(this.tripEndDate).isBefore(moment(), 'day')) {
         
-//         this.intercom.showToaster(updated_error, updated_select_valid_start_end, TOASTER_TYPES.ERROR);
-//         return false; 
-//     }
-//     return true; 
-// }
+        this.intercom.showToaster(updated_error, updated_select_valid_start_end, TOASTER_TYPES.ERROR);
+        return false; 
+    }
+    return true; 
+}
 
   public mapSearchPickUp() {
     var pipeline = AtlasRest.MapsURL.newPipeline(
