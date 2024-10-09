@@ -111,7 +111,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   deviceTypeListData = [];
   versionNumber: any;
-  uploadDialogRef: any
+  uploadDialogRef: any;
   
   fileUploadToAzureUrlPart = 'blob.core.windows.net';
   fileUploadToAWSUrlPart = 'kamp-ota-bucket';
