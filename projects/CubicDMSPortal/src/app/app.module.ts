@@ -1,4 +1,4 @@
-import { Configuration, ConfigurationParameters, BASE_PATH } from 'api-lib';
+import { Configuration, ConfigurationParameters, BASE_PATH, APP_ENVIRONMENT } from 'api-lib';
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule, APP_INITIALIZER } from '@angular/core';
 import { FlexLayoutModule } from '@angular/flex-layout';
@@ -109,6 +109,8 @@ export function apiConfigFactory(): Configuration {
   { provide: LocationStrategy, useClass: HashLocationStrategy },
   { provide: HTTP_INTERCEPTORS, useClass: ApplicationInterceptor, multi: true },
   { provide: BASE_PATH, useValue: environment.baseUrl },  // TODO: proper base path
+  { provide: APP_ENVIRONMENT, useValue: environment },  // TODO: proper base path
+
     RouterEventsService
   ],
   bootstrap: [AppComponent]
