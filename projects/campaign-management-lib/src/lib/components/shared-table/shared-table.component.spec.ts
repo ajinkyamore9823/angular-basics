@@ -39,8 +39,8 @@ describe('SharedTableComponent', () => {
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
     component.formDataChanged = new EventEmitter<any>();
-    component.newConfigTblPkgForm = new FormGroup({
-      selectedDate: new FormControl(new Date('2024-08-26'))
+    component.newConfigTblPkgForm = new UntypedFormGroup({
+      selectedDate: new UntypedFormControl(new Date('2024-08-26'))
     });
     intercomService = TestBed.inject(IntercomService); // Inject IntercomService
     spyOn(intercomService, 'getISub').and.returnValue(null);

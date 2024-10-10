@@ -10,7 +10,7 @@
     "module": "esnext",
     "moduleResolution": "node",
     "importHelpers": true,
-    "target": "es2020",
+    "target": "ES2022",
     "skipLibCheck": true,
     "emitDecoratorMetadata": false,
     "allowSyntheticDefaultImports": true,
@@ -18,7 +18,7 @@
       "node_modules/@types"
     ],
     "lib": [
-      "es2018",
+      "ES2022",
       "dom",
       "esnext.bigint"
     ],
