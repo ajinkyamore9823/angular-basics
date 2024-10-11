@@ -559,7 +559,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
     this.getDeviceTypes();
     this.getActiveFaults();
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId;
+      this.selectedCustomerId = data?.customerId;
       if (this.selectedCustomerId) {
         this.deviceTypeController.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((resp: any) => {
           this.deviceTypeOptions = resp.content;
@@ -1306,7 +1306,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
 
   getDeviceTypes() {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId;
+      this.selectedCustomerId = data?.customerId;
       if (this.selectedCustomerId) {
         this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
           this.deviceTypes = x.content;

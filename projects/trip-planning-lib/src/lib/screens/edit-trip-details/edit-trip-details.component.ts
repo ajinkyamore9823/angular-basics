@@ -215,9 +215,9 @@ export class EditTripDetailsComponent implements OnInit {
     // return true for breaking the API call
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
     const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
-    if (!this.isDatesValid()) {
-      return; 
-  }
+  //   if (!this.isDatesValid()) {
+  //     return; 
+  // }
     
   
     // location validation

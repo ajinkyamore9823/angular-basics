@@ -1,7 +1,7 @@
-<app-select-search [dropdownName]="'Column View'" class="app-select-search"
+<app-select-search [dropdownName]="'Column View'"
    [options]="selectCols" [key]="'name'"
   [isSelectAll]="false" [valueKey]="'value'" (afterSelected)="afterColSelect($event)" [value]="selectedTableColumn"
-  [isSearch]="true" [isCheckbox]="true" class="multiSelect">
+  [isSearch]="true" [isCheckbox]="true" class="multiSelect app-select-search">
 </app-select-search>
 
 <div class="class-container"> 
@@ -22,8 +22,8 @@
       <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected"
         let-onCheckboxChangeFn="onCheckboxChangeFn">
         <div  class="sm-pd-8">
-          <input *ngIf="showCheckbox" class="form-check-input" type="checkbox" [checked]="isSelected"
-            (change)="onCheckboxChangeFn($event)" />
+            <mat-checkbox *ngIf="showCheckbox" [checked]="isSelected"
+            (change)="onCheckboxChangeFn($event)"></mat-checkbox>
         </div>
       </ng-template>
     </ngx-datatable-column>

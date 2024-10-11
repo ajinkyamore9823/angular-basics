@@ -9,6 +9,10 @@
   width: 35%;
   float: right;
   padding-bottom: 10px;
+
+  ::ng-deep .menu-option-wrapper {
+    top: auto;
+  }
 }
 
 .class-container {

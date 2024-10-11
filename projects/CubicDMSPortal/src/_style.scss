@@ -522,6 +522,7 @@ input:checked + .slider .off
 }
 
 #dgnPagePer .menu-option-wrapper {
-  top: 2.5em !important;
+  // top: 2.5em !important;
+  top:auto;
   max-height: 150px !important;
 }
