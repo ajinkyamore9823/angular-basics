@@ -2258,7 +2258,8 @@
         "CONFIRM_RESET": "Confirmar reinicio de geocerca",
         "CONFIRM_RESET_DESC": "¿Estás segura de que quieres restablecer los detalles de geocercas?",
         "LATITUDE":"Latitud",
-        "LONGITUDE":"Longitud"
+        "LONGITUDE":"Longitud",
+        "SEARCH_VIN": "Buscar vino"
       },
       "EDIT_GEOFENCE": {
         "GEO_UPDATION_PROGRESS": "¡La actualización de la geocerca está en progreso!",

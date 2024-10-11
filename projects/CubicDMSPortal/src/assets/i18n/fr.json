@@ -2141,7 +2141,8 @@
         "CONFIRM_RESET": "Confirmer la réinitialisation de la GeoFence",
         "CONFIRM_RESET_DESC": "Êtes-vous sûr de vouloir réinitialiser les détails de la GeoFence ?",
         "LATITUDE":"Latitude",
-        "LONGITUDE":"Longitude"
+        "LONGITUDE":"Longitude",
+        "SEARCH_VIN": "Rechercher du vin"
       },
       "EDIT_GEOFENCE": {
         "GEO_UPDATION_PROGRESS": "La mise à jour de la GeoFence est en cours !",

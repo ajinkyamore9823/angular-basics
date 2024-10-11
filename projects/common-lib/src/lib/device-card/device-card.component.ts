@@ -36,9 +36,9 @@ export class DeviceCardComponent implements OnInit {
   getStyle() {
     if(this.showVehicle) {
       if(this.one && this.one.vin) {
-        if (this.high.includes(this.one.vin)) {
+        if (this.one?.faultStatus?.toLowerCase() === 'Out of Service'.toLocaleLowerCase()) {
           return '5px solid #df1e16'
-        } else if (this.medium.includes(this.one.vin)) {
+        } else if (this.one?.faultStatus?.toLowerCase() === 'Degraded'.toLocaleLowerCase()) {
           return '5px solid #ffa400'
         } else {
           return '5px solid #239237'
