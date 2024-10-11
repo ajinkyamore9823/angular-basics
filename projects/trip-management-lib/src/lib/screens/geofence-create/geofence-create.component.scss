@@ -284,6 +284,37 @@ tr.mat-header-row {
   max-height: 200px !important;
   z-index: 999;
 }
+
+.vehicle-select-menu-container{
+  display: inline-flex;
+  padding: 0.3em 1em;
+  border: 1px solid #7B7B7B !important;
+  border-radius: 8px !important;
+  flex-direction: row;
+  align-items: center;
+  background: var(--application-background-color-layer-5) !important;
+  min-width: 200px;
+  width: 100%;
+  overflow: hidden;
+  z-index: 100000000;
+  justify-content: space-between;
+  height: auto !important;
+}
+
+.vehicle-select-menu-wrapper{
+  background: #202E38 !important;
+  border: 1px solid var(--application-primary-color);
+  border-radius: 8px !important;
+  padding: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  position: absolute;
+  top: 4em;
+  width: 100%;
+  height: auto !important;
+  max-height: 200px !important;
+  z-index: 999;
+}
 /*
       // jscpd:ignore-end
   */  
@@ -707,7 +738,7 @@ tr.mat-header-row {
 
 .text-span {
   margin-top: 7px;
-  margin-left: 4px;
+  margin-left: 10px;
   word-spacing: -0.5px;
   font-size: 16px;
   font-family: var(--application-primary-font-regular);
@@ -823,4 +854,64 @@ tr.mat-header-row {
   height: 830px;
   max-height: 830px;
   margin-bottom: 40px
+}
+
+.display-none{
+  display: none;
+}
+
+.vehicle-data-padding{
+  padding: 0 1rem 1rem 1rem;
+}
+
+::ng-deep .filter-drops {
+  font-size: 16px;
+
+  .mat-select-arrow {
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-top: 0 !important;
+  }
+}
+
+::ng-deep .custom-checkbox .mat-pseudo-checkbox {
+  border: var(--checkbox-border-color) 1px solid !important;
+  border-radius: 2px !important;
+  background-color: var(--checkbox-unchecked-background-color) !important;
+}
+
+::ng-deep .custom-checkbox .mat-pseudo-checkbox-checked {
+  border-color: var(--application-primary-color) !important;
+  background-color: var(--application-primary-color) !important;
+}
+
+
+::ng-deep .custom-checkbox .mat-pseudo-checkbox-checked::after {
+  top: 4.4px;
+  left: 2px;
+}
+
+
+::ng-deep .custom-checkbox .mat-pseudo-checkbox-disabled {
+  display: none;
+}
+
+.filer-class {
+  padding: 12px 24px 16px 16px;
+  border-bottom: 1px solid rgba(224,223,223,.29);
+
+  .label-class {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    margin-bottom: 7px;
+  }
+}
+
+.reset-and-apply-btn{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 10px;
 }

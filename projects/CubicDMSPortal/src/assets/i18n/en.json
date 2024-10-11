@@ -2143,7 +2143,8 @@
         "CONFIRM_RESET": "Confirm Geofence Reset",
         "CONFIRM_RESET_DESC": "Are you sure want to reset geofence details ?",
         "LATITUDE":"Latitude",
-        "LONGITUDE":"Longitude"
+        "LONGITUDE":"Longitude",
+        "SEARCH_VIN": "Search Vin"
       },
       "EDIT_GEOFENCE": {
         "GEO_UPDATION_PROGRESS": "Geofence updation is in progress !",

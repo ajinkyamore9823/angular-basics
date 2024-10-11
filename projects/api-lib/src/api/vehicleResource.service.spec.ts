@@ -1112,4 +1112,64 @@ describe('VehicleResourceService', () => {
       req.flush([]);
     });
   });
+
+
+  describe('getVehicleVinListUsingGET', () => {
+    it('should throw an error if customerId is null or undefined', () => {
+      expect(() => service.getVehicleVinListUsingGET(null)).toThrowError('Required parameter customerId was null or undefined when calling getVehicleVinListUsingGET.');
+    });
+
+    it('should set Accept header', () => {
+      const customerId = 6
+      const brandNames = ['KPIT']
+      const fleetId = 10
+      const fuelTypeName = 'Petrol'
+      const search = '10'
+      const vehicleType = 'Car'
+ 
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+
+      service.getVehicleVinListUsingGET(customerId,brandNames,fleetId,fuelTypeName,search,vehicleType).subscribe();
+
+      const req = httpMock.expectOne((request) => 
+        request.method === 'GET' && 
+        request.url === `${configMock.basePath}/api/v1/vehicle/vehicleVinList`
+      );
+
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+      req.flush({});
+    });
+  });
+
+
+  describe('getLatestServiceHistoriesByVehicleIdUsingGET', () => {
+    it('should throw an error if customerId is null or undefined', () => {
+      expect(() => service.getLatestServiceHistoriesByVehicleIdUsingGET(null,10)).toThrowError('Required parameter customerId was null or undefined when calling getLatestServiceHistoriesByVehicleIdUsingGET.');
+    });
+
+    it('should throw an error if vehicleId is null or undefined', () => {
+      expect(() => service.getLatestServiceHistoriesByVehicleIdUsingGET(10,null)).toThrowError('Required parameter vehicleId was null or undefined when calling getLatestServiceHistoriesByVehicleIdUsingGET.');
+    });
+
+    it('should set Accept header', () => {
+      const customerId = 6
+      const vehicleId = 10
+      const page = 10
+      const size = 100
+      const sort = ['asc']
+
+      configMock.selectHeaderAccept.and.returnValue('application/json');
+
+      service.getLatestServiceHistoriesByVehicleIdUsingGET(customerId,vehicleId,page,size,sort).subscribe();
+
+      const req = httpMock.expectOne((request) => 
+        request.method === 'GET' && 
+        request.url === `${configMock.basePath}/api/v1/vehicle/${encodeURIComponent(String(vehicleId))}/service-history`
+      );
+
+      expect(req.request.headers.get('Accept')).toBe('application/json');
+      req.flush({});
+    });
+  });
+
 });

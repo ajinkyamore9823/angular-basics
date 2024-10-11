@@ -120,7 +120,7 @@ describe('GeofenceCreateComponent', () => {
     fixture.detectChanges();
     resetPaginationSpy = spyOn(component, 'resetPagination').and.callThrough();
     // (globalThis as any).fetch = jasmine.createSpy('fetch');
-
+    component.selectedCustomerId = 6;
     
 
   });
@@ -457,24 +457,24 @@ describe('GeofenceCreateComponent', () => {
 
   it('should update selected vehicle view based on the provided event string,updateSelectedSearchModelForVehicle', () => {
     // Mock the selectedVehicles array
-    const selectedVehicles = [
-      { chassisNo: 'ABC123', name: 'Vehicle 1' },
-      { chassisNo: 'DEF456', name: 'Vehicle 2' },
-      { chassisNo: 'GHI789', name: 'Vehicle 3' }
+    const selectedVehicleViewOriginalData = [
+      { chassisNo: 'ABC123', name: 'Vehicle 1', vin:'abc1' },
+      { chassisNo: 'DEF456', name: 'Vehicle 2', vin:'111' },
+      { chassisNo: 'GHI789', name: 'Vehicle 3', vin:'221' }
     ];
-    component.selectedVehicles = selectedVehicles;
+    component.selectedVehicleViewOriginalData = selectedVehicleViewOriginalData;
 
     // Call the function with a search text that matches one vehicle
     component.updateSelectedSearchModelForVehicle('abc');
 
     // Expect that selectedVehicleView contains only the matching vehicle
-    expect(component.selectedVehicleView).toEqual([{ chassisNo: 'ABC123', name: 'Vehicle 1' }]);
+    expect(component.selectedVehicleView).toEqual([{ chassisNo: 'ABC123', name: 'Vehicle 1', vin:'abc1' }]);
 
     // Call the function with an empty search text
     component.updateSelectedSearchModelForVehicle('');
 
     // Expect that selectedVehicleView is reset to the original array
-    expect(component.selectedVehicleView).toEqual(selectedVehicles);
+    expect(component.selectedVehicleView).toEqual(selectedVehicleViewOriginalData);
   });
 
 
@@ -899,27 +899,27 @@ describe('GeofenceCreateComponent', () => {
 
 
   it('should handle successful response in getVehicleList', () => {
-    const mockResponse = [
+    const mockResponse = {content : [
       { id: 1, name: 'Vehicle 1' },
       { id: 2, name: 'Vehicle 2' }
-    ];
-    const expectedVehicles = mockResponse.map(vehicle => ({ ...vehicle, isChecked: false }));
-
-    vehicleResourceService.getVehicleUsingGET = jasmine.createSpy().and.returnValue(of(mockResponse));
-    spyOn(component, 'pageSizeOptionsSelection').and.callThrough();
+    ],
+    totalElements:10,
+    totalPages:1
+  };
+    const expectedVehicles = mockResponse.content.map(vehicle => ({ ...vehicle, isChecked: false }));
+    component.selectedCustomerId = 6;
+    vehicleResourceService.getAllVehicleDetailsUsingGET = jasmine.createSpy().and.returnValue(of(mockResponse));
 
     component.getVehicleList();
     fixture.detectChanges();
 
-    expect(component.filteredVehicles).toEqual(expectedVehicles);
-    expect(component.pageSizeOptionsSelection).toHaveBeenCalled();
-    expect(component.resetPagination).toHaveBeenCalled();
+    expect(component.vehicles).toEqual(expectedVehicles);
   });
 
   it('should handle error response in getVehicleList', () => {
-    const mockError = { status: 403, error: { detail: 'Forbidden' } };
-
-    vehicleResourceService.getVehicleUsingGET = jasmine.createSpy().and.returnValue(throwError(mockError));
+    const mockError = 'Error: Required parameter customerId was null or undefined when calling getAllVehicleDetailsUsingGET';
+    component.selectedCustomerId = 6;
+    vehicleResourceService.getAllVehicleDetailsUsingGET = jasmine.createSpy().and.returnValue(throwError(mockError));
     // translateServiceSpy.instant.and.callFake((key: string) => key); // Return the key as the translation for simplicity
 
     component.getVehicleList();
@@ -1064,34 +1064,41 @@ describe('GeofenceCreateComponent', () => {
     it('should select all shown on page', () => {
       component.selectedVehicleViewOptions(null, { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE' });
 
-      component.vehicles[0].forEach(vehicle => {
+      component.vehicles.forEach(vehicle => {
         expect(vehicle.isChecked).toBeTruthy();
       });
       expect(component.showVehicleMenu).toBeFalsy();
     });
 
     it('should select all vehicles', () => {
+      component.selectedCustomerId = 6;
+      const mockResponse = {vins :['1212','12122']};
+      vehicleResourceService.getVehicleVinListUsingGET = jasmine.createSpy().and.returnValue(of(mockResponse));
       component.selectedVehicleViewOptions(null, { key: 'COMMON.SELECT_ALL_VEHICLES' });
-
-      component.filteredVehicles.forEach(vehicle => {
-        expect(vehicle.isChecked).toBeTruthy();
-      });
       expect(component.showVehicleMenu).toBeFalsy();
+
+      const errorResponse: any = {
+        status: 403,
+        error: {
+          detail: "Permission denied",
+        },
+      };
+      vehicleResourceService.getVehicleVinListUsingGET = jasmine.createSpy().and.returnValue(throwError(errorResponse));
+      
     });
 
     it('should clear page selection', () => {
       // Set some vehicles as checked
       component.vehicles = [
-        [
-          { id: 1, isChecked: true },
-          { id: 2, isChecked: true },
-          { id: 3, isChecked: true }
-        ]
+          { id: 1, isChecked: true, vin:'1' },
+          { id: 2, isChecked: true, vin:'12' },
+          { id: 3, isChecked: true, vin:'123' }
       ];
+      component.selectedVehiclesList = ['1','12','123'];
 
       component.selectedVehicleViewOptions(null, { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION' });
 
-      component.vehicles[0].forEach(vehicle => {
+      component.vehicles.forEach(vehicle => {
         expect(vehicle.isChecked).toBeFalsy();
       });
       expect(component.showVehicleMenu).toBeFalsy();
@@ -1099,17 +1106,11 @@ describe('GeofenceCreateComponent', () => {
 
     it('should clear all selection', () => {
       // Set some filtered vehicles as checked
-      component.filteredVehicles = [
-        { id: 4, isChecked: true },
-        { id: 5, isChecked: true },
-        { id: 6, isChecked: true }
-      ];
+      component.selectedVehiclesList = ['1','12','123'];
 
       component.selectedVehicleViewOptions(null, { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION' });
 
-      component.filteredVehicles.forEach(vehicle => {
-        expect(vehicle.isChecked).toBeFalsy();
-      });
+      expect(component.selectedVehiclesList).toEqual([]);
       expect(component.showVehicleMenu).toBeFalsy();
     });
 
@@ -1787,6 +1788,11 @@ describe('GeofenceCreateComponent', () => {
       component.filteredVehicles = [{ isChecked: true }];
       component.searchVehicles = [];
 
+      component.vehicleTypeDrop = { value: 'someType' } as any;
+      component.fuelTypeDrop = { value: 'someFuel' } as any;
+      component.vehicleBrandDrop = { value: ['someBrand'] } as any;
+  
+
       // Act
       component.afterResetAssetMapping();
 
@@ -1820,6 +1826,19 @@ describe('GeofenceCreateComponent', () => {
       expect(component.clearAllSelectedDevices).toHaveBeenCalled();
       expect(component.clearAllSelectedVehicles).toHaveBeenCalled();
       expect(component.resetFilterCrieteria).toHaveBeenCalled();
+
+
+      expect(component.selectedVehiclesList).toEqual([]);
+      expect(component.searchModel).toBe("");
+      expect(component.selectedVehicleView).toEqual([]);
+      expect(component.selectedVehicleViewOriginalData).toEqual([]);
+      expect(component.selectedVehicleType).toBe("");
+      expect(component.selectedFuelType).toBe("");
+      expect(component.selectedVehicleBrands).toEqual([]);
+      expect(component.vehicleTypeDrop.value).toBeNull();
+      expect(component.fuelTypeDrop.value).toBeNull();
+      expect(component.vehicleBrandDrop.value).toEqual([]);
+      expect(component.originalTotalRecordSizeOfVehicle).toBeNull();
     });
   });
 
@@ -2257,7 +2276,7 @@ describe('GeofenceCreateComponent', () => {
 
     // Create different types of event objects to test different scenarios
     const descendingEvent = {
-      key: "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING",
+      key: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SORT_BY_DESCENDING",
       value: "name",
     };
     const ascendingEvent = { key: "Sort by Ascending", value: "name" };
@@ -2310,7 +2329,7 @@ describe('GeofenceCreateComponent', () => {
     ];
 
     // Create different types of event objects to test different scenarios
-    const descendingEvent = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING', value: 'name' };
+    const descendingEvent = { key: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SORT_BY_DESCENDING', value: 'name' };
     const ascendingEvent = { key: 'Sort by Ascending', value: 'name' };
     const chassisNoEvent = { key: 'Sort by Ascending', value: 'chassisNo' };
     const hierarchyEvent = { key: 'Sort by Ascending', value: 'name' };
@@ -2877,46 +2896,33 @@ it('should update devices when selectedAssetTypeOption is DEVICE and search text
   }
 });
 
-it('should update searchVehicles and vehicles when selectedAssetTypeOption is VEHICLE and search text is provided', () => {
-  
-  component.selectedAssetTypeOption = component.VEHICLE;
-  component.filteredVehicles = [
-    { chassisNo: 'CH123' },
-    { chassisNo: 'CH789' }
-  ];
-  component.elPagination = { resetPage: jasmine.createSpy('resetPage') }
-  component.selectedPageSize = 10;
-  spyOn(PaginationComponent, 'processPages').and.callThrough();
-  
-  component.updateSearchModel('ch123');
+  it('should update searchVehicles and vehicles when selectedAssetTypeOption is VEHICLE and search text is provided', () => {
 
-  
-  expect(component.searchVehicles).toEqual([{ chassisNo: 'CH123' }]);
-  expect(PaginationComponent.processPages).toHaveBeenCalledWith(component.searchVehicles, 0, component.selectedPageSize);
-  expect(component.PAGES).toBe(1); // Assuming the result is 1 page of data
-  expect(component.CURR_PAGE).toBe(1);
-  if (component.elPagination) {
-    expect(component.elPagination.resetPage).toHaveBeenCalled();
-  }
-});
+    component.selectedAssetTypeOption = component.VEHICLE;
+
+    component.paginationOfVehicle = { resetPage: jasmine.createSpy('resetPage') }
+    component.selectedPageSize = 10;
+
+    component.updateSearchModel('ch123');
+
+    expect(component.VEHICLE_CURR_PAGE).toBe(1);
+    if (component.paginationOfVehicle) {
+      expect(component.paginationOfVehicle.resetPage).toHaveBeenCalled();
+    }
+  });
 
 it('should update vehicles when selectedAssetTypeOption is VEHICLE and search text is empty', () => {
  
   component.selectedAssetTypeOption = component.VEHICLE;
-  component.filteredVehicles = [
-    { chassisNo: 'CH123' },
-    { chassisNo: 'CH789' }
-  ];
-  component.elPagination = { resetPage: jasmine.createSpy('resetPage') }
+
+  component.paginationOfVehicle = { resetPage: jasmine.createSpy('resetPage') }
   component.selectedPageSize = 10;
-  spyOn(PaginationComponent, 'processPages').and.callThrough();
-  
+
   component.updateSearchModel('');
 
- 
-  expect(PaginationComponent.processPages).toHaveBeenCalledWith(component.filteredVehicles, 0, component.selectedPageSize);
-  if (component.elPagination) {
-    expect(component.elPagination.resetPage).toHaveBeenCalled();
+  expect(component.VEHICLE_CURR_PAGE).toBe(1);
+  if (component.paginationOfVehicle) {
+    expect(component.paginationOfVehicle.resetPage).toHaveBeenCalled();
   }
 });
 
@@ -4379,7 +4385,7 @@ describe('ngOnInit', () => {
     
     const mockSubscription = new BehaviorSubject<any>(undefined);
     spyOn(component['intercom'], 'getISub').and.returnValue(mockSubscription);
-
+    component.selectedCustomerId = undefined;
     component.ngOnInit();
 
     expect(component.selectedCustomerId).toBeUndefined();
