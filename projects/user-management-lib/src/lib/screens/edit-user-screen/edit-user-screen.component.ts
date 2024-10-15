@@ -49,6 +49,8 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   missedFields = [];
   allRoles: any;
   isBusy = false;
+  savedUserMobileCode;
+  selectedCountry;
 
   contentOptions = {
     createBtn: 'USER_MANAGEMENT.EDIT_USER.SAVE',
@@ -72,10 +74,12 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
 
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId
-      this.userResourceService.rolesWithAuthorityGroupsUsingGET(this.selectedCustomerId).subscribe(roles => {
-        this.allRoles = [...roles];
-      });
+      this.selectedCustomerId = data?.customerId
+      if (this.selectedCustomerId) {
+        this.userResourceService.rolesWithAuthorityGroupsUsingGET(this.selectedCustomerId).subscribe(roles => {
+          this.allRoles = [...roles];
+        });
+      }
     });
 
     this.selectedUser = this.intercom.getPersist('selectedUser');
@@ -285,6 +289,12 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     }).subscribe((d) => {
       console.log('d from edit role',d);
     });
+  }
+
+  changeCountryCode(event) {
+    this.selectedCountry = event;
+    this.updateUserForm.get('phoneNo').setValidators([Validators.minLength(event.minMobileNumber), Validators.maxLength(event.maxMobileNumber)]);
+    this.updateUserForm.get('phoneNo').updateValueAndValidity();
   }
 }
   /*
