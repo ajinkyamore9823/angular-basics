@@ -563,10 +563,10 @@ textarea::placeholder {
 // kamp primary disabled delete button
 .kamp-primary-delete-button:disabled,
 .kamp-primary-delete-button[disabled] {
-  color: var(--primary-disabled-button-text-color) !important;
-  background-color: var(--primary-disabled-button-background) !important;
-  border: 1px solid var(--primary-disabled-button-border-color) !important;
-  cursor: not-allowed;
+  border: var(--secondary-delete-button-border-color) !important;
+  background-color: var(--secondary-delete-button-background) !important;
+  color: var(--secondary-delete-button-color) !important;
+  cursor: default !important;
 }
 
 //kamp secondary delete button

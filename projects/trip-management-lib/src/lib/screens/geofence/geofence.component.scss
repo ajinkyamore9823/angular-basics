@@ -969,17 +969,3 @@ LI {
     border-color: #dc3545;
     background-color: #dc3545;
 }
-.kamp-primary-delete-button:disabled,
-.kamp-primary-delete-button[disabled] {
-    border: 1px solid #999 !important;
-    background-color: rgba(176, 196, 222, 1) !important;
-    color: #d0dceb !important;
-    cursor: default !important;
-}
-.kamp-primary-button:disabled,
-.kamp-primary-button[disabled]{
-    border:  1px solid #999;
-    background-color: rgba(176, 196, 222, 1);
-    color: #d0dceb;
-    cursor: default !important;
-}
