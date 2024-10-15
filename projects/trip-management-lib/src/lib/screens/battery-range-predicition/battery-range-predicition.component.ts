@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { IntercomService } from 'common-lib';
 import { BatteryRangeControllerService } from 'api-lib';
 import  Atlas from 'azure-maps-control';
-import atlas from 'azure-maps-rest';
+import * as atlasRest from 'azure-maps-rest';
 import { Map, AuthenticationType, HtmlMarker } from 'azure-maps-control';
 import { HttpClient } from '@angular/common/http';
 import { catchError, map } from 'rxjs/operators';
@@ -290,8 +290,8 @@ export class BatteryRangePredicitionComponent implements OnInit {
         filterScope: 'pin-round-red'
       }));
 
-      const pipeline = atlas.MapsURL.newPipeline(new atlas.MapControlCredential(this.map));
-      const routeURL = new atlas.RouteURL(pipeline);
+      const pipeline = atlasRest.MapsURL.newPipeline(new atlasRest.MapControlCredential(this.map));
+      const routeURL = new atlasRest.RouteURL(pipeline);
 
       const coordinates = [[startFeature.geometry.coordinates[0], startFeature.geometry.coordinates[1]],
       [endFeature.geometry.coordinates[0], endFeature.geometry.coordinates[1]]];

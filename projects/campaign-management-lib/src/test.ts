@@ -8,12 +8,9 @@ import {
   platformBrowserDynamicTesting
 } from '@angular/platform-browser-dynamic/testing';
 
-declare const require: {
-  context(path: string, deep?: boolean, filter?: RegExp): {
-    keys(): string[];
-    <T>(id: string): T;
-  };
-};
+import * as process from 'process';
+
+(window as any).process = process;
 
 // First, initialize the Angular testing environment.
 getTestBed().initTestEnvironment(

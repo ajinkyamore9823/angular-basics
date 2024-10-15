@@ -139,11 +139,11 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     });
     dialogRef.afterClosed().subscribe(result => {
       this.roles = result;
-                this.updateUserForm.patchValue({
-              roles: result.map((r: {
-                name: any;
-              }) => r.name).join(', ')
-            });
+      if (Array.isArray(result)) {
+        this.updateUserForm.patchValue({
+          roles: result.map((r: { name: any }) => r.name).join(', ')
+        });
+      } 
     });
   }
 
