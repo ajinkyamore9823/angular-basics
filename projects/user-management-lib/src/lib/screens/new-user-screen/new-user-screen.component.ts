@@ -44,6 +44,8 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
   roles; missedFields = [];
   isBusy = false;
   allRoles: any;
+  savedUserMobileCode;
+  selectedCountry;
   contentOptions = {
     createBtn: 'USER_MANAGEMENT.NEW_USER.CREATE_USER',
     cancleBtn: 'USER_MANAGEMENT.NEW_USER.CANCEL',
@@ -143,10 +145,12 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId;
+      this.selectedCustomerId = data?.customerId;
+      if(this.selectedCustomerId){
       this.userResourceService.rolesWithAuthorityGroupsUsingGET(this.selectedCustomerId).subscribe(roles => {
         this.allRoles = [...roles];
       });
+    }
     });
     this.intercom.setSelectedModule('user-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
@@ -237,5 +241,11 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
     this.userResourceService.updateUserRoleUsingPUT(userId, { roles: this.selectedRoles.map(r => r.name) }).subscribe((d) => {
       console.log('d from role',d);
     });
+  }
+
+  changeCountryCode(event) {
+    this.selectedCountry = event;
+    this.newUserForm.get('phoneNumber').setValidators([Validators.minLength(event.minMobileNumber), Validators.maxLength(event.maxMobileNumber)]);
+    this.newUserForm.get('phoneNumber').updateValueAndValidity();
   }
 }
