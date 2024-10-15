@@ -1685,6 +1685,7 @@
         "VEHICLE_UNMAP_SUCCESS": "¡Desasignación del vehículo exitosamente!",
         "CHANGE_DRIVER": "Cambiar de conductor",
         "CHANGE_DRIVER_DESC": "¿De verdad quieres cambiar la conductora?",
+        "YES_TO_PROCEED": "Haga clic en Sí para continuar.",
         "DRIVER_CHANGE_PROGRESS": "¡Cambio de conductor en progreso!",
         "CHANGED_SUCCESS": "¡El conductor del vehículo cambió exitosamente!",
         "TRIP_BREADCRUMB": "Gestión de rutas > Panel de ruta > ",
