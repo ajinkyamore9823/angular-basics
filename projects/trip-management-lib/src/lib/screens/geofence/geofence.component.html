@@ -20,7 +20,7 @@
                 (click)="redirectToEditGeofence();" [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
                 {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.EDIT_GEOFENCE' | translate}}</button>
             <button *ngIf="isCreate" type="button" class="kamp-primary-button"
-                (click)="redirectToCreateGeofence();">
+                (click)="redirectToCreateGeofence();" [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
                 {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NEW_GEOFENCE' | translate}}</button>
         </div>
         <!-- <div class="row">
