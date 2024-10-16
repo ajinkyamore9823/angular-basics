@@ -24,7 +24,11 @@ module.exports = function (config) {
         { type: 'lcovonly' },
         { type: 'text-summary' }
       ],
-      fixWebpackSourcePaths: true
+      fixWebpackSourcePaths: true,
+      exclude: [
+        '**/node_modules/**',
+        '**/other-library/**'
+      ]
     },
     reporters: ['progress', 'junit', 'kjhtml'],
     junitReporter: {

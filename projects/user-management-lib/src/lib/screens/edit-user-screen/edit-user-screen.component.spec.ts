@@ -101,7 +101,7 @@ describe('EditUserScreenComponent', () => {
     fixture = TestBed.createComponent(EditUserScreenComponent);
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
-    component.updateUserForm = new UntypedFormControl({
+    component.updateUserForm = new UntypedFormGroup({
       firstName: new UntypedFormControl(null,[Validators.required,Validators.minLength(3)]),
       lastName: new UntypedFormControl(null),
       email: new UntypedFormControl(null),
@@ -427,9 +427,9 @@ describe('EditUserScreenComponent',()=>{
     fixture = TestBed.createComponent(EditUserScreenComponent);
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
-    component.updateUserForm = new FormGroup({
-      roles: new FormControl('', Validators.required),
-      customers: new FormControl('', Validators.required)
+    component.updateUserForm = new UntypedFormGroup({
+      roles: new UntypedFormControl('', Validators.required),
+      customers: new UntypedFormControl('', Validators.required)
     });
    })
 

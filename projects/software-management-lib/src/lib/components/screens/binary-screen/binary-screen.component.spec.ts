@@ -100,7 +100,7 @@ describe('BinaryScreenComponent', () => {
     routerMock = TestBed.inject(Router) as jasmine.SpyObj<Router>;
     mockDeviceTypeControllerService = TestBed.inject(DeviceTypeControllerService) as jasmine.SpyObj<DeviceTypeControllerService>;
     
-    component.newSWPkgForm = new UntypedFormControl({
+    component.newSWPkgForm = new UntypedFormGroup({
       swName: new UntypedFormControl(''), 
       description: new UntypedFormControl(''),
       esTime: new UntypedFormControl('',[Validators.required,Validators.minLength(1)]),
