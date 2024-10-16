@@ -50,14 +50,15 @@ describe('SearchbarComponent', () => {
     expect(component.filteredContents).toEqual([{ name: 'John', age: 30 }]);
   });
 
-  it('should emit afterSearch event', () => {
+  it('should emit afterSearch event with selected item', () => {
     spyOn(component.afterSearch, 'emit');
-    component.content = [{ name: 'John', age: 30 }];
+    component.content = [{ name: 'John', age: 30 }, { name: 'Jane', age: 25 }];
     component.searchLabels = ['name'];
     component.updateSearchModel('John');
     expect(component.afterSearch.emit).toHaveBeenCalledWith({
-      search: 'john',
-      value: [{ name: 'John', age: 30 }]
+      search: 'John',
+      value: [{ name: 'John', age: 30 }],
+      selectedItem: { name: 'John', age: 30 }
     });
   });
 
