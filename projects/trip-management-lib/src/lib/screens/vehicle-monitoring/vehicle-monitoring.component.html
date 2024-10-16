@@ -1123,7 +1123,7 @@
             name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.DATE'|translate}}"
             prop="serviceDate" [draggable]="false" [resizeable]="false" [sortable]="false">
             <ng-template let-value="value" ngx-datatable-cell-template>
-              {{value}}
+              <span title="{{value}}">{{ value }}</span>
             </ng-template>
           </ngx-datatable-column>
 
@@ -1131,7 +1131,7 @@
             name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.SERVICE_TYPE'|translate}}"
             prop="serviceType" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="250">
             <ng-template let-value="value" ngx-datatable-cell-template>
-              {{value}}
+              <span title="{{value}}">{{ value }}</span>
             </ng-template>
           </ngx-datatable-column>
 
@@ -1139,7 +1139,7 @@
             name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.ODOMETER'|translate}}"
             prop="odometerReading" [draggable]="false" [resizeable]="false" [sortable]="false">
             <ng-template let-value="value" ngx-datatable-cell-template>
-              {{value}}
+              <span title="{{value}}">{{ value }}</span>
             </ng-template>
           </ngx-datatable-column>
 
@@ -1147,7 +1147,10 @@
             name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.STATUS'|translate}}"
             prop="status" [draggable]="false" [resizeable]="false" [sortable]="false">
             <ng-template let-value="value" ngx-datatable-cell-template>
-              <img class="complete-icon" src="assets/img/Group 16.svg"> {{value}}
+              <img *ngIf="value?.toLowerCase() === 'completed'" class="complete-icon" src="assets/img/Group 16.svg">
+              <img *ngIf="value?.toLowerCase() === 'in progress'" class="complete-icon" src="assets/img/in-progress.png">
+              <img *ngIf="value?.toLowerCase() === 'failed'" class="complete-icon" src="assets/img/failed.png">
+              <span title="{{value}}">{{ value }}</span>
             </ng-template>
           </ngx-datatable-column>
 
@@ -1155,7 +1158,7 @@
             name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.TECHNICIAN'|translate}}"
             prop="technician" [draggable]="false" [resizeable]="false" [sortable]="false">
             <ng-template let-value="value" ngx-datatable-cell-template>
-              {{value}}
+              <span title="{{value}}">{{ value }}</span>
             </ng-template>
           </ngx-datatable-column>
 
