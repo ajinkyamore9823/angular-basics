@@ -563,9 +563,9 @@ textarea::placeholder {
 // kamp primary disabled delete button
 .kamp-primary-delete-button:disabled,
 .kamp-primary-delete-button[disabled] {
-  border: var(--secondary-delete-button-border-color) !important;
-  background-color: var(--secondary-delete-button-background) !important;
-  color: var(--secondary-delete-button-color) !important;
+  border: var(--primary-delete-button-border-color) !important;
+  background-color: var(--primary-delete-button-background) !important;
+  color: var(--primary-delete-button-color) !important;
   cursor: not-allowed !important;
 }
 
