@@ -129,9 +129,9 @@
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element; let i = index">
                     <div class="row-container-2" title="{{element[displayedColumns[3]]}}">
-                      <img *ngIf="displayDisableBtn != (i+1)" src="assets/img/Union.svg" class="action-btn"
-                        (click)="disableBtnDisplay(i+1)" />
-                      <div *ngIf="displayDisableBtn == (i+1)" class="disable-btn-container">
+                      <img *ngIf="displayDisableBtn != (element.data.id)" src="assets/img/Union.svg" class="action-btn"
+                        (click)="disableBtnDisplay(element.data.id)" />
+                      <div *ngIf="displayDisableBtn == (element.data.id)" class="disable-btn-container">
                         <button type="button" mat-flat-button class="disable-version-btn"
                           (click)="disableVersion(element)">{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.DISABLE' | translate}}</button>
                         <mat-icon class="cancle-btn" (click)="disableBtnHide()">highlight_off</mat-icon>
