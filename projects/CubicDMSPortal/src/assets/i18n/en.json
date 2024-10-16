@@ -1568,6 +1568,7 @@
         "VEHICLE_UNMAP_SUCCESS": "Vehicle unmap successfully !",
         "CHANGE_DRIVER": "Change Driver",
         "CHANGE_DRIVER_DESC": "Do you really want to change the driver?",
+        "YES_TO_PROCEED": "Please click Yes to proceed.",
         "DRIVER_CHANGE_PROGRESS": "Driver change in progress !",
         "CHANGED_SUCCESS": "Vehicle driver changed successfully !",
         "TRIP_BREADCRUMB": "Trip Management > Trip Dashboard > ",
