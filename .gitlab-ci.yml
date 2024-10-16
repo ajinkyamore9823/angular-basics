@@ -1,7 +1,8 @@
 stages:
   - install
   - build-libs
-  - build-az-aws
+  - build-az
+  - build-aws
   - test
   - deploy
   - TEST
@@ -49,7 +50,8 @@ NPM-INSTALL-AUTO:
       - package.json
       - package-lock.json
   tags:
-    - dp_shell_01
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 NPM-INSTALL-MANUAL:
@@ -90,11 +92,12 @@ BUILD-LIBS:
       - dist/
     expire_in: 1 day
   tags:
-    - dp_shell_01
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 BUILD-AZ-DEV:
-  stage: build-az-aws
+  stage: build-az
   dependencies:
     - BUILD-LIBS
   script:
@@ -105,11 +108,12 @@ BUILD-AZ-DEV:
       - dist/CubicDMSPortal/azure-dev
     expire_in: 1 day
   tags:
-    - dp_shell_01
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 BUILD-AWS-DEV:
-  stage: build-az-aws
+  stage: build-aws
   dependencies:
     - BUILD-LIBS
   script:
@@ -120,7 +124,8 @@ BUILD-AWS-DEV:
       - dist/CubicDMSPortal/aws-dev
     expire_in: 1 day
   tags:
-    - dp_shell_01
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 # Test job using karma framework
@@ -140,7 +145,8 @@ test:karma:
     expire_in: 5 days
   when: manual
   tags:
-    - dp_shell_01
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 DEPLOY-AZ-DEV:
@@ -159,7 +165,8 @@ DEPLOY-AZ-DEV:
   only:
     - development
   tags:
-    - dp_shell_01
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 DEPLOY-AWS-DEV:
@@ -184,7 +191,8 @@ DEPLOY-AWS-DEV:
   only:
     - development
   tags:
-    - dp_shell_01
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 UT & COVERAGE INIT:

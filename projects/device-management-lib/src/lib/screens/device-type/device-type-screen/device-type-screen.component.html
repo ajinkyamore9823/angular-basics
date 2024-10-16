@@ -95,7 +95,7 @@
                    class="col-md-3 mt-2 mb-2 mb-0">
                     <device-card [one]="one"  [dataViewOptions]="dataview" [allowSelection]="false" [isDrawerOpen]="true"></device-card>
                   </div>
-                  <span *ngIf="deviceCount == 0" class="no-record">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NO_DATA_AVAILABLE' | translate }}</span>
+                  <span *ngIf="deviceCount == 0 || selectedDevicesView.length === 0"class="no-record">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NO_DATA_AVAILABLE' | translate }}</span>
                 </div>
               </div>
             </mat-nav-list>

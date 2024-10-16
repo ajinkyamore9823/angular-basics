@@ -18,8 +18,8 @@
       <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected"
         let-onCheckboxChangeFn="onCheckboxChangeFn">
         <div class="div-cont-3">
-          <input *ngIf="showCheckbox" class="form-check-input" type="checkbox" [checked]="isSelected"
-            (change)="onCheckboxChangeFn($event)" />
+            <mat-checkbox *ngIf="showCheckbox" [checked]="isSelected"
+            (change)="onCheckboxChangeFn($event)"></mat-checkbox>
         </div>
       </ng-template>
     </ngx-datatable-column>

@@ -528,7 +528,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
       autoResize: true,
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
       }
     });
 
@@ -874,6 +874,7 @@ export class ViewDeviceGroupComponent implements OnInit, OnDestroy {
     //   console.log('writeback commands', data);
     // });
     this.content = [];
+    this.dataSource.data = [];
     this.cmdResourceService.getByDeviceTypeIDUsingGET(deviceTypeId).subscribe((data: any) => {
       this.dataSource = new MatTableDataSource<any>(data);
       this.content = this.dataSource.data;

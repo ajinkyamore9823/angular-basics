@@ -7,9 +7,9 @@ export const environment = {
   /* ************************************************** */
   envName: "local",
   keycloak: {
-    issuer: "https://rsmkeycloakapp.azurewebsites.net/auth/",
-    realm: "sso_keycloak",
-    clientId: "sso-client",
+    issuer: "https://kampdemokeycloak.azurewebsites.net/auth",
+    realm: "kamp_demo_keycloak",
+    clientId: "kamp_demo",
     responseType: "code",
     scope: "openid profile email",
     requireHttps: false,
