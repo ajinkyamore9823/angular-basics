@@ -19,7 +19,7 @@ export class MultiSelectTableVehicleComponent implements OnInit {
   VIN = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VIN'
   ENGINE_NUMBER = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ENGINE_NUMBER'
 
-
+  keyCol: any;
   @ViewChild('menu') menu;
   @Input() public showMenu = false;
 
@@ -30,13 +30,13 @@ export class MultiSelectTableVehicleComponent implements OnInit {
 
   selectedTableColumn: any = "3 : Columns Selected";
 
-  keyCol = {
-    chassisNo: this.translateService.instant(this.LICENCE_NUMBER),
-    vin: this.translateService.instant(this.VIN),
-    engineNo: this.translateService.instant(this.ENGINE_NUMBER),
-    "tblVehicleType.vehicleType": "VEHICLE TYPE",
-    "tblVehicleModel.make": "MAKE",
-  }
+  // keyCol = {
+  //   chassisNo: this.translateService.instant(this.LICENCE_NUMBER),
+  //   vin: this.translateService.instant(this.VIN),
+  //   engineNo: this.translateService.instant(this.ENGINE_NUMBER),
+  //   "tblVehicleType.vehicleType": "VEHICLE TYPE",
+  //   "tblVehicleModel.make": "MAKE",
+  // }
 
   selectCols = [
   {
@@ -67,6 +67,13 @@ export class MultiSelectTableVehicleComponent implements OnInit {
   constructor(
     private translateService :TranslateService,
   ) {
+    this.keyCol = {
+      chassisNo: this.translateService.instant(this.LICENCE_NUMBER),
+      vin: this.translateService.instant(this.VIN),
+      engineNo: this.translateService.instant(this.ENGINE_NUMBER),
+      "tblVehicleType.vehicleType": "VEHICLE TYPE",
+      "tblVehicleModel.make": "MAKE",
+    }
     this.vehicleCols = ['chassisNo','vin','engineNo']
    }
 

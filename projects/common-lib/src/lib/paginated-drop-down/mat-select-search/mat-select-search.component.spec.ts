@@ -53,8 +53,8 @@ class TestComponent {
     {name: 'Bank B', id: 'B'},
     {name: 'Bank C', id: 'C'}
   ];
-  bankCtrl = new FormControl();
-  bankFilterCtrl = new FormControl();
+  bankCtrl = new UntypedFormControl();
+  bankFilterCtrl = new UntypedFormControl();
 }
 
 describe('MatSelectSearchComponent', () => {
