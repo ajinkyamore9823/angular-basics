@@ -23,9 +23,9 @@
   --primary-button-border-color: #2695DF; //#3CBD7A
  
   // disabled btn
-  --primary-disabled-button-background: rgba(176, 196, 222, 1);
-  --primary-disabled-button-text-color: #d0dceb;
-  --primary-disabled-button-border-color: 1px solid #999;
+  --primary-disabled-button-background: #B0C4DE;
+  --primary-disabled-button-text-color: rgba(255,255,255,0.4);
+  --primary-disabled-button-border-color: #B0C4DE;
  
   // secondary buttons colors
   --secondary-button-background: #6d6e70;
@@ -33,9 +33,9 @@
   --secondary-button-border-color: #6d6e70;
 
   //secondary delete button colors
-  --secondary-delete-button-background: rgba(176, 196, 222, 1);
-  --secondary-delete-button-color: #d0dceb;
-  --secondary-delete-button-border-color: 1px solid #999;
+  --secondary-delete-button-background: #B0C4DE;
+  --secondary-delete-button-color: #fff;
+  --secondary-delete-button-border-color: #B0C4DE;
  
   // secondary buttons with borders 
   --secondary-button-with-border-background: transparent; 
