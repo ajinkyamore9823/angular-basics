@@ -566,7 +566,7 @@ textarea::placeholder {
   border: var(--secondary-delete-button-border-color) !important;
   background-color: var(--secondary-delete-button-background) !important;
   color: var(--secondary-delete-button-color) !important;
-  cursor: default !important;
+  cursor: not-allowed !important;
 }
 
 //kamp secondary delete button
