@@ -221,6 +221,7 @@ export class PackagesScreenComponent implements OnInit {
       this.PAGES = this.dataSource.length;
       this.totalPackage = this.content.length;
       this.displayDisableBtn = '';
+      this.resetPagination();
       /*
       // jscpd:ignore-end
       */
