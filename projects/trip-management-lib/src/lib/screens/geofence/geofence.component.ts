@@ -911,7 +911,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
         // style: this.selectedGeofence.geofenceBaseConfig.mapThemeStyle,
         authOptions: {
           authType: Atlas.AuthenticationType.subscriptionKey,
-          subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+          subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
         }
       });
       this.geoFenceMap.events.add('load', () => {
@@ -979,7 +979,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       zoom: 1.75,
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
       }
     });
     this.allgeofenceMap.events.add('load', () => {
@@ -1833,7 +1833,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
           autoResize: true,
           authOptions: {
             authType: Atlas.AuthenticationType.subscriptionKey,
-            subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+            subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
           }
         });
         this.violationMap.events.add('load', () => {

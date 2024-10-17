@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -10,9 +10,9 @@ import { TranslateService } from '@ngx-translate/core';
 export class MultiSelectTableVehicleComponent implements OnInit {
 
   @Input() public rows = [];
-  @Input() public selected = [];
   @Input() public vehicleCols = [];
   @Input() public showCheckbox: boolean = true;
+  listOfSelectedVehicles = [];
   high: string[];
   medium: string[];
   LICENCE_NUMBER = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.LICENCE_NUMBER'
@@ -56,11 +56,11 @@ export class MultiSelectTableVehicleComponent implements OnInit {
   },
   {
     name: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLE_TYPE',
-    value: 'tblVehicleType.vehicleType',
+    value: 'vehicleType',
   },
   {
     name: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.MAKE',
-    value: 'tblVehicleModel.make',
+    value: 'manufacturerName',
   },
   ];
 
@@ -84,7 +84,7 @@ export class MultiSelectTableVehicleComponent implements OnInit {
     return {
     };
   }
-  @Output() setSelected = new EventEmitter<any>();
+  @Output() onSelectVehicle = new EventEmitter<any>();
 
   getCellClass({ row, column, value }): any {
     this.high= ['ZDMGAHRWXKB000301', 'ZDMGAHRWXKB000309', 'MAT907086JNL00219'];
@@ -101,32 +101,22 @@ export class MultiSelectTableVehicleComponent implements OnInit {
   }
 
   afterColSelect(event) {
-    console.log(event);
     this.vehicleCols = [...event.split(',')];
   }
 
    /*
     // jscpd:ignore-start
  */
-  onSelect({ selected }) {
-    console.log('Select Event', selected, this.selected);
-    this.selected = selected;
-    this.selected = this.selected.map(el => {
-      el["isChecked"] = true;
-      return el;
-    })
-    this.setSelected.next(this.selected)
-    this.selected.splice(0, this.selected.length);
-    this.selected.push(...selected);
+
+  onCheckboxChangeFn(e){
+    this.onSelectVehicle.emit(e)
+    
   }
 
   getTitle(row) {
-    return `Model: ${row.tblVehicleModel.model}`
+    return `Model: ${row.model}`
   }
 
-  onActivate(event) {
-    console.log('Activate Event', event);
-  }
   /*
     // jscpd:ignore-end
  */

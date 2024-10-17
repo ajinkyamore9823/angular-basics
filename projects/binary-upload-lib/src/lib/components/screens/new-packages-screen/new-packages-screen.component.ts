@@ -167,10 +167,20 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       this.intercom.showToaster(updated_plaese_wait, updated_plaese_wait_desc, TOASTER_TYPES.WARNING);
       return;
     }
-    const inp = document.getElementById('file_input') as any;
-    inp.value = '';
+
+    let inp = document.getElementById('file_input') as any;
+    
+    if (inp) {
+      inp.parentNode.removeChild(inp);
+    }
+
+    inp = document.createElement('input');
+    inp.type = 'file';
+    inp.id = 'file_input';
+    inp.accept = '.rpm';
+    document.body.appendChild(inp);
+
     inp.click();
-    console.log('on file upload click', inp);
 
     inp.onchange = (event) => {
       if (inp.files && event.target.value !== '') {

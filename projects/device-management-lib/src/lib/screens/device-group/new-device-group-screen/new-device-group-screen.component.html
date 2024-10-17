@@ -449,7 +449,7 @@
                               <div *ngFor="let one of selectedDevicesView"  class="col-md-3 mt-2 mb-2 mb1-1">
                                 <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"  [dataViewOptions]="cols" [isDrawerOpen]="true"></device-card>
                               </div>
-                  
+                              <span *ngIf="selectedDevicesView?.length === 0" class="no-record">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NO_DATA_AVAILABLE' | translate }}</span>
                             </div>
                             <!-- <div class="footer" #footer id="test3">
                               <mat-divider></mat-divider>

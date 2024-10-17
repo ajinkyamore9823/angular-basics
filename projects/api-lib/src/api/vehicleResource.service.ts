@@ -33,6 +33,7 @@ import { VehicleComponentStatusDTO } from '../model/vehicleComponentStatusDTO';
 import { Resource } from '../model/resource';
 import { PageOfServiceHistoryDetailsRespDTO } from '../model/pageOfServiceHistoryDetailsRespDTO';
 import { VehicleDetailsDTO } from '../model/vehicleDetailsDTO';
+import { VehicleIdsResponse } from '../model/vehicleIdsResponse';
 
 
 @Injectable()
@@ -705,6 +706,81 @@ export class VehicleResourceService {
             }
         );
     }
+
+     /**
+     * Get List of vin IDs
+     * 
+     * @param customerId customerId
+     * @param brandNames brandNames
+     * @param fleetId fleetId
+     * @param fuelTypeName fuelTypeName
+     * @param search search
+     * @param vehicleType vehicleType
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+     public getVehicleVinListUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleType?: string, observe?: 'body', reportProgress?: boolean): Observable<VehicleIdsResponse>;
+     public getVehicleVinListUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleType?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<VehicleIdsResponse>>;
+     public getVehicleVinListUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleType?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<VehicleIdsResponse>>;
+     public getVehicleVinListUsingGET(customerId: number, brandNames?: Array<string>, fleetId?: number, fuelTypeName?: string, search?: string, vehicleType?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+ 
+         if (customerId === null || customerId === undefined) {
+             throw new Error('Required parameter customerId was null or undefined when calling getVehicleVinListUsingGET.');
+         }
+ 
+ 
+ 
+ 
+ 
+ 
+         let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+         if (brandNames) {
+             brandNames.forEach((element) => {
+                 queryParameters = queryParameters.append('brandNames', <any>element);
+             })
+         }
+         if (customerId !== undefined && customerId !== null) {
+             queryParameters = queryParameters.set('customerId', <any>customerId);
+         }
+         if (fleetId !== undefined && fleetId !== null) {
+             queryParameters = queryParameters.set('fleetId', <any>fleetId);
+         }
+         if (fuelTypeName !== undefined && fuelTypeName !== null) {
+             queryParameters = queryParameters.set('fuelTypeName', <any>fuelTypeName);
+         }
+         if (search !== undefined && search !== null) {
+             queryParameters = queryParameters.set('search', <any>search);
+         }
+         if (vehicleType !== undefined && vehicleType !== null) {
+             queryParameters = queryParameters.set('vehicleType', <any>vehicleType);
+         }
+ 
+         let headers = this.defaultHeaders;
+ 
+         // to determine the Accept header
+         let httpHeaderAccepts: string[] = [
+             '*/*'
+         ];
+         const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+         if (httpHeaderAcceptSelected != undefined) {
+             headers = headers.set('Accept', httpHeaderAcceptSelected);
+         }
+ 
+         // to determine the Content-Type header
+         const consumes: string[] = [
+         ];
+ 
+         return this.httpClient.get<VehicleIdsResponse>(`${this.basePath}/api/v1/vehicle/vehicleVinList`,
+             {
+                 params: queryParameters,
+                 withCredentials: this.configuration.withCredentials,
+                 headers: headers,
+                 observe: observe,
+                 reportProgress: reportProgress
+             }
+         );
+     }
+
 
     /**
      * Get List of Vehicles By Custom filter params like manufacturing date,manufacturing batch,beta vehicle flag,make,model,no of axle

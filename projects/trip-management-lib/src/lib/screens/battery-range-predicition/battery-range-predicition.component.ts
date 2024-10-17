@@ -1,9 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { IntercomService } from 'common-lib';
 import { BatteryRangeControllerService } from 'api-lib';
-import  Atlas from 'azure-maps-control';
+import * as Atlas from 'azure-maps-control';
 import * as atlasRest from 'azure-maps-rest';
-import { Map, AuthenticationType, HtmlMarker } from 'azure-maps-control';
 import { HttpClient } from '@angular/common/http';
 import { catchError, map } from 'rxjs/operators';
 import { of } from 'rxjs';
