@@ -148,7 +148,7 @@ breadcrumb="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | tran
         <mat-nav-list>
           <div id="test1">
             <div class="devices-count">
-              <h2 class="toolbar-filler">{{showHierarchy ? totalHierarchy : totalFiles}} {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FILES_FOUND' | translate}}</h2>
+              <h2 class="toolbar-filler">{{showHierarchy ? totalHierarchy : filteredFileData.length}} {{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.FILES_FOUND' | translate}}</h2>
               <button mat-icon-button (click)="snav.toggle();clearSearchText();" class="mat-icon-button sidenav-toggle-button" [hidden]="!snav.opened">
                 <mat-icon aria-label="Menu" class="material-icons" (click)="afterPageSelected(CURR_PAGE)">close</mat-icon>
               </button>
