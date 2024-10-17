@@ -1986,13 +1986,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.showFilter = !this.showFilter;
   }
 
-  onDownloadClick(format: string) {
+  onDownloadClick(format: string,event:any) {
     const vehicleCount = this.totalVehicles;
     const fileFormat = format;
     const translatedDescription = this.translateService.instant(
       'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLES_DOWNLOAD_MSG',
       { vehicleCount, fileFormat }, 
     );
+    event.target.blur();
     const dialogRef = this.dialog.open(DownloadPopupComponent, {
       data: {
         msg: translatedDescription,
