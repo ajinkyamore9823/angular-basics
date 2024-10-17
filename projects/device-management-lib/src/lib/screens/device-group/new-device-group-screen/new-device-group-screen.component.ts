@@ -772,10 +772,6 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   // }
   filteredDevices: any;
 
-  ngAfterViewInit() {
-    console.log(this.elPagination); // should be initialized
-  }
-
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
