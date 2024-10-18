@@ -251,7 +251,9 @@ export class TripDetailsComponent implements OnInit {
       console.log('SELECTED TRIP LOCATIONS===>', response);
       this.routeArr = response;
       // else {
-        setTimeout(() => {
+      setTimeout(() => {
+        const mapElement = document.getElementById('geoFenceMap');
+        if (mapElement) {
 
           this.map = new Atlas.Map('geoFenceMap', {
             center: [11.267991, 44.514372],
@@ -412,7 +414,10 @@ export class TripDetailsComponent implements OnInit {
 
             // this.addMarker();
           });
-        }, 100)
+        } else {
+          console.error("Map container 'geoFenceMap' not found");
+        }
+      }, 100)
       // }
     }, (err) => {
       console.log(err);
