@@ -293,28 +293,29 @@ export class PackagesScreenComponent implements OnInit {
   /*
     // jscpd:ignore-start
   */
-  resetPagination() {
-    this.dataSource = PaginationComponent.processPages(this.content,this.PAGES,this.selectedPageSize)
-    this.CURR_PAGE = 1;
-    this.PAGES = this.dataSource.length;
-    if(this.elPagination) {
-      this.elPagination.resetPage();
+    resetPagination() {
+      this.dataSource = PaginationComponent.processPages(this.content, 1, this.selectedPageSize);
+      this.CURR_PAGE = 1;
+      this.PAGES = Math.ceil(this.content.length / this.selectedPageSize);
+      if (this.elPagination) {
+        this.elPagination.resetPage();
+      }
     }
-  }
 
-  applySearch() {
-    if (this.searchQuery.trim() === '') {
-      this.content = this.dataSource1; // Reset to original data when search query is empty
-    } else {
-      const searchTerm = this.searchQuery.toLowerCase();
-      this.content = this.dataSource1.filter(row =>
-        Object.values(row).some(value =>
-          String(value).toLowerCase().includes(searchTerm)
-        )
-      )
+    applySearch() {
+      if (this.searchQuery.trim() === '') {
+        this.content = this.dataSource1; // Reset to original data when search query is empty
+      } else {
+        const searchTerm = this.searchQuery.toLowerCase();
+        this.content = this.dataSource1.filter(row =>
+          Object.values(row).some(value =>
+            String(value).toLowerCase().includes(searchTerm)
+          )
+        );
+      }
+      this.totalPackage = this.content.length; // Update the total package count
+      this.resetPagination();
     }
-    this.resetPagination();
-  }
    /*
     // jscpd:ignore-end
   */
