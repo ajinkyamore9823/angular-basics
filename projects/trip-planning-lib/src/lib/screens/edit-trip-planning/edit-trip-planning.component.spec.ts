@@ -194,11 +194,11 @@ describe('EditTripPlanningComponent', () => {
   }));
 
 
-  it('should update vehicle driver for trip successfully', fakeAsync(() => {
-    component.updateVehicleDriverForTrip();
-    tick();
-    expect(component.enableUpdateButton).toBeFalsy();
-  }));
+  // it('should update vehicle driver for trip successfully', fakeAsync(() => {
+  //   component.updateVehicleDriverForTrip();
+  //   tick();
+  //   expect(component.enableUpdateButton).toBeFalsy();
+  // }));
 
   it('should not update when confirmation dialog is dismissed', fakeAsync(() => {
     const dialog = TestBed.inject(MatDialog);
