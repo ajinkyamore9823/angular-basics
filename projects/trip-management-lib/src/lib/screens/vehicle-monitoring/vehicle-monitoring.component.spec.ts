@@ -436,7 +436,8 @@ describe('VehicleMonitoringComponent', () => {
     component.totalVehicles=10;
     const dialog:MatDialog =  fixture.debugElement.injector.get(MatDialog);
     spyOn(dialog,'open').and.callThrough();
-    component.onDownloadClick('image.png');
+    const event = {target:{blur:()=>{}}};
+    component.onDownloadClick('image.png',event);
   });
 
   it('should handle downloadVehicleComponentsUsingGET error',()=>{
@@ -449,7 +450,8 @@ describe('VehicleMonitoringComponent', () => {
       error: new Blob(['Error message'], { type: 'text/plain' })
     };
     spyOn(vehicleResourceService,'downloadVehicleComponentsUsingGET').and.returnValue(throwError(errorResp));
-    component.onDownloadClick('image.png');
+    const event = {target:{blur:()=>{}}};
+    component.onDownloadClick('image.png',event);
   });
 
   it('should handle getExtension method call',()=>{

@@ -21,11 +21,11 @@
             </div>
             <div class="btn-container">
               <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="totalVehicles === 0"
-                (click)="onDownloadClick('XLS')">XLS</button>
+                (click)="onDownloadClick('XLS',$event)">XLS</button>
               <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="totalVehicles === 0"
-                (click)="onDownloadClick('CSV')">CSV</button>
+                (click)="onDownloadClick('CSV',$event)">CSV</button>
               <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="totalVehicles === 0"
-                (click)="onDownloadClick('PDF')">PDF</button>
+                (click)="onDownloadClick('PDF',$event)">PDF</button>
               </div>
 
               <ng-template #downloadTooltip>
