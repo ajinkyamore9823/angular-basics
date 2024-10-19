@@ -371,6 +371,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   afterSelectingDeviceType(event) {
     this.selectedFleet = event
     this.getAllGraphData();
+    this.getVehicleMapData(); 
+    this.loadMap();
   }
 
   
@@ -417,6 +419,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
 
 
       this.addMarker();
+      this.afterSelectingDeviceType;
     });
   }
   /*
@@ -566,6 +569,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
         type: 'fly'
       });
     }
+    this.afterSelectingDeviceType;
   }
   /*
     // jscpd:ignore-end
