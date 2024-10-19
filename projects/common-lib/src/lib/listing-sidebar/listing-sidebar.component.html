@@ -253,7 +253,7 @@
       <div *ngIf="!forDeviceMonitoring">
         <div class="list-item list-wrap-div-1" (click)="selectSidebarItem(item)"
           *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content"
-          [ngClass]="(listOptions.sortKeys[0] === 'firstName' && selectedItem['userId']) 
+          [ngClass]="(selectedModule == 'user-mgmt') 
           ? (selectedItem['userId'] === item['userId'] ? 'onclick-active' : 'item-item') 
           : (selectedItem[listOptions.sortKeys[0]] === item[listOptions.sortKeys[0]] ? 'onclick-active' : 'item-item')">
           <span class="list-wrap-span-1">
