@@ -174,7 +174,7 @@ tr.mat-header-row {
     overflow-y: auto !important;
     overflow-x: hidden;
     position: absolute;
-    top: 4em;
+    top: auto;
     width: 100%;
     height: auto !important;
     max-height: 200px !important;
@@ -968,9 +968,4 @@ LI {
 .kamp-primary-delete-button{
     border-color: #dc3545;
     background-color: #dc3545;
-}
-.kamp-primary-delete-button:disabled,
-.kamp-primary-delete-button[disabled]{
-    border-color: opacity(0.5);
-    background-color: opacity(0.5);
 }

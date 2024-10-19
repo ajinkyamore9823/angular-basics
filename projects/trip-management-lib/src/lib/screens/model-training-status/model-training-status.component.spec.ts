@@ -207,4 +207,130 @@ describe('ModelTrainingStatusComponent', () => {
   //     expect(component.CURR_PAGE).toBe(1);
   //   }));
   // });
+  describe('sort', () => {
+    beforeEach(() => {
+      component.rows = [
+        { job: 'Job B', date: '2023-01-02' },
+        { job: 'Job A', date: '2023-01-01' },
+        { job: 'Job C', date: '2023-01-03' }
+      ];
+      component.PAGES = 1;
+      component.selectedPageSize = 10;
+      spyOn(PaginationComponent, 'processPages').and.callThrough();
+    });
+
+    it('should sort in ascending order', () => {
+      const event = { sorts: [{ dir: 'asc', prop: 'job' }] };
+      
+      component.sort(event);
+      
+      expect(component.paginatedRows[0]).toEqual([
+        { job: 'Job A', date: '2023-01-01' },
+        { job: 'Job B', date: '2023-01-02' },
+        { job: 'Job C', date: '2023-01-03' }
+      ]);
+      expect(PaginationComponent.processPages).toHaveBeenCalledWith(
+        [
+          { job: 'Job A', date: '2023-01-01' },
+          { job: 'Job B', date: '2023-01-02' },
+          { job: 'Job C', date: '2023-01-03' }
+        ],
+        1,
+        10
+      );
+      expect(component.PAGES).toBe(1);
+      expect(component.CURR_PAGE).toBe(1);
+    });
+
+    it('should sort in descending order', () => {
+      const event = { sorts: [{ dir: 'desc', prop: 'job' }] };
+      
+      component.sort(event);
+      
+      expect(component.paginatedRows[0]).toEqual([
+        { job: 'Job C', date: '2023-01-03' },
+        { job: 'Job B', date: '2023-01-02' },
+        { job: 'Job A', date: '2023-01-01' }
+      ]);
+      expect(PaginationComponent.processPages).toHaveBeenCalledWith(
+        [
+          { job: 'Job C', date: '2023-01-03' },
+          { job: 'Job B', date: '2023-01-02' },
+          { job: 'Job A', date: '2023-01-01' }
+        ],
+        1,
+        10
+      );
+      expect(component.PAGES).toBe(1);
+      expect(component.CURR_PAGE).toBe(1);
+    });
+
+    it('should handle sorting with empty rows', () => {
+      component.rows = [];
+      const event = { sorts: [{ dir: 'asc', prop: 'job' }] };
+      
+      component.sort(event);
+      
+      expect(component.paginatedRows).toEqual([]);
+      expect(PaginationComponent.processPages).toHaveBeenCalledWith([], 1, 10);
+      expect(component.PAGES).toBe(0);
+      expect(component.CURR_PAGE).toBe(1);
+    });
+
+    it('should handle sorting with single item', () => {
+      component.rows = [{ job: 'Single Job', date: '2023-01-01' }];
+      const event = { sorts: [{ dir: 'asc', prop: 'job' }] };
+      
+      component.sort(event);
+      
+      expect(component.paginatedRows[0]).toEqual([{ job: 'Single Job', date: '2023-01-01' }]);
+      expect(PaginationComponent.processPages).toHaveBeenCalledWith([{ job: 'Single Job', date: '2023-01-01' }], 1, 10);
+      expect(component.PAGES).toBe(1);
+      expect(component.CURR_PAGE).toBe(1);
+    });
+
+    it('should handle sorting with multiple pages', () => {
+      component.rows = Array.from({ length: 25 }, (_, i) => ({ job: `Job ${i}`, date: `2023-01-${i + 1}` }));
+      component.selectedPageSize = 10;
+      const event = { sorts: [{ dir: 'desc', prop: 'job' }] };
+      
+      component.sort(event);
+      
+      expect(component.paginatedRows.length).toBe(3);
+      expect(component.paginatedRows[0].length).toBe(10);
+      expect(component.paginatedRows[1].length).toBe(10);
+      expect(component.paginatedRows[2].length).toBe(5);
+      expect(PaginationComponent.processPages).toHaveBeenCalledWith(jasmine.any(Array), 1, 10);
+      expect(component.PAGES).toBe(3);
+      expect(component.CURR_PAGE).toBe(1);
+    });
+  });
+
+  describe('sortAscObj', () => {
+    it('should sort strings in ascending order', () => {
+      const list = [{ name: 'John' }, { name: 'Alice' }, { name: 'Bob' }];
+      const result = component.sortAscObj(list, 'name');
+      expect(result).toEqual([{ name: 'Alice' }, { name: 'Bob' }, { name: 'John' }]);
+    });
+
+    it('should sort numbers in ascending order', () => {
+      const list = [{ age: 30 }, { age: 20 }, { age: 25 }];  
+      const result = component.sortAscObj(list, 'age');
+      expect(result).toEqual([{ age: 20 }, { age: 25 }, { age: 30 }]);
+    });
+  });
+
+  describe('sortDescObj', () => {
+    it('should sort strings in descending order', () => {
+      const list = [{ name: 'John' }, { name: 'Alice' }, { name: 'Bob' }];
+      const result = component.sortDescObj(list, 'name');
+      expect(result).toEqual([{ name: 'John' }, { name: 'Bob' }, { name: 'Alice' }]);  
+    });
+
+    it('should sort numbers in descending order', () => {
+      const list = [{ age: 30 }, { age: 20 }, { age: 25 }];
+      const result = component.sortDescObj(list, 'age');
+      expect(result).toEqual([{ age: 30 }, { age: 25 }, { age: 20 }]);
+    });
+  });
 });

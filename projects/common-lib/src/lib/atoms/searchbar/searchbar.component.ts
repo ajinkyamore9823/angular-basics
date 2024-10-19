@@ -44,21 +44,25 @@ export class SearchbarComponent implements OnInit, OnChanges {
     } else {
       this.filterDataKeys = this.searchLabels;
     }
-    text = text.toLowerCase();
+    
     if (text) {
-      this.filteredContents = this.content.filter(user => {
-        let isMatched = false;
-        this.filterDataKeys.forEach(fdk => {
-          if ((user[fdk] || '').toString().toLowerCase().includes(text)) {
-            isMatched = true;
-          }
+      const searchText = text.toLowerCase();
+      this.filteredContents = this.content.filter(item => {
+        return this.filterDataKeys.some(key => {
+          const value = (item[key] || '').toString().toLowerCase();
+          return value.includes(searchText);
         });
-        return isMatched;
       });
     } else {
       this.filteredContents = [];
     }
-    this.afterSearch.emit({ search: text, value: this.filteredContents });
-  }
 
+    const selectedItem = this.filteredContents.length > 0 ? this.filteredContents[0] : null;
+
+    this.afterSearch.emit({ 
+      search: text, 
+      value: this.filteredContents, 
+      selectedItem: selectedItem 
+    });
+  }
 }

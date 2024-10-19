@@ -14,6 +14,8 @@ import { of, throwError } from 'rxjs';
 import { TranslateService, TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
+import { FormBuilder } from '@angular/forms';
+import * as moment from 'moment';
 
 // Create a mock loader for the TranslateService
 export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
@@ -61,6 +63,7 @@ describe('EditScheduleComponent', () => {
     router = TestBed.inject(Router);
     spytblScheduleControllerService = TestBed.inject(TblScheduleControllerService);
     fixture.detectChanges();
+
   });
 
   it('should create', () => {
@@ -69,6 +72,7 @@ describe('EditScheduleComponent', () => {
 
 
 
+  
 
   it('should navigate to the correct route when onCancel is clicked', () => {
 
@@ -89,7 +93,6 @@ describe('EditScheduleComponent', () => {
     expect(component.showCal2).toBe(false)
   }));
 
-
   it('should toggle showCalender2 variable when showCalender is clicked', fakeAsync(() => {
 
     const inputGroups = fixture.debugElement.queryAll(By.css('.input-group'));
@@ -101,7 +104,6 @@ describe('EditScheduleComponent', () => {
     expect(component.showCal).toBe(false);
   }));
 
-
   it('Test  for hide calender', fakeAsync(() => {
 
     component.hideCalender()
@@ -109,25 +111,6 @@ describe('EditScheduleComponent', () => {
     expect(component.showCal2).toBe(false);
     expect(component.showCal).toBe(false);
   }));
-
-
-  // it('Test  for user selecting invalid start date ', () => {
-
-  //   const IntercomService: any = component['intercom']
-  //   spyOn(IntercomService, 'showToaster');
-  //   spyOn(component.fromDateTimeEl, 'clearDateTime');
-  //   const fromdate = new Date();
-  //   fromdate.setDate(fromdate.getDate() - 1);
-  //   const spyafterDateSelected = spyOn(component, 'afterDateSelected').and.callThrough();
-  //   const calelement = fixture.debugElement.query(By.directive(CalenderComponent))
-  //   calelement.triggerEventHandler('afterDateSelected', fromdate)
-  //   fixture.detectChanges()
-  //   expect(IntercomService.showToaster).toHaveBeenCalledWith('Invalid Date', 'Past Date Selected!\n Please select a valid start date!', TOASTER_TYPES.ERROR);
-  //   expect(component.fromDate).toBeNull();
-  //   expect(component.fromDateTimeEl.clearDateTime).toHaveBeenCalled();
-  // });
-
-
 
   it('Test  for user selecting valid start date ', () => {
 
@@ -143,76 +126,6 @@ describe('EditScheduleComponent', () => {
     expect(component.fromDate).toBe(fromdate);
 
   });
-
-  // it('Test  for user selecting invalid End date ', fakeAsync(() => {
-
-  //   const IntercomService: any = component['intercom']
-  //   spyOn(IntercomService, 'showToaster');
-  //   spyOn(component.toDateTimeEl, 'clearDateTime');
-  //   const todate = new Date();
-  //   todate.setDate(todate.getDate() - 1);
-  //   const spyafterDateSelected = spyOn(component, 'afterDateSelected2').and.callThrough();
-  //   const calelement = fixture.debugElement.queryAll(By.directive(CalenderComponent))
-  //   calelement[1].triggerEventHandler('afterDateSelected', todate)
-  //   tick()
-  //   fixture.detectChanges()
-  //   expect(IntercomService.showToaster).toHaveBeenCalledWith('Invalid Date', 'Past Date Selected!\n Please select a valid end date!', TOASTER_TYPES.ERROR);
-  //   expect(component.toDate).toBeNull();
-  //   expect(component.toDateTimeEl.clearDateTime).toHaveBeenCalled();
-  // }));
-
-
-  // it('Test  for user selecting valid End date but lesser than Fromdate ', fakeAsync(() => {
-
-  //   const IntercomService: any = component['intercom']
-  //   spyOn(IntercomService, 'showToaster');
-  //   spyOn(component.toDateTimeEl, 'clearDateTime');
-  //   const fromDate = new Date();
-  //   fromDate.setDate(fromDate.getDate() + 2);  // Set it to 2 days from now
-  //   component.fromDate = fromDate;
-
-  //   const todate = new Date();
-  //   todate.setDate(todate.getDate() + 1);
-  //   const spyafterDateSelected = spyOn(component, 'afterDateSelected2').and.callThrough();
-  //   const spycheckDateRange = spyOn(component, 'checkDateRange').and.callThrough();
-  //   const calelement = fixture.debugElement.queryAll(By.directive(CalenderComponent))
-  //   calelement[1].triggerEventHandler('afterDateSelected', todate)
-  //   tick()
-  //   fixture.detectChanges()
-  //   expect(IntercomService.showToaster).toHaveBeenCalledWith('Invalid Date', 'Invalid Date Range!\n Please select a valid end date!', TOASTER_TYPES.ERROR);
-  //   expect(component.toDate).toBeNull();
-  //   expect(component.fromDate).toBe(fromDate)
-  //   expect(spycheckDateRange).toHaveBeenCalled()
-  //   expect(component.toDateTimeEl.clearDateTime).toHaveBeenCalled();
-  // }));
-
-
-  // it('Test  for user selecting valid End date ', fakeAsync(() => {
-
-  //   const IntercomService: any = component['intercom']
-  //   spyOn(IntercomService, 'showToaster');
-  //   spyOn(component.toDateTimeEl, 'clearDateTime');
-  //   const fromDate = new Date();
-  //   fromDate.setDate(fromDate.getDate() + 1);  // Set it to 2 days from now
-  //   component.fromDate = fromDate;
-
-  //   const todate = new Date();
-  //   todate.setDate(todate.getDate() + 2);
-  //   const spyafterDateSelected = spyOn(component, 'afterDateSelected2').and.callThrough();
-  //   const spycheckDateRange = spyOn(component, 'checkDateRange').and.callThrough();
-  //   const calelement = fixture.debugElement.queryAll(By.directive(CalenderComponent))
-  //   calelement[1].triggerEventHandler('afterDateSelected', todate)
-  //   tick()
-  //   fixture.detectChanges()
-  //   expect(IntercomService.showToaster).not.toHaveBeenCalled()
-  //   expect(component.toDate).toBe(todate);
-  //   expect(component.fromDate).toBe(fromDate)
-  //   expect(spycheckDateRange).toHaveBeenCalled()
-  //   expect(component.toDateTimeEl.clearDateTime).not.toHaveBeenCalled()
-  // }));
-
-
-
 
   it('Test  for saveScheduleDetails Update failed due to Access denied ', fakeAsync(() => {
 
@@ -230,11 +143,8 @@ describe('EditScheduleComponent', () => {
       },
     };
 
-
     const IntercomService: any = component['intercom']
     spyOn(IntercomService, 'showToaster');
-
-
 
     const tblScheduleControllerServiceSpy = spyOn(spytblScheduleControllerService, 'updateScheduleUsingPUT').and.returnValue(throwError(errorResponse));
     component.saveScheduleDetails(mockreqbody)
@@ -243,9 +153,6 @@ describe('EditScheduleComponent', () => {
     expect(IntercomService.showToaster).toHaveBeenCalledWith('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.PLEASE_WAIT', 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.EDIT_SCHEDULE', 'LOADING', 20);
 
   }));
-
-
-
 
   it('Test  for saveScheduleDetails Update failed due to some other Error ', fakeAsync(() => {
 
@@ -261,13 +168,8 @@ describe('EditScheduleComponent', () => {
         detail: 'Internal Server Error',
       },
     };
-
-
     const IntercomService: any = component['intercom']
     spyOn(IntercomService, 'showToaster');
-
-
-
     const tblScheduleControllerServiceSpy = spyOn(spytblScheduleControllerService, 'updateScheduleUsingPUT').and.returnValue(throwError(errorResponse));
     component.saveScheduleDetails(mockreqbody)
     fixture.detectChanges();
@@ -303,9 +205,6 @@ describe('EditScheduleComponent', () => {
 
     const IntercomService: any = component['intercom']
     spyOn(IntercomService, 'showToaster');
-
-
-
     const tblScheduleControllerServiceSpy = spyOn(spytblScheduleControllerService, 'updateScheduleUsingPUT').and.returnValue(of(res));
     component.saveScheduleDetails(mockreqbody)
 
@@ -328,7 +227,6 @@ describe('EditScheduleComponent', () => {
     expect(component.updateScheduleFormGroup.controls['mobile'].value).toBe('');
   });
 
-
   it('should update smsAlertSelected without resetting mobile control when SMS alert is selected', () => {
     const mockEvent = { checked: true };
     component.smsAlertSelected = false;
@@ -346,7 +244,6 @@ describe('EditScheduleComponent', () => {
 
   });
 
-
   it('Test for selecting selectedTimezone', () => {
     const SelectSearchComponentelement = fixture.debugElement.query(By.directive(SelectSearchComponent))
     SelectSearchComponentelement.triggerEventHandler('afterSelected', 'UTC');
@@ -354,7 +251,6 @@ describe('EditScheduleComponent', () => {
     expect(component.selectedTimezoneOption).toBe("UTC")
 
   });
-
 
   it('should call updateSchedule with all conditions true', () => {
     const IntercomService: any = component['intercom']
@@ -393,24 +289,8 @@ describe('EditScheduleComponent', () => {
     expect(spyupdateSchedule).toHaveBeenCalled()
     expect(scheduleNameControl.value).toBe('Test Schedule');
     expect(IntercomService.showToaster).not.toHaveBeenCalled();
-    // expect(saveScheduleDetailsSpy).not.toHaveBeenCalledWith({
-    //   scheduleName: 'Test Schedule',
-    //   geofenceId: '123',
-    //   scheduleId: 56,
-    //   frequency: 'DAILY',
-    //   timezone: 'UTC',
-    //   startDate: jasmine.any(String),
-    //   endDate: jasmine.any(String),
-    //   durationHours: 2,
-    //   isSetupSMS: true,
-    //   recepients: [{ recepient: 'test@example.com' }],
-    //   mobileNumbers: [{ mobileNumber: '1234567890' }]
-    //   // Add other expected properties
-    // });
 
   });
-
-
 
   it('Test for reset schedule details', () => {
 
@@ -422,7 +302,6 @@ describe('EditScheduleComponent', () => {
       frequency: 'daily',
 
     });
-
     spyOn(component.elFrequency, 'resetLabel');
     component.selectedFrequencyOption = 'daily';
     component.fromDate = new Date();
@@ -452,8 +331,6 @@ describe('EditScheduleComponent', () => {
 
 
   it('Test for  set edit schedule details', () => {
-
-
 
     const sampleSchedule = {
       scheduleName: 'Test Schedule',
@@ -500,20 +377,10 @@ describe('EditScheduleComponent', () => {
     expect(component.updateScheduleFormGroup.controls['mobile'].value).toBe('1234567890');
     expect(component.fromDate.format('YYYY-MM-DD HH:mm:ss')).toBe('2024-01-30 15:43:52');
     expect(component.toDate.format('YYYY-MM-DD HH:mm:ss')).toBe('2024-02-01 15:43:52');
-    // expect(component.selectedFrequencyOption).toBe('daily');
 
   });
 
-
-
-
   it('should initialize component properties on ngOnInit', fakeAsync(() => {
-    // Mock data for selectedGeofence and response from getAllSchedulesUsingGET
-    // const mockSelectedGeofence = {
-    //   geofenceId: 123,
-    //   // Add other properties as needed
-    // };
-
     const mockResponse: any = [
       {
         scheduleId: 1,
@@ -529,10 +396,7 @@ describe('EditScheduleComponent', () => {
     const IntercomService: any = component['intercom']
     spyOn(IntercomService, 'showToaster');
 
-    // spyOn(IntercomService, 'getPersist').and.returnValue(mockSelectedGeofence);
     spyOn(IntercomService, 'setSelectedModule');
-    // spyOn(component, 'setEditScheduleDetails');
-    // spyOn(component, 'getAllTimezones');
 
     const getAllSchedulesSpy = spyOn(spytblScheduleControllerService, 'getAllSchedulesUsingGET')
       .and.returnValue(of(mockResponse));
@@ -544,11 +408,575 @@ describe('EditScheduleComponent', () => {
     fixture.detectChanges();
 
    
-    // expect(component.selectedGeofence).toEqual(mockSelectedGeofence);
     expect(IntercomService.setSelectedModule).toHaveBeenCalledWith('trip-mgmt');
-    // expect(getAllSchedulesSpy).toHaveBeenCalledWith(mockSelectedGeofence);
-    // expect(component.setEditScheduleDetails).toHaveBeenCalledWith(mockResponse[0]);
-    // expect(component.getAllTimezones).toHaveBeenCalled();
-    // expect(component.scheduleReports).toEqual(mockResponse)
   }));
+
+
+it('Test  for user selecting valid End date but lesser than Fromdate ', fakeAsync(() => {
+
+  const IntercomService: any = component['intercom']
+  spyOn(IntercomService, 'showToaster');
+  spyOn(component.toDateTimeEl, 'clearDateTime');
+  const fromDate = new Date();
+  fromDate.setDate(fromDate.getDate() + 2);  // Set it to 2 days from now
+  component.fromDate = fromDate;
+
+  const todate = new Date();
+  todate.setDate(todate.getDate() + 1);
+  const spyafterDateSelected = spyOn(component, 'afterDateSelected2').and.callThrough();
+  const spycheckDateRange = spyOn(component, 'checkDateRange').and.callThrough();
+  const calelement = fixture.debugElement.queryAll(By.directive(CalenderComponent))
+  calelement[1].triggerEventHandler('afterDateSelected', todate)
+  tick()
+  fixture.detectChanges()
+  expect(IntercomService.showToaster).toHaveBeenCalledWith(
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.INVALID_DATE',
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SELECT_VALID_DATE',
+    'ERROR'
+);
+  expect(component.toDate).toBeNull();
+  expect(component.fromDate).toBe(fromDate)
+  expect(spycheckDateRange).toHaveBeenCalled()
+  expect(component.toDateTimeEl.clearDateTime).toHaveBeenCalled();
+}));
+
+
+it('Test  for user selecting valid End date ', fakeAsync(() => {
+
+  const IntercomService: any = component['intercom']
+  spyOn(IntercomService, 'showToaster');
+  spyOn(component.toDateTimeEl, 'clearDateTime');
+  const fromDate = new Date();
+  fromDate.setDate(fromDate.getDate() + 1);  // Set it to 2 days from now
+  component.fromDate = fromDate;
+
+  const todate = new Date();
+  todate.setDate(todate.getDate() + 2);
+  const spyafterDateSelected = spyOn(component, 'afterDateSelected2').and.callThrough();
+  const spycheckDateRange = spyOn(component, 'checkDateRange').and.callThrough();
+  const calelement = fixture.debugElement.queryAll(By.directive(CalenderComponent))
+  calelement[1].triggerEventHandler('afterDateSelected', todate)
+  tick()
+  fixture.detectChanges()
+  expect(IntercomService.showToaster).not.toHaveBeenCalled()
+  expect(component.toDate).toBe(todate);
+  expect(component.fromDate).toBe(fromDate)
+  expect(spycheckDateRange).toHaveBeenCalled()
+  expect(component.toDateTimeEl.clearDateTime).not.toHaveBeenCalled()
+}));
+
+it('Test  for user selecting invalid start date ', () => {
+
+  const IntercomService: any = component['intercom']
+  spyOn(IntercomService, 'showToaster');
+  spyOn(component.fromDateTimeEl, 'clearDateTime');
+  const fromdate = new Date();
+  fromdate.setDate(fromdate.getDate() - 1);
+  const spyafterDateSelected = spyOn(component, 'afterDateSelected').and.callThrough();
+  const calelement = fixture.debugElement.query(By.directive(CalenderComponent))
+  calelement.triggerEventHandler('afterDateSelected', fromdate)
+  fixture.detectChanges()
+  expect(IntercomService.showToaster).toHaveBeenCalledWith(
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.INVALID_DATE',
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.PAST_DATE_SELECTED',
+    'ERROR'
+);
+  expect(component.fromDate).toBeNull();
+  expect(component.fromDateTimeEl.clearDateTime).toHaveBeenCalled();
+});
+
+
+
+it('Test  for user selecting valid start date ', () => {
+
+  const IntercomService: any = component['intercom']
+  spyOn(IntercomService, 'showToaster');
+  spyOn(component.fromDateTimeEl, 'clearDateTime');
+  const fromdate = new Date();
+  fromdate.setDate(fromdate.getDate() + 1);
+  const spyafterDateSelected = spyOn(component, 'afterDateSelected').and.callThrough();
+  const calelement = fixture.debugElement.query(By.directive(CalenderComponent))
+  calelement.triggerEventHandler('afterDateSelected', fromdate)
+  fixture.detectChanges()
+  expect(component.fromDate).toBe(fromdate);
+
+});
+
+it('Test  for user selecting invalid End date ', fakeAsync(() => {
+
+  const IntercomService: any = component['intercom']
+  spyOn(IntercomService, 'showToaster');
+  spyOn(component.toDateTimeEl, 'clearDateTime');
+  const todate = new Date();
+  todate.setDate(todate.getDate() - 1);
+  const spyafterDateSelected = spyOn(component, 'afterDateSelected2').and.callThrough();
+  const calelement = fixture.debugElement.queryAll(By.directive(CalenderComponent))
+  calelement[1].triggerEventHandler('afterDateSelected', todate)
+  tick()
+  fixture.detectChanges()
+  expect(IntercomService.showToaster).toHaveBeenCalledWith(
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.INVALID_DATE',
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.PAST_DATE_SELECTED',
+    'ERROR'
+);
+  expect(component.toDate).toBeNull();
+  expect(component.toDateTimeEl.clearDateTime).toHaveBeenCalled();
+}));
+
+
+it('Test  for user selecting valid End date but lesser than Fromdate ', fakeAsync(() => {
+
+  const IntercomService: any = component['intercom']
+  spyOn(IntercomService, 'showToaster');
+  spyOn(component.toDateTimeEl, 'clearDateTime');
+  const fromDate = new Date();
+  fromDate.setDate(fromDate.getDate() + 2);  // Set it to 2 days from now
+  component.fromDate = fromDate;
+
+  const todate = new Date();
+  todate.setDate(todate.getDate() + 1);
+  const spyafterDateSelected = spyOn(component, 'afterDateSelected2').and.callThrough();
+  const spycheckDateRange = spyOn(component, 'checkDateRange').and.callThrough();
+  const calelement = fixture.debugElement.queryAll(By.directive(CalenderComponent))
+  calelement[1].triggerEventHandler('afterDateSelected', todate)
+  tick()
+  fixture.detectChanges()
+  expect(IntercomService.showToaster).toHaveBeenCalledWith(
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.INVALID_DATE',
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SELECT_VALID_DATE',
+    'ERROR'
+);
+  expect(component.toDate).toBeNull();
+  expect(component.fromDate).toBe(fromDate)
+  expect(spycheckDateRange).toHaveBeenCalled()
+  expect(component.toDateTimeEl.clearDateTime).toHaveBeenCalled();
+}));
+
+
+it('Test  for user selecting valid End date ', fakeAsync(() => {
+
+  const IntercomService: any = component['intercom']
+  spyOn(IntercomService, 'showToaster');
+  spyOn(component.toDateTimeEl, 'clearDateTime');
+  const fromDate = new Date();
+  fromDate.setDate(fromDate.getDate() + 1);  // Set it to 2 days from now
+  component.fromDate = fromDate;
+
+  const todate = new Date();
+  todate.setDate(todate.getDate() + 2);
+  const spyafterDateSelected = spyOn(component, 'afterDateSelected2').and.callThrough();
+  const spycheckDateRange = spyOn(component, 'checkDateRange').and.callThrough();
+  const calelement = fixture.debugElement.queryAll(By.directive(CalenderComponent))
+  calelement[1].triggerEventHandler('afterDateSelected', todate)
+  tick()
+  fixture.detectChanges()
+  expect(IntercomService.showToaster).not.toHaveBeenCalled()
+  expect(component.toDate).toBe(todate);
+  expect(component.fromDate).toBe(fromDate)
+  expect(spycheckDateRange).toHaveBeenCalled()
+  expect(component.toDateTimeEl.clearDateTime).not.toHaveBeenCalled()
+}));
+
+it('should call onCancel when cancleClicked is called', () => {
+  // Spy on the onCancel method
+  spyOn(component, 'onCancel');
+
+  // Call the cancleClicked method
+  component.cancleClicked();
+
+  // Expect that onCancel was called
+  expect(component.onCancel).toHaveBeenCalled();
+});
+
+it('should replace multiple spaces with a single space and trim the value', () => {
+  // Create a mock element with value to test
+  const mockElement: any = {
+    value: '  This   is  a  test  '
+  };
+
+  // Call the checkMultipleSpace method
+  component.checkMultipleSpace(mockElement);
+
+  // Verify that the value is replaced and trimmed correctly
+  expect(mockElement.value).toBe('This is a test');
+});
+
+it('should show an error message if any required field is missing', () => {
+  const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster']);
+  component['intercom'] = mockIntercomService;
+
+  // Initialize the form group with default values
+  component.updateScheduleFormGroup = new FormBuilder().group({
+    scheduleName: [''],
+    recipient: [''],
+    mobile: [''],
+    durationHours: ['']
+  });
+
+  // Set default values for the component's properties
+  component.selectedFrequencyOption = null;
+  component.selectedTimezoneOption = null;
+  component.fromDate = null;
+  component.toDate = null;
+  component.selectedGeofence = { geofenceId: null }; // Initialize to a valid object
+
+  component.updateScheduleFormGroup.get('scheduleName').setValue('');
+  component.updateScheduleFormGroup.get('recipient').setValue('');
+  component.updateScheduleFormGroup.get('mobile').setValue('');
+  component.updateScheduleFormGroup.get('durationHours').setValue('');
+  component.selectedFrequencyOption = null;
+  component.selectedTimezoneOption = null;
+  component.fromDate = null;
+  component.toDate = null;
+
+  component.updateSchedule();
+  expect(mockIntercomService.showToaster).toHaveBeenCalledWith('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEOFENCE_ERROR', 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEO_ID_MISSING', 'ERROR');
+
+});
+
+it('should show an error message if geofenceId is missing', () => {
+  const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster']);
+  component['intercom'] = mockIntercomService;
+
+  // Initialize the form group with valid values
+  component.updateScheduleFormGroup = new FormBuilder().group({
+    scheduleName: ['Test Schedule'],
+    recipient: ['test@example.com'],
+    mobile: ['1234567890'],
+    durationHours: ['1']
+  });
+
+  // Set component properties with valid values
+  component.selectedFrequencyOption = 'Daily';
+  component.selectedTimezoneOption = 'GMT';
+  component.fromDate = new Date();
+  component.toDate = new Date();
+  component.selectedGeofence = { geofenceId: null }; // Simulate missing geofenceId
+
+  component.updateSchedule();
+  expect(mockIntercomService.showToaster).toHaveBeenCalledWith('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.PLEASE_WAIT', 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.EDIT_SCHEDULE', 'LOADING', 20);
+
+});
+
+it('should show an error message if the form is invalid', () => {
+  const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster']);
+  component['intercom'] = mockIntercomService;
+
+  // Initialize the form group with default values
+  component.updateScheduleFormGroup = new FormBuilder().group({
+    scheduleName: [''],
+    recipient: [''],
+    mobile: [''],
+    durationHours: ['']
+  });
+
+  // Set component properties with valid values
+  component.selectedFrequencyOption = 'Daily';
+  component.selectedTimezoneOption = 'GMT';
+  component.fromDate = new Date();
+  component.toDate = new Date();
+  component.selectedGeofence = { geofenceId: 'some-id' }; // Simulate a valid geofenceId
+
+  component.updateScheduleFormGroup.setErrors({ invalid: true });
+
+  component.updateSchedule();
+  expect(mockIntercomService.showToaster).toHaveBeenCalledWith('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_MISSING_DETAILS', 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_INFO_FOR', 'ERROR');
+});
+
+it('should show an error message if the form is invalid11', () => {
+  // Create a spy for IntercomService
+  const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster']);
+  component['intercom'] = mockIntercomService;
+
+  // Initialize the form group with default values (intentionally setting invalid state)
+  component.updateScheduleFormGroup = new FormBuilder().group({
+    scheduleName: [''],
+    recipient: [''],
+    mobile: [''],
+    durationHours: ['']
+  });
+
+  // Set component properties with valid values
+  component.selectedFrequencyOption = 'Daily';
+  component.selectedTimezoneOption = 'GMT';
+  component.fromDate = new Date();
+  component.toDate = new Date();
+  component.selectedGeofence = { geofenceId: 'some-id' }; // Simulate valid geofenceId
+
+  // Set the form as invalid
+  component.updateScheduleFormGroup.setErrors({ invalid: true });
+
+  // Call the updateSchedule method
+  component.updateSchedule();
+
+  // Expect showToaster to have been called with the correct parameters
+  expect(mockIntercomService.showToaster).toHaveBeenCalledWith(
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_MISSING_DETAILS', 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_INFO_FOR', 'ERROR'
+  );
+  
+});
+
+it('should format dates and process email/mobile lists correctly', () => {
+  const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster']);
+  const saveScheduleDetailsSpy = spyOn(component, 'saveScheduleDetails');
+  component['intercom'] = mockIntercomService;
+
+  // Initialize the form group with valid values
+  component.updateScheduleFormGroup = new FormBuilder().group({
+    scheduleName: ['Test Schedule'],
+    recipient: ['test@example.com, another@example.com'],
+    mobile: ['1234567890, 0987654321'],
+    durationHours: ['1']
+  });
+
+  // Set component properties with valid values
+  component.selectedFrequencyOption = 'Daily';
+  component.selectedTimezoneOption = 'GMT';
+  component.fromDate = new Date('2024-08-01T00:00:00Z');
+  component.toDate = new Date('2024-08-07T00:00:00Z');
+  component.selectedGeofence = { geofenceId: 'some-id' }; // Simulate valid geofenceId
+
+  component.updateSchedule();
+
+  const expectedRequestJSON = {
+    scheduleName: 'Test Schedule',
+    geofenceId: 'some-id',
+    scheduleId: component.id, // Make sure `component.id` is set if needed
+    frequency: component.getFre('Daily'),
+    timezone: 'GMT',
+    startDate: moment('2024-08-01T00:00:00Z').format('YYYY-MM-DD HH:mm:ss'),
+    endDate: moment('2024-08-07T00:00:00Z').format('YYYY-MM-DD HH:mm:ss'),
+    durationHours: '1',
+    isSetupSMS: component.smsAlertSelected,
+    recepients: [
+      { recepient: 'test@example.com' },
+      { recepient: 'another@example.com' }
+    ],
+    mobileNumbers: [
+      { mobileNumber: '1234567890' },
+      { mobileNumber: '0987654321' }
+    ]
+  };
+
+  expect(saveScheduleDetailsSpy).toHaveBeenCalledWith(expectedRequestJSON);
+});
+
+it('should return "DAILY" for "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DAILY"', () => {
+  const result = component.getFre('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DAILY');
+  expect(result).toBe('DAILY');
+});
+
+it('should return "WEEKLY" for "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.WEEKLY"', () => {
+  const result = component.getFre('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.WEEKLY');
+  expect(result).toBe('WEEKLY');
+});
+
+it('should return "MONTHLY" for "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MONTHLY"', () => {
+  const result = component.getFre('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MONTHLY');
+  expect(result).toBe('MONTHLY');
+});
+
+it('should return "CUSTOM" for "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CUSTOM"', () => {
+  const result = component.getFre('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.CUSTOM');
+  expect(result).toBe('CUSTOM');
+});
+
+it('should return undefined for an unknown value', () => {
+  const result = component.getFre('UNKNOWN_VALUE');
+  expect(result).toBeUndefined();
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+it('should show error if durationHours is missing', () => {
+  const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster']);
+  component['intercom'] = mockIntercomService;
+
+  component.updateScheduleFormGroup = new FormBuilder().group({
+    scheduleName: ['Test Schedule'],
+    recipient: ['test@example.com'],
+    mobile: ['1234567890'],
+    durationHours: [''] // Missing durationHours
+  });
+
+  component.selectedFrequencyOption = 'Daily';
+  component.selectedTimezoneOption = 'GMT';
+  component.fromDate = new Date();
+  component.toDate = new Date();
+  component.selectedGeofence = { geofenceId: 'some-id' };
+
+  component.updateSchedule();
+
+  expect(mockIntercomService.showToaster).toHaveBeenCalledWith(
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_MISSING_DETAILS', 
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_DURATION_HRS', 
+    'ERROR'
+  );
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+it('should show error if selectedFrequencyOption is missing', () => {
+  const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster']);
+  component['intercom'] = mockIntercomService;
+
+  component.updateScheduleFormGroup = new FormBuilder().group({
+    scheduleName: ['Test Schedule'],
+    recipient: ['test@example.com'],
+    mobile: ['1234567890'],
+    durationHours: ['1']
+  });
+
+  component.selectedFrequencyOption = null; // Missing frequency
+  component.selectedTimezoneOption = 'GMT';
+  component.fromDate = new Date();
+  component.toDate = new Date();
+  component.selectedGeofence = { geofenceId: 'some-id' };
+
+  component.updateSchedule();
+
+  expect(mockIntercomService.showToaster).toHaveBeenCalledWith(
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_MISSING_DETAILS', 
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_FREQUENCY', 
+    'ERROR'
+  );
+});
+
+
+
+
+
+
+
+
+
+it('should show error if fromDate or toDate is missing', () => {
+  const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster']);
+  component['intercom'] = mockIntercomService;
+
+  component.updateScheduleFormGroup = new FormBuilder().group({
+    scheduleName: ['Test Schedule'],
+    recipient: ['test@example.com'],
+    mobile: ['1234567890'],
+    durationHours: ['1']
+  });
+
+  component.selectedFrequencyOption = 'Daily';
+  component.selectedTimezoneOption = 'GMT';
+  component.fromDate = null; // Missing fromDate
+  component.toDate = new Date();
+  component.selectedGeofence = { geofenceId: 'some-id' };
+
+  component.updateSchedule();
+
+  expect(mockIntercomService.showToaster).toHaveBeenCalledWith(
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_MISSING_DETAILS', 
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_START', 
+    'ERROR'
+  );
+});
+
+
+
+
+it('should show error if selectedTimezoneOption is missing', () => {
+  const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster']);
+  component['intercom'] = mockIntercomService;
+
+  component.updateScheduleFormGroup = new FormBuilder().group({
+    scheduleName: ['Test Schedule'],
+    recipient: ['test@example.com'],
+    mobile: ['1234567890'],
+    durationHours: ['1']
+  });
+
+  component.selectedFrequencyOption = 'Daily';
+  component.selectedTimezoneOption = null; // Missing timezone
+  component.fromDate = new Date();
+  component.toDate = new Date();
+  component.selectedGeofence = { geofenceId: 'some-id' };
+
+  component.updateSchedule();
+
+  expect(mockIntercomService.showToaster).toHaveBeenCalledWith(
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_MISSING_DETAILS', 
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_TIMEZONE', 
+    'ERROR'
+  );
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+it('should show error if email is missing', () => {
+  const mockIntercomService = jasmine.createSpyObj('IntercomService', ['showToaster']);
+  component['intercom'] = mockIntercomService;
+
+  component.updateScheduleFormGroup = new FormBuilder().group({
+    scheduleName: ['Test Schedule'],
+    recipient: [''], // Missing recipient
+    mobile: ['1234567890'],
+    durationHours: ['1']
+  });
+
+  component.selectedFrequencyOption = 'Daily';
+  component.selectedTimezoneOption = 'GMT';
+  component.fromDate = new Date();
+  component.toDate = new Date();
+  component.selectedGeofence = { geofenceId: 'some-id' };
+
+  component.updateSchedule();
+
+  expect(mockIntercomService.showToaster).toHaveBeenCalledWith(
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_MISSING_DETAILS', 
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_INFO_FOR_RECIPIENTS', 
+    'ERROR'
+  );
+});
+
+
+
+
+
+
+
+
+
 });

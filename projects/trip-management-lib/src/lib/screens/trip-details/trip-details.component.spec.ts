@@ -5,6 +5,7 @@ import { of, throwError } from 'rxjs';
 import { TrackVehicleControllerService, TripSessionControllerService, VehicleResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import * as moment from 'moment';
 
 // Mock classes
 class MockRouter {
@@ -18,6 +19,7 @@ class MockTripSessionControllerService {
 class MockTrackVehicleControllerService {
   getAllLocationsForVehicleSessionUsingGET = jasmine.createSpy('getAllLocationsForVehicleSessionUsingGET').and.returnValue(of([]));
   getVehicleAdtnlDetailsUsingGET = jasmine.createSpy('getVehicleAdtnlDetailsUsingGET').and.returnValue(of({}));
+  getTrackingSessionsForVehicleUsingGET = jasmine.createSpy('getTrackingSessionsForVehicleUsingGET').and.returnValue(of({}));
 }
 
 class MockVehicleResourceService {
@@ -56,6 +58,9 @@ describe('TripDetailsComponent', () => {
     fixture = TestBed.createComponent(TripDetailsComponent);
     component = fixture.componentInstance;
     router = TestBed.inject(Router) as unknown as MockRouter;
+
+    // Reset all spies before each test
+    TestBed.resetTestingModule();
     fixture.detectChanges();
   });
 
@@ -63,35 +68,10 @@ describe('TripDetailsComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  // it('should initialize with default values', () => {
-  //   component.ngOnInit(); // Ensure ngOnInit is called if it initializes these properties
-  //   const nowDate = new Date();
-  //   const mon = (Number(nowDate.getMonth() + 1)) > 9 ? '' : '0';
-  //   const dateTemp = (Number(nowDate.getDate())) > 9 ? '' : '0';
-  //   const todayDate = nowDate.getFullYear()+'-'+ mon + (nowDate.getMonth()+1)+'-'+dateTemp+nowDate.getDate()+ ' 00:00:00';
-  //   expect(component.rows).toEqual([]);
-  //   expect(component.routeArr).toEqual([]);
-  //   // expect(component.fromDate).toBe('2024-08-01 00:00:00'); // Update based on actual initialization
-  //   expect(component.toDate).toBe(todayDate); // Update based on actual initialization
-  //   expect(component.selectedTrip).toEqual({});
-  //   expect(component.selectedTripDetails).toEqual({});
-  //   expect(component.content).toEqual([]);
-  //   expect(component.map).toBeUndefined();
-  //   expect(component.geoFenceMap).toBeUndefined();
-  //   expect(component.listOptions).toEqual({
-  //     sortKeys: ['vehicleFriendlyName', 'tripName'],
-  //     sortLabels: ['Trips', 'Total'],
-  //     list: [],
-  //     onSelectItem: jasmine.any(Function),
-  //     paginationEnabled: true
-  //   });
-  //   expect(component.activeSlide).toBe('Overview');
-  // });
-
   it('should call getToFromDates on ngOnInit', () => {
     spyOn(component, 'getToFromDates');
     component.ngOnInit();
-    expect(component.getToFromDates).toHaveBeenCalled(); // Adjust if needed based on method signature
+    expect(component.getToFromDates).toHaveBeenCalled();
   });
 
   it('should set selectedVehicle and update listOptions on ngOnInit', () => {
@@ -165,4 +145,242 @@ describe('TripDetailsComponent', () => {
     expect(component.fSpeedArr).toEqual(expectedSpeedArr);
   });
 
+  it('should call createMarker and setAttributes for each path element', () => {
+    const mockChart = {
+      chartElement: {
+        nativeElement: {
+          getElementsByClassName: jasmine.createSpy().and.callFake((className: string) => {
+            if (className === 'area-series') {
+              return [
+                {
+                  getAttribute: jasmine.createSpy().and.returnValue('red'),
+                  getElementsByTagName: jasmine.createSpy().and.returnValue([{}])
+                },
+                {
+                  getAttribute: jasmine.createSpy().and.returnValue('blue'),
+                  getElementsByTagName: jasmine.createSpy().and.returnValue([{}])
+                }
+              ] as any;
+            }
+            return [];
+          })
+        }
+      }
+    };
+
+    spyOn(component, 'createMarker');
+    spyOn(component, 'setAttributes');
+
+    component.showDots(mockChart);
+
+    const paths = mockChart.chartElement.nativeElement.getElementsByClassName('area-series');
+    const colors = mockChart.chartElement.nativeElement.getElementsByClassName('area-series');
+
+    for (let index = 0; index < paths.length; index++) {
+      const pathElement = paths[index].getElementsByTagName('path')[0];
+      const expectedAttributes = {
+        'marker-start': `url(#dot${index})`,
+        'marker-mid': `url(#dot${index})`,
+        'marker-end': `url(#dot${index})`
+      };
+
+      expect(component.createMarker).toHaveBeenCalledWith(mockChart, colors[index].getAttribute('ng-reflect-fill'), index);
+      expect(component.setAttributes).toHaveBeenCalledWith(pathElement, expectedAttributes);
+    }
+  });
+
+  it('should set fromDate and toDate correctly when timeSpan is not "month" or "week"', () => {
+    const timeSpan = 'day'; // any value other than 'month' or 'week'
+    const currentDate = moment().utc();
+    const expectedFromDate = currentDate.format('YYYY-MM-DD 00:00:00');
+    const expectedToDate = currentDate.format('YYYY-MM-DD HH:mm:ss');
+
+    component.getToFromDates(timeSpan);
+
+    expect(component.fromDate).toBe(expectedFromDate);
+    expect(component.toDate).toBe(expectedToDate);
+  });
+
+
+  it("Test for API getTripSessions with Success", () => {
+    const selectedVehicle = { vehicleId: "1" };
+    const mocksession: any = {
+      vehicle: 123,
+      content: [
+        {
+          trackingSessionId: 123,
+          distance: "100.00",
+          durationHours: 1,
+          avgSpeed: 40,
+          sessionStatus: "COMPLETED",
+          sessionStartedAt: "Jan 1, 1970, 5:29:57 am",
+          sessionEndedAt: "Jan 1, 1970, 5:29:57 am",
+          fuelConsumption: 20,
+          alerts: 4,
+          driverName: "abc",
+          tripScore: 9,
+          stops: 1,
+        },
+      ],
+    };
+    const mockTrackSession = [
+      {
+        "Distance in Km": "100.00",
+        "Duration in Hrs": 1,
+        "Avg Speed kph": 40,
+        trackingSessionId: 123,
+        Status: "COMPLETED",
+        "Start Time": moment("Jan 1, 1970, 5:29:57 am").format(
+          "MMM D, YYYY, h:mm:ss a"
+        ),
+        "End Time": moment("Jan 1, 1970, 5:29:57 am").format(
+          "MMM D, YYYY, h:mm:ss a"
+        ),
+        FuelConsumption: "20.55",
+        Alerts: 4,
+        "Driver Name": "abc",
+        "Overall trip score": 9,
+        DriverId: 2,
+        MaxSpeed: 90,
+      },
+    ];
+    component.selectedTrip = selectedVehicle;
+
+    const getTripSessionsSpy = spyOn(
+      component,
+      "getTripSessions"
+    ).and.callThrough();
+    (
+      component.trackVehicleControllerService
+        .getTrackingSessionsForVehicleUsingGET as jasmine.Spy
+    ).and.returnValue(of(mocksession));
+    component.getTripSessions();
+
+    expect(getTripSessionsSpy).toHaveBeenCalled();
+    expect(
+      component.trackVehicleControllerService
+        .getTrackingSessionsForVehicleUsingGET
+    ).toHaveBeenCalledWith(
+      selectedVehicle.vehicleId,
+      null,
+      null,
+      null,
+      null,
+      null
+    );
+  });
+
+  it('should set attributes on an element correctly', () => {
+    // Create a mock element
+    const mockElement = document.createElement('div');
+
+    // Define attributes to set
+    const attributes = {
+      id: 'test-id',
+      class: 'test-class',
+      'data-test': 'test-data',
+    };
+
+    // Call setAttributes method
+    component.setAttributes(mockElement, attributes);
+
+    // Verify that the attributes are set correctly
+    expect(mockElement.getAttribute('id')).toBe('test-id');
+    expect(mockElement.getAttribute('class')).toBe('test-class');
+    expect(mockElement.getAttribute('data-test')).toBe('test-data');
+  });
+
+  it('should handle an empty attributes object', () => {
+    // Create a mock element
+    const mockElement = document.createElement('div');
+
+    // Define an empty attributes object
+    const attributes = {};
+
+    // Call setAttributes method
+    component.setAttributes(mockElement, attributes);
+
+    // Verify that no attributes were set
+    expect(mockElement.getAttribute('id')).toBeNull();
+    expect(mockElement.getAttribute('class')).toBeNull();
+    expect(mockElement.getAttribute('data-test')).toBeNull();
+  });
+
+
+  it('should create and set attributes for an SVG marker correctly', () => {
+    // may be it give some error
+    // Create spies for the elements and their methods
+    const mockDefs = { append: jasmine.createSpy('append') };
+    const mockMarker = { append: jasmine.createSpy('append'), setAttribute: jasmine.createSpy('setAttribute') };
+    const mockCircle = { setAttribute: jasmine.createSpy('setAttribute') };
+  
+    // Mock the behavior of getElementsByTagName for different tags
+    const mockSvg = {
+      getElementsByTagName: jasmine.createSpy().and.callFake((tagName: string) => {
+        switch (tagName) {
+          case 'defs': return [mockDefs];
+          case 'marker': return [mockMarker];
+          case 'circle': return [mockCircle];
+          default: return [];
+        }
+      })
+    };
+  
+    const mockChart = {
+      chartElement: {
+        nativeElement: {
+          getElementsByTagName: jasmine.createSpy().and.callFake((tagName: string) => {
+            return tagName === 'svg' ? [mockSvg] : [];
+          })
+        }
+      }
+    };
+  
+    // Mock createElementNS to return appropriate mocks
+    spyOn(document, 'createElementNS').and.callFake((ns: string, tagName: string) => {
+      switch (tagName) {
+        case 'marker': return mockMarker;
+        case 'circle': return mockCircle;
+        default: return {} as any;
+      }
+    });
+  
+    // Call the method under test
+    component.createMarker(mockChart, 'red', 1);
+  
+    // Verify createElementNS was called with the correct parameters
+    expect(document.createElementNS).toHaveBeenCalledWith('http://www.w3.org/2000/svg', 'marker');
+    expect(document.createElementNS).toHaveBeenCalledWith('http://www.w3.org/2000/svg', 'circle');
+  
+    // Verify append was called on marker and circle
+    expect(mockDefs.append).toHaveBeenCalledWith(mockMarker);
+    expect(mockMarker.append).toHaveBeenCalledWith(mockCircle);
+  
+    // Define expected attributes for marker and circle
+    const expectedMarkerAttributes = {
+      id: 'dot1',
+      viewBox: '0 0 10 10',
+      refX: 5,
+      refY: 5,
+      markerWidth: 5,
+      markerHeight: 5
+    };
+  
+    const expectedCircleAttributes = {
+      cx: 5,
+      cy: 5,
+      r: 5,
+      fill: '#C1D82F', // Update if necessary based on the actual implementation
+      stroke: '#127ACA'
+    };
+  
+    // Verify setAttribute calls with expected values
+    Object.entries(expectedMarkerAttributes).forEach(([attr, value]) => {
+      expect(mockMarker.setAttribute).toHaveBeenCalledWith(attr, value);
+    });
+  
+    Object.entries(expectedCircleAttributes).forEach(([attr, value]) => {
+      expect(mockCircle.setAttribute).toHaveBeenCalledWith(attr, value);
+    });
+  });
 });

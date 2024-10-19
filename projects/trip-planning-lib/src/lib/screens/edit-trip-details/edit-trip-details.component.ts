@@ -215,9 +215,9 @@ export class EditTripDetailsComponent implements OnInit {
     // return true for breaking the API call
     const tripDate = moment(this.fromDate).format("YYYY-MM-DD HH:mm:ss");
     const tripEndDate = moment(this.tripEndDate).format("YYYY-MM-DD HH:mm:ss");
-    if (!this.isDatesValid()) {
-      return; 
-  }
+  //   if (!this.isDatesValid()) {
+  //     return; 
+  // }
     
   
     // location validation
@@ -431,7 +431,7 @@ export class EditTripDetailsComponent implements OnInit {
       zoom: 5,
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
       }
     });
     this.allGeofenceMap.events.add('load', () => {

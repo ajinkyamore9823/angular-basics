@@ -9,6 +9,7 @@ import { LoginCheckPopupComponent } from '../../auth-screens/login-check-popup/l
 import { AccountResourceService } from 'api-lib';
 import { take } from 'rxjs/operators';
 import { TranslateService } from '@ngx-translate/core';
+import { LANGUAGE_CODE } from 'common-lib';
 
 @Component({
   selector: 'app-login',
@@ -34,6 +35,7 @@ export class LoginComponent implements OnInit {
     private loggingService: LoggingService,
     private accountResourceService: AccountResourceService,
     private translateService:TranslateService,
+    private intercomService:IntercomService
   ) {
     this.translateService.use('en');
     this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
@@ -129,11 +131,15 @@ export class LoginComponent implements OnInit {
     this.authService.signIn(this.formControls.username.value.replace(/ /g, ''),
         this.formControls.password.value)
       .then(() => {
-        this.spinnerService.hide();
-        this.message = null;
-        this.msgType = null;
-        this.isLoading = false;
-        this.getAccountDetailsAndRedirectToDashboard();
+        this.accountResourceService.getPreferredLanguageUsingGET().subscribe(res => {
+          let userResponseLanguage = LANGUAGE_CODE.find(ele => ele.code === (res.preferredLang || 'en')	);
+          this.intercomService.setPersist('selectedUserLanguage', userResponseLanguage);
+          this.spinnerService.hide();
+          this.message = null;
+          this.msgType = null;
+          this.isLoading = false;
+          this.getAccountDetailsAndRedirectToDashboard();  
+        });
        
       }).catch(err => {
         this.spinnerService.hide();

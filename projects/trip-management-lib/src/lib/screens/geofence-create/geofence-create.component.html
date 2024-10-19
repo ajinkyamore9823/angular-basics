@@ -267,7 +267,7 @@
                     >
                       <div id="geoFenceMap"></div>
                       <div class="map-search-input">
-                        <input type="text" #mapSearchInput class="wd-200"/>
+                        <input type="text" #mapSearchInput (keydown)="preventKeyEvents($event)" class="wd-200"/>
                         <button class="btn btn-primary search-btn" (click)="mapSearch()">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SEARCH' | translate}}</button>
                         <button *ngIf="mapSearchResults.length" class="btn btn-secondary clear-btn" (click)="resetShapeDetails()">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CLEAR' | translate}}</button>
                         <div #resultList class="mr-t-10">
@@ -310,10 +310,108 @@
                   >
                   </app-dropdown>
                 </div>
-                <div
-                  *ngIf="selectedAssetTypeOption == DEVICE"
-                  class="device-filters"
-                >
+                <div *ngIf="selectedAssetTypeOption == VEHICLE">
+                  <div class="filer-class flex-row">
+                    <label class="label-class">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT_VEHICLE_TYPE'|translate}}</label>
+                    <mat-form-field class="filter-dropdown-form-field filter-drops" [floatLabel]="'never'">
+                
+                      <mat-label class="select-placeholder">
+                        {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}
+                      </mat-label>
+                
+                      <mat-select #vehicleTypeDrop [disableOptionCentering]="true" [value]="selectedVehicleType"
+                        (selectionChange)="afterSelectingVehicleType($event)"
+                        panelClass="dropdown-with-search below-dropdown-class-new-role" #vehicleSelect>
+                
+                        <mat-option *ngIf="!vehicleTypes?.length" [disabled]="true">
+                          {{'COMMON.NO_DATA_AVAILABLE' | translate}} </mat-option>
+                
+                        <mat-option *ngFor="let item of vehicleTypes" [value]="item">
+                
+                          <div class="option-name-class">
+                            <span *ngIf="item == selectedVehicleType">
+                              <img src="assets/img/trip_selected_driver.png" class="wd">
+                            </span>
+                            {{item}}
+                          </div>
+                        </mat-option>
+                
+                      </mat-select>
+                
+                      <img class="wd-16" *ngIf="!vehicleSelect.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                      <img class="wd-16" *ngIf="vehicleSelect.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+                
+                    </mat-form-field>
+                  </div>
+                
+                  <div class="filer-class flex-row">
+                    <label class="label-class">
+                      {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT_FUEL_TYPE'|translate}}
+                    </label>
+                  
+                    <mat-form-field class="filter-dropdown-form-field filter-drops" [floatLabel]="'never'">
+                  
+                      <mat-label class="select-placeholder">
+                        {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}
+                      </mat-label>
+                  
+                      <mat-select #fuelTypeDrop [disableOptionCentering]="true" [value]="selectedFuelType"
+                        (selectionChange)="afterSelectingFuelType($event)" panelClass="dropdown-with-search below-dropdown-class-new-role"
+                        #fuelSelect>
+                  
+                        <mat-option *ngIf="!fuelTypes?.length" [disabled]="true">
+                          {{'COMMON.NO_DATA_AVAILABLE' | translate}} </mat-option>
+                  
+                        <mat-option *ngFor="let item of fuelTypes" [value]="item">
+                          <div class="option-name-class">
+                            <span *ngIf="item == selectedFuelType">
+                              <img class="wd" src="assets/img/trip_selected_driver.png" alt="">
+                            </span>
+                            {{item}}
+                          </div>
+                        </mat-option>
+                      </mat-select>
+                  
+                      <img class="wd-16" *ngIf="!fuelSelect.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                      <img class="wd-16" *ngIf="fuelSelect.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+                  
+                    </mat-form-field>
+                  
+                  </div>
+                
+                  <div class="filer-class flex-row">
+                    <label class="label-class">
+                      {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT_VEHICLE_BRAND'|translate}}
+                    </label>
+                  
+                    <mat-form-field class="filter-dropdown-form-field filter-drops" [floatLabel]="'never'">
+                  
+                      <mat-label class="select-placeholder">
+                        {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}
+                      </mat-label>
+                  
+                      <mat-select #vehicleBrandDrop [disableOptionCentering]="true" [value]="selectedVehicleBrands"
+                        (selectionChange)="afterSelectingVehicleBrand($event)" panelClass="dropdown-with-search vehicle-brand-drop"
+                        #brandSelect multiple (closed)="onCloseVehicleBrand()">
+                  
+                        <mat-option class="custom-checkbox" *ngIf="!vehicleBrands?.length" [disabled]="true">
+                          {{'COMMON.NO_DATA_AVAILABLE' | translate}} </mat-option>
+                        <mat-option class="custom-checkbox" *ngFor="let item of vehicleBrands" [value]="item">
+                          {{item}}
+                        </mat-option>
+                  
+                      </mat-select>
+                  
+                      <img class="wd-16" *ngIf="!brandSelect.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                      <img class="wd-16" *ngIf="brandSelect.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+                  
+                    </mat-form-field>
+                  </div>
+                
+                </div>
+
+
+                <div *ngIf="selectedAssetTypeOption == DEVICE" class="device-filters">
                   <div class="flex-row">
                     <div class="row-title">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILTER_FOR' | translate}}</div>
                     <app-dropdown
@@ -506,15 +604,22 @@
                     </app-dropdown>
                   </div>
                 </div>
-                <div class="reset-button-container">
-                  <button
-                    mat-flat-button
-                    color="primary"
-                    (click)="resetAssetMappingFilters()"
-                  >
-                  {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.RESET' | translate}}
+                
+                <div class="reset-button-container" *ngIf="selectedAssetTypeOption == DEVICE">
+                  <button mat-flat-button color="primary" (click)="resetAssetMappingFilters()">
+                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.RESET' | translate}}
                   </button>
                 </div>
+
+                <div class="reset-and-apply-btn" *ngIf="selectedAssetTypeOption == VEHICLE">
+                  <button class="kamp-secondary-button" (click)="resetAssetMappingFilters()">
+                    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.RESET'|translate}}
+                  </button>
+                  <button class="kamp-primary-button" (click)="applyAssetMappingFilters()">
+                    {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.APPLY'|translate}}
+                  </button>
+                </div>
+                
               </div>
               <div class="map-container">
                 <div
@@ -530,7 +635,7 @@
                       >
                         <input
                           class="search-input"
-                          placeholder="{{'COMMON.SEARCH'|translate}}"
+                          [placeholder]="(selectedAssetTypeOption == VEHICLE ? 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SEARCH_VIN' : 'COMMON.SEARCH') |translate"
                           type="search"
                           [(ngModel)]="searchModel"
                           (ngModelChange)="updateSearchModel($event)"
@@ -604,19 +709,8 @@
                     }}
                     {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICES_FOUND' | translate}}
                   </div>
-                  <div
-                    *ngIf="
-                      selectedAssetTypeOption == VEHICLE &&
-                      selectedVehicles.length == 0
-                    "
-                    class="search-result"
-                  >
-                    {{
-                      searchModel
-                        ? searchVehicles.length
-                        : filteredVehicles.length
-                    }}
-                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLES_FOUND' | translate}}
+                  <div *ngIf="selectedAssetTypeOption == VEHICLE && selectedVehiclesList.length == 0" class="search-result">
+                    {{ totalVehicleCount }} {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLES_FOUND' | translate}}
                   </div>
                   <div
                     *ngIf="
@@ -695,47 +789,35 @@
                     {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.OUT_OF' | translate}} {{ filteredDevices.length }}
                     </span>
                   </div>
-                  <div
-                    *ngIf="
-                      selectedAssetTypeOption == VEHICLE &&
-                      selectedVehicles.length > 0
-                    "
-                    class="device-multi-select"
-                  >
+                  
+                  <div *ngIf=" selectedAssetTypeOption == VEHICLE && selectedVehiclesList.length > 0" class="device-multi-select">
                     <div #vehicleMenu>
                       <div
-                        class="menu-container menu-color"
+                        class="vehicle-select-menu-container menu-color"
                         (click)="showVehicleMenu = !showVehicleMenu"
                       >
                         <div class="text-font">
-                          {{ selectedVehicles.length }} &nbsp;<span
-                            *ngIf="selectedVehicles.length == 1"
+                          {{ selectedVehiclesList.length }} &nbsp;<span
+                            *ngIf="selectedVehiclesList.length == 1"
                             >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLES_SELECTED' | translate}}</span
                           >
-                          <span *ngIf="selectedVehicles.length > 1"
+                          <span *ngIf="selectedVehiclesList.length > 1"
                             >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLES_SELECTED' | translate}}</span
                           >
                         </div>
-                        <mat-icon>expand_more</mat-icon>
+                        <mat-icon *ngIf="!showVehicleMenu">expand_more</mat-icon>
+                        <mat-icon *ngIf="showVehicleMenu">expand_less</mat-icon>
+
                       </div>
 
-                      <div
-                        class="menu-option-wrapper custom-position"
-                        *ngIf="showVehicleMenu"
-                      >
-                        <div
-                          *ngIf="
-                            selectVehicleOptions[0] &&
-                              selectVehicleOptions[0]['key'];
-                            else showSimpleOptions
-                          "
-                        >
+                      <div class="vehicle-select-menu-wrapper custom-position" *ngIf="showVehicleMenu">
+                        <div *ngIf="selectVehicleOptions[0] && selectVehicleOptions[0]['key'];
+                            else showSimpleOptions" >
                           <button
                             mat-menu-item
                             *ngFor="let option of selectVehicleOptions"
                             class="mat-menu-item"
-                            (click)="selectedVehicleViewOptions($event, option)"
-                          >
+                            (click)="selectedVehicleViewOptions($event, option)">
                             {{ option["key"] |translate}}
                           </button>
                         </div>
@@ -751,12 +833,11 @@
                         </ng-template>
                       </div>
                     </div>
-                    <span
-                    class="text-span"
-                    >
-                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.OUT_OF' | translate}} {{ filteredVehicles.length }}
+                    <span class="text-span">
+                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.OUT_OF' | translate}} {{ totalVehicleCount }}
                     </span>
                   </div>
+
                   <div
                     *ngIf="
                       selectedFilterTypeOption == DEVICES &&
@@ -818,37 +899,20 @@
                       *ngIf="showView !== 'map'"
                       [ngStyle]="{
                         visibility:
-                          selectedVehicles.length > 0 ? 'visible' : 'hidden'
+                        selectedVehiclesList.length > 0 ? 'visible' : 'hidden'
                       }"
-                      (click)="
-                        snav.toggle(); selectedVehicleView = selectedVehicles;searchSelectedDeviceModel='';searchSelectedVehicleModel=''
-                      "
+                      (click)="snav.toggle(); viewSelectedForVehicleClick()"
                     >
                     {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VIEW_SELECTED' | translate}}
                     </button>
                   </div>
                 </div>
-                <div
-                  *ngIf="selectedAssetTypeOption == VEHICLE"
-                  class="p-3 device-card-container show-device-vehicles"
-                >
-                  <div
-                    *ngIf="
-                      selectedVehicles.length > 0
-                        ? searchModel && searchVehicles.length == 0
-                        : false
-                    "
-                  >
-                    0 {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLES_FOUND' | translate}}
-                  </div>
+                <div *ngIf="selectedAssetTypeOption == VEHICLE" class="vehicle-data-padding device-card-container show-device-vehicles" >
                   <div *ngIf="showView == 'grid'" class="row">
-                    <div
-                      *ngFor="let one of vehicles[CURR_PAGE - 1]"
-                      class="col-md-4 mt-2 mb-2"
-                    >
+                    <div *ngFor="let one of vehicles" class="col-md-4 mt-2 mb-2">
                       <device-card
                         [one]="one"
-                        (onSelectDevice)="onSelectVehicle(one)"
+                        (onSelectDevice)="onClickOfVehicleCheckBox(one)"
                         [dataViewOptions]="vehicleCols"
                         [showVehicle]="true"
                       ></device-card>
@@ -856,9 +920,8 @@
                   </div>
                   <div *ngIf="showView == 'list'" class="row">
                     <lib-multi-select-table-vehicle
-                      [rows]="vehicles[CURR_PAGE - 1]"
-                      [selected]="selectedVehicles"
-                      (setSelected)="setSelectedVehicles($event)"
+                      [rows]="vehicles"
+                      (onSelectVehicle)="onClickOfVehicleCheckBox($event)"
                     ></lib-multi-select-table-vehicle>
                   </div>
                 </div>
@@ -936,7 +999,7 @@
                             {{
                               selectedAssetTypeOption == "Device"
                                 ? selectedDevices.length
-                                : selectedVehicles.length
+                                : selectedVehiclesList.length
                             }}
                             {{
                               selectedAssetTypeOption == "Device"
@@ -1003,9 +1066,7 @@
                               *ngIf="selectedAssetTypeOption == VEHICLE"
                               [options]="vehicleSortOptions"
                               [key]="'key'"
-                              (afterSelected)="
-                                afterVehicleSortTypeSelected($event)
-                              "
+                              (afterSelected)="afterVehicleSortTypeSelected($event)"
                               [value]="'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY'"
                               class="sortby view-sort-dropdown"
                               >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SORT_BY' | translate}}
@@ -1029,22 +1090,18 @@
                             ></device-card>
                           </div>
                         </div>
-                        <div
-                          *ngIf="selectedAssetTypeOption == VEHICLE"
-                          class="row view-cards"
-                          id="displayCards"
-                        >
-                          <div
-                            *ngFor="let one of selectedVehicleView"
-                            class="col-md-3 mt-2 mb-2 fit-cards"
-                          >
-                            <device-card
+
+                        <div *ngIf="selectedAssetTypeOption == VEHICLE" class="row view-cards" id="displayCards">
+                          <div *ngFor="let one of selectedVehicleView" class="col-md-3 mt-2 mb-2 fit-cards" [ngClass]="!selectedVehiclesList.includes(one.vin) ? 'display-none' : ''">
+                            <div *ngIf="selectedVehiclesList.includes(one.vin)" class="mt-2 mb-2 fit-cards">
+                              <device-card
                               [one]="one"
-                              (onSelectDevice)="onSelectVehicleView(one)"
+                              (onSelectDevice)="onClickOfVehicleCheckBox(one)"
                               [dataViewOptions]="vehicleCols"
                               [isDrawerOpen]="true"
-                              [showVehicle]="true"
-                            ></device-card>
+                              [showVehicle]="true">
+                              </device-card>
+                            </div>
                           </div>
                         </div>
                       </mat-nav-list>
@@ -1140,10 +1197,9 @@
                 </div>
                 </div>
               </div>
-              <div *ngIf="PAGES >= 1" class="pagination-container">
+              <div *ngIf="PAGES >= 1 && selectedAssetTypeOption !== VEHICLE" class="pagination-container">
                 <div
                   *ngIf="
-                    selectedAssetTypeOption == VEHICLE ||
                     (selectedFilterTypeOption == DEVICES &&
                       selectedDeviceTypeOption)
                   "
@@ -1178,6 +1234,40 @@
                   </div>
                 </div>
               </div>
+
+              <div *ngIf="PAGES_FOR_VEHICLE >= 1 && selectedAssetTypeOption === VEHICLE" class="pagination-container">
+                <div class="row-sb p-3 vcenter pagination-border">
+                  <div class="page-size-container">
+                    <span class="page-size-title"
+                      >{{ showView == "grid" ? "Cards" : "Rows" }} {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.PER_PAGE' | translate}}
+                      </span
+                    >
+                    <app-dropdown
+                      #PageSizeDropForVehicle
+                      id="dgnPagePer"
+                      class="sort-dropdown"
+                      [options]="pageSizeOptionsForVehicle"
+                      [key]="'value'"
+                      (afterSelected)="afterSelectingPageSizeForVehicle($event)"
+                      [value]="selectedPageSizeForVehicle"
+                    >
+                    </app-dropdown>
+                  </div>
+                  <div *ngIf="PAGES_FOR_VEHICLE > 1">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.TOTAL_PAGES' | translate}} {{PAGES_FOR_VEHICLE}}</div>
+                  <div *ngIf="PAGES_FOR_VEHICLE > 1">
+                    <pagination
+                      #paginationOfVehicle
+                      class="pd-none"
+                      [pageCount]="PAGES_FOR_VEHICLE"
+                      [visiblePages]="selectedPageSizeForVehicle"
+                      (afterPageSelected)="afterPageSelectedForVehicle($event)"
+                    >
+                    </pagination>
+                  </div>
+                </div>
+              </div>
+
+
             </div>
           </div>
         </mat-step>

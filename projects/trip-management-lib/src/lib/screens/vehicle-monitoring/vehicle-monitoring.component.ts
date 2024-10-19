@@ -6,7 +6,7 @@ import { PackageVersionResourceService, VehicleResourceService, TrackVehicleCont
 import { ConfirmationPopupComponent } from '../../components/confirmation-popup/confirmation-popup.component';
 import { SuccessPopupComponent } from '../../components/success-popup/success-popup.component';
 import * as _moment from 'moment';
-import { SelectionType } from '@swimlane/ngx-datatable';
+import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { saveAs } from 'file-saver';
 
@@ -32,9 +32,11 @@ import { MatSelect } from '@angular/material/select';
 })
 export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
+  ColumnMode = ColumnMode;
   STATUS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.STATUS';
   TRIPS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.TRIPS';
   DATA = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DATA';
+  SERVICE_HISTORY = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SERVICE_HISTORY'
   ALL = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.ALL';
   IMAGES = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.IMAGES';
   VIDEOS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.VIDEOS';
@@ -53,6 +55,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   DISTANCE_IN_MILES = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DISTANCE_IN_MILES';
   AVG_SPEED_MPH = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_MPH';
   AVG_SPEED_KPH = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.AVG_SPEED_KPH';
+  MILES = 'DRIVER_MANAGEMENT.DRIVER_HISTORY.MILES';
+  KM = 'DRIVER_MANAGEMENT.DRIVER_HISTORY.KM';
 
   vehicleHealthArray = [];
   vehicleHealthStatus;
@@ -142,7 +146,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   // selectedDevice: any;
   mainContentOptions = {
     createBtn: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING',
-    tabs: [this.STATUS, this.TRIPS, this.DATA],
+    tabs: [this.STATUS, this.TRIPS, this.DATA, this.SERVICE_HISTORY],
     onEditClicked: this.onEditClicked.bind(this),
     permissions: [UserAuthority.USER.CREATE_USER],
   };
@@ -152,7 +156,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   };
   breadHeight = 0;
   map: Atlas.Map;
-  vehicleMap: Atlas.Map;
+  vehicleMap: any;
   VEHICLE_CURR_PAGE = 1;
   VEHICLE_PAGES = 1;
   CURR_PAGE = 1;
@@ -277,6 +281,19 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   selectedCustomerId;
   fleetId;
   userPreDistance = '';
+  // pagination
+  HISTORY_CURR_PAGE = 1;
+  HISTORY_PAGES = 0;
+  selectedPageSize = 10;
+  pageSizeOptions = [
+    { value: "5" },
+    { value: "10" },
+    { value: "15" },
+    { value: "20" },
+    { value: "25" },
+  ];
+  paginatedTableData = [];
+  tableData = [];
 
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
@@ -373,6 +390,43 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.getFilterVehicles();
   }
 
+  //Service History Tab
+  serviceHistoryTableData() {
+    this.vehicleResourceService.getLatestServiceHistoriesByVehicleIdUsingGET(this.selectedCustomerId, this.selectedVehicle.vehicleId).subscribe((resp: any) => {
+      this.tableData = resp.content;
+      this.createPagination();
+    }, (err) => {
+        const errorDetail = err?.error.detail || 'undefined';
+        const title = this.translateService.instant('COMMON.ERROR_TITLE');
+        const desc = this.translateService.instant(errorDetail);
+        this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        this.tableData = [];
+        this.paginatedTableData = [];
+        this.HISTORY_PAGES = 0;
+    });
+  }
+
+  createPagination() {
+    if (this.tableData.length) {
+      this.paginatedTableData = PaginationComponent.processPages(this.tableData, this.HISTORY_PAGES, this.selectedPageSize);
+      this.HISTORY_PAGES = this.paginatedTableData.length;
+    } else {
+      this.paginatedTableData = [[]];
+      this.HISTORY_PAGES = this.paginatedTableData.length;
+      this.HISTORY_CURR_PAGE = 1;
+    }
+  }
+
+  afterSelectingPageSize(event) {
+    this.selectedPageSize = event.value;
+    this.HISTORY_CURR_PAGE = 1;
+    this.serviceHistoryTableData();
+  }
+
+  afterTablePageSelected(page: any) {
+    this.HISTORY_CURR_PAGE = page;
+  }
+
   faluts() {
 
   }
@@ -390,7 +444,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       autoResize: true,
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
       }
     });
     this.vehicleMap.events.add('load', () => {
@@ -520,7 +574,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           autoResize: true,
           authOptions: {
             authType: Atlas.AuthenticationType.subscriptionKey,
-            subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+            subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
           },
           getToken: function (resolve, reject, map) {
             //URL to your authentication service that retrieves an Azure Active Directory Token.
@@ -625,7 +679,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
           /* Send a request to the route API */
           var url = "https://atlas.microsoft.com/route/directions/json?";
-          url += "&api-version=1.0&subscription-key=c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M";
+          url += "&api-version=1.0&subscription-key=3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA";
           url +=
             "&query=" +
             c[0][1] +
@@ -639,7 +693,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           /*Process request*/
           // fetch(url, {
           //   // headers: {
-          //   //   "Authorization" : "c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M", //+ this.map.authentication.getToken(),
+          //   //   "Authorization" : "3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA", //+ this.map.authentication.getToken(),
           //   //   "x-ms-client-id" : "35267128-0f1e-41de-aa97-f7a7ec8c2dbd"
           //   // }
           // }).then(function (response) {
@@ -690,6 +744,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     // this.intercom.getPersist('selectedVehicle')
     if (event && event.vehicleId) {
       this.vehicleResourceService.getVehicleUsingGET(event.vehicleId).subscribe(response => {
+        this.userPreDistance = this.selectedVehicle.userPrefUnitDistance || this.selectedVehicle.systemDefaultUnitDistance;        
         if (this.topicSubscription != undefined) {
           this.unSubscribeLiveLocation();
         }
@@ -715,6 +770,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       });
       this.intercom.setPersist('selectedVehicle', event);
       this.getTripSessions();
+      if(this.activeSlide === this.SERVICE_HISTORY) {
+        this.serviceHistoryTableData();
+      }
     }
   }
 
@@ -752,6 +810,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     //   this.vehicleHealthStatus = res.vehicleHealthStatus
     // })
     this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(this.selectedCustomerId,vehicleData.vehicleId).subscribe((resp:any) => {
+      this.userPreDistance = resp.userPrefUnitDistance;
       this.filteredComponents = resp.componentDetailsDTO;
     });
   }
@@ -906,6 +965,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     }
     else if (tab === this.DATA) {
       this.getBlobFilesOfVehicle();
+    }
+    else if (tab === this.SERVICE_HISTORY) {
+      this.serviceHistoryTableData();
     }
   }
 
@@ -1769,23 +1831,22 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   //   }
   // }
 
-  getVehicleType(vin) {
+  getVehicleType() {
     if (this.selectedVehicle) {
-      if (this.high.includes(vin)) {
-        return this.translateService.instant(this.FUEL)
-      } else {
+      if (this.selectedVehicle.vehicleFuelTypeDTO.fuelTypeName === 'Electric') {
         return this.translateService.instant(this.BATTERY)
+      } else {
+        return this.translateService.instant(this.FUEL)
       }
     } 
   }
 
-  getBatteryFuelVal(vin) {
+  getBatteryFuelVal() {
     if (this.selectedVehicle) {
-      if (this.high.includes(vin)) {
-        return 200 - this.content?.length + ' km'
-      } else {
-        return 50 - this.content?.length + '%'
-      }
+      const value = this.selectedVehicle.vehicleFuelTypeDTO.fuelBatteryRemaining;
+      const unit = this.selectedVehicle.vehicleFuelTypeDTO.fuelTypeName === 'Electric' ? 
+                   '%' : this.selectedVehicle.vehicleFuelTypeDTO.fuelUnit;
+      return value + ' ' + unit;
     }
   }
 
@@ -1925,13 +1986,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.showFilter = !this.showFilter;
   }
 
-  onDownloadClick(format: string) {
+  onDownloadClick(format: string,event:any) {
     const vehicleCount = this.totalVehicles;
     const fileFormat = format;
     const translatedDescription = this.translateService.instant(
       'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLES_DOWNLOAD_MSG',
       { vehicleCount, fileFormat }, 
     );
+    event.target.blur();
     const dialogRef = this.dialog.open(DownloadPopupComponent, {
       data: {
         msg: translatedDescription,

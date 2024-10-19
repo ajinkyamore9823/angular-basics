@@ -1,180 +1,366 @@
-<base-layout [pageTitle]="'ROLE_MANAGEMENT.UNIT_SCREEN.PREFERENCES' | translate "
-  [breadcrumb]="'ROLE_MANAGEMENT.UNIT_SCREEN.PREFERENCES' |translate">
+<base-layout [pageTitle]="'ROLE_MANAGEMENT.UNIT_SCREEN.ACCOUNT_SETTINGS' | translate "
+  [breadcrumb]="'ROLE_MANAGEMENT.UNIT_SCREEN.EDIT_ACCOUNT_SETTINGS_BREADCRUMB' |translate">
   <div class="outermost-container">
-    <div class="buttons-container">
+    <div class="page-with-tab-and-btns">
 
-      <div class="buttons-box">
+      <div class="tab-and-back-btn">
+        <div class="kamp-tabs">
+          <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            [activeSlide]="activeSlide">
+          </tabs>
+        </div>
 
-        <div class="">
+        <div class="tab-right-side-buttons">
           <button class="kamp-secondary-button-with-border" (click)="cancelClick()">
             {{'COMMON.CANCEL'|translate}}
           </button>
-        </div>
-
-        <div class="">
-          <button class="kamp-secondary-button-with-border" [disabled]="checkValuesWithSystemDefaults()" (click)="restoreClick()">
-            {{'COMMON.RESTORE_BUTTON'|translate}}
-          </button>
-        </div>
-
-        <div class="">
           <button class="kamp-primary-button" [disabled]="checkValuesWithOriginals()" (click)="submitClick()">
             {{'COMMON.SUBMIT'|translate}}
           </button>
         </div>
-      </div>
 
-      <tabs class="ml-8" [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"></tabs>
+      </div>
     </div>
 
     <div *ngIf="activeSlide === unitsTabEnum">
-      <div class="unit-screen-border-div">
-        <div class="unit-screen-body">
-          <div class="unit-title">
-            {{'ROLE_MANAGEMENT.UNIT_SCREEN.SELECT_UNIT_PREFERENCE' | translate}}
+      <form [formGroup]="userProfileForm">
+        <div>
+          <div class="edit-account-card-title">
+            {{'ROLE_MANAGEMENT.UNIT_SCREEN.USER_PROFILE' | translate}}
+          </div>
+          <div class="unit-screen-border-div">
+            <div class="user-name-and-image-div">
+              <div class="user-initial-circle">
+                {{userProfileRes?.firstName[0]}}{{userProfileRes?.lastName[0]}}
+              </div>
+              <div class="edit-user-name-div">
+                <div class="user-name-label">
+                  {{'ROLE_MANAGEMENT.UNIT_SCREEN.USER_NAME' | translate}}
+                </div>
+                <div class="user-name-value">
+                  {{userProfileRes?.firstName}} {{userProfileRes?.lastName }}
+                </div>
+              </div>
+
+            </div>
+
+            <div class="user-profile-input-div">
+              <div class="row col-12">
+
+                <div class="row min-75-height">
+
+
+                  <div class="col-6 unit-pr-0 edit-user-input-box-row-1">
+                    <div class="col account-input-label mt-12">
+                      {{'ROLE_MANAGEMENT.UNIT_SCREEN.EMAIL_ID' | translate}}
+                    </div>
+                    <div class="col-9">
+                      <div class="kamp-input-box">
+                        <input
+                          [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(userProfileForm.get('emailId')).hasError}"
+                          placeholder="{{'ROLE_MANAGEMENT.UNIT_SCREEN.ENTER_EMAIL_ID' | translate}}" id="email-id"
+                          class="kamp-input" formControlName="emailId">
+                        <small class="form-text text-danger font-12"
+                          *ngIf="errorHandlingService.getErrorMsgsForFields(userProfileForm.get('emailId')).hasError">
+                          {{ errorHandlingService.getErrorMsgsForFields(userProfileForm.get('emailId')).getErrorMsg |
+                          translate}}
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-6 unit-pr-0 edit-user-input-box-row-1 col-gap-phone flex-justify-end">
+                    <div class="account-input-label mt-12">
+                      {{'ROLE_MANAGEMENT.UNIT_SCREEN.PHONE' | translate}}
+                    </div>
+
+                    <div class="col-9 row">
+                      <div class="mobile-drop-div unit-p-0">
+                        <lib-mobile-code-dropdown [userSavedCountryCode]="savedUserMobileCode"
+                          (onCountrySelectionChange)="changeCountryCode($event)"></lib-mobile-code-dropdown>
+                      </div>
+
+
+                      <div class="col unit-pr-0">
+                        <div class="kamp-input-box">
+                          <input
+                            [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(userProfileForm.get('phone')).hasError}"
+                            [placeholder]="'ROLE_MANAGEMENT.UNIT_SCREEN.ENTER_PHONE' | translate" id="phone-number"
+                            class="kamp-input" formControlName="phone" type="tel" ContactNumber maximumAllowedInput [maximumAllowedInputLength]="15">
+                          <small class="form-text text-danger font-12"
+                            *ngIf="errorHandlingService.getErrorMsgsForFields(userProfileForm.get('phone')).hasError">
+                            {{ errorHandlingService.getErrorMsgsForFields(userProfileForm.get('phone'),true,'Number').getErrorMsg |
+                            translate}}
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="col-12 address-input-div">
+                  <div class="col account-input-label mt-12">
+                    {{'ROLE_MANAGEMENT.UNIT_SCREEN.ADDRESS' | translate}}
+                  </div>
+                  <div class="width-87">
+                    <div class="kamp-input-box">
+                      <input
+                        [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(userProfileForm.get('address')).hasError}"
+                        [placeholder]="'ROLE_MANAGEMENT.UNIT_SCREEN.ENTER_ADDRESS' | translate" id="address-box"
+                        class="kamp-input" formControlName="address">
+                      <small class="form-text text-danger font-12"
+                        *ngIf="errorHandlingService.getErrorMsgsForFields(userProfileForm.get('address')).hasError">
+                        {{ errorHandlingService.getErrorMsgsForFields(userProfileForm.get('address')).getErrorMsg | translate}}
+                      </small>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </form>
+
+      <form [formGroup]="unitForm">
+        <div>
+          <div class="edit-account-card-title">
+            {{'ROLE_MANAGEMENT.UNIT_SCREEN.PREFERENCES' | translate}}
           </div>
 
-          <div class="unit-screen-form">
-            <form [formGroup]="unitForm">
-              <div class="input-group-div">
-                <div class="input-title-class">
-                  {{'ROLE_MANAGEMENT.UNIT_SCREEN.DISTANCE' | translate}}
+          <div class="unit-screen-border-div">
+            <div class="unit-card-top-title-button">
+              <div class="unit-card-label">
+                {{'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_CONVERSION' | translate}}
+              </div>
+              <div>
+                <button class="kamp-secondary-button-with-border" [disabled]="checkValuesWithSystemDefaults()"
+                  (click)="restoreClick()">
+                  {{'COMMON.RESTORE_BUTTON'|translate}}
+                </button>
+              </div>
+            </div>
+            <div class="unit-screen-body">
+
+              <div class="unit-screen-form">
+
+                <div class="row col-12">
+                  <div class="col-6 input-group-div">
+                    <div class="col account-input-label">
+                      {{'ROLE_MANAGEMENT.UNIT_SCREEN.DISTANCE' | translate}}
+                    </div>
+                    <div class="col-9">
+                      <div class="kamp-input-box">
+                        <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'"
+                          [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(unitForm.get('distance')).hasError}">
+
+                          <mat-label class="material-select-placeholder">
+                            {{'ROLE_MANAGEMENT.UNIT_SCREEN.SELECT_DISTANCE' | translate}}
+                          </mat-label>
+
+                          <mat-select [disableOptionCentering]="true"
+                            panelClass="dropdown-with-search below-dropdown-class-new-role" ngDefaultControl
+                            formControlName="distance" #distanceDropDown>
+
+                            <mat-option *ngIf="!distanceArr.length" [disabled]="true">
+                              {{'COMMON.NO_DATA_FOUND' | translate}}
+                            </mat-option>
+
+                            <mat-option *ngFor="let item of distanceArr" [value]="item.unit">
+                              <div class="option-name-class">
+                                <span *ngIf="item.unit == unitForm.get('distance').value">
+                                  <img src="assets/img/trip_selected_driver.png" alt="">
+                                </span>
+                                {{item.displayUnit}}
+                              </div>
+                            </mat-option>
+
+                          </mat-select>
+
+                          <img *ngIf="!distanceDropDown.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                          <img *ngIf="distanceDropDown.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+
+                        </mat-form-field>
+                        <small class="form-text text-danger font-12"
+                          *ngIf="errorHandlingService.getErrorMsgsForFields(unitForm.get('distance')).hasError">
+                          {{
+                          errorHandlingService.getErrorMsgsForFields(unitForm.get('distance')).getErrorMsg | translate}}
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-6 input-group-div flex-justify-end">
+                    <div class="account-input-label">
+                      {{'ROLE_MANAGEMENT.UNIT_SCREEN.TEMPERATURE' | translate}}
+                    </div>
+                    <div class="col-9">
+                      <div class="kamp-input-box">
+                        <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'"
+                          [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(unitForm.get('temperature')).hasError}">
+
+                          <mat-label class="material-select-placeholder">
+                            {{'ROLE_MANAGEMENT.UNIT_SCREEN.SELECT_TEMPERATURE' | translate}}
+                          </mat-label>
+
+                          <mat-select [disableOptionCentering]="true"
+                            panelClass="dropdown-with-search below-dropdown-class-new-role"
+                            formControlName="temperature" #temperatureDropDown>
+
+                            <mat-option *ngIf="!temperatureArr.length" [disabled]="true">
+                              {{'COMMON.NO_DATA_FOUND' | translate}}
+                            </mat-option>
+
+                            <mat-option *ngFor="let item of temperatureArr" [value]="item.unit">
+                              <div class="option-name-class">
+                                <span *ngIf="item.unit == unitForm.get('temperature').value">
+                                  <img src="assets/img/trip_selected_driver.png" alt="">
+                                </span>
+                                {{item.displayUnit}}
+                              </div>
+                            </mat-option>
+
+                          </mat-select>
+
+                          <img *ngIf="!temperatureDropDown.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                          <img *ngIf="temperatureDropDown.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+
+                        </mat-form-field>
+                        <small class="form-text text-danger font-12"
+                          *ngIf="errorHandlingService.getErrorMsgsForFields(unitForm.get('temperature')).hasError">
+                          {{
+                          errorHandlingService.getErrorMsgsForFields(unitForm.get('temperature')).getErrorMsg |
+                          translate}}
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-6 input-group-div mr-top-50">
+                    <div class="col account-input-label">
+                      {{'ROLE_MANAGEMENT.UNIT_SCREEN.VOLUME' | translate}}
+                    </div>
+                    <div class="col-9">
+                      <div class="kamp-input-box">
+                        <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'"
+                          [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(unitForm.get('volume')).hasError}">
+
+                          <mat-label class="material-select-placeholder">
+                            {{'ROLE_MANAGEMENT.UNIT_SCREEN.SELECT_VOLUME' | translate}}
+                          </mat-label>
+
+                          <mat-select [disableOptionCentering]="true"
+                            panelClass="dropdown-with-search below-dropdown-class-new-role" ngDefaultControl
+                            formControlName="volume" #volumeDropDown>
+
+                            <mat-option *ngIf="!volumeArr.length" [disabled]="true">
+                              {{'COMMON.NO_DATA_FOUND' | translate}}
+                            </mat-option>
+
+                            <mat-option *ngFor="let item of volumeArr" [value]="item.unit">
+                              <div class="option-name-class">
+                                <span *ngIf="item.unit == unitForm.get('volume').value">
+                                  <img src="assets/img/trip_selected_driver.png" alt="">
+                                </span>
+                                {{item.displayUnit}}
+                              </div>
+                            </mat-option>
+
+                          </mat-select>
+
+                          <img *ngIf="!volumeDropDown.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                          <img *ngIf="volumeDropDown.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+
+                        </mat-form-field>
+                        <small class="form-text text-danger font-12"
+                          *ngIf="errorHandlingService.getErrorMsgsForFields(unitForm.get('volume')).hasError">
+                          {{
+                          errorHandlingService.getErrorMsgsForFields(unitForm.get('volume')).getErrorMsg | translate}}
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+
+
                 </div>
-                <div class="col">
+
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <form [formGroup]="languageForm">
+        <div>
+          <div class="edit-account-card-title">
+            {{'ROLE_MANAGEMENT.UNIT_SCREEN.LANGUAGE' | translate}}
+          </div>
+
+          <div class="unit-screen-border-div">
+            <div class="language-drop-div">
+              <div class="row col-6 align-items-center">
+                <div class="col account-input-label">
+                  {{'ROLE_MANAGEMENT.UNIT_SCREEN.LANGUAGE' | translate}}
+                </div>
+                <div class="col-9">
                   <div class="kamp-input-box">
-                    <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'"
-                      [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(unitForm.get('distance')).hasError}">
+                    <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
 
                       <mat-label class="material-select-placeholder">
-                        {{'ROLE_MANAGEMENT.UNIT_SCREEN.SELECT_DISTANCE' | translate}}
+                        {{'ROLE_MANAGEMENT.UNIT_SCREEN.SELECT_LANGUAGE' | translate}}
                       </mat-label>
 
                       <mat-select [disableOptionCentering]="true"
-                        panelClass="dropdown-with-search below-dropdown-class-new-role" ngDefaultControl
-                        formControlName="distance" #distanceDropDown>
+                        panelClass="dropdown-with-search below-dropdown-class-new-role" #languageDropdown
+                        formControlName="language">
 
-                        <mat-option *ngIf="!distanceArr.length" [disabled]="true">
-                          {{'COMMON.NO_DATA_FOUND' | translate}}
-                        </mat-option>
+                        <mat-select-trigger>
+                          <div class="language-drop-selected-label">
+                            <span>
+                              <img [src]="languageForm?.get('language')?.value?.flagUrl" alt="" height="24" width="24">
+                            </span>
+                            <span>
+                              {{languageForm?.get('language')?.value?.name}}
+                            </span>
+                          </div>
 
-                        <mat-option *ngFor="let item of distanceArr" [value]="item.unit">
+                        </mat-select-trigger>
+
+                        <mat-option *ngFor="let item of languages" [value]="item">
                           <div class="option-name-class">
-                            <span *ngIf="item.unit == unitForm.get('distance').value">
+                            <span *ngIf="item.code == languageForm?.get('language')?.value?.code">
                               <img src="assets/img/trip_selected_driver.png" alt="">
                             </span>
-                            {{item.displayUnit}}
+                            <span class="language-option-flag-name">
+                              <img [src]="item.flagUrl" alt="" height="24" width="24">
+                              {{item.name}}
+                            </span>
                           </div>
                         </mat-option>
 
                       </mat-select>
 
-                      <img *ngIf="!distanceDropDown.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
-                      <img *ngIf="distanceDropDown.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+                      <img *ngIf="!languageDropdown.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+                      <img *ngIf="languageDropdown.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
 
                     </mat-form-field>
-                    <small class="form-text text-danger font-12"
-                      *ngIf="errorHandlingService.getErrorMsgsForFields(unitForm.get('distance')).hasError">
-                      {{
-                      errorHandlingService.getErrorMsgsForFields(unitForm.get('distance')).getErrorMsg | translate}}
-                    </small>
+
                   </div>
                 </div>
+
               </div>
-
-              <div class="input-group-div">
-                <div class="input-title-class">
-                  {{'ROLE_MANAGEMENT.UNIT_SCREEN.VOLUME' | translate}}
-                </div>
-                <div class="col">
-                  <div class="kamp-input-box">
-                    <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'"
-                      [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(unitForm.get('volume')).hasError}">
-
-                      <mat-label class="material-select-placeholder">
-                        {{'ROLE_MANAGEMENT.UNIT_SCREEN.SELECT_VOLUME' | translate}}
-                      </mat-label>
-
-                      <mat-select [disableOptionCentering]="true"
-                        panelClass="dropdown-with-search below-dropdown-class-new-role" ngDefaultControl
-                        formControlName="volume" #volumeDropDown>
-
-                        <mat-option *ngIf="!volumeArr.length" [disabled]="true">
-                          {{'COMMON.NO_DATA_FOUND' | translate}}
-                        </mat-option>
-
-                        <mat-option *ngFor="let item of volumeArr" [value]="item.unit">
-                          <div class="option-name-class">
-                            <span *ngIf="item.unit == unitForm.get('volume').value">
-                              <img src="assets/img/trip_selected_driver.png" alt="">
-                            </span>
-                            {{item.displayUnit}}
-                          </div>
-                        </mat-option>
-
-                      </mat-select>
-
-                      <img *ngIf="!volumeDropDown.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
-                      <img *ngIf="volumeDropDown.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
-
-                    </mat-form-field>
-                    <small class="form-text text-danger font-12"
-                      *ngIf="errorHandlingService.getErrorMsgsForFields(unitForm.get('volume')).hasError">
-                      {{
-                      errorHandlingService.getErrorMsgsForFields(unitForm.get('volume')).getErrorMsg | translate}}
-                    </small>
-                  </div>
-                </div>
-              </div>
-
-              <div class="input-group-div">
-                <div class="input-title-class">
-                  {{'ROLE_MANAGEMENT.UNIT_SCREEN.TEMPERATURE' | translate}}
-                </div>
-                <div class="col">
-                  <div class="kamp-input-box">
-                    <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'"
-                      [ngClass]="{'is-invalid' : errorHandlingService.getErrorMsgsForFields(unitForm.get('temperature')).hasError}">
-
-                      <mat-label class="material-select-placeholder">
-                        {{'ROLE_MANAGEMENT.UNIT_SCREEN.SELECT_TEMPERATURE' | translate}}
-                      </mat-label>
-
-                      <mat-select [disableOptionCentering]="true"
-                        panelClass="dropdown-with-search below-dropdown-class-new-role" ngDefaultControl
-                        formControlName="temperature" #temperatureDropDown>
-
-                        <mat-option *ngIf="!temperatureArr.length" [disabled]="true">
-                          {{'COMMON.NO_DATA_FOUND' | translate}}
-                        </mat-option>
-
-                        <mat-option *ngFor="let item of temperatureArr" [value]="item.unit">
-                          <div class="option-name-class">
-                            <span *ngIf="item.unit == unitForm.get('temperature').value">
-                              <img src="assets/img/trip_selected_driver.png" alt="">
-                            </span>
-                            {{item.displayUnit}}
-                          </div>
-                        </mat-option>
-
-                      </mat-select>
-
-                      <img *ngIf="!temperatureDropDown.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
-                      <img *ngIf="temperatureDropDown.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
-
-                    </mat-form-field>
-                    <small class="form-text text-danger font-12"
-                      *ngIf="errorHandlingService.getErrorMsgsForFields(unitForm.get('temperature')).hasError">
-                      {{
-                      errorHandlingService.getErrorMsgsForFields(unitForm.get('temperature')).getErrorMsg | translate}}
-                    </small>
-                  </div>
-                </div>
-              </div>
-            </form>
+            </div>
           </div>
 
         </div>
-      </div>
+      </form>
+
+
     </div>
 
   </div>

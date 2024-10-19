@@ -372,7 +372,7 @@
                   <div class="btn-container">
                     <div class="alerts-date">{{item?.statusOn | date : "mediumDate"}}</div>
                     <div *ngIf="item.severity === 'MEDIUM'" class="action-btns">
-                      <div class="view-all mr-0" (click)="onRejectClick(item)"> {{'CAMPAIGN_MANAGER_DASHBOARD.REJECT'|translate}} </div>
+                      <div class="view-all-btn mr-0" (click)="onRejectClick(item)"> {{'CAMPAIGN_MANAGER_DASHBOARD.REJECT'|translate}} </div>
                       <button class="approve" (click)="onApproveClick(item)"> {{'CAMPAIGN_MANAGER_DASHBOARD.APPROVE'|translate}}</button>
                     </div>
                     <div *ngIf="item.severity === 'HIGH'" class="action-btns">

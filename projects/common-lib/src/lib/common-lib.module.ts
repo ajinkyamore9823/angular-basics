@@ -18,7 +18,7 @@ import { TimeConversionPipe } from './kpit-component/pipes/time-conversion.pipe'
 import { AddZeroForSingalDigitPipe } from './kpit-component/pipes/add-zero-for-singal-digit.pipe';
 import { SpinnerComponent } from './kpit-component/spinner/spinner.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { ContactNumberDirective } from './kpit-component/custom-directives/contact-number.directive';
+import { ContactNumberDirective, maximumAllowedInputDirective } from './kpit-component/custom-directives/contact-number.directive';
 import { ZipCodeDirective } from './kpit-component/custom-directives/zip-code.directive';
 import { TextOnlyDirective } from './kpit-component/custom-directives/text-only.directive';
 import { FocusDirective } from './kpit-component/custom-directives/focus.directive';
@@ -102,6 +102,7 @@ import { TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
 import { ErrorHandlingService } from './services/error-handling.service';
+import { MobileCodeDropdownComponent } from './kpit-component/mobile-code-dropdown/mobile-code-dropdown.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -128,6 +129,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     AddZeroForSingalDigitPipe,
     SpinnerComponent,
     ContactNumberDirective,
+    maximumAllowedInputDirective,
     ZipCodeDirective,
     TextOnlyDirective,
     TextNumberOnlyDirective,
@@ -185,7 +187,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     CardListSidebarComponent,
     HasPermissionDirective,
     SuccessPopup,
-    ErrorPopup
+    ErrorPopup,
+    MobileCodeDropdownComponent
   ],
   imports: [
     TranslateModule.forRoot({
@@ -236,6 +239,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     AddZeroForSingalDigitPipe,
     SpinnerComponent,
     ContactNumberDirective,
+    maximumAllowedInputDirective,
     ZipCodeDirective,
     TextOnlyDirective,
     TextNumberOnlyDirective,
@@ -289,7 +293,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     MultiSelectTableVehicleComponent,
     HasPermissionDirective,
     SuccessPopup,
-    ErrorPopup
+    ErrorPopup,
+    MobileCodeDropdownComponent
   ],
   entryComponents: [
     CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
@@ -299,7 +304,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent, DataTableLibComponent,
     ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
     TabsContentAreaComponent, SimplePopupComponent, AlertComponent, DashboardComponent,
-    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent, HasPermissionDirective, SuccessPopup, ErrorPopup
+    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent, HasPermissionDirective, SuccessPopup, ErrorPopup,MobileCodeDropdownComponent
   ],
   providers: [
     ErrorHandlingService,

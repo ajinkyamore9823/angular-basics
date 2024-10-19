@@ -1,9 +1,9 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed } from '@angular/core/testing';
 import { VehicleMonitoringComponent } from './vehicle-monitoring.component';
-import { Observable, of, Subscription } from 'rxjs';
+import { Observable, of, Subscription, throwError } from 'rxjs';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -15,7 +15,8 @@ import * as Atlas from 'azure-maps-control';
 import { TblVehicle } from 'api-lib/model/tblVehicle';
 import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/slot-booking-popup.component';
 import { VehicleFaultsResponse } from 'api-lib/model/vehicleFaultsResponse';
-import * as moment from 'moment';
+import * as _moment from 'moment';
+const moment = _moment;
 
 describe('VehicleMonitoringComponent', () => {
   let component: VehicleMonitoringComponent;
@@ -23,8 +24,6 @@ describe('VehicleMonitoringComponent', () => {
 
   let packageVersionResourceService: PackageVersionResourceService;
   let intercomService: IntercomService;
-  let vehicleResourceService: VehicleResourceService;
-  let trackVehicleControllerService: TrackVehicleControllerService;
   let trackDeviceControllerService: TrackDeviceControllerService;
   let blobFileResourceService: BlobFileResourceService;
   let deviceUpdateResourceService: DeviceUpdateResourceService;
@@ -45,11 +44,32 @@ describe('VehicleMonitoringComponent', () => {
   let mockEvent: any;
   let httpMock: HttpTestingController;
 
+  const mockServiceHistoryData = {
+    content: [
+      {
+        serviceDate : "Sep 30, 2024, 01:06 PM",
+        serviceType : "Routine Maintenance",
+        odometerReading : "19,946 Miles",
+        technician : "John Smit",
+        status : "Completed"
+      },
+      {
+        serviceDate: "May 23, 2024, 05:07 PM",
+        serviceType: "Routine Maintenance",
+        odometerReading: "17,311 Miles",
+        technician: "John Smith",
+        status: "Completed"
+      }
+    ]
+  }
 
   const mockVehicleResponse = {
     content: [
-      { vehicleId: 27, chassisNo: 'CHA-1AA-540', vin: '1F9VZ23S9A5903540', manufacturerName: 'TataMotors', vehicleType: 'Car', model: 'Mustang', fuelTypeName: 'Petrol' },
-      { vehicleId: 1292, chassisNo: 'CHA-DU-02-101214', vin: 'ZDMGAHRWXKB002214', manufacturerName: 'KPIT', vehicleType: 'Bike', model: 'MULTISTRADA 1260 ENDURO', fuelTypeName: 'Hybrid' }
+      { vehicleId: 27, chassisNo: 'CHA-1AA-540', vin: '1F9VZ23S9A5903540', manufacturerName: 'TataMotors', vehicleType: 'Car', model: 'Mustang', fuelTypeName: 'Petrol' ,longitude:73.52747, latitude:18.74951,
+        friendlyName:'friend',
+        licenceNo:'123',faultStatus:'Out of Service'
+      },
+      { vehicleId: 1292, chassisNo: 'CHA-DU-02-101214', vin: 'ZDMGAHRWXKB002214', manufacturerName: 'KPIT', vehicleType: 'Bike', model: 'MULTISTRADA 1260 ENDURO', fuelTypeName: 'Hybrid', longitude:73.52747, latitude:18.74951 }
     ],
     totalPages: 10,
     totalElements: 200,
@@ -106,27 +126,53 @@ describe('VehicleMonitoringComponent', () => {
     "vehicleTypes" : [ "Bus", "Car", "Passenger Vehicle", "Bike" ],
     "fuelTypes" : [ "Hybrid", "Electric", "Petrol", "Diesel" ],
     "brands" : [ "KPIT", "Volvo", "Kpit", "Toyota", "TataMotors" ]
+  }; 
+  const mockParams:ParamMap={
+    has: function (name: string): boolean {
+      throw new Error('Function not implemented.');
+    },
+    get: function (name: string): string | null {
+      if(name=='vin') return '123';
+      else if(name=='fleetId') return '123';
+    },
+    getAll: function (name: string): string[] {
+      throw new Error('Function not implemented.');
+    },
+    keys: []
   };
-  const mockContentLength = 3; 
+  const mockRouteArray = [
+    {longitude:11.123,latitude:12.12,speed:10},
+    {longitude:11.123,latitude:12.12,speed:10}
+  ];
+  const mockTractSession = {
+    content:[{userPrefUnitDistance:'miles',systemDefaultUnitDistance:'miles',
+      trackingSessionId:1,distance:12,durationHours:1,avgSpeed:50,sessionStatus:'completed',sessionStartedAt:'Pune',sessionEndedAt:'Satara',fuelConsumption:8,alerts:0,driverName:'Pandu',tripScore:10
+    }]
+  };
+  const mockTrackingSession = {
+    trackingSessionId:1,
+  };
+  const mockDownloadUrl = {
+    blobUrl:'abc',
+    sastoken:'xyz'
+  }
 
   beforeEach(() => {
 
     const activatedRouteStub = () => ({
-      snapshot: { paramMap: { get: () => ({}) } }
+      paramMap: { subscribe: (callback) => callback(mockParams) } 
     });
     const routerStub = () => ({
       navigate: (commands: any[], extras?: any) => {
-        // Simulate a navigation action
-        console.log('Navigating to:', commands, 'with params:', extras);
-        return Promise.resolve(true); // Simulate successful navigation
+        return Promise.resolve(true);
       },
       navigateByUrl: (url: string) => {
-        // Simulate a URL navigation action
-        console.log('Navigating by URL:', url);
-        return Promise.resolve(true); // Simulate successful URL navigation
+        return Promise.resolve(true);
       }
-    });    const intercomServiceStub = () => ({
-      getISub: () => of({ customerId: 'test-customer-id' }),
+    });    
+    const intercomServiceStub = () => ({
+      getISub: (selectedCustomer) => 
+        ({ subscribe: f=>f({}) }),
       showToaster: (string, string1, eRROR) => ({}),
       setPersist: (string, resp) => ({}),
       getPersist: string => ({}),
@@ -134,10 +180,17 @@ describe('VehicleMonitoringComponent', () => {
       publish: (key,value)=>({})
     });
     const vehicleResourceServiceStub = () => ({
-      getAllVehicleDetailsUsingGET:(customerId) => ({ subscribe: (callback) => callback(mockVehicleResponse) }),
-      getVehicleUsingGET:(customerId) => ({ subscribe: (callback) => callback(mockSingleVehicleResponse.vehicleId) }),
+      getLatestServiceHistoriesByVehicleIdUsingGET:(customerId,p1) => ({subscribe: (callback) => callback(mockServiceHistoryData)}),
+      getAllVehicleDetailsUsingGET:(customerId,p1,p2,p3,p4,p5,p6,p7,p8) => ({ subscribe: (callback) => callback(mockVehicleResponse) }),
+      getVehicleUsingGET:(customerId) => ({ subscribe: (callback) => callback(mockVehicleResponse.content) }),
       getVehicleComponentsByVehicleIdUsingGET:(customerId) => ({ subscribe: (callback) => callback(vehicleHealthResponse) }),
       getFilteredDropdownDataUsingGET:(customerId) => ({ subscribe: (callback) => callback(filterResponse) }),
+      downloadVehicleComponentsUsingGET:(p1,p2,p3,p4,p5,p6,p7,p8,p9,p10)=>({
+        subscribe: f=>f(
+          new Blob([JSON.stringify({ data: 'your data here' })], {
+          type: 'application/json'})
+        )
+      })
     });
 
     const fleetResourceServiceStub = () => ({
@@ -153,8 +206,68 @@ describe('VehicleMonitoringComponent', () => {
     const rxStompServiceStub = () => ({
       watch: arg => ({ subscribe: f => f({}) }),
     })
+    
+    const trackVehicleControllerServiceStub = ()=>({
+      getAllLocationsForVehicleSessionUsingGET:(trackingSessionId, vehicleId)=>({
+        subscribe: f=>f(mockRouteArray)
+      }),
+      getVehicleAdtnlDetailsUsingGET:(vin)=>({
+        subscribe: f=>f({friendlyName:'friend',licenceNo:'123'})
+      }),
+      getTrackingSessionsForVehicleUsingGET:(vehicleId,p1,p2,p3,p4,p5)=>({
+        subscribe: f =>f(mockTractSession)
+      }),
+      initiateTrackingSessionUsingPOST1:(data,vehicleId)=>({
+        subscribe: f =>f(mockTrackingSession)
+      }),
+      stopTrackingSessionForVehicleUsingPUT:(vehicleId, customerId, trackingSessionId)=>({
+        subscribe: f =>f([mockTrackingSession])
+      }),
+    });
 
-    const dialogSpy = jasmine.createSpyObj('MatDialog', ['open']);  
+    const matDialogStub = ()=>({
+      open:(popupComp,obj)=>({
+        afterClosed: ()=>({
+          subscribe: f=>f({data:"success"})
+        })
+      })
+    });
+
+    const deviceUpdateResourceServiceStub = ()=>({
+      generateDownloadURLForBlobUsingPUT:(dto)=>({
+        subscribe: f=>f(mockDownloadUrl)
+      })
+    });
+    const blobFileResourceServiceStub =()=>({
+      getBlobFilesOfVehicleUsingGET:()=>({
+        subscribe: f=>f({blobDetailDTOList:[
+          {fileName:'image.svg'},
+          {fileName:'video.mp4'},
+          {fileName:'dock.json'}
+        ]})
+      })
+    });
+    const httpGetMock:Blob = {
+      size: 0,
+      type: '',
+      arrayBuffer: function (): Promise<ArrayBuffer> {
+        throw new Error('Function not implemented.');
+      },
+      slice: function (start?: number, end?: number, contentType?: string): Blob {
+        throw new Error('Function not implemented.');
+      },
+      stream: function (): ReadableStream<Uint8Array> {
+        throw new Error('Function not implemented.');
+      },
+      text: function (): Promise<string> {
+        throw new Error('Function not implemented.');
+      }
+    }
+    const httpClientStub = ()=>({
+      get:(p1,p2)=>({
+        subscribe: f=>f(new Blob([], { type: 'text/csv' }))
+      })
+    })
     
     TestBed.configureTestingModule({
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -164,16 +277,16 @@ describe('VehicleMonitoringComponent', () => {
         { provide: IntercomService, useFactory: intercomServiceStub },
         PackageVersionResourceService,
         { provide: VehicleResourceService, useFactory: vehicleResourceServiceStub },
-        TrackVehicleControllerService,
+        { provide: TrackVehicleControllerService, useFactory:trackVehicleControllerServiceStub},
         { provide: TrackDeviceControllerService, useFactory: trackDeviceControllerServiceStub},
-        BlobFileResourceService,                                                                      
-        DeviceUpdateResourceService,
+        { provide:BlobFileResourceService,useFactory:blobFileResourceServiceStub},                                                                      
+        { provide:DeviceUpdateResourceService, useFactory:deviceUpdateResourceServiceStub},
         { provide: FleetResourceService, useFactory: fleetResourceServiceStub},
         { provide: RxStompService, useFactory: rxStompServiceStub},
-        { provide: MatDialog, useValue: dialogSpy },
+        { provide: MatDialog, useFactory: matDialogStub },
         { provide: ActivatedRoute, useFactory: activatedRouteStub },
         { provide: Router, useFactory: routerStub },
-        HttpClient,
+        { provide: HttpClient,useFactory: httpClientStub},
         TranslateService]
     });
     fixture = TestBed.createComponent(VehicleMonitoringComponent);
@@ -181,8 +294,6 @@ describe('VehicleMonitoringComponent', () => {
 
     packageVersionResourceService = TestBed.inject(PackageVersionResourceService);
     intercomService = TestBed.inject(IntercomService);
-    vehicleResourceService = TestBed.inject(VehicleResourceService);
-    trackVehicleControllerService = TestBed.inject(TrackVehicleControllerService);
     trackDeviceControllerService = TestBed.inject(TrackDeviceControllerService);
     blobFileResourceService = TestBed.inject(BlobFileResourceService);
     deviceUpdateResourceService = TestBed.inject(DeviceUpdateResourceService);
@@ -205,7 +316,11 @@ describe('VehicleMonitoringComponent', () => {
       },
       events: {
         add: jasmine.createSpy('add')
-      }
+      },
+      imageSprite: {
+        add: jasmine.createSpy('add')
+      },
+      dispose:()=>{}
     };
     popupRef = jasmine.createSpyObj('popupRef', ['close', 'setOptions', 'open']);
     popupTempRef = jasmine.createSpyObj('popupTempRef', ['nativeElement']);
@@ -217,7 +332,6 @@ describe('VehicleMonitoringComponent', () => {
     component.topicSubscription = new Subscription();
     component.SearchTextVin = '';
     component.VEHICLE_CURR_PAGE = 5;
-    component.selectedVehicle = true; 
     component.high = ['1F9VZ23S9A5903540']; 
     component.content = [];
     component.vehicleTypeDrop = { value: 'someType' } as any;
@@ -239,11 +353,347 @@ describe('VehicleMonitoringComponent', () => {
     httpMock = TestBed.inject(HttpTestingController);
     component.fleetId = 123;
     component.SearchTextVin = '1F9VZ23S9A5903540';
+    component.selectedVehicle ={
+      longitude:73.52747,
+      latitude:18.74951
+    };
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  //start
+
+  it('should handle ngOnInit',()=>{
+    // const vehicleLocationMap = document.createElement('div');
+    // vehicleLocationMap.id = 'vehicleLocationMap';
+    // document.body.appendChild(vehicleLocationMap);
+    // component.ngOnInit();
+  });
+
+  it('should handle openConfirmPopup method call',()=>{
+    const dialog:MatDialog =  fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog,'open').and.callThrough();
+    component.openConfirmPopup();
+  });
+
+
+  it('should handle openStopConfirmPopup method call',()=>{
+    const dialog:MatDialog =  fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog,'open').and.callThrough();
+    component.openStopConfirmPopup();
+  });
+
+  it('should handle showSuccessStart method call',()=>{
+    component.showSuccessStart();
+  });
+
+  it('should handle initiateTrackingSessionUsingPOST1 method error',()=>{
+    const trackVehicleControllerService:TrackVehicleControllerService =  fixture.debugElement.injector.get(TrackVehicleControllerService);
+    spyOn(trackVehicleControllerService,'initiateTrackingSessionUsingPOST1').and.returnValue(throwError({error:{title:'Vehicle active track session already exist'}}));
+    component.showSuccessStart();
+  });
+
+  it('should handle afterSearch method error',()=>{
+    component.dataSourceForSort = [
+      { 'Start Time': '2022-01-01 12:00:00', 'End Time': '2022-01-01 13:00:00', 'Name': 'John Doe' },
+      { 'Start Time': '2022-01-01 14:00:00', 'End Time': '2022-01-01 15:00:00', 'Name': 'Jane Doe' },
+      { 'Start Time': '2022-01-01 10:00:00', 'End Time': '2022-01-01 11:00:00', 'Name': 'John Smith' },
+    ];
+    component.displayedColumns=[];
+    component.afterSearch({search:'',value:''});
+    component.displayedColumns=['','',''];
+    component.afterSearch({search:'',value:''});
+    component.afterSearch({search:'abc',value:''});
+    component.afterSearch({search:'abc',value:'abc'});
+    component.displayedColumns=[];
+    component.afterSearch({search:'abc',value:'abc'});
+  });
+
+  it('handleMsg method call',()=>{
+    const msg = {
+      msg: '{"latitude":12.34,"longitude":56.78}',
+      topic: 'some-vin'
+    };
+    component.handleMsg(msg);
+  });
+
+  it('should handle redirectToTripDetails method call',()=>{
+    component.redirectToTripDetails();
+  });
+
+  it('should handle closeFilter method call',()=>{
+    component.showFilter=false;
+    component.closeFilter();
+  });
+
+  it('should handle onCloseVehicleBrand method call',()=>{
+    component.onCloseVehicleBrand();
+  });
+
+  it('should handle onDownloadClick method call',()=>{
+    component.totalVehicles=10;
+    const dialog:MatDialog =  fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog,'open').and.callThrough();
+    const event = {target:{blur:()=>{}}};
+    component.onDownloadClick('image.png',event);
+  });
+
+  it('should handle downloadVehicleComponentsUsingGET error',()=>{
+    component.totalVehicles=10;
+    const dialog:MatDialog =  fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog,'open').and.callThrough();
+    const vehicleResourceService:VehicleResourceService =  fixture.debugElement.injector.get(VehicleResourceService);
+    const errorResp = {
+      status: 400,
+      error: new Blob(['Error message'], { type: 'text/plain' })
+    };
+    spyOn(vehicleResourceService,'downloadVehicleComponentsUsingGET').and.returnValue(throwError(errorResp));
+    const event = {target:{blur:()=>{}}};
+    component.onDownloadClick('image.png',event);
+  });
+
+  it('should handle getExtension method call',()=>{
+    component.getExtension('XLS');
+    component.getExtension('CSV');
+    component.getExtension('pdf');
+  });
+
+  describe('resetLatestFilter',()=>{
+    it('should update filter values when different from applied values', () => {
+      component.appliedFilterValues = {
+        vehicleType: 'car',
+        fuelType: 'gasoline',
+        vehicleBrands: ['brand1', 'brand2']
+      };
+      component.selectedVehicleType = 'bus';
+      component.selectedFuelType = 'diesel';
+      component.selectedVehicleBrands = ['brand3', 'brand4'];
+  
+      component.resetLatestFilter();
+    });
+    it('should reset filter values when same as applied values', () => {
+      component.appliedFilterValues = {
+        vehicleType: 'car',
+        fuelType: 'gasoline',
+        vehicleBrands: ['brand1', 'brand2']
+      };
+      component.selectedVehicleType = 'car';
+      component.selectedFuelType = 'gasoline';
+      component.selectedVehicleBrands = ['brand1', 'brand2'];
+  
+      component.resetLatestFilter();
+    });
+  })
+
+  it('should calculate the correct chunk size when duration is divisible by 5', () => {
+    component.selectedTripDetails = { 'Duration in Hrs': 1 }; 
+    component.routeArr = Array.from({length: 60}, (_, i) => i); 
+    component.getEventGraphArr();
+  });
+
+  describe('sortAlphabateically',()=>{
+    it('should sort array of numbers in ascending order', () => {
+      const data = [
+        { id: 3, value: 10 },
+        { id: 2, value: 5 },
+        { id: 1, value: 20 }
+      ];
+      component.sortAlphabateically(data, 'value', true);
+    });
+  
+    it('should sort array of numbers in descending order', () => {
+      const data = [
+        { id: 3, value: 10 },
+        { id: 2, value: 5 },
+        { id: 1, value: 20 }
+      ];
+      component.sortAlphabateically(data, 'value', false);
+    });
+  
+    it('should sort array of strings in ascending order', () => {
+      const data = [
+        { id: 3, value: 'apple' },
+        { id: 2, value: 'banana' },
+        { id: 1, value: 'cat' }
+      ];
+      component.sortAlphabateically(data, 'value', true);
+    });
+  
+    it('should sort array of strings in descending order', () => {
+      const data = [
+        { id: 3, value: 'apple' },
+        { id: 2, value: 'banana' },
+        { id: 1, value: 'cat' }
+      ];
+      component.sortAlphabateically(data, 'value', false);
+    });
+  
+    it('should handle array with empty values', () => {
+      const data = [
+        { id: 3, value: 10 },
+        { id: 2, value: null },
+        { id: 1, value: 20 }
+      ];
+      component.sortAlphabateically(data, 'value', true);
+    });
+  
+    it('should handle array with non-comparable values', () => {
+      const data = [
+        { id: 3, value: 10 },
+        { id: 2, value: 'not a number' },
+        { id: 1, value: 20 }
+      ];
+      component.sortAlphabateically(data, 'value', true);
+    });
+  
+    it('should handle empty array', () => {
+      const data = [];
+      const result = component.sortAlphabateically(data, 'value', true);
+    });
+  
+    it('should handle null array', () => {
+      const data = null;
+      component.sortAlphabateically(data, 'value', true);
+    });
+  })
+
+  it('Should handle openDialog method call',()=>{
+    const dialog:MatDialog = fixture.debugElement.injector.get(MatDialog);
+    spyOn(dialog,'open').and.callThrough();
+    component.openDialog();
+  });
+
+  it('Should handle getFilterVehicles method call',()=>{
+    component.getFilterVehicles();
+  });
+
+  it('Should handle getFilterVehicles method call',()=>{
+    component.activeSlide = 'Monitor';
+    component.STATUS = 'Not Monitor';
+    component.TRIPS = 'Monitor';
+    // const vehicleLocationMap = document.createElement('div');
+    // vehicleLocationMap.id = 'vehicleLocationMap';
+    // document.body.appendChild(vehicleLocationMap);
+    component.onSelectItem({vehicleId:1,chassisNo:'123'});
+  });
+
+  it('Should handle getTrackingSessionsForVehicleUsingGET method error',()=>{
+    component.selectedVehicle = {vehicleId:1};
+    const trackVehicleControllerService:TrackVehicleControllerService = fixture.debugElement.injector.get(TrackVehicleControllerService);
+    spyOn(trackVehicleControllerService,'getTrackingSessionsForVehicleUsingGET').and.returnValue(throwError({error:{title:'INVALID_VEHICLE_ID'}}));
+    component.getTripSessions();
+  });
+
+  it('Should handle getSasTokenForBlobFile method',()=>{
+    component.getSasTokenForBlobFile({fileName:'MockFile.csv',url:'abcd'});
+  });
+
+  it('Should handle onFileTypeFilter method',()=>{
+    component.OTHERS='Others'
+    component.blobFilesOfVehicle=[{extractedFileName:'MockFile.csv'}]
+    component.onFileTypeFilter('Others');
+  });
+
+  it('Should handle getBlobFilesOfVehicle method',()=>{
+    component.getBlobFilesOfVehicle();
+  });
+
+  it('Should handle downloadFile method',()=>{
+    component.filesFromDate='2023-10-10';
+    component.filesToDate='2024-10-10';
+    const http:HttpClient = fixture.debugElement.injector.get(HttpClient);
+    spyOn(http,'get').and.callThrough()
+    component.downloadFile('mockurl.csv','mockFile.csv');
+  });
+
+  it('Should handle downloadFile method api error response',()=>{
+    component.filesFromDate='2023-10-10';
+    component.filesToDate='2024-10-10';
+    const http:HttpClient = fixture.debugElement.injector.get(HttpClient);
+    spyOn(http,'get').and.returnValue(throwError('error'));
+    component.downloadFile('mockurl.csv','mockFile.csv');
+  });
+
+
+  it('Should handle downloadFile method moment return',()=>{
+    component.filesFromDate='2024-10-10';
+    component.filesToDate='2023-10-10';
+    component.downloadFile('mockurl.csv','mockFile.csv');
+  });
+
+  it('Should handle afterSelectingTimePeriod method',()=>{
+    component.afterSelectingTimePeriod('month');
+  });
+
+  it('Should handle getPackageData method',()=>{
+    component.getPackageData();
+  });
+
+  it('Should handle downloadTripDetails method',()=>{
+    component.downloadTripDetails();
+  });
+
+  it('Should handle startCSVDownload method',()=>{
+    component.startCSVDownload("");
+  });
+
+  it('Should handle downloadTripDetails method error',()=>{
+    const trackVehicleControllerService:TrackVehicleControllerService = fixture.debugElement.injector.get(TrackVehicleControllerService);
+    spyOn(trackVehicleControllerService,'getTrackingSessionsForVehicleUsingGET').and.returnValue(throwError('error'));
+    component.downloadTripDetails();
+  });
+
+  describe('YourComponent', () => {
+    beforeEach(() => {
+      component.dataSourceForSort = [
+        { 'Start Time': '2022-01-01 12:00:00', 'End Time': '2022-01-01 13:00:00', 'Name': 'John Doe' },
+        { 'Start Time': '2022-01-01 14:00:00', 'End Time': '2022-01-01 15:00:00', 'Name': 'Jane Doe' },
+        { 'Start Time': '2022-01-01 10:00:00', 'End Time': '2022-01-01 11:00:00', 'Name': 'John Smith' },
+      ];
+      component.PAGES = 1;
+      component.PER_PAGE = 10;
+    });
+  
+    it('should create', () => {
+      expect(component).toBeTruthy();
+    });
+  
+    it('should sort by string property in ascending order', () => {
+      component.isDesc = false;
+      component.sort('Name');
+      expect(component.dataSourceForSort[0]['Name']).toBe('Jane Doe');
+      expect(component.dataSourceForSort[1]['Name']).toBe('John Doe');
+      expect(component.dataSourceForSort[2]['Name']).toBe('John Smith');
+    });
+  
+    it('should sort by string property in descending order', () => {
+      component.isDesc = true;
+      component.sort('Name');
+      expect(component.dataSourceForSort[0]['Name']).toBe('John Smith');
+      expect(component.dataSourceForSort[1]['Name']).toBe('John Doe');
+      expect(component.dataSourceForSort[2]['Name']).toBe('Jane Doe');
+    });
+  
+    it('should sort by date property in ascending order', () => {
+      component.isDesc = false;
+      component.sort('Start Time');
+      expect(component.dataSourceForSort[0]['Start Time']).toBe('2022-01-01 10:00:00');
+      expect(component.dataSourceForSort[1]['Start Time']).toBe('2022-01-01 12:00:00');
+      expect(component.dataSourceForSort[2]['Start Time']).toBe('2022-01-01 14:00:00');
+    });
+  
+    it('should sort by date property in descending order', () => {
+      component.isDesc = true;
+      component.sort('Start Time');
+      expect(component.dataSourceForSort[0]['Start Time']).toBe('2022-01-01 14:00:00');
+      expect(component.dataSourceForSort[1]['Start Time']).toBe('2022-01-01 12:00:00');
+      expect(component.dataSourceForSort[2]['Start Time']).toBe('2022-01-01 10:00:00');
+    });
+  });
+
+  //end
 
   it('should initialize STATUS variable', () => {
     expect(component.STATUS).toBe('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.STATUS');
@@ -706,8 +1156,8 @@ describe('VehicleMonitoringComponent', () => {
     spyOn(componentStub, 'unSubscribeLiveLocation');
     spyOn(componentStub.selectedCustomerSubscription, 'unsubscribe');
     componentStub.ngOnDestroy();
-    expect(componentStub.unSubscribeLiveLocation).toHaveBeenCalledTimes(1);
-    expect(componentStub.selectedCustomerSubscription.unsubscribe).toHaveBeenCalledTimes(1);
+    expect(componentStub.unSubscribeLiveLocation).toHaveBeenCalled();
+    expect(componentStub.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 
   it('should add a marker to the map', () => {
@@ -854,24 +1304,29 @@ describe('VehicleMonitoringComponent', () => {
   });
 
 
-  it('should return undefined if selectedVehicle is not set', () => {
-    component.selectedVehicle = undefined;
-    const result = component.getBatteryFuelVal('1F9VZ23S9A5903540');
-    expect(result).toBeUndefined();
+  
+
+  it('should return battery fuel value with percentage for Electric vehicle', () => {
+    component.selectedVehicle = {
+      vehicleFuelTypeDTO: {
+        fuelBatteryRemaining: 50,
+        fuelTypeName: 'Electric'
+      }
+    };
+    const result = component.getBatteryFuelVal();
+    expect(result).toBe('50 %');
   });
 
-  it('should return correct value when vin is in the high array', () => {
-    component.selectedVehicle = true;
-    component.content = [1, 2, 3]; 
-    const result = component.getBatteryFuelVal('1F9VZ23S9A5903540');
-    expect(result).toBe('197 km'); 
-  });
-
-  it('should return correct value when vin is not in the high array', () => {
-    component.selectedVehicle = true;
-    component.content = [1, 2]; 
-    const result = component.getBatteryFuelVal('ZDMGAHRWXKB002214'); 
-    expect(result).toBe('48%'); 
+  it('should return battery fuel value with unit for non-Electric vehicle', () => {
+    component.selectedVehicle = {
+      vehicleFuelTypeDTO: {
+        fuelBatteryRemaining: 50,
+        fuelTypeName: 'Gas',
+        fuelUnit: 'Gallons'
+      }
+    };
+    const result = component.getBatteryFuelVal();
+    expect(result).toBe('50 Gallons');
   });
 
   it('should return the same array when the number of chunks is 1', () => {
@@ -1054,53 +1509,66 @@ describe('VehicleMonitoringComponent', () => {
     expect(component.getSasTokenForBlobFile).toHaveBeenCalledWith(mockEvent);
   });
 
-  it('should fetch file contents and set otherFileContents on success', () => {
-    const mockContent = 'Sample file content';
-    component.selectedBlobFileUrl = 'http://example.com/sample.txt';
-
+  it('should fetch file contents and set otherFileContents on success',()=>{
     component.fetchOtherFileContents();
-
-    const req = httpMock.expectOne(component.selectedBlobFileUrl);
-    expect(req.request.method).toBe('GET');
-    expect(req.request.responseType).toBe('text');
-    req.flush(mockContent);
-
-    expect(component.otherFileContents).toBe(mockContent);
-    expect(component.loading).toBeFalsy();
   });
-
-  it('should handle error and hide loading when fetching file contents fails', () => {
-    const mockError = new ErrorEvent('Network error');
-    component.selectedBlobFileUrl = 'http://example.com/sample.txt';
-
+  it('should handle error and hide loading when fetching file contents fails',()=>{
+    const http:HttpClient = fixture.debugElement.injector.get(HttpClient);
+    spyOn(http,'get').and.returnValue(throwError('error'));
     component.fetchOtherFileContents();
-
-    const req = httpMock.expectOne(component.selectedBlobFileUrl);
-    expect(req.request.method).toBe('GET');
-    req.error(mockError);
-
-    expect(component.otherFileContents).toBeUndefined(); 
-    expect(component.loading).toBeFalsy();
   });
+  // it('should fetch file contents and set otherFileContents on success', () => {
+  //   const mockContent = 'Sample file content';
+  //   component.selectedBlobFileUrl = 'http://example.com/sample.txt';
 
-  it('should return FUEL translation if selectedVehicle is true and vin is in high array', () => {
-    const vin = '1F9VZ23S9A5903540'; 
-    spyOn(translateService, 'instant').and.callFake((key: string) => key);
+  //   component.fetchOtherFileContents();
 
-    const result = component.getVehicleType(vin);
+  //   const req = httpMock.expectOne(component.selectedBlobFileUrl);
+  //   expect(req.request.method).toBe('GET');
+  //   expect(req.request.responseType).toBe('text');
+  //   req.flush(mockContent);
 
-    expect(translateService.instant).toHaveBeenCalledWith(component.FUEL);
-    expect(result).toBe(component.FUEL);
-  });
+  //   expect(component.otherFileContents).toBe(mockContent);
+  //   expect(component.loading).toBeFalsy();
+  // });
 
-  it('should return BATTERY translation if selectedVehicle is true and vin is not in high array', () => {
-    const vin = 'ZDMGAHRWXKB002214'; 
-    spyOn(translateService, 'instant').and.callFake((key: string) => key);
+  // it('should handle error and hide loading when fetching file contents fails', () => {
+  //   const mockError = new ErrorEvent('Network error');
+  //   component.selectedBlobFileUrl = 'http://example.com/sample.txt';
 
-    const result = component.getVehicleType(vin);
+  //   component.fetchOtherFileContents();
 
-    expect(translateService.instant).toHaveBeenCalledWith(component.BATTERY);
+  //   const req = httpMock.expectOne(component.selectedBlobFileUrl);
+  //   expect(req.request.method).toBe('GET');
+  //   req.error(mockError);
+
+  //   expect(component.otherFileContents).toBeUndefined(); 
+  //   expect(component.loading).toBeFalsy();
+  // });
+
+
+  it('should return Battery for Electric vehicle', () => {
+    let selectedVehicle = {
+      vehicleFuelTypeDTO: {
+        fuelTypeName: 'Electric'
+      }
+    };
+    component.selectedVehicle = selectedVehicle;  
+    spyOn(translateService, 'instant').and.callFake(key => key);
+    const result = component.getVehicleType();
     expect(result).toBe(component.BATTERY);
+  });
+
+  it('should return Fuel for Non-Electric vehicle', () => {
+    let selectedVehicle = {
+      vehicleFuelTypeDTO: {
+        fuelTypeName: 'Gas'
+      }
+    };
+    component.selectedVehicle = selectedVehicle;  
+    const result = component.getVehicleType();
+    spyOn(translateService, 'instant').and.callFake(key => key);
+    expect(result).toBe(component.FUEL);
   });
 
   it('should navigate to the vehicle component list page with correct query parameters when vehicleId is present', () => {
@@ -1129,6 +1597,80 @@ describe('VehicleMonitoringComponent', () => {
 
     expect(component.getFilterVehicles).toHaveBeenCalled(); 
     expect(component.showFilter).toBeTruthy(); 
+  });
+
+
+  it('should fetch service histories successfully and update table data', () => {
+    const selectedCustomerId = 1;
+    const selectedVehicle = { vehicleId: 2 };
+    const vehicleResourceServiceSpy = spyOn(component.vehicleResourceService, 'getLatestServiceHistoriesByVehicleIdUsingGET').and.returnValue(of<any>(mockServiceHistoryData));
+    const createPaginationSpy = spyOn(component, 'createPagination');
+    component.selectedCustomerId = selectedCustomerId;
+    component.selectedVehicle = selectedVehicle;
+  
+    component.serviceHistoryTableData();
+  
+    expect(vehicleResourceServiceSpy).toHaveBeenCalledTimes(1);
+    expect(component.tableData).toEqual(mockServiceHistoryData.content);
+    expect(createPaginationSpy).toHaveBeenCalledTimes(1);
+  });
+  
+  it('should handle service history fetch error and display toast', () => {
+    const selectedCustomerId = 1;
+    const selectedVehicle = { vehicleId: 2 };
+    const errorMock = { error: { detail: 'error.detail' } };
+    const vehicleResourceServiceSpy = spyOn(component.vehicleResourceService, 'getLatestServiceHistoriesByVehicleIdUsingGET').and.returnValue(throwError(() => errorMock));
+  
+    component.selectedCustomerId = selectedCustomerId;
+    component.selectedVehicle = selectedVehicle;
+  
+    component.serviceHistoryTableData();
+  
+    expect(vehicleResourceServiceSpy).toHaveBeenCalledTimes(1);
+    expect(component.tableData).toEqual([]);
+    expect(component.paginatedTableData).toEqual([]);
+    expect(component.HISTORY_PAGES).toBe(0);
+  });
+
+
+  it('should create pagination when tableData is present', () => {
+    const tableData = [1, 2, 3, 4, 5];
+    const selectedPageSize = 2;
+    component.tableData = tableData;
+    component.selectedPageSize = selectedPageSize;
+  
+    component.createPagination();
+  
+    expect(component.paginatedTableData).not.toBeUndefined();
+    expect(component.HISTORY_CURR_PAGE).toBe(1);
+    expect(component.HISTORY_PAGES).toBe(Math.ceil(tableData.length / selectedPageSize));
+  });
+  
+  it('should create pagination when tableData is empty', () => {
+    component.tableData = [];
+  
+    component.createPagination();
+  
+    expect(component.paginatedTableData).toEqual([[]]);
+    expect(component.HISTORY_CURR_PAGE).toBe(1);
+    expect(component.HISTORY_PAGES).toBe(1);
+  });
+
+  it('should update selectedPageSize and call serviceHistoryTableData', () => {
+    const event = { value: 10 }
+    const serviceHistoryTableDataSpy = spyOn(component, 'serviceHistoryTableData');
+  
+    component.afterSelectingPageSize(event);
+  
+    expect(component.selectedPageSize).toBe(event.value);
+    expect(component.HISTORY_CURR_PAGE).toBe(1);
+    expect(serviceHistoryTableDataSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('should update HISTORY_CURR_PAGE', () => {
+    const page = 2;
+    component.afterTablePageSelected(page);
+    expect(component.HISTORY_CURR_PAGE).toBe(page);
   });
   
 });

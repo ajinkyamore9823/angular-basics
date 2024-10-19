@@ -1055,7 +1055,7 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
       autoResize: true,
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
       }
     });
 
@@ -1374,9 +1374,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   updateSelectedSearchModelForDevice(deviceName: any) {
     if (deviceName == "") {
       this.selectedDevicesView = [...this.devicesForfilter];
-    } else[
-      this.selectedDevicesView = this.devicesForfilter.filter(file => file["serialNo"].toLowerCase().indexOf(deviceName.toLowerCase()) >= 0)
-    ]
+      this.deviceCount = this.devicesForfilter.length;
+    } else {
+      this.selectedDevicesView = this.devicesForfilter.filter(file => file["serialNo"].toLowerCase().indexOf(deviceName.toLowerCase()) >= 0);
+      this.deviceCount = this.selectedDevicesView.length;
+    }
   }
   
   

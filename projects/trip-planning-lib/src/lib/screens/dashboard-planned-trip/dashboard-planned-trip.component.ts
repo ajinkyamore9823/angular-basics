@@ -72,6 +72,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   // sortFilterArray = ['Sort by vehicle type', 'Sort by Start Date', 'Sort by Start Location'];
   sortFilterArray = [this.SORT_BY_START_DATE, this.SORT_BY_START_LOCATION,this.NONE];
   activeSortBy = '';
+  totalTrips: number = 0;
   constructor(
     private planTripControllerService: PlanTripControllerService,
     private route: Router,
@@ -127,6 +128,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
       this.rows = res[0].tripDetails;
       this.createArrayForTable();
       this.createPagination();
+      this.updateTotalTripsCount();
     })
 
 
@@ -323,7 +325,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
       zoom: 5,
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
       }
     });
     this.allGeofenceMap.events.add('load', () => {
@@ -380,20 +382,28 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
 
 
   // when user search trip by trip name
+  updateTotalTripsCount() {
+    this.totalTrips = this.rows.length;
+  }
+
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
       this.rows1 = this.rows.filter((x: any) => x.tripName.toLowerCase().includes(text));
-      this.paginatedRows = PaginationComponent.processPages(this.rows1, 0, this.selectedPageSize)
+      this.paginatedRows = PaginationComponent.processPages(this.rows1, 0, this.selectedPageSize);
       this.PAGES = this.paginatedRows.length;
       this.CURR_PAGE = 1;
-      if(this.rows1.length === 0){
+      
+      this.totalTrips = this.rows1.length; // Update total trips based on filtered results
+
+      if (this.rows1.length === 0) {
         this.paginatedRows = [[]];
       }
-
     } else {
-      this.rows1 = this.rows
+      this.rows1 = this.rows;
       this.createPagination();
+      
+      this.totalTrips = this.rows.length; // Reset to total number of trips
     }
 
     this.activeSortBy = '';

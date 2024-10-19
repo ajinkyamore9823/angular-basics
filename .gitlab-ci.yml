@@ -1,8 +1,8 @@
 stages:
   - install
   - build-libs
-  - build-az-dev
-  - build-aws-dev
+  - build-az
+  - build-aws
   - test
   - deploy
   - TEST
@@ -20,6 +20,13 @@ cache: &global_npm_cache
     - node_modules/
   policy: pull
 
+.node_script:
+  &node_script
+  - date
+  - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
+  - nvm use 14.15.0
+  - export NODE_OPTIONS="--max-old-space-size=8192"
+
 
 NPM-INSTALL:
   stage: install
@@ -33,82 +40,76 @@ NPM-INSTALL:
     <<: *global_npm_cache
     when: on_success
     policy: pull-push
-  before_script:
-    # - wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.38.0/install.sh | bash
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-    - nvm use 14.15.0
   script:
+    - *node_script
     - npm ci --cache .npm --prefer-offline
   only:
     changes:
       - package-lock.json
-    refs:
-      - feat/pipeline-optimization
-      - development
   tags:
-    - shell_fmp_04
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 BUILD-LIBS:
   stage: build-libs
-  before_script:
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-    - nvm use 14.15.0
+  cache:
+    <<: *global_npm_cache
+    when: on_success
+    policy: pull-push
   script:
-    - export NODE_OPTIONS="--max-old-space-size=8192"
+    - *node_script
     - rm -rf ./dist/*
-    - npm run build-libs
+    - node_modules/.bin/ngcc
+    - npm run build-libs-all
   artifacts:
     paths:
       - dist/
     expire_in: 1 day
   tags:
-    - shell_fmp_04
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 BUILD-AZ-DEV:
-  stage: build-az-dev
+  stage: build-az
   dependencies:
     - BUILD-LIBS
-  before_script:
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-    - nvm use 14.15.0
   script:
-    - export NODE_OPTIONS="--max-old-space-size=8192"
+    - *node_script
     - npm run build:az-dev
   artifacts:
     paths:
       - dist/CubicDMSPortal/azure-dev
     expire_in: 1 day
   tags:
-    - shell_fmp_04
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 BUILD-AWS-DEV:
-  stage: build-aws-dev
+  stage: build-aws
   dependencies:
     - BUILD-LIBS
-  before_script:
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-    - nvm use 14.15.0
   script:
-    - export NODE_OPTIONS="--max-old-space-size=8192"
+    - *node_script
     - npm run build:aws-dev
   artifacts:
     paths:
       - dist/CubicDMSPortal/aws-dev
     expire_in: 1 day
   tags:
-    - shell_fmp_04
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 # Test job using karma framework
 test:karma:
   stage: test
-  before_script:
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-    - nvm use 14.15.0
+  dependencies:
+    - BUILD-LIBS
   script:
+    - *node_script
     - npm run tests-libs > tests-libs.log
   coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   artifacts:
@@ -119,48 +120,40 @@ test:karma:
     expire_in: 5 days
   when: manual
   tags:
-    - shell_fmp_04
-
-
-UT & COVERAGE INIT:
-  stage: TEST
-  cache: []
-
-JSCPD:
-  stage: KATAPULT
-  dependencies: []
-  cache: []
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 DEPLOY-AZ-DEV:
   stage: deploy
+  environment:
+    name: $CI_COMMIT_REF_SLUG-az
+    url: https://kamp-ui-demo.azurefd.net
   cache: []
-  before_script:
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-    - nvm use 14.15.0
   dependencies:
     - BUILD-AZ-DEV
   script:
-    - export NODE_OPTIONS="--max-old-space-size=8192"
+    - date
     - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
     - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/azure-dev/ --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
   when: manual
   only:
     - development
   tags:
-    - shell_fmp_04
+    # - dp_shell_01
+    - shell_fmp_01
 
 
 DEPLOY-AWS-DEV:
   stage: deploy
+  environment:
+    name: $CI_COMMIT_REF_SLUG-aws
+    url: https://d25yncogb7s0sn.cloudfront.net
   cache: []
-  before_script:
-    - export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh" --no-use
-    - nvm use 14.15.0
   dependencies:
     - BUILD-AWS-DEV
   script:
-    - export NODE_OPTIONS="--max-old-space-size=8192"
+    - date
     - set -o allexport
     - echo ${DP_AWS_DEV_AS1_INFRA_ENV} > ${CI_PROJECT_DIR}/.dev-aws-infra.env ; source ${CI_PROJECT_DIR}/.dev-aws-infra.env ; rm ${CI_PROJECT_DIR}/.dev-aws-infra.env
     - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
@@ -173,5 +166,15 @@ DEPLOY-AWS-DEV:
   only:
     - development
   tags:
-    - shell_fmp_04
+    # - dp_shell_01
+    - shell_fmp_01
 
+
+UT & COVERAGE INIT:
+  stage: TEST
+  cache: []
+
+JSCPD:
+  stage: KATAPULT
+  dependencies: []
+  cache: []

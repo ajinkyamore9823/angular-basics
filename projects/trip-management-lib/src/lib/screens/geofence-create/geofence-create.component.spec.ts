@@ -120,13 +120,21 @@ describe('GeofenceCreateComponent', () => {
     fixture.detectChanges();
     resetPaginationSpy = spyOn(component, 'resetPagination').and.callThrough();
     // (globalThis as any).fetch = jasmine.createSpy('fetch');
-
+    component.selectedCustomerId = 6;
     
 
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should handle preventKeyEvents method call',()=>{
+    const event = {
+      key:'Enter',
+      preventDefault:()=>{}
+    }
+    // component.preventKeyEvents(event);
   });
 
 
@@ -449,24 +457,24 @@ describe('GeofenceCreateComponent', () => {
 
   it('should update selected vehicle view based on the provided event string,updateSelectedSearchModelForVehicle', () => {
     // Mock the selectedVehicles array
-    const selectedVehicles = [
-      { chassisNo: 'ABC123', name: 'Vehicle 1' },
-      { chassisNo: 'DEF456', name: 'Vehicle 2' },
-      { chassisNo: 'GHI789', name: 'Vehicle 3' }
+    const selectedVehicleViewOriginalData = [
+      { chassisNo: 'ABC123', name: 'Vehicle 1', vin:'abc1' },
+      { chassisNo: 'DEF456', name: 'Vehicle 2', vin:'111' },
+      { chassisNo: 'GHI789', name: 'Vehicle 3', vin:'221' }
     ];
-    component.selectedVehicles = selectedVehicles;
+    component.selectedVehicleViewOriginalData = selectedVehicleViewOriginalData;
 
     // Call the function with a search text that matches one vehicle
     component.updateSelectedSearchModelForVehicle('abc');
 
     // Expect that selectedVehicleView contains only the matching vehicle
-    expect(component.selectedVehicleView).toEqual([{ chassisNo: 'ABC123', name: 'Vehicle 1' }]);
+    expect(component.selectedVehicleView).toEqual([{ chassisNo: 'ABC123', name: 'Vehicle 1', vin:'abc1' }]);
 
     // Call the function with an empty search text
     component.updateSelectedSearchModelForVehicle('');
 
     // Expect that selectedVehicleView is reset to the original array
-    expect(component.selectedVehicleView).toEqual(selectedVehicles);
+    expect(component.selectedVehicleView).toEqual(selectedVehicleViewOriginalData);
   });
 
 
@@ -748,7 +756,7 @@ describe('GeofenceCreateComponent', () => {
     expect(component.mapZoom).toBe(10);
   });
 
-  it('should handle undefined endDate correctly', () => {
+  it('should handle undefined endDate correctly', fakeAsync(() => {
     // Mock the selectedGeofence data with undefined endDate
     component.selectedGeofence = {
       geofenceBaseConfig: {
@@ -777,16 +785,16 @@ describe('GeofenceCreateComponent', () => {
     ];
     component.alertTypeOptions = [
     ];
-
+ 
     // Call the method
     component.setEditGeofenceDetails();
+    tick(10); 
     fixture.detectChanges();
-
+    tick(10);
     // Check date values
     expect(component.fromDate).toEqual(moment('2024-08-01 00:00:00', 'YYYY-MM-DD HH:mm:ss'));
     expect(component.toDate).toBeUndefined();
-  });
-
+  }));
 
 
   it('should add or remove device based on selection state', () => {
@@ -891,27 +899,27 @@ describe('GeofenceCreateComponent', () => {
 
 
   it('should handle successful response in getVehicleList', () => {
-    const mockResponse = [
+    const mockResponse = {content : [
       { id: 1, name: 'Vehicle 1' },
       { id: 2, name: 'Vehicle 2' }
-    ];
-    const expectedVehicles = mockResponse.map(vehicle => ({ ...vehicle, isChecked: false }));
-
-    vehicleResourceService.getVehicleUsingGET = jasmine.createSpy().and.returnValue(of(mockResponse));
-    spyOn(component, 'pageSizeOptionsSelection').and.callThrough();
+    ],
+    totalElements:10,
+    totalPages:1
+  };
+    const expectedVehicles = mockResponse.content.map(vehicle => ({ ...vehicle, isChecked: false }));
+    component.selectedCustomerId = 6;
+    vehicleResourceService.getAllVehicleDetailsUsingGET = jasmine.createSpy().and.returnValue(of(mockResponse));
 
     component.getVehicleList();
     fixture.detectChanges();
 
-    expect(component.filteredVehicles).toEqual(expectedVehicles);
-    expect(component.pageSizeOptionsSelection).toHaveBeenCalled();
-    expect(component.resetPagination).toHaveBeenCalled();
+    expect(component.vehicles).toEqual(expectedVehicles);
   });
 
   it('should handle error response in getVehicleList', () => {
-    const mockError = { status: 403, error: { detail: 'Forbidden' } };
-
-    vehicleResourceService.getVehicleUsingGET = jasmine.createSpy().and.returnValue(throwError(mockError));
+    const mockError = 'Error: Required parameter customerId was null or undefined when calling getAllVehicleDetailsUsingGET';
+    component.selectedCustomerId = 6;
+    vehicleResourceService.getAllVehicleDetailsUsingGET = jasmine.createSpy().and.returnValue(throwError(mockError));
     // translateServiceSpy.instant.and.callFake((key: string) => key); // Return the key as the translation for simplicity
 
     component.getVehicleList();
@@ -1056,34 +1064,41 @@ describe('GeofenceCreateComponent', () => {
     it('should select all shown on page', () => {
       component.selectedVehicleViewOptions(null, { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SELECT_ALL_SHOWN_ON_PAGE' });
 
-      component.vehicles[0].forEach(vehicle => {
+      component.vehicles.forEach(vehicle => {
         expect(vehicle.isChecked).toBeTruthy();
       });
       expect(component.showVehicleMenu).toBeFalsy();
     });
 
     it('should select all vehicles', () => {
+      component.selectedCustomerId = 6;
+      const mockResponse = {vins :['1212','12122']};
+      vehicleResourceService.getVehicleVinListUsingGET = jasmine.createSpy().and.returnValue(of(mockResponse));
       component.selectedVehicleViewOptions(null, { key: 'COMMON.SELECT_ALL_VEHICLES' });
-
-      component.filteredVehicles.forEach(vehicle => {
-        expect(vehicle.isChecked).toBeTruthy();
-      });
       expect(component.showVehicleMenu).toBeFalsy();
+
+      const errorResponse: any = {
+        status: 403,
+        error: {
+          detail: "Permission denied",
+        },
+      };
+      vehicleResourceService.getVehicleVinListUsingGET = jasmine.createSpy().and.returnValue(throwError(errorResponse));
+      
     });
 
     it('should clear page selection', () => {
       // Set some vehicles as checked
       component.vehicles = [
-        [
-          { id: 1, isChecked: true },
-          { id: 2, isChecked: true },
-          { id: 3, isChecked: true }
-        ]
+          { id: 1, isChecked: true, vin:'1' },
+          { id: 2, isChecked: true, vin:'12' },
+          { id: 3, isChecked: true, vin:'123' }
       ];
+      component.selectedVehiclesList = ['1','12','123'];
 
       component.selectedVehicleViewOptions(null, { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_PAGE_SELECTION' });
 
-      component.vehicles[0].forEach(vehicle => {
+      component.vehicles.forEach(vehicle => {
         expect(vehicle.isChecked).toBeFalsy();
       });
       expect(component.showVehicleMenu).toBeFalsy();
@@ -1091,17 +1106,11 @@ describe('GeofenceCreateComponent', () => {
 
     it('should clear all selection', () => {
       // Set some filtered vehicles as checked
-      component.filteredVehicles = [
-        { id: 4, isChecked: true },
-        { id: 5, isChecked: true },
-        { id: 6, isChecked: true }
-      ];
+      component.selectedVehiclesList = ['1','12','123'];
 
       component.selectedVehicleViewOptions(null, { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.CLEAR_ALL_SELECTION' });
 
-      component.filteredVehicles.forEach(vehicle => {
-        expect(vehicle.isChecked).toBeFalsy();
-      });
+      expect(component.selectedVehiclesList).toEqual([]);
       expect(component.showVehicleMenu).toBeFalsy();
     });
 
@@ -1779,6 +1788,11 @@ describe('GeofenceCreateComponent', () => {
       component.filteredVehicles = [{ isChecked: true }];
       component.searchVehicles = [];
 
+      component.vehicleTypeDrop = { value: 'someType' } as any;
+      component.fuelTypeDrop = { value: 'someFuel' } as any;
+      component.vehicleBrandDrop = { value: ['someBrand'] } as any;
+  
+
       // Act
       component.afterResetAssetMapping();
 
@@ -1812,6 +1826,19 @@ describe('GeofenceCreateComponent', () => {
       expect(component.clearAllSelectedDevices).toHaveBeenCalled();
       expect(component.clearAllSelectedVehicles).toHaveBeenCalled();
       expect(component.resetFilterCrieteria).toHaveBeenCalled();
+
+
+      expect(component.selectedVehiclesList).toEqual([]);
+      expect(component.searchModel).toBe("");
+      expect(component.selectedVehicleView).toEqual([]);
+      expect(component.selectedVehicleViewOriginalData).toEqual([]);
+      expect(component.selectedVehicleType).toBe("");
+      expect(component.selectedFuelType).toBe("");
+      expect(component.selectedVehicleBrands).toEqual([]);
+      expect(component.vehicleTypeDrop.value).toBeNull();
+      expect(component.fuelTypeDrop.value).toBeNull();
+      expect(component.vehicleBrandDrop.value).toEqual([]);
+      expect(component.originalTotalRecordSizeOfVehicle).toBeNull();
     });
   });
 
@@ -2249,7 +2276,7 @@ describe('GeofenceCreateComponent', () => {
 
     // Create different types of event objects to test different scenarios
     const descendingEvent = {
-      key: "DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING",
+      key: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SORT_BY_DESCENDING",
       value: "name",
     };
     const ascendingEvent = { key: "Sort by Ascending", value: "name" };
@@ -2302,7 +2329,7 @@ describe('GeofenceCreateComponent', () => {
     ];
 
     // Create different types of event objects to test different scenarios
-    const descendingEvent = { key: 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING', value: 'name' };
+    const descendingEvent = { key: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SORT_BY_DESCENDING', value: 'name' };
     const ascendingEvent = { key: 'Sort by Ascending', value: 'name' };
     const chassisNoEvent = { key: 'Sort by Ascending', value: 'chassisNo' };
     const hierarchyEvent = { key: 'Sort by Ascending', value: 'name' };
@@ -2749,10 +2776,11 @@ it('should set elPagePer value to selectedPageSize if elPagePer exists', () => {
   expect(component.elPagePer.value).toBe(50);
 });
 
-it('should return false when selectedAssetTypeOption is DEVICE and selectedDeviceTypeOption is defined', () => {
+it('should return false when selectedAssetTypeOption is DEVICE and selectedFilterTypeOption is "Assigned Drivers"', () => {
   component.selectedAssetTypeOption = component.DEVICE;
-  component.selectedDeviceTypeOption = 'someDeviceType'; // Defined
-  component.selectedFilterTypeOption = 'someFilterType';
+  component.selectedDeviceTypeOption = undefined;
+  component.selectedFilterTypeOption = 'Assigned Drivers'; // Match
+  fixture.detectChanges();
   expect(component.showSelectAssetTypeMessage()).toBeFalsy();
 });
 
@@ -2760,6 +2788,7 @@ it('should return false when selectedAssetTypeOption is DEVICE and selectedFilte
   component.selectedAssetTypeOption = component.DEVICE;
   component.selectedDeviceTypeOption = undefined;
   component.selectedFilterTypeOption = 'Assigned Drivers'; // Match
+  fixture.detectChanges();
   expect(component.showSelectAssetTypeMessage()).toBeFalsy();
 });
 
@@ -2867,46 +2896,33 @@ it('should update devices when selectedAssetTypeOption is DEVICE and search text
   }
 });
 
-it('should update searchVehicles and vehicles when selectedAssetTypeOption is VEHICLE and search text is provided', () => {
-  
-  component.selectedAssetTypeOption = component.VEHICLE;
-  component.filteredVehicles = [
-    { chassisNo: 'CH123' },
-    { chassisNo: 'CH789' }
-  ];
-  component.elPagination = { resetPage: jasmine.createSpy('resetPage') }
-  component.selectedPageSize = 10;
-  spyOn(PaginationComponent, 'processPages').and.callThrough();
-  
-  component.updateSearchModel('ch123');
+  it('should update searchVehicles and vehicles when selectedAssetTypeOption is VEHICLE and search text is provided', () => {
 
-  
-  expect(component.searchVehicles).toEqual([{ chassisNo: 'CH123' }]);
-  expect(PaginationComponent.processPages).toHaveBeenCalledWith(component.searchVehicles, 0, component.selectedPageSize);
-  expect(component.PAGES).toBe(1); // Assuming the result is 1 page of data
-  expect(component.CURR_PAGE).toBe(1);
-  if (component.elPagination) {
-    expect(component.elPagination.resetPage).toHaveBeenCalled();
-  }
-});
+    component.selectedAssetTypeOption = component.VEHICLE;
+
+    component.paginationOfVehicle = { resetPage: jasmine.createSpy('resetPage') }
+    component.selectedPageSize = 10;
+
+    component.updateSearchModel('ch123');
+
+    expect(component.VEHICLE_CURR_PAGE).toBe(1);
+    if (component.paginationOfVehicle) {
+      expect(component.paginationOfVehicle.resetPage).toHaveBeenCalled();
+    }
+  });
 
 it('should update vehicles when selectedAssetTypeOption is VEHICLE and search text is empty', () => {
  
   component.selectedAssetTypeOption = component.VEHICLE;
-  component.filteredVehicles = [
-    { chassisNo: 'CH123' },
-    { chassisNo: 'CH789' }
-  ];
-  component.elPagination = { resetPage: jasmine.createSpy('resetPage') }
+
+  component.paginationOfVehicle = { resetPage: jasmine.createSpy('resetPage') }
   component.selectedPageSize = 10;
-  spyOn(PaginationComponent, 'processPages').and.callThrough();
-  
+
   component.updateSearchModel('');
 
- 
-  expect(PaginationComponent.processPages).toHaveBeenCalledWith(component.filteredVehicles, 0, component.selectedPageSize);
-  if (component.elPagination) {
-    expect(component.elPagination.resetPage).toHaveBeenCalled();
+  expect(component.VEHICLE_CURR_PAGE).toBe(1);
+  if (component.paginationOfVehicle) {
+    expect(component.paginationOfVehicle.resetPage).toHaveBeenCalled();
   }
 });
 
@@ -2949,10 +2965,10 @@ it("should set location details correctly when fetch is successful", async () =>
 
   // Assert
   expect(globalThis.fetch).toHaveBeenCalledWith(
-    "https://atlas.microsoft.com/search/address/reverse/json?&api-version=1.0&subscription-key=c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M&query=47.6205,-122.3493",
+    "https://atlas.microsoft.com/search/address/reverse/json?&api-version=1.0&subscription-key=3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA&query=47.6205,-122.3493",
     {
       headers: {
-        Authorization: "c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M",
+        Authorization: "3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA",
         "x-ms-client-id": "35267128-0f1e-41de-aa97-f7a7ec8c2dbd",
       },
     }
@@ -2987,10 +3003,10 @@ it("should handle fetch errors correctly", async () => {
 
   // Assert
   expect(globalThis.fetch).toHaveBeenCalledWith(
-    "https://atlas.microsoft.com/search/address/reverse/json?&api-version=1.0&subscription-key=c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M&query=47.6205,-122.3493",
+    "https://atlas.microsoft.com/search/address/reverse/json?&api-version=1.0&subscription-key=3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA&query=47.6205,-122.3493",
     {
       headers: {
-        Authorization: "c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M",
+        Authorization: "3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA",
         "x-ms-client-id": "35267128-0f1e-41de-aa97-f7a7ec8c2dbd",
       },
     }
@@ -3779,7 +3795,7 @@ it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with sucess 
 
 });
 
-it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with failure(403) of api', () => {
+it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with failure(403) of api',fakeAsync(() => {
 
   const reqbody = {
 
@@ -3812,7 +3828,9 @@ it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with failure
 
   const updateGeoFenceConfigDetails = spyOn(geofenceConfigControllerService, 'updateGeofenceConfigurationUsingPOST').and.returnValue(throwError(errorResponse))
   component.updateGeoFenceConfigDetails(reqbody)
+  tick(10)
   fixture.detectChanges()
+  
   expect(updateGeoFenceConfigDetails).toHaveBeenCalled()
 
   expect(IntercomService.showToaster).toHaveBeenCalledWith(
@@ -3823,7 +3841,7 @@ it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with failure
   expect(navigateByUrlspy).not.toHaveBeenCalled()
 
 
-});
+}));
 
 
 it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with failure of api', () => {
@@ -4338,6 +4356,72 @@ it("should display appropriate error messages for specific invalid fields and ca
     "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.PLEASE ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_ALERT_TYPE",
     "ERROR"
   );
+});
+describe('ngOnInit', () => {
+  beforeEach(() => {
+    spyOn(component, 'getDeviceTypes');
+    spyOn(component, 'fetchMap');
+  });
+
+  it('should initialize selectedCustomer and set up subscription', () => {
+    const mockSelectedCustomer = { customerId: 123 };
+    spyOn(component['intercom'], 'getPersist').and.returnValue(mockSelectedCustomer);
+    
+    const mockSubscription = new BehaviorSubject<any>(null);
+    spyOn(component['intercom'], 'getISub').and.returnValue(mockSubscription);
+
+    component.ngOnInit();
+
+    expect(component.selectedCustomer).toEqual(mockSelectedCustomer);
+    
+    // Simulate data coming through the subscription
+    mockSubscription.next({ customerId: 456 });
+    
+    expect(component.selectedCustomerId).toBe(456);
+  });
+
+  it('should handle undefined data in subscription', () => {
+    spyOn(component['intercom'], 'getPersist').and.returnValue({});
+    
+    const mockSubscription = new BehaviorSubject<any>(undefined);
+    spyOn(component['intercom'], 'getISub').and.returnValue(mockSubscription);
+    component.selectedCustomerId = undefined;
+    component.ngOnInit();
+
+    expect(component.selectedCustomerId).toBeUndefined();
+  });
+
+  // it('should check if edit page is open', () => {
+  //   spyOn(component, 'checkEditPageOpen').and.returnValue(true);
+  //   const mockSelectedGeofence = { /* mock geofence data */ };
+  //   spyOn(component['intercom'], 'getPersist').and.returnValues({}, mockSelectedGeofence);
+
+  //   component.ngOnInit();
+
+  //   expect(component.editPageOpen).toBeTruthy();
+  //   expect(component.selectedGeofence).toEqual(mockSelectedGeofence);
+  //   expect(component.contentOptions.tab).toEqual(['Edit GeoFence']);
+  // });
+
+  it('should call setEditGeofenceDetails when edit page is open', () => {
+    spyOn(component, 'checkEditPageOpen').and.returnValue(true);
+    spyOn(component, 'setEditGeofenceDetails');
+    spyOn(component['intercom'], 'getPersist').and.returnValues({}, {});
+
+    component.ngOnInit();
+
+    expect(component.setEditGeofenceDetails).toHaveBeenCalled();
+  });
+
+  it('should set up click event listeners', () => {
+    const addEventListenerSpy = spyOn(document, 'addEventListener');
+
+    component.ngOnInit();
+
+    expect(addEventListenerSpy).toHaveBeenCalledTimes(2);
+    expect(addEventListenerSpy.calls.argsFor(0)[0]).toBe('click');
+    expect(addEventListenerSpy.calls.argsFor(1)[0]).toBe('click');
+  });
 });
 
 

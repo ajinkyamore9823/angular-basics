@@ -54,7 +54,8 @@ class MockTranslateService {
 class MockMatDialog {
   open() {
     return {
-      afterClosed: () => of({ data: "success" }) // Default mock for confirmation
+      afterClosed: () => of({ data: "success" }),
+      close: jasmine.createSpy('close')
     };
   }
 }
@@ -101,6 +102,17 @@ describe('DataTableComponent', () => {
     mockSetSelected = new Subject<any>();
     mockTblScheduleControllerService = new MockTblScheduleControllerService();  
     mockIntercom = new MockIntercomService();
+    const TblScheduleControllerServiceStub = ()=>({
+      deleteScheduleUsingDELETE:(scheduleId)=>({
+        subscribe:f=>f({ message: 'Deletion successful' })
+      }),
+      deactivateScheduleUsingPUT:(scheduleId)=>({
+        subscribe:f=>f({ message: 'Deactivation successful' })
+      }),
+      activateScheduleUsingPUT:(scheduleId)=>({
+        subscribe:f=>f({ message: 'Activation successful' })
+      })
+    });
 
     await TestBed.configureTestingModule({
       declarations: [DataTableComponent],
@@ -127,10 +139,9 @@ describe('DataTableComponent', () => {
         TranslateService,
         { provide: GeofenceUserMappingControllerService, useValue: mockGeofenceUserMappingController },
       //  { provide: TranslateService, useValue: mockTranslateService },
-         { provide: MatDialog, useValue: mockMatDialog },
-         { provide: 'setSelected', useValue: mockSetSelected }
-        // { provide: IntercomService, useValue: mockIntercomService },
-       // { provide: GeofenceUserMappingController, useValue: mockGeofenceUserMappingController }
+      { provide: MatDialog, useClass: MockMatDialog },
+         { provide: 'setSelected', useValue: mockSetSelected },
+         { provide:TblScheduleControllerService, useFactory:TblScheduleControllerServiceStub}
     
       ]
     })
@@ -152,6 +163,30 @@ describe('DataTableComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('onDelete method call',()=>{
+    const tblScheduleControllerService:TblScheduleControllerService= fixture.debugElement.injector.get(TblScheduleControllerService);;
+    spyOn(tblScheduleControllerService, 'deleteScheduleUsingDELETE').and.callThrough();
+    component.onDelete({scheduleId:1});
+  });
+
+  it('deleteScheduleUsingDELETE error handle',()=>{
+    const errorResponse ={
+      error:{
+        detail:'Uncaught Error'
+      },
+      status:403
+    }
+    const tblScheduleControllerService:TblScheduleControllerService= fixture.debugElement.injector.get(TblScheduleControllerService);;
+    spyOn(tblScheduleControllerService, 'deleteScheduleUsingDELETE').and.returnValue(throwError(errorResponse));
+    component.onDelete({scheduleId:1});
+  });
+
+  it('getRowClass should return an empty object', () => {
+    const row = {};
+    const result = component.getRowClass(row);
+    expect(result).toEqual({});
   });
 
   it('should navigate to the correct route when onEditSchedule is clicked', () => {
@@ -245,19 +280,21 @@ describe('DataTableComponent', () => {
     const event = { geofenceId: '123', userId: '456', username: 'John Doe' };
     spyOn(mockIntercomService, 'showToaster');
     spyOn(mockGeofenceUserMappingController, 'deleteGeofenceUserMappingByUserIdUsingDELETE').and.returnValue(of({ msg: 'User successfully unmapped' }));
-
+  
+    const dialogRefSpyObj = jasmine.createSpyObj({ afterClosed: of({ data: 'success' }), close: null });
+    dialogRefSpyObj.componentInstance = { body: '' };
+    spyOn(component['dialog'], 'open').and.returnValue(dialogRefSpyObj);
+  
     component.deleteUser(event);
-
-    //expect(mockMatDialog.open).toHaveBeenCalled();
-   // expect(mockIntercomService.showToaster).toHaveBeenCalledWith('PLEASE_WAIT', 'UNMAPPING_USER_GEO', 'loading', 20);
+  
+    expect(component['dialog'].open).toHaveBeenCalled();
     expect(mockGeofenceUserMappingController.deleteGeofenceUserMappingByUserIdUsingDELETE).toHaveBeenCalledWith('123', '456');
-   // expect(mockIntercomService.showToaster).toHaveBeenCalledWith('SUCCESS', 'User successfully unmapped', 'success');
   });
 
   it('should handle failed user deletion', () => {
     const event = { geofenceId: '123', userId: '456', username: 'John Doe' };
     spyOn(mockIntercomService, 'showToaster');
-    spyOn(mockGeofenceUserMappingController, 'deleteGeofenceUserMappingByUserIdUsingDELETE').and.returnValue(throwError({ status: 500, error: { detail: 'error detail' } }));
+    spyOn(mockGeofenceUserMappingController, 'deleteGeofenceUserMappingByUserIdUsingDELETE').and.returnValue(throwError({ status: 403, error: { detail: 'error detail' } }));
 
     component.deleteUser(event);
 
@@ -269,7 +306,10 @@ describe('DataTableComponent', () => {
 
   xit('should handle dialog cancellation', () => {
     const event = { geofenceId: '123', userId: '456', username: 'John Doe' };
-    spyOn(mockMatDialog, 'open').and.returnValue({ afterClosed: () => of({ data: 'cancel' }) });
+    spyOn(mockMatDialog, 'open').and.returnValue({
+      afterClosed: () => of({ data: 'cancel' }),
+      close: undefined
+    });
 
     component.deleteUser(event);
 

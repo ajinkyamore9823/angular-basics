@@ -559,7 +559,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
     this.getDeviceTypes();
     this.getActiveFaults();
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId;
+      this.selectedCustomerId = data?.customerId;
       if (this.selectedCustomerId) {
         this.deviceTypeController.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((resp: any) => {
           this.deviceTypeOptions = resp.content;
@@ -771,6 +771,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   //   }
   // }
   filteredDevices: any;
+
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
@@ -782,14 +783,18 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
       this.devices = PaginationComponent.processPages(filterData, 0, this.PER_PAGE)
       this.PAGES = this.devices.length;
       this.CURR_PAGE = 1;
-      this.elPagination.resetPage();
+      if (this.elPagination) {
+        this.elPagination.resetPage();
+      }
       console.log('filtered devices on search text', this.devices, this.filteredDevices);
       this.devicesFound = filterData.length;
     } else {
       this.devices = PaginationComponent.processPages(this.devicesForFilter, 0, this.PER_PAGE)
       this.PAGES = this.devices.length;
       this.CURR_PAGE = 1;
-      this.elPagination.resetPage();
+      if (this.elPagination) {
+        this.elPagination.resetPage();
+      }
       this.devicesFound = this.devicesForFilter.length;
       //this.filteredDevices = this.devicesForFilter;
     }
@@ -980,7 +985,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
       // style: 'grayscale_light',
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
       }
     });
 
@@ -1306,7 +1311,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
 
   getDeviceTypes() {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId;
+      this.selectedCustomerId = data?.customerId;
       if (this.selectedCustomerId) {
         this.deviceTypeControllerService.getDeviceTypesUsingGET(this.selectedCustomerId, 1, 100).subscribe((x: any) => {
           this.deviceTypes = x.content;

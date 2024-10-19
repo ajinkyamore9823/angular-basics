@@ -20,7 +20,7 @@ export class ContactNumberDirective {
   @HostListener('keypress', ['$event']) onInput(event) {
 
     const charCode = (event.which) ? event.which : event.keyCode;
-    if (charCode > 31 && (charCode < 48 || charCode > 57) && charCode !== 43 && charCode !== 32) {
+    if (charCode > 31 && (charCode < 48 || charCode > 57)) {
       return false;
     }
     return true;
@@ -31,3 +31,30 @@ export class ContactNumberDirective {
 /*
     // jscpd:ignore-end
   */
+
+
+
+@Directive({
+  selector: 'input[maximumAllowedInput]'
+})
+
+export class maximumAllowedInputDirective {
+  @Input() maximumAllowedInputLength;
+  constructor() { }
+
+  @HostListener('paste', ['$event']) onPaste(event) {
+    const len = event.target.value?.length;
+    if (len >= this.maximumAllowedInputLength) {
+      return false;
+    }
+    return true;
+  }
+
+  @HostListener('keypress', ['$event']) onInput(event) {
+    const len = event.target.value?.length;
+    if (len >= this.maximumAllowedInputLength) {
+      return false;
+    }
+    return true;
+  }
+}

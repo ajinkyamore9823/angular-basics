@@ -198,7 +198,7 @@ label {
 ::ng-deep .filterSelect2 .menu-option-wrapper {
   width: auto !important;
   position: absolute !important;
-  top: 3em !important;
+  top: auto !important;
 }
 
 ::ng-deep .filterSelect2 .menu-option-wrapper,
@@ -921,34 +921,34 @@ button>span {
   margin-top: 24px;
 }
 
-@media only screen and (min-height:650px) {
-  ::ng-deep .list-wrapper {
-    max-height: 60vh !important;
-    overflow-y: scroll !important;
-    overflow-x: hidden !important;
-  }
+// @media only screen and (min-height:650px) {
+//   ::ng-deep .list-wrapper {
+//     max-height: 60vh !important;
+//     overflow-y: scroll !important;
+//     overflow-x: hidden !important;
+//   }
 
-  .tab-container {
-    max-height: inherit !important;
-    overflow-y: hidden !important;
-    overflow-x: hidden !important;
-    // height: 685px !important;
-  }
-}
+  // .tab-container {
+  //   max-height: inherit !important;
+  //   overflow-y: hidden !important;
+  //   overflow-x: hidden !important;
+  //   // height: 685px !important;
+  // }
+// }
 
-@media only screen and (min-height: 900px) {
-  ::ng-deep .list-wrapper {
-    max-height: 69vh !important;
-    overflow-y: scroll !important;
-    overflow-x: hidden !important;
-  }
+// @media only screen and (min-height: 900px) {
+//   ::ng-deep .list-wrapper {
+//     max-height: 69vh !important;
+//     overflow-y: scroll !important;
+//     overflow-x: hidden !important;
+//   }
 
-  .tab-container {
-    max-height: inherit !important;
-    overflow-y: hidden !important;
-    overflow-x: hidden !important;
-  }
-}
+  // .tab-container {
+  //   max-height: inherit !important;
+  //   overflow-y: hidden !important;
+  //   overflow-x: hidden !important;
+  // }
+// }
 
 ::ng-deep .ngx-charts text {
   fill: #fff;
@@ -1733,6 +1733,8 @@ button>span {
   height: 70%;
   margin-top: 0px;
   position: relative;
+  overflow: auto;
+  max-height: 600px;
 }
 
 .padding-10 {
@@ -2156,9 +2158,9 @@ button>span {
   }
 }
 
-.mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled) {
-  padding-left: 20px !important;
-}
+// .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled) {
+//   padding-left: 20px !important;
+// }
 
 .option-btn {
   padding: 5px 8px;
@@ -2174,4 +2176,59 @@ button>span {
 .option-btn:hover {
   background-color: #8FBCFF;
   color: black;
+}
+
+.service-history-section-1 {
+  width: 100%;
+  background: var(--application-background-color-layer-3);
+  display: flex;
+  border-radius: 8px;
+
+  .vehicle-image {
+    padding: 30px;
+    width: 275px;
+    border-right: 1px solid #636465;
+    display: flex;
+    justify-content: center;
+  }
+
+  .vehicle-img-size {
+    width: 171px;
+    height: 126px;
+  }
+
+  .display-web {
+    display: -webkit-box;
+  }
+}
+
+.service-history-section-2 {
+  padding: 15px 12px;
+  background: var(--application-background-color-layer-3);
+  margin-top: 25px;
+  border-radius: 8px;
+
+  .total-count {
+    font-size: 16px;
+    font-weight: 400px;
+    margin-bottom: 20px;
+  }
+
+  .complete-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 5px;
+  }
+
+  .emptyMsg {
+    font-size: 16px;
+    margin: 0 20px 20px 20px;
+  }
+}
+
+::ng-deep .service-history-table {
+  .ngx-datatable .datatable-body {
+    max-height: inherit !important;
+    overflow: inherit;
+  }
 }

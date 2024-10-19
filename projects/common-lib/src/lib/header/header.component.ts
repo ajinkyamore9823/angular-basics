@@ -12,15 +12,7 @@ import { UnitPreferencesResourceService } from 'api-lib';
 })
 export class HeaderComponent implements OnInit {
   loggedInUser;
-   // Add these properties
-   languages = [
-    { code: 'en', name: 'English', flagUrl: 'assets/img/English.png' },
-    { code: 'es', name: 'Spanish', flagUrl: 'assets/img/Spanish.png' },
-    { code: 'fr', name: 'French', flagUrl: 'assets/img/French.png' },
-    // Add more languages and flag URLs as needed
-  ];
-
-  selectedLanguage = this.languages[0]; // Default to English
+  
   constructor(
     private localStorageService: LocalStorageService,
     private intercom: IntercomService,
@@ -28,7 +20,13 @@ export class HeaderComponent implements OnInit {
     private route:Router
   ) {
     this.translate.setDefaultLang('en');
-    
+    let userSelectedLanguage = this.intercom.getPersist('selectedUserLanguage');
+    if (userSelectedLanguage) {
+      this.intercom.publish('selectedUserLanguage', userSelectedLanguage);
+      this.translate.use(userSelectedLanguage.code);
+    } else {
+      this.translate.use('en');
+    }
   }
 
   logout() {
@@ -43,21 +41,7 @@ export class HeaderComponent implements OnInit {
       this.loggedInUser = JSON.parse(this.localStorageService.getItem('userData'));
       this.getCustomerProfileLetters(this.loggedInUser.firstName + ' ' + this.loggedInUser.lastName);
     }
-    let userSelectedLanguage = this.intercom.getPersist('selectedUserLanguage');
-    if (userSelectedLanguage) {
-      this.selectedLanguage = userSelectedLanguage;
-      this.translate.use(this.selectedLanguage.code);
-    } else {
-      this.translate.use('en');
-    }
 
-  }
-  changeLanguage(language) {
-    this.selectedLanguage = language;
-    this.intercom.setPersist('selectedUserLanguage', language);
-    // Implement language change logic here
-    this.translate.use(language.code);
-    window.location.reload();
   }
 
 
