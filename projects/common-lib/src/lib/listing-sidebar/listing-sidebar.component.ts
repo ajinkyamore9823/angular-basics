@@ -218,7 +218,8 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
         if (this.intercom.getPersist('selectionCustomer') && Object.keys(this.intercom.getPersist('selectionCustomer')).length > 0) {
           this.selectSidebarItem(this.intercom.getPersist('selectionCustomer'))
         } else {
-          if (this.intercom.getPersist('selectedDevice') && Object.keys(this.intercom.getPersist('selectedDevice')).length > 0) {
+          if (this.intercom.getPersist('selectedDevice') && Object.keys(this.intercom.getPersist('selectedDevice')).length > 0
+            && this.selectedModule !== 'driver-mgmt') {
             this.selectSidebarItem(this.intercom.getPersist('selectedDevice'))
           } else {
             this.selectSidebarItem(this.content[0]);
