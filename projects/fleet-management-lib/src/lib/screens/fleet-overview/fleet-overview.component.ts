@@ -109,6 +109,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     this.subscribeToDeviceList();
     this.subscribeToSelectedCustomer();
     this.fetchFleetList();
+    this.getVehicleMapData();
   }
   
   private initializeModule(): void {
@@ -851,6 +852,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       this.fleetResourceService.getLocationByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe({
         next: (res) => {
           this.rows = res.locationData.locationDetails;
+          this.loadMap();
           resolve();
         },
         error: (err) => {
