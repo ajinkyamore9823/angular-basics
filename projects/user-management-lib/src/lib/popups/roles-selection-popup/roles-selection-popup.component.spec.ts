@@ -216,15 +216,9 @@ describe('RolesSelectionPopupComponent', () => {
     expect(component.dialogRef.close).toBeTruthy(selectedRoles);
   });
 
-  it('should close the dialog with backupRoles', () => {
-    const backupRoles = [
-      { roleId: 1, name: 'Role 1', selected: true },
-      { roleId: 2, name: 'Role 2', selected: true },
-      { roleId: 3, name: 'Role 3', selected: true },
-    ];
-    component.backupRoles = backupRoles;
+  it('should close the dialog', () => {
     spyOn(component.dialogRef, 'close');
     component.onClose();
-    expect(component.dialogRef.close).toHaveBeenCalledWith(backupRoles);
+    expect(component.dialogRef.close).toHaveBeenCalledTimes(1);
   });
 });

@@ -771,6 +771,7 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
   //   }
   // }
   filteredDevices: any;
+
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
@@ -782,14 +783,18 @@ export class NewDeviceGroupScreenComponent implements OnInit, OnDestroy {
       this.devices = PaginationComponent.processPages(filterData, 0, this.PER_PAGE)
       this.PAGES = this.devices.length;
       this.CURR_PAGE = 1;
-      this.elPagination.resetPage();
+      if (this.elPagination) {
+        this.elPagination.resetPage();
+      }
       console.log('filtered devices on search text', this.devices, this.filteredDevices);
       this.devicesFound = filterData.length;
     } else {
       this.devices = PaginationComponent.processPages(this.devicesForFilter, 0, this.PER_PAGE)
       this.PAGES = this.devices.length;
       this.CURR_PAGE = 1;
-      this.elPagination.resetPage();
+      if (this.elPagination) {
+        this.elPagination.resetPage();
+      }
       this.devicesFound = this.devicesForFilter.length;
       //this.filteredDevices = this.devicesForFilter;
     }

@@ -1045,7 +1045,8 @@
         "SELECT_DIGEST_DATA": "sélectionner les données digest",
         "SELECT_DIGEST_METHOD": "sélectionner la méthode digest",
         "ENTER_ESTIMATE_TIME_FORM": "entrer le temps estimé",
-        "PLEASE_SELECT_DATE_AND_TIME":"Veuillez sélectionner la date et l'heure"
+        "PLEASE_SELECT_DATE_AND_TIME":"Veuillez sélectionner la date et l'heure",
+        "PACKAGE_VERSION_MANAGEMENT":"Gestion des versions de packages"
       },
       "UPLOAD_PACKAGE": {
         "UPLOAD_AN_ATTACHMENT": "Télécharger une pièce jointe",

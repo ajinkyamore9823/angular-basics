@@ -184,30 +184,27 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
   }
 
  
-  onRolesClicked(){
-    const dialogRef = this.dialog.open(RolesSelectionPopupComponent, { data: { roles: this.selectedRoles || [] , allRoles: this.allRoles } });
+  onRolesClicked() {
+    const dialogRef = this.dialog.open(RolesSelectionPopupComponent, { data: { roles: this.selectedRoles || [], allRoles: this.allRoles } });
     dialogRef.afterClosed().subscribe(result => {
-
-      console.log('The dialog was closed', result);
-      // this.intercom.setPersist('customersVal',result);
-      this.selectedRoles = result;
-      this.newUserForm.patchValue({ userRoles: result.map(r => r.name).join(', ') });
+      if (result) {
+        this.selectedRoles = result;
+        this.newUserForm.patchValue({ userRoles: result.map(r => r.name).join(', ') });
+      }
     });
   }
 
   onCustomerClicked() {
     const dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {
-        data: {
+      data: {
         customers: this.selectedCustomers || []
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-
-      console.log('The dialog was closed', result);
-      // this.intercom.setPersist('customersVal',result);
-      this.selectedCustomers = result;
-      this.newUserForm.patchValue({ selectedCustomers: result.map(r => r.name).join(', ') });
-
+      if (result) {
+        this.selectedCustomers = result;
+        this.newUserForm.patchValue({ selectedCustomers: result.map(r => r.name).join(', ') });
+      }
     });
   }
 

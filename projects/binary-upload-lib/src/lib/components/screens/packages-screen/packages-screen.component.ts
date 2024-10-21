@@ -263,8 +263,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
         Object.values(row).some(value =>
           String(value).toLowerCase().includes(searchTerm)
         )
-      )
+      );
     }
+    this.totalPackage = this.content.length; // Update the total package count
     this.resetPagination();
   }
  /*
@@ -277,10 +278,10 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   }
  
   resetPagination() {
-    this.dataSource = PaginationComponent.processPages(this.content,this.PAGES,this.selectedPageSize)
+    this.dataSource = PaginationComponent.processPages(this.content, 1, this.selectedPageSize);
     this.CURR_PAGE = 1;
-    this.PAGES = this.dataSource.length;
-    if(this.elPagination) {
+    this.PAGES = Math.ceil(this.content.length / this.selectedPageSize);
+    if (this.elPagination) {
       this.elPagination.resetPage();
     }
   }

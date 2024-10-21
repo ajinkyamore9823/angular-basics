@@ -7,6 +7,7 @@ import { Subject, Subscription } from 'rxjs';
 import { ConfirmationPopupComponent } from '../../components/confirmation-popup/confirmation-popup.component';
 import { SuccessPopupComponent } from '../../components/success-popup/success-popup.component';
 import { IQuickLinksData } from 'api-lib/model/iQuickLinksData';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 declare let FullscreenControl;
 @Component({
@@ -95,7 +96,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     private dialog: MatDialog,
     private fleetResourceService: FleetResourceService,
     private changeDetectorRef:ChangeDetectorRef,
-    private userResourceService: UserResourceService) {
+    private userResourceService: UserResourceService,
+  private ngxSpinnerService:NgxSpinnerService) {
 
   }
 
@@ -369,6 +371,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   //   }
   // }
   afterSelectingDeviceType(event) {
+    this.ngxSpinnerService.show();
     this.selectedFleet = event
     this.getAllGraphData();
   }
@@ -379,9 +382,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     // jscpd:ignore-start
   */
   loadMap() {
-
+    this.map?.dispose();
     this.map = new Atlas.Map('geoFenceMap', {
-      center: [11.267991, 44.514372],
+      center: [this.rows[0]?.longitude ||  11.267991, this.rows[0]?.lattitude || 44.514372],
       zoom: 8,
       language: 'en-US',
       view: 'Auto',
@@ -566,6 +569,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
         type: 'fly'
       });
     }
+
+    this.ngxSpinnerService.hide();
+
   }
   /*
     // jscpd:ignore-end
@@ -710,7 +716,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     this.fleetResourceService.getLocationByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
       this.rows = res.locationData?.locationDetails;
       this.loadMap();
-    })
+    }, (error) => {
+      this.ngxSpinnerService.hide();
+    });
 
   }
 

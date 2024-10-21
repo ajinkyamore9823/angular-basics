@@ -1374,9 +1374,11 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   updateSelectedSearchModelForDevice(deviceName: any) {
     if (deviceName == "") {
       this.selectedDevicesView = [...this.devicesForfilter];
-    } else[
-      this.selectedDevicesView = this.devicesForfilter.filter(file => file["serialNo"].toLowerCase().indexOf(deviceName.toLowerCase()) >= 0)
-    ]
+      this.deviceCount = this.devicesForfilter.length;
+    } else {
+      this.selectedDevicesView = this.devicesForfilter.filter(file => file["serialNo"].toLowerCase().indexOf(deviceName.toLowerCase()) >= 0);
+      this.deviceCount = this.selectedDevicesView.length;
+    }
   }
   
   

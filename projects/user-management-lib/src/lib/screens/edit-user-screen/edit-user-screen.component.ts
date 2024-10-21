@@ -138,12 +138,14 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      this.roles = result;
-      if (Array.isArray(result)) {
+      if (result) {
+        this.roles = result;
         this.updateUserForm.patchValue({
-          roles: result.map((r: { name: any }) => r.name).join(', ')
+          roles: result.map((r: {
+            name: any;
+          }) => r.name).join(', ')
         });
-      } 
+      }
     });
   }
 
@@ -154,14 +156,14 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed', result);
-      this.customers = result;
-      this.updateUserForm.patchValue({
-        customers: result.map((r: {
-          name: any;
-        }) => r.name).join(', ')
-      });
-      console.log('editCustomer--',this.customers);
+      if (result) {
+        this.customers = result;
+        this.updateUserForm.patchValue({
+          customers: result.map((r: {
+            name: any;
+          }) => r.name).join(', ')
+        });
+      }
     });
   }
 
