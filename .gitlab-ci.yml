@@ -74,7 +74,7 @@ NPM-INSTALL-MANUAL:
     - npm i --cache .npm --prefer-offline --force
   when: manual
   tags:
-    - dp_shell_01
+    - shell_fmp_01
 
 
 BUILD-LIBS:
