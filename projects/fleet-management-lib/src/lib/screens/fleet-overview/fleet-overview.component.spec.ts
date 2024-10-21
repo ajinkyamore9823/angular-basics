@@ -692,7 +692,7 @@ describe('FleetOverviewComponent', () => {
     expect(component.loadMap).toHaveBeenCalled();
   });
 
-  it('should update rows and call loadMap, getVehicleMapData', fakeAsync(() => {
+  it('should update rows and call loadMap, getVehicleMapData', () => {
     // Mock data to return from the service
     const mockLocationData = {
       locationData: { 
@@ -702,33 +702,30 @@ describe('FleetOverviewComponent', () => {
         ]
       }
     };
-  
+
     // Configure the mock to return an observable with the mock data
     (mockFleetResourceService.getLocationByFleetIdUsingGET as jasmine.Spy).and.returnValue(of(mockLocationData));
-  
+
     // Set a selectedFleet with mock data
     component.selectedFleet = {
       fleetId: '12345'
-    } as any;
-  
+    } as any; // Replace 'any' with the actual type if available
+
     // Spy on loadMap to verify it's called
-    spyOn(component, 'loadMap');
-  
+    spyOn(component, 'loadMap').and.callThrough();
+
     // Call the method
     component.getVehicleMapData();
-  
-    // Use tick to simulate the passage of time and resolve the promise
-    tick();
-  
+
     // Verify that rows have been updated with the mock data
     expect(component.rows).toEqual(mockLocationData.locationData.locationDetails);
-  
+
     // Verify that loadMap was called
     expect(component.loadMap).toHaveBeenCalled();
-  
+
     // Optionally verify that the service method was called with the correct fleetId
     expect(mockFleetResourceService.getLocationByFleetIdUsingGET).toHaveBeenCalledWith('12345');
-  }));
+  });
 
 
   it('should open SuccessPopupComponent with correct data', () => {

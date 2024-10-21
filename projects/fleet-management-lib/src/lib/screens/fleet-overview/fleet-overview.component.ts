@@ -7,6 +7,7 @@ import { Subject, Subscription } from 'rxjs';
 import { ConfirmationPopupComponent } from '../../components/confirmation-popup/confirmation-popup.component';
 import { SuccessPopupComponent } from '../../components/success-popup/success-popup.component';
 import { IQuickLinksData } from 'api-lib/model/iQuickLinksData';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 declare let FullscreenControl;
 @Component({
@@ -95,7 +96,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     private dialog: MatDialog,
     private fleetResourceService: FleetResourceService,
     private changeDetectorRef:ChangeDetectorRef,
-    private userResourceService: UserResourceService) {
+    private userResourceService: UserResourceService,
+  private ngxSpinnerService:NgxSpinnerService) {
 
   }
 
@@ -109,7 +111,6 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     this.subscribeToDeviceList();
     this.subscribeToSelectedCustomer();
     this.fetchFleetList();
-    this.getVehicleMapData();
   }
   
   private initializeModule(): void {
@@ -370,15 +371,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   //   }
   // }
   afterSelectingDeviceType(event) {
-    this.selectedFleet = event;
+    this.ngxSpinnerService.show();
+    this.selectedFleet = event
     this.getAllGraphData();
-    this.getVehicleMapData().then(() => {
-      if (this.map) {
-        this.addMarker();
-      } else {
-        this.loadMap();
-      }
-    });
   }
 
   
@@ -386,53 +381,47 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   /*
     // jscpd:ignore-start
   */
-    loadMap() {
-      try {
-        this.map = new Atlas.Map('geoFenceMap', {
-          center: [11.267991, 44.514372],
-          zoom: 8,
-          language: 'en-US',
-          view: 'Auto',
-          keyboardInteraction: true,
-          showFeedbackLink: false,
-          autoResize: true,
-          authOptions: {
-            authType: Atlas.AuthenticationType.subscriptionKey,
-            subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
-          }
-        });
-    
-        this.map.events.add('load', () => {
-          this.map.imageSprite.add('green-vehicle-icon', 'assets/img/icon/connectedvehicle.svg');
-          this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
-          this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
-          this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
-          this.map.imageSprite.add('blue-vehicle-icon', 'assets/img/icon/activeVehicle.svg');
-        });
-    
-        this.map.events.add('ready', () => {
-          let vaControls = this.map.controls.getControls();
-          this.map.controls.remove(vaControls);
-          this.map.controls.add(new Atlas.control.ZoomControl(), {
-            position: Atlas.ControlPosition.BottomLeft
-          });
-          this.map.controls.add(new FullscreenControl({
-            style: 'auto'
-          }), {
-            position: Atlas.ControlPosition.BottomLeft
-          });
-    
-      this.addMarker();
-      this.addMarker();
-      this.afterSelectingDeviceType;
-          this.addMarker();
-      this.afterSelectingDeviceType;
-        });
-      } catch (error) {
-        console.error('Error loading map:', error);
-        // Handle error (e.g., show error message to user)
+  loadMap() {
+    this.map?.dispose();
+    this.map = new Atlas.Map('geoFenceMap', {
+      center: [this.rows[0]?.longitude ||  11.267991, this.rows[0]?.lattitude || 44.514372],
+      zoom: 8,
+      language: 'en-US',
+      view: 'Auto',
+      keyboardInteraction: true,
+      showFeedbackLink: false,
+      autoResize: true,
+      authOptions: {
+        authType: Atlas.AuthenticationType.subscriptionKey,
+        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
       }
-    }
+    });
+    this.map.events.add('load', () => {
+      this.map.imageSprite.add('green-vehicle-icon', 'assets/img/icon/connectedvehicle.svg');
+      this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
+      this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
+      this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
+      this.map.imageSprite.add('blue-vehicle-icon', 'assets/img/icon/activeVehicle.svg');
+      
+    });
+
+    this.map.events.add('ready', () => {
+
+      let vaControls = this.map.controls.getControls();
+      this.map.controls.remove(vaControls);
+      this.map.controls.add(new Atlas.control.ZoomControl(), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+      this.map.controls.add(new FullscreenControl({
+        style: 'auto'
+      }), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+
+
+      this.addMarker();
+    });
+  }
   /*
     // jscpd:ignore-end
   */
@@ -451,267 +440,139 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     // jscpd:ignore-start
   */
   addMarker() {
-    if (!this.map || !this.rows || this.rows.length === 0) {
-      console.warn('Map or vehicle data not ready');
-      return;
-    }
-  
-    try {
-      const dataSource = new Atlas.source.DataSource(null, {
-        cluster: true,
-        clusterRadius: 50,
-      });
-      this.map.sources.add(dataSource);
-  
-      this.rows.forEach(device => {
-        if (device.lattitude !== null && device.longitude !== null) {
-          const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([device.longitude, device.lattitude]), {
-            id: device.deviceId,
-            icon: 'orange-vehicle-icon', // You may want to determine this dynamically
-            description: 'Healthy', // You may want to determine this dynamically
-            deviceDetails: device
-          }));
-          dataSource.add([point]);
-        }
-      });
-  
-      let clusterColor = '#23036A';
-      if (this.theme === 'old') {
-        clusterColor = '#3F51B5';
+    this.lng = [];
+    this.lat = [];
+
+    /*Create a data source and add it to the map*/
+    const dataSource = new Atlas.source.DataSource(null, {
+      cluster: true,
+      // The radius in pixels to cluster points together.
+      clusterRadius: 50,
+    });
+    this.map.sources.add(dataSource);
+    this.rows.forEach(device => {
+      if (device.lattitude !== null && device.longitude !== null) {
+        const longitude = device.longitude;
+        const latitude = device.lattitude;
+
+        this.lng.push(longitude);
+        this.lat.push(latitude);
+
+        let iconName = 'orange-vehicle-icon';
+        let status = 'Healthy';
+
+        const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
+          id: device.deviceId,
+          icon: iconName,
+          description: status,
+          deviceDetails: device
+        }));
+
+        // Add the symbol to the dataSource
+        dataSource.add([point]);
       }
-  
-      const clusterBubbleLayer = new Atlas.layer.BubbleLayer(dataSource, 'cluster-bubble', {
-        radius: 20,
-        color: clusterColor,
-        strokeWidth: 0,
-        filter: ['has', 'point_count'] // Only rendered data points which have a point_count property, which clusters do.
-      })
-      const symbolLayer = new Atlas.layer.SymbolLayer(dataSource, 'icon-marker', {
+    });
+
+    let clusterColor = '#23036A';
+    if (this.theme === 'old') {
+      clusterColor = '#3F51B5';
+    }
+
+    const clusterBubbleLayer = new Atlas.layer.BubbleLayer(dataSource, 'cluster-bubble', {
+      radius: 20,
+      color: clusterColor,
+      strokeWidth: 0,
+      filter: ['has', 'point_count'] // Only rendered data points which have a point_count property, which clusters do.
+    })
+    const symbolLayer = new Atlas.layer.SymbolLayer(dataSource, 'icon-marker', {
+      iconOptions: {
+        image: ['get', 'icon'],
+        // rotation: vehicle.heading,
+        anchor: 'center',
+        ignorePlacement: true,
+        // For smoother animation, allow symbol to overlap all other symbols on the map.
+        allowOverlap: true,
+        size: 1
+      },
+      textOptions: {
+        // For smoother animation, ignore the placement of the text. This skips the label collision calculations.
+        ignorePlacement: true,
+
+        // For smoother animation, allow text to overlap all other symbols on the map.
+        allowOverlap: true
+      },
+      fadeDuration: 0,
+      filter: ['!', ['has', 'point_count']] // Filter out clustered points from this layer.
+    });
+
+    // Add a layer for rendering point data as symbols.
+    this.map.layers.add([
+      clusterBubbleLayer,
+      // Create a symbol layer to render the count of locations in a cluster.
+      new Atlas.layer.SymbolLayer(dataSource, 'symbol-layer', {
         iconOptions: {
-          image: ['get', 'icon'],
-          // rotation: vehicle.heading,
-          anchor: 'center',
-          ignorePlacement: true,
-          // For smoother animation, allow symbol to overlap all other symbols on the map.
-          allowOverlap: true,
-          size: 1
+          image: 'none' // Hide the icon image.
         },
         textOptions: {
-          // For smoother animation, ignore the placement of the text. This skips the label collision calculations.
-          ignorePlacement: true,
-  
-          // For smoother animation, allow text to overlap all other symbols on the map.
-          allowOverlap: true
-        },
-        fadeDuration: 0,
-        filter: ['!', ['has', 'point_count']] // Filter out clustered points from this layer.
-      });
-  
-      // Add a layer for rendering point data as symbols.
-      this.map.layers.add([
-        clusterBubbleLayer,
-        // Create a symbol layer to render the count of locations in a cluster.
-        new Atlas.layer.SymbolLayer(dataSource, 'symbol-layer', {
-          iconOptions: {
-            image: 'none' // Hide the icon image.
-          },
-          textOptions: {
-            textField: ['get', 'point_count_abbreviated'],
-            offset: [0, 0.4],
-            color: 'white'
-          }
-        }),
-        symbolLayer
-      ]);
-  
-      const popup = new Atlas.Popup({
-        pixelOffset: [0, 0],
-        fillColor: '#172A3F',
-        closeButton: true,
-      })
-      this.popupRef = popup;
-      const map2 = this.map;
-      const popupTemp = this.popupTempRef.nativeElement;
-      // Add a hover event to the symbol layer.
-      const _this = this;
-      this.map.events.add('mouseover', symbolLayer, function (e: any) {
-        // Make sure that the point exists.
-        popup.close();
-        _this.selectedVehicleLocation = e.shapes[0].data.properties.deviceDetails;
-        if (e.shapes && e.shapes.length > 0) {
-          let content, coordinate;
-          const properties = e.shapes[0].getProperties();
-          // content = popupTemplate.replace(/{id}/g, properties.id).replace(/{description}/g, properties.description);
-          coordinate = e.shapes[0].getCoordinates();
-  
-          popup.setOptions({
-            // Update the content of the popup.
-            content: popupTemp,
-            // Update the popup's position with the symbol's coordinate.
-            position: coordinate
-  
-          })
-          // Open the popup.
-          popup.open(map2);
-  
-  
-          _this.showPopup = true;
-          popupTemp.style.visibility = 'visible';
-  
-  
-  
+          textField: ['get', 'point_count_abbreviated'],
+          offset: [0, 0.4],
+          color: 'white'
         }
-      });
-  
-      if (this.rows.length > 0) {
-        this.map.setCamera({
-          center: [this.rows[0].longitude, this.rows[0].lattitude],
-          zoom: 5,
-          duration: 200,
-          type: 'fly'
-        });
+      }),
+      symbolLayer
+    ]);
+
+    const popup = new Atlas.Popup({
+      pixelOffset: [0, 0],
+      fillColor: '#172A3F',
+      closeButton: true,
+    })
+    this.popupRef = popup;
+    const map2 = this.map;
+    const popupTemp = this.popupTempRef.nativeElement;
+    // Add a hover event to the symbol layer.
+    const _this = this;
+    this.map.events.add('mouseover', symbolLayer, function (e: any) {
+      // Make sure that the point exists.
+      popup.close();
+      _this.selectedVehicleLocation = e.shapes[0].data.properties.deviceDetails;
+      if (e.shapes && e.shapes.length > 0) {
+        let content, coordinate;
+        const properties = e.shapes[0].getProperties();
+        // content = popupTemplate.replace(/{id}/g, properties.id).replace(/{description}/g, properties.description);
+        coordinate = e.shapes[0].getCoordinates();
+
+        popup.setOptions({
+          // Update the content of the popup.
+          content: popupTemp,
+          // Update the popup's position with the symbol's coordinate.
+          position: coordinate
+
+        })
+        // Open the popup.
+        popup.open(map2);
+
+
+        _this.showPopup = true;
+        popupTemp.style.visibility = 'visible';
+
+
+
       }
-    } catch (error) {
-      console.error('Error updating map markers:', error);
-      // Handle error (e.g., show error message to user)
+    });
+
+    if (this.lng[0] !== undefined && this.lat[0] !== undefined) {
+      this.map.setCamera({
+        center: [this.lng[0], this.lat[0]],
+        zoom: 5,
+        duration: 200,
+        type: 'fly'
+      });
     }
+
+    this.ngxSpinnerService.hide();
+
   }
-
-  /*
-    // jscpd:ignore-start
-  */
-  // addMarker() {
-  //   this.lng = [];
-  //   this.lat = [];
-
-  //   /*Create a data source and add it to the map*/
-  //   const dataSource = new Atlas.source.DataSource(null, {
-  //     cluster: true,
-  //     // The radius in pixels to cluster points together.
-  //     clusterRadius: 50,
-  //   });
-  //   this.map.sources.add(dataSource);
-  //   this.rows.forEach(device => {
-  //     if (device.lattitude !== null && device.longitude !== null) {
-  //       const longitude = device.longitude;
-  //       const latitude = device.lattitude;
-
-  //       this.lng.push(longitude);
-  //       this.lat.push(latitude);
-
-  //       let iconName = 'orange-vehicle-icon';
-  //       let status = 'Healthy';
-
-  //       const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([longitude, latitude]), {
-  //         id: device.deviceId,
-  //         icon: iconName,
-  //         description: status,
-  //         deviceDetails: device
-  //       }));
-
-  //       // Add the symbol to the dataSource
-  //       dataSource.add([point]);
-  //     }
-  //   });
-
-  //   let clusterColor = '#23036A';
-  //   if (this.theme === 'old') {
-  //     clusterColor = '#3F51B5';
-  //   }
-
-  //   const clusterBubbleLayer = new Atlas.layer.BubbleLayer(dataSource, 'cluster-bubble', {
-  //     radius: 20,
-  //     color: clusterColor,
-  //     strokeWidth: 0,
-  //     filter: ['has', 'point_count'] // Only rendered data points which have a point_count property, which clusters do.
-  //   })
-  //   const symbolLayer = new Atlas.layer.SymbolLayer(dataSource, 'icon-marker', {
-  //     iconOptions: {
-  //       image: ['get', 'icon'],
-  //       // rotation: vehicle.heading,
-  //       anchor: 'center',
-  //       ignorePlacement: true,
-  //       // For smoother animation, allow symbol to overlap all other symbols on the map.
-  //       allowOverlap: true,
-  //       size: 1
-  //     },
-  //     textOptions: {
-  //       // For smoother animation, ignore the placement of the text. This skips the label collision calculations.
-  //       ignorePlacement: true,
-
-  //       // For smoother animation, allow text to overlap all other symbols on the map.
-  //       allowOverlap: true
-  //     },
-  //     fadeDuration: 0,
-  //     filter: ['!', ['has', 'point_count']] // Filter out clustered points from this layer.
-  //   });
-
-  //   // Add a layer for rendering point data as symbols.
-  //   this.map.layers.add([
-  //     clusterBubbleLayer,
-  //     // Create a symbol layer to render the count of locations in a cluster.
-  //     new Atlas.layer.SymbolLayer(dataSource, 'symbol-layer', {
-  //       iconOptions: {
-  //         image: 'none' // Hide the icon image.
-  //       },
-  //       textOptions: {
-  //         textField: ['get', 'point_count_abbreviated'],
-  //         offset: [0, 0.4],
-  //         color: 'white'
-  //       }
-  //     }),
-  //     symbolLayer
-  //   ]);
-
-  //   const popup = new Atlas.Popup({
-  //     pixelOffset: [0, 0],
-  //     fillColor: '#172A3F',
-  //     closeButton: true,
-  //   })
-  //   this.popupRef = popup;
-  //   const map2 = this.map;
-  //   const popupTemp = this.popupTempRef.nativeElement;
-  //   // Add a hover event to the symbol layer.
-  //   const _this = this;
-  //   this.map.events.add('mouseover', symbolLayer, function (e: any) {
-  //     // Make sure that the point exists.
-  //     popup.close();
-  //     _this.selectedVehicleLocation = e.shapes[0].data.properties.deviceDetails;
-  //     if (e.shapes && e.shapes.length > 0) {
-  //       let content, coordinate;
-  //       const properties = e.shapes[0].getProperties();
-  //       // content = popupTemplate.replace(/{id}/g, properties.id).replace(/{description}/g, properties.description);
-  //       coordinate = e.shapes[0].getCoordinates();
-
-  //       popup.setOptions({
-  //         // Update the content of the popup.
-  //         content: popupTemp,
-  //         // Update the popup's position with the symbol's coordinate.
-  //         position: coordinate
-
-  //       })
-  //       // Open the popup.
-  //       popup.open(map2);
-
-
-  //       _this.showPopup = true;
-  //       popupTemp.style.visibility = 'visible';
-
-
-
-  //     }
-  //   });
-
-  //   if (this.lng[0] !== undefined && this.lat[0] !== undefined) {
-  //     this.map.setCamera({
-  //       center: [this.lng[0], this.lat[0]],
-  //       zoom: 5,
-  //       duration: 200,
-  //       type: 'fly'
-  //     });
-  //   }
-  //   this.afterSelectingDeviceType;
-  // }
   /*
     // jscpd:ignore-end
   */
@@ -847,20 +708,15 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   }
 
 
-  getVehicleMapData(): Promise<void> {
-    return new Promise((resolve, reject) => {
-      this.fleetResourceService.getLocationByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe({
-        next: (res) => {
-          this.rows = res.locationData.locationDetails;
-          this.loadMap();
-          resolve();
-        },
-        error: (err) => {
-          console.error('Error fetching vehicle map data:', err);
-          reject(err);
-        }
-      });
+  getVehicleMapData() {
+    this.rows = [];
+    this.fleetResourceService.getLocationByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
+      this.rows = res.locationData.locationDetails;
+      this.loadMap();
+    }, (error) => {
+      this.ngxSpinnerService.hide();
     });
+
   }
 
 
