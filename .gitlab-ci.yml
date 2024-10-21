@@ -69,7 +69,7 @@ NPM-INSTALL-MANUAL:
     when: on_success
     policy: pull-push
   script:
-    - rm -rf./node_modules
+    - rm -rf ./node_modules
     - *node_script
     - npm i --cache .npm --prefer-offline --force
   when: manual
