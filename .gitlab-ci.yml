@@ -85,9 +85,9 @@ BUILD-LIBS:
     policy: pull
   script:
     - *node_script
-    - rm -rf ./dist/*
+    - rm -rf ./dist
     # - node_modules/.bin/ngcc
-    - npm run build-libs-all
+    - npm run build-libs
   artifacts:
     paths:
       - dist/
