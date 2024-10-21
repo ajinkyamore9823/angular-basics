@@ -51,7 +51,7 @@
                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                   </div>
                 </div>
-                <lib-config-table (rowClicked)="campaignRowClicked($event)"
+                <lib-config-table (rowClicked)="campaignRowClicked($event)" *ngIf="filteredCampaignDataSource?.length || campaignDataSource.data[CURR_PAGE - 1]?.length"
                   (selectionChanged)="onSelectionChanged($event)" (onCheckClicked)="onCheckClicked($event)"
                   [dataSource]="filteredCampaignDataSource || campaignDataSource.data[CURR_PAGE - 1]"
                   [forSoftware]='false'>
