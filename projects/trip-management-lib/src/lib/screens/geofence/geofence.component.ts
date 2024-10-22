@@ -1488,13 +1488,13 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     this.clearAllSelectedDevices();
   }
   clearAllSelectedDevices() {
-    this.devices.forEach((x: any) => {
+    this.devices?.forEach((x: any) => {
       if (x.isChecked) {
         this.onSelectDevice(x);
       }
       x.isChecked = false;
     });
-    this.filteredDevices.forEach((x: any) => {
+    this.filteredDevices?.forEach((x: any) => {
       if (x.isChecked) {
         this.onSelectDevice(x);
       }
@@ -1503,13 +1503,13 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   clearAllSelectedVehicles() {
-    this.vehicles.forEach((x: any) => {
+    this.vehicles?.forEach((x: any) => {
       if (x.isChecked) {
         this.onSelectVehicle(x);
       }
       x.isChecked = false;
     });
-    this.filteredVehicles.forEach((x: any) => {
+    this.filteredVehicles?.forEach((x: any) => {
       if (x.isChecked) {
         this.onSelectVehicle(x);
       }
@@ -1799,11 +1799,12 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     this.getAllGeofenceUsers(this.selectedGeofence.geofenceId);
   }
   getAllAssetmappings() {
-    this.geofenceAssetMappingControllerService.getAllGeofenceAssetMappingUsingGET(this.selectedGeofence.geofenceId).subscribe((resp) => {
-      this.extractGeoFenceAssets(resp.content);
-    })
+    if (this.selectedGeofence?.geofenceId) {
+      this.geofenceAssetMappingControllerService.getAllGeofenceAssetMappingUsingGET(this.selectedGeofence.geofenceId).subscribe((resp) => {
+        this.extractGeoFenceAssets(resp.content);
+      })
+    }
   }
-
   downloadReport(event: any) {
     const updated_report_not_found = this.translateService.instant(this.REPORT_NOT_FOUND);
     const updated_try_again = this.translateService.instant(this.TRY_AGAIN);

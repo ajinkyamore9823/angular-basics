@@ -418,7 +418,8 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
         item['Target Device'].toLowerCase().includes(searchTerm)
       );
     }
-    this.PAGES = this.dataSource.length;
+    this.totalPackage = this.content.length; // Update the total package count
+    this.PAGES = Math.ceil(this.content.length / this.PER_PAGE);
     this.CURR_PAGE = 1; // Reset to first page when search query changes
     this.dataSource = PaginationComponent.processPages(this.content, this.CURR_PAGE, this.PER_PAGE);
   }
