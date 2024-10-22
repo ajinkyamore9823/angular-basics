@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BinaryPopupComponent } from './binary-popup.component';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { FormsModule } from '@angular/forms';
+// import { FormsModule } from '@angular/forms';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { TOASTER_TYPES } from 'common-lib';
@@ -15,7 +15,7 @@ describe('BinaryPopupComponent', () => {
     const dialogDataStub = () => ({});
     const matDialogRefStub = () => ({ close: arg => ({}) });
     await TestBed.configureTestingModule({
-      imports: [FormsModule , MatDialogModule,TranslateModule.forRoot()],
+      imports: [ MatDialogModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ BinaryPopupComponent ],
       providers: [{ provide: MAT_DIALOG_DATA, useFactory: dialogDataStub },{ provide: MatDialogRef, useFactory: matDialogRefStub }]
