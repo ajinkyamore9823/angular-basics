@@ -4,7 +4,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { UserResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
-import { FormsModule } from '@angular/forms';
+// import { FormsModule } from '@angular/forms';
 import { CustomerSelectionPopupComponent } from './customer-selection-popup.component';
 import { of } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
@@ -24,7 +24,7 @@ describe('CustomerSelectionPopupComponent', () => {
     });
     const intercomServiceStub = () => ({ getPersist: string => ({}) });
     TestBed.configureTestingModule({
-      imports: [FormsModule , MatDialogModule,TranslateModule.forRoot()],
+      imports: [MatDialogModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [CustomerSelectionPopupComponent],
       providers: [
@@ -241,7 +241,7 @@ describe('CustomerSelectionPopupComponent', () => {
 
  
   
-import { ReactiveFormsModule } from '@angular/forms';
+// import { ReactiveFormsModule } from '@angular/forms';
 
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatIconModule } from '@angular/material/icon';
@@ -261,8 +261,8 @@ describe('CustomerSelectionPopupComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [CustomerSelectionPopupComponent],
       imports: [
-        FormsModule,
-        ReactiveFormsModule,
+        // FormsModule,
+        // ReactiveFormsModule,
         MatDialogModule,
         MatCheckboxModule,
         MatIconModule,
