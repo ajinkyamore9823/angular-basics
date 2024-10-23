@@ -5,7 +5,7 @@
   }}"
 >
   <div
-    class="container-fluid px-5 outer-container"
+    class="container-fluid px-5 outer-container create-geofence-outer-container"
   >
     <creation-content-area [contentOptions]="contentOptions">
       <mat-horizontal-stepper
@@ -1022,7 +1022,7 @@
                           </div>
                           <mat-divider></mat-divider>
                           <div
-                            class="view-search-div"
+                            class="view-search-div flex-for-search"
                           >
                             <div
                               class="search-wrapper view-search-bar"
@@ -1091,9 +1091,9 @@
                           </div>
                         </div>
 
-                        <div *ngIf="selectedAssetTypeOption == VEHICLE" class="row view-cards" id="displayCards">
-                          <div *ngFor="let one of selectedVehicleView" class="col-md-3 mt-2 mb-2 fit-cards" [ngClass]="!selectedVehiclesList.includes(one.vin) ? 'display-none' : ''">
-                            <div *ngIf="selectedVehiclesList.includes(one.vin)" class="mt-2 mb-2 fit-cards">
+                        <div *ngIf="selectedAssetTypeOption == VEHICLE" class="view-cards-vehicles max-height-for-vehicle" id="displayCards">
+                          <div *ngFor="let one of paginatedSelectedVehicles[CURR_PAGE_SELECTED_VEH - 1]" class="mt-2 mb-2 fit-cards" >
+                            <div  class="">
                               <device-card
                               [one]="one"
                               (onSelectDevice)="onClickOfVehicleCheckBox(one)"
@@ -1104,6 +1104,24 @@
                             </div>
                           </div>
                         </div>
+
+                        <div class="kamp-pagination-with-dropdown vehicle-pagination-for-selected">
+                          <div class="kamp-rows-per-page">
+                              <div class="rows-dropdown-label">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.PER_PAGE' | translate }}</div>
+                              <div>
+                                  <app-dropdown #paginationForSelectedVeh id="paginationForMappedVeh" class="drop-class"
+                                      [options]="pageSizeOptionsForSelectedVeh" [key]="'value'" (afterSelected)="afterSelectingPageSizeForSelectedVeh($event)"
+                                      [value]="selectedPageSizeForSelectedVeh">
+                                  </app-dropdown>
+                              </div>
+                          </div>
+                          <div *ngIf="PAGES_FOR_SELECTED_VEH > 1">
+                              <pagination [currentPage]="CURR_PAGE_SELECTED_VEH" [pageCount]="PAGES_FOR_SELECTED_VEH" [visiblePages]="selectedPageSizeForSelectedVeh"
+                                  (afterPageSelected)="afterPageSelectedForSelectedVeh($event)">
+                              </pagination>
+                          </div>
+                      </div>
+
                       </mat-nav-list>
                     </mat-sidenav>
                   </mat-sidenav-container>
