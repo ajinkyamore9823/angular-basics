@@ -47,7 +47,6 @@ NPM-INSTALL-AUTO:
     - npm ci --cache .npm --prefer-offline --force
   only:
     changes:
-      - package.json
       - package-lock.json
   tags:
     - dp_shell_01
@@ -82,12 +81,12 @@ BUILD-LIBS:
   cache:
     <<: *global_npm_cache
     when: on_success
-    policy: pull
+    policy: pull-push
   script:
     - *node_script
-    - rm -rf ./dist
-    # - node_modules/.bin/ngcc
-    - npm run build-libs
+    - rm -rf ./dist/*
+    - node_modules/.bin/ngcc
+    - npm run build-libs-all
   artifacts:
     paths:
       - dist/
