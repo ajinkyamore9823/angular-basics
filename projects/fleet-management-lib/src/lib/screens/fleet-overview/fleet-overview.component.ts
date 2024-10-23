@@ -384,7 +384,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   loadMap() {
     this.map?.dispose();
     this.map = new Atlas.Map('geoFenceMap', {
-      center: [this.rows[0]?.longitude ||  11.267991, this.rows[0]?.lattitude || 44.514372],
+      center: [this.rows?.[0]?.longitude ?? 11.267991, this.rows?.[0]?.latitude ?? 44.514372],
       zoom: 8,
       language: 'en-US',
       view: 'Auto',
