@@ -2,20 +2,17 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { IntercomService } from 'common-lib';
 import { BatteryRangeControllerService } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
-import * as atlas from 'azure-maps-rest';
-import { Map, AuthenticationType, HtmlMarker } from 'azure-maps-control';
+import * as atlasRest from 'azure-maps-rest';
 import { HttpClient } from '@angular/common/http';
 import { catchError, map } from 'rxjs/operators';
 import { of } from 'rxjs';
-import * as Highcharts from 'highcharts';
-import * as moment_ from 'moment';
+import  Highcharts from 'highcharts';
+import  moment from 'moment';
 import { TranslateService } from '@ngx-translate/core';
-const moment = moment_;
+// const moment = moment_;
 
-declare var require: any;
-const More = require('highcharts/highcharts-more');
-More(Highcharts);
-
+import HighchartsMore from 'highcharts/highcharts-more';
+HighchartsMore(Highcharts);
 @Component({
   selector: 'lib-battery-range-predicition',
   templateUrl: './battery-range-predicition.component.html',
@@ -292,8 +289,8 @@ export class BatteryRangePredicitionComponent implements OnInit {
         filterScope: 'pin-round-red'
       }));
 
-      const pipeline = atlas.MapsURL.newPipeline(new atlas.MapControlCredential(this.map));
-      const routeURL = new atlas.RouteURL(pipeline);
+      const pipeline = atlasRest.MapsURL.newPipeline(new atlasRest.MapControlCredential(this.map));
+      const routeURL = new atlasRest.RouteURL(pipeline);
 
       const coordinates = [[startFeature.geometry.coordinates[0], startFeature.geometry.coordinates[1]],
       [endFeature.geometry.coordinates[0], endFeature.geometry.coordinates[1]]];

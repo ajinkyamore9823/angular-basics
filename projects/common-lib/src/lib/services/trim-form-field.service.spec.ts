@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { FormGroup, FormControl } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl } from '@angular/forms';
 import { TrimFormFieldService } from './trim-form-field.service';
 
 describe('TrimFormFieldService', () => {
@@ -20,10 +20,10 @@ describe('TrimFormFieldService', () => {
       age: 30
     };
 
-    const formGroup = new FormGroup({
-      name: new FormControl(''),
-      email: new FormControl(''),
-      age: new FormControl('')
+    const formGroup = new UntypedFormGroup({
+      name: new UntypedFormControl(''),
+      email: new UntypedFormControl(''),
+      age: new UntypedFormControl('')
     });
 
     await service.trimFormField(formData, formGroup);
@@ -43,10 +43,10 @@ describe('TrimFormFieldService', () => {
       email: '  john@example.com  '
     };
 
-    const formGroup = new FormGroup({
-      personalInfo: new FormGroup({
-        name: new FormControl(''),
-        email: new FormControl('')
+    const formGroup = new UntypedFormGroup({
+      personalInfo: new UntypedFormGroup({
+        name: new UntypedFormControl(''),
+        email: new UntypedFormControl('')
       })
     });
 
@@ -65,9 +65,9 @@ describe('TrimFormFieldService', () => {
       isStudent: true
     };
 
-    const formGroup = new FormGroup({
-      age: new FormControl(''),
-      isStudent: new FormControl('')
+    const formGroup = new UntypedFormGroup({
+      age: new UntypedFormControl(''),
+      isStudent: new UntypedFormControl('')
     });
 
     await service.trimFormField(formData, formGroup);

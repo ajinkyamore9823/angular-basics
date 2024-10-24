@@ -13,9 +13,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatIconModule } from '@angular/material/icon';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { CommonLibModule, IntercomService } from 'common-lib/common-lib';
+import { CommonLibModule, IntercomService } from 'common-lib';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { Keycloak } from 'keycloak-angular/lib/core/services/keycloak.service';
+
 
 describe('LoginScreenGuard', () => {
     let guard: LoginScreenGuard;

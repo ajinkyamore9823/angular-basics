@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CreateProgramComponent } from './create-program.component';
 import { RouterTestingModule } from '@angular/router/testing';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { UntypedFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ProgramDataResourceService, ProgramRespDTO } from 'api-lib';
 import { HttpClientModule, HttpEvent, HttpResponse } from '@angular/common/http';
@@ -35,7 +35,7 @@ describe('CreateProgramComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [ CreateProgramComponent ],
       imports: [RouterTestingModule,ReactiveFormsModule,MatDialogModule,HttpClientModule,TranslateModule.forRoot()],
-      providers: [ProgramDataResourceService, FormBuilder,
+      providers: [ProgramDataResourceService, UntypedFormBuilder,
         { provide: IntercomService, useValue: mockIntercomService },
         { provide: MatDialog, useValue: mockMatDialog },
         { provide: ProgramDataResourceService, useValue: mockProgramDataResourceService },
@@ -50,7 +50,7 @@ describe('CreateProgramComponent', () => {
     fixture = TestBed.createComponent(CreateProgramComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
-    component.firstFormGroup = new FormBuilder().group({
+    component.firstFormGroup = new UntypedFormBuilder().group({
       programName: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       description: ['', Validators.required],

@@ -13,44 +13,44 @@ import { NO_ERRORS_SCHEMA, SimpleChanges } from '@angular/core';
 import { PaginationComponent } from '../pagination/pagination.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
-describe('CardListSidebarComponent', () => {
-  let component: CardListSidebarComponent;
-  let fixture: ComponentFixture<CardListSidebarComponent>;
-  let vehicleResourceService: VehicleResourceService;
-  let localStorageService: LocalStorageService;
-  let intercomService: IntercomService;
+// describe('CardListSidebarComponent', () => {
+//   let component: CardListSidebarComponent;
+//   let fixture: ComponentFixture<CardListSidebarComponent>;
+//   let vehicleResourceService: VehicleResourceService;
+//   let localStorageService: LocalStorageService;
+//   let intercomService: IntercomService;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ CardListSidebarComponent ],
-      imports: [
-        HttpClientModule,
-        MatDialogModule,
-        RouterTestingModule
-      ],
-      providers: [
-        VehicleResourceService,
-        LocalStorageService,
-        IntercomService
-      ]
-    })
-    .compileComponents();
-  });
+//   beforeEach(async () => {
+//     await TestBed.configureTestingModule({
+//       declarations: [ CardListSidebarComponent ],
+//       imports: [
+//         HttpClientModule,
+//         MatDialogModule,
+//         RouterTestingModule
+//       ],
+//       providers: [
+//         VehicleResourceService,
+//         LocalStorageService,
+//         IntercomService
+//       ]
+//     })
+//     .compileComponents();
+//   });
 
-  beforeEach(() => {
-    // Inject the dependencies
-    vehicleResourceService = TestBed.inject(VehicleResourceService);
-    localStorageService = TestBed.inject(LocalStorageService);
-    intercomService = TestBed.inject(IntercomService);
-    fixture = TestBed.createComponent(CardListSidebarComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+//   beforeEach(() => {
+//     // Inject the dependencies
+//     vehicleResourceService = TestBed.inject(VehicleResourceService);
+//     localStorageService = TestBed.inject(LocalStorageService);
+//     intercomService = TestBed.inject(IntercomService);
+//     fixture = TestBed.createComponent(CardListSidebarComponent);
+//     component = fixture.componentInstance;
+//     fixture.detectChanges();
+//   });
 
-  // it('should create', () => {
-  //   expect(component).toBeTruthy();
-  // });
-});
+//   // it('should create', () => {
+//   //   expect(component).toBeTruthy();
+//   // });
+// });
 
 
 

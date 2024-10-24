@@ -7,7 +7,7 @@ import { UserResourceService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { EditUserScreenComponent } from './edit-user-screen.component';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { of, Subscription, throwError } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
@@ -101,14 +101,14 @@ describe('EditUserScreenComponent', () => {
     fixture = TestBed.createComponent(EditUserScreenComponent);
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
-    component.updateUserForm = new FormGroup({
-      firstName: new FormControl(null,[Validators.required,Validators.minLength(3)]),
-      lastName: new FormControl(null),
-      email: new FormControl(null),
-      phoneNo: new FormControl(null),
-      roles: new FormControl(null),
-      customers: new FormControl(null),
-      tenantId: new FormControl(2)
+    component.updateUserForm = new UntypedFormGroup({
+      firstName: new UntypedFormControl(null,[Validators.required,Validators.minLength(3)]),
+      lastName: new UntypedFormControl(null),
+      email: new UntypedFormControl(null),
+      phoneNo: new UntypedFormControl(null),
+      roles: new UntypedFormControl(null),
+      customers: new UntypedFormControl(null),
+      tenantId: new UntypedFormControl(2)
     });
     mockDialog = TestBed.inject(MatDialog) as unknown as MockMatDialog;
    
@@ -310,8 +310,8 @@ describe('EditUserScreenComponent', () => {
 
   it('should return the value when it is not empty', () => {
     // Arrange
-    component.updateUserForm = new FormGroup({
-      firstName: new FormControl('John'), // Set the value directly in the form control
+    component.updateUserForm = new UntypedFormGroup({
+      firstName: new UntypedFormControl('John'), // Set the value directly in the form control
     });
 
     // Act
@@ -324,8 +324,8 @@ describe('EditUserScreenComponent', () => {
 
   it('should return an empty string and add the key to missedFields when the value is empty', () => {
     // Arrange
-    component.updateUserForm = new FormGroup({
-      firstName: new FormControl(''), // Set an empty value directly in the form control
+    component.updateUserForm = new UntypedFormGroup({
+      firstName: new UntypedFormControl(''), // Set an empty value directly in the form control
     });
 
     // Act
@@ -427,9 +427,9 @@ describe('EditUserScreenComponent',()=>{
     fixture = TestBed.createComponent(EditUserScreenComponent);
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
-    component.updateUserForm = new FormGroup({
-      roles: new FormControl('', Validators.required),
-      customers: new FormControl('', Validators.required)
+    component.updateUserForm = new UntypedFormGroup({
+      roles: new UntypedFormControl('', Validators.required),
+      customers: new UntypedFormControl('', Validators.required)
     });
    })
 

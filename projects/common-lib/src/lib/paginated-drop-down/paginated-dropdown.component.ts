@@ -1,7 +1,7 @@
 import {
   Component, OnInit, ViewChild, Input, AfterViewInit, OnDestroy, Output, EventEmitter,
 } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { ReplaySubject, Subject } from 'rxjs';
 import { MatSelect } from '@angular/material/select';
 import { takeUntil } from 'rxjs/operators';
@@ -43,10 +43,10 @@ export class PaginatedDropdownComponent implements OnInit, AfterViewInit, OnDest
 
 
   /** control for the selected item */
-  public dropdownCtrl: FormControl = new FormControl();
+  public dropdownCtrl: UntypedFormControl = new UntypedFormControl();
 
   /** control for the MatSelect filter keyword */
-  public filterCtrl: FormControl = new FormControl();
+  public filterCtrl: UntypedFormControl = new UntypedFormControl();
 
 
   /** list of items filtered by search keyword */

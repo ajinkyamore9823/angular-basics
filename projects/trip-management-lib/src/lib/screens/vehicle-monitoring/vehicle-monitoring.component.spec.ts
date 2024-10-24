@@ -1499,7 +1499,7 @@ describe('VehicleMonitoringComponent', () => {
   });
 
   it('should set loading to true, set selectedBlobFile, pause the video, and call getSasTokenForBlobFile', () => {
-    videoElement.play();
+    // videoElement.play();
 
     component.onSelectFileItem(mockEvent);
 

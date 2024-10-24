@@ -4,9 +4,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { PackageDataResourceService, PackageVersionResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { ContentDataMappingResourceService } from 'api-lib';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 
-const moment = moment_;
+// const moment = moment_;
 
 @Component({
   selector: 'lib-config-table-details',

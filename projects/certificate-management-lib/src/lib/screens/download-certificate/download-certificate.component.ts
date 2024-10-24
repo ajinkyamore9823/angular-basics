@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { CertificateControllerService } from 'api-lib';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
@@ -24,8 +24,10 @@ export class DownloadCertificateComponent implements OnInit {
   selectedCertType: any;
   selectedCerName: any;
   isDisabled = true
-
-  downloadCertificateForm: FormGroup;
+  contentOptions = {
+    tab: ['Get Certificate'],
+  };
+  downloadCertificateForm: UntypedFormGroup;
   certificateNameOption = [];
   certName: any;
   selectedCustomerSubscription: Subscription;
@@ -37,7 +39,7 @@ export class DownloadCertificateComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.downloadCertificateForm = new FormGroup({})
+    this.downloadCertificateForm = new UntypedFormGroup({})
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {});
   }
 

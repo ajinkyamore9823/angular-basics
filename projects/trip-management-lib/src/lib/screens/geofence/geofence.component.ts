@@ -1,10 +1,10 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, Input, OnDestroy, OnInit, ViewChild, ViewChildren } from '@angular/core';
 import { Router } from '@angular/router';
 import {  IntercomService, MenuService, PaginationComponent, TOASTER_TYPES, UserAuthority, UserPermissionService } from 'common-lib';
-import * as Atlas from 'azure-maps-control';
+import Atlas from 'azure-maps-control';
 import { MatSidenav } from '@angular/material/sidenav';
 import { MatDialog } from '@angular/material/dialog';
-import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, UntypedFormControl, Validators, FormGroup } from '@angular/forms';
 import { ErrorHandlingService, PopupComponent } from 'common-lib';
 import { DeviceControllerService, VehicleResourceService, GeofenceConfigControllerService, TblViolationDetailsResourceService, TblViolationDetailsControllerService, TblScheduleControllerService, TblViolationReportControllerService, GeofenceAssetMappingControllerService, GeofenceAssetMapppingReqDTO, UserResourceService, GeofenceUserMappingControllerService, GeofenceReportGeneratorControllerService } from 'api-lib';
 
@@ -13,8 +13,9 @@ import { GeofenceUserMappingReqDTO } from 'api-lib/model/geofenceUserMappingReqD
 import { DeleteAssetMappingsReqDTO } from 'api-lib/model/deleteAssetMappingsReqDTO';
 import { Subscription } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
-declare var require: any
-const moment = require('moment-timezone');
+import moment from 'moment-timezone';
+// declare var require: any
+// const moment = require('moment-timezone');
 
 export interface PeriodicElement {
   reportName: string;
@@ -121,7 +122,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   VEHICLE_LOADING_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLE_LOADING_FAILED_DUE';
 
   geofence_Name: any;
-  scheduleFormGroup: FormGroup;
+  scheduleFormGroup: UntypedFormGroup;
   dataSource = VIOLATION_DATA;
   createdBy = ''
   // scheduleDataSource = SCHEDULE_DATA;
@@ -494,7 +495,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   constructor(
     private router: Router,
     private intercom: IntercomService,
-    private _formBuilder: FormBuilder,
+    private _formBuilder: UntypedFormBuilder,
     private dialog: MatDialog,
     private deviceController: DeviceControllerService,
     public vehicleResourceService: VehicleResourceService,
@@ -527,11 +528,11 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   ngOnInit(): void {
-    this.scheduleFormGroup = new FormGroup({
-      scheduleName: new FormControl(null, [Validators.required]),
-      recipient: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(\s?[^\s,]+@[^\s,]+\.[^\s,]+\s?,)*(\s?[^\s,]+@[^\s,]+\.[^\s,]+)$/)), Validators.minLength(3)]),
-      mobile: new FormControl(null, [Validators.pattern(new RegExp(/^[+]?\d+(,[+]?\d+)*$/)), Validators.minLength(10)]),
-      durationHours: new FormControl(null, [Validators.required])
+    this.scheduleFormGroup = new UntypedFormGroup({
+      scheduleName: new UntypedFormControl(null, [Validators.required]),
+      recipient: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(\s?[^\s,]+@[^\s,]+\.[^\s,]+\s?,)*(\s?[^\s,]+@[^\s,]+\.[^\s,]+)$/)), Validators.minLength(3)]),
+      mobile: new UntypedFormControl(null, [Validators.pattern(new RegExp(/^[+]?\d+(,[+]?\d+)*$/)), Validators.minLength(10)]),
+      durationHours: new UntypedFormControl(null, [Validators.required])
     });
     // this.intercom.getPersist('selectedId');
     setTimeout(() => {
@@ -557,7 +558,12 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     this.getAllTimezones();
     this.setAllGeofences();
 
-    
+    this.scheduleFormGroup = new UntypedFormGroup({
+      scheduleName: new UntypedFormControl(null, [Validators.required]),
+      recipient: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(\s?[^\s,]+@[^\s,]+\.[^\s,]+\s?,)*(\s?[^\s,]+@[^\s,]+\.[^\s,]+)$/)), Validators.minLength(3)]),
+      mobile: new UntypedFormControl(null, [Validators.pattern(new RegExp(/^[+]?\d+(,[+]?\d+)*$/)), Validators.minLength(10)]),
+      durationHours: new UntypedFormControl(null, [Validators.required])
+    });
     this.vehicleCols = ['vin'];
     this.getAllUsers();
     this.getAllGeofenceUsers(this.selectedGeofence.geofenceId)

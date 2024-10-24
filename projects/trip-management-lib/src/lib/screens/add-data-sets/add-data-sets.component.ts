@@ -1,5 +1,5 @@
 import { Component, HostListener, OnInit, ViewChild, ElementRef, OnDestroy } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BatteryRangeControllerService } from 'api-lib';
@@ -34,7 +34,7 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
   };
   pageTitle = '';
   breadCrumb = '';
-  dataUploadForm: FormGroup;
+  dataUploadForm: UntypedFormGroup;
   algorithmsList: [];
   selectedAlgorithm: any = 'EV_RANGE_PREDICTION';
   public apiUrl: any;
@@ -245,10 +245,10 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
     if (this.dataSet) {
       title = this.dataSet.title;
     }
-    this.dataUploadForm = new FormGroup({
-      algorithm: new FormControl(this.selectedAlgorithm, [Validators.required]),
-      dataSetTitle: new FormControl(title, [Validators.required, Validators.maxLength(99)]),
-      vin: new FormControl(this.vin, [Validators.required, Validators.maxLength(17), Validators.minLength(3),
+    this.dataUploadForm = new UntypedFormGroup({
+      algorithm: new UntypedFormControl(this.selectedAlgorithm, [Validators.required]),
+      dataSetTitle: new UntypedFormControl(title, [Validators.required, Validators.maxLength(99)]),
+      vin: new UntypedFormControl(this.vin, [Validators.required, Validators.maxLength(17), Validators.minLength(3),
       Validators.pattern(/^[A-Za-z0-9_-]+$/)])
     });
   }

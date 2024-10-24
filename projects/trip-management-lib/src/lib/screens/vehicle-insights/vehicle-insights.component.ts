@@ -3,13 +3,12 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { BatteryRangeControllerService } from 'api-lib';
 import { IntercomService } from 'common-lib';
-import * as Highcharts from 'highcharts';
+import  Highcharts from 'highcharts';
 import { Subscription } from 'rxjs';
 
+import HighchartsMore from 'highcharts/highcharts-more';
+HighchartsMore(Highcharts);
 
-declare var require: any;
-const More = require('highcharts/highcharts-more');
-More(Highcharts);
 
 
 @Component({
