@@ -178,4 +178,14 @@ describe('SearchbarComponent', () => {
       { name: 'Alice', city: 'Chicago' }
     ]);
   });
+
+  it('should initialize filterDataKeys with all keys if searchLabels is empty', () => {
+    component.searchLabels = [];
+    component.content = [
+      { name: 'John', age: 30, city: 'New York' },
+      { name: 'Jane', age: 25, city: 'Los Angeles' }
+    ];
+    component.updateSearchModel('');
+    expect(component.filterDataKeys).toEqual(['name', 'age', 'city']);
+  });
 });

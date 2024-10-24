@@ -71,4 +71,35 @@ describe('MenuListItemComponent', () => {
     expect(component.router.navigate).not.toHaveBeenCalledWith(['']);
     expect(expanded).toEqual(!component.expanded);
   });
+
+  it('should set isMobileView to false when mobileQuery does not match', () => {
+    component.mobileQuery = {
+      matches: false,
+      media: '',
+      onchange: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: (event: Event) => true
+    };
+  
+    component.ngOnInit();
+    expect(component.isMobileView).toBe(false);
+  });
+
+  it('should open a new window for ota-groups route', () => {
+    spyOn(window, 'open');
+  
+    component.onItemSelected({
+      displayName: 'DASHBOARD',
+      iconName: 'dashboard',
+      disabled: false,
+      route: 'screens/ota-groups'
+    });
+  
+    expect(window.open).toHaveBeenCalledTimes(1);
+    expect(window.open).toHaveBeenCalledWith('/ota-groups/', '_blank');
+  });
+
 });
