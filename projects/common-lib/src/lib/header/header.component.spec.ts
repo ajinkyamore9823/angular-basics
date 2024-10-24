@@ -96,4 +96,13 @@ describe('HeaderComponent', () => {
     expect(result).toEqual('JD');
   });
 
+  it('should call getProfileLetters with first and last names when name has multiple words', () => {
+    const name = 'John Doe Smith';
+    spyOn(component, 'getProfileLetters');
+    component.getCustomerProfileLetters(name);
+  
+    expect(component.getProfileLetters).toHaveBeenCalledTimes(1);
+    expect(component.getProfileLetters).toHaveBeenCalledWith('John', 'Smith');
+  });
+
 });

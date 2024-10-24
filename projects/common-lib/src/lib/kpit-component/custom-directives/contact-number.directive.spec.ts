@@ -74,4 +74,13 @@ describe('maximumAllowedInputDirective', () => {
         fixture.detectChanges();
         expect(directive.onPaste( { key: '1', target:{value:'1'} })).toBeTruthy();
     });
+
+    it('should return false when input length is greater than or equal to maximum allowed length on keypress', () => {
+        const directive = new maximumAllowedInputDirective();
+        directive.maximumAllowedInputLength = 2;
+        inputEl.triggerEventHandler('keypress', { key: '3', target: { value: '12' } });
+        fixture.detectChanges();
+        expect(directive.onInput({ key: '3', target: { value: '12' } })).toBeFalsy();
+      });
+
 });

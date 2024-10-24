@@ -472,4 +472,62 @@ describe('CardListSidebarComponent', () => {
     });
   });
 
+  it('should set showtrips to true when selectedModule is trip-mgmt11', () => {
+    mockLocalStorageService.getItem.and.returnValue(JSON.stringify('trip-mgmt11'));
+    component.selectedModule = 'trip-mgmt11';
+  
+    component.ngOnInit();
+  
+    expect(component.showtrips).toBe(true);
+  });
+
+  it('should sort alphabetically when searchModel is not empty and listOptions.paginationEnabled is true', () => {
+    component.listOptions = {
+      paginationEnabled: true,
+      sortKeys: [],
+      sortLabels: [], 
+      list: [
+        { id: 1, name: 'Vehicle 2' },
+        { id: 2, name: 'Vehicle 1' },
+        { id: 3, name: 'Vehicle 3' }
+      ],
+      onSelectItem: jasmine.createSpy('onSelectItem'),
+      onDeleteItem: jasmine.createSpy('onDeleteItem'),
+      showDelete: false 
+    };
+    mockLocalStorageService.getItem.and.returnValue(JSON.stringify('trip-mgmt'));
+    const search = { search: 'a', value: component.listOptions.list };
+    spyOn(component, 'sortAlphabateically');
+  
+    component.afterSearch(search);
+  
+    expect(component.sortAlphabateically).toHaveBeenCalledTimes(1);
+    expect(component.sortAlphabateically).toHaveBeenCalledWith(component.listOptions.list, 'id');
+  });
+
+  it('should sort alphabetically when listOptions.paginationEnabled is false and searchModel is not empty', () => {
+    component.listOptions = {
+      paginationEnabled: false,
+      sortKeys: [],
+      sortLabels: [],
+      list: [
+        { id: 1, name: 'Vehicle 2', otherKey: 'otherValue' },
+        { id: 2, name: 'Vehicle 1', otherKey: 'otherValue' },
+        { id: 3, name: 'Vehicle 3', otherKey: 'otherValue' }
+      ],
+      onSelectItem: jasmine.createSpy('onSelectItem'),
+      onDeleteItem: jasmine.createSpy('onDeleteItem'),
+      showDelete: false
+    };
+    mockLocalStorageService.getItem.and.returnValue(JSON.stringify('trip-mgmt'));
+    const search = { search: 'a', value: component.listOptions.list };
+    spyOn(component, 'sortAlphabateically');
+    component.sortIndex = 1; 
+  
+    component.afterSearch(search);
+  
+    expect(component.sortAlphabateically).toHaveBeenCalledTimes(1);
+    expect(component.sortAlphabateically).toHaveBeenCalledWith(component.listOptions.list, 'name');
+  });
+
 });

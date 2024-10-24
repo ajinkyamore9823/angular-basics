@@ -50,6 +50,19 @@ describe('CustomPaginaterComponent', () => {
     expect(component.nextPageDisabled).toBe(true);
   });
 
+  it('should enable next button when hasNextPage() is true', () => {
+    // Set the input properties
+    component.length = 10; // For example, set the total number of items
+    component.pageSize = 5; // For example, set the page size
+    component.pageIndex = 0; // For example, set the current page index
+  
+    // Call the method under test
+    component.checkButtonDisable();
+  
+    // Assert that nextPageDisabled is set to false since hasNextPage() is true for pageIndex 0
+    expect(component.nextPageDisabled).toBe(false);
+  });
+
   it('should set pageIndex to 0 and call onPageOptionsChange() on firstPage()', () => {
     // Set the input properties and initialize pageIndex to a non-zero value
     component.length = 20; // For example, set the total number of items

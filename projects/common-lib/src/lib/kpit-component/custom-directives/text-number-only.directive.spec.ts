@@ -46,4 +46,10 @@ describe('TextNumberOnlyDirective', () => {
         expect(directive.onInput( { keyCode: 60 })).toBeFalsy();
         expect(directive.onInput( { keyCode: 95 })).toBeFalsy();
     });
+
+    it('should return false when allowSpaces is false and charCode is 32', () => {
+        const directive = new TextNumberOnlyDirective();
+        directive.allowSpaces = false;
+        expect(directive.onInput({ keyCode: 32 })).toBeFalsy();
+      });
 });

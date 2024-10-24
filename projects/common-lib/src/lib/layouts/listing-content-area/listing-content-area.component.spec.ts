@@ -87,4 +87,18 @@ describe('ListingContentAreaComponent', () => {
     expect(component.viewDevicesClicked.emit).toHaveBeenCalledWith(mockEvent);
   });
 
+  it('should emit the event when vehicleChange is called', () => {
+    spyOn(component.onGetVehicle, 'emit');
+    component.vehicleChange();
+    expect(component.onGetVehicle.emit).toHaveBeenCalledTimes(1);
+    expect(component.onGetVehicle.emit).toHaveBeenCalledWith();
+  });
+
+  it('should emit the event when emitGetAllDevice is called', () => {
+    spyOn(component.getAllDevices, 'emit');
+    component.emitGetAllDevice();
+    expect(component.getAllDevices.emit).toHaveBeenCalledTimes(1);
+    expect(component.getAllDevices.emit).toHaveBeenCalledWith();
+  });
+
 });
