@@ -516,6 +516,19 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   @ViewChild("vehicleBrandDrop") public vehicleBrandDrop: MatSelect;
   private debounceVehicleSearchFun = _.debounce(() => this.getVehicleList(true), 1000, true);
 
+  pageSizeOptionsForSelectedVeh = [
+    { value: "10" },
+    { value: "15" },
+    { value: "20" },
+    { value: "30" },
+    { value: "50" },
+  ];
+  selectedPageSizeForSelectedVeh = 20;
+  PAGES_FOR_SELECTED_VEH = 10;
+  CURR_PAGE_SELECTED_VEH = 1;
+  paginatedSelectedVehicles = [[]];
+
+
   //---------------- VEHICLE variables ends here ----------------
 
   // selectedCustomerSubscription: Subscription;
@@ -1397,12 +1410,14 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   updateSelectedSearchModelForVehicle($event:string){
+    this.CURR_PAGE_SELECTED_VEH = 1;
     const text = $event.toLowerCase();
     if (text){
       this.selectedVehicleView = this.selectedVehicleViewOriginalData.filter((x: any) => x.vin.toLowerCase().includes(text));
     } else {
       this.selectedVehicleView = this.selectedVehicleViewOriginalData;
     }
+    this.handlePaginationForSelectedVehicle();
   }
 
   onSelectDeviceView(device) {
@@ -1439,6 +1454,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     } else {
       this.selectedVehicleView = this.selectedVehicleView.sort((a, b) => (a.hierarchy[event.value] > b.hierarchy[event.value]) ? 1 : -1);
     }
+    this.handlePaginationForSelectedVehicle();
   }
 
   changeView(view: string) {
@@ -2146,6 +2162,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
       this.selectedVehiclesList.splice(ind,1);
     }
     this.handleSelectedVehicle();
+    // this.handlePaginationForSelectedVehicle();
   }
 
   viewSelectedForVehicleClick() {
@@ -2165,6 +2182,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
         });
 
         this.selectedVehicleViewOriginalData = this.selectedVehicleView;
+        this.handlePaginationForSelectedVehicle()
 
       }, (err) => {
         //Error Message
@@ -2211,13 +2229,28 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     this.getVehicleList();
   }
 
-  preventKeyEvents(event)
-  {
+  preventKeyEvents(event){
     if(event.key == 'Enter')
     {
       event.preventDefault();
       this.mapSearch();
     }
+  }
+
+  afterPageSelectedForSelectedVeh(e){
+    this.CURR_PAGE_SELECTED_VEH = e;
+  }
+
+  afterSelectingPageSizeForSelectedVeh(e){
+    this.CURR_PAGE_SELECTED_VEH = 1;
+    this.selectedPageSizeForSelectedVeh = e.value;
+    this.handlePaginationForSelectedVehicle();
+  }
+
+  handlePaginationForSelectedVehicle(){
+    this.paginatedSelectedVehicles = PaginationComponent.processPages(this.selectedVehicleView,this.PAGES_FOR_SELECTED_VEH,this.selectedPageSizeForSelectedVeh);
+    this.PAGES_FOR_SELECTED_VEH = this.paginatedSelectedVehicles.length;
+
   }
 
 }
