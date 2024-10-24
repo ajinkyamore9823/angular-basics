@@ -1270,6 +1270,20 @@ describe('SoftwareNewCampaignScreenComponent', () => {
   //   expect(component.createCampaignData.deviceGroupId).toBe(item.deviceGroupId);
   // });
 
+  it('should handle empty device list', () => {
+    const mockResponse = { content: [] };
+    
+    spyOn(deviceGroupControllerService, 'getDeviceGroupSummaryUsingGET').and.returnValue(of(mockResponse));
+
+    component.getDeviceByGroupId(1);
+
+    expect(component.devices).toEqual([]);
+    expect(component.devicesForFilter).toEqual([]);
+    expect(component.devicesFound).toBe(0);
+    expect(component.createCampaignData.devices).toEqual([]);
+    expect(component.PAGES).toBe(0);
+  });
+
   it('should update selectedDeviceGroup and set createCampaignData.devices to an empty array when selectedDevice is not "Device Groups"', () => {
     // Arrange
     const item = { deviceGroupId: 1, /* Add other necessary properties for your test */ };
@@ -2750,6 +2764,21 @@ describe('SoftwareNewCampaignScreenComponent', () => {
   //   expect(component.child.selectTab).toHaveBeenCalledWith(1);
   //   expect(component.forCampBtnValue.changeSftCampBtn).toHaveBeenCalled();
   // }));
+
+
+  it('should handle package repositories tab with package data count', fakeAsync(() => {
+    component.activeTab = component.PACKAGE_REPOSITORIES;
+    component.packageDataCount = 1;
+
+    component.createCampaign();
+    tick(1000);
+
+    expect(component.selectedPackage).toBe(component.createCampaignData.packageData);
+    expect(component.selectedDevicesCount).toBe(component.createCampaignData.devices.length);
+    expect(component.activeTab).toBe(component.DEVICES);
+    expect(component.child.selectTab).toHaveBeenCalledWith(1);
+    expect(component.childComponent.onCreateCampaignClicked).toHaveBeenCalled();
+  }));
 
   it('should handle devices tab', fakeAsync(() => {
     component.activeTab = component.DEVICES;
