@@ -142,4 +142,17 @@ describe('TrimFormFieldDirective', () => {
     // Check if onChange was called with the trimmed value
     expect(onChangeSpy).toHaveBeenCalledWith('test');
   });
+
+  it('should set attribute when type is not text', () => {
+    directive.type = 'password';
+    const input = inputEl.nativeElement;
+    spyOn(input, 'setAttribute');
+  
+    directive.writeValue('test');
+  
+    fixture.detectChanges();
+  
+    expect(input.setAttribute).toHaveBeenCalledTimes(1);
+    expect(input.getAttribute('value')).toBe(null);
+  });
 });

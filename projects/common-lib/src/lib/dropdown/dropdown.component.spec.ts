@@ -155,4 +155,13 @@ describe('DropdownComponent', () => {
     const result = component.convertDateForLabel('2023-08-27');
     expect(result).toBe('COMMON.SELECT');
   });
+
+  it('should update the label to the key of the selected option when key is defined', () => {
+    component.disabled = false;
+    component.options = [{ id: 'Option 1', name: 'Option 1' }, { id: 'Option 2', name: 'Option 2' }];
+    component.key = 'name';
+    const label = component.options[0];
+    component.onClick(label);
+    expect(component.label).toBe('Option 1');
+  });
 });

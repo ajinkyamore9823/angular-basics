@@ -25,7 +25,7 @@ describe('ErrorPopupComponent', () => {
         MatSnackBar,SnackBarService,OverlayModule,
         { provide: IntercomService, useValue: { getISub: () => of({ customerId: 1 }) } },
         { provide: ErrorHandlingService, useFactory: errorHandlingServiceStub },
-        { provide: MatDialogRef, useValue: {} },
+        { provide: MatDialogRef, useValue: { close: () => {} } },
         { provide: MatDialog, useValue: {} }, 
         { provide: MAT_DIALOG_DATA, useValue: {
           closable : true,
@@ -48,5 +48,14 @@ describe('ErrorPopupComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should close the dialog when onClose is called', () => {
+    spyOn(component.dialogRef, 'close');
+  
+    component.onClose();
+  
+    expect(component.dialogRef.close).toHaveBeenCalledTimes(1);
+    expect(component.dialogRef.close).toHaveBeenCalledWith({});
   });
 });

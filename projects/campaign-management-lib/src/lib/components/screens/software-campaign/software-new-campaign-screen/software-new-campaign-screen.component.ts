@@ -942,7 +942,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     if (packageDetails !== null) {
       packageDetails = JSON.parse(packageDetails);
     }
-    let dgSearchCriteria = `{\"$and\":[{\"customer_id\":${selectedCustomer.customerId}},{\"\device_type":\"${packageDetails['data']['targetType']}\"}]}`;
+    let dgSearchCriteria = `{\"$and\":[{\"customer_id\":${selectedCustomer?.customerId}},{\"\device_type":\"${packageDetails['data']['targetType']}\"}]}`;
     this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({ filterCriteria: dgSearchCriteria } as any, 0, 1000).subscribe((x: any) => {
       this.deviceGroups = x.content;
       this.listOptions.list = this.deviceGroups;

@@ -571,6 +571,9 @@ describe('ViewDeviceGroupComponent', () => {
     });
     fixture = TestBed.createComponent(ViewDeviceGroupComponent);
     component = fixture.componentInstance;
+    const geoFenceMapMock = document.createElement('div');
+    geoFenceMapMock.id = 'geoFenceMap';
+    document.body.appendChild(geoFenceMapMock);
     router = TestBed.inject(Router);
     intercomService = TestBed.inject(IntercomService);
     httpClient = TestBed.inject(HttpClient);
@@ -579,6 +582,13 @@ describe('ViewDeviceGroupComponent', () => {
 
     dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
 
+  });
+  afterEach(() => {
+    // Clean up the DOM after each test
+    const geoFenceMapMock = document.getElementById('geoFenceMap');
+    if (geoFenceMapMock) {
+      geoFenceMapMock.remove();
+    }
   });
 
   it('should unsubscribe from selectedCustomerSubscription on component destruction', () => {
