@@ -3,6 +3,7 @@ import { SignalRService } from './signal-r.service';
 import { LocalStorageService } from './local-storage.service';
 import { CryptoServiceService } from './crypto-service.service';
 import { HubConnection } from '@microsoft/signalr';
+import * as signalR from '@microsoft/signalr';
 
 describe('SignalRService', () => {
   let service: SignalRService;
@@ -22,6 +23,8 @@ describe('SignalRService', () => {
 
     localStorageServiceSpy.getItem.and.returnValue(JSON.stringify(mockConfig));
     cryptoServiceSpy.decryptData.and.returnValue(mockConfig);
+
+    
 
     TestBed.configureTestingModule({
       providers: [
@@ -107,4 +110,43 @@ describe('SignalRService', () => {
     expect(service.isConnectionClose).toBeTruthy();
     expect(mockHubConnection.stop).toHaveBeenCalled();
   }));
+  it('should handle reconnection with correct delay when elapsed time is 0', () => {
+    service.startConnection();
+    const nextRetryDelay = (service['hubConnection'] as any)['_reconnectPolicy'].nextRetryDelayInMilliseconds({ elapsedMilliseconds: 0 });
+    expect(nextRetryDelay).toBe(0);
+  });
+
+  it('should handle reconnection with configured delay when within timeout', () => {
+    service.startConnection();
+    const nextRetryDelay = (service['hubConnection'] as any)['_reconnectPolicy'].nextRetryDelayInMilliseconds({ 
+      elapsedMilliseconds: 10000 // 10 seconds
+    });
+    expect(nextRetryDelay).toBe(mockConfig.webhookReconnectionRetryDelayInSeconds * 1000);
+  });
+
+  it('should stop reconnection when elapsed time exceeds timeout', () => {
+    service.startConnection();
+    const nextRetryDelay = (service['hubConnection'] as any)['_reconnectPolicy'].nextRetryDelayInMilliseconds({ 
+      elapsedMilliseconds: 301000 // 301 seconds, exceeding the 300 second timeout
+    });
+    expect(nextRetryDelay).toBeNull();
+  });
+
+  // Test for non-VehicleUpdateStatus event
+  it('should not process non-VehicleUpdateStatus events', () => {
+    const mockHubConnection = {
+      on: (event: string, callback: Function) => {
+        callback('id', 'OtherEventType', 'subject', 'eventTime', JSON.stringify({ data: { test: 'value' } }));
+      },
+      onreconnected: jasmine.createSpy('onreconnected')
+    } as unknown as HubConnection;
+    
+    service['hubConnection'] = mockHubConnection;
+    spyOn(service.statusChange, 'next');
+    
+    service.addTransferChartDataListener();
+    
+    expect(service.statusChange.next).not.toHaveBeenCalled();
+    expect(service.data).not.toEqual({ test: 'value' });
+  });
 });
