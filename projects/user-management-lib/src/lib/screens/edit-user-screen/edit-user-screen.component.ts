@@ -104,7 +104,11 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     });
     
     this.userModel = this.selectedUser;
-    console.log('user to edit', this.selectedUser);
+
+    this.savedUserMobileCode = {
+      dialCode: this.selectedUser.dialCode || '+1',
+      countryCode: this.selectedUser.countryCode || 'US'
+    }
     this.updateUserForm.patchValue(this.selectedUser);
     
     if (!this.selectedUser) {
@@ -117,7 +121,6 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
 
           this.userResourceService.getUserDetailsByIdUsingGET(userId).subscribe((userDetails: any) => {
             this.intercom.setPersist('selectedUser', userDetails);
-            console.log('next', userDetails);
             this.customers = userDetails.customers;
           });
 
@@ -158,14 +161,12 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed', result);
       this.customers = result;
       this.updateUserForm.patchValue({
         customers: result.map((r: {
           name: any;
         }) => r.name).join(', ')
       });
-      console.log('editCustomer--',this.customers);
     });
   }
 
@@ -224,7 +225,9 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   
         this.userResourceService.updateUserUsingPUT(this.userModel.userId, {
           ...this.userModel,
-          ...this.updateUserForm.value
+          ...this.updateUserForm.value,
+          countryCode: this.selectedCountry?.countryCode || '+1',
+          dialCode: this.selectedCountry?.dialCode || 'US',
         }).subscribe((d) => {
   
           this.patchCustomers(this.userModel.userId);
@@ -269,11 +272,9 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     if (customers instanceof Array) { } else {
       customers = customers.split(', ');
     }
-    console.log('customers from patch--',customers);
     this.userResourceService.updateUserCustomerUsingPUT({
       customers
     }, userId).subscribe((d) => {
-      console.log(d);
     });
   }
 
@@ -283,11 +284,9 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       roles = roles.split(',').map(s => s.trim());
       // roles = [...roles.trim()];
     }
-    console.log('roles from patch--',roles);
     this.userResourceService.updateUserRoleUsingPUT(userId, {
       roles
     }).subscribe((d) => {
-      console.log('d from edit role',d);
     });
   }
 
