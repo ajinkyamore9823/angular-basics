@@ -1523,7 +1523,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     this.activeTab = tab;
     if (this.selectedGeofence.assetType === "DEVICE") {
       this.getAllAssetmappings();
-      this.clearAllSelectedDevices();
+      this.resetDeviceData();
     }
   }
   clearAllSelectedDevices() {
@@ -1557,15 +1557,11 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   onSelectDevice(device) {
-    if (this.selectedDevices.length && this.selectedDevices.some(e => e.deviceId === device.deviceId)) {
-      this.selectedDevices = this.selectedDevices.filter(e => e.deviceId !== device.deviceId);
-      // this.isDisabled = false;
-    }
-    else if (this.selectedDevices.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length) {
-      this.selectedDevices = this.selectedDevices.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } });
-      // this.selectedDevicesView = this.selectedDevicesView.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } })
-    } else {
+    let ind = this.selectedDevices.findIndex(ele => ele.deviceId === device.deviceId);
+    if(ind === -1){
       this.selectedDevices.push(device)
+    }else{
+      this.selectedDevices.splice(ind,1)
     }
   }
 
@@ -1642,19 +1638,16 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
         let vehicleIds = this.selectedVehicles.map(vehicle => vehicle.vin);
         let deviceIds = this.selectedDevices.map(device => device.deviceId);
 
-        // if (deleteAssetMappingsReqDTO.assetType == 'DEVICE') {
-        //   deleteAssetMappingsReqDTO.assetIds = deviceIds;
-        // } else {
-        //   deleteAssetMappingsReqDTO.assetIds = vehicleIds;
-        // }
-        deleteAssetMappingsReqDTO['assetIds'] = vehicleIds;
-
-
+        if (this.selectedGeofence.assetType == 'DEVICE') {
+          deleteAssetMappingsReqDTO.assetIds = deviceIds;
+        } else {
+          deleteAssetMappingsReqDTO.assetIds = vehicleIds;
+        }
 
 
         this.geofenceAssetMappingControllerService.deleteGeofenceAssetMappingsByGeoIdAndAssetIdListUsingPUT(deleteAssetMappingsReqDTO, this.selectedGeofence.geofenceId).subscribe((resp: any) => {
           if (resp) {
-            this.clearAllSelectedVehicles();
+            this.resetDeviceData();
             this.getAllAssetmappings();
             let successMessage = resp.message ? resp.message : updated_geo_unmap_success;
             this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
@@ -1709,14 +1702,15 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
 
         let vehicleIds = this.selectedVehicles.map(vehicle => vehicle.vin);
         let deviceIds = this.selectedDevices.map(device => device.deviceId);
-        if (geofenceAssetMapppingReqDTO.assetTypeName == 'DEVICE') {
+        if (this.selectedGeofence.assetType == 'DEVICE') {
           geofenceAssetMapppingReqDTO.assetIds = deviceIds;
+          geofenceAssetMapppingReqDTO.assetTypeName = 'DEVICE';
         } else {
           geofenceAssetMapppingReqDTO.assetIds = vehicleIds;
         }
         this.geofenceAssetMappingControllerService.createGeofenceAssetMappingUsingPOST(geofenceAssetMapppingReqDTO).subscribe((resp) => {
           if (resp) {
-            this.clearAllSelectedVehicles();
+            this.resetDeviceData();
             this.getAllAssetmappings()
             let successMessage = resp.msg ? resp.msg : updated_asset_mapped;
             this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
@@ -2272,6 +2266,14 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       this.CURR_PAGE_UNMAPPED = 1;
       this.handleUnMappedVehiclePagination();
     }
+  }
+
+  resetDeviceData(){
+    this.devices?.forEach((x: any) => {
+      x.isChecked = false;
+    });
+    this.selectedDevices = [];
+    this.selectedDevicesView = [];
   }
 
 
