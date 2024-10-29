@@ -228,4 +228,45 @@ describe('CalenderComponent', () => {
     component.dateObject = moment('2023-08-15');
     expect(component.month()).toBe('August');
   });
+
+  it('should set dateObject to the provided value if value is truthy', () => {
+    const testValue = '2023-08-28';
+    component.value = testValue;
+    
+    component.ngOnInit();
+  
+    expect(component.dateObject.format()).toBe(moment(testValue).format());
+  });
+
+  it('should show invalid end date error if the selected date is invalid', () => {
+    const mockDay = {
+      date: 15,
+      month: 7,
+      year: 2023,
+      isCurrentMonth: true,
+      isEmpty: false
+    };
+  
+    spyOn(component, 'isValidEndDate').and.callFake(() => false);
+    spyOn(component, 'showInvalidEndDateError');
+  
+    component.onDaySelect(mockDay);
+  
+    expect(component.showInvalidEndDateError).toHaveBeenCalledTimes(1);
+  });
+
+  it('should show invalid end date error if the saved date is invalid', () => {
+    const testDate = moment('2023-08-28');
+    component.selectedDay = testDate;
+    component.selectedTime = '02:30 PM';
+    component.startDate = new Date('2023-09-01'); 
+  
+    spyOn(component, 'isValidEndDate').and.callFake(() => false);
+    spyOn(component, 'showInvalidEndDateError');
+  
+    component.afterDateSaved();
+  
+    expect(component.showInvalidEndDateError).toHaveBeenCalledTimes(1);
+  });
+
 });

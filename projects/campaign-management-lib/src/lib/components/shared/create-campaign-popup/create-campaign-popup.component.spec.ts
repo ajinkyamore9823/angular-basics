@@ -14,7 +14,7 @@ import { DeviceReportResponseDTO } from 'projects/api-lib/src/model/deviceReport
 import { DeviceDTO } from 'api-lib/model/deviceDTO';
 import { BatchDetailResourceService, CampaignRequestResourceService, DeviceUpdateResourceService, KdmServerResourceService, ManifestVersionResourceService, SoftwareVersionResourceService } from 'api-lib';
 
-(global as any).bigInt = (value: string | number) => {
+(window as any).bigInt = (value: string | number) => {
   if (typeof value === 'number' && !Number.isInteger(value)) {
     return value.toString(); // Return string for non-integer numbers
   }

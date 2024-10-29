@@ -16,7 +16,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { NgxOrgChartModule } from 'ngx-org-chart';
+// import { NgxOrgChartModule } from 'ngx-org-chart';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
@@ -72,7 +72,8 @@ import { RemoveConfirmPopupComponent } from './components/shared-json-editor/rem
 import { AddPopupComponent } from './components/shared-json-editor/add-popup/add-popup.component';
 import { Configuration, OtaTypeResourceService, ProtocolResourceService } from 'api-lib';
 import { DeviceManagementLibService } from './device-management-lib.service';
-import { FaultResolutionPopupComponent } from './components/fault-resolution-popup/fault-resolution-popup.component';import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { FaultResolutionPopupComponent } from './components/fault-resolution-popup/fault-resolution-popup.component';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -147,7 +148,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatButtonModule,
     MatIconModule,
     MatFormFieldModule,
-    NgxOrgChartModule,
+    // NgxOrgChartModule,
     MatDialogModule,
     MatCheckboxModule,
     MatRadioModule,

@@ -296,16 +296,6 @@ export function HttpLoaderFactory(http: HttpClient) {
     ErrorPopup,
     MobileCodeDropdownComponent
   ],
-  entryComponents: [
-    CustomToolTipComponent, ScrollabelTabsComponent, PopupComponent,
-    GenericListSidebarComponent, NavSidebarComponent, HeaderComponent,
-    CustomerSelectionDropdownComponent, NestedCollapsibleTableComponent,
-    DropdownComponent, PaginationComponent, TabsComponent, ConfigListingSidebarComponent,
-    BaseLayoutComponent, CreationContentAreaComponent, ButtonComponent, DataTableLibComponent,
-    ListingSidebarComponent, SearchbarComponent, ListingContentAreaComponent,
-    TabsContentAreaComponent, SimplePopupComponent, AlertComponent, DashboardComponent,
-    AlertMessageComponent, TruncatePipe, CalenderComponent, SelectSearchComponent, DeviceCardComponent, HasPermissionDirective, SuccessPopup, ErrorPopup,MobileCodeDropdownComponent
-  ],
   providers: [
     ErrorHandlingService,
     BsModalRef,

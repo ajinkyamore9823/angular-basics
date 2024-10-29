@@ -142,9 +142,9 @@ describe("NewDeviceScreenComponent", () => {
     });
   });
 
-  describe("saveDevice", () => {
+//   describe("saveDevice", () => {
 
-  });
+//   });
 
   describe("afterSelectingProtocol", () => {
     it("should update selectedProtocolId and selectedProtocolOption", () => {
@@ -168,15 +168,15 @@ describe("NewDeviceScreenComponent", () => {
     });
   });
 
-  //   describe('ngOnDestroy', () => {
-  //     it('should unsubscribe from selectedCustomerSubscription', () => {
-  //       const spy = spyOn(component.selectedCustomerSubscription, 'unsubscribe');
+    // describe('ngOnDestroy', () => {
+    //   it('should unsubscribe from selectedCustomerSubscription', () => {
+    //     const spy = spyOn(component.selectedCustomerSubscription, 'unsubscribe');
 
-  //       component.ngOnDestroy();
+    //     component.ngOnDestroy();
 
-  //       expect(spy).toHaveBeenCalled();
-  //     });
-  //   });
+    //     expect(spy).toHaveBeenCalled();
+    //   });
+    // });
 
 
 
@@ -224,7 +224,7 @@ describe("NewDeviceScreenComponent", () => {
 
 
 
-  // new UT
+//   // new UT
 
 
 
@@ -547,7 +547,7 @@ describe("NewDeviceScreenComponent", () => {
 
 
 
-  // new UT
+//   // new UT
 
 
 
@@ -608,19 +608,19 @@ describe("NewDeviceScreenComponent", () => {
 
 
 
-  // it('should log an error when getProtocolList fails', () => {
+//   it('should log an error when getProtocolList fails', () => {
 
-  //   const deviceServiceSpy = jasmine.createSpyObj('DeviceManagementService', ['getProtocolList', 'getOTAListList']);
-  //   // Arrange: Make the getProtocolList call return an error
-  //   const errorResponse = { status: 500, message: 'Internal Server Error' };
-  //   deviceServiceSpy.getProtocolList.and.returnValue(throwError(errorResponse));
-  //   spyOn(console, 'error');
-  //   // Act: Call ngOnInit to trigger the service call
-  //   component.ngOnInit();
+//     const deviceServiceSpy = jasmine.createSpyObj('DeviceManagementService', ['getProtocolList', 'getOTAListList']);
+//     // Arrange: Make the getProtocolList call return an error
+//     const errorResponse = { status: 500, message: 'Internal Server Error' };
+//     deviceServiceSpy.getProtocolList.and.returnValue(throwError(errorResponse));
+//     spyOn(console, 'error');
+//     // Act: Call ngOnInit to trigger the service call
+//     component.ngOnInit();
 
-  //   // Assert: Check that console.error was called with the correct error
-  //   expect(console.error).toHaveBeenCalledWith('Error fetching Protocol List:', errorResponse);
-  // });
+//     // Assert: Check that console.error was called with the correct error
+//     expect(console.error).toHaveBeenCalledWith('Error fetching Protocol List:', errorResponse);
+//   });
 
 
 

@@ -5,12 +5,11 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, TrackDeviceControllerService, BlobFileResourceService, DeviceUpdateResourceService, FleetResourceService } from 'api-lib';
 import { ConfirmationPopupComponent } from '../../components/confirmation-popup/confirmation-popup.component';
 import { SuccessPopupComponent } from '../../components/success-popup/success-popup.component';
-import * as _moment from 'moment';
+import moment from 'moment';
 import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { saveAs } from 'file-saver';
 
-const moment = _moment;
 
 import { Subscription } from 'rxjs';
 
@@ -1986,13 +1985,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.showFilter = !this.showFilter;
   }
 
-  onDownloadClick(format: string) {
+  onDownloadClick(format: string,event:any) {
     const vehicleCount = this.totalVehicles;
     const fileFormat = format;
     const translatedDescription = this.translateService.instant(
       'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLES_DOWNLOAD_MSG',
       { vehicleCount, fileFormat }, 
     );
+    event.target.blur();
     const dialogRef = this.dialog.open(DownloadPopupComponent, {
       data: {
         msg: translatedDescription,

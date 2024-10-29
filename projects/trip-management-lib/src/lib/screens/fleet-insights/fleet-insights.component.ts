@@ -1,14 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { IntercomService } from 'common-lib';
 import { BatteryRangeControllerService } from 'api-lib';
-import * as Highcharts from 'highcharts';
+import  Highcharts from 'highcharts';
 import { Router } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-
-
-declare var require: any;
-const More = require('highcharts/highcharts-more');
-More(Highcharts);
+import HighchartsMore from 'highcharts/highcharts-more';
+HighchartsMore(Highcharts);
 
 @Component({
     selector: 'lib-fleet-insights',

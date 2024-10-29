@@ -4,10 +4,10 @@
 import { Component, Input, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { DeviceResourcesService, MessageDataReqDTO } from 'api-lib';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 
 
-const moment = moment_;
+// const moment = moment_;
 
 @Component({
   selector: 'lib-device-message',

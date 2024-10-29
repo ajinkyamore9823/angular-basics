@@ -1,5 +1,5 @@
 <div fxLayout="row" fxLayoutAlign="center center" class="upload-container">
-    <div class="upload-col" appDrag (files)="filesDropped($event)" fxLayout="row" fxLayoutAlign="center center" [ngStyle.lt-md]="{'padding.px': 20}">
+    <div class="upload-col" appDrag (files)="filesDropped($event)" fxLayout="row" fxLayoutAlign="center center" ngStyle.lt-md="{'padding.px': 20}">
 
        <div class="h-100">
                 <img src="{{'assets/img/icon/' + fileType + '_icon.svg'}}" alt="succesful-icon">

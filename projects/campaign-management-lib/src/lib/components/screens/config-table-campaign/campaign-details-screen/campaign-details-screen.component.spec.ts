@@ -83,7 +83,7 @@ describe('CampaignDetailsScreenComponent', () => {
     });
     fixture = TestBed.createComponent(CampaignDetailsScreenComponent);
     component = fixture.componentInstance;
-    (global as any).bigInt = BigInt;
+    (window as any).bigInt = BigInt;
   });
 
   it('can load instance', () => {

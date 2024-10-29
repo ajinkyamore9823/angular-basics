@@ -9,7 +9,7 @@
             (afterTabSelected)="afterTabSelected($event)"></tabs>
         </div>
         <div class="tab-right-side-buttons">
-            <button *ngIf="isDelete" class="kamp-primary-delete-button"
+            <button *ngIf="isDelete" class="kamp-primary-delete-button red-delete-button"
                 (click)="onGeofenceDelete(selectedGeofence);" title="Delete Geofence"
                 [disabled]="!selectedGeofence?.geofenceBaseConfig || selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
                 <i class="fa fa-trash"></i></button>
@@ -20,7 +20,7 @@
                 (click)="redirectToEditGeofence();" [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
                 {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.EDIT_GEOFENCE' | translate}}</button>
             <button *ngIf="isCreate" type="button" class="kamp-primary-button"
-                (click)="redirectToCreateGeofence();">
+                (click)="redirectToCreateGeofence();" [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
                 {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NEW_GEOFENCE' | translate}}</button>
         </div>
         <!-- <div class="row">
@@ -100,14 +100,14 @@
                     <div class="col-md-4 border-1">
                         <p class="m-0 pt-2 pd-mr"><label for="inputPassword5"
                                 class="form-label content-heading">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.TARGET_VEHICLES_DEVICES' | translate}}</label></p>
-                        <ng-container *ngIf="selectedVehicleView.length > 0 && selectedGeofence?.assetsCount !==0" >
-                            <p class="content-desc pd-mr">{{selectedVehicleView.length}}
-                            &nbsp;<span class="highlight"  (click)="snav3.toggle();getAllAssetmappings()"
+                        <ng-container *ngIf="geofenceAssignedVehicleCount && selectedGeofence?.assetsCount !==0" >
+                            <p class="content-desc pd-mr">{{geofenceAssignedVehicleCount}}
+                            &nbsp;<span class="highlight"  (click)="snav3.toggle();onViewDetailsClick()"
                                 >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIEW_DETAILS' | translate}}</span></p>
                         </ng-container>
                         <ng-container *ngIf="selectedGeofence?.assetsCount === 0" >
                             <p  class="content-desc pd-mr">{{selectedGeofence?.assetsCount}}
-                                &nbsp;<span class="highlight"  (click)="snav3.toggle();getAllAssetmappings()"
+                                &nbsp;<span class="highlight"  (click)="snav3.toggle();onViewDetailsClick()"
                                 >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIEW_DETAILS' | translate}}</span></p>        
                         </ng-container>
                                 
@@ -454,19 +454,13 @@
     <div class="col-md-12">
         <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
           <mat-sidenav #snav3 [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0"
-            position="end" class="row">
+            position="end" class="row" (closedStart)="vehicleSideNavClose()">
             <mat-nav-list>
               <div id="test1">
                 <div class="devices-count p-10">
-                  <span  *ngIf="activeTab== MAPPED_VEHICLES && selectedGeofence?.assetsCount !== 0" class="toolbar-filler vehicle-text">{{selectedVehicleView.length}} {{selectedGeofence?.assetType == 'DEVICE' ? ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DEVICES_FOUND'|translate) : ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLES_FOUND'|translate)}}</span>
-                  <span  *ngIf="activeTab== MAPPED_DEVICES && selectedGeofence?.assetsCount !== 0" class="toolbar-filler vehicle-text">{{selectedGeofence?.assetsCount}} {{selectedGeofence?.assetType == 'DEVICE' ? ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DEVICES_FOUND'|translate) : ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLES_FOUND'|translate)}}</span>
+                  <span  *ngIf="selectedGeofence?.assetType == 'DEVICE'" class="toolbar-filler vehicle-text">{{devices?.length}} {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DEVICES_FOUND' | translate }}</span>
+                  <span  *ngIf="selectedGeofence?.assetType == 'VEHICLE'" class="toolbar-filler vehicle-text">{{allVehiclesList?.length}} {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLES_FOUND' | translate }}</span>
                  
-                 <span  *ngIf="activeTab== MAP_MORE_VEHICLES && selectedGeofence?.assetsCount !== 0" class="toolbar-filler vehicle-text">{{filteredUnmappedVehicles.length}} {{selectedGeofence?.assetType == 'DEVICE' ? ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DEVICES_FOUND'|translate) : ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLES_FOUND'|translate)}}</span>
-                 <span  *ngIf="activeTab== MAP_MORE_DEVICES && selectedGeofence?.assetsCount !== 0" class="toolbar-filler vehicle-text">{{devices.length}} {{selectedGeofence?.assetType == 'DEVICE' ?  ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DEVICES_FOUND'|translate) : ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLES_FOUND'|translate)}}</span>
-                 
-                 <span  *ngIf="selectedGeofence?.assetsCount === 0 && activeTab== MAP_MORE_VEHICLES " class="toolbar-filler vehicle-text">{{vehicles.length}}{{selectedGeofence?.assetType == 'DEVICE' ?  ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DEVICES_FOUND'|translate) : ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLES_FOUND'|translate)}}</span>
-                 
-                 <span  *ngIf="selectedGeofence?.assetsCount === 0 && activeTab== MAPPED_VEHICLES " class="toolbar-filler vehicle-text">0 {{selectedGeofence?.assetType == 'DEVICE' ?  ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DEVICES_FOUND'|translate) : ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLES_FOUND'|translate)}}</span>
                 
                   <button mat-icon-button (click)="snav3.toggle();" class="mat-icon-button sidenav-toggle-button btn-position"
                     [hidden]="!snav3.opened">
@@ -491,9 +485,9 @@
                   </div>
                 <div class="map-more-vehicles">
                 <span *ngIf="selectedVehicles.length === 0 && activeTab != MAP_MORE_VEHICLES && activeTab != MAP_MORE_DEVICES && selectedGeofence?.assetsCount !== 0"   
-                class="toolbar-filler vehicle-text"> {{selectedGeofence?.assetType == 'DEVICE' ? ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MAPPED_DEVICES'|translate) : ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MAPPED_VEHICLES'|translate)}} ({{selectedVehicleView.length}})</span>
+                class="toolbar-filler vehicle-text"> {{selectedGeofence?.assetType == 'DEVICE' ? ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MAPPED_DEVICES'|translate) : ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.MAPPED_VEHICLES'|translate)}} ({{geofenceAssignedVehicleCount}})</span>
                 <span *ngIf="selectedVehicles.length === 0 && activeTab== MAP_MORE_VEHICLES && selectedGeofence?.assetsCount !== 0"   
-                class="toolbar-filler vehicle-text"> {{filteredUnmappedVehicles.length}} {{selectedGeofence?.assetType == 'DEVICE' ? ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DEVICES_FOUND'|translate) : ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLES_FOUND'|translate)}}</span>
+                class="toolbar-filler vehicle-text"> {{unMappedVehiclesForGeo.length}} {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLES_FOUND'|translate}}</span>
                 <span *ngIf="selectedDevices.length === 0 && activeTab== MAP_MORE_DEVICES && selectedGeofence?.assetsCount !== 0"   
                 class="toolbar-filler vehicle-text"> {{devices.length}} {{selectedGeofence?.assetType == 'DEVICE' ? ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.DEVICES_FOUND'|translate) : ('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLES_FOUND'|translate)}}</span>
 
@@ -509,9 +503,7 @@
                  *ngIf="selectedVehicles.length > 1">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLES_SELECTED'|translate}} ({{ selectedVehicles.length }})</span>
                  
                  <span  class="toolbar-filler vehicle-text"
-                 *ngIf="selectedDevices.length === 1"> Devices Selected ({{ selectedDevices.length }})</span>
-                <span  class="toolbar-filler vehicle-text"
-                 *ngIf="selectedDevices.length > 1">Devices Selected ({{ selectedVehicles.length }})</span>
+                 *ngIf="selectedDevices?.length"> {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICES_SELECTED' | translate }} ({{ selectedDevices.length }})</span>
                
                  <div *ngIf="activeTab== MAP_MORE_VEHICLES || activeTab == MAP_MORE_DEVICES" class="m-r-20">
                 <button type="button" class="btn btn-primary map-unmap-btn" (click)="performVehicleAssetMapping();">
@@ -528,20 +520,32 @@
                       (ngModelChange)="
                         updateSelectedSearchModelForDevice($event)
                       " />
-                    <input *ngIf="selectedGeofence?.assetType != 'DEVICE'" class="search-input" placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SEARCH_DEVICE'|translate}}" type="search" [ngModel]="searchVehicle"
-                      (ngModelChange)="
-                        updateSelectedSearchModelForVehicle($event)
-                      " />  
+
+                    <input *ngIf="activeTab === MAPPED_VEHICLES" class="search-input"
+                        placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SEARCH_DEVICE' | translate}}" [(ngModel)]="searchVehicleForMapped"
+                        (ngModelChange)="handleSearchForVehicle($event)" />
+                    
+                    <input *ngIf="activeTab === MAP_MORE_VEHICLES" class="search-input"
+                        placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SEARCH_DEVICE' | translate}}" [(ngModel)]="searchVehicleForUnMapped"
+                        (ngModelChange)="handleSearchForVehicle($event)" />
+
                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
-                  </div>
+                  
+                </div>
                     <app-dropdown *ngIf="selectedGeofence?.assetType == 'DEVICE'"
                                   [options]="sortOptions" [key]="'key'" (afterSelected)="afterSortTypeSelected($event)"
                                   [value]="'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SORT_BY'" class="sortby">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SORT_BY'|translate}}
                     </app-dropdown>
-                    <app-dropdown *ngIf="selectedGeofence?.assetType != 'DEVICE'"
-                                  [options]="vehicleSortOptions" [key]="'key'" (afterSelected)="afterVehicleSortTypeSelected($event)"
-                                  [value]="'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SORT_BY'" class="sortby">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SORT_BY'|translate}}
-                    </app-dropdown>   
+                    <app-dropdown *ngIf="activeTab== MAPPED_VEHICLES" #sortByForMapped [options]="vehicleSortOptions" [key]="'key'"
+                        (afterSelected)="afterVehicleSortTypeSelected($event)" [value]="vehicleSortByForMapped"
+                        class="sortby">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SORT_BY'|translate}}
+                    </app-dropdown>
+                    
+                    <app-dropdown *ngIf="activeTab== MAP_MORE_VEHICLES" #sortByForUnMapped [options]="vehicleSortOptions" [key]="'key'"
+                        (afterSelected)="afterVehicleSortTypeSelected($event)" [value]="vehicleSortByForUnMapped"
+                        class="sortby">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SORT_BY'|translate}}
+                    </app-dropdown>
+
                 </div>
                 <ng-container *ngIf="activeTab== MAPPED_DEVICES">
                 <div *ngIf="selectedGeofence?.assetType == 'DEVICE'&& selectedGeofence?.assetsCount !== 0" class="row display-msg" id="test2">
@@ -560,17 +564,17 @@
                       </div>
                 </ng-container>
                 <ng-container *ngIf="activeTab==MAPPED_VEHICLES && selectedGeofence?.assetsCount > 0">
-                    <div *ngIf="selectedGeofence?.assetType != 'DEVICE' && selectedGeofence?.assetsCount !== 0" class="row display-msg" id="test2_vehicles">
-                        <div *ngFor="let one of selectedVehicleView" class="col-4 mt-2 mb-2 view-content">
-                          <device-card [one]="one" (onSelectDevice)="onSelectVehicle(one)"  [dataViewOptions]="vehicleCols" [allowSelection]="true" [isDrawerOpen]="true" [showVehicle]="true"></device-card>
+                    <div *ngIf="selectedGeofence?.assetType != 'DEVICE' && selectedGeofence?.assetsCount !== 0" class="vehicle-card-top-box display-msg max-height-500" id="test2_vehicles">
+                        <div *ngFor="let one of paginatedMappedVehiclesForGeo[CURR_PAGE_MAPPED - 1]" class="mt-2 mb-2 view-content">
+                          <device-card [one]="one" (onSelectDevice)="onSelectMappedVehicle(one)"  [dataViewOptions]="vehicleCols" [allowSelection]="true" [isDrawerOpen]="true" [showVehicle]="true"></device-card>
                         </div>
                         <span *ngIf="selectedGeofence?.assetsCount == 0" class="select-font" >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NO_DATA_AVAILABLE' | translate}}</span>
                     </div>
                 </ng-container>
                 <ng-container *ngIf="activeTab== MAP_MORE_VEHICLES && selectedGeofence?.assetsCount > 0">
-                    <div *ngIf="selectedGeofence?.assetType != 'DEVICE' && selectedGeofence?.assetsCount !== 0" class="row display-msg" id="test2_vehicles">
-                        <div  *ngFor="let one of filteredUnmappedVehicles" class="col-4 mt-2 mb-2 view-content">
-                          <device-card  [one]="one" (onSelectDevice)="onSelectVehicle(one)"  [dataViewOptions]="vehicleCols" [allowSelection]="true" [isDrawerOpen]="true"  [showVehicle]="true"></device-card>
+                    <div *ngIf="selectedGeofence?.assetType != 'DEVICE' && selectedGeofence?.assetsCount !== 0" class="vehicle-card-top-box display-msg max-height-500" id="test2_vehicles">
+                        <div  *ngFor="let one of paginatedUnMappedVehiclesForGeo[CURR_PAGE_UNMAPPED - 1]" class="mt-2 mb-2 view-content">
+                          <device-card  [one]="one" (onSelectDevice)="onSelectUnMappedVehicle(one)"  [dataViewOptions]="vehicleCols" [allowSelection]="true" [isDrawerOpen]="true"  [showVehicle]="true"></device-card>
                         </div>
                         <span *ngIf="selectedGeofence?.assetsCount == 0" class="select-font" >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NO_DATA_AVAILABLE' | translate}}</span>
                     </div>
@@ -591,6 +595,44 @@
                         <!-- <span *ngIf="selectedGeofence?.assetsCount == 0" st="font-family: var(--application-primary-font-regular);">No data available.</span> -->
                     </div>
                 </ng-container>
+
+                <div class="vehicle-pagination-top-div">
+                    <div class="kamp-pagination-with-dropdown" *ngIf="activeTab === MAPPED_VEHICLES">
+                        <div class="kamp-rows-per-page">
+                            <div class="rows-dropdown-label">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.PER_PAGE' | translate }}</div>
+                            <div>
+                                <app-dropdown #paginationForMappedVeh id="paginationForMappedVeh" class="drop-class"
+                                    [options]="pageSizeOptionsForMapped" [key]="'value'" (afterSelected)="afterSelectingPageSizeForMapped($event)"
+                                    [value]="selectedPageSizeForMapped">
+                                </app-dropdown>
+                            </div>
+                        </div>
+                        <div *ngIf="PAGES_MAPPED > 1">
+                            <pagination [currentPage]="CURR_PAGE_MAPPED" [pageCount]="PAGES_MAPPED" [visiblePages]="selectedPageSizeForMapped"
+                                (afterPageSelected)="afterPageSelectedForMapped($event)">
+                            </pagination>
+                        </div>
+                    </div>
+
+                    <div class="kamp-pagination-with-dropdown" *ngIf="activeTab === MAP_MORE_VEHICLES">
+                        <div class="kamp-rows-per-page">
+                            <div class="rows-dropdown-label">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.PER_PAGE' | translate }}</div>
+                            <div>
+                                <app-dropdown #paginationForUnMappedVeh id="paginationForUnMappedVeh" class="drop-class"
+                                    [options]="pageSizeOptionsForUnMapped" [key]="'value'" (afterSelected)="afterSelectingPageSizeForUnMapped($event)"
+                                    [value]="selectedPageSizeForUnMapped">
+                                </app-dropdown>
+                            </div>
+                        </div>
+                        <div *ngIf="PAGES_UNMAPPED > 1">
+                            <pagination [currentPage]="CURR_PAGE_UNMAPPED" [pageCount]="PAGES_UNMAPPED" [visiblePages]="selectedPageSizeForUnMapped"
+                                (afterPageSelected)="afterPageSelectedForUnMapped($event)">
+                            </pagination>
+                        </div>
+                    </div>
+
+                </div>
+
               </div>
             </mat-nav-list>
           </mat-sidenav>

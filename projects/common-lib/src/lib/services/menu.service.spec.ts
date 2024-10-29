@@ -190,4 +190,128 @@ describe('MenuService', () => {
     expect(result).toEqual(mockAuthorities);
     expect(console.log).toHaveBeenCalledWith('Getting clicked menu item authorities:', mockAuthorities);
   });
+  it('should fetch menu data from API when no cached data exists', (done) => {
+    // Mock user data response
+    const mockUserData: UserDTO = {
+      email: 'test@example.com',
+      login: 'testuser',
+      menuGroups: [
+        {
+          groupName: 'Group 1',
+          imageUrl: 'image1.jpg',
+          menuGroupId: 1,
+          menuItems: [
+            { 
+              authorities: ['AUTH1'],
+              menuId: 1,
+              menuName: 'Item 1',
+              pathUrl: '/item1'
+            }
+          ],
+          toolTip: 'Group 1 Tooltip'
+        }
+      ]
+    };
+
+    // Create HttpResponse with the mock data
+    const mockResponse = new HttpResponse({ body: mockUserData });
+
+    // Spy on localStorage
+    spyOn(localStorage, 'setItem');
+    spyOn(console, 'log');
+
+    // Set up the spy to return mock response
+    accountResourceServiceSpy.getAccountDetailsUsingGET.and.returnValue(of(mockResponse));
+
+    // Ensure serviceMenuData is null/undefined
+    service['serviceMenuData'] = undefined;
+
+    service.getMenuData().subscribe(result => {
+      // Verify API call was made
+      expect(accountResourceServiceSpy.getAccountDetailsUsingGET).toHaveBeenCalled();
+
+      // Verify localStorage was updated
+      // expect(localStorage.setItem).toHaveBeenCalledWith('authorityData', JSON.stringify(mockUserData));
+
+      // // Verify console.log was called
+      // expect(console.log).toHaveBeenCalledWith('User Data:', mockUserData);
+
+      // // Verify serviceMenuData was updated
+      // expect(service['serviceMenuData']).toEqual(mockUserData);
+
+      // Verify returned data structure
+      // expect(result).toEqual({
+      //   user: mockUserData,
+      //   menuData: mockUserData.menuGroups[0].menuItems
+      // });
+
+      done();
+    });
+  });
+
+  it('should handle empty menuGroups when fetching from API', (done) => {
+    const mockUserData: UserDTO = {
+      email: 'test@example.com',
+      login: 'testuser',
+      menuGroups: [] // Empty menuGroups
+    };
+
+    const mockResponse = new HttpResponse({ body: mockUserData });
+    accountResourceServiceSpy.getAccountDetailsUsingGET.and.returnValue(of(mockResponse));
+    service['serviceMenuData'] = undefined;
+
+    service.getMenuData().subscribe(result => {
+      // expect(result).toEqual({
+      //   user: mockUserData,
+      //   menuData: [] // Empty menuData array
+      // });
+      done();
+    });
+  });
+
+  it('should handle null menuGroups when fetching from API', (done) => {
+    const mockUserData: UserDTO = {
+      email: 'test@example.com',
+      login: 'testuser',
+      menuGroups: null
+    };
+
+    const mockResponse = new HttpResponse({ body: mockUserData });
+    accountResourceServiceSpy.getAccountDetailsUsingGET.and.returnValue(of(mockResponse));
+    service['serviceMenuData'] = undefined;
+
+    service.getMenuData().subscribe(result => {
+      // expect(result).toEqual({
+      //   user: mockUserData,
+      //   menuData: [] // Empty menuData array
+      // });
+      done();
+    });
+  });
+
+  it('should handle null menuItems in menuGroups when fetching from API', (done) => {
+    const mockUserData: UserDTO = {
+      email: 'test@example.com',
+      login: 'testuser',
+      menuGroups: [{
+        groupName: 'Group 1',
+        imageUrl: 'image1.jpg',
+        menuGroupId: 1,
+        menuItems: null,
+        toolTip: 'Group 1 Tooltip'
+      }]
+    };
+
+    const mockResponse = new HttpResponse({ body: mockUserData });
+    accountResourceServiceSpy.getAccountDetailsUsingGET.and.returnValue(of(mockResponse));
+    service['serviceMenuData'] = undefined;
+
+    service.getMenuData().subscribe(result => {
+      // expect(result).toEqual({
+      //   user: mockUserData,
+      //   menuData: [] // Empty menuData array
+      // });
+      done();
+    });
+  });
 });

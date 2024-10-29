@@ -7,11 +7,11 @@ import { Router } from '@angular/router';
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
 import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { Subscription } from "rxjs";
 import { TranslateService } from '@ngx-translate/core';
 
-const moment = moment_;
+// const moment = moment_;
 
 @Component({
   selector: 'lib-upload-table-packages',
@@ -73,7 +73,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
     activationDate: null, // from form
     title: '', // from form
     description: '', // from form
-    customerId: this.intercom.model && this.intercom.model['selectedCustomer'] && this.intercom.model['selectedCustomer'].customerId,
+    customerId: this.intercom?.model && this.intercom?.model['selectedCustomer'] && this.intercom?.model['selectedCustomer']?.customerId,
     blobPath: 'config-manifests/',
     createdOn: new Date(),
     fileType: 'SW_BUNDLE_FILE',
@@ -472,7 +472,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
       this.child.callShLib();   
       return;
     }
-    this.uploadInfo.customerId = this.intercom.model && this.intercom.model['selectedCustomer'] && this.intercom.model['selectedCustomer'].customerId
+    this.uploadInfo.customerId = this.intercom?.model && this.intercom?.model['selectedCustomer'] && this.intercom?.model['selectedCustomer']?.customerId
     console.log(this.uploadInfo.title, this.uploadInfo.description, this.uploadInfo.activationDate, this.uploadInfo.deviceType);
     if (!this.uploadInfo.title) {
       this.intercom.showToaster(updated_no_name_provided, updated_enter_pkg_name, TOASTER_TYPES.ERROR);

@@ -111,7 +111,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId
+      this.selectedCustomerId = data?.customerId
       this.getAllCampaigns();
     });
     this.intercom.setSelectedModule("software-mgmt")
@@ -262,7 +262,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
 
   onCheckClicked(event) {
     console.log("this.onCheckClicked(clickedCampaignId)", event);
-    const clickedCampaignId = event.data.id;
+    const clickedCampaignId = event.data?.id;
     const isSelected = this.selectedItems.some(item => item.data.id === clickedCampaignId);
 
     if (!isSelected) {

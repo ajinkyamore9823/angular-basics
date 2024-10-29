@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { RoleGroupAuthoritiesDTO, UserDetailDTO, UserResourceService } from 'api-lib';
@@ -40,7 +40,7 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   showRoles = false;
   showCustomers = false;
   userModel: any;
-  updateUserForm: FormGroup;
+  updateUserForm: UntypedFormGroup;
   // newUserForm: FormGroup;
   roles: any;
   customers: any;
@@ -87,20 +87,20 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     // this.intercom.selectedUser.subscribe(d => { this.selectedUser = d; });
     this.intercom.setSelectedModule('user-mgmt');
     
-    this.updateUserForm = new FormGroup({
-      firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
+    this.updateUserForm = new UntypedFormGroup({
+      firstName: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
       Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
-      lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
+      lastName: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
       Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
-      email: new FormControl({ value: null, disabled: true },
+      email: new UntypedFormControl({ value: null, disabled: true },
         [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
-      phoneNo: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
+      phoneNo: new UntypedFormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       // imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png',
       //   [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
       // userDetails: new FormControl(null, [Validators.required, Validators.maxLength(100), Validators.minLength(3)]),
-      roles: new FormControl(null, [Validators.required]),
-      customers: new FormControl(null, [Validators.required]),
-      tenantId: new FormControl(2)
+      roles: new UntypedFormControl(null, [Validators.required]),
+      customers: new UntypedFormControl(null, [Validators.required]),
+      tenantId: new UntypedFormControl(2)
     });
     
     this.userModel = this.selectedUser;
@@ -145,12 +145,14 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      this.roles = result;
-                this.updateUserForm.patchValue({
-              roles: result.map((r: {
-                name: any;
-              }) => r.name).join(', ')
-            });
+      if (result && Array.isArray(result)) {
+        this.roles = result;
+        this.updateUserForm.patchValue({
+          roles: result.map((r: {
+            name: any;
+          }) => r.name).join(', ')
+        });
+      }
     });
   }
 
@@ -161,12 +163,14 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      this.customers = result;
-      this.updateUserForm.patchValue({
-        customers: result.map((r: {
-          name: any;
-        }) => r.name).join(', ')
-      });
+      if (result) {
+        this.customers = result;
+        this.updateUserForm.patchValue({
+          customers: result.map((r: {
+            name: any;
+          }) => r.name).join(', ')
+        });
+      }
     });
   }
 

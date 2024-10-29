@@ -1,24 +1,26 @@
 /* You can add global styles to this file, and also import other style files */
-@import "~bootstrap/scss/functions";
-@import "~bootstrap/scss/variables";
-@import "~bootstrap/scss/variables-dark";
-@import "~bootstrap/scss/maps"; // **Newly added!**
-@import "~bootstrap/scss/mixins";
-@import "~bootstrap/scss/utilities";
-@import "~bootstrap/scss/helpers";
-@import "~bootstrap/scss/utilities/api";
+@use '@swimlane/ngx-datatable/index.css';
+@use '@swimlane/ngx-datatable/themes/material.scss';
+@use '@swimlane/ngx-datatable/assets/icons.css';
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps"; // **Newly added!**
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";
 @import './datatable.scss';
 @import './material-custom-theme.scss';
 @import './style';
 @import './theme.scss';
 @import './fonts.scss';
-@import '~@swimlane/ngx-datatable/index.css';
+
 // @import '~@swimlane/ngx-datatable/themes/material.scss';
-@import '~@swimlane/ngx-datatable/assets/icons.css';
-@import '~ngx-org-chart/_theming.scss';
+
+ @import 'ngx-org-chart/_theming.scss';
 @import './assets/kamp-theme-folder/kamp-theme-variable.scss';
-
-
+ 
 html,
 body {
   height: 100%;
@@ -292,7 +294,8 @@ body {
   }
 
   ngb-popover-window {
-    z-index: 10000000 !important;
+    z-index: 10000000 !important; 
+    @import 'ngx-org-chart/_theming.scss';
     width: 150px;
     height: auto;
   }

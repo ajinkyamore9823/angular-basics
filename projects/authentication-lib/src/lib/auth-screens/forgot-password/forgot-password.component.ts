@@ -1,5 +1,5 @@
 import { Component, OnDestroy, ViewChild } from '@angular/core';
-import { FormGroup, Validators, FormControl } from '@angular/forms';
+import { UntypedFormGroup, Validators, UntypedFormControl } from '@angular/forms';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { Router } from '@angular/router';
 import { PasswordMatchValidator, ConfirmValidPasswordMatcher } from '../passwordMatch.validator';
@@ -16,9 +16,9 @@ import { Config } from 'ng-otp-input/lib/models/config';
 /* ForgotPasswordComponent for resetting the password by verifying username */
 export class ForgotPasswordComponent implements OnDestroy {
 
-  usernameSubmitForm: FormGroup;
-  forgotPasswordForm: FormGroup;
-  passwordFormGroup: FormGroup;
+  usernameSubmitForm: UntypedFormGroup;
+  forgotPasswordForm: UntypedFormGroup;
+  passwordFormGroup: UntypedFormGroup;
   isUsernameSubmitted = false;
   isOTPRequested = false;
   isOTPVerified = false;
@@ -71,24 +71,24 @@ export class ForgotPasswordComponent implements OnDestroy {
   }
 
   initForm() {
-    this.passwordFormGroup = new FormGroup({
-      password: new FormControl(null, [
+    this.passwordFormGroup = new UntypedFormGroup({
+      password: new UntypedFormControl(null, [
         Validators.required,
         Validators.minLength(8),
         Validators.maxLength(18),
         Validators.pattern('(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&].{0,99}')
       ]),
-      confirmPassword: new FormControl(null, [Validators.required/*,
+      confirmPassword: new UntypedFormControl(null, [Validators.required/*,
       Validators.pattern('(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&].{0,99}')*/])
     }, {
       validators: [PasswordMatchValidator.validate.bind(this)]
     });
-    this.usernameSubmitForm = new FormGroup({
-      username: new FormControl(null, [Validators.required, Validators.maxLength(128), Validators.email,
+    this.usernameSubmitForm = new UntypedFormGroup({
+      username: new UntypedFormControl(null, [Validators.required, Validators.maxLength(128), Validators.email,
         emailValidator]),
     });
-    this.forgotPasswordForm = new FormGroup({
-      otp: new FormControl(null, [Validators.required, Validators.minLength(6)]),
+    this.forgotPasswordForm = new UntypedFormGroup({
+      otp: new UntypedFormControl(null, [Validators.required, Validators.minLength(6)]),
       passwordFormGroup: this.passwordFormGroup
     });
   }
@@ -97,7 +97,7 @@ export class ForgotPasswordComponent implements OnDestroy {
 
   get usernameSubmitFormControls() { return this.usernameSubmitForm.controls; }
 
-  get passwordFormControls() { return (this.forgotPasswordForm.controls.passwordFormGroup as FormGroup).controls; }
+  get passwordFormControls() { return (this.forgotPasswordForm.controls.passwordFormGroup as UntypedFormGroup).controls; }
 
   eraseErrorMsg() {    
     this.verifyEmailErrorMsg = "";
