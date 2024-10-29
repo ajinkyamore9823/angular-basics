@@ -135,6 +135,8 @@ export class EpsModelTrainingComponent implements OnInit {
       if (this.selectedBatteryTitle || this.datasetId) {
         this.selectedBattery.setValue(this.datasetId);
       }
+    }, error => {
+      console.error("error");
     });
   }
    /*
