@@ -503,9 +503,7 @@
                  *ngIf="selectedVehicles.length > 1">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLES_SELECTED'|translate}} ({{ selectedVehicles.length }})</span>
                  
                  <span  class="toolbar-filler vehicle-text"
-                 *ngIf="selectedDevices.length === 1"> Devices Selected ({{ selectedDevices.length }})</span>
-                <span  class="toolbar-filler vehicle-text"
-                 *ngIf="selectedDevices.length > 1">Devices Selected ({{ selectedVehicles.length }})</span>
+                 *ngIf="selectedDevices?.length"> {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.DEVICES_SELECTED' | translate }} ({{ selectedDevices.length }})</span>
                
                  <div *ngIf="activeTab== MAP_MORE_VEHICLES || activeTab == MAP_MORE_DEVICES" class="m-r-20">
                 <button type="button" class="btn btn-primary map-unmap-btn" (click)="performVehicleAssetMapping();">

@@ -104,4 +104,57 @@ describe('TimeZoneService', () => {
       expect(service.UTCtoLocalTimeZoneCustomFormatString(NaN, format)).toBe('NA');
     });
   });
+  describe('UTCtoLocalTimeZoneCustomFormatString error cases', () => {
+    it('should handle invalid date format and fall back to Z suffix', () => {
+      const invalidDate = '2023-05-22T10:30:00'; // Date without timezone
+      const format = 'dd/MM/yyyy HH:mm:ss';
+      const result = service.UTCtoLocalTimeZoneCustomFormatString(invalidDate, format);
+      expect(result).toMatch(/\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}:\d{2}/);
+    });
+
+    it('should handle dates with +00 suffix', () => {
+      const dateWith00 = '2023-05-22T10:30:00+00:00';
+      const format = 'dd/MM/yyyy HH:mm:ss';
+      const result = service.UTCtoLocalTimeZoneCustomFormatString(dateWith00, format);
+      expect(result).toMatch(/\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}:\d{2}/);
+    });
+  });
+
+  // Test cases for localTimeZoneToUTCTimeString padding
+  describe('localTimeZoneToUTCTimeString formatting', () => {
+    it('should pad single digit day with zero', () => {
+      // Create a date with single digit day (e.g., 5th of month)
+      const date = new Date('2023-05-05T01:30:00');
+      const result = service.localTimeZoneToUTCTimeString(date.getTime());
+      expect(result).toMatch('2023-05-04 20:00:00');
+    });
+
+    it('should pad single digit month with zero', () => {
+      // Create a date with single digit month (e.g., May)
+      const date = new Date('2023-05-15T01:30:00');
+      const result = service.localTimeZoneToUTCTimeString(date.getTime());
+      expect(result).toMatch(/\d{4}-05-\d{2} \d{2}:\d{2}:\d{2}/);
+    });
+
+    it('should pad single digit minutes and seconds with zero', () => {
+      // Create a date with single digit minutes and seconds
+      const date = new Date('2023-05-15T01:05:05');
+      const result = service.localTimeZoneToUTCTimeString(date.getTime());
+      expect(result).toMatch('2023-05-14 19:35:05');
+    });
+  });
+
+  // Test cases for UTCtoLocalTimeZoneOTAFormatStringFromSeconds
+  describe('UTCtoLocalTimeZoneOTAFormatStringFromSeconds', () => {
+    it('should correctly format epoch seconds', () => {
+      const seconds = 3661; // 1 hour, 1 minute, 1 second
+      const result = service.UTCtoLocalTimeZoneOTAFormatStringFromSeconds(seconds);
+      expect(result).toMatch(/\d{2}\.\d{2}\.\d{4}, \d{2}:\d{2} (AM|PM)/);
+    });
+
+    it('should handle invalid seconds input', () => {
+      const result = service.UTCtoLocalTimeZoneOTAFormatStringFromSeconds(null);
+      expect(result).toBe('NA');
+    });
+  });
 });
