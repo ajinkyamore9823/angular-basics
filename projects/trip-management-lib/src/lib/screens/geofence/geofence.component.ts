@@ -297,7 +297,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   };
   geoFenceMap: Atlas.Map;
   violationMap: Atlas.Map;
-  allgeofenceMap: Atlas.Map;
+  allgeofenceMap: any;
   rows: { latitude: number; longitude: number; }[];
 
   single: any[] = [
