@@ -3,7 +3,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageVersionFilterDTO, PackageDataResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, MenuService, PaginationComponent, UserAuthority } from 'common-lib';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PopupScreenComponent } from '../popup-screen/popup-screen.component';
@@ -64,7 +64,7 @@ export class PackagesScreenComponent implements OnInit {
   @ViewChild('dgnPagination') elPagination: any
   displayedColumns: string[] = ['SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.CREATE_PACKAGE.PACKAGE_VERSIONS', 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DESCRIPTION','SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.CREATED_BY','SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION'];
 
-  moment: any = moment_;
+  // moment: any = moment_;
 
   dataSource = [];
 
@@ -221,6 +221,7 @@ export class PackagesScreenComponent implements OnInit {
       this.PAGES = this.dataSource.length;
       this.totalPackage = this.content.length;
       this.displayDisableBtn = '';
+      this.resetPagination();
       /*
       // jscpd:ignore-end
       */
@@ -292,28 +293,29 @@ export class PackagesScreenComponent implements OnInit {
   /*
     // jscpd:ignore-start
   */
-  resetPagination() {
-    this.dataSource = PaginationComponent.processPages(this.content,this.PAGES,this.selectedPageSize)
-    this.CURR_PAGE = 1;
-    this.PAGES = this.dataSource.length;
-    if(this.elPagination) {
-      this.elPagination.resetPage();
+    resetPagination() {
+      this.dataSource = PaginationComponent.processPages(this.content, 1, this.selectedPageSize);
+      this.CURR_PAGE = 1;
+      this.PAGES = Math.ceil(this.content.length / this.selectedPageSize);
+      if (this.elPagination) {
+        this.elPagination.resetPage();
+      }
     }
-  }
 
-  applySearch() {
-    if (this.searchQuery.trim() === '') {
-      this.content = this.dataSource1; // Reset to original data when search query is empty
-    } else {
-      const searchTerm = this.searchQuery.toLowerCase();
-      this.content = this.dataSource1.filter(row =>
-        Object.values(row).some(value =>
-          String(value).toLowerCase().includes(searchTerm)
-        )
-      )
+    applySearch() {
+      if (this.searchQuery.trim() === '') {
+        this.content = this.dataSource1; // Reset to original data when search query is empty
+      } else {
+        const searchTerm = this.searchQuery.toLowerCase();
+        this.content = this.dataSource1.filter(row =>
+          Object.values(row).some(value =>
+            String(value).toLowerCase().includes(searchTerm)
+          )
+        );
+      }
+      this.totalPackage = this.content.length; // Update the total package count
+      this.resetPagination();
     }
-    this.resetPagination();
-  }
    /*
     // jscpd:ignore-end
   */

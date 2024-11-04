@@ -1,10 +1,11 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import * as moment_ from 'moment';
+
+import  moment from 'moment';
 import { TOASTER_TYPES } from '../../kpit-component/models/all.enum';
 import { IntercomService } from '../../services/intercom.service';
 import { TranslateService } from '@ngx-translate/core';
 
-const moment = moment_;
+// const moment:any = moment_;
 
 @Component({
   selector: 'calender',
@@ -19,7 +20,7 @@ export class CalenderComponent implements OnInit, OnChanges {
   INVALID_DATE = 'COMMON.INVALID_DATE';
   END_DATE_BEFORE_START_DATE = 'COMMON.END_DATE_BEFORE_START_DATE';
   rows: any = [];
-  selectedDay: moment_.Moment | null = null;
+  selectedDay: moment.Moment | null = null;
   
   finalDateTime = new Date();
   selectedTime: any = "10:00 AM";
@@ -30,7 +31,7 @@ export class CalenderComponent implements OnInit, OnChanges {
   @Input() startDate: Date; // Add this input for start date
   @Output() afterDateSelected: EventEmitter<any> = new EventEmitter<any>();
   @Output() afterCancleClicked: EventEmitter<any> = new EventEmitter<any>();
-  currentDay: moment_.Moment | null = null;
+  currentDay: moment.Moment | null = null;
   @Input() viewOnly = false;
   @Input() isCompValid: boolean;
 
@@ -118,7 +119,7 @@ export class CalenderComponent implements OnInit, OnChanges {
     }
   }
 
-  isValidEndDate(date: moment_.Moment): boolean {
+  isValidEndDate(date: moment.Moment): boolean {
     if (!this.startDate) return true; // If no start date is set, any date is valid
     return date.isSameOrAfter(moment(this.startDate), 'day');
   }

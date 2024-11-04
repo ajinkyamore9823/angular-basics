@@ -1,5 +1,5 @@
 import {CommonModule} from '@angular/common';
-import {FormsModule, FormControl} from '@angular/forms';
+import {FormsModule, UntypedFormControl} from '@angular/forms';
 import {async, ComponentFixture, ComponentFixtureAutoDetect, TestBed} from '@angular/core/testing';
 import { emailValidator } from './customEmailValidator';
 
@@ -14,12 +14,12 @@ describe('emailValidator', () => {
     }));
 
     it('should validate', (() => {
-        expect(emailValidator({value: 'sdd@dd.t'} as FormControl)).toEqual(null);
-        expect(emailValidator({value: null} as FormControl)).toEqual(null);
+        expect(emailValidator({value: 'sdd@dd.t'} as UntypedFormControl)).toEqual(null);
+        expect(emailValidator({value: null} as UntypedFormControl)).toEqual(null);
     }));
 
     it('should invalidate', (() => {
-        expect(emailValidator({value: 'sdd@dd'} as FormControl)).toEqual({ invalidEmail: true });
+        expect(emailValidator({value: 'sdd@dd'} as UntypedFormControl)).toEqual({ invalidEmail: true });
     }));
 });
 

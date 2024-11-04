@@ -1,4 +1,4 @@
-import { ThrowStmt } from '@angular/compiler';
+
 import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChanges, ViewChild, Input, EventEmitter, Output, OnDestroy } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
@@ -11,7 +11,7 @@ import { IntercomService } from 'common-lib';
 import { TOASTER_TYPES } from 'common-lib';
 import { CreateCampaignPopupComponent } from '../../../shared/create-campaign-popup/create-campaign-popup.component';
 import { CreateSoftwareCampaignComponent } from '../create-software-campaign/create-software-campaign.component';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 import { Subscription } from "rxjs";
 import { TranslateService } from '@ngx-translate/core';
 declare let FullscreenControl;
@@ -45,7 +45,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     onCancleClicked: this.goBack.bind(this),
     isDisabled: this.isDisabled
   };
-  @Input() newCampaignForm: FormGroup;
+  @Input() newCampaignForm: UntypedFormGroup;
   @ViewChild('swcDeviceType') elDeviceType: any;
   @ViewChild('swcConnectionState') elConnectionState: any
   @ViewChild('swcFaultSelection') elFaultSelection: any
@@ -942,7 +942,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
     if (packageDetails !== null) {
       packageDetails = JSON.parse(packageDetails);
     }
-    let dgSearchCriteria = `{\"$and\":[{\"customer_id\":${selectedCustomer.customerId}},{\"\device_type":\"${packageDetails['data']['targetType']}\"}]}`;
+    let dgSearchCriteria = `{\"$and\":[{\"customer_id\":${selectedCustomer?.customerId}},{\"\device_type":\"${packageDetails['data']['targetType']}\"}]}`;
     this.deviceGroupControllerService.getDevicesWithFilterUsingPOST({ filterCriteria: dgSearchCriteria } as any, 0, 1000).subscribe((x: any) => {
       this.deviceGroups = x.content;
       this.listOptions.list = this.deviceGroups;

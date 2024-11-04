@@ -148,9 +148,21 @@ describe('GenericListSidebarComponent', () => {
     component.sort(1);
     expect(component.sortIndex).toBe(1);
   });
-
+ 
+  it('should toggle the sort order when the same index is selected again', () => {
+    component.allContents = [
+      { name: 'John', role: 'Admin' },
+      { name: 'Alice', role: 'User' }
+    ];
+    
+    component.sortIndex = 0;
+    component.sortOrder = true;
   
-
+    component.sort(0);
+    expect(component.sortOrder).toBe(false);
   
-
+    component.sort(0);
+    expect(component.sortOrder).toBe(true);
+  });
+  
 });

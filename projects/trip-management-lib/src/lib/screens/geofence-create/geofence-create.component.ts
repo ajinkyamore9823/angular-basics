@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy, ElementRef, ViewChild, Input, OnDestroy } from '@angular/core';
-import {FormBuilder, FormGroup, FormControl, Validators} from '@angular/forms';
+import {UntypedFormBuilder, UntypedFormGroup, FormControl, Validators} from '@angular/forms';
 import { Router } from '@angular/router';
 import { ErrorHandlingService, IntercomService,PaginationComponent, TOASTER_TYPES, PopupComponent, UserAuthority } from 'common-lib';
 import {STEPPER_GLOBAL_OPTIONS} from '@angular/cdk/stepper';
@@ -8,7 +8,7 @@ import {DeviceControllerService, VehicleResourceService, GeofenceConfigControlle
 import { GeofenceConfigurationRequestDTO, GeofenceAssetMapppingReqDTO } from 'api-lib';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { MatDialog } from '@angular/material/dialog';
 import * as AtlasRest from 'azure-maps-rest';
 import { Subscription } from 'rxjs';
@@ -17,7 +17,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { MatSelect } from '@angular/material/select';
 import * as _ from 'lodash';
 
-const moment = moment_;
+// const moment = moment_;
 
 export interface PeriodicElement {
   name: string;
@@ -141,9 +141,9 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   searchName: any;
   mapShapeJSON: any;
   location = '';
-  firstFormGroup: FormGroup;
-  secondFormGroup: FormGroup;
-  thirdFormGroup: FormGroup;
+  firstFormGroup: UntypedFormGroup;
+  secondFormGroup: UntypedFormGroup;
+  thirdFormGroup: UntypedFormGroup;
   contentOptions = {
     createBtn: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.NEXT',
     cancleBtn: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CANCEL',
@@ -516,6 +516,19 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   @ViewChild("vehicleBrandDrop") public vehicleBrandDrop: MatSelect;
   private debounceVehicleSearchFun = _.debounce(() => this.getVehicleList(true), 1000, true);
 
+  pageSizeOptionsForSelectedVeh = [
+    { value: "10" },
+    { value: "15" },
+    { value: "20" },
+    { value: "30" },
+    { value: "50" },
+  ];
+  selectedPageSizeForSelectedVeh = 20;
+  PAGES_FOR_SELECTED_VEH = 10;
+  CURR_PAGE_SELECTED_VEH = 1;
+  paginatedSelectedVehicles = [[]];
+
+
   //---------------- VEHICLE variables ends here ----------------
 
   // selectedCustomerSubscription: Subscription;
@@ -523,7 +536,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   
   constructor(
     private router: Router,
-    private _formBuilder: FormBuilder, 
+    private _formBuilder: UntypedFormBuilder, 
     private dialog: MatDialog,
     public intercom: IntercomService,
     public errorHandlingService: ErrorHandlingService,
@@ -989,50 +1002,80 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   loadMap() {
     console.log("Map start loaded!!!!");
     const mapStyles = this?.selectedGeofence?.geofenceBaseConfig?.mapThemeStyle
-    this.map = new Atlas.Map('geoFenceMap', {
-      center: this.editPageOpen ? this.getMapCenter() : this.defaultMapCenter,
-      zoom: this.getZoomLevel(),
-      language: 'en-US',
-      view: 'Auto',
-      keyboardInteraction: true,
-      showFeedbackLink: false,
-      autoResize: true,
-      style: this.editPageOpen ? mapStyles : this.defaultMapStyle ,
-      authOptions: {
-        authType: Atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
-      }
-    });
-    this.map.controls.add(new Atlas.control.StyleControl({
-      mapStyles: ['road', 'grayscale_dark', 'night', 'road_shaded_relief', 'satellite_road_labels'],
-    }), {
-      position: Atlas.ControlPosition.BottomRight
-    });
-    this.map.events.add('styledata', (e: any) => {
-      this.selectedMapStyle = this.map.getStyle().style;
-      console.log('Current Map Style:', this.selectedMapStyle);
-    });
-  
-
-    //Create a pipeline using the Azure Maps subscription key.
-    var pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.SubscriptionKeyCredential(Atlas.getSubscriptionKey()));
-
-    //Create an instance of the SearchURL client.
-    this.mapSearchURL = new AtlasRest.SearchURL(pipeline);
-
-    this.map.events.add('ready', () => {
-      // Create an instance of the drawing manager and set drawing mode.
-      this.drawingManager = new AtlasDrawingTools.drawing.DrawingManager(this.map, {
-        toolbar: new AtlasDrawingTools.control.DrawingToolbar({
-          position: 'top-right',
-          style: 'light',
-          buttons: ['draw-circle', 'draw-rectangle', 'draw-polygon', 'edit-geometry', 'erase-geometry']
-        })
+    const mapElement = document.getElementById('geoFenceMap');
+    if (mapElement) {
+      this.map = new Atlas.Map('geoFenceMap', {
+        center: this.editPageOpen ? this.getMapCenter() : this.defaultMapCenter,
+        zoom: this.getZoomLevel(),
+        language: 'en-US',
+        view: 'Auto',
+        keyboardInteraction: true,
+        showFeedbackLink: false,
+        autoResize: true,
+        style: this.editPageOpen ? mapStyles : this.defaultMapStyle,
+        authOptions: {
+          authType: Atlas.AuthenticationType.subscriptionKey,
+          subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
+        }
+      });
+      this.map.controls.add(new Atlas.control.StyleControl({
+        mapStyles: ['road', 'grayscale_dark', 'night', 'road_shaded_relief', 'satellite_road_labels'],
+      }), {
+        position: Atlas.ControlPosition.BottomRight
+      });
+      this.map.events.add('styledata', (e: any) => {
+        this.selectedMapStyle = this.map.getStyle().style;
+        console.log('Current Map Style:', this.selectedMapStyle);
       });
 
-      //Get the source from the drawing manager.
-      if(this.editPageOpen) {
-        if(!this.mapShapeJSON.properties.mapSearch) {
+
+      //Create a pipeline using the Azure Maps subscription key.
+      var pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.SubscriptionKeyCredential(Atlas.getSubscriptionKey()));
+
+      //Create an instance of the SearchURL client.
+      this.mapSearchURL = new AtlasRest.SearchURL(pipeline);
+
+      this.map.events.add('ready', () => {
+        // Create an instance of the drawing manager and set drawing mode.
+        this.drawingManager = new AtlasDrawingTools.drawing.DrawingManager(this.map, {
+          toolbar: new AtlasDrawingTools.control.DrawingToolbar({
+            position: 'top-right',
+            style: 'light',
+            buttons: ['draw-circle', 'draw-rectangle', 'draw-polygon', 'edit-geometry', 'erase-geometry']
+          })
+        });
+
+        //Get the source from the drawing manager.
+        if (this.editPageOpen) {
+          if (!this.mapShapeJSON.properties.mapSearch) {
+            //Create a data source and add it to the map.
+            this.mapDatasource = new Atlas.source.DataSource();
+            this.map.sources.add(this.mapDatasource);
+            //Add a layers for rendering the boundaries as polygons.
+            this.mapLayer = new Atlas.layer.PolygonLayer(this.mapDatasource, null, {
+              fillColor: 'rgba(0, 0, 255, 0.7)'
+            });
+            this.map.layers.add(this.mapLayer, 'labels');
+            let source = this.drawingManager.getSource();
+            source.add(this.selectedGeofence.geofenceShapeJson);
+          } else {
+            let source = new Atlas.source.DataSource();
+            this.map.sources.add(source);
+            if (this.selectedGeofence.geofenceShapeJson.geometry.type === 'MultiPolygon') {
+              source.add(new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.MultiPolygon(this.selectedGeofence.geofenceShapeJson.geometry.coordinates)
+              )));
+            } else {
+              source.add(new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Polygon(this.selectedGeofence.geofenceShapeJson.geometry.coordinates)
+              )));
+            }
+            //Add a layers for rendering the boundaries as polygons.
+            this.mapLayer = new Atlas.layer.PolygonLayer(source, null, {
+              fillColor: 'rgba(0, 0, 255, 0.7)'
+            });
+            this.map.layers.add(this.mapLayer, 'labels');
+            this.mapDatasource = source;
+          }
+        } else {
           //Create a data source and add it to the map.
           this.mapDatasource = new Atlas.source.DataSource();
           this.map.sources.add(this.mapDatasource);
@@ -1041,88 +1084,63 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
             fillColor: 'rgba(0, 0, 255, 0.7)'
           });
           this.map.layers.add(this.mapLayer, 'labels');
-          let source = this.drawingManager.getSource();
-          source.add(this.selectedGeofence.geofenceShapeJson);
-        } else {
-          let source = new Atlas.source.DataSource();
-          this.map.sources.add(source);
-          if(this.selectedGeofence.geofenceShapeJson.geometry.type === 'MultiPolygon'){
-            source.add(new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.MultiPolygon(this.selectedGeofence.geofenceShapeJson.geometry.coordinates)
-          )));
-          } else {
-            source.add(new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Polygon(this.selectedGeofence.geofenceShapeJson.geometry.coordinates)
-          )));
         }
-          //Add a layers for rendering the boundaries as polygons.
-          this.mapLayer = new Atlas.layer.PolygonLayer(source, null, {
-            fillColor: 'rgba(0, 0, 255, 0.7)'
-          });
-          this.map.layers.add(this.mapLayer, 'labels');
-          this.mapDatasource = source;
-        }
-      } else {
-        //Create a data source and add it to the map.
-        this.mapDatasource = new Atlas.source.DataSource();
-        this.map.sources.add(this.mapDatasource);
-        //Add a layers for rendering the boundaries as polygons.
-        this.mapLayer = new Atlas.layer.PolygonLayer(this.mapDatasource, null, {
-          fillColor: 'rgba(0, 0, 255, 0.7)'
+
+        //Create a popup but leave it closed so we can update it and display it later.
+        this.mapPopup = new Atlas.Popup({
+          position: [0, 0],
+          pixelOffset: [0, -18]
         });
-        this.map.layers.add(this.mapLayer, 'labels');
-      }
 
-      //Create a popup but leave it closed so we can update it and display it later.
-      this.mapPopup = new Atlas.Popup({
-        position: [0, 0],
-        pixelOffset: [0, -18]
+        //Add a click event to the results symbol layer.
+        //Remember to bind the event to 'this' or the this.popup and this.map
+        //lines of the symbolClicked function will return undefined!
+        this.map.events.add('click', this.mapLayer, this.mapLayerClicked.bind(this));
       });
 
-      //Add a click event to the results symbol layer.
-      //Remember to bind the event to 'this' or the this.popup and this.map
-      //lines of the symbolClicked function will return undefined!
-      this.map.events.add('click', this.mapLayer, this.mapLayerClicked.bind(this));
-    });
+      this.map.events.add('load', () => {
+        this.map.controls.add(new Atlas.control.ZoomControl(), {
+          position: Atlas.ControlPosition.BottomRight
+        });
 
-    this.map.events.add('load', () => {
-      this.map.controls.add(new Atlas.control.ZoomControl(), {
-        position: Atlas.ControlPosition.BottomRight
-      });
+        this.map.controls.add(new FullscreenControl({
+          style: 'auto'
+        }), {
+          position: Atlas.ControlPosition.BottomRight
+        });
 
-      this.map.controls.add(new FullscreenControl({
-        style: 'auto'
-      }), {
-        position: Atlas.ControlPosition.BottomRight
-      });
-
-      this.map.events.add('drawingmodechanged', this.drawingManager, (e: any) => {        
-        if (e === 'draw-circle' || e === 'draw-rectangle' || e === 'draw-polygon') {
+        this.map.events.add('drawingmodechanged', this.drawingManager, (e: any) => {
+          if (e === 'draw-circle' || e === 'draw-rectangle' || e === 'draw-polygon') {
+            this.resetShapeDetails();
+          }
+        });
+        this.map.events.add('drawingerased', this.drawingManager, (e: any) => {
           this.resetShapeDetails();
-        }
-      });
-      this.map.events.add('drawingerased', this.drawingManager, (e: any) => {
-        this.resetShapeDetails();
 
-        if (e === 'erase-geometry') {
-          // console.log("This drawingerased event");
-        }
-      });
+          if (e === 'erase-geometry') {
+            // console.log("This drawingerased event");
+          }
+        });
 
-      this.map.events.add('zoomend', (e: any) => {
-        this.mapZoom = this.map.getCamera().zoom;
-        // this.mapZoom = this.map.getStyle();
-      });
-      this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
-        let source = this.drawingManager.getSource().toJson();
-        if (source.features.length > 0) {
-          const data = source.features[source.features.length - 1];
-          this.mapShapeJSON = data;
-          console.log("map data - ", data);
-          this.setShapeDetails(data);
-        }
+        this.map.events.add('zoomend', (e: any) => {
+          this.mapZoom = this.map.getCamera().zoom;
+          // this.mapZoom = this.map.getStyle();
+        });
+        this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
+          let source = this.drawingManager.getSource().toJson();
+          if (source.features.length > 0) {
+            const data = source.features[source.features.length - 1];
+            this.mapShapeJSON = data;
+            console.log("map data - ", data);
+            this.setShapeDetails(data);
+          }
 
-        this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
+          this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
+        });
       });
-    });
+    } else {
+      console.error("Map container 'geoFenceMap' not found");
+    }
   }
 
   /**Method to fetch map search data  */
@@ -1397,12 +1415,14 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   }
 
   updateSelectedSearchModelForVehicle($event:string){
+    this.CURR_PAGE_SELECTED_VEH = 1;
     const text = $event.toLowerCase();
     if (text){
       this.selectedVehicleView = this.selectedVehicleViewOriginalData.filter((x: any) => x.vin.toLowerCase().includes(text));
     } else {
       this.selectedVehicleView = this.selectedVehicleViewOriginalData;
     }
+    this.handlePaginationForSelectedVehicle();
   }
 
   onSelectDeviceView(device) {
@@ -1439,6 +1459,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     } else {
       this.selectedVehicleView = this.selectedVehicleView.sort((a, b) => (a.hierarchy[event.value] > b.hierarchy[event.value]) ? 1 : -1);
     }
+    this.handlePaginationForSelectedVehicle();
   }
 
   changeView(view: string) {
@@ -2146,6 +2167,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
       this.selectedVehiclesList.splice(ind,1);
     }
     this.handleSelectedVehicle();
+    // this.handlePaginationForSelectedVehicle();
   }
 
   viewSelectedForVehicleClick() {
@@ -2165,6 +2187,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
         });
 
         this.selectedVehicleViewOriginalData = this.selectedVehicleView;
+        this.handlePaginationForSelectedVehicle()
 
       }, (err) => {
         //Error Message
@@ -2211,13 +2234,28 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     this.getVehicleList();
   }
 
-  preventKeyEvents(event)
-  {
+  preventKeyEvents(event){
     if(event.key == 'Enter')
     {
       event.preventDefault();
       this.mapSearch();
     }
+  }
+
+  afterPageSelectedForSelectedVeh(e){
+    this.CURR_PAGE_SELECTED_VEH = e;
+  }
+
+  afterSelectingPageSizeForSelectedVeh(e){
+    this.CURR_PAGE_SELECTED_VEH = 1;
+    this.selectedPageSizeForSelectedVeh = e.value;
+    this.handlePaginationForSelectedVehicle();
+  }
+
+  handlePaginationForSelectedVehicle(){
+    this.paginatedSelectedVehicles = PaginationComponent.processPages(this.selectedVehicleView,this.PAGES_FOR_SELECTED_VEH,this.selectedPageSizeForSelectedVeh);
+    this.PAGES_FOR_SELECTED_VEH = this.paginatedSelectedVehicles.length;
+
   }
 
 }

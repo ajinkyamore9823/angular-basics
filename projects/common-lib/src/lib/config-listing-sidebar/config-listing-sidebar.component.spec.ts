@@ -302,4 +302,51 @@ describe('ConfigListingSidebarComponent', () => {
     expect(component.searchModel).toBe('Two');
     expect(component.content).toEqual([{ id: '2', name: 'Two' }]);
   });
+
+  it('should toggle sortOrder when sortIndex is the same and stric is true', () => {
+    component.sortIndex = 1;
+    component.sortOrder = true;
+    component.sort(1, true);
+    expect(component.sortOrder).toBe(false);
+  });
+
+  it('should call sortAlphabateically and processPages when searchModel is empty', () => {
+    component.searchModel = '';
+    component.content = [
+      { name: 'John', age: 30 },
+      { name: 'Alice', age: 25 },
+      { name: 'Jane', age: 35 }
+    ];
+    component.listOptions.paginationEnabled = true;
+    component.PAGES = 1;
+    component.PER_PAGE = 10;
+    component.sortIndex = 0;
+    spyOn(component, 'sortAlphabateically');
+    spyOn(PaginationComponent, 'processPages').and.callThrough();
+    component.afterSearch({ search: '', value: [] });
+    expect(component.sortAlphabateically).toHaveBeenCalledWith(component.content, Object.keys(component.content[0])[0]);
+    expect(PaginationComponent.processPages).toHaveBeenCalledWith(component.content, component.PAGES, component.PER_PAGE);
+  });
+
+  it('should update content to listOptions.list when searchModel is empty and value is empty', () => {
+    component.searchModel = '';
+    component.listOptions = {
+      list: [
+        { name: 'John', age: 30 },
+        { name: 'Alice', age: 25 },
+        { name: 'Jane', age: 35 }
+      ],
+      sortKeys: ['name', 'age'], 
+      sortLabels: [],
+      onSelectItem: (item: any) => {}, 
+      paginationEnabled: false 
+    };
+    component.sortIndex = 0;
+    component.content = []; 
+    const initialContent = component.content;
+    component.afterSearch({ search: '', value: [] });
+    expect(component.content).not.toBe(initialContent);
+    expect(component.content).toEqual(component.listOptions.list);
+  });
+
 });

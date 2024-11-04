@@ -1539,69 +1539,71 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   }
 
   loadMap() {
-    this.map = new Atlas.Map('geoFenceMap', {
-      center: [-100.000000, 41.500000],
-      zoom: 2,
-      language: 'en-US',
-      view: 'Auto',
-      keyboardInteraction: true,
-      showFeedbackLink: false,
-      autoResize: true,
-      // style: 'grayscale_light',
-      authOptions: {
-        authType: Atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
-      }
-    });
-
-    this.map.events.add('load', () => {
-      this.map.imageSprite.add('green-vehicle-icon', 'assets/img/icon/connectedvehicle.svg');
-      this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
-      this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
-      this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
-      let mapControls = this.map.controls.getControls();
-      this.map.controls.remove(mapControls);
-      // Construct a zoom control and add it to the map.
-      this.map.controls.add(new Atlas.control.ZoomControl(), {
-        position: Atlas.ControlPosition.BottomRight
-      });
-
-      this.map.controls.add(new FullscreenControl({
-        style: 'auto'
-      }), {
-        position: Atlas.ControlPosition.BottomRight
-      });
-
-      // Create an instance of the drawing manager and set drawing mode.
-      this.drawingManager = new AtlasDrawingTools.drawing.DrawingManager(this.map, {
-        toolbar: new AtlasDrawingTools.control.DrawingToolbar({
-          position: 'top-right',
-          style: 'light',
-          // buttons: ['draw-circle']
-          buttons: ['draw-circle', 'edit-geometry', 'erase-geometry']
-        })
-      });
-
-
-      this.map.events.add('drawingmodechanged', this.drawingManager, (e: any) => {
-        if (e === 'draw-circle') {
-          this.drawingManager.getSource().clear();
+    const mapElement = document.getElementById('geoFenceMap');
+    if (mapElement) {
+      this.map = new Atlas.Map('geoFenceMap', {
+        center: [-100.000000, 41.500000],
+        zoom: 2,
+        language: 'en-US',
+        view: 'Auto',
+        keyboardInteraction: true,
+        showFeedbackLink: false,
+        autoResize: true,
+        // style: 'grayscale_light',
+        authOptions: {
+          authType: Atlas.AuthenticationType.subscriptionKey,
+          subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
         }
       });
-      this.map.events.add('drawingerased', this.drawingManager, (e: any) => {
-        if (e === 'erase-geometry') {
-          this.drawingManager.getSource().clear();
-        }
+
+      this.map.events.add('load', () => {
+        this.map.imageSprite.add('green-vehicle-icon', 'assets/img/icon/connectedvehicle.svg');
+        this.map.imageSprite.add('red-vehicle-icon', 'assets/img/icon/notinoperationvehicle.svg');
+        this.map.imageSprite.add('orange-vehicle-icon', 'assets/img/icon/faultyvehicle.svg');
+        this.map.imageSprite.add('grey-vehicle-icon', 'assets/img/icon/disconnectedvehicle.svg');
+        let mapControls = this.map.controls.getControls();
+        this.map.controls.remove(mapControls);
+        // Construct a zoom control and add it to the map.
+        this.map.controls.add(new Atlas.control.ZoomControl(), {
+          position: Atlas.ControlPosition.BottomRight
+        });
+
+        this.map.controls.add(new FullscreenControl({
+          style: 'auto'
+        }), {
+          position: Atlas.ControlPosition.BottomRight
+        });
+
+        // Create an instance of the drawing manager and set drawing mode.
+        this.drawingManager = new AtlasDrawingTools.drawing.DrawingManager(this.map, {
+          toolbar: new AtlasDrawingTools.control.DrawingToolbar({
+            position: 'top-right',
+            style: 'light',
+            // buttons: ['draw-circle']
+            buttons: ['draw-circle', 'edit-geometry', 'erase-geometry']
+          })
+        });
+
+
+        this.map.events.add('drawingmodechanged', this.drawingManager, (e: any) => {
+          if (e === 'draw-circle') {
+            this.drawingManager.getSource().clear();
+          }
+        });
+        this.map.events.add('drawingerased', this.drawingManager, (e: any) => {
+          if (e === 'erase-geometry') {
+            this.drawingManager.getSource().clear();
+          }
+        });
+        this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
+          this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
+        });
+
+        this.getDevicessByGeofence();
       });
-      this.map.events.add('drawingcomplete', this.drawingManager, (e: any) => {
-        this.drawingManager.setOptions({ mode: AtlasDrawingTools.drawing.DrawingMode.idle });
-      });
-
-      this.getDevicessByGeofence();
-
-
-
-    });
+    } else {
+      console.error("Map container 'geoFenceMap' not found");
+    }
   }
 
   // clearIcon (){   

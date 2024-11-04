@@ -1045,7 +1045,8 @@
         "SELECT_DIGEST_DATA": "sélectionner les données digest",
         "SELECT_DIGEST_METHOD": "sélectionner la méthode digest",
         "ENTER_ESTIMATE_TIME_FORM": "entrer le temps estimé",
-        "PLEASE_SELECT_DATE_AND_TIME":"Veuillez sélectionner la date et l'heure"
+        "PLEASE_SELECT_DATE_AND_TIME":"Veuillez sélectionner la date et l'heure",
+        "PACKAGE_VERSION_MANAGEMENT":"Gestion des versions de packages"
       },
       "UPLOAD_PACKAGE": {
         "UPLOAD_AN_ATTACHMENT": "Télécharger une pièce jointe",
@@ -1566,6 +1567,7 @@
         "VEHICLE_UNMAP_SUCCESS": "Véhicule démappé avec succès !",
         "CHANGE_DRIVER": "Changer de conducteur",
         "CHANGE_DRIVER_DESC": "Voulez-vous vraiment changer de conducteur ?",
+        "YES_TO_PROCEED": "Veuillez cliquer sur Oui pour continuer.",
         "DRIVER_CHANGE_PROGRESS": "Changement de conducteur en cours !",
         "CHANGED_SUCCESS": "Conducteur du véhicule changé avec succès !",
         "TRIP_BREADCRUMB": "Gestion des voyages > Tableau de bord des voyages > ",

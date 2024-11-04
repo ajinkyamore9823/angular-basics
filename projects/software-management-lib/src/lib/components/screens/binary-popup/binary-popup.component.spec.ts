@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BinaryPopupComponent } from './binary-popup.component';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { FormsModule } from '@angular/forms';
+// import { FormsModule } from '@angular/forms';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { TOASTER_TYPES } from 'common-lib';
@@ -15,7 +15,7 @@ describe('BinaryPopupComponent', () => {
     const dialogDataStub = () => ({});
     const matDialogRefStub = () => ({ close: arg => ({}) });
     await TestBed.configureTestingModule({
-      imports: [FormsModule , MatDialogModule,TranslateModule.forRoot()],
+      imports: [ MatDialogModule,TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [ BinaryPopupComponent ],
       providers: [{ provide: MAT_DIALOG_DATA, useFactory: dialogDataStub },{ provide: MatDialogRef, useFactory: matDialogRefStub }]
@@ -51,8 +51,8 @@ describe('BinaryPopupComponent', () => {
     });
     const clearIntervalSpy = jasmine.createSpy('clearInterval').and.callFake(clearTimeout);
 
-    global.setInterval = setIntervalSpy;
-    global.clearInterval = clearIntervalSpy;
+    window.setInterval = setIntervalSpy;
+    window.clearInterval = clearIntervalSpy;
   
     component.progressPercent = 1;
     component.serverCall();
@@ -146,10 +146,10 @@ describe('BinaryPopupComponent', () => {
     });
     const clearIntervalSpy = jasmine.createSpy('clearInterval').and.callFake(clearTimeout);
   
-    const originalSetInterval = global.setInterval;
-    const originalClearInterval = global.clearInterval;
-    global.setInterval = setIntervalSpy;
-    global.clearInterval = clearIntervalSpy;
+    const originalSetInterval = window.setInterval;
+    const originalClearInterval = window.clearInterval;
+    window.setInterval = setIntervalSpy;
+    window.clearInterval = clearIntervalSpy;
   
     component.progressPercent = -1;
   
@@ -166,8 +166,8 @@ describe('BinaryPopupComponent', () => {
   
     expect(progressBar.attr).toHaveBeenCalledWith('value', 100);
   
-    global.setInterval = originalSetInterval;
-    global.clearInterval = originalClearInterval;
+    window.setInterval = originalSetInterval;
+    window.clearInterval = originalClearInterval;
   });  
   
   it('should set loading state when type is LOADING', () => {

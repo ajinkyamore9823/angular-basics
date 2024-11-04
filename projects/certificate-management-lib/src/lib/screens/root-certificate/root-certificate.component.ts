@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib";
 import { CertificateControllerService } from 'api-lib';
 import { Subscription } from 'rxjs';
@@ -18,7 +18,7 @@ export class RootCertificateComponent implements OnInit {
 /*
     // jscpd:ignore-start
   */
-  dataUploadForm: FormGroup;
+  dataUploadForm: UntypedFormGroup;
   year: number;
   countries = [];
   states = [];
@@ -40,7 +40,7 @@ export class RootCertificateComponent implements OnInit {
   showMinusIcon:boolean=false
   currValue: number;
   constructor(
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     public errorHandlingService: ErrorHandlingService,
     private certificateService: CertificateControllerService,
     private intercom: IntercomService,

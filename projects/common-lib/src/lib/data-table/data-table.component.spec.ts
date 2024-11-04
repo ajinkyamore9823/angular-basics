@@ -71,5 +71,10 @@ describe('DataTableLibComponent', () => {
     expect(emitSpy).toHaveBeenCalledWith(component.selected);
   });
 
+  it('should return an empty object from getRowClass method', () => {
+    const row = { /* create a sample row object */ };
+    const result = component.getRowClass(row);
+    expect(result).toEqual({});
+  });
 
 });

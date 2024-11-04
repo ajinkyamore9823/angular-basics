@@ -1046,7 +1046,8 @@
         "SELECT_DIGEST_DATA": "select digest data",
         "SELECT_DIGEST_METHOD": "select digest method",
         "ENTER_ESTIMATE_TIME_FORM": "enter estimate time",
-        "PLEASE_SELECT_DATE_AND_TIME":"Please select Date and Time"
+        "PLEASE_SELECT_DATE_AND_TIME":"Please select Date and Time",
+        "PACKAGE_VERSION_MANAGEMENT":"Package Version Management"
       },
       "UPLOAD_PACKAGE": {
         "UPLOAD_AN_ATTACHMENT": "Upload an attachment",
@@ -1567,6 +1568,7 @@
         "VEHICLE_UNMAP_SUCCESS": "Vehicle unmap successfully !",
         "CHANGE_DRIVER": "Change Driver",
         "CHANGE_DRIVER_DESC": "Do you really want to change the driver?",
+        "YES_TO_PROCEED": "Please click Yes to proceed.",
         "DRIVER_CHANGE_PROGRESS": "Driver change in progress !",
         "CHANGED_SUCCESS": "Vehicle driver changed successfully !",
         "TRIP_BREADCRUMB": "Trip Management > Trip Dashboard > ",
