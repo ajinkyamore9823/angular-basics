@@ -1,5 +1,5 @@
 <base-layout pageTitle="{{ 'USER_MANAGEMENT.DASHBOARD.USER_MANAGEMENT' | translate}}" breadcrumb="{{ 'USER_MANAGEMENT.DASHBOARD.USER_MANAGEMENT' | translate}} > {{ 'USER_MANAGEMENT.DASHBOARD.EDIT_USER' | translate}}">
-  <div class="container-fluid px-5 pd-r">
+  <div class="outerr-container">
     <creation-content-area [contentOptions]="contentOptions">
       <form [formGroup]="updateUserForm" (ngSubmit)="updateUser()" class="form-css">
 
