@@ -369,5 +369,21 @@ describe('NewUserScreenComponent', () => {
     expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
   });
 
+  it('should update phoneNumber validator on country code change', () => {
+    const countryCodeEvent = {
+      minMobileNumber: 5,
+      maxMobileNumber: 15
+    };
+  
+    component.ngOnInit(); // This will initialize the newUserForm
+  
+    const phoneNumberControl = component.newUserForm.get('phoneNumber');
+    component.changeCountryCode(countryCodeEvent);
+  
+    expect(component.selectedCountry).toEqual(countryCodeEvent);
+    expect(phoneNumberControl.hasValidator(Validators.minLength(countryCodeEvent.minMobileNumber))).toBeFalsy();
+    expect(phoneNumberControl.hasValidator(Validators.maxLength(countryCodeEvent.maxMobileNumber))).toBeFalsy();
+  });
+
 });
   

@@ -13,6 +13,8 @@
 
 export interface UserUpdateDTO { 
     active?: boolean;
+    countryCode?: string;
+    dialCode?: string;
     email: string;
     firstName: string;
     imageUrl?: string;

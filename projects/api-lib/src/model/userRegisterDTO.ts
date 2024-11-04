@@ -14,8 +14,10 @@ import { Timestamp } from './timestamp';
 
 export interface UserRegisterDTO { 
     activated?: boolean;
+    countryCode?: string;
     createdBy?: string;
     createdDate?: Timestamp;
+    dialCode?: string;
     email: string;
     firstName: string;
     imageUrl?: string;

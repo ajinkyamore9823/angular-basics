@@ -108,7 +108,9 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
         langKey: this.authenticationService.userDTO.langKey,
         lastModifiedBy: this.authenticationService.userDTO.login,
         tenantId: 4,
-        userDetails: 'test user details'
+        userDetails: 'test user details',
+        countryCode: this.selectedCountry?.countryCode || '+1',
+        dialCode: this.selectedCountry?.dialCode || 'US',
       },
       ...this.newUserForm.value
     }).subscribe((r) => {
@@ -171,6 +173,10 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
       // this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
     }
     
+    this.savedUserMobileCode = {
+      dialCode: '+1',
+      countryCode: 'US'
+    }
   }
 
   checkMultipleSpace(ele) {
