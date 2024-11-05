@@ -44,6 +44,8 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
   roles; missedFields = [];
   isBusy = false;
   allRoles: any;
+  savedUserMobileCode;
+  selectedCountry;
   contentOptions = {
     createBtn: 'USER_MANAGEMENT.NEW_USER.CREATE_USER',
     cancleBtn: 'USER_MANAGEMENT.NEW_USER.CANCEL',
@@ -106,7 +108,9 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
         langKey: this.authenticationService.userDTO.langKey,
         lastModifiedBy: this.authenticationService.userDTO.login,
         tenantId: 4,
-        userDetails: 'test user details'
+        userDetails: 'test user details',
+        countryCode: this.selectedCountry?.countryCode || '+1',
+        dialCode: this.selectedCountry?.dialCode || 'US',
       },
       ...this.newUserForm.value
     }).subscribe((r) => {
@@ -143,10 +147,12 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId;
+      this.selectedCustomerId = data?.customerId;
+      if(this.selectedCustomerId){
       this.userResourceService.rolesWithAuthorityGroupsUsingGET(this.selectedCustomerId).subscribe(roles => {
         this.allRoles = [...roles];
       });
+    }
     });
     this.intercom.setSelectedModule('user-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
@@ -167,6 +173,10 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
       // this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
     }
     
+    this.savedUserMobileCode = {
+      dialCode: '+1',
+      countryCode: 'US'
+    }
   }
 
   checkMultipleSpace(ele) {
@@ -234,5 +244,11 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
     this.userResourceService.updateUserRoleUsingPUT(userId, { roles: this.selectedRoles.map(r => r.name) }).subscribe((d) => {
       console.log('d from role',d);
     });
+  }
+
+  changeCountryCode(event) {
+    this.selectedCountry = event;
+    this.newUserForm.get('phoneNumber').setValidators([Validators.minLength(event.minMobileNumber), Validators.maxLength(event.maxMobileNumber)]);
+    this.newUserForm.get('phoneNumber').updateValueAndValidity();
   }
 }

@@ -49,6 +49,8 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   missedFields = [];
   allRoles: any;
   isBusy = false;
+  savedUserMobileCode;
+  selectedCountry;
 
   contentOptions = {
     createBtn: 'USER_MANAGEMENT.EDIT_USER.SAVE',
@@ -72,10 +74,12 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
 
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId
-      this.userResourceService.rolesWithAuthorityGroupsUsingGET(this.selectedCustomerId).subscribe(roles => {
-        this.allRoles = [...roles];
-      });
+      this.selectedCustomerId = data?.customerId
+      if (this.selectedCustomerId) {
+        this.userResourceService.rolesWithAuthorityGroupsUsingGET(this.selectedCustomerId).subscribe(roles => {
+          this.allRoles = [...roles];
+        });
+      }
     });
 
     this.selectedUser = this.intercom.getPersist('selectedUser');
@@ -100,7 +104,11 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     });
     
     this.userModel = this.selectedUser;
-    console.log('user to edit', this.selectedUser);
+
+    this.savedUserMobileCode = {
+      dialCode: this.selectedUser.dialCode || '+1',
+      countryCode: this.selectedUser.countryCode || 'US'
+    }
     this.updateUserForm.patchValue(this.selectedUser);
     
     if (!this.selectedUser) {
@@ -113,7 +121,6 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
 
           this.userResourceService.getUserDetailsByIdUsingGET(userId).subscribe((userDetails: any) => {
             this.intercom.setPersist('selectedUser', userDetails);
-            console.log('next', userDetails);
             this.customers = userDetails.customers;
           });
 
@@ -222,7 +229,9 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   
         this.userResourceService.updateUserUsingPUT(this.userModel.userId, {
           ...this.userModel,
-          ...this.updateUserForm.value
+          ...this.updateUserForm.value,
+          countryCode: this.selectedCountry?.countryCode || '+1',
+          dialCode: this.selectedCountry?.dialCode || 'US',
         }).subscribe((d) => {
   
           this.patchCustomers(this.userModel.userId);
@@ -267,11 +276,9 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     if (customers instanceof Array) { } else {
       customers = customers.split(', ');
     }
-    console.log('customers from patch--',customers);
     this.userResourceService.updateUserCustomerUsingPUT({
       customers
     }, userId).subscribe((d) => {
-      console.log(d);
     });
   }
 
@@ -281,12 +288,16 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       roles = roles.split(',').map(s => s.trim());
       // roles = [...roles.trim()];
     }
-    console.log('roles from patch--',roles);
     this.userResourceService.updateUserRoleUsingPUT(userId, {
       roles
     }).subscribe((d) => {
-      console.log('d from edit role',d);
     });
+  }
+
+  changeCountryCode(event) {
+    this.selectedCountry = event;
+    this.updateUserForm.get('phoneNo').setValidators([Validators.minLength(event.minMobileNumber), Validators.maxLength(event.maxMobileNumber)]);
+    this.updateUserForm.get('phoneNo').updateValueAndValidity();
   }
 }
   /*
