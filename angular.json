@@ -978,6 +978,39 @@
           }
         }
       }
+    },
+    "analytics-lib": {
+      "projectType": "library",
+      "root": "projects/analytics-lib",
+      "sourceRoot": "projects/analytics-lib/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/analytics-lib/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/analytics-lib/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/analytics-lib/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "tsConfig": "projects/analytics-lib/tsconfig.spec.json",
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ]
+          }
+        }
+      }
     }
     
   },

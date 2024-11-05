@@ -18,6 +18,29 @@ export class MenuService {
   ) { this.clickedMenuItemAuthorities = JSON.parse(this.localStorage.getItem('clickedMenuItemAuthorities')) || [];
     }
 
+    //remove below mockMenuGroup once backend is ready
+    mockMenuGroup = {
+      menuGroupId : 17,
+      groupName : "Analytics",
+      imageUrl : "assets/img/analytics-menu.svg",
+      toolTip : "Analytics",
+      menuDisplayNameKey : "K_MENU_ANALYTICS",
+      menuItems : [ {
+        menuId : 37,
+        menuName : "Usage Behaviour",
+        pathUrl : "/screens/analytics/usage-dashboard",
+        menuDisplayNameKey : "K_MENU_USAGE-DASHBOARD",
+        authorities : ["usage-behaviour:view-dashboard"]
+      },
+      {
+        menuId : 38,
+        menuName : "Path Analysis",
+        pathUrl : "/screens/analytics/path-analysis",
+        menuDisplayNameKey : "K_MENU_PATH-ANALYSIS",
+        authorities : ["path-analysis:view-path-analysis"]
+      } ]
+    };
+
   getMenuData(): Observable<any> {
 
     if(this.serviceMenuData){
@@ -40,6 +63,8 @@ export class MenuService {
           this.serviceMenuData = userData;
          
           const menuGroups: MenuGroupDTO[] = userData.menuGroups || [];
+          //remove below line once backend is ready
+          menuGroups.push(this.mockMenuGroup);
           const menuData: MenuItemsDTO[] = menuGroups.reduce(
             (acc: MenuItemsDTO[], menuGroup: MenuGroupDTO) =>
               acc.concat(menuGroup.menuItems || []),
