@@ -701,9 +701,10 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
               console.log(data);
               uploadingPopup.close();
               // File upload success popup
-              this.dialog.open(SuccessPopupComponent, {
+              this.dialog.open(PopupComponent, {
                 data: {
-                  message: `FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_UPLOAD_SUCCESS`
+                  title: `FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_UPLOAD_SUCCESS`,
+                  type:TOASTER_TYPES.SUCCESS
                 }
               });
               this.router.navigate(['/screens/binary-upload/packages']);
