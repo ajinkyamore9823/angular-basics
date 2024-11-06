@@ -1,73 +1,84 @@
-.tab-mr {
-    padding-left: 30px;
+.outermost-container {
+    padding: 22px 32px;
+
+    .tab-mr {
+        .app-select-outer-box {
+            flex-direction: row !important;
+        }
+    }
+
+    .graph-section {
+        padding: 32px 0px;
+        .graph-1 {
+            background-color: #202C33;
+            // height: 430px;
+            border-radius: 10px;
+            padding: 24px 30px;
+        }
+
+        .initial-cards {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+            padding-bottom: 24px;
+        }
+
+        .usage-cards {
+            box-sizing: border-box;
+            height: 96px;
+            width: 284px;
+            background-color: #1F2327;
+            border-radius: 10px;
+            padding-left: 36px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .inner-mat-card {
+            position: absolute;
+            right: 0;
+            width: 276px;
+            display: flex;
+            align-items: center;
+            padding-left: 36px;
+        }
+
+        .cards-content {
+            display: flex;
+            flex-direction: column;
+            margin-left: 24px;
+        }
+
+        .user-count {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .name-css {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+
+
+        .two-graph-section {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .graph-2 {
+            background-color: #202C33;
+            height: 450px;
+            border-radius: 10px;
+            width: -moz-available; // change it to auto 
+
+        }
+    }
 }
 
-.graph-section {
-    padding: 30px;
-
-    .graph-1 {
-        background-color: #202C33;
-        // height: 430px;
-        border-radius: 10px;
-        padding: 24px 30px;
-    }
-
-    .initial-cards {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-evenly;
-        padding-bottom: 24px;
-    }
-
-    .usage-cards {
-        box-sizing: border-box;
-        height: 96px;
-        width: 284px;
-        background-color: #1F2327;
-        border-radius: 10px;
-        padding-left: 36px;
-        display: flex;
-        align-items: center;
-        cursor: pointer;
-    }
-
-    .inner-mat-card {
-        position: absolute;
-        right: 0;
-        width: 276px;
-        display: flex;
-        align-items: center;
-        padding-left: 36px;
-    }
-    
-    .cards-content {
-        display: flex;
-        flex-direction: column;
-        margin-left: 24px;
-    }
-    .user-count {
-        font-size: 24px;
-        font-weight: 600;
-    }
-    .name-css {
-        font-size: 14px;
-        font-weight: 500;
-    }
-
-
-
-    .two-graph-section {
-        display: flex;
-        flex-direction: row;
-        gap: 30px;
-        margin-top: 30px;
-    }
-
-    .graph-2 {
-        background-color: #202C33;
-        height: 450px;
-        border-radius: 10px;
-        width: -moz-available; // change it to auto 
-
-    }
+::ng-deep .app-selection-panel {
+    max-height: 100% !important;
 }

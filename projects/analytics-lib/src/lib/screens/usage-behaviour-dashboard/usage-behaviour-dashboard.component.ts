@@ -15,7 +15,10 @@ export class UsageBehaviourDashboardComponent {
     tabs: ['Dashboard']
   };
   activeSlide = 'Dashboard';
-
+  appsArr=['All Applications','Here Navigation','HVAC','Launcher','Air Console','Phone','Phonebook'];
+  selectedApp = this.appsArr[0];
+  timePeriodArr=['Last 7 Days','Last 1 month','Last 3 months','Last 6 months','Custom'];
+  selectedPeriod=this.timePeriodArr[0];
 
   ngOnInit() {
     this.selectAllCard(0);
@@ -29,6 +32,16 @@ export class UsageBehaviourDashboardComponent {
     this.totalTimeGraph();
     this.userVsDatesGraph();
 
+  }
+
+  onAppChange(selectedVal)
+  {
+    this.selectedApp=selectedVal;
+  }
+
+  onPeriodChange(selectedVal)
+  {
+    this.selectedPeriod=selectedVal;
   }
 
 
