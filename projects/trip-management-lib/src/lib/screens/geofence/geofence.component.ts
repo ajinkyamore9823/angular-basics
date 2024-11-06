@@ -14,6 +14,8 @@ import { DeleteAssetMappingsReqDTO } from 'api-lib/model/deleteAssetMappingsReqD
 import { Subscription } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import moment from 'moment-timezone';
+import * as _ from 'lodash';
+import { NgxSpinnerService } from 'ngx-spinner';
 // declare var require: any
 // const moment = require('moment-timezone');
 
@@ -297,7 +299,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   };
   geoFenceMap: Atlas.Map;
   violationMap: Atlas.Map;
-  allgeofenceMap: Atlas.Map;
+  allgeofenceMap: any;
   rows: { latitude: number; longitude: number; }[];
 
   single: any[] = [
@@ -491,6 +493,12 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   searchVehicleForMapped;
   searchVehicleForUnMapped;
 
+  // geofence-list changes
+  TOTAL_GEO_PAGE_MAPPED = 0;
+  SELECTED_GEO_PAGE = 1;
+  geofenceSearchText;
+  private debounceGeofenceSearchFun = _.debounce(() => this.getAllGeofences(true), 1000, true);
+
 
   constructor(
     private router: Router,
@@ -511,7 +519,8 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     public geofenceReportGeneratorControllerService: GeofenceReportGeneratorControllerService,
     public menuService : MenuService,
     private userPermission:UserPermissionService,
-    private translateService:TranslateService) {
+    private translateService:TranslateService,
+    private ngxSpinnerService: NgxSpinnerService) {
     this.activeSlide = this.tabs[0];
     this.activeScheduleSlide = this.scheduleTabs[0];
   }
@@ -547,6 +556,8 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       if(data && data?.customerId){
       this.selectedCustomerId = data.customerId;
         if (this.selectedCustomerId) {
+          this.geofenceSearchText = '';
+          this.SELECTED_GEO_PAGE = 1;
           this.getAllGeofences();
         }
       }
@@ -650,6 +661,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     this.selectedGeofence = geoFenceList[0];
     this.intercom.setPersist('selectedGeofence', geoFenceList[0]);
     this.selectedGeofence = this.intercom.getPersist('selectedGeofence');
+    this.onSelectItem(this.selectedGeofence);
   }
   // All data of geofence map
   setAllGeofences() {
@@ -724,14 +736,36 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
 
   }
 
-  getAllGeofences() {
-    this.geofenceConfigControllerService.viewAllNonDeletedGeofenceConfigurationByCustomerIdUsingGET(this.selectedCustomerId).subscribe((resp: any) => {
-      if (resp && resp?.length) {
-        this.setGeofenceDetails(resp);
+  onGeofenceSearch(e){
+    this.SELECTED_GEO_PAGE = 1;
+    this.debounceGeofenceSearchFun();
+  }
+
+  afterPageSelectedForGeofence(e){
+    this.SELECTED_GEO_PAGE = e;
+    this.getAllGeofences();
+  }
+
+  getAllGeofences(showLoader = true) {
+    if(showLoader){
+      this.ngxSpinnerService.show();
+    }
+    this.geofenceConfigControllerService.viewAllNonDeletedGeofenceConfigurationUsingGET(
+      this.selectedCustomerId,
+      this.SELECTED_GEO_PAGE - 1,
+      this.geofenceSearchText ? this.geofenceSearchText : undefined,
+      15
+    ).subscribe((resp: any) => {
+      this.ngxSpinnerService.hide();
+      if (resp.content && resp.content?.length) {
+        this.setGeofenceDetails(resp.content);
+        this.TOTAL_GEO_PAGE_MAPPED = resp.totalPages;
+
       } else {
         this.setDefaultGeofenceDetails();
       }
     }, (err) => {
+      this.ngxSpinnerService.hide();
       this.setDefaultGeofenceDetails();
       let errorDetail = err?.error?.detail||'undefined';
       let title = this.translateService.instant(this.GEOFENCE_FETCH_FAILED);
@@ -943,6 +977,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   loadVehicleLocationMap() {
+    this.geoFenceMap?.dispose();
     if (this.selectedGeofence.geofenceShapeJson) {
       // console.log("tttt", this.selectedGeofence.geofenceShapeJson)
       const mapStyle = this.selectedGeofence.geofenceBaseConfig.mapThemeStyle || 'road';
