@@ -22,85 +22,179 @@
     </div>
 
     <div class="undo-btn-div">
-      <span> Undo </span>
-      <span> Redo </span>
+      <span class="undo-btn"> Undo </span>
+      <span class="undo-btn"> Redo </span>
 
     </div>
 
     <div class="page-top-cards-div">
-        <div class="analysis-info-card">
-          <div class="card-data-left-part">
-            <div class="card-label-text">
-              Date Range (Custom)
-            </div>
-            <div class="card-value-text">
-              01 Oct - 31 Oct 
-            </div>
+      <div class="analysis-info-card">
+        <div class="card-data-left-part">
+          <div class="card-label-text">
+            Date Range (Custom)
           </div>
-          <div class="card-data-right-part">
-            <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+          <div class="card-value-text">
+            01 Oct - 31 Oct
           </div>
         </div>
+        <div class="card-data-right-part">
+          <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+        </div>
+      </div>
 
-        <div class="analysis-info-card">
-          <div class="card-data-left-part">
-            <div class="card-label-text">
-              Date Range (Custom)
-            </div>
-            <div class="card-value-text">
-              01 Oct - 31 Oct 
-            </div>
+      <div class="analysis-info-card">
+        <div class="card-data-left-part">
+          <div class="card-label-text">
+            Total Users
           </div>
-          <div class="card-data-right-part">
-            <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+          <div class="card-value-text">
+            324500
           </div>
         </div>
+        <div class="card-data-right-part">
+          <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+        </div>
+      </div>
 
-        <div class="analysis-info-card">
-          <div class="card-data-left-part">
-            <div class="card-label-text">
-              Date Range (Custom)
-            </div>
-            <div class="card-value-text">
-              01 Oct - 31 Oct 
-            </div>
+      <div class="analysis-info-card">
+        <div class="card-data-left-part">
+          <div class="card-label-text">
+            Total Drives
           </div>
-          <div class="card-data-right-part">
-            <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+          <div class="card-value-text">
+            987600
           </div>
         </div>
+        <div class="card-data-right-part">
+          <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+        </div>
+      </div>
 
-        <div class="analysis-info-card">
-          <div class="card-data-left-part">
-            <div class="card-label-text">
-              Date Range (Custom)
-            </div>
-            <div class="card-value-text">
-              01 Oct - 31 Oct 
-            </div>
+      <div class="analysis-info-card">
+        <div class="card-data-left-part">
+          <div class="card-label-text">
+            Average Drive duration
           </div>
-          <div class="card-data-right-part">
-            <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+          <div class="card-value-text">
+            4:07 hr
           </div>
         </div>
+        <div class="card-data-right-part">
+          <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+        </div>
+      </div>
 
-        <div class="analysis-info-card">
-          <div class="card-data-left-part">
-            <div class="card-label-text">
-              Date Range (Custom)
-            </div>
-            <div class="card-value-text">
-              01 Oct - 31 Oct 
-            </div>
+      <div class="analysis-info-card">
+        <div class="card-data-left-part">
+          <div class="card-label-text">
+            Demographics
           </div>
-          <div class="card-data-right-part">
-            <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+          <div class="card-value-text">
+            MI
           </div>
         </div>
+        <div class="card-data-right-part">
+          <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+        </div>
+      </div>
     </div>
 
 
-    <div class="sankey-chart" id="sankey-chart-div"></div>
+    <div class="page-event-points-top-div">
+
+      <div class="event-inner-div">
+        <div class="event-title">
+          Start Point
+        </div>
+        <div class="event-input-like-box">
+          <div class="dropdown-label-and-value">
+            Application
+          </div>
+          <div>
+            <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+            <img *ngIf="false" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+          </div>
+
+        </div>
+      </div>
+
+      <div class="event-inner-div">
+        <div class="event-title">
+          Step 1
+        </div>
+        <div class="event-input-like-box">
+          <div class="dropdown-label-and-value">
+            Application
+          </div>
+          <div>
+            <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+            <img *ngIf="false" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+          </div>
+
+        </div>
+      </div>
+
+      <div class="event-inner-div">
+        <div class="event-title">
+          Step 2
+        </div>
+        <div class="event-input-like-box">
+          <div class="dropdown-label-and-value">
+            Application
+          </div>
+          <div>
+            <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+            <img *ngIf="false" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+          </div>
+
+        </div>
+      </div>
+
+      <div class="event-inner-div">
+        <div class="event-title">
+          Step 3
+        </div>
+        <div class="event-input-like-box">
+          <div class="dropdown-label-and-value">
+            Application
+          </div>
+          <div>
+            <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+            <img *ngIf="false" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+          </div>
+
+        </div>
+      </div>
+
+      <div class="event-inner-div">
+        <div class="event-title">
+          Step 4
+        </div>
+        <div class="event-input-like-box">
+          <div class="dropdown-label-and-value">
+            Application
+          </div>
+          <div>
+            <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+            <img *ngIf="false" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="initial-no-chart-div">
+        <div>
+          <img src="assets/img/path-ana-please-select-start.svg" alt="" class="path-please-select-img">
+        </div>
+        <div class="please-select-text">
+          Please select start point/application to view the user path.
+        </div>
+        
+    </div>
+
+
+    <!-- <div class="sankey-chart" id="sankey-chart-div"></div> -->
 
 
 
