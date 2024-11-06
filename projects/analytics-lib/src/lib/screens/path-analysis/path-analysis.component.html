@@ -1,2 +1,108 @@
-<base-layout [pageTitle]="'Path Analysis'" [breadcrumb]="'Path Analysis >> Dashboard'">
+<base-layout [pageTitle]="PATH_ANALYSIS" [breadcrumb]="PATH_ANALYSIS_BREADCRUMB">
+
+  <div class="path-analysis-main-page-div">
+
+
+
+    <div class="page-with-tab-and-btns">
+
+      <div> <!-- comment this div in your component if back btn not required -->
+        <button class="page-tab-back-btn">
+          <img class="" src="assets/img/back.svg" alt="back" height="40">
+        </button>
+      </div>
+
+      <div class="tab-and-back-btn">
+        <div class="kamp-tabs-no-side-buttons">
+          <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            [activeSlide]="activeSlide">
+          </tabs>
+        </div>
+      </div>
+    </div>
+
+    <div class="undo-btn-div">
+      <span> Undo </span>
+      <span> Redo </span>
+
+    </div>
+
+    <div class="page-top-cards-div">
+        <div class="analysis-info-card">
+          <div class="card-data-left-part">
+            <div class="card-label-text">
+              Date Range (Custom)
+            </div>
+            <div class="card-value-text">
+              01 Oct - 31 Oct 
+            </div>
+          </div>
+          <div class="card-data-right-part">
+            <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+          </div>
+        </div>
+
+        <div class="analysis-info-card">
+          <div class="card-data-left-part">
+            <div class="card-label-text">
+              Date Range (Custom)
+            </div>
+            <div class="card-value-text">
+              01 Oct - 31 Oct 
+            </div>
+          </div>
+          <div class="card-data-right-part">
+            <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+          </div>
+        </div>
+
+        <div class="analysis-info-card">
+          <div class="card-data-left-part">
+            <div class="card-label-text">
+              Date Range (Custom)
+            </div>
+            <div class="card-value-text">
+              01 Oct - 31 Oct 
+            </div>
+          </div>
+          <div class="card-data-right-part">
+            <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+          </div>
+        </div>
+
+        <div class="analysis-info-card">
+          <div class="card-data-left-part">
+            <div class="card-label-text">
+              Date Range (Custom)
+            </div>
+            <div class="card-value-text">
+              01 Oct - 31 Oct 
+            </div>
+          </div>
+          <div class="card-data-right-part">
+            <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+          </div>
+        </div>
+
+        <div class="analysis-info-card">
+          <div class="card-data-left-part">
+            <div class="card-label-text">
+              Date Range (Custom)
+            </div>
+            <div class="card-value-text">
+              01 Oct - 31 Oct 
+            </div>
+          </div>
+          <div class="card-data-right-part">
+            <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+          </div>
+        </div>
+    </div>
+
+
+    <div class="sankey-chart" id="sankey-chart-div"></div>
+
+
+
+  </div>
 </base-layout>
