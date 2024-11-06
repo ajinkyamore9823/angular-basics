@@ -102,4 +102,9 @@ describe("GeofenceConfigControllerService", () => {
     expect(() => service.getAllNonDeletedGeofenceConfigurationUsingGET(null)).toThrowError('Required parameter customerId was null or undefined when calling getAllNonDeletedGeofenceConfigurationUsingGET.');
   });
 
+  it('should handle viewAllNonDeletedGeofenceConfigurationUsingGET method call',()=>{
+    service.viewAllNonDeletedGeofenceConfigurationUsingGET(6);
+    expect(() => service.viewAllNonDeletedGeofenceConfigurationUsingGET(null)).toThrowError('Required parameter customerId was null or undefined when calling viewAllNonDeletedGeofenceConfigurationUsingGET.');
+  });
+
 });

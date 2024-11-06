@@ -16,8 +16,11 @@ import { Timestamp } from './timestamp';
 
 
 export interface TblUser { 
+    address?: string;
+    countryCode?: string;
     createdBy?: string;
     createdOn?: Timestamp;
+    dialCode?: string;
     email?: string;
     firstName?: string;
     imageUrl?: string;
@@ -28,6 +31,8 @@ export interface TblUser {
     otp?: number;
     otpValidity?: Timestamp;
     phoneNo?: string;
+    preferredLang?: string;
+    queueCreated?: boolean;
     tblTenant?: TblTenant;
     tblUserCustomerMappings?: Array<TblUserCustomerMapping>;
     tblUserResourcePermissionMappings?: Array<TblUserResourcePermissionMapping>;
