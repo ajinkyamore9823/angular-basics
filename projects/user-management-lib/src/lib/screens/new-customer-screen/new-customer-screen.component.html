@@ -1,5 +1,5 @@
 <base-layout pageTitle="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}}" breadcrumb="{{ 'CUSTOMER_MANAGEMENT.CUSTOMER_DETAILS.CUSTOMER_MANAGEMENT' | translate}} > {{ 'CUSTOMER_MANAGEMENT.NEW_CUSTOMER.CREATE_CUSTOMER' | translate}}">
-  <div class="container-fluid px-5 pd-r">
+  <div class="outerr-container">
     <creation-content-area [contentOptions]="contentOptions">
       <form [formGroup]="newCustomerForm" (ngSubmit)="saveCustomer()" class="form-css">
 

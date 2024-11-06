@@ -90,7 +90,7 @@
                   
                 </div>
                 <div class="row nd-row" id="test2" >
-                  <div *ngFor="let one of selectedDevicesView"  class="col-4 mt-2 mb-2 device-card">
+                  <div *ngFor="let one of selectedDevicesView"  class="col-4 mt-2 mb-2 device-card custom-device-card">
                     <device-card [one]="one"  [dataViewOptions]="dataview" [allowSelection]="false" [isDrawerOpen]="true"></device-card>
                   </div>
                   <span *ngIf="deviceCount == 0" class="nd-device-count">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.NO_DATA_AVAILABLE' | translate }}</span>
