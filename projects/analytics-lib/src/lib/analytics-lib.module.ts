@@ -7,7 +7,9 @@ import { AnalyticsLibRoutingRoutingModule } from './analytics-lib-routing-routin
 import { PathAnalysisComponent } from './screens/path-analysis/path-analysis.component';
 import { MatCardModule } from '@angular/material/card';
 import { MatRadioModule } from '@angular/material/radio';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatSelectModule } from '@angular/material/select';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 
 
@@ -24,6 +26,9 @@ import { FormsModule } from '@angular/forms';
     MatCardModule,
     MatRadioModule,
     FormsModule,
+    ReactiveFormsModule,
+    MatSelectModule,
+    MatFormFieldModule,
   ],
   exports: [
     AnalyticsLibComponent

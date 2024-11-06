@@ -1,101 +1,115 @@
-.tab-mr {
-    padding-left: 30px;
-}
+.outermost-container {
+    padding: 22px 32px;
 
-.graph-section {
-    padding: 30px;
-    font-family: var(--application-primary-font-regular) !important;
-
-    .graph-1 {
-        background-color: #202C33;
-        // height: 430px;
-        border-radius: 10px;
-        padding: 24px 30px;
+    .tab-mr {
+        .app-select-outer-box {
+            flex-direction: row !important;
+        }
     }
 
-    .initial-cards {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-evenly;
-        padding-bottom: 24px;
+    .graph-section {
+        padding: 32px 0px;
+
+        .graph-1 {
+            background-color: #202C33;
+            // height: 430px;
+            border-radius: 10px;
+            padding: 24px 30px;
+        }
+
+        .initial-cards {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+            padding-bottom: 24px;
+        }
+
+        .usage-cards {
+            box-sizing: border-box;
+            height: 96px;
+            width: 284px;
+            background-color: #1F2327;
+            border-radius: 10px;
+            padding-left: 36px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .two-graph-section {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .graph-2 {
+            background-color: #202C33;
+            padding: 20px 10px;
+            border-radius: 10px;
+            width: -moz-available; // change it to auto 
+        }
+
+        .header-class {
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .heading {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            font-size: 12px;
+            font-weight: 300;
+        }
+
+        .radio-btn {
+            display: flex;
+            justify-content: flex-end;
+            padding: 20px 20px;
+        }
+
+        .mr-8 {
+            margin-right: 8px;
+        }
+
+        .mt-70 {
+            margin-top: 70px;
+        }
+
+        .inner-mat-card {
+            position: absolute;
+            right: 0;
+            width: 276px;
+            display: flex;
+            align-items: center;
+            padding-left: 36px;
+        }
+
+        .cards-content {
+            display: flex;
+            flex-direction: column;
+            margin-left: 24px;
+        }
+
+        .user-count {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .name-css {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
     }
 
-    .usage-cards {
-        box-sizing: border-box;
-        height: 96px;
-        width: 284px;
-        background-color: #1F2327;
-        border-radius: 10px;
-        padding-left: 36px;
-        display: flex;
-        align-items: center;
-        cursor: pointer;
-    }
-
-    .inner-mat-card {
-        position: absolute;
-        right: 0;
-        width: 276px;
-        display: flex;
-        align-items: center;
-        padding-left: 36px;
-    }
-    
-    .cards-content {
-        display: flex;
-        flex-direction: column;
-        margin-left: 24px;
-    }
-    .user-count {
-        font-size: 24px;
-        font-weight: 600;
-    }
-    .name-css {
-        font-size: 14px;
-        font-weight: 500;
-    }
-
-    .two-graph-section {
-        display: flex;
-        flex-direction: row;
-        gap: 30px;
-        margin-top: 30px;
-    }
-
-    .graph-2 {
-        background-color: #202C33;
-        padding: 20px 10px;
-        border-radius: 10px;
-        width: -moz-available; // change it to auto 
-    }
-
-    .header-class {
-        display: flex;
-        justify-content: center;
-        text-align: center;
-        flex-direction: column;
-    }
-
-    .heading {
-        font-size: 20px;
-        font-weight: 700;
-        margin-bottom: 8px;
-    }
-
-    .description {
-        font-size: 12px;
-        font-weight: 300;
-    }
-
-    .radio-btn {
-        display: flex;
-        justify-content: flex-end;
-        padding: 20px 20px;
-    }
-    .mr-8 {
-        margin-right: 8px;
-    }
-    .mt-70 {
-        margin-top: 70px;
+    ::ng-deep .app-selection-panel {
+        max-height: 100% !important;
     }
 }

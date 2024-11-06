@@ -457,7 +457,12 @@ textarea::placeholder {
 
     }
 
-    .kamp-tabs {
+    .kamp-tabs-no-side-buttons {
+      flex: 1;
+      border-bottom: 1px solid #7b7b7b;
+    }
+
+    .kamp-tabs, .kamp-tabs-no-side-buttons {
       tabs {
         margin-left: 0px;
       }
@@ -779,6 +784,9 @@ textarea::placeholder {
   }
 }
 
+.mat-primary .mat-option.mat-selected:not(.mat-option-disabled) {
+  color: #FFFFFF;
+}
 
 
 
