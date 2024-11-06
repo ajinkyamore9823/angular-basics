@@ -469,6 +469,9 @@
                       </div>
                     </div>
                   </div>
+                  <div class="no-record" *ngIf="!filteredContents[CURR_PAGE - 1] || filteredContents[CURR_PAGE - 1].length === 0">
+                    {{ 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NO_RECORDS_FOUND' | translate }}
+                  </div>
                 </div>
                 <nav class="mx-auto d-flex top-padding" *ngIf="PAGES > 1">
                   <pagination [currentPage]="CURR_PAGE" [pageCount]="PAGES" [visiblePages]="PER_PAGE"
