@@ -1,5 +1,5 @@
 <base-layout pageTitle="{{'COMMON.DEVICE_GROUPS' | translate}}" breadcrumb="{{'COMMON.DEVICE_GROUPS' | translate}} > {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.EDIT_GROUP.EDIT_GROUP' | translate}}">
-  <div class="container-fluid px-5 xm-1" >
+  <div class="outerr-container" >
     <creation-content-area [contentOptions]="contentOptions">
 
       <app-scrollabel-tabs #child #forBtnValue class="py-4 px-4 xm-2"  [showBtn]="false" [scrollable]='false'
@@ -441,7 +441,7 @@
                               </div>
                             </div>
                             <div *ngIf="showView == 'grid' || showView == 'list'" class="row container-4" id="test2" >
-                              <div *ngFor="let one of selectedDevicesView"  class="col-md-3 mt-2 mb-2 mb1-1">
+                              <div *ngFor="let one of selectedDevicesView"  class="col-md-3 mt-2 mb-2 mb1-1 custom-device-card">
                                 <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"  [dataViewOptions]="cols" [isDrawerOpen]="true"></device-card>
                               </div>
                   
@@ -461,7 +461,7 @@
                   
                         <mat-sidenav-content class="side-nav">
                           <div *ngIf="showView == 'grid'" class="row">
-                            <div *ngFor="let one of filteredDevices || devices[CURR_PAGE - 1]"  class="col-md-4 mt-2 mb-2">
+                            <div *ngFor="let one of filteredDevices || devices[CURR_PAGE - 1]"  class="col-md-4 mt-2 mb-2 custom-device-card">
                               <device-card [one]="one" (onSelectDevice)="onSelectDevice(one)"  [dataViewOptions]="cols"></device-card>
                             </div>
                             <div *ngIf="!devices.length">
