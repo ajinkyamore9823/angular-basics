@@ -2866,6 +2866,16 @@
     "CERTIFICATE_INFO_MSG_3": "Le nom du certificat ne peut contenir que des caractères alphanumériques et des tirets.",
     "CERTIFICATE_INFO_MSG_4": "Remarque : La valeur que vous fournissez peut être copiée globalement pour exécuter le service. La valeur fournie ne doit pas inclure d'informations personnellement identifiables ou sensibles."
   },
+  "ANALYTICS": {
+    "USAGE_BEHAVIOUR": {
+      "USAGE_BEHAVIOUR": "Comportement d'utilisation",
+      "BREADCRUMB": "Comportement d'utilisation > Tableau de bord",
+      "TOTAL_USERS": "Nombre total d'utilisateurs",
+      "TOTAL_DRIVES": "Nombre total de lecteurs",
+      "DATA_USAGE": "Utilisation des données",
+      "AVG_DRIVE_DURATION": "Moy. Durée du trajet"
+    }
+  },
   "COMMON": {
     "SELECTED": "Sélectionné",
     "SCORE":"Score",

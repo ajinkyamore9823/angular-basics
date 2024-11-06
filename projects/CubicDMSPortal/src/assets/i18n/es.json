@@ -2983,6 +2983,16 @@
     "CERTIFICATE_INFO_MSG_3": "El nombre del certificado solo puede contener caracteres alfanuméricos y guiones.",
     "CERTIFICATE_INFO_MSG_4": "Nota: El valor que proporciona puede ser copiado globalmente para ejecutar el servicio. El valor proporcionado no debe incluir información personal identificable o sensible."
   },
+  "ANALYTICS": {
+    "USAGE_BEHAVIOUR": {
+      "USAGE_BEHAVIOUR": "Comportamiento de uso",
+      "BREADCRUMB": "Comportamiento de uso > Panel",
+      "TOTAL_USERS": "Total de usuarias",
+      "TOTAL_DRIVES": "Unidades totales",
+      "DATA_USAGE": "Uso de datos",
+      "AVG_DRIVE_DURATION": "Promedio Duración del viaje"
+    }
+  },
   "COMMON": {
     "SELECTED": "Seleccionado",
     "SCORE":"Puntaje",

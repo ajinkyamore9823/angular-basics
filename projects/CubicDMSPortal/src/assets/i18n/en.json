@@ -2868,6 +2868,16 @@
     "CERTIFICATE_INFO_MSG_3": "Certificate Name Can Only Contain Alphanumeric Characters And Dashes.",
     "CERTIFICATE_INFO_MSG_4": "Note: The Value You Provide May Be Copied Globally To Run The Service. The Value Provided Should Not Include Personally Identifiable Or Sensitive Information."
   },
+  "ANALYTICS": {
+    "USAGE_BEHAVIOUR": {
+      "USAGE_BEHAVIOUR": "Usage Behaviour",
+        "BREADCRUMB": "Usage Behaviour > Dashboard",
+        "TOTAL_USERS": "Total Users",
+        "TOTAL_DRIVES": "Total Drives",
+        "DATA_USAGE": "Data Usage",
+        "AVG_DRIVE_DURATION": "Avg. Drive Duration"
+    }
+  },
   "COMMON": {
     "SELECTED": "Selected",
     "FILE_DATA":"File Data",

@@ -1,2 +1,99 @@
-<base-layout [pageTitle]="'Usage Behaviour'" [breadcrumb]="'Usage Behaviour >> Dashboard'">
+<base-layout pageTitle="{{'ANALYTICS.USAGE_BEHAVIOUR.USAGE_BEHAVIOUR' | translate}}"
+    breadcrumb="{{'ANALYTICS.USAGE_BEHAVIOUR.BREADCRUMB' | translate}}">
+
+    <div class="tab-mr">
+        <div class="page-with-tab-and-btns">
+            <div class="tab-and-back-btn">
+                <div class="kamp-tabs">
+                    <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+                        [activeSlide]="activeSlide">
+                    </tabs>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="graph-section">
+
+        <div class="graph-1">
+
+            <div class="initial-cards">
+                <mat-card class="usage-cards" [ngStyle]="{'border-left': getBorderOnSelection(0)}" (click)="selectAllCard(0)">
+                    <div class="inner-mat-card">
+                    <img src="assets/img/totalusers.svg" alt="">
+                    <div class="cards-content">
+                        <div class="user-count"> 203535 </div>
+                        <div class="name-css">{{'ANALYTICS.USAGE_BEHAVIOUR.TOTAL_USERS' | translate}}</div>
+                    </div>
+                </div>
+                </mat-card>
+
+                <mat-card class="usage-cards" [ngStyle]="{'border-left': getBorderOnSelection(1)}" (click)="selectAllCard(1)">
+                    <div class="inner-mat-card">
+                    <img src="assets/img/totalDrives.svg" alt="">
+                    <div class="cards-content">
+                        <div class="user-count"> 80437 </div>
+                        <div class="name-css"> {{'ANALYTICS.USAGE_BEHAVIOUR.TOTAL_DRIVES' | translate}}</div>
+                    </div>
+                    </div>
+                </mat-card>
+
+                <mat-card class="usage-cards" [ngStyle]="{'border-left': getBorderOnSelection(2)}" (click)="selectAllCard(2)">
+                    <div class="inner-mat-card">
+                    <img src="assets/img/dataUsage.svg" alt="">
+                    <div class="cards-content">
+                        <div class="user-count"> 32 GB </div>
+                        <div class="name-css"> {{'ANALYTICS.USAGE_BEHAVIOUR.DATA_USAGE' | translate}}</div>
+                    </div>
+                    </div>
+                </mat-card>
+
+                <mat-card class="usage-cards" [ngStyle]="{'border-left': getBorderOnSelection(3)}" (click)="selectAllCard(3)">
+                    <div class="inner-mat-card">
+                    <img src="assets/img/driverDuration.svg" alt="">
+                    <div class="cards-content">
+                        <div class="user-count"> 85m 44s </div>
+                        <div class="name-css"> {{'ANALYTICS.USAGE_BEHAVIOUR.AVG_DRIVE_DURATION' | translate}}</div>
+                    </div>
+                    </div>
+                </mat-card>
+
+            </div>
+
+            <div id="Graph1"></div>
+
+        </div>
+
+        <div class="two-graph-section">
+            <div #graphDiv class="graph-2">
+                <div id="Graph2"></div>
+            </div>
+
+            <div class="graph-2">
+
+            </div>
+        </div>
+
+        <!-- <div class="two-graph-section">
+            <div class="graph-2">
+
+            </div>
+
+            <div class="graph-2">
+
+            </div>
+        </div> -->
+
+
+
+
+
+
+    </div>
+
+
 </base-layout>
