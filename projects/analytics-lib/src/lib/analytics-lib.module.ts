@@ -5,7 +5,9 @@ import { CommonLibModule } from 'common-lib';
 import { UsageBehaviourDashboardComponent } from './screens/usage-behaviour-dashboard/usage-behaviour-dashboard.component';
 import { AnalyticsLibRoutingRoutingModule } from './analytics-lib-routing-routing.module';
 import { PathAnalysisComponent } from './screens/path-analysis/path-analysis.component';
-import {MatCardModule} from '@angular/material/card';
+import { MatCardModule } from '@angular/material/card';
+import { MatRadioModule } from '@angular/material/radio';
+import { FormsModule } from '@angular/forms';
 
 
 
@@ -20,6 +22,8 @@ import {MatCardModule} from '@angular/material/card';
     CommonLibModule,
     AnalyticsLibRoutingRoutingModule,
     MatCardModule,
+    MatRadioModule,
+    FormsModule,
   ],
   exports: [
     AnalyticsLibComponent

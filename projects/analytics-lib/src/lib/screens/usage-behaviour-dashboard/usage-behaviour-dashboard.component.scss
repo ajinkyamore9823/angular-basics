@@ -4,6 +4,7 @@
 
 .graph-section {
     padding: 30px;
+    font-family: var(--application-primary-font-regular) !important;
 
     .graph-1 {
         background-color: #202C33;
@@ -54,8 +55,6 @@
         font-weight: 500;
     }
 
-
-
     .two-graph-section {
         display: flex;
         flex-direction: row;
@@ -65,9 +64,38 @@
 
     .graph-2 {
         background-color: #202C33;
-        height: 450px;
+        padding: 20px 10px;
         border-radius: 10px;
         width: -moz-available; // change it to auto 
+    }
 
+    .header-class {
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        flex-direction: column;
+    }
+
+    .heading {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .description {
+        font-size: 12px;
+        font-weight: 300;
+    }
+
+    .radio-btn {
+        display: flex;
+        justify-content: flex-end;
+        padding: 20px 20px;
+    }
+    .mr-8 {
+        margin-right: 8px;
+    }
+    .mt-70 {
+        margin-top: 70px;
     }
 }
