@@ -589,18 +589,29 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     this.getAlertsData();
   }
 
+  // getFuelCostData() {
+  //   this.fleetResourceService.getFuelCostByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
+  //     try {
+  //       this.multi2 = res.fuelCostDetail.map((element) => ({
+  //         label: `${element.monthOfFuelCost} ${element.yearOfFuelCost}`,
+  //         value: element.fuelCost,
+  //       }));
+  //     } catch (error) {
+  //       console.error('Error occurred while mapping fuel cost details:', error);
+  //       // You can also display a user-friendly error message or take some default action
+  //       this.multi2 = [];
+  //     }
+  //   });
+  // }
+
   getFuelCostData() {
     this.fleetResourceService.getFuelCostByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
-      try {
-        this.multi2 = res.fuelCostDetail.map((element) => ({
-          label: `${element.monthOfFuelCost} ${element.yearOfFuelCost}`,
-          value: element.fuelCost,
-        }));
-      } catch (error) {
-        console.error('Error occurred while mapping fuel cost details:', error);
-        // You can also display a user-friendly error message or take some default action
-        this.multi2 = [];
-      }
+      this.multi2 = res.fuelCostDetail.map(ele => {
+        return {
+          name: ele.monthOfFuelCost + ' ' + ele.yearOfFuelCost,
+          value: ele.fuelCost
+        }
+      });
     });
   }
 
