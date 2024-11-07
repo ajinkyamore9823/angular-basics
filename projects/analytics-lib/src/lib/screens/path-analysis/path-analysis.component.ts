@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { MatMenuTrigger } from '@angular/material/menu';
 import  Highcharts from 'highcharts';
 import HighchartsMore from 'highcharts/highcharts-more';
 import highchartsSankey from 'highcharts/modules/sankey';
@@ -11,6 +12,10 @@ HighchartsMore(Highcharts);
   styleUrls: ['./path-analysis.component.scss']
 })
 export class PathAnalysisComponent implements OnInit {
+
+  @ViewChild(MatMenuTrigger, { static: true, read: ElementRef })
+  userMenu: ElementRef<HTMLElement>;
+
   PATH_ANALYSIS = "ANALYTICS.PATH_ANALYSIS.PATH_ANALYSIS";
   PATH_ANALYSIS_BREADCRUMB = "ANALYTICS.PATH_ANALYSIS.PATH_ANALYSIS_BREADCRUMB";
   mainContentOptions = {
@@ -23,6 +28,11 @@ export class PathAnalysisComponent implements OnInit {
     this.createSankeyChart()
   }
 
+  get userMenuData() {
+    return {
+      menuWidth: this.userMenu.nativeElement.clientWidth
+    };
+  }
 
   createSankeyChart(){
     let options:any = {
