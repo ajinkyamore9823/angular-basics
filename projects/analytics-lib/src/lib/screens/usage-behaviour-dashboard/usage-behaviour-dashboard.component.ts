@@ -15,6 +15,8 @@ export class UsageBehaviourDashboardComponent {
     tabs: ['Dashboard']
   };
   activeSlide = 'Dashboard';
+  selectedTime = 'totalTime'; // Default selection
+
   appsArr=['All Applications','Here Navigation','HVAC','Launcher','Air Console','Phone','Phonebook'];
   selectedApp = this.appsArr[0];
   timePeriodArr=['Last 7 Days','Last 1 month','Last 3 months','Last 6 months','Custom'];
@@ -24,14 +26,14 @@ export class UsageBehaviourDashboardComponent {
     this.selectAllCard(0);
     this.totalTimeGraph();
     this.userVsDatesGraph();
+    this.usersByTime();
   }
 
   @HostListener('window:resize', ['$event'])
   onResized(event: Event) {
-
     this.totalTimeGraph();
     this.userVsDatesGraph();
-
+    this.usersByTime();
   }
 
   onAppChange(selectedVal)
@@ -58,29 +60,28 @@ export class UsageBehaviourDashboardComponent {
     }
   }
 
-
   chartData = [
     {
       yAxisTitle: 'Users',
-      yAxisUnit: '',
+      yAxisUnit: ' users',
       data: [150, 200, 180, 220, 140, 160, 190],
       categories: ['18 Oct', '19 Oct', '20 Oct', '21 Oct', '22 Oct', '23 Oct', '24 Oct']
     },
     {
       yAxisTitle: 'Total Drives',
-      yAxisUnit: '',
+      yAxisUnit: ' drives',
       data: [500, 600, 700, 800, 900, 1000, 1100],
       categories: ['18 Oct', '19 Oct', '20 Oct', '21 Oct', '22 Oct', '23 Oct', '24 Oct']
     },
     {
-      yAxisTitle: 'Data Usage (GB)',
+      yAxisTitle: 'Data Usage in GB',
       yAxisUnit: ' GB',
       data: [50, 45, 100, 32, 68, 128, 32],
       categories: ['18 Oct', '19 Oct', '20 Oct', '21 Oct', '22 Oct', '23 Oct', '24 Oct']
     },
     {
-      yAxisTitle: 'Avg. Duration (m)',
-      yAxisUnit: ' m',
+      yAxisTitle: 'Avg. Duration',
+      yAxisUnit: ' m/s',
       data: [150, 200, 180, 220, 140, 160, 190],
       categories: ['18 Oct', '19 Oct', '20 Oct', '21 Oct', '22 Oct', '23 Oct', '24 Oct']
     }
@@ -110,10 +111,10 @@ export class UsageBehaviourDashboardComponent {
             color: '#a9adb2'
           }
         },
-        lineWidth: 1,
+        lineWidth: 0,
         lineColor: '#3F4B5C',
+        lineDashStyle: 'Dash',
         gridLineWidth: 0,
-
       },
       yAxis: {
         min: 0,
@@ -128,9 +129,9 @@ export class UsageBehaviourDashboardComponent {
             color: '#a9adb2'
           }
         },
-        gridLineColor: '#3F4B5C', // Color for y-axis grid lines
-        gridLineDashStyle: 'Dash', // Dotted lines for y-axis
-        gridLineWidth: 1 // Width of the y-axis grid lines
+        gridLineColor: '#3F4B5C',
+        gridLineDashStyle: 'Dash',
+        gridLineWidth: 1
       },
       tooltip: {
         backgroundColor: '#04304C',
@@ -140,18 +141,18 @@ export class UsageBehaviourDashboardComponent {
           color: '#FFFFFF'
         },
         formatter: function () {
-          return `<div style="color: #FFFFFF;">${this.x}: ${this.y} users</div>`;
+          return `<div style="color: #FFFFFF;">${this.x}: ${this.y} ${selectedChartData.yAxisUnit}</div>`;
         }
       },
       plotOptions: {
         line: {
           dataLabels: {
-            enabled: false // Disable data labels
+            enabled: false
           },
           marker: {
-            enabled: false // Disable symbols
+            enabled: false
           },
-          enableMouseTracking: true // Enable mouse tracking for tooltips
+          enableMouseTracking: true
         }
       },
       series: [{
@@ -177,29 +178,26 @@ export class UsageBehaviourDashboardComponent {
         enabled: false
       },
       title: {
-        text: 'Total Time Spent On Each Application',
-        style: {
-          color: 'white'
-        }
+        text: null
       },
       subtitle: {
-        text: 'Visual representation to show the duration of usage for each application',
-        style: {
-          color: 'white'
-        }
+        text: null
       },
       legend: {
-        enabled: false // Disable the legend
+        enabled: false
       },
       xAxis: {
-        categories: ['HereNavigation', 'AirConsole', 'HAVC', 'Launcher', 'Phone', 'PhoneBook'],
+        categories: ['HereNavigation', 'AirConsole', 'HVAC', 'Launcher', 'Phone', 'PhoneBook'],
         labels: {
           overflow: 'justify',
           style: {
             color: '#a9adb2'
           }
         },
-        gridLineWidth: 0, // Hide x-axis grid lines
+        lineWidth: 0,
+        lineColor: '#3F4B5C',
+        lineDashStyle: 'Dash',
+        gridLineWidth: 0,
       },
       yAxis: {
         min: 0,
@@ -215,40 +213,133 @@ export class UsageBehaviourDashboardComponent {
             color: '#a9adb2'
           }
         },
-        gridLineColor: '#3F4B5C', // Color for y-axis grid lines
-        gridLineDashStyle: 'Dash', // Dotted lines for y-axis
-        gridLineWidth: 1, // Width of the y-axis grid lines
+        gridLineColor: '#3F4B5C',
+        gridLineDashStyle: 'Dash',
+        gridLineWidth: 1,
       },
       plotOptions: {
         column: {
           stacking: 'normal',
-          borderWidth: 0, // Remove border
-          pointWidth: 15, // Set the width of the bars
-          borderRadius: '10px 0 10px 0', // Set the border radius for all series
+          borderWidth: 0,
+          pointWidth: 15, 
+          borderRadius: '10px 0 10px 0',
           dataLabels: {
-            enabled: false // Disable data labels
+            enabled: false 
           }
         }
       },
       tooltip: {
-        useHTML: true, // Enable HTML for custom tooltip
-        backgroundColor: '#04304C', // Set tooltip background color
-        borderColor: '#C1D82F', // Set tooltip border color
-        borderWidth: 1, // Set border width to make it visible
+        useHTML: true,
+        backgroundColor: '#04304C',
+        borderColor: '#C1D82F',
+        borderWidth: 1,
         style: {
-          color: '#FFFFFF' // Set tooltip text color (optional)
+          color: '#FFFFFF'
         },
         formatter: function () {
-          return `<div>${this.x}: ${this.y} mins</div>`; // Custom tooltip content
+          return `<div>${this.x}: ${this.y} mins</div>`;
         }
       },
       series: [{
         name: 'Time',
         data: [90, 74, 85, 55, 40, 35],
+        borderRadius: '10px 0 10px 0',
         color: '#C1D82F'
       }]
     }
     Highcharts.chart('Graph2', this.options);
 
   }
+
+  usersByTime() {
+    this.options = {
+      chart: {
+        type: 'column',
+        zoomType: 'xy',
+        backgroundColor: '#202C33'
+      },
+      credits: {
+        enabled: false
+      },
+      title: {
+        text: null
+      },
+      subtitle: {
+        text: null
+      },
+      legend: {
+        itemStyle: {
+          color: '#B1B1B1'
+        }
+      },
+      xAxis: {
+        categories: ['12am - 4am', '4am - 8am', '8am - 12pm', '12pm - 4pm', '4pm - 8pm', '8pm - 12am'],
+        labels: {
+          overflow: 'justify',
+          style: {
+            color: '#a9adb2'
+          }
+        },
+        lineWidth: 1,
+        lineColor: '#3F4B5C',
+        gridLineWidth: 0,
+      },
+      yAxis: {
+        min: 0,
+        title: {
+          text: 'Total Users',
+          style: {
+            color: '#B1B1B1'
+          }
+        },
+        labels: {
+          overflow: 'justify',
+          style: {
+            color: '#a9adb2'
+          }
+        },
+        gridLineColor: '#3F4B5C', 
+        gridLineDashStyle: 'Dash',
+        gridLineWidth: 1, 
+      },
+      plotOptions: {
+        column: {
+          stacking: 'normal',
+          borderWidth: 0, 
+          pointWidth: 20.5, 
+          borderRadius: '10px 0 10px 0', // Set the border radius for all series
+          dataLabels: {
+            enabled: false 
+          }
+        }
+      },
+      series: [{
+        name: 'HereNavigation',
+        data: [120, 150, 200, 170, 220, 130],
+        color: '#B0C2CB'
+      }, {
+        name: 'AirConsole',
+        data: [90, 100, 150, 130, 160, 110],
+        color: '#E4CCFF'
+      }, {
+        name: 'HVAC',
+        data: [80, 120, 90, 100, 140, 130],
+        color: '#49B6B4'
+      }, {
+        name: 'Launcher',
+        data: [70, 80, 100, 90, 110, 95],
+        color: '#699BF7'
+      }, {
+        name: 'Phone',
+        data: [60, 70, 80, 75, 85, 65],
+        color: '#F4A79D'
+      }, {
+        name: 'PhoneBook',
+        data: [50, 60, 70, 65, 75, 55],
+        color: '#FEFFC5'
+      }]
+    }
+    Highcharts.chart('Graph3', this.options);
+  }
+
 }

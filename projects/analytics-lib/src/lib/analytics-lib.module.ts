@@ -5,7 +5,8 @@ import { CommonLibModule } from 'common-lib';
 import { UsageBehaviourDashboardComponent } from './screens/usage-behaviour-dashboard/usage-behaviour-dashboard.component';
 import { AnalyticsLibRoutingRoutingModule } from './analytics-lib-routing-routing.module';
 import { PathAnalysisComponent } from './screens/path-analysis/path-analysis.component';
-import {MatCardModule} from '@angular/material/card';
+import { MatCardModule } from '@angular/material/card';
+import { MatRadioModule } from '@angular/material/radio';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -25,6 +26,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     CommonLibModule,
     AnalyticsLibRoutingRoutingModule,
     MatCardModule,
+    MatRadioModule,
     FormsModule,
     ReactiveFormsModule,
     MatSelectModule,

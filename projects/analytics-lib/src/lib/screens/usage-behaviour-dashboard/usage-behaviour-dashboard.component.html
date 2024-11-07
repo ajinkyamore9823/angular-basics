@@ -103,17 +103,32 @@
                 </div>
 
                 <div id="Graph1"></div>
-
             </div>
 
-            <div class="two-graph-section">
-                <div #graphDiv class="graph-2">
-                    <div id="Graph2"></div>
+
+        <div class="two-graph-section">
+            <div class="graph-2">
+                <div class="header-class">
+                    <div class="heading">Total Time Spent On Each Application</div>
+                    <div class="description">Visual representation to show the duration of usage for each application</div>
+                </div>
+                <div class="radio-btn">
+                    <mat-radio-group [(ngModel)]="selectedTime">
+                        <mat-radio-button class="mr-8" value="totalTime">Total Time</mat-radio-button>
+                        <mat-radio-button value="avgTime">Average Time</mat-radio-button>
+                    </mat-radio-group>
+                </div>
+            
+                <div id="Graph2"></div>
+            </div>
+
+            <div class="graph-2">
+                <div class="header-class">
+                    <div class="heading">Users By Time of the Day</div>
+                    <div class="description">Visual illustration for user activity at different times of the day</div>
                 </div>
 
-                <div class="graph-2">
-
-                </div>
+                <div class="mt-70" id="Graph3"></div>
             </div>
 
             <!-- <div class="two-graph-section">
@@ -126,13 +141,8 @@
             </div>
         </div> -->
 
-
-
-
-
-
         </div>
+
+        </div>  
     </div>
-
-
 </base-layout>
