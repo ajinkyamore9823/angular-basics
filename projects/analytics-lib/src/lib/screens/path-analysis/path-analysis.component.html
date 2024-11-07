@@ -106,13 +106,13 @@
         <div class="event-title">
           Start Point
         </div>
-        <div class="event-input-like-box">
+        <div class="event-input-like-box" #startPointDrop="matMenuTrigger" [matMenuTriggerFor]="startPointMenu" [matMenuTriggerData]="userMenuData">
           <div class="dropdown-label-and-value">
             Application
           </div>
           <div>
-            <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
-            <img *ngIf="false" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+            <img *ngIf="!startPointDrop.menuOpen" src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+            <img *ngIf="startPointDrop.menuOpen" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
           </div>
 
         </div>
@@ -184,13 +184,13 @@
     </div>
 
     <div class="initial-no-chart-div">
-        <div>
-          <img src="assets/img/path-ana-please-select-start.svg" alt="" class="path-please-select-img">
-        </div>
-        <div class="please-select-text">
-          Please select start point/application to view the user path.
-        </div>
-        
+      <div>
+        <img src="assets/img/path-ana-please-select-start.svg" alt="" class="path-please-select-img">
+      </div>
+      <div class="please-select-text">
+        Please select start point/application to view the user path.
+      </div>
+
     </div>
 
 
@@ -199,4 +199,34 @@
 
 
   </div>
+
+
+
+
+
+  <!-- below are all menu -->
+
+  <mat-menu class="path-analysis-menu-dropdown" #startPointMenu="matMenu" xPosition="after">
+    <ng-template matMenuContent let-menuWidth="menuWidth">
+      <div [style.width.px]="menuWidth" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+        
+        <div class="select-dropdown-for-path">
+          <div class="select-warning">
+            Select max 2 properties
+          </div>
+          <div class="select-options-for-path-drop">
+            <mat-checkbox class="drop-option-checkbox" >Select All</mat-checkbox>
+            <mat-checkbox class="drop-option-checkbox" >Navigation</mat-checkbox>
+            <mat-checkbox class="drop-option-checkbox" >Phonebook</mat-checkbox>
+            <mat-checkbox class="drop-option-checkbox" >Airconsole</mat-checkbox>
+            <mat-checkbox class="drop-option-checkbox" >HVAC</mat-checkbox>
+
+          </div>
+          
+        </div>
+        
+
+      </div>
+    </ng-template>
+  </mat-menu>
 </base-layout>
