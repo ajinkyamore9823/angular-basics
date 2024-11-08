@@ -14,6 +14,8 @@ export class CalenderRangePickerComponent implements OnInit {
   @ViewChild('picker') picker: MatDateRangePicker<Date>;
   dateRangeForm:FormGroup;
 
+  constructor(private fb:FormBuilder){}
+  
   ngOnInit(): void {
       this.dateRangeForm = this.fb.group({
         startDate:[null],
@@ -27,8 +29,6 @@ export class CalenderRangePickerComponent implements OnInit {
         }
       })
   }
-
-  constructor(private fb:FormBuilder){}
 
   openDatePicker(): void {
     this.picker.open();

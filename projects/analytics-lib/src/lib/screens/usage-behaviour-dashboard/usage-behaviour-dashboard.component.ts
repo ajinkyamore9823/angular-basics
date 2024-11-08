@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, ElementRef, HostListener, OnInit, SimpleChange, ViewChild } from '@angular/core';
 import { DateRange } from '@angular/material/datepicker';
+import { MatMenuTrigger } from '@angular/material/menu';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
 import Highcharts from 'highcharts';
 
@@ -8,7 +9,7 @@ import Highcharts from 'highcharts';
   templateUrl: './usage-behaviour-dashboard.component.html',
   styleUrls: ['./usage-behaviour-dashboard.component.scss']
 })
-export class UsageBehaviourDashboardComponent implements OnInit,AfterViewInit {
+export class UsageBehaviourDashboardComponent implements OnInit {
 
   selectedCardIndex: number = 0;
   public options: any;
@@ -26,8 +27,9 @@ export class UsageBehaviourDashboardComponent implements OnInit,AfterViewInit {
   startDate = null;
   endDate = null;
   formatedDate=null;
+  @ViewChild(MatMenuTrigger, { static: true, read: ElementRef })
+  userMenu: ElementRef<HTMLElement>;
   @ViewChild("rangePickerCal") rangePickerCal:any;
-  @ViewChild("singlePeriodSelect") singlePeriodSelect:MatSelect;
 
   ngOnInit() {
     this.selectAllCard(0);
@@ -50,17 +52,21 @@ export class UsageBehaviourDashboardComponent implements OnInit,AfterViewInit {
     this.selectedApp=selectedVal;
   }
 
+  get userMenuData() {
+    return {
+      menuWidth: this.userMenu.nativeElement.clientWidth
+    };
+  }
+
   onPeriodChange(selectedVal)
   {
     if(!this.timePeriodArr.includes(selectedVal))
     {
       this.openCalendar();
-      console.log("single select Value: "+selectedVal);
     }
     else
     {
       this.selectedPeriod=selectedVal;
-      console.log("single select Value: "+selectedVal);
       this.rangePickerCal.clearPeriod();
       this.formatedDate=null;
     }
@@ -71,8 +77,7 @@ export class UsageBehaviourDashboardComponent implements OnInit,AfterViewInit {
     this.rangePickerCal.openDatePicker();
   }
 
-  onDateRangeSelected(dateRange: DateRange<Date>) {
-    // console.log('Selected Date Range:', dateRange);
+  onDateRangeSelected(dateRange) {
     this.formatDateRange(dateRange.start,dateRange.end);
   }
   
@@ -82,15 +87,7 @@ export class UsageBehaviourDashboardComponent implements OnInit,AfterViewInit {
     this.endDate = end.toLocaleDateString('en-US', options);
     this.formatedDate=this.startDate+" - "+this.endDate;
     this.selectedPeriod=this.formatedDate;
-    this.singlePeriodSelect.writeValue(this.selectedPeriod);
-    this.singlePeriodSelect.selectionChange.emit({ source: this.singlePeriodSelect, value: this.selectedPeriod });
-    console.log("this.singlePeriodSelect.value : "+this.singlePeriodSelect.value);
   }
-
-  ngAfterViewInit() {
-    this.singlePeriodSelect.writeValue(this.selectedPeriod);
-  }
-
 
   selectAllCard(i: number) {
     this.selectedCardIndex = i;

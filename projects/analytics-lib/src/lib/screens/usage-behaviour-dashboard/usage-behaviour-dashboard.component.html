@@ -27,30 +27,48 @@
                             </mat-form-field>
                         </div>
 
-                        <div class="kamp-input-box app-select-outer-box">
-                            <mat-form-field class="kamp-selection-panel">
-                                <mat-select panelClass="kamp-selection-panel-header app-selection-panel"
-                                    (selectionChange)="onPeriodChange(singlePeriodSelect.value)" [value]="selectedPeriod"
-                                    #singlePeriodSelect>
-                                    <mat-option *ngFor="let period of timePeriodArr" [value]="period">
+                        <div class="event-input-like-box" #startPointDrop="matMenuTrigger" [matMenuTriggerFor]="startPointMenu" [matMenuTriggerData]="userMenuData">
+                            <div class="dropdown-label-and-value">
+                              {{selectedPeriod}}
+                            </div>
+                            <div>
+                              <img *ngIf="!startPointDrop.menuOpen" src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+                              <img *ngIf="startPointDrop.menuOpen" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+                            </div>
+                  
+                        </div>
+
+                        <mat-menu class="path-analysis-menu-dropdown" #startPointMenu="matMenu" xPosition="after">
+                            <ng-template matMenuContent let-menuWidth="menuWidth">
+                              <div [style.width.px]="menuWidth">
+                                
+                                <div class="app-select-dropdown">
+                                  <div class="app-select-options">
+                                    <mat-option class="select-time-option" (click)="onPeriodChange(period)" [class.active-option]="selectedPeriod==period" *ngFor="let period of timePeriodArr"  [value]="period">
                                         <span class="kamp-selection-panel-checkbox">
                                             <img class="disp-none" [class.selection-check]="selectedPeriod==period"
                                                 src="assets/img/trip_selected_driver.png" alt="">
                                         </span>
                                         {{period}}
                                     </mat-option>
-                                    <mat-option (click)="openCalendar()" [value]="formatedDate">
+                                    <mat-option class="select-time-option" (click)="openCalendar()" [class.active-option]="selectedPeriod==formatedDate" [value]="formatedDate">
                                         <span class="kamp-selection-panel-checkbox">
                                             <img class="disp-none" [class.selection-check]="selectedPeriod==formatedDate"
                                                 src="assets/img/trip_selected_driver.png" alt="">
                                         </span>
                                         {{formatedDate ? formatedDate:"Custom"}}
                                     </mat-option>
-                                </mat-select>
-                            </mat-form-field>
-                            <lib-calender-range-picker [showCalenderIcon]="false" (dateRangeSelected)="onDateRangeSelected($event)" #rangePickerCal></lib-calender-range-picker>
-                        </div>
+                        
+                                  </div>
+                                  
+                                </div>
+                                
+                        
+                              </div>
+                            </ng-template>
+                          </mat-menu>
                     </div>
+                    <lib-calender-range-picker class="range-picker" [showCalenderIcon]="false" (dateRangeSelected)="onDateRangeSelected($event)" #rangePickerCal></lib-calender-range-picker>
 
 
                 </div>
@@ -59,11 +77,6 @@
 
 
         <div class="graph-section">
-
-            <!-- <div class="kamp-primary-div-with-border-box">
-                <div (click)="openCalendar()">Open Cal</div>
-                <lib-calender-range-picker [showCalenderIcon]="false" (dateRangeSelected)="onDateRangeSelected($event)"></lib-calender-range-picker>
-            </div> -->
 
             <div class="graph-1">
 

@@ -5,6 +5,40 @@
         .app-select-outer-box {
             flex-direction: row !important;
         }
+        .range-picker{
+            width: 0px;
+            height: 0px;
+            position: relative;
+            top: 10px;
+        }
+    }
+
+    .event-input-like-box {
+        height: 48px;
+        border-radius: 8px;
+        border: 1px solid var(--input-border);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px;
+        width: 218px;
+    
+        .dropdown-label-and-value {
+          width: 90%;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          text-wrap: nowrap;
+          font-size: 16px;
+        }
+    }
+
+    .app-select-dropdown {
+
+        .app-select-options {
+            display: flex;
+            flex-direction: column;
+        }
     }
 
     .graph-section {
@@ -113,4 +147,31 @@
 }
 ::ng-deep .app-selection-panel {
     max-height: 100% !important;
+}
+
+::ng-deep .select-time-option{
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--input-border);
+    line-height: 24px;
+
+    .mat-option-text {
+      display: flex;
+      gap: 12px;
+    }
+
+    .kamp-selection-panel-checkbox {
+      width: 12px;
+      height: 12px;
+    }
+
+    .disp-none {
+      display: none;
+    }
+
+    .selection-check {
+      display: inline-block !important;
+    }
+}
+.active-option {
+    background-color: #2F404C !important;
 }
