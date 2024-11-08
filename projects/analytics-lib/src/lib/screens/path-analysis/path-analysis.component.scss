@@ -122,6 +122,29 @@
 
 }
 
+.select-dropdown-for-path {
+  .select-warning {
+    padding: 12px 20px;
+    border-bottom: 1px solid #636465;
+    font-size: 14px;
+    opacity: .5;
+  }
+
+  .select-options-for-path-drop{
+    display: flex;
+    flex-direction: column;
+  }
+
+  .drop-option-checkbox{
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--header-6-d-6-e-7040, rgba(109, 110, 112, 0.40));
+    font-size: 16px;
+    width: 100% !important;
+  }
+}
+
+
+
 .sankey-chart {
   margin-top: 30px;
 }

@@ -34,6 +34,7 @@ export class UsageBehaviourDashboardComponent implements OnInit,AfterViewInit {
     this.totalTimeGraph();
     this.userVsDatesGraph();
     this.usersByTime();
+    this.userEngagementGraph();
   }
 
   @HostListener('window:resize', ['$event'])
@@ -41,6 +42,7 @@ export class UsageBehaviourDashboardComponent implements OnInit,AfterViewInit {
     this.totalTimeGraph();
     this.userVsDatesGraph();
     this.usersByTime();
+    this.userEngagementGraph();
   }
 
   onAppChange(selectedVal)
@@ -230,7 +232,7 @@ export class UsageBehaviourDashboardComponent implements OnInit,AfterViewInit {
         enabled: false
       },
       xAxis: {
-        categories: ['HereNavigation', 'AirConsole', 'HVAC', 'Launcher', 'Phone', 'PhoneBook'],
+        categories: ['Here Navigation', 'AirConsole', 'HVAC', 'Launcher', 'Phone', 'PhoneBook'],
         labels: {
           overflow: 'justify',
           style: {
@@ -264,8 +266,8 @@ export class UsageBehaviourDashboardComponent implements OnInit,AfterViewInit {
         column: {
           stacking: 'normal',
           borderWidth: 0,
-          pointWidth: 15, 
-          borderRadius: '10px 0 10px 0',
+          pointWidth: 20.5,
+          borderRadius: 20,
           dataLabels: {
             enabled: false 
           }
@@ -286,7 +288,7 @@ export class UsageBehaviourDashboardComponent implements OnInit,AfterViewInit {
       series: [{
         name: 'Time',
         data: [90, 74, 85, 55, 40, 35],
-        borderRadius: '10px 0 10px 0',
+        // borderRadius: '10px 0 10px 0',
         color: '#C1D82F'
       }]
     }
@@ -350,14 +352,32 @@ export class UsageBehaviourDashboardComponent implements OnInit,AfterViewInit {
           stacking: 'normal',
           borderWidth: 0, 
           pointWidth: 20.5, 
-          borderRadius: '10px 0 10px 0', // Set the border radius for all series
+          borderRadius: 20,
           dataLabels: {
             enabled: false 
           }
         }
       },
+      tooltip: {
+        useHTML: true,
+        backgroundColor: '#04304C',
+        borderColor: '#C1D82F',
+        borderWidth: 1,
+        style: {
+          color: '#FFFFFF'
+        },
+        //need to check 
+        formatter: function () {
+          return `<span style="display:inline-block; width:12px; height:12px; background-color:#B0C2CB; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}` +
+            `<span style="display:inline-block; width:12px; height:12px; background-color:#E4CCFF; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}` +
+            `<span style="display:inline-block; width:12px; height:12px; background-color:#49B6B4; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}` +
+            `<span style="display:inline-block; width:12px; height:12px; background-color:#699BF7; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}` +
+            `<span style="display:inline-block; width:12px; height:12px; background-color:#F4A79D; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}` +
+            `<span style="display:inline-block; width:12px; height:12px; background-color:#FEFFC5; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}`;
+        }
+      },
       series: [{
-        name: 'HereNavigation',
+        name: 'Here Navigation',
         data: [120, 150, 200, 170, 220, 130],
         color: '#B0C2CB'
       }, {
@@ -383,6 +403,85 @@ export class UsageBehaviourDashboardComponent implements OnInit,AfterViewInit {
       }]
     }
     Highcharts.chart('Graph3', this.options);
+  }
+
+
+  userEngagementGraph() {
+    this.options = {
+      chart: {
+        type: 'line',
+        backgroundColor: '#202C33'
+      },
+      credits: {
+        enabled: false
+      },
+      legend: {
+        enabled: false
+      },
+      title: {
+        text: null
+      },
+      subtitle: {
+        text: null
+      },
+      xAxis: {
+        categories: ['Here Navigation', 'AirConsole', 'HAVC', 'Launcher', 'Phone', 'PhoneBook'],
+        labels: {
+          style: {
+            color: '#a9adb2'
+          }
+        },
+        lineWidth: 0,
+        lineColor: '#3F4B5C',
+        lineDashStyle: 'Dash',
+        gridLineWidth: 0,
+      },
+      yAxis: {
+        min: 0,
+        title: {
+          text: 'Users',
+          style: {
+            color: '#B1B1B1'
+          }
+        },
+        labels: {
+          style: {
+            color: '#a9adb2'
+          }
+        },
+        gridLineColor: '#3F4B5C',
+        gridLineDashStyle: 'Dash',
+        gridLineWidth: 1
+      },
+      tooltip: {
+        backgroundColor: '#04304C',
+        borderColor: '#C1D82F',
+        borderWidth: 1,
+        style: {
+          color: '#FFFFFF'
+        },
+        formatter: function () {
+          return `<div style="color: #FFFFFF;">${this.x}: ${this.y} users</div>`;
+        }
+      },
+      plotOptions: {
+        line: {
+          dataLabels: {
+            enabled: false 
+          },
+          marker: {
+            enabled: false
+          },
+          enableMouseTracking: true
+        }
+      },
+      series: [{
+        name: '',
+        data: [150, 200, 180, 220, 140, 160],
+        color: '#C1D82F'
+      }]
+    }
+    Highcharts.chart('Graph4', this.options);
   }
 
 }
