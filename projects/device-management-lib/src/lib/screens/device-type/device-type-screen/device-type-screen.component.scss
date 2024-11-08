@@ -293,8 +293,14 @@
 }
 
 .mainTagContainer {
+  display: flex;
+  justify-content: space-between;
   flex-direction: row;
   padding: 0px;
+  .btn-container{
+    display: flex;
+    column-gap: 1rem ;
+  }
 }
 
 .row-container {
