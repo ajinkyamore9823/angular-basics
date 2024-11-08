@@ -1,0 +1,57 @@
+.range-picker-outer-container{
+    
+    .calender-header{
+        .cal-back-btn{
+            
+        }
+        .select-range-txt{
+            color: #6d6e70;
+            font-weight: 500;
+        }
+    }
+
+}
+.range-picker-form-container {
+    .hide-input {
+        display: none;
+    }
+}  
+
+::ng-deep .range-picker-form-container {
+    .mat-form-field-appearance-legacy .mat-form-field-wrapper {
+        padding-bottom: 0 !important;
+    }
+
+    .mat-form-field-wrapper {
+        padding-bottom: 0 !important;
+    }
+
+    .mat-form-field-infix {
+        width: 24px !important;
+    }
+
+    .mat-form-field-appearance-legacy .mat-form-field-infix {
+        padding: 0 !important;
+    }
+
+    .mat-form-field-infix {
+        padding: 0 !important;
+        border-top: 0 !important;
+    }
+
+    .mat-icon-button {
+        width: 24px !important;
+        height: 24px !important;
+        line-height: 24px !important;
+    }
+
+    .mat-form-field-label-wrapper {
+        top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    .mat-form-field-underline {
+        width: 0 !important;
+    }
+
+}

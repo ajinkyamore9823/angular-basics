@@ -1,4 +1,6 @@
-import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, OnInit, SimpleChange, ViewChild } from '@angular/core';
+import { DateRange } from '@angular/material/datepicker';
+import { MatSelect, MatSelectChange } from '@angular/material/select';
 import Highcharts from 'highcharts';
 
 @Component({
@@ -6,7 +8,7 @@ import Highcharts from 'highcharts';
   templateUrl: './usage-behaviour-dashboard.component.html',
   styleUrls: ['./usage-behaviour-dashboard.component.scss']
 })
-export class UsageBehaviourDashboardComponent {
+export class UsageBehaviourDashboardComponent implements OnInit,AfterViewInit {
 
   selectedCardIndex: number = 0;
   public options: any;
@@ -19,8 +21,13 @@ export class UsageBehaviourDashboardComponent {
 
   appsArr=['All Applications','Here Navigation','HVAC','Launcher','Air Console','Phone','Phonebook'];
   selectedApp = this.appsArr[0];
-  timePeriodArr=['Last 7 Days','Last 1 month','Last 3 months','Last 6 months','Custom'];
+  timePeriodArr=['Last 7 Days','Last 1 month','Last 3 months','Last 6 months'];
   selectedPeriod=this.timePeriodArr[0];
+  startDate = null;
+  endDate = null;
+  formatedDate=null;
+  @ViewChild("rangePickerCal") rangePickerCal:any;
+  @ViewChild("singlePeriodSelect") singlePeriodSelect:MatSelect;
 
   ngOnInit() {
     this.selectAllCard(0);
@@ -43,7 +50,43 @@ export class UsageBehaviourDashboardComponent {
 
   onPeriodChange(selectedVal)
   {
-    this.selectedPeriod=selectedVal;
+    if(!this.timePeriodArr.includes(selectedVal))
+    {
+      this.openCalendar();
+      console.log("single select Value: "+selectedVal);
+    }
+    else
+    {
+      this.selectedPeriod=selectedVal;
+      console.log("single select Value: "+selectedVal);
+      this.rangePickerCal.clearPeriod();
+      this.formatedDate=null;
+    }
+  }
+
+  openCalendar()
+  {
+    this.rangePickerCal.openDatePicker();
+  }
+
+  onDateRangeSelected(dateRange: DateRange<Date>) {
+    // console.log('Selected Date Range:', dateRange);
+    this.formatDateRange(dateRange.start,dateRange.end);
+  }
+  
+  formatDateRange(start, end) {
+    const options = { year: 'numeric', month: 'short', day: '2-digit' };
+    this.startDate = start.toLocaleDateString('en-US', options);
+    this.endDate = end.toLocaleDateString('en-US', options);
+    this.formatedDate=this.startDate+" - "+this.endDate;
+    this.selectedPeriod=this.formatedDate;
+    this.singlePeriodSelect.writeValue(this.selectedPeriod);
+    this.singlePeriodSelect.selectionChange.emit({ source: this.singlePeriodSelect, value: this.selectedPeriod });
+    console.log("this.singlePeriodSelect.value : "+this.singlePeriodSelect.value);
+  }
+
+  ngAfterViewInit() {
+    this.singlePeriodSelect.writeValue(this.selectedPeriod);
   }
 
 

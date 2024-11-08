@@ -793,8 +793,6 @@ textarea::placeholder {
 
 
 
-
-
 //*******************************************************
 // kamp ngx data table
 .ngx-datatable.bootstrap .datatable-header {
@@ -1211,3 +1209,113 @@ ngb-popover-window {
   border-radius: 8px;
   box-shadow: 0px 0px 32px 8px rgba(0, 151, 255, 0.32);
 }
+
+
+
+//---- Mat Date Picker Calender Styling --------
+
+.mat-datepicker-toggle {
+  color: #FFFFFF; /* Icon color */
+}
+
+.mat-calendar {
+  border: var(--application-primary-color) 1px solid;
+    border-radius: 8px;
+    background-color: #1c2e39;
+    width: 350px;
+    box-shadow: 0px 0px 30px 0px rgba(193, 216, 47, 0.20);
+}
+
+.mat-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  padding: 0 !important;
+
+  .mat-calendar-arrow{
+    display: none;
+  }
+}
+
+/* Position the previous button at the start */
+.mat-calendar-previous-button {
+  order: 1;
+  font-size: 1.5rem;
+  margin-right: auto; /* Pushes other elements to the right */
+}
+
+/* Center the month/year display */
+.mat-calendar-period-button {
+  order: 2;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
+/* Position the next button at the end */
+.mat-calendar-next-button {
+  order: 3;
+  font-size: 1.5rem;
+  margin-left: auto; /* Pushes other elements to the left */
+}
+
+.mat-calendar-controls{
+  width: 100%;
+  justify-content: space-between;
+}
+
+.mat-calendar-spacer {
+  display: none;
+}
+
+.mat-calendar-table-header {
+  color: rgba(97, 151, 187, 0.50);
+  line-height: 24px;
+
+  th {
+    font-size: 16px;
+    font-weight: 700;
+  }
+}
+
+
+.mat-calendar-body-selected {
+  color: white !important;
+  border-radius: 4px;
+  background-color: var(--primary-button-background);
+}
+
+.mat-calendar-body {
+  .mat-calendar-body-cell-container {
+    .mat-calendar-body-cell {
+      .mat-calendar-body-cell-content {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+        color: #FFFFFF;
+        border-width: 0px !important;
+      }
+    }
+    .mat-calendar-body-in-range{
+        background-color: gray;
+    }
+    .mat-calendar-body-range-start{
+      border-top-left-radius: 999px;
+      border-bottom-left-radius: 999px;
+    }
+    .mat-calendar-body-range-end{
+      border-top-right-radius: 999px;
+      border-bottom-right-radius: 999px;
+    }
+  }
+
+  [aria-hidden="true"] {
+    display: none !important;
+  }
+
+  .mat-calendar-body-label{
+    visibility: hidden;
+  }
+}
+

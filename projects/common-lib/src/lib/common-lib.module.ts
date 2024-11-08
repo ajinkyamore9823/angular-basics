@@ -103,6 +103,7 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
 import { ErrorHandlingService } from './services/error-handling.service';
 import { MobileCodeDropdownComponent } from './kpit-component/mobile-code-dropdown/mobile-code-dropdown.component';
+import { CalenderRangePickerComponent } from './atoms/calender-range-picker/calender-range-picker.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -188,7 +189,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     HasPermissionDirective,
     SuccessPopup,
     ErrorPopup,
-    MobileCodeDropdownComponent
+    MobileCodeDropdownComponent,
+    CalenderRangePickerComponent
   ],
   imports: [
     TranslateModule.forRoot({
@@ -284,6 +286,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     AlertMessageComponent,
     TruncatePipe,
     CalenderComponent,
+    CalenderRangePickerComponent,
     DndDirective,
     SelectSearchComponent,
     DeviceCardComponent,

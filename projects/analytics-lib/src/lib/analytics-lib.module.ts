@@ -28,7 +28,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
     FormsModule,
     ReactiveFormsModule,
     MatSelectModule,
-    MatFormFieldModule,
+    MatFormFieldModule
   ],
   exports: [
     AnalyticsLibComponent

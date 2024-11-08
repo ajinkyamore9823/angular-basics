@@ -39,8 +39,16 @@
                                         </span>
                                         {{period}}
                                     </mat-option>
+                                    <mat-option (click)="openCalendar()" [value]="formatedDate">
+                                        <span class="kamp-selection-panel-checkbox">
+                                            <img class="disp-none" [class.selection-check]="selectedPeriod==formatedDate"
+                                                src="assets/img/trip_selected_driver.png" alt="">
+                                        </span>
+                                        {{formatedDate ? formatedDate:"Custom"}}
+                                    </mat-option>
                                 </mat-select>
                             </mat-form-field>
+                            <lib-calender-range-picker [showCalenderIcon]="false" (dateRangeSelected)="onDateRangeSelected($event)" #rangePickerCal></lib-calender-range-picker>
                         </div>
                     </div>
 
@@ -51,6 +59,11 @@
 
 
         <div class="graph-section">
+
+            <!-- <div class="kamp-primary-div-with-border-box">
+                <div (click)="openCalendar()">Open Cal</div>
+                <lib-calender-range-picker [showCalenderIcon]="false" (dateRangeSelected)="onDateRangeSelected($event)"></lib-calender-range-picker>
+            </div> -->
 
             <div class="graph-1">
 

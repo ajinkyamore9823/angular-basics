@@ -1,0 +1,14 @@
+<!-- <div class="range-picker-outer-container">
+    <div class="calender-header">
+        <button class="cal-back-btn"> < </button>
+        <span class="select-range-txt">Select Date Range</span>
+    </div> -->
+    <mat-form-field class="range-picker-form-container">
+        <mat-date-range-input [formGroup]="dateRangeForm" [rangePicker]="picker" class="hide-input">
+            <input matStartDate formControlName="startDate">
+            <input matEndDate formControlName="endDate">
+        </mat-date-range-input>
+        <mat-datepicker-toggle matIconSuffix *ngIf="showCalenderIcon" [for]="picker">Custom</mat-datepicker-toggle>
+        <mat-date-range-picker #picker></mat-date-range-picker>
+    </mat-form-field>
+<!-- </div> -->
