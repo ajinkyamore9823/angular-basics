@@ -316,6 +316,7 @@ export class UsageBehaviourDashboardComponent {
         }
       },
       tooltip: {
+        shared: true,
         useHTML: true,
         backgroundColor: '#04304C',
         borderColor: '#C1D82F',
@@ -324,14 +325,23 @@ export class UsageBehaviourDashboardComponent {
           color: '#FFFFFF'
         },
         //need to check 
-        formatter: function () {
-          return `<span style="display:inline-block; width:12px; height:12px; background-color:#B0C2CB; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}` +
-            `<span style="display:inline-block; width:12px; height:12px; background-color:#E4CCFF; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}` +
-            `<span style="display:inline-block; width:12px; height:12px; background-color:#49B6B4; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}` +
-            `<span style="display:inline-block; width:12px; height:12px; background-color:#699BF7; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}` +
-            `<span style="display:inline-block; width:12px; height:12px; background-color:#F4A79D; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}` +
-            `<span style="display:inline-block; width:12px; height:12px; background-color:#FEFFC5; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}`;
-        }
+        // formatter: function () {
+        //   return `<span style="display:inline-block; width:12px; height:12px; background-color:#B0C2CB; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}` +
+        //     `<span style="display:inline-block; width:12px; height:12px; background-color:#E4CCFF; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}` +
+        //     `<span style="display:inline-block; width:12px; height:12px; background-color:#49B6B4; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}` +
+        //     `<span style="display:inline-block; width:12px; height:12px; background-color:#699BF7; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}` +
+        //     `<span style="display:inline-block; width:12px; height:12px; background-color:#F4A79D; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}` +
+        //     `<span style="display:inline-block; width:12px; height:12px; background-color:#FEFFC5; border-radius:50%; margin-right:5px;margin-left:10px;vertical-align: middle;"></span> ${this.y}`;
+        // }
+
+        formatter: function() {
+          let s = ` `;
+          this.points.forEach(point => {
+              s += `<span style="color:${point.color}; font-size: 15px; margin-left:10px; height=40px">&#11044;</span> 
+                    <span style="height=40px; font-size: 11px;">${point.y}</span>`;
+          });
+          return s;
+      }
       },
       series: [{
         name: 'Here Navigation',
