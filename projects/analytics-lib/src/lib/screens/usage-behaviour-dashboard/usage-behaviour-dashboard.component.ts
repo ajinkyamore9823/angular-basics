@@ -223,7 +223,8 @@ export class UsageBehaviourDashboardComponent {
         column: {
           stacking: 'normal',
           borderWidth: 0,
-          pointWidth: 20.5, 
+          pointWidth: 20.5,
+          borderRadius: 20,
           dataLabels: {
             enabled: false 
           }
@@ -308,7 +309,7 @@ export class UsageBehaviourDashboardComponent {
           stacking: 'normal',
           borderWidth: 0, 
           pointWidth: 20.5, 
-          // borderRadius: '10px 0 10px 0',
+          borderRadius: 20,
           dataLabels: {
             enabled: false 
           }
