@@ -70,7 +70,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
     activationDate: null, // from form
     title: '', // from form
     description: '', // from form
-    customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,
+    customerId: this.intercom?.model && this.intercom?.model?.selectedCustomer && this.intercom?.model?.selectedCustomer?.customerId,
     blobPath: 'sw-manifests/',
     createdOn: new Date(),
     fileType: 'SW_BUNDLE_FILE',
@@ -111,6 +111,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
   HWColumns = ['Hardware Id', 'Description', 'Hardware Position', 'Version'];
   deviceTypeListData = [];
   versionNumber: any;
+  uploadDialogRef: any;
   
   fileUploadToAzureUrlPart = 'blob.core.windows.net';
   fileUploadToAWSUrlPart = 'kamp-ota-bucket';
@@ -391,7 +392,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
         this.uploadInfo.packageDataId = data.packageDataId;
 
         if ((!data.packageDataId || !data.packageVersionId)) {
-          this.createPackage();
+          this.createPackage(); 
         } else {
           if (data.packageDataId) {
             this.updatePackage(data)           
@@ -453,7 +454,6 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
       }
     });
   }
-
   startUploadFlow() {
     const updated_no_package_name_provided = this.translateService.instant(this.NO_PACKAGE_NAME_PROVIDED);
     const updated_enter_pkg_name = this.translateService.instant(this.ENTER_PKG_NAME);
@@ -473,7 +473,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
       this.child.callShLib();   
       return;
     }
-    this.uploadInfo.customerId = this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId;
+    this.uploadInfo.customerId = this.intercom?.model && this.intercom?.model?.selectedCustomer && this.intercom?.model?.selectedCustomer?.customerId;
     console.log(this.uploadInfo.title, this.uploadInfo.description, this.uploadInfo.activationDate, this.uploadInfo.deviceType);
     if (!this.uploadInfo.title) {
       this.intercom.showToaster(updated_no_package_name_provided, updated_enter_pkg_name, TOASTER_TYPES.ERROR);
@@ -503,8 +503,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
       return;
     }
     console.log('form clear no error');
-    this.searchPackage();
-    const dialogRef = this.dialog.open(PopupComponent, {
+    this.uploadDialogRef = this.dialog.open(PopupComponent, {
       data: {
         title: this.uploadInfo.title,
         description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.PROCESSING',
@@ -513,10 +512,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
         type:TOASTER_TYPES.LOADING
       }
     });
-    setTimeout(() => {
-      this.loading = false;
-      dialogRef.close();
-    }, 4000);
+    this.searchPackage();
   }
 
   /*
@@ -555,16 +551,17 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
     };
     this.packageService.updatePackageVersionUsingPUT(payload as any).subscribe((data: any) => {
       console.log('package update', data);
-      const successPopup = this.dialog.open(PopupComponent, {
+      this.uploadDialogRef.close();
+      this.uploadDialogRef = this.dialog.open(PopupComponent, {
         data: {
           title: this.uploadInfo.title,
-          description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFT_PKG_UPDATED_SUCESS',
-          showLoading: false,
-          showCompleted: true,
+          description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.UPLOAD_PACKAGE.SOFT_PKG_UPLOADED_SUCCESS',
+          showLoading: true,
+          showCompleted: false,
           type:TOASTER_TYPES.LOADING_COMPLETE
         }
       });
-      successPopup.afterClosed().subscribe(() => {
+      this.uploadDialogRef.afterClosed().subscribe(() => {
         this.router.navigate(['/screens/package-management/packages']);
       });
     }, error => {

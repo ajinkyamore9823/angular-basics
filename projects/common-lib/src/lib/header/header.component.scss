@@ -79,12 +79,12 @@
   text-align: center;
 }
 
-::ng-deep .mat-menu-panel {
-  box-shadow: none !important;
-  max-width: fit-content !important;
-}
+// ::ng-deep .mat-menu-panel {
+//   box-shadow: none !important;
+//   max-width: fit-content !important;
+// }
 
-::ng-deep .language-filter-box-menu{
+::ng-deep .language-filter-box-menu {
   border: var(--application-primary-color) 1px solid;
   border-radius: 8px !important;
   position: relative;

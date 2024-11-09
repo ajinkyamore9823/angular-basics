@@ -5,7 +5,8 @@ import { Router } from '@angular/router';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
-import { MatHorizontalStepper, MatStepper } from '@angular/material/stepper';
+import {  MatStepper } from '@angular/material/stepper';
+
 import * as moment from 'moment';
 import { HttpClient } from '@angular/common/http';
 import { GetAllProjectDataDTO, PageOfGetProgramDTO, PageOfGetProjectDTO, ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
@@ -81,7 +82,7 @@ export class DashboardComponent implements OnInit {
 */
     ) { }
 
-  @ViewChild('stepper') stepper: MatHorizontalStepper;
+  @ViewChild('stepper') stepper: MatStepper;
 
   searchQuery: string = '';
   view: any[] = [450,200];

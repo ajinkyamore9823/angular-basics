@@ -16,6 +16,9 @@ export interface VehicleComponentStatusDTO {
     badComponentsCount?: number;
     componentDetailsDTO?: Array<VehicleComponentDetailsDTO>;
     criticalComponentsCount?: number;
+    displayUnitDistance?: string;
     goodComponentsCount?: number;
     okComponentsCount?: number;
+    systemDefaultUnitDistance?: string;
+    userPrefUnitDistance?: string;
 }

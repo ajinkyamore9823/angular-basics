@@ -1,16 +1,16 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter, ViewChild, OnDestroy } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { DeviceTypeControllerService } from 'api-lib';
 import { emailValidator, ErrorHandlingService } from 'common-lib';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { Subscription } from 'rxjs';
 import { IntercomService } from 'common-lib';
 
 /*
     // jscpd:ignore-start
   */
-const moment = moment_;
+// const moment = moment_;
 
 
 @Component({
@@ -60,7 +60,7 @@ export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
   @Input() activeTab = 'Configuration Tables';
   @Input() fileData: any;
   @Input() fileName: any;
-  updateUserForm: FormGroup;
+  updateUserForm: UntypedFormGroup;
   @Input('deviceType') deviceType: string;
   @Input() deviceTypeId: any;
   @Input() isDisabled : boolean;
@@ -74,7 +74,7 @@ export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
   };
   isCompValid : boolean = true;
 
-  public newConfigTblPkgForm: FormGroup;
+  public newConfigTblPkgForm: UntypedFormGroup;
   deviceTypeOptions = [];
   showC = false;
    /*
@@ -129,9 +129,9 @@ export class SharedTableComponent implements OnInit, OnChanges, OnDestroy {
     this.selectedCustomerSubscription.unsubscribe();
   }
   ngOnInit(): void {
-    this.newConfigTblPkgForm = new FormGroup({
-      swName: new FormControl(null),
-      description: new FormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
+    this.newConfigTblPkgForm = new UntypedFormGroup({
+      swName: new UntypedFormControl(null),
+      description: new UntypedFormControl(null, [Validators.required, Validators.maxLength(500), Validators.minLength(3)]),
     });
     // this.newConfigTblPkgForm.markAllAsTouched();
     this.newConfigTblPkgForm.get('swName').setValue(this.fileData);

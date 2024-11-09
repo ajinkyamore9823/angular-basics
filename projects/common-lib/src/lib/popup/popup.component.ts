@@ -1,5 +1,5 @@
-import { AfterViewInit, Component, EventEmitter, Inject, Input, OnDestroy, OnInit, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { AfterViewInit, Component, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
+import { UntypedFormGroup } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TOASTER_TYPES } from '../kpit-component/models/all.enum';
 import { TranslateService } from '@ngx-translate/core';
@@ -24,7 +24,7 @@ export class PopupComponent implements OnInit, AfterViewInit {
   timerNumber;
   progressPercent = 0;
   infiniteLoading = false;
-  executeCommandFormGroup: FormGroup;
+  executeCommandFormGroup: UntypedFormGroup;
   executeCommandData = {
     hardwareComponent: '',
     command: '',
@@ -101,8 +101,12 @@ export class PopupComponent implements OnInit, AfterViewInit {
   }
 
   onconfirmClicked(){
-    this.dialogRef.close({data: "success"});
-    this.OnSelectionDone.emit();
+    if(this.type === TOASTER_TYPES.PAGE_LEAVE_CONFIRMATION){
+      this.dialogRef.close(true);
+    }else{
+      this.dialogRef.close({data: "success"});
+      this.OnSelectionDone.emit();
+    }
   }
 
   serverCall() {

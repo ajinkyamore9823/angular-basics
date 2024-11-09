@@ -4,7 +4,7 @@ import { IntercomService, MenuService, TOASTER_TYPES } from 'common-lib';
 import { CampaignRequestResourceService, SoftwareVersionResourceService } from 'api-lib';
 import { PopupComponent } from 'common-lib';
 import { Router } from '@angular/router';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ErrorHandlingService } from 'common-lib';
 import { TranslateService } from '@ngx-translate/core';
 @Component({
@@ -40,7 +40,7 @@ export class PopupScreenComponent implements OnInit {
   }
 
   missedFields = [];
-  newSWVersionForm: FormGroup;
+  newSWVersionForm: UntypedFormGroup;
   @Input() activeTab: any;
   selectedCustomer: any;
   authorities: any;
@@ -58,9 +58,9 @@ export class PopupScreenComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: any) { }
 
   ngOnInit(): void {
-    this.newSWVersionForm = new FormGroup({
-      versionName: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
-      versionDescription: new FormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
+    this.newSWVersionForm = new UntypedFormGroup({
+      versionName: new UntypedFormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
+      versionDescription: new UntypedFormControl(null, [Validators.required, Validators.maxLength(250), Validators.minLength(3)]),
 
     });
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');

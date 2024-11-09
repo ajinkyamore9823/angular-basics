@@ -119,4 +119,13 @@ describe('CustomerSelectionDropdownComponent', () => {
     document.dispatchEvent(event);
     expect(component.dropdownToggle).toBe(true);
   });
+
+  it('should update search model with empty string', () => {
+    component.allCustomers = [
+      { name: 'Customer A', customerId: 1 },
+      { name: 'Customer B', customerId: 2 }
+    ];
+    component.updateSearchModel('');
+    expect(component.filteredContents).toBeNull();
+  });
 });

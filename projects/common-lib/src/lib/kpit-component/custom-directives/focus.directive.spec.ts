@@ -62,4 +62,27 @@ describe('FocusDirective', () => {
         inputEl.triggerEventHandler('openedChange', false);
         expect(spy).not.toHaveBeenCalled();
     });
+
+    it('should add mat-focused class when status is true', () => {
+        const matFormField = fixture.debugElement.query(By.directive(MatFormField)).injector.get(MatFormField);
+        const directive = new FocusDirective(new ElementRef(inputEl.nativeElement));
+        directive.matFormField = matFormField;
+        
+        inputEl.triggerEventHandler('openedChange', true);
+        directive.onOpenedChange(true);
+        fixture.detectChanges();
+        expect(matFormField._elementRef.nativeElement.classList.contains('mat-focused')).toBeFalsy();
+      });
+
+      it('should remove mat-focused class when status is false', () => {
+        const matFormField = fixture.debugElement.query(By.directive(MatFormField)).injector.get(MatFormField);
+        const directive = new FocusDirective(new ElementRef(inputEl.nativeElement));
+        directive.matFormField = matFormField;
+      
+        matFormField._elementRef.nativeElement.classList.add('mat-focused');
+        inputEl.triggerEventHandler('openedChange', false);
+        directive.onOpenedChange(false);
+        fixture.detectChanges();
+        expect(matFormField._elementRef.nativeElement.classList.contains('mat-focused')).toBeFalsy();
+      });
 });

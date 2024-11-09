@@ -77,46 +77,46 @@ describe("SharedJsonEditorComponent", () => {
     });
   });
 
-  describe('FileDatabase Service',()=>{
+//   describe('FileDatabase Service',()=>{
 
-    // it('should insert item into parent node when isTop is false', () => {
-    //   service.insertItem(fileNode, parent);
-    //   expect(parent.children).toBeDefined();
-    //   expect(parent.children.length).toBe(1);
-    //   expect(parent.children[0].filename).toBe(fileNode.Name);
-    //   expect(parent.children[0].type).toBe(fileNode.Description);
-    //   expect(parent.children[0].isObject).toBe(fileNode.isObject);
-    //   expect(parent.children[0].dataType).toBe(fileNode.dataType);
-    // });
-    // it('should initialize children array when it is null', () => {
-    //   parent.children = null;
-    //   service.insertItem(fileNode, parent);
-    //   expect(parent.children).toBeDefined();
-    //   expect(parent.children.length).toBe(1);
-    // });
+//     // it('should insert item into parent node when isTop is false', () => {
+//     //   service.insertItem(fileNode, parent);
+//     //   expect(parent.children).toBeDefined();
+//     //   expect(parent.children.length).toBe(1);
+//     //   expect(parent.children[0].filename).toBe(fileNode.Name);
+//     //   expect(parent.children[0].type).toBe(fileNode.Description);
+//     //   expect(parent.children[0].isObject).toBe(fileNode.isObject);
+//     //   expect(parent.children[0].dataType).toBe(fileNode.dataType);
+//     // });
+//     // it('should initialize children array when it is null', () => {
+//     //   parent.children = null;
+//     //   service.insertItem(fileNode, parent);
+//     //   expect(parent.children).toBeDefined();
+//     //   expect(parent.children.length).toBe(1);
+//     // });
   
-    // it('should call dataChange.next with updated data when isTop is false', () => {
-    //   // spyOn(service, 'dataChange').and.callThrough();
-    //   service.insertItem(fileNode, parent);
-    //   expect(service.dataChange.next).toHaveBeenCalledTimes(1);
-    // });
+//     // it('should call dataChange.next with updated data when isTop is false', () => {
+//     //   // spyOn(service, 'dataChange').and.callThrough();
+//     //   service.insertItem(fileNode, parent);
+//     //   expect(service.dataChange.next).toHaveBeenCalledTimes(1);
+//     // });
   
-    // it('should insert item into data when isTop is true', () => {
-    //   fileNode.isTop = true;
-    //   service.insertItem(fileNode, parent);
-    //   expect(service.data.length).toBe(1);
-    //   expect(service.data[0].filename).toBe(parent.filename);
-    //   expect(service.data[0].children[0].filename).toBe(fileNode.Name);
-    // });
+//     // it('should insert item into data when isTop is true', () => {
+//     //   fileNode.isTop = true;
+//     //   service.insertItem(fileNode, parent);
+//     //   expect(service.data.length).toBe(1);
+//     //   expect(service.data[0].filename).toBe(parent.filename);
+//     //   expect(service.data[0].children[0].filename).toBe(fileNode.Name);
+//     // });
   
-    // it('should call dataChange.next with updated data when isTop is true', () => {
-    //   // spyOn(service, 'dataChange').and.callThrough();
-    //   fileNode.isTop = true;
-    //   // service.data = [];
-    //   service.insertItem(fileNode, parent);
-    //   expect(service.dataChange.next).toHaveBeenCalledTimes(1);
-    // });
-  })
+//     // it('should call dataChange.next with updated data when isTop is true', () => {
+//     //   // spyOn(service, 'dataChange').and.callThrough();
+//     //   fileNode.isTop = true;
+//     //   // service.data = [];
+//     //   service.insertItem(fileNode, parent);
+//     //   expect(service.dataChange.next).toHaveBeenCalledTimes(1);
+//     // });
+//   })
 
   it('should return "solid green !important" for any input', () => {
     const a = "some value";

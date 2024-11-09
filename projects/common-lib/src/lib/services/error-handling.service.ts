@@ -55,7 +55,7 @@ export class ErrorHandlingService {
       });
   }
 
-  public getErrorMsgsForFields(formControl: AbstractControl, needTouched = true) {
+  public getErrorMsgsForFields(formControl: AbstractControl, needTouched = true, inputType?:string) {
     const passwordPattern = '^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&].{0,99}$';
     const alphaNumericSpaceHyphenPattern = '/^[a-zA-Z0-9- ]+$/';
     const alphaNumericSpacePattern = '/^[a-zA-Z0-9 ]+$/';
@@ -82,6 +82,7 @@ export class ErrorHandlingService {
       hasError: false,
       getErrorMsg: ''
     };
+    const mobilePhonePattern = '/^(\\+\\d{1,3}[\\s]?)?\\d{10}$/'
 
     if (!formControl || (!formControl.touched && needTouched)) {
       return returnValue;
@@ -97,6 +98,12 @@ export class ErrorHandlingService {
     } else if (formControl.hasError('minlength') && (pattern && pattern.requiredPattern === contactNoPattern)) {
         const errorStr = this.translateService.instant('COMMON.MINIMUM_NUMBER_REQUIRED',{minlength:formControl.getError('minlength').requiredLength});
         returnValue.getErrorMsg = errorStr;
+    } else if (formControl.hasError('minlength') &&  inputType==='Number') {
+      const errorStr = this.translateService.instant('COMMON.MINIMUM_NUMBER_REQUIRED',{minlength:formControl.getError('minlength').requiredLength});
+      returnValue.getErrorMsg = errorStr;
+    } else if (formControl.hasError('maxlength') &&  inputType==='Number' ) {
+      const errorStr = this.translateService.instant("COMMON.MAXIMUM_NUMBERS_ALLOWED",{'maxlength':formControl.getError('maxlength').requiredLength});
+      returnValue.getErrorMsg = errorStr;
     } else if (formControl.hasError('minlength')) {
         const errorStr = this.translateService.instant("COMMON.MINIMUM_CHAR_REQUIRED",{'minlength':formControl.getError('minlength').requiredLength});
         returnValue.getErrorMsg = errorStr;
@@ -159,6 +166,8 @@ export class ErrorHandlingService {
         returnValue.getErrorMsg = this.translateService.instant('COMMON.INSTRUCTIONS_PROVIDED');
       } else if (pattern.requiredPattern === alphaNumericHyphenDot) {
         returnValue.getErrorMsg = this.translateService.instant('COMMON.ALPHANUMERIC_DASH_DOT_VALIDATION');
+      } else if (pattern.requiredPattern === mobilePhonePattern) {
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.VALID_MOBILE_NUMBER_VALIDATION');
       }
     } else {
       returnValue.getErrorMsg = '';

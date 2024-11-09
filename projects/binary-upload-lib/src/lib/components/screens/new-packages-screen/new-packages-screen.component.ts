@@ -40,7 +40,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   selectedCustomerId;
 
   constructor(
-    private intercom: IntercomService,
+    public intercom: IntercomService,
     private router: Router,
     private dialog: MatDialog,
     private fileParser: FileParserService,
@@ -68,7 +68,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     activationDate: null, // from form
     title: '', // from form
     description: '', // from form
-    customerId: this.intercom.model && this.intercom.model.selectedCustomer && this.intercom.model.selectedCustomer.customerId,
+    customerId: this.intercom?.model && this.intercom?.model.selectedCustomer && this.intercom?.model?.selectedCustomer?.customerId,
     blobPath: 'sw-manifests/',
     createdOn: new Date(),
     fileType: 'SW_BUNDLE_FILE',
@@ -167,10 +167,20 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
       this.intercom.showToaster(updated_plaese_wait, updated_plaese_wait_desc, TOASTER_TYPES.WARNING);
       return;
     }
-    const inp = document.getElementById('file_input') as any;
-    inp.value = '';
+
+    let inp = document.getElementById('file_input') as any;
+    
+    if (inp) {
+      inp.parentNode.removeChild(inp);
+    }
+
+    inp = document.createElement('input');
+    inp.type = 'file';
+    inp.id = 'file_input';
+    inp.accept = '.rpm';
+    document.body.appendChild(inp);
+
     inp.click();
-    console.log('on file upload click', inp);
 
     inp.onchange = (event) => {
       if (inp.files && event.target.value !== '') {
@@ -691,9 +701,10 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
               console.log(data);
               uploadingPopup.close();
               // File upload success popup
-              this.dialog.open(SuccessPopupComponent, {
+              this.dialog.open(PopupComponent, {
                 data: {
-                  message: `FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_UPLOAD_SUCCESS`
+                  title: `FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_UPLOAD_SUCCESS`,
+                  type:TOASTER_TYPES.SUCCESS
                 }
               });
               this.router.navigate(['/screens/binary-upload/packages']);

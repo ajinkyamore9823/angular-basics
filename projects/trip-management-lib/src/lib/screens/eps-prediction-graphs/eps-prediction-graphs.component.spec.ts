@@ -154,14 +154,28 @@ describe('EpsPredictionGraphsComponent', () => {
     component.dataForChart = [];
     component.seriesData = undefined;
     component.silhouetteScores = undefined;
-
+  
+    // Mock the ElementRef for graphDiv
+    component.graphDiv = {
+      nativeElement: {
+        scrollWidth: 1000 // Provide a default value
+      }
+    } as ElementRef;
+  
+    // Mock the ElementRef for graphDiv1
+    component.graphDiv1 = {
+      nativeElement: {
+        scrollWidth: 1000 // Provide a default value
+      }
+    } as ElementRef;
+  
     const spyProbabilityChart = spyOn(component, 'createProbabilityChart');
     const spyClusterModelChart = spyOn(component, 'createClusterModelChart');
     const spyHeatMapChart = spyOn(component, 'createHeatMapChart');
-
+  
     // Act
     component.onResized(new Event('resize'));
-
+  
     // Assert
     expect(spyProbabilityChart).not.toHaveBeenCalled();
     expect(spyClusterModelChart).not.toHaveBeenCalled();
@@ -349,4 +363,5 @@ describe('EpsPredictionGraphsComponent', () => {
     expect(component.silhouetteScores).toEqual([0.5, 0.7]);
     expect(component.createClusterModelChart).toHaveBeenCalled(); // Ensure this method was called
   });
+
 });

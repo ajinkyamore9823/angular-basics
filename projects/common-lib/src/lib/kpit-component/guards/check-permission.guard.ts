@@ -1,17 +1,12 @@
 import { Injectable } from "@angular/core";
-import {
-  ActivatedRouteSnapshot,
-  CanActivate,
-  RouterStateSnapshot,
-  UrlTree,
-} from "@angular/router";
+import { ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree } from "@angular/router";
 import { Observable } from "rxjs";
 import { UserPermissionService } from "../../services/user-permission.service";
 
 @Injectable({
   providedIn: "root",
 })
-export class CheckPermissionGuard implements CanActivate {
+export class CheckPermissionGuard  {
   constructor(private userPermissionSerive: UserPermissionService) {}
   canActivate(
     route: ActivatedRouteSnapshot,

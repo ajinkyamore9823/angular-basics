@@ -1,0 +1,11 @@
+<svg width="14" height="13" viewBox="0 0 14 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ion:home-outline" clip-path="url(#clip0_18537_2169)">
+<path id="Vector" d="M2.96875 5.38281V11.375C2.96875 11.4827 3.01155 11.5861 3.08774 11.6623C3.16392 11.7384 3.26726 11.7812 3.375 11.7812H5.8125V8.32812C5.8125 8.16651 5.8767 8.01151 5.99098 7.89723C6.10526 7.78295 6.26026 7.71875 6.42188 7.71875H8.45312C8.61474 7.71875 8.76974 7.78295 8.88402 7.89723C8.9983 8.01151 9.0625 8.16651 9.0625 8.32812V11.7812H11.5C11.6077 11.7812 11.7111 11.7384 11.7873 11.6623C11.8634 11.5861 11.9062 11.4827 11.9062 11.375V5.38281" stroke="#BBBDC0" stroke-width="0.8125" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_2" d="M13.125 6.49956L7.714 1.31987C7.58705 1.18581 7.29023 1.18428 7.161 1.31987L1.75 6.49956M11.0938 4.54448V1.62456H9.875V3.37651" stroke="#BBBDC0" stroke-width="0.8125" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_18537_2169">
+<rect width="13" height="13" fill="white" transform="translate(0.9375)"/>
+</clipPath>
+</defs>
+</svg>

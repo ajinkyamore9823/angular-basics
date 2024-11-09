@@ -1,4 +1,4 @@
-import { Configuration, ConfigurationParameters, BASE_PATH } from 'api-lib';
+import { Configuration, ConfigurationParameters, BASE_PATH, APP_ENVIRONMENT } from 'api-lib';
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule, APP_INITIALIZER } from '@angular/core';
 import { FlexLayoutModule } from '@angular/flex-layout';
@@ -29,9 +29,9 @@ import { MatTableModule } from '@angular/material/table';
 import { AzureMapsModule } from 'ng-azure-maps';
 import * as atlas from 'azure-maps-control';
 
-// export function translatePartialLoader(http: HttpClient) {
-//   return new TranslateHttpLoader(http, 'assets/i18n/', `.json`);
-// }
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 
 /* *****************************************************************************/
 
@@ -66,27 +66,27 @@ export function apiConfigFactory(): Configuration {
     SharedMaterialLibModule,
     AuthScreensModule,
     HttpClientModule,
-    FlexLayoutModule,
+    // FlexLayoutModule,
     FormsModule,
     ReactiveFormsModule,
     MatTableModule,
     KeycloakAngularModule,
     NgxSpinnerModule,
     ApiModule.forRoot(apiConfigFactory),    // TODO: proper api initialisation
-    // TranslateModule.forRoot({
-    //   loader: {
-    //     provide: TranslateLoader,
-    //     useFactory: translatePartialLoader,
-    //     deps: [HttpClient]
-    //   }
-    // }),
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     NgxPermissionsModule.forRoot(),
     AccessControlModule,
     NgOtpInputModule,
     AzureMapsModule.forRoot({
       authOptions: {
         authType: atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
       }
     })
   ],
@@ -109,6 +109,8 @@ export function apiConfigFactory(): Configuration {
   { provide: LocationStrategy, useClass: HashLocationStrategy },
   { provide: HTTP_INTERCEPTORS, useClass: ApplicationInterceptor, multi: true },
   { provide: BASE_PATH, useValue: environment.baseUrl },  // TODO: proper base path
+  { provide: APP_ENVIRONMENT, useValue: environment },  // TODO: proper base path
+
     RouterEventsService
   ],
   bootstrap: [AppComponent]

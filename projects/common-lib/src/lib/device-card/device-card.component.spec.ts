@@ -110,24 +110,32 @@ describe('DeviceCardComponent', () => {
   describe('getStyle method', () => {
     it('should return correct border style for high priority VIN when showVehicle is true', () => {
       component.showVehicle = true;
-      component.one = { vin: 'ZDMGAHRWXKB000301' };
-      component.high = ['ZDMGAHRWXKB000301', 'ZDMGAHRWXKB000309', 'MAT907086JNL00219'];
-      expect(component.getStyle()).toBe('5px solid #df1e16');
+        component.one = {
+            faultStatus: 'Out of Service',
+            vin: '123'
+        };
+      const result = component.getStyle();
+      expect(result).toBe('5px solid #df1e16');
     });
 
     it('should return correct border style for medium priority VIN when showVehicle is true', () => {
-      component.showVehicle = true;
-      component.one = { vin: 'ZDMGAHRWXKB000123' };
-      component.medium = ['ZDMGAHRWXKB000123', 'ZDMGAHRWXKB000310'];
-      expect(component.getStyle()).toBe('5px solid #ffa400');
+        component.showVehicle = true;
+        component.one = {
+            faultStatus: 'Degraded',
+            vin: '123'
+        };
+      const result = component.getStyle();
+      expect(result).toBe('5px solid #ffa400');
     });
 
     it('should return correct border style for low priority VIN when showVehicle is true', () => {
-      component.showVehicle = true;
-      component.one = { vin: 'ZDMGAHRWXKB000999' };
-      component.high = ['ZDMGAHRWXKB000301'];
-      component.medium = ['ZDMGAHRWXKB000123'];
-      expect(component.getStyle()).toBe('5px solid #239237');
+        component.showVehicle = true;
+        component.one = {
+            faultStatus: 'none',
+            vin: '123'
+        };
+      const result = component.getStyle();
+      expect(result).toBe('5px solid #239237');
     });
 
     it('should return correct border style when operationalStatus is "not in operation" and faultStatus is "none"', () => {

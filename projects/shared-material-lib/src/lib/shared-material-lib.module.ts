@@ -66,7 +66,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatDatepickerModule,
     MatNativeDateModule,
     MatSlideToggleModule,
-    FlexLayoutModule,
+    // FlexLayoutModule,
     MatSnackBarModule,
     MatRadioModule,
     MatExpansionModule,

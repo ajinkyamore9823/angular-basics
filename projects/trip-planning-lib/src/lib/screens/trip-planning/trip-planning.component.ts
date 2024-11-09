@@ -1,11 +1,11 @@
 import { ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms";
 import { ColumnMode } from "@swimlane/ngx-datatable";
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib";
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
 import { DriverScoreControllerService, PlanTripControllerService } from "api-lib";
-import * as moment_ from "moment";
+import  moment from "moment";
 import { FilterVehiclesResourceService } from "api-lib";
 import { Router } from "@angular/router";
 import { MatDialog } from "@angular/material/dialog";
@@ -16,7 +16,7 @@ import { Subscription } from "rxjs";
 import { AssignVehiclesConfirmationComponent } from "../../components/assign-vehicles-confirmation/assign-vehicles-confirmation.component";
 import { TranslateService } from "@ngx-translate/core";
 
-const moment = moment_;
+// const moment = moment_;
 declare let FullscreenControl;
 
 @Component({
@@ -63,8 +63,8 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   @ViewChild('stepper') private myStepper: MatStepper;
 
   selectedStep = 0;
-  vehicleForm: FormGroup;
-  secondForm: FormGroup;
+  vehicleForm: UntypedFormGroup;
+  secondForm: UntypedFormGroup;
   showCal = false;
   allGeofenceMap: Atlas.Map;
   isFindBtnClick = false;
@@ -142,7 +142,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   
   constructor(
     private intercom: IntercomService,
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     public errorHandlingService: ErrorHandlingService,
     private filterVehiclesResourceService: FilterVehiclesResourceService,
     private planTripControllerService: PlanTripControllerService,
@@ -851,7 +851,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
       zoom: 5,
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
       }
     });
     this.allGeofenceMap.events.add('load', () => {

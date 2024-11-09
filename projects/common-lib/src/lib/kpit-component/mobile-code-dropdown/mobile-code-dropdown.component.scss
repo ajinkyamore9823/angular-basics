@@ -1,0 +1,26 @@
+::ng-deep .country-root-dropdown {
+  font-size: 16px;
+
+  .mat-select-arrow {
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-top: 0 !important;
+  }
+}
+
+.country-flag-img {
+  border-radius: 50%;
+  height: 28px;
+  width: 28px;
+}
+
+.country-select-trigger {
+  display: flex;
+  align-items: center;
+  column-gap: 5px;
+}
+
+.selected-country-code-display {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

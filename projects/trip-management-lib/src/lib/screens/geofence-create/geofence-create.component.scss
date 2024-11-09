@@ -254,7 +254,40 @@ tr.mat-header-row {
   background: rgba(8,80,128,0.3) !important;
 }
 
-::ng-deep .menu-container {
+::ng-deep .create-geofence-outer-container {
+  .menu-container {
+    display: inline-flex;
+    padding: 0.3em 1em;
+    border: 1px solid #7B7B7B !important;
+    border-radius: 8px !important;
+    flex-direction: row;
+    align-items: center;
+    background: var(--application-background-color-layer-5) !important;
+    min-width: 200px;
+    width: 100%;
+    overflow: hidden;
+    z-index: 100000000;
+    justify-content: space-between;
+    height: auto !important;
+  }
+}
+
+.menu-option-wrapper {
+  background: #202E38 !important;
+  outline: var(--application-primary-color) 1px solid !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  position: absolute;
+  top: auto;
+  width: 100%;
+  height: auto !important;
+  max-height: 200px !important;
+  z-index: 999;
+}
+
+.vehicle-select-menu-container{
   display: inline-flex;
   padding: 0.3em 1em;
   border: 1px solid #7B7B7B !important;
@@ -270,9 +303,9 @@ tr.mat-header-row {
   height: auto !important;
 }
 
-.menu-option-wrapper {
+.vehicle-select-menu-wrapper{
   background: #202E38 !important;
-  outline: 1px solid  var(--application-primary-color) !important;
+  border: 1px solid var(--application-primary-color);
   border-radius: 8px !important;
   padding: 0 !important;
   overflow-y: auto !important;
@@ -402,7 +435,7 @@ tr.mat-header-row {
 ::ng-deep .filterSelect2 .menu-option-wrapper {
   width: auto !important;
   position: absolute !important;
-  top: 3em !important;
+  top: auto !important;
 }
 
 ::ng-deep .filterSelect2 .menu-option-wrapper, ::ng-deep .filterSelect .menu-option-wrapper {
@@ -618,7 +651,11 @@ tr.mat-header-row {
 .geofence-dropdown {
   display: block;
   width: 100%;
-  font-size: 16px
+  font-size: 16px;
+
+  ::ng-deep .menu-option-wrapper {
+    top: auto;
+  }
 }
 
 .map-search-container {
@@ -703,7 +740,7 @@ tr.mat-header-row {
 
 .text-span {
   margin-top: 7px;
-  margin-left: 4px;
+  margin-left: 10px;
   word-spacing: -0.5px;
   font-size: 16px;
   font-family: var(--application-primary-font-regular);
@@ -723,7 +760,11 @@ tr.mat-header-row {
 
 .sort-dropdown {
   font-size: 16px;
-  margin-right: 5px
+  margin-right: 5px;
+
+  ::ng-deep .menu-option-wrapper {
+    top: auto;
+  }
 }
 
 .show-device-vehicles {
@@ -767,14 +808,14 @@ tr.mat-header-row {
 }
 
 .view-sort-dropdown {
-  display: block;
-  float: right;
-  margin-right: 5px;
-  margin-top: 10px;
-  margin-left: 47%;
-  height: 32px;
-  width: 120px;
-  font-family: var(--application-primary-font-regular);
+  width: 200px;
+}
+
+.flex-for-search{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 25px;
 }
 
 .view-cards {
@@ -815,4 +856,90 @@ tr.mat-header-row {
   height: 830px;
   max-height: 830px;
   margin-bottom: 40px
+}
+
+.display-none{
+  display: none;
+}
+
+.vehicle-data-padding{
+  padding: 0 1rem 1rem 1rem;
+}
+
+::ng-deep .filter-drops {
+  font-size: 16px;
+
+  .mat-select-arrow {
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-top: 0 !important;
+  }
+}
+
+::ng-deep .custom-checkbox .mat-pseudo-checkbox {
+  border: var(--checkbox-border-color) 1px solid !important;
+  border-radius: 2px !important;
+  background-color: var(--checkbox-unchecked-background-color) !important;
+}
+
+::ng-deep .custom-checkbox .mat-pseudo-checkbox-checked {
+  border-color: var(--application-primary-color) !important;
+  background-color: var(--application-primary-color) !important;
+}
+
+
+::ng-deep .custom-checkbox .mat-pseudo-checkbox-checked::after {
+  top: 4.4px;
+  left: 2px;
+}
+
+
+::ng-deep .custom-checkbox .mat-pseudo-checkbox-disabled {
+  display: none;
+}
+
+.filer-class {
+  padding: 12px 24px 16px 16px;
+  border-bottom: 1px solid rgba(224,223,223,.29);
+
+  .label-class {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    margin-bottom: 7px;
+  }
+}
+
+.reset-and-apply-btn{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 10px;
+}
+
+.max-height-for-vehicle{
+  height: calc(100vh - 275px) !important;
+}
+
+.view-cards-vehicles{
+  overflow-x: hidden;
+  overflow-y: auto;
+  width: 100%;
+  padding: 22px 20px;
+  
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 20px;
+  grid-auto-rows: 90px;
+}
+
+::ng-deep .vehicle-pagination-for-selected{
+  
+  margin-top: 20px;
+  padding: 0 25px 0 20px;
+
+  .menu-container {
+      min-width: 90px !important;
+  }    
 }

@@ -29,7 +29,7 @@ export class LoginCheckPopupComponent implements OnInit {
     const domain = this.userName.split('@')[1].split('.')[0];
     if (domain?.toLowerCase() === "kpit") 
     {
-      this.setRealmAndIdp('azure-ad','sso_keycloak')
+      this.setRealmAndIdp('azure-ad','kamp_demo_keycloak')
     }
     else 
     {

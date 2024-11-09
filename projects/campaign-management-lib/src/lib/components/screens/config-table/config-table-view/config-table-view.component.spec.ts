@@ -276,4 +276,10 @@ describe('ConfigTableViewComponent', () => {
     expect(component.dataSource).toEqual(mockProcessedPages);
   });
 
+  it('should set show to 0 when closeCalc is called', () => {
+    component.show = 1; // initial value
+    component.closeCalc(null);
+    expect(component.show).toBe(0);
+  });
+
 });

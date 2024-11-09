@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormGroup, Validators, FormControl } from '@angular/forms';
+import { UntypedFormGroup, Validators, UntypedFormControl } from '@angular/forms';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { PasswordMatchValidator, ConfirmValidPasswordMatcher } from '../passwordMatch.validator';
 import { Router } from '@angular/router';
@@ -12,8 +12,8 @@ import { CustomErrorStateMatcher, ErrorHandlingService } from 'common-lib';
 })
 export class ResetPasswordComponent {
 
-  resetPasswordForm: FormGroup;
-  passwordFormGroup: FormGroup;
+  resetPasswordForm: UntypedFormGroup;
+  passwordFormGroup: UntypedFormGroup;
   isLoading = false;
   hide1 = true;
   hide2 = true;
@@ -40,26 +40,26 @@ export class ResetPasswordComponent {
   }
 
   initForm() {
-    this.passwordFormGroup = new FormGroup({
-      password: new FormControl(null, [
+    this.passwordFormGroup = new UntypedFormGroup({
+      password: new UntypedFormControl(null, [
         Validators.required,
         Validators.minLength(5),
         Validators.maxLength(10),
         Validators.pattern('(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&].{0,99}')
       ]),
-      confirmPassword: new FormControl(null, [Validators.required/*,
+      confirmPassword: new UntypedFormControl(null, [Validators.required/*,
       Validators.pattern('(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[$@$!%*?&])[A-Za-z\d$@$!%*?&].{0,99}')*/]),
     }, {
       validators: [PasswordMatchValidator.validate.bind(this)]
     });
-    this.resetPasswordForm = new FormGroup({
+    this.resetPasswordForm = new UntypedFormGroup({
       passwordFormGroup: this.passwordFormGroup
     });
   }
 
   get formControls() { return this.resetPasswordForm.controls; }
 
-  get passwordFormControls() { return (this.resetPasswordForm.controls.passwordFormGroup as FormGroup).controls; }
+  get passwordFormControls() { return (this.resetPasswordForm.controls.passwordFormGroup as UntypedFormGroup).controls; }
 
   confirmLogin() { // calling after submitting reset Password Form
     if (this.resetPasswordForm.invalid) {

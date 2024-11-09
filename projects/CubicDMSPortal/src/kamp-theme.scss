@@ -20,7 +20,7 @@
   border: 1px solid var(--primary-disabled-button-border-color);
   background-color: var(--primary-disabled-button-background);
   color: var(--primary-disabled-button-text-color);
-  cursor:not-allowed
+  cursor:not-allowed;
 }
 
 
@@ -131,7 +131,7 @@
 
   .mat-option {
     border-bottom: 1px solid #6D6E7066;
-    padding: 0 30px;
+    padding: 0 34px !important;
   }
 
   .option-name-class {
@@ -139,8 +139,15 @@
     column-gap: 10px;
   }
 
+  .no-entries-div-for-search{
+    min-width: 297px;
+    padding: 15px 25px 20px 25px;
+    opacity: 0.5;
+  }
+
+
   .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled) {
-    padding: 0 30px 0 10px;
+    padding: 0 35px 0 10px !important;
   }
 
   .driver-dropdown-options {
@@ -188,15 +195,23 @@
   margin-left: 7px;
 }
 
+.cdk-overlay-container .cdk-overlay-pane .countries-below-dropdown-class {
+  margin-top: -8px;
+  margin-left: 7px;
+  position: absolute;
+}
+
 .cdk-overlay-container .cdk-overlay-pane .below-dropdown-class-new-role {
   margin-top: -15px;
   margin-left: 7px;
+  position: absolute;
 }
 
 .cdk-overlay-container .cdk-overlay-pane .vehicle-brand-drop {
   margin-top: -15px;
   margin-left: 30px;
   min-width: calc(100% + 32px) !important;
+  position: absolute;
 }
 
 
@@ -434,6 +449,7 @@ textarea::placeholder {
     justify-content: space-between;
     width: 100%;
     margin-top: 12px;
+    padding-right: 17px;
 
     .kamp-tabs {
       flex: 1;
@@ -548,10 +564,10 @@ textarea::placeholder {
 // kamp primary disabled delete button
 .kamp-primary-delete-button:disabled,
 .kamp-primary-delete-button[disabled] {
-  color: var(--primary-disabled-button-text-color) !important;
-  background-color: var(--primary-disabled-button-background) !important;
-  border: 1px solid var(--primary-disabled-button-border-color) !important;
-  cursor: not-allowed;
+  color: var(--primary-delete-button-color) !important;
+  background-color: var(--primary-delete-button-background) !important;
+  border: var(--primary-delete-button-border-color) !important;
+  cursor: not-allowed !important;
 }
 
 //kamp secondary delete button
@@ -609,22 +625,29 @@ textarea::placeholder {
     opacity: 0.5;
   }
 
+  .no-initial-height{
+    height: unset !important;
+  }
+
   .kamp-input,
   .kamp-input:focus,
+  .kamp-input:focus-visible,
   .kamp-input:active {
     padding: 12px;
     border-radius: 8px;
     border: 1px solid var(--input-border);
     background-color: var(--input-background);
     color: var(--input-text-color);
-    height: 48px;
-    width: 218px;
+    height: 45px;
+    width: auto;
     font-size: 16px;
+    outline: none;
   }
 
   .kamp-input:disabled,
   .kamp-input[disabled] {
     background-color: rgba(49, 64, 80, 0.50);
+    cursor: not-allowed;
   }
 
   .input-error-msg {
@@ -1166,11 +1189,30 @@ ngb-popover-window {
   border-radius: 8px !important;
   overflow: inherit !important;
   background: var(--application-background-color-layer-3);
-  box-shadow: 0 0 30px 0 #c1d82F33;
+  // box-shadow: 0 0 30px 0 #c1d82F33;
   padding: 0 !important;
 
 
   .mat-dialog-content {
     margin: 0px;
   }
+}
+
+.border-css {
+  border: 1px solid var(--application-primary-color);
+  color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0px 0px 32px 8px rgba(0, 151, 255, 0.32);
+}
+
+.outerr-container{
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+.col-md-3.custom-device-card, .col-md-4.custom-device-card, .col-4.custom-device-card{
+  margin-bottom: 20px !important;
+  padding-right: 10px !important;
+  padding-left: 10px !important;
+  margin-top: 0px !important;
 }

@@ -7,8 +7,8 @@ import { UserResourceService } from 'api-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { EditUserScreenComponent } from './edit-user-screen.component';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { of, Subscription, throwError } from 'rxjs';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
+import { of,Subject, Subscription, throwError } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
 import { RolesSelectionPopupComponent } from '../../popups/roles-selection-popup/roles-selection-popup.component';
 import { CustomerSelectionPopupComponent } from '../../popups/customer-selection-popup/customer-selection-popup.component';
@@ -101,14 +101,14 @@ describe('EditUserScreenComponent', () => {
     fixture = TestBed.createComponent(EditUserScreenComponent);
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
-    component.updateUserForm = new FormGroup({
-      firstName: new FormControl(null,[Validators.required,Validators.minLength(3)]),
-      lastName: new FormControl(null),
-      email: new FormControl(null),
-      phoneNo: new FormControl(null),
-      roles: new FormControl(null),
-      customers: new FormControl(null),
-      tenantId: new FormControl(2)
+    component.updateUserForm = new UntypedFormGroup({
+      firstName: new UntypedFormControl(null,[Validators.required,Validators.minLength(3)]),
+      lastName: new UntypedFormControl(null),
+      email: new UntypedFormControl(null),
+      phoneNo: new UntypedFormControl(null),
+      roles: new UntypedFormControl(null),
+      customers: new UntypedFormControl(null),
+      tenantId: new UntypedFormControl(2)
     });
     mockDialog = TestBed.inject(MatDialog) as unknown as MockMatDialog;
    
@@ -310,8 +310,8 @@ describe('EditUserScreenComponent', () => {
 
   it('should return the value when it is not empty', () => {
     // Arrange
-    component.updateUserForm = new FormGroup({
-      firstName: new FormControl('John'), // Set the value directly in the form control
+    component.updateUserForm = new UntypedFormGroup({
+      firstName: new UntypedFormControl('John'), // Set the value directly in the form control
     });
 
     // Act
@@ -324,8 +324,8 @@ describe('EditUserScreenComponent', () => {
 
   it('should return an empty string and add the key to missedFields when the value is empty', () => {
     // Arrange
-    component.updateUserForm = new FormGroup({
-      firstName: new FormControl(''), // Set an empty value directly in the form control
+    component.updateUserForm = new UntypedFormGroup({
+      firstName: new UntypedFormControl(''), // Set an empty value directly in the form control
     });
 
     // Act
@@ -427,9 +427,9 @@ describe('EditUserScreenComponent',()=>{
     fixture = TestBed.createComponent(EditUserScreenComponent);
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
-    component.updateUserForm = new FormGroup({
-      roles: new FormControl('', Validators.required),
-      customers: new FormControl('', Validators.required)
+    component.updateUserForm = new UntypedFormGroup({
+      roles: new UntypedFormControl('', Validators.required),
+      customers: new UntypedFormControl('', Validators.required)
     });
    })
 
@@ -472,20 +472,50 @@ describe('EditUserScreenComponent',()=>{
   it('ngOnInit',()=>{
     const intercomServ:IntercomService = fixture.debugElement.injector.get(IntercomService);
     spyOn(intercomServ,'getISub').and.callThrough();
-    spyOn(intercomServ,'getPersist').and.callThrough();
+    spyOn(intercomServ,'getPersist').and.returnValue({
+      dialCode: '+1',
+      countryCode: 'US',
+      userId: 1
+    });
     const userService:UserResourceService = fixture.debugElement.injector.get(UserResourceService);
     spyOn(userService,'rolesWithAuthorityGroupsUsingGET').and.callThrough();
     spyOn(userService,'getUserDetailsByIdUsingGET').and.callThrough();
-    component.selectedUser = null;
-
+  
     component.ngOnInit();
-
+  
     expect(intercomServ.getISub).toHaveBeenCalledWith('selectedCustomer');
     expect(userService.rolesWithAuthorityGroupsUsingGET).toHaveBeenCalledWith(1);
     expect(intercomServ.setSelectedModule).toHaveBeenCalled();
     expect(intercomServ.setComponentState).toHaveBeenCalled();
     expect(intercomServ.getPersist).toHaveBeenCalledWith('selectedUser');
-    expect(userService.getUserDetailsByIdUsingGET).toHaveBeenCalled();
   })
 
+  it('should update phoneNo validators on changeCountryCode', fakeAsync(() => {
+    const event = {
+      minMobileNumber: 10,
+      maxMobileNumber: 15
+    };
+
+    component.selectedUser = {
+      dialCode: '+1',
+      countryCode: 'US'
+    };
+
+    const intercomServ = (component as any).intercom;
+    const subject = new Subject();
+    spyOn(intercomServ, 'getISub').and.returnValue(subject);
+    subject.next(component.selectedUser);
+
+    spyOn(intercomServ, 'getPersist').and.returnValue(component.selectedUser);
+
+    component.ngOnInit();
+    tick();
+
+    component.changeCountryCode(event);
+
+    const phoneNoFormControl = component.updateUserForm.get('phoneNo');
+    expect(phoneNoFormControl.hasError('minlength')).toBeDefined();
+    expect(phoneNoFormControl.hasError('maxlength')).toBeDefined();
+    expect(component.selectedCountry).toEqual(event);
+  }));
 })

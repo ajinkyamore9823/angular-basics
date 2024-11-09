@@ -17,7 +17,8 @@ import { ColumnMode } from '@swimlane/ngx-datatable';
 export class VehicleComponentListComponent implements OnInit {
 
   ColumnMode = ColumnMode;
-  ALPHABETICAL_ORDER = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.ALPHABETICAL_ORDER';
+  ALPHABETICAL_ORDER_A_TO_Z = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.ALPHABETICAL_ORDER_A_TO_Z';
+  ALPHABETICAL_ORDER_Z_TO_A = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.ALPHABETICAL_ORDER_Z_TO_A';
   RUL_LOW = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.RUL_LOW';
   RUL_HIGH = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.RUL_HIGH';
   VERSION_LOW = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.VERSION_LOW';
@@ -35,7 +36,7 @@ export class VehicleComponentListComponent implements OnInit {
   mainContentOptions = {
     tabs: ['ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.COMPONENTS_LIST'],
   };
-  sortFilterArray = [this.RUL_LOW, this.RUL_HIGH, this.ALPHABETICAL_ORDER,];
+  sortFilterArray = [this.RUL_LOW, this.RUL_HIGH, this.ALPHABETICAL_ORDER_A_TO_Z,this.ALPHABETICAL_ORDER_Z_TO_A];
   activeSortBy: string | null = null;
   selectedSortType: string;
   isResetActiveForActive = false;
@@ -68,6 +69,7 @@ export class VehicleComponentListComponent implements OnInit {
    ];
    paginatedComponents: any[] = [];
    modelName: '';
+   userPreDistance = '';
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -97,6 +99,7 @@ export class VehicleComponentListComponent implements OnInit {
       this.activeFilterStatus ? this.activeFilterStatus : undefined,
     ).subscribe((resp: any) => {
       // this.filteredComponents = resp.componentDetailsDTO;
+      this.userPreDistance = resp.userPrefUnitDistance;
       this.filteredComponents = resp.componentDetailsDTO.map(component => ({
         ...component,
         progressBarData: {
@@ -139,7 +142,7 @@ export class VehicleComponentListComponent implements OnInit {
 
   filterClickHandle(item: string): void {
     this.activeSortBy = item;
-    if (this.activeSortBy === this.ALPHABETICAL_ORDER) {
+    if (this.activeSortBy === this.ALPHABETICAL_ORDER_A_TO_Z) {
       this.selectedSortType = 'alphabetical';
     } else if (this.activeSortBy === this.RUL_LOW) {
       this.selectedSortType = 'rulLowToHigh';
@@ -149,6 +152,8 @@ export class VehicleComponentListComponent implements OnInit {
       this.selectedSortType = 'versionLowToHigh';
     } else if (this.activeSortBy === this.VERSION_HIGH) {
       this.selectedSortType = 'versionHighToLow';
+    } else if (this.activeSortBy === this.ALPHABETICAL_ORDER_Z_TO_A) {
+      this.selectedSortType = 'alphabeticalDesc';
     }
     this.fetchComponentData(this.selectedVehicleId);
   }

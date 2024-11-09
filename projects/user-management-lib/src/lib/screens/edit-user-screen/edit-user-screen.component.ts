@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { RoleGroupAuthoritiesDTO, UserDetailDTO, UserResourceService } from 'api-lib';
@@ -40,7 +40,7 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   showRoles = false;
   showCustomers = false;
   userModel: any;
-  updateUserForm: FormGroup;
+  updateUserForm: UntypedFormGroup;
   // newUserForm: FormGroup;
   roles: any;
   customers: any;
@@ -49,6 +49,8 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   missedFields = [];
   allRoles: any;
   isBusy = false;
+  savedUserMobileCode;
+  selectedCountry;
 
   contentOptions = {
     createBtn: 'USER_MANAGEMENT.EDIT_USER.SAVE',
@@ -72,10 +74,12 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
 
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId
-      this.userResourceService.rolesWithAuthorityGroupsUsingGET(this.selectedCustomerId).subscribe(roles => {
-        this.allRoles = [...roles];
-      });
+      this.selectedCustomerId = data?.customerId
+      if (this.selectedCustomerId) {
+        this.userResourceService.rolesWithAuthorityGroupsUsingGET(this.selectedCustomerId).subscribe(roles => {
+          this.allRoles = [...roles];
+        });
+      }
     });
 
     this.selectedUser = this.intercom.getPersist('selectedUser');
@@ -83,24 +87,28 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     // this.intercom.selectedUser.subscribe(d => { this.selectedUser = d; });
     this.intercom.setSelectedModule('user-mgmt');
     
-    this.updateUserForm = new FormGroup({
-      firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
+    this.updateUserForm = new UntypedFormGroup({
+      firstName: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
       Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
-      lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
+      lastName: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
       Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
-      email: new FormControl({ value: null, disabled: true },
+      email: new UntypedFormControl({ value: null, disabled: true },
         [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
-      phoneNo: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
+      phoneNo: new UntypedFormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       // imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png',
       //   [Validators.required, Validators.maxLength(10), Validators.minLength(3)]),
       // userDetails: new FormControl(null, [Validators.required, Validators.maxLength(100), Validators.minLength(3)]),
-      roles: new FormControl(null, [Validators.required]),
-      customers: new FormControl(null, [Validators.required]),
-      tenantId: new FormControl(2)
+      roles: new UntypedFormControl(null, [Validators.required]),
+      customers: new UntypedFormControl(null, [Validators.required]),
+      tenantId: new UntypedFormControl(2)
     });
     
     this.userModel = this.selectedUser;
-    console.log('user to edit', this.selectedUser);
+
+    this.savedUserMobileCode = {
+      dialCode: this.selectedUser.dialCode || '+1',
+      countryCode: this.selectedUser.countryCode || 'US'
+    }
     this.updateUserForm.patchValue(this.selectedUser);
     
     if (!this.selectedUser) {
@@ -113,7 +121,6 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
 
           this.userResourceService.getUserDetailsByIdUsingGET(userId).subscribe((userDetails: any) => {
             this.intercom.setPersist('selectedUser', userDetails);
-            console.log('next', userDetails);
             this.customers = userDetails.customers;
           });
 
@@ -138,12 +145,14 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      this.roles = result;
-                this.updateUserForm.patchValue({
-              roles: result.map((r: {
-                name: any;
-              }) => r.name).join(', ')
-            });
+      if (result && Array.isArray(result)) {
+        this.roles = result;
+        this.updateUserForm.patchValue({
+          roles: result.map((r: {
+            name: any;
+          }) => r.name).join(', ')
+        });
+      }
     });
   }
 
@@ -154,14 +163,14 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed', result);
-      this.customers = result;
-      this.updateUserForm.patchValue({
-        customers: result.map((r: {
-          name: any;
-        }) => r.name).join(', ')
-      });
-      console.log('editCustomer--',this.customers);
+      if (result) {
+        this.customers = result;
+        this.updateUserForm.patchValue({
+          customers: result.map((r: {
+            name: any;
+          }) => r.name).join(', ')
+        });
+      }
     });
   }
 
@@ -220,7 +229,9 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
   
         this.userResourceService.updateUserUsingPUT(this.userModel.userId, {
           ...this.userModel,
-          ...this.updateUserForm.value
+          ...this.updateUserForm.value,
+          countryCode: this.selectedCountry?.countryCode || '+1',
+          dialCode: this.selectedCountry?.dialCode || 'US',
         }).subscribe((d) => {
   
           this.patchCustomers(this.userModel.userId);
@@ -265,11 +276,9 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
     if (customers instanceof Array) { } else {
       customers = customers.split(', ');
     }
-    console.log('customers from patch--',customers);
     this.userResourceService.updateUserCustomerUsingPUT({
       customers
     }, userId).subscribe((d) => {
-      console.log(d);
     });
   }
 
@@ -279,12 +288,16 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       roles = roles.split(',').map(s => s.trim());
       // roles = [...roles.trim()];
     }
-    console.log('roles from patch--',roles);
     this.userResourceService.updateUserRoleUsingPUT(userId, {
       roles
     }).subscribe((d) => {
-      console.log('d from edit role',d);
     });
+  }
+
+  changeCountryCode(event) {
+    this.selectedCountry = event;
+    this.updateUserForm.get('phoneNo').setValidators([Validators.minLength(event.minMobileNumber), Validators.maxLength(event.maxMobileNumber)]);
+    this.updateUserForm.get('phoneNo').updateValueAndValidity();
   }
 }
   /*

@@ -1,5 +1,5 @@
 <base-layout pageTitle="{{ 'USER_MANAGEMENT.DASHBOARD.USER_MANAGEMENT' | translate}}" breadcrumb="{{ 'USER_MANAGEMENT.DASHBOARD.USER_MANAGEMENT' | translate}} > {{ 'USER_MANAGEMENT.DASHBOARD.EDIT_USER' | translate}}">
-  <div class="container-fluid px-5 pd-r">
+  <div class="outerr-container">
     <creation-content-area [contentOptions]="contentOptions">
       <form [formGroup]="updateUserForm" (ngSubmit)="updateUser()" class="form-css">
 
@@ -46,12 +46,22 @@
           <div class="p-2"></div>
           <div class="w-100">
             <label for="phone">{{ 'USER_MANAGEMENT.EDIT_USER.PHONE' | translate}}</label>
-            <input placeholder="+1 7877229900" formControlName="phoneNo" id="phone" class="form-control" type="text"
-              autocomplete="off">
-            &nbsp;<small class="form-text text-danger font-12"
-              *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('phoneNo')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('phoneNo')).getErrorMsg }}
-            </small>
+
+            <div class="flex-css">
+              <div class="wd-15">
+                <lib-mobile-code-dropdown [userSavedCountryCode]="savedUserMobileCode"
+                  (onCountrySelectionChange)="changeCountryCode($event)"></lib-mobile-code-dropdown>
+              </div>
+              <div class="col">
+                <input placeholder="7877229900" formControlName="phoneNo" id="phone" class="form-control" type="tel" autocomplete="off"
+                  ContactNumber maximumAllowedInput [maximumAllowedInputLength]="15">
+                &nbsp;<small class="form-text text-danger font-12"
+                  *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('phoneNo')).hasError">
+                  {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('phoneNo'),true,'Number').getErrorMsg }}
+                </small>
+              </div>
+            </div>
+
           </div>
         </div>
 

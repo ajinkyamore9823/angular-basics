@@ -13,44 +13,44 @@ import { NO_ERRORS_SCHEMA, SimpleChanges } from '@angular/core';
 import { PaginationComponent } from '../pagination/pagination.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
-describe('CardListSidebarComponent', () => {
-  let component: CardListSidebarComponent;
-  let fixture: ComponentFixture<CardListSidebarComponent>;
-  let vehicleResourceService: VehicleResourceService;
-  let localStorageService: LocalStorageService;
-  let intercomService: IntercomService;
+// describe('CardListSidebarComponent', () => {
+//   let component: CardListSidebarComponent;
+//   let fixture: ComponentFixture<CardListSidebarComponent>;
+//   let vehicleResourceService: VehicleResourceService;
+//   let localStorageService: LocalStorageService;
+//   let intercomService: IntercomService;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ CardListSidebarComponent ],
-      imports: [
-        HttpClientModule,
-        MatDialogModule,
-        RouterTestingModule
-      ],
-      providers: [
-        VehicleResourceService,
-        LocalStorageService,
-        IntercomService
-      ]
-    })
-    .compileComponents();
-  });
+//   beforeEach(async () => {
+//     await TestBed.configureTestingModule({
+//       declarations: [ CardListSidebarComponent ],
+//       imports: [
+//         HttpClientModule,
+//         MatDialogModule,
+//         RouterTestingModule
+//       ],
+//       providers: [
+//         VehicleResourceService,
+//         LocalStorageService,
+//         IntercomService
+//       ]
+//     })
+//     .compileComponents();
+//   });
 
-  beforeEach(() => {
-    // Inject the dependencies
-    vehicleResourceService = TestBed.inject(VehicleResourceService);
-    localStorageService = TestBed.inject(LocalStorageService);
-    intercomService = TestBed.inject(IntercomService);
-    fixture = TestBed.createComponent(CardListSidebarComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+//   beforeEach(() => {
+//     // Inject the dependencies
+//     vehicleResourceService = TestBed.inject(VehicleResourceService);
+//     localStorageService = TestBed.inject(LocalStorageService);
+//     intercomService = TestBed.inject(IntercomService);
+//     fixture = TestBed.createComponent(CardListSidebarComponent);
+//     component = fixture.componentInstance;
+//     fixture.detectChanges();
+//   });
 
-  // it('should create', () => {
-  //   expect(component).toBeTruthy();
-  // });
-});
+//   // it('should create', () => {
+//   //   expect(component).toBeTruthy();
+//   // });
+// });
 
 
 
@@ -470,6 +470,64 @@ describe('CardListSidebarComponent', () => {
     it('should return green border for any other status', () => {
       expect(component.getBorderColor({ faultStatus: 'Normal' })).toBe('5px solid #239237');
     });
+  });
+
+  it('should set showtrips to true when selectedModule is trip-mgmt11', () => {
+    mockLocalStorageService.getItem.and.returnValue(JSON.stringify('trip-mgmt11'));
+    component.selectedModule = 'trip-mgmt11';
+  
+    component.ngOnInit();
+  
+    expect(component.showtrips).toBe(true);
+  });
+
+  it('should sort alphabetically when searchModel is not empty and listOptions.paginationEnabled is true', () => {
+    component.listOptions = {
+      paginationEnabled: true,
+      sortKeys: [],
+      sortLabels: [], 
+      list: [
+        { id: 1, name: 'Vehicle 2' },
+        { id: 2, name: 'Vehicle 1' },
+        { id: 3, name: 'Vehicle 3' }
+      ],
+      onSelectItem: jasmine.createSpy('onSelectItem'),
+      onDeleteItem: jasmine.createSpy('onDeleteItem'),
+      showDelete: false 
+    };
+    mockLocalStorageService.getItem.and.returnValue(JSON.stringify('trip-mgmt'));
+    const search = { search: 'a', value: component.listOptions.list };
+    spyOn(component, 'sortAlphabateically');
+  
+    component.afterSearch(search);
+  
+    expect(component.sortAlphabateically).toHaveBeenCalledTimes(1);
+    expect(component.sortAlphabateically).toHaveBeenCalledWith(component.listOptions.list, 'id');
+  });
+
+  it('should sort alphabetically when listOptions.paginationEnabled is false and searchModel is not empty', () => {
+    component.listOptions = {
+      paginationEnabled: false,
+      sortKeys: [],
+      sortLabels: [],
+      list: [
+        { id: 1, name: 'Vehicle 2', otherKey: 'otherValue' },
+        { id: 2, name: 'Vehicle 1', otherKey: 'otherValue' },
+        { id: 3, name: 'Vehicle 3', otherKey: 'otherValue' }
+      ],
+      onSelectItem: jasmine.createSpy('onSelectItem'),
+      onDeleteItem: jasmine.createSpy('onDeleteItem'),
+      showDelete: false
+    };
+    mockLocalStorageService.getItem.and.returnValue(JSON.stringify('trip-mgmt'));
+    const search = { search: 'a', value: component.listOptions.list };
+    spyOn(component, 'sortAlphabateically');
+    component.sortIndex = 1; 
+  
+    component.afterSearch(search);
+  
+    expect(component.sortAlphabateically).toHaveBeenCalledTimes(1);
+    expect(component.sortAlphabateically).toHaveBeenCalledWith(component.listOptions.list, 'name');
   });
 
 });

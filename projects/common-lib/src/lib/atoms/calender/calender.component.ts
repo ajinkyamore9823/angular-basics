@@ -1,82 +1,49 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { TOASTER_TYPES } from '../../kpit-component/models/all.enum';
 import { IntercomService } from '../../services/intercom.service';
 import { TranslateService } from '@ngx-translate/core';
 
-const moment = moment_;
+// const moment:any = moment_;
 
 @Component({
   selector: 'calender',
   templateUrl: './calender.component.html',
   styleUrls: ['./calender.component.scss']
 })
-export class CalenderComponent implements OnInit,OnChanges {
-  /*
-    // jscpd:ignore-start
- */
+export class CalenderComponent implements OnInit, OnChanges {
   dateObject = moment(moment().toISOString().split('T')[0]);
-  weekdayshort: any = [];
-  daysInMonth: any = [];
-  blanks: any = [];
+  weekdayshort: any = moment.weekdaysShort().map(day => day.charAt(0));
   totalSlots: any = [];
   PLEASE_SELECT_TODAY_OR_FUTURE_DATE = 'COMMON.PLEASE_SELECT_TODAY_OR_FUTURE_DATE';
-  INVALID_DATE = 'COMMON.INVALID_DATE'
+  INVALID_DATE = 'COMMON.INVALID_DATE';
+  END_DATE_BEFORE_START_DATE = 'COMMON.END_DATE_BEFORE_START_DATE';
   rows: any = [];
-  cells: any = [];
-  showMonthTable = false;
-  selectedDay = new Date();
+  selectedDay: moment.Moment | null = null;
   
-  /*
-    // jscpd:ignore-end
-  */
   finalDateTime = new Date();
   selectedTime: any = "10:00 AM";
   @Input() inputDateFromComponent;
   @Input('show') showCal = true;
   @Input() value: any = false;
   @Input() description;
+  @Input() startDate: Date; // Add this input for start date
   @Output() afterDateSelected: EventEmitter<any> = new EventEmitter<any>();
   @Output() afterCancleClicked: EventEmitter<any> = new EventEmitter<any>();
-  currentDay: any = null;
-  // currentTime: any = null;
+  currentDay: moment.Moment | null = null;
   @Input() viewOnly = false;
-  beforeTime: any;
-  hours: any;
-  minutes: any;
-  afterTime: any;
-  finalTime: any;
-  // finalhrs : any;
   @Input() isCompValid: boolean;
-  firstDayOfMonth = () => Number(moment(this.dateObject).startOf('month').format('d'));
-  year = () => this.dateObject.format('Y');
-  month = () => this.dateObject.format('MMMM');
 
-  onPrev = () => {
-    // this.currentDay = null;
-    // this.currentTime = null;
-    const curr: string = this.showMonthTable ? 'years' : 'months';
-    this.dateObject = this.dateObject.subtract(1, curr as any);
-    this.initCalender();
-  }
-
-  onNext = () => {
-    // this.currentDay = null;
-    // this.currentTime = null;
-    const curr = this.showMonthTable ? 'years' : 'months';
-    this.dateObject = this.dateObject.add(1, curr as any);
-    this.initCalender();
-  }
-
-  constructor(private intercom: IntercomService,
+  constructor(
+    private intercom: IntercomService,
     private translateService: TranslateService,
-  ) { 
-    
-  }
+  ) {}
+
   ngOnChanges(changes: SimpleChanges): void {
-    if(this.inputDateFromComponent){
-    this.currentDay = moment(moment(this.inputDateFromComponent).toISOString().split('T')[0]);
+    if (this.inputDateFromComponent) {
+      this.currentDay = moment(this.inputDateFromComponent);
+      this.selectedDay = moment(this.inputDateFromComponent);
       this.selectedTime = moment(this.inputDateFromComponent).format('hh:mm A');
     }
   }
@@ -85,103 +52,150 @@ export class CalenderComponent implements OnInit,OnChanges {
     if (this.value) {
       this.dateObject = moment(this.value);
     }
-    this.currentDay = moment(moment(this.inputDateFromComponent).toISOString().split('T')[0]);
+    this.currentDay = moment(this.inputDateFromComponent);
+    this.selectedDay = moment(this.inputDateFromComponent);
     this.selectedTime = moment(this.inputDateFromComponent).format('hh:mm A');
-    
-
     this.initCalender();
   }
 
-  lastBlanks(lastRow: any[]) {
-    return new Array(7 - lastRow.length);
-  }
+  initCalender(): void {
+    this.totalSlots = [];
+    this.rows = [];
 
-  onDaySelect(day: Date) {
-    this.currentDay = null;
-    this.selectedDay = day;
-    this.checkPrevDisable();
-  }
+    const firstDayOfMonth = this.dateObject.clone().startOf('month').day();
+    const daysInMonth = this.dateObject.daysInMonth();
 
-  checkValidTime() {
-    this.beforeTime = this.selectedTime;
-    this.afterTime = this.beforeTime.split(':');
-    this.hours = this.afterTime[0];
-    this.minutes = this.afterTime[1].split(' ');
-    if (this.minutes[1].includes('PM') && this.hours < 12) {
-      this.finalTime = parseInt(this.hours, 10) + 12;
-      return [this.finalTime, parseInt(this.minutes[0], 10)];
-    }
-    else if (this.minutes[1].includes('AM')) {
-      this.finalTime = parseInt(this.hours, 10);
-      return [this.finalTime, parseInt(this.minutes[0], 10)];
+    // Previous month's days
+    const prevMonth = this.dateObject.clone().subtract(1, 'month');
+    const prevMonthDays = prevMonth.daysInMonth();
+    for (let i = firstDayOfMonth - 1; i >= 0; i--) {
+      this.totalSlots.push({
+        date: prevMonthDays - i,
+        month: prevMonth.month(),
+        year: prevMonth.year(),
+        isCurrentMonth: false,
+        isEmpty: false
+      });
     }
 
+    // Current month's days
+    for (let i = 1; i <= daysInMonth; i++) {
+      this.totalSlots.push({
+        date: i,
+        month: this.dateObject.month(),
+        year: this.dateObject.year(),
+        isCurrentMonth: true,
+        isEmpty: false
+      });
+    }
+
+    // Fill the remaining slots of the last week with empty cells
+    const remainingSlots = 42 - this.totalSlots.length; // 6 rows * 7 days = 42
+    for (let i = 0; i < remainingSlots; i++) {
+      this.totalSlots.push({
+        date: null,
+        month: null,
+        year: null,
+        isCurrentMonth: false,
+        isEmpty: true
+      });
+    }
+
+    // Create rows
+    for (let i = 0; i < this.totalSlots.length; i += 7) {
+      this.rows.push(this.totalSlots.slice(i, i + 7));
+    }
   }
-  checkPrevDisable() {
-    const please_select_today = this.translateService.instant(this.PLEASE_SELECT_TODAY_OR_FUTURE_DATE);
-    const invalid_date = this.translateService.instant(this.INVALID_DATE)
-    if (this.isCompValid) {     
-      if (new Date(this.selectedDay).setUTCHours(0,0,0,0) < new Date().setUTCHours(0,0,0,0)) {   
-        this.intercom.showToaster(invalid_date, please_select_today, TOASTER_TYPES.ERROR);
+
+  onDaySelect(day: any): void {
+    if (day.isCurrentMonth && !day.isEmpty) {
+      const selectedDate = moment(`${day.year}-${day.month + 1}-${day.date}`, 'YYYY-MM-DD');
+      if (this.isValidEndDate(selectedDate)) {
+        this.selectedDay = selectedDate;
+        this.checkPrevDisable();
+      } else {
+        this.showInvalidEndDateError();
+      }
+    }
+  }
+
+  isValidEndDate(date: moment.Moment): boolean {
+    if (!this.startDate) return true; // If no start date is set, any date is valid
+    return date.isSameOrAfter(moment(this.startDate), 'day');
+  }
+
+  showInvalidEndDateError(): void {
+    const errorMessage = this.translateService.instant(this.END_DATE_BEFORE_START_DATE);
+    this.intercom.showToaster(this.INVALID_DATE, errorMessage, TOASTER_TYPES.ERROR);
+  }
+
+
+  checkPrevDisable(): void {
+    const pleaseSelectToday = this.translateService.instant(this.PLEASE_SELECT_TODAY_OR_FUTURE_DATE);
+    const invalidDate = this.translateService.instant(this.INVALID_DATE);
+    if (this.isCompValid) {
+      if (this.selectedDay && this.selectedDay.isBefore(moment().startOf('day'))) {
+        this.intercom.showToaster(invalidDate, pleaseSelectToday, TOASTER_TYPES.ERROR);
         this.clearDateTime();
       }
     }
   }
 
-  afterDateSaved() {
-    console.log('currdate', this.currentDay);
-    const newTime = this.checkValidTime();
-    if (this.selectedDay && this.finalTime) {
-      //this.finalDateTime = new Date(this.selectedDay);
-      this.finalDateTime = moment(this.selectedDay).toDate()
-      this.finalDateTime.setHours(newTime[0], newTime[1]);
-      this.afterDateSelected.emit(this.finalDateTime);
-    } else {
-      this.afterDateSelected.emit({ currentDay: this.currentDay });
-    }
-    this.showCal = false;
-  }
-
-  initCalender() {
-    this.weekdayshort = [];
-    this.daysInMonth = [];
-    this.blanks = [];
-    this.totalSlots = [];
-    this.rows = [];
-    this.cells = [];
-    this.weekdayshort = moment.weekdaysMin().map(d => d[0]);
-    this.daysInMonth = new Array(this.dateObject.daysInMonth()).keys();
-    this.daysInMonth = [...this.daysInMonth].map(d => moment(`${this.dateObject.year()}-${this.dateObject.month() + 1}-${++d}`));
-    this.blanks = new Array(this.firstDayOfMonth()).keys();
-    this.blanks = [...this.blanks].reverse().map(d => ({ prev: true, date: this.dateObject.daysInMonth() - d }));
-    this.totalSlots = [...this.blanks, ...this.daysInMonth];
-    this.totalSlots.forEach((day: any, i: number) => {
-      if (i % 7 !== 0) {
-        this.cells.push(day); // if index not equal 7 that means not go to next week
-      } else {
-        if (this.cells.length > 0) {
-          this.rows.push(this.cells); // when reach next week we contain all td in last week to rows
-        }
-        this.cells = []; // empty container
-        this.cells.push(day); // in current loop we still push current day to new container
-      }
-      if (i === this.totalSlots.length - 1) { // when end loop we add remain date
-        this.rows.push(this.cells);
-      }
-    });
-  }
-
-  onCancleClicked() {
-    this.afterCancleClicked.emit(true);
-    this.clearDateTime();
-    this.showCal = false;
-  }
-
-  clearDateTime() {
+  clearDateTime(): void {
     this.currentDay = null;
     this.selectedDay = null;
     this.selectedTime = null;
   }
 
-}
+  onPrev = () => {
+    this.dateObject = this.dateObject.subtract(1, 'month');
+    this.initCalender();
+  }
 
+  onNext = () => {
+    this.dateObject = this.dateObject.add(1, 'month');
+    this.initCalender();
+  }
+
+  afterDateSaved(): void {
+    if (this.selectedDay && this.selectedTime) {
+      const [time, period] = this.selectedTime.split(' ');
+      const [hours, minutes] = time.split(':');
+      let hour = parseInt(hours);
+      if (period === 'PM' && hour !== 12) hour += 12;
+      if (period === 'AM' && hour === 12) hour = 0;
+
+      this.finalDateTime = this.selectedDay.clone().set({
+        hour: hour,
+        minute: parseInt(minutes)
+      }).toDate();
+
+      if (this.isValidEndDate(moment(this.finalDateTime))) {
+        this.afterDateSelected.emit(this.finalDateTime);
+        this.showCal = false;
+      } else {
+        this.showInvalidEndDateError();
+      }
+    } else {
+      this.afterDateSelected.emit({ currentDay: this.currentDay });
+      this.showCal = false;
+    }
+  }
+
+  onCancleClicked(): void {
+    this.afterCancleClicked.emit(true);
+    this.clearDateTime();
+    this.showCal = false;
+  }
+
+  isSelectedDay(day: any): boolean {
+    return this.selectedDay && this.selectedDay.isSame(moment(`${day.year}-${day.month + 1}-${day.date}`, 'YYYY-MM-DD'), 'day');
+  }
+
+  isCurrentDay(day: any): boolean {
+    return this.currentDay && this.currentDay.isSame(moment(`${day.year}-${day.month + 1}-${day.date}`, 'YYYY-MM-DD'), 'day');
+  }
+
+  year = () => this.dateObject.format('Y');
+  month = () => this.dateObject.format('MMMM');
+}

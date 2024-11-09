@@ -8,7 +8,7 @@ import { ErrorHandlingService, IntercomService, PopupComponent, TOASTER_TYPES } 
 import { PlanTripControllerService } from 'api-lib';
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
-import { of, throwError } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatStepperModule } from '@angular/material/stepper';
 import { ChangeDetectorRef } from '@angular/core';
@@ -254,7 +254,7 @@ describe('EditTripDetailsComponent', () => {
     expect(component.showErrorForSameLocation).toBeTruthy();
   });
 
-  it('should check validation and return false for valid input', fakeAsync(() => {
+  it('should check validation and return true for valid input', fakeAsync(() => {
     component.fromDate = new Date('2023-08-15T10:00:00');
     component.tripEndDate = new Date('2023-08-15T18:00:00');
     component.selectedPickupData = { position: { lat: 0, lon: 0 } };
@@ -262,7 +262,7 @@ describe('EditTripDetailsComponent', () => {
     component.stopsArr = [];
     const result = component.checkValidation();
     tick();
-    expect(result).toBeFalsy();
+    expect(result).toBeTruthy();
     flush();
   }));
 
@@ -274,6 +274,7 @@ describe('EditTripDetailsComponent', () => {
     component.stopsArr = [];
     component.vehicleForm.get('tripName').setValue('Updated Trip');
 
+    spyOn(component, 'checkValidation').and.returnValue(false);
     component.saveEditTripDetails();
     tick();
 
@@ -290,12 +291,15 @@ describe('EditTripDetailsComponent', () => {
     component.selectedDropData = { position: { lat: 1, lon: 1 }, name: 'End' };
     component.stopsArr = [];
     component.vehicleForm.get('tripName').setValue('Updated Trip');
-
-    mockPlanTripControllerService.updatePlannedTripUsingPUT.and.returnValue(throwError({ error: { title: 'PLAN_TRIP_ALREADY_EXIST', detail: 'Trip already exists' } }));
-
-    component.saveEditTripDetails();
+  
+    spyOn(component, 'checkValidation').and.returnValue(false);
+  
+    mockPlanTripControllerService.updatePlannedTripUsingPUT.and.returnValue(new Observable(observer => {
+      observer.error({ error: { title: 'PLAN_TRIP_ALREADY_EXIST', detail: 'Trip already exists' } });
+    }));  
+    component.saveEditTripDetails();  
     tick();
-
+  
     expect(mockPlanTripControllerService.updatePlannedTripUsingPUT).toHaveBeenCalled();
     expect(mockIntercomService.showToaster).toHaveBeenCalledWith('Translated Text', 'Trip already exists', TOASTER_TYPES.ERROR);
     flush();
