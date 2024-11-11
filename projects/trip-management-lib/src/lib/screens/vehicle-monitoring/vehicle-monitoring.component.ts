@@ -377,10 +377,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     }
     
     // Update selection state in the list
-    this.dtComponentList = this.dtComponentList.map(item => ({
-      ...item,
-      isSelected: item.name === componentName
-    }));
+    this.dtComponentList = this.dtComponentList.map(item => {
+      if (item.name === componentName) {
+        return { ...item, isSelected: this.selectedComponent !== null }
+      } else {
+        return { ...item, isSelected: false };
+      }
+    });
   }
 
   ngOnInit(): void {

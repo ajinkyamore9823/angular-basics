@@ -1304,7 +1304,7 @@
           <div class="dt-component-list">
             <div *ngFor="let item of dtComponentList" class="dt-component-list-with-color" (click)="onComponentClick(item.name)">
               <span class="dt-round-dot" *ngIf="!item.isSelected" [ngClass]="getClassForDtComp(item.health)" ></span>
-              <span class="css-close-icon" *ngIf="item.isSelected"></span>
+              <img *ngIf="item.isSelected" src="assets/img/x.svg" alt="" class="dt-cross-icon">
               <div class="dt-component-name">
                 {{item.name}}
               </div>
