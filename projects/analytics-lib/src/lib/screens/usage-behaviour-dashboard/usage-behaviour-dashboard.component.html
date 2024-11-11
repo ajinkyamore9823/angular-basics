@@ -169,7 +169,30 @@
             </div>
         
             <div class="graph-2">
-        
+                <div class="header-class">
+                    <div class="heading">Application Highlights</div>
+                    <div class="description">Key features within an application that are widely utilized</div>
+                </div>
+
+                <div class="table-section">
+                    <table class="table-details">
+                        <thead>
+                            <tr>
+                                <th>App Name</th>
+                                <th>Feature</th>
+                                <th>Users</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let row of tableDetails">
+                                <td>{{ row.appName }}</td>
+                                <td>{{ row.feature }}</td>
+                                <td>{{ row.users }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
             </div>
         </div>
 

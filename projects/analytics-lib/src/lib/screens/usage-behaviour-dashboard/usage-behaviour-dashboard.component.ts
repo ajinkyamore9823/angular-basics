@@ -129,6 +129,39 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     }
   ];
 
+  tableDetails = [
+    {
+      "appName": "Here Navigation",
+      "feature": "Finding Shorter Routes",
+      "users": "134"
+    },
+    {
+      "appName": "HVAC",
+      "feature": "Adjusting as per external climate",
+      "users": "127"
+    },
+    {
+      "appName": "Launcher",
+      "feature": "Customization of themes",
+      "users": "98"
+    },
+    {
+      "appName": "AirConsole",
+      "feature": "Mariokart Racing",
+      "users": "67"
+    },
+    {
+      "appName": "Phone",
+      "feature": "Group Calls",
+      "users": "53"
+    },
+    {
+      "appName": "PhoneBook",
+      "feature": "Synching Contacts",
+      "users": "31"
+    },
+  ];
+
   userVsDatesGraph() {
     const selectedChartData = this.chartData[this.selectedCardIndex];
 

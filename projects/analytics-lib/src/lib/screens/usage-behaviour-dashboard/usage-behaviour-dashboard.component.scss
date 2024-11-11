@@ -175,3 +175,29 @@
 .active-option {
     background-color: #2F404C !important;
 }
+
+.table-section {
+    display: flex;
+    justify-content: center;
+    margin: 30px;
+    max-height: 360px;
+    overflow-y: auto; 
+}
+
+.table-details {
+   width: 100%;
+}
+
+.table-details th, .table-details td {
+    padding: 10px;
+    height: 50px;
+    border-bottom: 1px solid rgba(187, 191, 196, 0.15);
+}
+
+.table-details th {
+    color: #B1B1B1;
+}
+
+.table-details td {
+    color: #FFF;
+}
