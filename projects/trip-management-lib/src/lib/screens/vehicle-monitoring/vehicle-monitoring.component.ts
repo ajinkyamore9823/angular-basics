@@ -98,6 +98,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   blobFilesOfVehicle: any;
   selectedBlobFile: any;
   selectedBlobFileUrl = null;
+  selectedComponent: string | null = null;
   selectedBlobFileType = null;
   showContents = false;
   loading: boolean = false;
@@ -298,35 +299,35 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   // DT variables
   dtComponentList = [
-    {name:'Tyre (+4)', health:'Critical'},
-    {name:'Inverter', health:'Critical'},
-    {name:'Air Filter', health:'Bad'},
-    {name:'Lithium Ion Battery', health:'Bad'},
-    {name:'Onboard Charger', health:'Bad'},
-    {name:'Power Inverter   ', health:'Bad'},
-    {name:'Electric Motor  ', health:'Ok'},
-    {name:'Thermal System   ', health:'Ok'},
-    {name:'Traction (EV) Batteries  ', health:'Ok'},
-    {name:'On Board Charger   ', health:'Ok'},
-    {name:'Clutch', health:'Ok'},
-    {name:'High Voltage Battery   ', health:'Good'},
-    {name:'Electric Power Steering ', health:'Good'},
-    {name:'Window Lifter   ', health:'Good'},
+    {name:'Tyre (+4)', health:'Critical', isSelected: false},
+    {name:'Inverter', health:'Critical', isSelected: false},
+    {name:'Air Filter', health:'Bad', isSelected: false},
+    {name:'Lithium Ion Battery', health:'Bad', isSelected: false},
+    {name:'Onboard Charger', health:'Bad', isSelected: false},
+    {name:'Power Inverter', health:'Bad', isSelected: false},
+    {name:'Electric Motor', health:'Ok', isSelected: false},
+    {name:'Thermal System', health:'Ok', isSelected: false},
+    {name:'Traction (EV) Batteries', health:'Ok', isSelected: false},
+    {name:'On Board Charger', health:'Ok', isSelected: false},
+    {name:'Clutch', health:'Ok', isSelected: false},
+    {name:'High Voltage Battery', health:'Good', isSelected: false},
+    {name:'Electric Power Steering', health:'Good', isSelected: false},
+    {name:'Window Lifter', health:'Good', isSelected: false},
 
-    {name:'Tyre (+4)', health:'Critical'},
-    {name:'Inverter', health:'Critical'},
-    {name:'Air Filter', health:'Bad'},
-    {name:'Lithium Ion Battery', health:'Bad'},
-    {name:'Onboard Charger', health:'Bad'},
-    {name:'Power Inverter   ', health:'Bad'},
-    {name:'Electric Motor  ', health:'Ok'},
-    {name:'Thermal System   ', health:'Ok'},
-    {name:'Traction (EV) Batteries  ', health:'Ok'},
-    {name:'On Board Charger   ', health:'Ok'},
-    {name:'Clutch', health:'Ok'},
-    {name:'High Voltage Battery   ', health:'Good'},
-    {name:'Electric Power Steering ', health:'Good'},
-    {name:'Window Lifter   ', health:'Good'},
+    {name:'Tyre (+4)', health:'Critical', isSelected: false},
+    {name:'Inverter', health:'Critical', isSelected: false},
+    {name:'Air Filter', health:'Bad', isSelected: false},
+    {name:'Lithium Ion Battery', health:'Bad', isSelected: false},
+    {name:'Onboard Charger', health:'Bad', isSelected: false},
+    {name:'Power Inverter', health:'Bad', isSelected: false},
+    {name:'Electric Motor', health:'Ok', isSelected: false},
+    {name:'Thermal System', health:'Ok', isSelected: false},
+    {name:'Traction (EV) Batteries', health:'Ok', isSelected: false},
+    {name:'On Board Charger', health:'Ok', isSelected: false},
+    {name:'Clutch', health:'Ok', isSelected: false},
+    {name:'High Voltage Battery', health:'Good', isSelected: false},
+    {name:'Electric Power Steering', health:'Good', isSelected: false},
+    {name:'Window Lifter', health:'Good', isSelected: false},
   ] 
 
 
@@ -366,6 +367,20 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   onEditClicked() {
     this.router.navigateByUrl('/screens/trip-mgmt/edit-vehicle-monitoring');
+  }
+  onComponentClick(componentName: string) {
+    // If clicking the same component, deselect it
+    if (this.selectedComponent === componentName) {
+      this.selectedComponent = null;
+    } else {
+      this.selectedComponent = componentName;
+    }
+    
+    // Update selection state in the list
+    this.dtComponentList = this.dtComponentList.map(item => ({
+      ...item,
+      isSelected: item.name === componentName
+    }));
   }
 
   ngOnInit(): void {

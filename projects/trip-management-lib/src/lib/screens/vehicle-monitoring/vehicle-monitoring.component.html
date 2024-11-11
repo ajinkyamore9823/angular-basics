@@ -1268,9 +1268,25 @@
 
         <div class="dt-car-display-and-list">
           <div class="dt-car-div">
-            <div>
-              <img src="assets/img/dt-car.png" alt="" class="dt-car-image">
+            <div *ngIf="!selectedComponent">
+              <img src="assets/img/dt-car.png" alt= "" class="dt-car-image" />
             </div>
+            <div *ngIf="selectedComponent === 'Tyre (+4)'">
+              <img src="assets/img/dt-tyre-car.svg" alt="" class="dt-car-image">
+            </div>
+            <div *ngIf="selectedComponent === 'Inverter'">
+              <img src="assets/img/dt-inverter-car.svg" alt="" class="dt-car-image">
+            </div>
+            <div *ngIf="selectedComponent === 'Air Filter'">
+              <img src="assets/img/dt-air-filter-car.svg" alt="" class="dt-car-image">
+            </div>
+            <div *ngIf="selectedComponent === 'Lithium Ion Battery'">
+              <img src="assets/img/dt-li-ion-battery-car.svg" alt="" class="dt-car-image">
+            </div>
+            <div *ngIf="selectedComponent === 'Onboard Charger'">
+              <img src="assets/img/dt-onboard-charger-car.svg" alt="" class="dt-car-image">
+            </div>
+            
 
             <div class="dt-car-component-info">
               <div class="comp-name">
@@ -1286,10 +1302,9 @@
           </div>
 
           <div class="dt-component-list">
-            <div *ngFor="let item of dtComponentList" class="dt-component-list-with-color">
-              <div class="dt-round-dot" [ngClass]="getClassForDtComp(item.health)">
-                <!-- this is color dot div -->
-              </div>
+            <div *ngFor="let item of dtComponentList" class="dt-component-list-with-color" (click)="onComponentClick(item.name)">
+              <span class="dt-round-dot" *ngIf="!item.isSelected" [ngClass]="getClassForDtComp(item.health)" ></span>
+              <span class="css-close-icon" *ngIf="item.isSelected"></span>
               <div class="dt-component-name">
                 {{item.name}}
               </div>
@@ -1297,22 +1312,42 @@
           </div>
         </div>
 
-        <div class="dt-tyre-div-header">
-          <div class="dt-tyre-label">
+        <div *ngIf="selectedComponent" class="dt-tyre-div-header">
+          <div class="dt-tyre-label" *ngIf="selectedComponent === 'Tyre (+4)'">
             Tires
           </div>
-
+          <div class="dt-tyre-label" *ngIf="selectedComponent === 'Inverter'">
+            Inverter
+          </div>
+          <div class="dt-tyre-label" *ngIf="selectedComponent === 'Air Filter'">
+            Air Filter
+          </div>
+          <div class="dt-tyre-label" *ngIf="selectedComponent === 'Lithium Ion Battery'">
+            Lithium Ion Battery
+          </div>
+          <div class="dt-tyre-label" *ngIf="selectedComponent === 'Onboard Charger'">
+            Onboard Charger
+          </div>
         </div>
 
-        <div class="dt-tyre-info-div">
-
-          <div class="dt-tyre-left-part">
-
+        <div *ngIf="selectedComponent" class="dt-tyre-info-div" >
+          <div class="component-div">
+          <div class="dt-inverter-left-part" *ngIf="selectedComponent === 'Inverter'">
+            <img src="assets/img/inverter.svg" alt="" class="inverter">
           </div>
-
-          <div class="dt-tyre-image-div">
-            
+          <div class="dt-inverter-left-part" *ngIf="selectedComponent === 'Air Filter'">
+            <img src="assets/img/air-filter.svg" alt="" class="air-filter">
           </div>
+          <div class="dt-inverter-left-part" *ngIf="selectedComponent === 'Lithium Ion Battery'">
+            <img src="assets/img/li-ion-battery.svg" alt="" class="air-filter">
+          </div>
+          <div class="dt-inverter-left-part" *ngIf="selectedComponent === 'Onboard Charger'">
+            <img src="assets/img/on-board-charger.svg" alt="" class="air-filter">
+          </div>
+          <div class="dt-inverter-left-part" *ngIf="selectedComponent === 'Tyre (+4)'">
+            <img src="assets/img/tyres.svg" alt="" class="dt-tyre-image-div">
+          </div>
+        </div>
 
         </div>
 
