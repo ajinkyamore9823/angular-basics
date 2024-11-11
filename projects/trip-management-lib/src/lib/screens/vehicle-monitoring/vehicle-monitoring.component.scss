@@ -2232,3 +2232,218 @@ button>span {
     overflow: inherit;
   }
 }
+
+.digital-twin-card-top-div {
+  height: 95px;
+  background-color: var(--application-background-color-layer-3);
+  width: 100%;
+  margin-bottom: 24px;
+  display: flex;
+
+  .dt-vehicle-name-div {
+    width: 27%;
+    border-right: 1px solid rgba(109, 110, 112, 0.40);
+    height: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 4px;
+  }
+
+  .dt-vehicle-component-health-type {
+    height: 100%;
+    border-right: 1px solid rgba(109, 110, 112, 0.40);
+    width: 18.25%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 4px;
+    cursor: pointer;
+  }
+
+  .no-right-br {
+    border-right: none;
+  }
+
+  .dt-card-label {
+    font-size: 14px;
+    line-height: 18px;
+    opacity: 0.5;
+  }
+
+  .dt-card-value {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .dt-health-value-div {
+    display: flex;
+    column-gap: 10px;
+  }
+
+  .round-card-with-color {
+    width: 50px;
+    border-radius: 20px;
+    height: 10px;
+    align-self: center;
+  }
+
+}
+
+.dt-2nd-div-header {
+  display: flex;
+  padding: 12px 16px;
+  align-items: center;
+  justify-content: space-between;
+  background: #293746;
+  border-radius: 10px 10px 0 0;
+
+  .dt-car-name-label {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .date-created-div{
+    font-size: 16px;
+    line-height: 24px;
+    opacity: 0.5;
+  }
+}
+
+.dt-car-display-and-list {
+  display: flex;
+  background-color: var(--application-background-color-layer-3);
+  height: 535px;
+
+  .dt-car-div {
+    border-right: 1px solid #344754;
+    width: 70%;
+    padding: 90px 60px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  .dt-component-list {
+    width: 30%;
+    padding: 0 20px;
+    margin: 20px 0;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    row-gap: 2px;
+
+  }
+
+  .dt-car-image {
+    width: 546px;
+    height: 353px;
+  }
+
+  .dt-car-component-info {
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+    height: min-content;
+    position: absolute;
+    left: 40px;
+    bottom: 40px;
+
+    .comp-name {
+      font-size: 18px;
+      line-height: 20px;
+      letter-spacing: 0.1px;
+      font-family: var(--application-primary-font-bold);
+    }
+
+    .comp-percentage {
+      font-size: 38px;
+      line-height: 20px;
+      letter-spacing: 0.1px;
+    }
+
+    .comp-desc {
+      font-size: 16px;
+      line-height: 20px;
+      letter-spacing: 0.1px;
+    }
+  }
+
+  .dt-component-list-with-color {
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+    padding: 5px;
+  }
+
+  .dt-round-dot{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-top: 3px;
+  }
+
+  .dt-component-name{
+    font-size: 16px;
+    font-family: var(--application-primary-font-medium);
+  }
+
+
+}
+
+.dt-tyre-div-header{
+  display: flex;
+  padding: 12px 16px;
+  align-items: center;
+  justify-content: space-between;
+  background: #293746;
+  border-radius: 10px 10px 0 0;
+  margin-top: 24px;
+
+  .dt-tyre-label {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.dt-tyre-info-div{
+  display: flex;
+  background-color: var(--application-background-color-layer-3);
+  padding: 20px;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+
+  .dt-tyre-left-part{
+    position: absolute;
+    left: 20px;
+    top: 20px;
+
+    height: 100px;
+    width: 150px;
+    background-color: red;
+  }
+
+  .dt-tyre-image-div{
+    height: 500px;
+    width: 65%;
+    background-color: #00B918;
+  }
+
+}
+
+.red-card{
+  background: #DF1E16;
+}
+
+.orange-card{
+  background: #F77C00;
+}
+
+.yellow-card{
+  background: #FFD600;
+}
+
+.green-card{
+  background: #6FD207;
+}

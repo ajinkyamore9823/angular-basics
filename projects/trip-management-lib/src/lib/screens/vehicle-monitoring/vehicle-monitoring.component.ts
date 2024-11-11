@@ -57,6 +57,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   MILES = 'DRIVER_MANAGEMENT.DRIVER_HISTORY.MILES';
   KM = 'DRIVER_MANAGEMENT.DRIVER_HISTORY.KM';
 
+  DIGITAL_TWIN = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.DIGITAL_TWIN'
+
   vehicleHealthArray = [];
   vehicleHealthStatus;
   resolutionArray = [];
@@ -145,7 +147,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   // selectedDevice: any;
   mainContentOptions = {
     createBtn: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING',
-    tabs: [this.STATUS, this.TRIPS, this.DATA, this.SERVICE_HISTORY],
+    tabs: [this.STATUS, this.TRIPS, this.DATA, this.SERVICE_HISTORY, this.DIGITAL_TWIN],
     onEditClicked: this.onEditClicked.bind(this),
     permissions: [UserAuthority.USER.CREATE_USER],
   };
@@ -293,6 +295,40 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   ];
   paginatedTableData = [];
   tableData = [];
+
+  // DT variables
+  dtComponentList = [
+    {name:'Tyre (+4)', health:'Critical'},
+    {name:'Inverter', health:'Critical'},
+    {name:'Air Filter', health:'Bad'},
+    {name:'Lithium Ion Battery', health:'Bad'},
+    {name:'Onboard Charger', health:'Bad'},
+    {name:'Power Inverter   ', health:'Bad'},
+    {name:'Electric Motor  ', health:'Ok'},
+    {name:'Thermal System   ', health:'Ok'},
+    {name:'Traction (EV) Batteries  ', health:'Ok'},
+    {name:'On Board Charger   ', health:'Ok'},
+    {name:'Clutch', health:'Ok'},
+    {name:'High Voltage Battery   ', health:'Good'},
+    {name:'Electric Power Steering ', health:'Good'},
+    {name:'Window Lifter   ', health:'Good'},
+
+    {name:'Tyre (+4)', health:'Critical'},
+    {name:'Inverter', health:'Critical'},
+    {name:'Air Filter', health:'Bad'},
+    {name:'Lithium Ion Battery', health:'Bad'},
+    {name:'Onboard Charger', health:'Bad'},
+    {name:'Power Inverter   ', health:'Bad'},
+    {name:'Electric Motor  ', health:'Ok'},
+    {name:'Thermal System   ', health:'Ok'},
+    {name:'Traction (EV) Batteries  ', health:'Ok'},
+    {name:'On Board Charger   ', health:'Ok'},
+    {name:'Clutch', health:'Ok'},
+    {name:'High Voltage Battery   ', health:'Good'},
+    {name:'Electric Power Steering ', health:'Good'},
+    {name:'Window Lifter   ', health:'Good'},
+  ] 
+
 
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
@@ -2066,6 +2102,21 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           searchVin: this.SearchTextVin
         }
       });      
+    }
+  }
+
+  getClassForDtComp(color){
+    switch(color){
+      case 'Critical' :
+        return 'red-card';
+      case 'Bad' :
+        return 'orange-card';
+      case 'Ok' :
+        return 'yellow-card';
+      case 'Good' :
+        return 'green-card';
+      default :
+        return 'red-card';
     }
   }
 

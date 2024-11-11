@@ -1186,6 +1186,139 @@
       </div>
     </ng-container>
 
+    <ng-container *ngIf="activeSlide == DIGITAL_TWIN" >
+      <div class="digital-twin-top-div">
+        
+        <div class="digital-twin-card-top-div">
+          <div class="dt-vehicle-name-div">
+            <div class="dt-card-label">
+              Vehicle
+            </div>
+            <div class="dt-card-value">
+              2024 K.Car Jupiter
+            </div>
+          </div>
+
+          <div class="dt-vehicle-component-health-type">
+            <div class="dt-card-label">
+              Critical (Below 10%)
+            </div>
+            <div class="dt-health-value-div">
+              <div class="round-card-with-color red-card">
+                <!-- this is red card -->
+              </div>
+              <div class="dt-card-value">
+                2
+              </div>
+            </div>
+          </div>
+
+          <div class="dt-vehicle-component-health-type">
+            <div class="dt-card-label">
+              Bad (10% - 20%)
+            </div>
+            <div class="dt-health-value-div">
+              <div class="round-card-with-color orange-card">
+                <!-- this is red card -->
+              </div>
+              <div class="dt-card-value">
+                4
+              </div>
+            </div>
+          </div>
+
+          <div class="dt-vehicle-component-health-type">
+            <div class="dt-card-label">
+              OK  (21% - 50%)
+            </div>
+            <div class="dt-health-value-div">
+              <div class="round-card-with-color yellow-card">
+                <!-- this is red card -->
+              </div>
+              <div class="dt-card-value">
+                5
+              </div>
+            </div>
+          </div>
+
+          <div class="dt-vehicle-component-health-type no-right-br">
+            <div class="dt-card-label">
+              Good (Above 50%)
+            </div>
+            <div class="dt-health-value-div">
+              <div class="round-card-with-color green-card">
+                <!-- this is red card -->
+              </div>
+              <div class="dt-card-value">
+                26
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="dt-2nd-div-header">
+          <div class="dt-car-name-label">
+            K.Car Jupiter
+          </div>
+          <div class="date-created-div">
+            Last updated on 05 Apr 2024, 12:30:00
+          </div>
+        </div>
+
+        <div class="dt-car-display-and-list">
+          <div class="dt-car-div">
+            <div>
+              <img src="assets/img/dt-car.png" alt="" class="dt-car-image">
+            </div>
+
+            <div class="dt-car-component-info">
+              <div class="comp-name">
+                RUL
+              </div>
+              <div class="comp-percentage">
+                15%
+              </div>
+              <div class="comp-desc">
+                15K Miles/16K Hours
+              </div>
+            </div>
+          </div>
+
+          <div class="dt-component-list">
+            <div *ngFor="let item of dtComponentList" class="dt-component-list-with-color">
+              <div class="dt-round-dot" [ngClass]="getClassForDtComp(item.health)">
+                <!-- this is color dot div -->
+              </div>
+              <div class="dt-component-name">
+                {{item.name}}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dt-tyre-div-header">
+          <div class="dt-tyre-label">
+            Tires
+          </div>
+
+        </div>
+
+        <div class="dt-tyre-info-div">
+
+          <div class="dt-tyre-left-part">
+
+          </div>
+
+          <div class="dt-tyre-image-div">
+            
+          </div>
+
+        </div>
+
+      </div>
+    </ng-container>
+
   </div>
 
   <div #popupTemp class="hidden-container-vehicle-monitor">

@@ -1842,6 +1842,9 @@
         "DOWNLOAD_AS": "Download as:",
         "DOWNLOAD_CONFIRM_MSG": "You are about to download Component RUL list for VIN: {{vinId}} in {{fileFormat}} Format.",
         "DOWNLOAD_SUCCESS_MSG": "Component RUL list for VIN: {{vinId}}.{{fileFormat}} has been downloaded successfully"
+      },
+      "DIGITAL_TWIN":{
+        "DIGITAL_TWIN":"Digital Twin"
       }
     },
     "VEHICLE_GEOFENCE": {
