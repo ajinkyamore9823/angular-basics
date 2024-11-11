@@ -68,7 +68,7 @@
                             </ng-template>
                           </mat-menu>
                     </div>
-                    <lib-calender-range-picker class="range-picker" [showCalenderIcon]="false" (dateRangeSelected)="onDateRangeSelected($event)" #rangePickerCal></lib-calender-range-picker>
+                    <lib-calender-range-picker class="range-picker" [showCalenderIcon]="false" [minDate]="minDate" [maxDate]="maxDate" (dateRangeSelected)="onDateRangeSelected($event)" #rangePickerCal></lib-calender-range-picker>
 
 
                 </div>

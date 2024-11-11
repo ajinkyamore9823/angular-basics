@@ -30,6 +30,8 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   @ViewChild(MatMenuTrigger, { static: true, read: ElementRef })
   userMenu: ElementRef<HTMLElement>;
   @ViewChild("rangePickerCal") rangePickerCal:any;
+  minDate: Date = new Date(new Date().setFullYear(new Date().getFullYear() - 1));
+  maxDate: Date = new Date();
 
   ngOnInit() {
     this.selectAllCard(0);
@@ -180,7 +182,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         enabled: false
       },
       xAxis: {
-        categories: ['18 Oct', '19 Oct', '20 Oct', '21 Oct', '22 Oct', '23 Oct', '24 Oct'],
+        categories: selectedChartData.categories,
         labels: {
           style: {
             color: '#a9adb2'

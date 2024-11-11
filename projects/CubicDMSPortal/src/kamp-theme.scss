@@ -1222,8 +1222,13 @@ ngb-popover-window {
   border: var(--application-primary-color) 1px solid;
     border-radius: 8px;
     background-color: #1c2e39;
-    width: 350px;
+    width: 325px !important;
     box-shadow: 0px 0px 30px 0px rgba(193, 216, 47, 0.20);
+    padding: 18px;
+
+    .mat-calendar-content{
+      padding: 0 !important;
+    }
 }
 
 .mat-calendar-header {
@@ -1238,14 +1243,12 @@ ngb-popover-window {
   }
 }
 
-/* Position the previous button at the start */
 .mat-calendar-previous-button {
   order: 1;
   font-size: 1.5rem;
   margin-right: auto; /* Pushes other elements to the right */
 }
 
-/* Center the month/year display */
 .mat-calendar-period-button {
   order: 2;
   text-align: center;
@@ -1253,11 +1256,10 @@ ngb-popover-window {
   font-size: 1.25rem;
 }
 
-/* Position the next button at the end */
 .mat-calendar-next-button {
   order: 3;
   font-size: 1.5rem;
-  margin-left: auto; /* Pushes other elements to the left */
+  margin-left: auto;
 }
 
 .mat-calendar-controls{
@@ -1298,7 +1300,7 @@ ngb-popover-window {
       }
     }
     .mat-calendar-body-in-range{
-        background-color: gray;
+        background-color: #3E4D57;
     }
     .mat-calendar-body-range-start{
       border-top-left-radius: 999px;
@@ -1316,6 +1318,10 @@ ngb-popover-window {
 
   .mat-calendar-body-label{
     visibility: hidden;
+  }
+
+  .mat-calendar-body-disabled {
+    opacity: 0.5;
   }
 }
 
