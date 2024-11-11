@@ -145,8 +145,16 @@
 
     }
 }
-::ng-deep .app-selection-panel {
+
+::ng-deep .app-dropdown {
     max-height: 100% !important;
+    font-size: 16px;
+
+    .mat-select-arrow {
+        border-left: 0 !important;
+        border-right: 0 !important;
+        border-top: 0 !important;
+      }
 }
 
 ::ng-deep .select-time-option{
@@ -157,6 +165,11 @@
     .mat-option-text {
       display: flex;
       gap: 12px;
+      
+      .date-txt{
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
 
     .kamp-selection-panel-checkbox {

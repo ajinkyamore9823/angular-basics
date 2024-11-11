@@ -85,9 +85,9 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   
   formatDateRange(start, end) {
     const options = { year: 'numeric', month: 'short', day: '2-digit' };
-    this.startDate = start.toLocaleDateString('en-US', options);
-    this.endDate = end.toLocaleDateString('en-US', options);
-    this.formatedDate=this.startDate+" - "+this.endDate;
+    this.startDate = start;
+    this.endDate = end;
+    this.formatedDate=start.toLocaleDateString('en-US', options)+" - "+end.toLocaleDateString('en-US', options);
     this.selectedPeriod=this.formatedDate;
   }
 

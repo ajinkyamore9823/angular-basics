@@ -4,6 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { DateAdapter, MAT_DATE_FORMATS, MatDateFormats } from '@angular/material/core';
 import { DateRange, MatCalendar, MatDateRangeInput, MatDateRangePicker } from '@angular/material/datepicker';
 import { MatIconModule } from '@angular/material/icon';
+import { escape } from 'querystring';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
@@ -24,17 +25,25 @@ export class CalenderRangePickerComponent implements OnInit {
   constructor(private fb:FormBuilder){}
   
   ngOnInit(): void {
-      this.dateRangeForm = this.fb.group({
+    this.dateRangeForm = this.fb.group({
         startDate:[null],
         endDate:[null]
-      });
+    });
 
-      this.dateRangeForm.valueChanges.subscribe((value)=>{
-        if(value?.startDate && value?.endDate)
-        {
-          this.dateRangeSelected.emit(new DateRange(value.startDate,value.endDate));
+    this.dateRangeForm.valueChanges.subscribe((value) => {
+      const startDate = value?.startDate ? new Date(value.startDate) : null;
+      const endDate = value?.endDate ? new Date(value.endDate) : null;
+
+      if (startDate && endDate) {
+        const dayDifference = ((endDate.getTime() - startDate.getTime()) / (1000 * 3600 * 24)) + 1;
+
+        if (dayDifference >= 7) {
+          this.dateRangeSelected.emit(new DateRange(startDate, endDate));
+        } else {
+          this.dateRangeForm.reset();
         }
-      })
+      }
+    })
   }
 
   openDatePicker(): void {

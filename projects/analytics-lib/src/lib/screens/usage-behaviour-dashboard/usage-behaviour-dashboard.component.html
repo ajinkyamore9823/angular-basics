@@ -12,7 +12,7 @@
 
                     <div class="tab-right-side-buttons">
                         <div class="kamp-input-box app-select-outer-box">
-                            <mat-form-field class="kamp-selection-panel">
+                            <mat-form-field class="kamp-selection-panel app-dropdown filter-dropdown-form-field">
                                 <mat-select panelClass="kamp-selection-panel-header app-selection-panel"
                                     (selectionChange)="onAppChange(singleAppSelect.value)" [value]="selectedApp"
                                     #singleAppSelect>
@@ -24,11 +24,13 @@
                                         {{app}}
                                     </mat-option>
                                 </mat-select>
+																<img *ngIf="!singleAppSelect.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+																<img *ngIf="singleAppSelect.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
                             </mat-form-field>
                         </div>
 
-                        <div class="event-input-like-box" #startPointDrop="matMenuTrigger" [matMenuTriggerFor]="startPointMenu" [matMenuTriggerData]="userMenuData">
-                            <div class="dropdown-label-and-value">
+                        <div class="event-input-like-box" #startPointDrop="matMenuTrigger" [matMenuTriggerFor]="startPointMenu" [matMenuTriggerData]="userMenuData" data-tooltip="This is the full tooltip text">
+                            <div class="dropdown-label-and-value" title="{{formatedDate}}">
                               {{selectedPeriod}}
                             </div>
                             <div>
@@ -51,12 +53,12 @@
                                         </span>
                                         {{period}}
                                     </mat-option>
-                                    <mat-option class="select-time-option" (click)="openCalendar()" [class.active-option]="selectedPeriod==formatedDate" [value]="formatedDate">
+                                    <mat-option class="select-time-option" (click)="openCalendar()" [class.active-option]="selectedPeriod==formatedDate" [value]="formatedDate" title="{{formatedDate}}">
                                         <span class="kamp-selection-panel-checkbox">
                                             <img class="disp-none" [class.selection-check]="selectedPeriod==formatedDate"
                                                 src="assets/img/trip_selected_driver.png" alt="">
                                         </span>
-                                        {{formatedDate ? formatedDate:"Custom"}}
+                                        <span class="date-txt">{{formatedDate ? formatedDate:"Custom"}}</span>
                                     </mat-option>
                         
                                   </div>
