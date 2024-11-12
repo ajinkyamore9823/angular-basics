@@ -137,13 +137,13 @@
         <div class="two-graph-section">
             <div class="graph-2">
                 <div class="header-class">
-                    <div class="heading">Total Time Spent On Each Application</div>
-                    <div class="description">Visual representation to show the duration of usage for each application</div>
+                    <div class="heading">{{'ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME_SPENT' | translate}}</div>
+                    <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.VISUAL_REPRESENTATION' | translate}}</div>
                 </div>
                 <div class="radio-btn">
                     <mat-radio-group [(ngModel)]="selectedTime">
-                        <mat-radio-button class="mr-8" value="totalTime">Total Time</mat-radio-button>
-                        <mat-radio-button value="avgTime">Average Time</mat-radio-button>
+                        <mat-radio-button class="mr-8" value="totalTime">{{'ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME' | translate}}</mat-radio-button>
+                        <mat-radio-button value="avgTime">{{'ANALYTICS.USAGE_BEHAVIOUR.AVERAGE_TIME' | translate}}</mat-radio-button>
                     </mat-radio-group>
                 </div>
             
@@ -152,8 +152,8 @@
 
             <div class="graph-2">
                 <div class="header-class">
-                    <div class="heading">Users By Time of the Day</div>
-                    <div class="description">Visual illustration for user activity at different times of the day</div>
+                    <div class="heading">{{'ANALYTICS.USAGE_BEHAVIOUR.USERS_BY_TIME' | translate}}</div>
+                    <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.VISUAL_ILLUSTRATION' | translate}}</div>
                 </div>
 
                 <div class="mt-70" id="Graph3"></div>
@@ -162,18 +162,18 @@
         </div>
 
         <div class="two-graph-section">
-            <div class="graph-2">
+            <div [ngClass]="{'hide': selectedApp.toLowerCase() !== 'all applications'}" class="graph-2">
                 <div class="header-class">
-                    <div class="heading">User Engagement</div>
-                    <div class="description">A measure of how actively users interact with an application</div>
+                    <div class="heading">{{'ANALYTICS.USAGE_BEHAVIOUR.USER_ENGAGEMENT' | translate}}</div>
+                    <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.MEASURE_OF' | translate}}</div>
                 </div>
                 <div id="Graph4"></div>
             </div>
         
             <div class="graph-2">
                 <div class="header-class">
-                    <div class="heading">Application Highlights</div>
-                    <div class="description">Key features within an application that are widely utilized</div>
+                    <div class="heading">{{'ANALYTICS.USAGE_BEHAVIOUR.APPLICATION_HIGHLIGHTS' | translate}}</div>
+                    <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.KEY_FEATURES' | translate}}</div>
                 </div>
 
                 <div class="table-section">

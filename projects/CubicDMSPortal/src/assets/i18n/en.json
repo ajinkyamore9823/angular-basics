@@ -2875,7 +2875,17 @@
         "TOTAL_USERS": "Total Users",
         "TOTAL_DRIVES": "Total Drives",
         "DATA_USAGE": "Data Usage",
-        "AVG_DRIVE_DURATION": "Avg. Drive Duration"
+        "AVG_DRIVE_DURATION": "Avg. Drive Duration",
+        "TOTAL_TIME_SPENT": "Total Time Spent On Each Application",
+        "VISUAL_REPRESENTATION": "Visual representation to show the duration of usage for each application",
+        "TOTAL_TIME": "Total Time",
+        "AVERAGE_TIME": "Average Time",
+        "USERS_BY_TIME": "Users By Time of the Day",
+        "VISUAL_ILLUSTRATION": "Visual illustration for user activity at different times of the day",
+        "USER_ENGAGEMENT": "User Engagement",
+        "MEASURE_OF": "A measure of how actively users interact with an application",
+        "APPLICATION_HIGHLIGHTS": "Application Highlights",
+        "KEY_FEATURES": "Key features within an application that are widely utilized"
     },
     "PATH_ANALYSIS":{
       "PATH_ANALYSIS":"Path Analysis",
