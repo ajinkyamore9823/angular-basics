@@ -1332,20 +1332,44 @@
 
         <div *ngIf="selectedComponent" class="dt-tyre-info-div" >
           <div class="component-div">
-          <div class="dt-inverter-left-part" *ngIf="selectedComponent === 'Inverter'">
-            <img src="assets/img/inverter.svg" alt="" class="inverter">
-          </div>
+            <div class="dt-inverter-left-part" *ngIf="selectedComponent === 'Inverter'">
+              <div class="image-container">
+                <img src="assets/img/inverter.svg" alt="Inverter Icon" class="inverter">
+              </div>
+              <div class="inverter-content">
+                <div class="inverter-info">
+                  <h3>Thermal Management</h3>
+                  <p>Inefficient cooling causing frequent over heating</p>
+                </div>
+                <div class="inverter-info">
+                  <h3>High Power Demand</h3>
+                  <p>Continuous operation has caused excessive stress</p>
+                </div>
+                <div class="inverter-info">
+                  <h3>Frequent Load Variation</h3>
+                  <p>Quick acceleration and deceleration led to mechanical and electrical fatigue</p>
+                </div>
+              </div>
+            </div>
           <div class="dt-inverter-left-part" *ngIf="selectedComponent === 'Air Filter'">
+            <div class="image-container">
             <img src="assets/img/air-filter.svg" alt="" class="air-filter">
           </div>
+          </div>
           <div class="dt-inverter-left-part" *ngIf="selectedComponent === 'Lithium Ion Battery'">
+            <div class="image-container">
             <img src="assets/img/li-ion-battery.svg" alt="" class="air-filter">
           </div>
+          </div>
           <div class="dt-inverter-left-part" *ngIf="selectedComponent === 'Onboard Charger'">
+            <div class="image-container">
             <img src="assets/img/on-board-charger.svg" alt="" class="air-filter">
           </div>
+          </div>
           <div class="dt-inverter-left-part" *ngIf="selectedComponent === 'Tyre (+4)'">
+            <div class="image-container">
             <img src="assets/img/tyres.svg" alt="" class="dt-tyre-image-div">
+          </div>
           </div>
         </div>
 
