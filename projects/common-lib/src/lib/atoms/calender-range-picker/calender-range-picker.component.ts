@@ -4,7 +4,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { DateAdapter, MAT_DATE_FORMATS, MatDateFormats } from '@angular/material/core';
 import { DateRange, MatCalendar, MatDateRangeInput, MatDateRangePicker } from '@angular/material/datepicker';
 import { MatIconModule } from '@angular/material/icon';
-import { escape } from 'querystring';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
@@ -20,6 +19,8 @@ export class CalenderRangePickerComponent implements OnInit {
   @Input('maxDate') maxDate:any;
   @ViewChild('picker') picker: MatDateRangePicker<Date>;
   dateRangeForm:FormGroup;
+  lastValidRange = { startDate: null, endDate: null };
+  skipReset = false;
   exampleHeader = ExampleHeader;
 
   constructor(private fb:FormBuilder){}
@@ -30,20 +31,39 @@ export class CalenderRangePickerComponent implements OnInit {
         endDate:[null]
     });
 
-    this.dateRangeForm.valueChanges.subscribe((value) => {
-      const startDate = value?.startDate ? new Date(value.startDate) : null;
-      const endDate = value?.endDate ? new Date(value.endDate) : null;
+    this.dateRangeForm.get('endDate')?.valueChanges.subscribe((endDateValue) => {
+      if(this.skipReset || !endDateValue) return;
+
+      const startDateValue = this.dateRangeForm.get('startDate')?.value;
+
+      const startDate = startDateValue ? new Date(startDateValue) : null;
+      const endDate = endDateValue ? new Date(endDateValue) : null;
 
       if (startDate && endDate) {
         const dayDifference = ((endDate.getTime() - startDate.getTime()) / (1000 * 3600 * 24)) + 1;
 
         if (dayDifference >= 7) {
+          this.lastValidRange = { startDate, endDate };
           this.dateRangeSelected.emit(new DateRange(startDate, endDate));
         } else {
-          this.dateRangeForm.reset();
+          this.restoreLastValidRange();
         }
       }
+      else {
+        this.restoreLastValidRange();
+      }
     })
+  }
+
+  restoreLastValidRange() {
+    if (this.lastValidRange.startDate && this.lastValidRange.endDate) {
+      this.skipReset=true;
+      this.dateRangeForm.setValue({
+        startDate: this.lastValidRange.startDate,
+        endDate: this.lastValidRange.endDate
+      }, { emitEvent: false });
+      this.skipReset=false;
+    }
   }
 
   openDatePicker(): void {

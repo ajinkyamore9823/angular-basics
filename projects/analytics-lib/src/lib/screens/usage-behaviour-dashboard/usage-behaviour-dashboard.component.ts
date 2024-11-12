@@ -88,6 +88,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.startDate = start;
     this.endDate = end;
     this.formatedDate=start.toLocaleDateString('en-US', options)+" - "+end.toLocaleDateString('en-US', options);
+    // console.log(this.formatedDate);
     this.selectedPeriod=this.formatedDate;
   }
 
