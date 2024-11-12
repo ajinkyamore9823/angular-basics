@@ -2990,7 +2990,17 @@
       "TOTAL_USERS": "Total de usuarias",
       "TOTAL_DRIVES": "Unidades totales",
       "DATA_USAGE": "Uso de datos",
-      "AVG_DRIVE_DURATION": "Promedio Duración del viaje"
+      "AVG_DRIVE_DURATION": "Promedio Duración del viaje",
+      "TOTAL_TIME_SPENT": "Tiempo total dedicado a cada aplicación",
+      "VISUAL_REPRESENTATION": "Representación visual para mostrar la duración del uso de cada aplicación",
+      "TOTAL_TIME": "Tiempo total",
+      "AVERAGE_TIME": "Tiempo promedio",
+      "USERS_BY_TIME": "Usuarios por hora del día",
+      "VISUAL_ILLUSTRATION": "Ilustración visual de la actividad del usuario en diferentes momentos del día",
+      "USER_ENGAGEMENT": "Compromiso del usuario",
+      "MEASURE_OF": "Una medida de cuán activamente interactúan los usuarios con una aplicación",
+      "APPLICATION_HIGHLIGHTS": "Aspectos destacados de la aplicación",
+      "KEY_FEATURES": "Funciones clave dentro de una aplicación que se utilizan ampliamente"
     }
   },
   "COMMON": {
