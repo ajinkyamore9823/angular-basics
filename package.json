@@ -37,7 +37,8 @@
     "test-cubicdmsportal": "ng test CubicDMSPortal --code-coverage --watch=false --browsers=ChromeHeadlessCI",
     "test-all": "npm run test-all-libs && npm run test-cubicdmsportal",
     "tests-libs": "ng test TripManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test DeviceManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test CampaignManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test package-management-lib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test FleetManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test CommonLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test UserManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test RoleManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test SoftwareManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test ApiLib --code-coverage --watch=false --browsers=ChromeHeadlessCI && ng test CubicDMSPortal --code-coverage --watch=false --browsers=ChromeHeadlessCI",
-    "test-trip": "ng test TripManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI"
+    "test-trip": "ng test TripManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI --karma-config='karma.conf.js'",
+    "test-trip2": "ng test TripManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI"
   },
   "private": true,
   "dependencies": {
