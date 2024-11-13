@@ -59,8 +59,8 @@ module.exports = function (config) {
     // how many browser instances should be started simultaneously
     concurrency: Infinity,
     captureTimeout: 60000, // it was already there
-    browserDisconnectTimeout: 10000,
+    browserDisconnectTimeout: 30000,
     browserDisconnectTolerance: 1,
-    browserNoActivityTimeout: 60000, //by default 10000
+    browserNoActivityTimeout: 90000, //by default 10000
   });
 };
