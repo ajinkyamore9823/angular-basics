@@ -400,12 +400,22 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           color: '#FFFFFF'
         },
         formatter: function() {
-          let s = ` `;
+          let s = `<div style="position: relative; display: flex; align-items: center; justify-content: center;">`;
           this.points.forEach(point => {
-              s += `<span style="color:${point.color}; font-size: 15px; margin-left:10px; height=40px">&#11044;</span> 
-                    <span style="height=40px; font-size: 12px;">${point.y}</span>`;
+              s += `<span style="color:${point.color}; font-size: 15px; margin-left:10px;margin-right:8px; height=40px">&#11044;</span> 
+                    <span style="height=40px;font-size: 13px;display: flex; align-items: center;">${point.y}</span>`;
           });
+          s += `<div style="position: absolute; top: 22px; left: 50%; margin-left: -5px; 
+          border: 1px solid #C1D82F; display: block; width: 14px; height: 14px; 
+          transform: rotate(45deg); background-color: #04304C; 
+          border-left: 0; border-top: 0; z-index: 1000; pointer-events: none;"></div>`;
+          s += `</div>`;
           return s;
+        },
+        positioner: function(labelWidth, labelHeight, point) {
+          const x = point.plotX + this.chart.plotLeft - (labelWidth / 2);
+          const y = point.plotY + this.chart.plotTop - labelHeight - 10; // 10 pixels above the bar
+          return { x: x, y: y };
         }
       },
       series: [{
