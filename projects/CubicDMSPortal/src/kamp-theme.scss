@@ -1296,7 +1296,7 @@ ngb-popover-window {
         font-weight: 400;
         line-height: 24px;
         color: #FFFFFF;
-        border-width: 0px !important;
+        border-width: 0px;
       }
     }
     .mat-calendar-body-in-range{
@@ -1314,6 +1314,10 @@ ngb-popover-window {
 
   [aria-hidden="true"] {
     display: none !important;
+  }
+
+  .mat-calendar-body-today{
+    border: 1px solid #6197BB80 !important;
   }
 
   .mat-calendar-body-label{

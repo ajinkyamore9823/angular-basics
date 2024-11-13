@@ -56,14 +56,14 @@ export class CalenderRangePickerComponent implements OnInit {
   }
 
   restoreLastValidRange() {
-    if (this.lastValidRange.startDate && this.lastValidRange.endDate) {
+    // if (this.lastValidRange.startDate && this.lastValidRange.endDate) {
       this.skipReset=true;
       this.dateRangeForm.setValue({
         startDate: this.lastValidRange.startDate,
         endDate: this.lastValidRange.endDate
       }, { emitEvent: false });
       this.skipReset=false;
-    }
+    // }
   }
 
   openDatePicker(): void {
