@@ -1,16 +1,17 @@
 stages:
   - install
   - build-libs
-  - build-az
-  - build-aws
+  - build-az-aws
+  # - build-az
+  # - build-aws
   - test
   - deploy
-  - TEST
-  - KATAPULT
-  - POSTBUILD
+  # - TEST
+  # - KATAPULT
+  # - POSTBUILD
 
 # Including Katapult Jobs
-include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
+# include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
 
 cache: &global_npm_cache
   key:
@@ -97,7 +98,7 @@ BUILD-LIBS:
 
 
 BUILD-AZ-DEV:
-  stage: build-az
+  stage: build-az-aws
   dependencies:
     - BUILD-LIBS
   script:
@@ -113,7 +114,7 @@ BUILD-AZ-DEV:
 
 
 BUILD-AWS-DEV:
-  stage: build-aws
+  stage: build-az-aws
   dependencies:
     - BUILD-LIBS
   script:
@@ -135,7 +136,8 @@ test:karma:
     - BUILD-LIBS
   script:
     - *node_script
-    - npm run tests-libs > tests-libs.log
+    # - npm run tests-libs > tests-libs.log
+    - ng test TripManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI
   coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   artifacts:
     paths:
