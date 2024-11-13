@@ -1,11 +1,11 @@
 stages:
-  - install
-  - build-libs
-  - build-az-aws
+  # - install
+  # - build-libs
+  # - build-az-aws
   # - build-az
   # - build-aws
   - test
-  - deploy
+  # - deploy
   # - TEST
   # - KATAPULT
   # - POSTBUILD
@@ -29,104 +29,104 @@ cache: &global_npm_cache
   - export NODE_OPTIONS="--max-old-space-size=8192"
 
 
-NPM-INSTALL-AUTO:
-  stage: install
-  cache:
-    key:
-      files:
-        - package-lock.json
-    paths:
-      - .npm/
-    when: on_success
-    policy: pull-push
+# NPM-INSTALL-AUTO:
+#   stage: install
+#   cache:
+#     key:
+#       files:
+#         - package-lock.json
+#     paths:
+#       - .npm/
+#     when: on_success
+#     policy: pull-push
 
-    <<: *global_npm_cache
-    when: on_success
-    policy: pull-push
-  script:
-    - *node_script
-    - npm ci --cache .npm --prefer-offline --force
-  only:
-    changes:
-      - package-lock.json
-  tags:
-    - dp_shell_01
-    # - shell_fmp_01
-
-
-NPM-INSTALL-MANUAL:
-  stage: install
-  cache:
-    key:
-      files:
-        - package-lock.json
-    paths:
-      - .npm/
-    when: on_success
-    policy: pull-push
-
-    <<: *global_npm_cache
-    when: on_success
-    policy: pull-push
-  script:
-    - rm -rf ./node_modules
-    - *node_script
-    - npm i --cache .npm --prefer-offline --force
-  when: manual
-  tags:
-    - dp_shell_01
+#     <<: *global_npm_cache
+#     when: on_success
+#     policy: pull-push
+#   script:
+#     - *node_script
+#     - npm ci --cache .npm --prefer-offline --force
+#   only:
+#     changes:
+#       - package-lock.json
+#   tags:
+#     - dp_shell_01
+#     # - shell_fmp_01
 
 
-BUILD-LIBS:
-  stage: build-libs
-  cache:
-    <<: *global_npm_cache
-    when: on_success
-    policy: pull-push
-  script:
-    - *node_script
-    - rm -rf ./dist/*
-    # - node_modules/.bin/ngcc
-    - npm run build-libs-all
-  artifacts:
-    paths:
-      - dist/
-    expire_in: 1 day
-  tags:
-    - dp_shell_01
-    # - shell_fmp_01
+# NPM-INSTALL-MANUAL:
+#   stage: install
+#   cache:
+#     key:
+#       files:
+#         - package-lock.json
+#     paths:
+#       - .npm/
+#     when: on_success
+#     policy: pull-push
+
+#     <<: *global_npm_cache
+#     when: on_success
+#     policy: pull-push
+#   script:
+#     - rm -rf ./node_modules
+#     - *node_script
+#     - npm i --cache .npm --prefer-offline --force
+#   when: manual
+#   tags:
+#     - dp_shell_01
 
 
-BUILD-AZ-DEV:
-  stage: build-az-aws
-  dependencies:
-    - BUILD-LIBS
-  script:
-    - *node_script
-    - npm run build:az-dev
-  artifacts:
-    paths:
-      - dist/CubicDMSPortal/azure-dev
-    expire_in: 1 day
-  tags:
-    - dp_shell_01
-    # - shell_fmp_01
+# BUILD-LIBS:
+#   stage: build-libs
+#   cache:
+#     <<: *global_npm_cache
+#     when: on_success
+#     policy: pull-push
+#   script:
+#     - *node_script
+#     - rm -rf ./dist/*
+#     # - node_modules/.bin/ngcc
+#     - npm run build-libs-all
+#   artifacts:
+#     paths:
+#       - dist/
+#     expire_in: 1 day
+#   tags:
+#     - dp_shell_01
+#     # - shell_fmp_01
 
 
-BUILD-AWS-DEV:
-  stage: build-az-aws
-  dependencies:
-    - BUILD-LIBS
-  script:
-    - *node_script
-    - npm run build:aws-dev
-  artifacts:
-    paths:
-      - dist/CubicDMSPortal/aws-dev
-    expire_in: 1 day
-  tags:
-    - dp_shell_01
-    # - shell_fmp_01
+# BUILD-AZ-DEV:
+#   stage: build-az-aws
+#   dependencies:
+#     - BUILD-LIBS
+#   script:
+#     - *node_script
+#     - npm run build:az-dev
+#   artifacts:
+#     paths:
+#       - dist/CubicDMSPortal/azure-dev
+#     expire_in: 1 day
+#   tags:
+#     - dp_shell_01
+#     # - shell_fmp_01
+
+
+# BUILD-AWS-DEV:
+#   stage: build-az-aws
+#   dependencies:
+#     - BUILD-LIBS
+#   script:
+#     - *node_script
+#     - npm run build:aws-dev
+#   artifacts:
+#     paths:
+#       - dist/CubicDMSPortal/aws-dev
+#     expire_in: 1 day
+#   tags:
+#     - dp_shell_01
+#     # - shell_fmp_01
 
 
 # Test job using karma framework
@@ -137,7 +137,10 @@ test:karma:
   script:
     - *node_script
     # - npm run tests-libs > tests-libs.log
-    - npm rebuild
+    - npm ci --cache .npm --prefer-offline --force
+    - npm run build-libs-all
+    - npm run build:az-dev
+    - npm run build:aws-dev
     - npm run test-trip
   # coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   artifacts:
@@ -152,50 +155,50 @@ test:karma:
     # - shell_fmp_01
 
 
-DEPLOY-AZ-DEV:
-  stage: deploy
-  environment:
-    name: $CI_COMMIT_REF_SLUG-az
-    url: https://kamp-ui-demo.azurefd.net
-  cache: []
-  dependencies:
-    - BUILD-AZ-DEV
-  script:
-    - date
-    - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
-    - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/azure-dev/ --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
-  when: manual
-  only:
-    - development
-  tags:
-    - dp_shell_01
-    # - shell_fmp_01
+# DEPLOY-AZ-DEV:
+#   stage: deploy
+#   environment:
+#     name: $CI_COMMIT_REF_SLUG-az
+#     url: https://kamp-ui-demo.azurefd.net
+#   cache: []
+#   dependencies:
+#     - BUILD-AZ-DEV
+#   script:
+#     - date
+#     - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
+#     - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/azure-dev/ --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
+#   when: manual
+#   only:
+#     - development
+#   tags:
+#     - dp_shell_01
+#     # - shell_fmp_01
 
 
-DEPLOY-AWS-DEV:
-  stage: deploy
-  environment:
-    name: $CI_COMMIT_REF_SLUG-aws
-    url: https://d25yncogb7s0sn.cloudfront.net
-  cache: []
-  dependencies:
-    - BUILD-AWS-DEV
-  script:
-    - date
-    - set -o allexport
-    - echo ${DP_AWS_DEV_AS1_INFRA_ENV} > ${CI_PROJECT_DIR}/.dev-aws-infra.env ; source ${CI_PROJECT_DIR}/.dev-aws-infra.env ; rm ${CI_PROJECT_DIR}/.dev-aws-infra.env
-    - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
-    - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
-    - aws configure set default.region $AWS_DEFAULT_REGION
-    - aws s3 sync dist/CubicDMSPortal/aws-dev s3://dp-dev-as1-dataplatform-frontend-bucket
-    - aws cloudfront create-invalidation --distribution-id E3V8OKHEFEMU5N --paths "/*"
-    - set +o allexport
-  when: manual
-  only:
-    - development
-  tags:
-    - dp_shell_01
-    # - shell_fmp_01
+# DEPLOY-AWS-DEV:
+#   stage: deploy
+#   environment:
+#     name: $CI_COMMIT_REF_SLUG-aws
+#     url: https://d25yncogb7s0sn.cloudfront.net
+#   cache: []
+#   dependencies:
+#     - BUILD-AWS-DEV
+#   script:
+#     - date
+#     - set -o allexport
+#     - echo ${DP_AWS_DEV_AS1_INFRA_ENV} > ${CI_PROJECT_DIR}/.dev-aws-infra.env ; source ${CI_PROJECT_DIR}/.dev-aws-infra.env ; rm ${CI_PROJECT_DIR}/.dev-aws-infra.env
+#     - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
+#     - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
+#     - aws configure set default.region $AWS_DEFAULT_REGION
+#     - aws s3 sync dist/CubicDMSPortal/aws-dev s3://dp-dev-as1-dataplatform-frontend-bucket
+#     - aws cloudfront create-invalidation --distribution-id E3V8OKHEFEMU5N --paths "/*"
+#     - set +o allexport
+#   when: manual
+#   only:
+#     - development
+#   tags:
+#     - dp_shell_01
+#     # - shell_fmp_01
 
 
 # UT & COVERAGE INIT:
