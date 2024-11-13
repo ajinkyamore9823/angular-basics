@@ -197,11 +197,11 @@ DEPLOY-AWS-DEV:
     - shell_fmp_01
 
 
-UT & COVERAGE INIT:
-  stage: TEST
-  cache: []
+# UT & COVERAGE INIT:
+#   stage: TEST
+#   cache: []
 
-JSCPD:
-  stage: KATAPULT
-  dependencies: []
-  cache: []
+# JSCPD:
+#   stage: KATAPULT
+#   dependencies: []
+#   cache: []
