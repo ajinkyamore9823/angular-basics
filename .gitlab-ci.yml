@@ -132,8 +132,8 @@ cache: &global_npm_cache
 # Test job using karma framework
 test:karma:
   stage: test
-  dependencies:
-    - BUILD-LIBS
+  # dependencies:
+  #   - BUILD-LIBS
   script:
     - *node_script
     # - npm run tests-libs > tests-libs.log
