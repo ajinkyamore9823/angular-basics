@@ -137,6 +137,7 @@ test:karma:
   script:
     - *node_script
     # - npm run tests-libs > tests-libs.log
+    - npm rebuild
     - npm run test-trip
   # coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   artifacts:
