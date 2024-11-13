@@ -139,7 +139,7 @@ test:karma:
     # - npm run tests-libs > tests-libs.log
     - npm run test-trip
   # coverage: '/Lines \W+: (\d+\.\d+)%.*/'
-  # artifacts:
+  artifacts:
     paths:
       - coverage/
       # - tests-libs.log
