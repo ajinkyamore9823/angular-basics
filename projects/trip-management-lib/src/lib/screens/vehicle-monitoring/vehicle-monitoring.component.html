@@ -1192,7 +1192,7 @@
         <div class="digital-twin-card-top-div">
           <div class="dt-vehicle-name-div">
             <div class="dt-card-label">
-              Vehicle
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.VEHICLE'|translate}}
             </div>
             <div class="dt-card-value">
               2024 K.Car Jupiter
@@ -1201,7 +1201,7 @@
 
           <div class="dt-vehicle-component-health-type">
             <div class="dt-card-label">
-              Critical (Below 10%)
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.CRITICAL'|translate}}
             </div>
             <div class="dt-health-value-div">
               <div class="round-card-with-color red-card">
@@ -1215,7 +1215,7 @@
 
           <div class="dt-vehicle-component-health-type">
             <div class="dt-card-label">
-              Bad (10% - 20%)
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.BAD'|translate}} (10% - 20%)
             </div>
             <div class="dt-health-value-div">
               <div class="round-card-with-color orange-card">
@@ -1229,7 +1229,7 @@
 
           <div class="dt-vehicle-component-health-type">
             <div class="dt-card-label">
-              OK  (21% - 50%)
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.OK'|translate}}  (21% - 50%)
             </div>
             <div class="dt-health-value-div">
               <div class="round-card-with-color yellow-card">
@@ -1243,7 +1243,7 @@
 
           <div class="dt-vehicle-component-health-type no-right-br">
             <div class="dt-card-label">
-              Good (Above 50%)
+              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.GOOD'|translate}} ({{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.ABOVE'|translate}} 50%)
             </div>
             <div class="dt-health-value-div">
               <div class="round-card-with-color green-card">
@@ -1262,7 +1262,7 @@
             K.Car Jupiter
           </div>
           <div class="date-created-div">
-            Last updated on 05 Apr 2024, 12:30:00
+            {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.LAST_UPDATED_ON'|translate}} 05 Apr 2024, 12:30:00
           </div>
         </div>
 
@@ -1296,7 +1296,7 @@
                 15%
               </div>
               <div class="comp-desc">
-                15K Miles/16K Hours
+                15K {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.MILES'|translate}}/16K {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.HOURS'|translate}}
               </div>
             </div>
           </div>
@@ -1314,19 +1314,19 @@
 
         <div *ngIf="selectedComponent" class="dt-tyre-div-header">
           <div class="dt-tyre-label" *ngIf="selectedComponent === 'Tyre (+4)'">
-            Tires
+            {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.TIRES'|translate}}
           </div>
           <div class="dt-tyre-label" *ngIf="selectedComponent === 'Inverter'">
-            Inverter
+            {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.INVERTER'|translate}}
           </div>
           <div class="dt-tyre-label" *ngIf="selectedComponent === 'Air Filter'">
-            Air Filter
+            {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.AIR_FILTER'|translate}}
           </div>
           <div class="dt-tyre-label" *ngIf="selectedComponent === 'Lithium Ion Battery'">
-            Lithium Ion Battery
+            {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.LITHIUM_BATTERY'|translate}}
           </div>
           <div class="dt-tyre-label" *ngIf="selectedComponent === 'Onboard Charger'">
-            Onboard Charger
+            {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.ONBOARD_CHARGER'|translate}}
           </div>
         </div>
 
@@ -1338,16 +1338,16 @@
               </div>
               <div class="inverter-content">
                 <div class="inverter-info">
-                  <h3>Thermal Management</h3>
-                  <p>Inefficient cooling causing frequent over heating</p>
+                  <h3>{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.THERMAL_MANAGEMENT'|translate}}</h3>
+                  <p>{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.THERMAL_DESC'|translate}}</p>
                 </div>
                 <div class="inverter-info">
-                  <h3>High Power Demand</h3>
-                  <p>Continuous operation has caused excessive stress</p>
+                  <h3>{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.HIGH_POWER_DEMANND'|translate}}</h3>
+                  <p>{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.HIGH_POWER_DESC'|translate}}</p>
                 </div>
                 <div class="inverter-info">
-                  <h3>Frequent Load Variation</h3>
-                  <p>Quick acceleration and deceleration led to mechanical and electrical fatigue</p>
+                  <h3>{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.FREQ_LOAD'|translate}}</h3>
+                  <p>{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.FREQ_LOAD_DESC'|translate}}</p>
                 </div>
               </div>
             </div>
@@ -1369,27 +1369,27 @@
           <div class="dt-tyre-left-part-2" *ngIf="selectedComponent === 'Tyre (+4)'">
             <div class="image-container-2">
             <img src="assets/img/tyres.svg" alt="" class="dt-tyre-image-div">
-          <div class = "tyre-text" > Front Left Tire </div>
+          <div class = "tyre-text" > {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.FRONT_LEFT_TIRE'|translate}} </div>
           <div class = "tyre-text-2"> 05 Apr 2025 12:11:59</div>
-          <div class = "tyre-text-3"> Tire Tread Depth</div>
-          <div class = "tyre-text-4"> Remaining depth of
-            Tire 2-3 mm</div>
-          <div class = "back-left-tyre-text"> Back Left Tire</div>
+          <div class = "tyre-text-3"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.TIRE_TREAD_DEPTH'|translate}}</div>
+          <div class = "tyre-text-4"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.REMAINING_DEPTH'|translate}}
+             2-3 mm</div>
+          <div class = "back-left-tyre-text"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.BACK_LEFT_TIRE'|translate}}</div>
           <div class = "back-left-tyre-text-2"> 05 Apr 2025 12:11:59</div>
-          <div class = "back-left-tyre-text-3"> Tire Tread Depth</div>
-          <div class = "back-left-tyre-text-4"> Remaining depth of
-            Tire 1-2 mm</div>
-          <div class = "front-right-tyre-text"> Front Right Tire</div>
+          <div class = "back-left-tyre-text-3"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.TIRE_TREAD_DEPTH'|translate}}</div>
+          <div class = "back-left-tyre-text-4"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.REMAINING_DEPTH'|translate}}
+             1-2 mm</div>
+          <div class = "front-right-tyre-text"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.FRONT_RIGHT_TIRE'|translate}}</div>
           <div class = "front-right-tyre-text-2"> 05 Apr 2025 12:11:59</div>
-          <div class = "front-right-tyre-text-3"> Tire Tread Depth</div>
-          <div class = "front-right-tyre-text-4"> Remaining depth of
-            Tire 2-3 mm</div>
-          <div class = "back-right-tyre-text"> Back Right Tire</div>
+          <div class = "front-right-tyre-text-3"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.TIRE_TREAD_DEPTH'|translate}}</div>
+          <div class = "front-right-tyre-text-4"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.REMAINING_DEPTH'|translate}}
+             2-3 mm</div>
+          <div class = "back-right-tyre-text"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.BACK_RIGHT_TIRE'|translate}}</div>
           <div class = "back-right-tyre-text-2"> 05 Apr 2025 12:11:59</div>
-          <div class = "back-right-tyre-text-3"> Tire Tread Depth</div>
-          <div class = "back-right-tyre-text-4"> Remaining depth of
-            Tire 2-3 mm</div>
-          <div class = "text-class-tyre" > General Depth Range </div>
+          <div class = "back-right-tyre-text-3"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.TIRE_TREAD_DEPTH'|translate}}</div>
+          <div class = "back-right-tyre-text-4"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.REMAINING_DEPTH'|translate}}
+             2-3 mm</div>
+          <div class = "text-class-tyre" > {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.GENERAL_DEPTH_RANGE'|translate}} </div>
           <div class = "text-class-tyre-2" > '0 - 100 mm' </div>
           </div>
           </div>
