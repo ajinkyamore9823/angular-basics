@@ -46,7 +46,7 @@ module.exports = function (config) {
     colors: true,
     logLevel: config.LOG_ERROR,
     autoWatch: true,
-    browsers: ["Chrome", "ChromeHeadlessCI"],
+    browsers: ["Chrome", "ChromeHeadlessCI", "ChromeHeadless"],
     customLaunchers: {
       ChromeHeadlessCI: {
         base: "ChromeHeadless",
