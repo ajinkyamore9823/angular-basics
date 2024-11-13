@@ -86,7 +86,7 @@ BUILD-LIBS:
   script:
     - *node_script
     - rm -rf ./dist/*
-    - node_modules/.bin/ngcc
+    # - node_modules/.bin/ngcc
     - npm run build-libs-all
   artifacts:
     paths:
@@ -137,7 +137,7 @@ test:karma:
   script:
     - *node_script
     # - npm run tests-libs > tests-libs.log
-    - ng test TripManagementLib --code-coverage --watch=false --browsers=ChromeHeadlessCI
+    - npm run test-trip
   coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   artifacts:
     paths:
