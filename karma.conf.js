@@ -53,7 +53,8 @@ module.exports = function (config) {
         flags: [" -- headless", " --no-sandbox"],
       },
     },
-    singleRun: false,
+    // singleRun: false,
+    singleRun: true,
     // Concurrency level
     // how many browser instances should be started simultaneously
     concurrency: Infinity,
