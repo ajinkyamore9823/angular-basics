@@ -13,20 +13,33 @@
       </div>
 
       <div class="tab-and-back-btn">
-        <div class="kamp-tabs-no-side-buttons">
+        <div class="kamp-tabs">
           <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
             [activeSlide]="activeSlide">
           </tabs>
         </div>
       </div>
+
+      <div class="tab-right-side-buttons">
+        <div class="event-input-like-box-timePeriod" id="timeSelection" #timeSelectionDropdown="matMenuTrigger"
+          [matMenuTriggerFor]="timeSelectionMenu">
+          <div class="dropdown-label-and-value" title="{{formatedDate}}">
+            {{selectedPeriod}}
+          </div>
+          <div>
+            <img *ngIf="!timeSelectionDropdown.menuOpen" src="assets/img/icon/Down Arrow.svg" alt=""
+              class="arrow-for-fake-dropdown">
+            <img *ngIf="timeSelectionDropdown.menuOpen" src="assets/img/icon/Up Arrow.svg" alt=""
+              class="arrow-for-fake-dropdown">
+          </div>
+        </div>
+
+      </div>
+      <lib-calender-range-picker class="range-picker" [showCalenderIcon]="false" [minDate]="minDate" [maxDate]="maxDate" (dateRangeSelected)="onDateRangeSelected($event)" #rangePickerCal></lib-calender-range-picker>
+
     </div>
 
-    <div class="undo-btn-div">
-      <span class="undo-btn"> Undo </span>
-      <span class="undo-btn"> Redo </span>
-
-    </div>
-
+    
     <div class="page-top-cards-div">
       <div class="analysis-info-card">
         <div class="card-data-left-part">
@@ -106,13 +119,15 @@
         <div class="event-title">
           Start Point
         </div>
-        <div class="event-input-like-box" #startPointDrop="matMenuTrigger" [matMenuTriggerFor]="startPointMenu" [matMenuTriggerData]="userMenuData">
+        <div class="event-input-like-box" id="startPoint" #startPointDrop="matMenuTrigger" [matMenuTriggerFor]="startPointMenu">
           <div class="dropdown-label-and-value">
             Application
           </div>
           <div>
-            <img *ngIf="!startPointDrop.menuOpen" src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
-            <img *ngIf="startPointDrop.menuOpen" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+            <img *ngIf="!startPointDrop.menuOpen" src="assets/img/icon/Down Arrow.svg" alt=""
+              class="arrow-for-fake-dropdown">
+            <img *ngIf="startPointDrop.menuOpen" src="assets/img/icon/Up Arrow.svg" alt=""
+              class="arrow-for-fake-dropdown">
           </div>
 
         </div>
@@ -206,25 +221,53 @@
 
   <!-- below are all menu -->
 
+  <mat-menu class="path-analysis-menu-dropdown" #timeSelectionMenu="matMenu" xPosition="after">
+    <ng-template matMenuContent>
+
+      <div [style.min-width.px]="getWidthOfDropdown('timeSelection')">
+        <div class="app-select-dropdown">
+          <div class="app-select-options">
+            <mat-option class="select-time-option" (click)="onPeriodChange(period)"
+              [class.active-option]="selectedPeriod==period" *ngFor="let period of timePeriodArr" [value]="period">
+              <span class="kamp-selection-panel-checkbox">
+                <img class="disp-none" [class.selection-check]="selectedPeriod==period"
+                  src="assets/img/trip_selected_driver.png" alt="">
+              </span>
+              {{period}}
+            </mat-option>
+            <mat-option class="select-time-option" (click)="openCalendar()"
+              [class.active-option]="selectedPeriod==formatedDate" [value]="formatedDate" title="{{formatedDate}}">
+              <span class="kamp-selection-panel-checkbox">
+                <img class="disp-none" [class.selection-check]="selectedPeriod==formatedDate"
+                  src="assets/img/trip_selected_driver.png" alt="">
+              </span>
+              <span class="date-txt">{{formatedDate ? formatedDate:"Custom"}}</span>
+            </mat-option>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </mat-menu>
+
   <mat-menu class="path-analysis-menu-dropdown" #startPointMenu="matMenu" xPosition="after">
-    <ng-template matMenuContent let-menuWidth="menuWidth">
-      <div [style.width.px]="menuWidth" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
-        
+    <ng-template matMenuContent>
+      <div [style.min-width.px]="getWidthOfDropdown('startPoint')" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+
         <div class="select-dropdown-for-path">
           <div class="select-warning">
             Select max 2 properties
           </div>
           <div class="select-options-for-path-drop">
-            <mat-checkbox class="drop-option-checkbox" >Select All</mat-checkbox>
-            <mat-checkbox class="drop-option-checkbox" >Navigation</mat-checkbox>
-            <mat-checkbox class="drop-option-checkbox" >Phonebook</mat-checkbox>
-            <mat-checkbox class="drop-option-checkbox" >Airconsole</mat-checkbox>
-            <mat-checkbox class="drop-option-checkbox" >HVAC</mat-checkbox>
+            <mat-checkbox class="drop-option-checkbox">Select All</mat-checkbox>
+            <mat-checkbox class="drop-option-checkbox">Navigation</mat-checkbox>
+            <mat-checkbox class="drop-option-checkbox">Phonebook</mat-checkbox>
+            <mat-checkbox class="drop-option-checkbox">Airconsole</mat-checkbox>
+            <mat-checkbox class="drop-option-checkbox">HVAC</mat-checkbox>
 
           </div>
-          
+
         </div>
-        
+
 
       </div>
     </ng-template>

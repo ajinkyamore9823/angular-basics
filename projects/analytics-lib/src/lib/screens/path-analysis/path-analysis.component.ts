@@ -1,6 +1,6 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
-import  Highcharts from 'highcharts';
+import Highcharts from 'highcharts';
 import HighchartsMore from 'highcharts/highcharts-more';
 import highchartsSankey from 'highcharts/modules/sankey';
 highchartsSankey(Highcharts);
@@ -13,9 +13,6 @@ HighchartsMore(Highcharts);
 })
 export class PathAnalysisComponent implements OnInit {
 
-  @ViewChild(MatMenuTrigger, { static: true, read: ElementRef })
-  userMenu: ElementRef<HTMLElement>;
-
   PATH_ANALYSIS = "ANALYTICS.PATH_ANALYSIS.PATH_ANALYSIS";
   PATH_ANALYSIS_BREADCRUMB = "ANALYTICS.PATH_ANALYSIS.PATH_ANALYSIS_BREADCRUMB";
   mainContentOptions = {
@@ -24,18 +21,30 @@ export class PathAnalysisComponent implements OnInit {
   activeSlide = this.PATH_ANALYSIS
 
 
+
+  timePeriodArr = ['Last 7 Days', 'Last 1 month', 'Last 3 months', 'Last 6 months'];
+  selectedPeriod = this.timePeriodArr[0];
+  startDate = null;
+  endDate = null;
+  formatedDate = null;
+  @ViewChild("rangePickerCal") rangePickerCal: any;
+  minDate: Date = new Date(new Date().setFullYear(new Date().getFullYear() - 1));
+  maxDate: Date = new Date();
+
+
+
   ngOnInit() {
     this.createSankeyChart()
   }
 
-  get userMenuData() {
-    return {
-      menuWidth: this.userMenu.nativeElement.clientWidth
-    };
+  getWidthOfDropdown(elementName){
+    console.log(document.getElementById(elementName));
+    
+    return document.getElementById(elementName).offsetWidth;
   }
 
-  createSankeyChart(){
-    let options:any = {
+  createSankeyChart() {
+    let options: any = {
       chart: {
         zoomType: 'xy',
         backgroundColor: '#1f2327',
@@ -44,67 +53,96 @@ export class PathAnalysisComponent implements OnInit {
         enabled: false
       },
       title: {
-          text: 'Estimated US Energy Consumption in 2022'
+        text: 'Estimated US Energy Consumption in 2022'
       },
       subtitle: {
-          text:''
+        text: ''
       },
       accessibility: {
-          point: {
-              valueDescriptionFormat: '{index}. {point.from} to {point.to}, ' +
-                  '{point.weight}.'
-          }
+        point: {
+          valueDescriptionFormat: '{index}. {point.from} to {point.to}, ' +
+            '{point.weight}.'
+        }
       },
       tooltip: {
-          headerFormat: null,
-          pointFormat:
-        '{point.fromNode.name} \u2192 {point.toNode.name}: {point.weight:.2f} ' +
-        'quads',
-          nodeFormat: '{point.name}: {point.sum:.2f} quads'
+        headerFormat: null,
+        pointFormat:
+          '{point.fromNode.name} \u2192 {point.toNode.name}: {point.weight:.2f} ' +
+          'quads',
+        nodeFormat: '{point.name}: {point.sum:.2f} quads'
       },
       series: [{
-          keys: ['from', 'to', 'weight'],
-  
-          nodes: [
-              {
-                id:"A"
-              },
-              {
-                id:"B"
-              },
-              {
-                id:"C"
-              },
-              {
-                id:"D",
-              },
-              {
-                id:"E"
-              },
-              {
-                id:"F"
-              },
-          ],
-  
-          data: [
+        keys: ['from', 'to', 'weight'],
 
-            ['A', 'D', 2],
-            ['B', 'D', 2],
-            ['C', 'D', 2],
-            ['A', 'E', 2],
-            ['B', 'F', 2],
-            ['D', 'F', 2],
-            ['D', 'E', 1],
-          ],
-          colorByPoint: true,
-          type: 'sankey',
-          name: 'Sankey demo series'
+        nodes: [
+          {
+            id: "A"
+          },
+          {
+            id: "B"
+          },
+          {
+            id: "C"
+          },
+          {
+            id: "D",
+          },
+          {
+            id: "E"
+          },
+          {
+            id: "F"
+          },
+        ],
+
+        data: [
+
+          ['A', 'D', 2],
+          ['B', 'D', 2],
+          ['C', 'D', 2],
+          ['A', 'E', 2],
+          ['B', 'F', 2],
+          ['D', 'F', 2],
+          ['D', 'E', 1],
+        ],
+        colorByPoint: true,
+        type: 'sankey',
+        name: 'Sankey demo series'
       }]
-  
+
+    }
+
+    Highcharts.chart('sankey-chart-div', options);
+
   }
 
-  Highcharts.chart('sankey-chart-div', options);
 
+
+  onPeriodChange(selectedVal) {
+    if (!this.timePeriodArr.includes(selectedVal)) {
+      this.openCalendar();
+    }
+    else {
+      this.selectedPeriod = selectedVal;
+      this.rangePickerCal.clearPeriod();
+      this.formatedDate = null;
+    }
+  }
+
+  openCalendar() {
+    this.rangePickerCal.openDatePicker();
+  }
+
+  onDateRangeSelected(dateRange) {
+    this.formatDateRange(dateRange.start,dateRange.end);
+  }
+  
+  formatDateRange(start, end) {
+    const options = { year: 'numeric', month: 'short', day: '2-digit' };
+    this.startDate = start;
+    this.endDate = end;
+    this.formatedDate=start.toLocaleDateString('en-US', options)+" - "+end.toLocaleDateString('en-US', options);
+    this.selectedPeriod=this.formatedDate;
   }
 
 
