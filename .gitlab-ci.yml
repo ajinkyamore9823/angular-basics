@@ -138,14 +138,14 @@ test:karma:
     - *node_script
     # - npm run tests-libs > tests-libs.log
     - npm run test-trip
-  coverage: '/Lines \W+: (\d+\.\d+)%.*/'
-  artifacts:
+  # coverage: '/Lines \W+: (\d+\.\d+)%.*/'
+  # artifacts:
     paths:
       - coverage/
-      - tests-libs.log
+      # - tests-libs.log
     when: always
     expire_in: 5 days
-  when: manual
+  # when: manual
   tags:
     - dp_shell_01
     # - shell_fmp_01
