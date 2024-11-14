@@ -1003,11 +1003,9 @@
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
-            "tsConfig": "projects/analytics-lib/tsconfig.spec.json",
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ]
+            "main": "projects/certificate-management-lib/src/test.ts",
+            "tsConfig": "projects/certificate-management-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/certificate-management-lib/karma.conf.js"
           }
         }
       }
