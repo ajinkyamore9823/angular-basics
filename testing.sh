@@ -1,3 +1,3 @@
 #!/bin/bash
 
-npm run test-trip2 > test.log
+npm run tests-libs > test.log
