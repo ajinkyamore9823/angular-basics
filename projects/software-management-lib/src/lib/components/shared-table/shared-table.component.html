@@ -181,12 +181,14 @@
       </div>
 
       <div *ngIf="activeTab == PACKAGE_COMPONENTS">
+        <div class="kamp-theme-pd-r-pd-l">
         <app-nested-collapsible-table
           [forSoftware]="false"
           [dataSource]="dataSource.data"
           [openedElement]="0"
         >
         </app-nested-collapsible-table>
+      </div>
       </div>
     </div>
   </div>
