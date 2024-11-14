@@ -217,27 +217,15 @@
     <ng-template matMenuContent>
 
       <div [style.min-width.px]="getWidthOfDropdown('timeSelection')">
-        <div class="app-select-dropdown">
-          <div class="app-select-options">
-            <mat-option class="select-time-option" (click)="onPeriodChange(period)"
-              [class.active-option]="selectedPeriod==period" *ngFor="let period of timePeriodArr" [value]="period">
-              <span class="kamp-selection-panel-checkbox">
-                <img class="disp-none" [class.selection-check]="selectedPeriod==period"
+          <div class="select-time-option" (click)="onPeriodChange(period)" [class.active-option]="selectedPeriod==period" *ngFor="let period of timePeriodArr">
+            <span class="kamp-selection-panel-checkbox">
+              <img class="disp-none" [class.selection-check]="selectedPeriod==period"
                   src="assets/img/trip_selected_driver.png" alt="">
-              </span>
+          </span>
               {{period}}
-            </mat-option>
-            <mat-option class="select-time-option" (click)="openCalendar()"
-              [class.active-option]="selectedPeriod==formatedDate" [value]="formatedDate" title="{{formatedDate}}">
-              <span class="kamp-selection-panel-checkbox">
-                <img class="disp-none" [class.selection-check]="selectedPeriod==formatedDate"
-                  src="assets/img/trip_selected_driver.png" alt="">
-              </span>
-              <span class="date-txt">{{formatedDate ? formatedDate:"Custom"}}</span>
-            </mat-option>
           </div>
-        </div>
       </div>
+
     </ng-template>
   </mat-menu>
 

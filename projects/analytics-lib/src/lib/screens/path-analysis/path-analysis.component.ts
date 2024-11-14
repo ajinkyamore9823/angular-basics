@@ -22,7 +22,7 @@ export class PathAnalysisComponent implements OnInit {
 
 
 
-  timePeriodArr = ['Last 7 Days', 'Last 1 month', 'Last 3 months', 'Last 6 months'];
+  timePeriodArr = ['Last 7 Days', 'Last 1 month', 'Last 3 months', 'Last 6 months', 'Custom'];
   selectedPeriod = this.timePeriodArr[0];
   startDate = null;
   endDate = null;
