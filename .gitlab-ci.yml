@@ -136,7 +136,6 @@ test:karma:
   #   - BUILD-LIBS
   script:
     - *node_script
-    # - npm run tests-libs > tests-libs.log
     - npm run build-libs-all
     - npm run build:az-dev
     - npm run build:aws-dev
