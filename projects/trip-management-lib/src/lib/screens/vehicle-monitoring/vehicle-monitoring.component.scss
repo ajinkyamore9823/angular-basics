@@ -2203,7 +2203,7 @@ button>span {
 }
 
 .service-history-section-2 {
-  padding: 15px 12px;
+  padding: 15px 0px;
   background: var(--application-background-color-layer-3);
   margin-top: 25px;
   border-radius: 8px;
@@ -2212,6 +2212,7 @@ button>span {
     font-size: 16px;
     font-weight: 400px;
     margin-bottom: 20px;
+    padding-left: 15px;
   }
 
   .complete-icon {

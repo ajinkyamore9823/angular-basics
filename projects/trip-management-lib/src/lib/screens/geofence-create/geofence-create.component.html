@@ -268,6 +268,14 @@
                       <div id="geoFenceMap"></div>
                       <div class="map-search-input">
                         <input type="text" #mapSearchInput (keydown)="preventKeyEvents($event)" class="wd-200"/>
+                        <button
+                          *ngIf="mapSearchResults.length > 0"
+                          class="mat-icon-button sidenav-toggle-button close-btn"
+                          (click)="clearSearchSuggestions()" aria-label="close">
+                          <mat-icon aria-label="Menu" class="material-icons close-icon-2"
+                                >close</mat-icon
+                              >
+                        </button>
                         <button class="btn btn-primary search-btn" (click)="mapSearch()">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SEARCH' | translate}}</button>
                         <button *ngIf="mapSearchResults.length" class="btn btn-secondary clear-btn" (click)="resetShapeDetails()">{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CLEAR' | translate}}</button>
                         <div #resultList class="mr-t-10">

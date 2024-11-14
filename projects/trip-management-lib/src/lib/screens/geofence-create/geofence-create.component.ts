@@ -761,6 +761,9 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
   checkMultipleSpace(ele) {
     ele.value = ele.value.replace(/ {2,}/g, ' ').trim();
   }
+  clearSearchSuggestions() {
+    this.mapSearchResults = [];
+  }
 
   afterSelectingShape(event) {
     this.selectedShapeOption = event.key;
