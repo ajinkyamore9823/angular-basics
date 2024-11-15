@@ -3,6 +3,9 @@ import { DateRange } from '@angular/material/datepicker';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
 import Highcharts from 'highcharts';
+import drilldown from 'highcharts/modules/drilldown';
+
+drilldown(Highcharts);
 
 @Component({
   selector: 'lib-usage-behaviour-dashboard',
@@ -36,7 +39,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   ngOnInit() {
     this.selectAllCard(0);
     this.totalTimeGraph();
-    this.userVsDatesGraph();
+    this.drillDownGraph();
     this.usersByTime();
     this.userEngagementGraph();
   }
@@ -44,7 +47,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   @HostListener('window:resize', ['$event'])
   onResized(event: Event) {
     this.totalTimeGraph();
-    this.userVsDatesGraph();
+    this.drillDownGraph();
     this.usersByTime();
     this.userEngagementGraph();
   }
@@ -88,13 +91,12 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.startDate = start;
     this.endDate = end;
     this.formatedDate=start.toLocaleDateString('en-US', options)+" - "+end.toLocaleDateString('en-US', options);
-    // console.log(this.formatedDate);
     this.selectedPeriod=this.formatedDate;
   }
 
   selectAllCard(i: number) {
     this.selectedCardIndex = i;
-    this.userVsDatesGraph();
+    this.drillDownGraph();
   }
 
   getBorderOnSelection(index: number) {
@@ -105,32 +107,103 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     }
   }
 
-  chartData = [
-    {
-      yAxisTitle: 'Users',
-      yAxisUnit: ' users',
-      data: [150, 200, 180, 220, 140, 160, 190],
-      categories: ['18 Oct', '19 Oct', '20 Oct', '21 Oct', '22 Oct', '23 Oct', '24 Oct']
+  chartData = {
+    "summary": {
+      "totalUsers": "18,345",
+      "totalDrives": "60,436",
+      "totalDataUsage": "32 GB",
+      "avgDriveDuration": "85m 44s"
     },
+    "yAxisTitle": "Users",
+    "yAxisUnit": "users",
+    "seriesData": [
     {
-      yAxisTitle: 'Total Drives',
-      yAxisUnit: ' drives',
-      data: [500, 600, 700, 800, 900, 1000, 1100],
-      categories: ['18 Oct', '19 Oct', '20 Oct', '21 Oct', '22 Oct', '23 Oct', '24 Oct']
-    },
-    {
-      yAxisTitle: 'Data Usage in GB',
-      yAxisUnit: ' GB',
-      data: [50, 45, 100, 32, 68, 128, 32],
-      categories: ['18 Oct', '19 Oct', '20 Oct', '21 Oct', '22 Oct', '23 Oct', '24 Oct']
-    },
-    {
-      yAxisTitle: 'Avg. Duration',
-      yAxisUnit: ' m/s',
-      data: [150, 200, 180, 220, 140, 160, 190],
-      categories: ['18 Oct', '19 Oct', '20 Oct', '21 Oct', '22 Oct', '23 Oct', '24 Oct']
+      "name": "Months",
+      "data": [
+        {
+          "name": "January",
+          "y": 29,
+          "drilldown": "jan"
+        },
+        {
+          "name": "February",
+          "y": 71,
+          "drilldown": "feb"
+        },
+        {
+          "name": "March",
+          "y": 106,
+          "drilldown": "mar"
+        }
+      ]
     }
-  ];
+  ],
+    "drilldownData": [
+      {
+        "id": "jan",
+        "name": "January",
+        "data": [
+          ["1 Jan", 5],
+          ["2 Jan", 10],
+          ["3 Jan", 15],
+          ["4 Jan", 25],
+          ["5 Jan", 30],
+          ["6 Jan", 35],
+          ["7 Jan", 15],
+          ["8 Jan", 5],
+          ["9 Jan", 10],
+          ["10 Jan", 15],
+          ["11 Jan", 25],
+          ["12 Jan", 30],
+          ["13 Jan", 35],
+          ["14 Jan", 15],
+          ["15 Jan", 5],
+          ["16 Jan", 10],
+          ["17 Jan", 15],
+          ["18 Jan", 25],
+          ["19 Jan", 30],
+          ["20 Jan", 35],
+          ["21 Jan", 25],
+          ["22 Jan", 30],
+          ["23 Jan", 35],
+          ["24 Jan", 15],
+          ["25 Jan", 5],
+          ["26 Jan", 10],
+          ["27 Jan", 15],
+          ["28 Jan", 25],
+          ["29 Jan", 30],
+          ["30 Jan", 35],
+          ["31 Jan", 35],
+        ]
+      },
+      {
+        "id": "feb",
+        "name": "February",
+        "data": [
+          ["1 Feb", 7],
+          ["2 Feb", 12],
+          ["3 Feb", 20],
+          ["4 Feb", 24],
+          ["5 Feb", 40],
+          ["6 Feb", 15],
+          ["7 Feb", 30]
+        ]
+      },
+      {
+        "id": "mar",
+        "name": "March",
+        "data": [
+          ["1 Mar", 8],
+          ["2 Mar", 14],
+          ["3 Mar", 22],
+          ["4 Mar", 22],
+          ["5 Mar", 22],
+          ["6 Mar", 22],
+          ["7 Mar", 22]
+        ]
+      }
+    ]
+  }
 
   tableDetails = [
     {
@@ -165,13 +238,11 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     },
   ];
 
-  userVsDatesGraph() {
-    const selectedChartData = this.chartData[this.selectedCardIndex];
-
+  drillDownGraph() {
     this.options = {
       chart: {
-        type: 'line',
-        backgroundColor: '#202C33'
+        type: 'column',
+        backgroundColor: '#202C33',
       },
       credits: {
         enabled: false
@@ -183,10 +254,14 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         enabled: false
       },
       xAxis: {
-        categories: selectedChartData.categories,
+        type: 'category',
         labels: {
-          style: {
-            color: '#a9adb2'
+          // style: {
+          //   color: '#a9adb2!important',
+          //   textDecoration: 'none!important'
+          // }
+          formatter: function () {
+            return '<span style="color: #a9adb2; text-decoration: "none">' + this.value + '</span>';
           }
         },
         lineWidth: 0,
@@ -195,9 +270,8 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         gridLineWidth: 0,
       },
       yAxis: {
-        min: 0,
         title: {
-          text: selectedChartData.yAxisTitle,
+          text: this.chartData.yAxisTitle,
           style: {
             color: '#B1B1B1'
           }
@@ -211,7 +285,19 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         gridLineDashStyle: 'Dash',
         gridLineWidth: 1
       },
+      plotOptions: {
+        series: {
+          borderWidth: 0,
+          pointWidth: 30,
+          borderRadius: 20,
+          dataLabels: {
+            enabled: false,
+          },
+          color: '#C1D82F',
+        },
+      },
       tooltip: {
+        useHTML: true,
         backgroundColor: '#04304C',
         borderColor: '#C1D82F',
         borderWidth: 1,
@@ -219,28 +305,45 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           color: '#FFFFFF'
         },
         formatter: function () {
-          return `<div style="color: #FFFFFF;">${this.x}: ${this.y} ${selectedChartData.yAxisUnit}</div>`;
+          return `<div style="font-size: 13px;">${this.point.name}: ${this.y} </div>`;
         }
       },
-      plotOptions: {
-        line: {
-          dataLabels: {
-            enabled: false
+      series: this.chartData.seriesData,
+      drilldown: {
+        breadcrumbs: {
+          position: {
+            align: 'right'
           },
-          marker: {
-            enabled: false
+          buttonTheme: {
+            style: {
+              color: '#C1D82F',
+              fontSize: '14px',
+              fontWeight: 'bold',
+            },
+            states: {
+              hover: {
+                style: {
+                  color: 'White',
+                  fontSize: '14px',
+                  fontWeight: 'bold',
+                  opacity: 1
+                }
+              },
+              select: {
+                style: {
+                  color: 'White',
+                  fontSize: '14px',
+                  fontWeight: 'bold',
+                  backgroundColor: '#04304C'
+                }
+              }
+            }
           },
-          enableMouseTracking: true
-        }
-      },
-      series: [{
-        name: '',
-        data: selectedChartData.data,
-        color: '#C1D82F'
-      }]
+        },
+        series: this.chartData.drilldownData,
+      }
     }
     Highcharts.chart('Graph1', this.options);
-
   }
 
 
@@ -266,6 +369,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       },
       xAxis: {
         categories: ['Here Navigation', 'AirConsole', 'HVAC', 'Launcher', 'Phone', 'PhoneBook'],
+        // categories: this.timeData.totalTimes.map(app => app.application),
         labels: {
           overflow: 'justify',
           style: {
@@ -321,6 +425,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       series: [{
         name: 'Time',
         data: [90, 74, 85, 55, 40, 35],
+        // data: this.timeData.totalTimes.map(app => app.timeDuration),
         color: '#C1D82F'
       }]
     }
