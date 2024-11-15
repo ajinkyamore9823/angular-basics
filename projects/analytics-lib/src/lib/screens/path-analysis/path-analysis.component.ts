@@ -33,10 +33,10 @@ export class PathAnalysisComponent implements OnInit {
 
 
   startPointArray = [
-    {name :'Navigation', value :'Navigation', isSelected:false},
-    {name :'Phonebook', value :'Navigation', isSelected:true},
-    {name :'Airconsole', value :'Navigation', isSelected:true},
-    {name :'HVAC', value :'Navigation', isSelected:true},
+    { name: 'Navigation', value: 'Navigation', isSelected: false },
+    { name: 'Phonebook', value: 'Navigation', isSelected: true },
+    { name: 'Airconsole', value: 'Navigation', isSelected: true },
+    { name: 'HVAC', value: 'Navigation', isSelected: true },
   ]
 
 
@@ -44,9 +44,9 @@ export class PathAnalysisComponent implements OnInit {
     this.createSankeyChart()
   }
 
-  getWidthOfDropdown(elementName){
+  getWidthOfDropdown(elementName) {
     console.log(document.getElementById(elementName));
-    
+
     return document.getElementById(elementName).offsetWidth;
   }
 
@@ -141,18 +141,18 @@ export class PathAnalysisComponent implements OnInit {
   }
 
   onDateRangeSelected(dateRange) {
-    this.formatDateRange(dateRange.start,dateRange.end);
+    this.formatDateRange(dateRange.start, dateRange.end);
   }
-  
+
   formatDateRange(start, end) {
     const options = { year: 'numeric', month: 'short', day: '2-digit' };
     this.startDate = start;
     this.endDate = end;
-    this.formatedDate=start.toLocaleDateString('en-US', options)+" - "+end.toLocaleDateString('en-US', options);
-    this.selectedPeriod=this.formatedDate;
+    this.formatedDate = start.toLocaleDateString('en-US', options) + " - " + end.toLocaleDateString('en-US', options);
+    this.selectedPeriod = this.formatedDate;
   }
 
-  resetStartPointDropdown(){
+  resetStartPointDropdown() {
     this.startPointArray.forEach(element => {
       element.isSelected = false;
     });
