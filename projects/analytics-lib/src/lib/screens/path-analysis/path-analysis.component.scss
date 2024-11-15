@@ -204,24 +204,38 @@
   padding: 12px 20px;
   border-bottom: 1px solid var(--input-border);
   padding-left: 35px;
+
+  .kamp-selection-panel-checkbox {
+    width: 12px;
+    height: 12px;
+  }
+  
+  .disp-none {
+    display: none;
+  }
+  
+  .selection-check {
+    display: inline-block !important;
+    gap: 12px;
+  }
+  
+  
+  .active-option {
+    background-color: #2F404C !important;
+    padding-left: 15px;
+  }
+
 }
 
-.kamp-selection-panel-checkbox {
-  width: 12px;
-  height: 12px;
+
+.path-analysis-disable-input{
+  pointer-events: none;
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-.disp-none {
-  display: none;
-}
-
-.selection-check {
-  display: inline-block !important;
-  gap: 12px;
-}
-
-
-.active-option {
-  background-color: #2F404C !important;
-  padding-left: 15px;
+.path-analysis-chart-div{
+  border-top: 1px solid #546271;
+  margin-top: 20px;
+  margin-bottom: 90px;
 }
