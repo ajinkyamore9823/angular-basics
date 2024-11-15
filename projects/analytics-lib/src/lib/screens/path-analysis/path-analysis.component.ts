@@ -32,6 +32,13 @@ export class PathAnalysisComponent implements OnInit {
   maxDate: Date = new Date();
 
 
+  startPointArray = [
+    {name :'Navigation', value :'Navigation', isSelected:false},
+    {name :'Phonebook', value :'Navigation', isSelected:true},
+    {name :'Airconsole', value :'Navigation', isSelected:true},
+    {name :'HVAC', value :'Navigation', isSelected:true},
+  ]
+
 
   ngOnInit() {
     this.createSankeyChart()
@@ -143,6 +150,12 @@ export class PathAnalysisComponent implements OnInit {
     this.endDate = end;
     this.formatedDate=start.toLocaleDateString('en-US', options)+" - "+end.toLocaleDateString('en-US', options);
     this.selectedPeriod=this.formatedDate;
+  }
+
+  resetStartPointDropdown(){
+    this.startPointArray.forEach(element => {
+      element.isSelected = false;
+    });
   }
 
 

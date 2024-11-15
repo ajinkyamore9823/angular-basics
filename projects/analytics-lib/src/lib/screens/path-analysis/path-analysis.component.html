@@ -35,11 +35,12 @@
         </div>
 
       </div>
-      <lib-calender-range-picker class="range-picker" [showCalenderIcon]="false" [minDate]="minDate" [maxDate]="maxDate" (dateRangeSelected)="onDateRangeSelected($event)" #rangePickerCal></lib-calender-range-picker>
+      <lib-calender-range-picker class="range-picker" [showCalenderIcon]="false" [minDate]="minDate" [maxDate]="maxDate"
+        (dateRangeSelected)="onDateRangeSelected($event)" #rangePickerCal></lib-calender-range-picker>
 
     </div>
 
-    
+
     <div class="page-top-cards-div">
 
       <div class="analysis-info-card active-card">
@@ -53,9 +54,9 @@
           <div class="card-label-text">
             Total Users
           </div>
-          
+
         </div>
-        
+
       </div>
 
       <div class="analysis-info-card">
@@ -69,9 +70,9 @@
           <div class="card-label-text">
             Total Drives
           </div>
-          
+
         </div>
-        
+
       </div>
 
       <div class="analysis-info-card">
@@ -85,13 +86,31 @@
           <div class="card-label-text">
             Avg. Drive Duration
           </div>
-          
+
         </div>
-        
+
       </div>
 
     </div>
 
+
+    <div class="div-for-dropdowns">
+
+      <div class="header-for-div">
+        <div class="starting-point-warning">
+          Select a Starting Point and events to View User Path
+        </div>
+
+        <div>
+          <button class="kamp-secondary-button-with-border">
+            <span>Clear events</span> 
+            <span><img src="assets/img/path-ana-close.svg" alt="" class="cross-image"></span>
+          </button>
+          
+        </div>
+      </div>
+
+    
 
     <div class="page-event-points-top-div">
 
@@ -99,7 +118,8 @@
         <div class="event-title">
           Start Point
         </div>
-        <div class="event-input-like-box" id="startPoint" #startPointDrop="matMenuTrigger" [matMenuTriggerFor]="startPointMenu">
+        <div class="event-input-like-box" id="startPoint" #startPointDrop="matMenuTrigger"
+          [matMenuTriggerFor]="startPointMenu">
           <div class="dropdown-label-and-value">
             Application
           </div>
@@ -112,6 +132,7 @@
 
         </div>
       </div>
+
       <div class="path-analysis-double-arrow">
         <img src="assets/img/icon/path-analysis-arrow.svg" alt="" class="double-arrow">
       </div>
@@ -131,6 +152,7 @@
 
         </div>
       </div>
+
       <div class="path-analysis-double-arrow">
         <img src="assets/img/icon/path-analysis-arrow.svg" alt="" class="double-arrow">
       </div>
@@ -150,6 +172,7 @@
 
         </div>
       </div>
+
       <div class="path-analysis-double-arrow">
         <img src="assets/img/icon/path-analysis-arrow.svg" alt="" class="double-arrow">
       </div>
@@ -169,6 +192,7 @@
 
         </div>
       </div>
+
       <div class="path-analysis-double-arrow">
         <img src="assets/img/icon/path-analysis-arrow.svg" alt="" class="double-arrow">
       </div>
@@ -188,22 +212,12 @@
 
         </div>
       </div>
-    </div>
-
-    <div class="initial-no-chart-div">
-      <div>
-        <img src="assets/img/path-ana-please-select-start.svg" alt="" class="path-please-select-img">
-      </div>
-      <div class="please-select-text">
-        Please select start point/application to view the user path.
-      </div>
 
     </div>
 
+  </div>
 
     <!-- <div class="sankey-chart" id="sankey-chart-div"></div> -->
-
-
 
   </div>
 
@@ -241,27 +255,40 @@
     </ng-template>
   </mat-menu>
 
-  <mat-menu class="path-analysis-menu-dropdown" #startPointMenu="matMenu" xPosition="after">
+  <mat-menu class="path-analysis-menu-dropdown" #startPointMenu="matMenu" xPosition="after" yPosition="below">
     <ng-template matMenuContent>
-      <div [style.min-width.px]="getWidthOfDropdown('startPoint')" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+      <div [style.min-width.px]="getWidthOfDropdown('startPoint')" (click)="$event.stopPropagation()"
+        (keydown)="$event.stopPropagation()">
 
         <div class="select-dropdown-for-path">
-          <div class="select-warning">
-            Select max 2 properties
+          <div class="kamp-input-box analysis-search-wrapper">
+            <input class="kamp-input search-fake-dropdown" placeholder="{{'COMMON.SEARCH'|translate}}" type="text"
+              (keydown)="$event.stopPropagation()">
+            <img class="dropdown-search-icon" src="assets/img/search-icon.svg" alt="">
           </div>
-          <div class="select-options-for-path-drop">
-            <mat-checkbox class="drop-option-checkbox">Select All</mat-checkbox>
-            <mat-checkbox class="drop-option-checkbox">Navigation</mat-checkbox>
-            <mat-checkbox class="drop-option-checkbox">Phonebook</mat-checkbox>
-            <mat-checkbox class="drop-option-checkbox">Airconsole</mat-checkbox>
-            <mat-checkbox class="drop-option-checkbox">HVAC</mat-checkbox>
 
+          <div class="select-options-for-path-drop">
+            <div *ngFor="let item of startPointArray" class="drop-option-checkbox">
+              <mat-checkbox [value]="item.value" [checked]="item.isSelected">{{item.name}}</mat-checkbox>
+            </div>            
+          </div>
+
+          <div class="dropdown-reset-btn">
+            <button class="kamp-primary-button analysis-round-btn" (click)="startPointDrop.closeMenu(); resetStartPointDropdown()">Reset</button>
+            <button class="kamp-primary-button analysis-round-btn" (click)="startPointDrop.closeMenu()" >Confirm</button>
           </div>
 
         </div>
-
-
       </div>
     </ng-template>
   </mat-menu>
+
+
+
+
+
+
+
+
+
 </base-layout>
