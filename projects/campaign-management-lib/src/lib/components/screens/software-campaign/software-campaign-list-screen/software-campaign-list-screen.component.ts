@@ -315,6 +315,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
             type:TOASTER_TYPES.SUCCESS
           },
         });
+        this.selectedItems = [];
+        this.isSelected = false;
         setTimeout(() => {
           dialogRefSuccess.close();
         }, 3000);
@@ -323,19 +325,23 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       (error) => {
         console.error('Error occurred while approving campaigns:', error);
         dialogRefProcessing.close();
-        const dialogRefError = this.dialog.open(PopupComponent, {
-          data: {
-            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR',
-            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR_DESC',
-            showLoading: false,
-            type:TOASTER_TYPES.ERROR
-          },
-        });
-        setTimeout(() => {
-          dialogRefError.close();
-        }, 2000);
+        this.handleError('SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR_DESC');
       }
     );
+  }
+  handleError(errorMessage: string) {
+    const dialogRefError = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR',
+        description: errorMessage,
+        showLoading: false,
+        type: TOASTER_TYPES.ERROR
+      },
+    });
+    
+    setTimeout(() => {
+      dialogRefError.close();
+    }, 2000);
   }
 
   /*
@@ -369,6 +375,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
             type:TOASTER_TYPES.SUCCESS
           },
         });
+        this.selectedItems = [];
+        this.isSelected = false;
         setTimeout(() => {
           dialogRefSuccess.close();
         }, 3000);
@@ -377,17 +385,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       (error) => {
         console.error('Error occurred while rejecting campaigns:', error);
         dialogRefProcessing.close();
-        const dialogRefError = this.dialog.open(PopupComponent, {
-          data: {
-            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR',
-            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR_REJECT_CAMPAIGN',
-            showLoading: false,
-            type:TOASTER_TYPES.ERROR
-          },
-        });
-        setTimeout(() => {
-          dialogRefError.close();
-        }, 2000);
+        this.handleError('SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR_REJECT_CAMPAIGN');
       }
     );
   }
