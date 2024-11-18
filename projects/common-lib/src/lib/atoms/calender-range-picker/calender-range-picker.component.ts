@@ -17,11 +17,11 @@ export class CalenderRangePickerComponent implements OnInit {
   @Input('showCalenderIcon') showCalenderIcon:any;
   @Input('minDate') minDate:any;
   @Input('maxDate') maxDate:any;
-  @ViewChild('picker') picker: MatDateRangePicker<Date>;
+  @ViewChild('picker') picker:any;
   dateRangeForm:FormGroup;
   lastValidRange = { startDate: null, endDate: null };
   skipReset = false;
-  exampleHeader = ExampleHeader;
+  calenderHeader = CalenderHeader;
 
   constructor(private fb:FormBuilder){}
   
@@ -86,9 +86,8 @@ export class CalenderRangePickerComponent implements OnInit {
   standalone: true,
   imports: [MatButtonModule, MatIconModule],
 })
-export class ExampleHeader<D> implements OnDestroy {
+export class CalenderHeader<D> implements OnDestroy {
   private _destroyed = new Subject<void>();
-  calenderRangePickerComponent=CalenderRangePickerComponent;
 
   constructor(
     private _calendar: MatCalendar<D>,
