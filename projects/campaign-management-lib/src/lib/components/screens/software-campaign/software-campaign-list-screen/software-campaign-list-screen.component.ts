@@ -342,6 +342,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     setTimeout(() => {
       dialogRefError.close();
     }, 2000);
+    this.getAllCampaigns();
   }
 
   /*
@@ -359,7 +360,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         type:TOASTER_TYPES.LOADING
       },
     });
-    const campaignIds = selectedItems.map(item => (item.data.id));
+    const campaignIds = selectedItems.filter(item => item.data.id !== undefined).map(item => (item.data.id));
     const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
       campaignIds: campaignIds,
     };
