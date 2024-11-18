@@ -389,7 +389,7 @@ export class PathAnalysisComponent implements OnInit {
           allowOverlap: true,
           nodeFormat: `<div>{point.name}</div> <br> <div>{point.description}</div>`,
           style: {
-            fontSize: '14px',
+            fontSize: '13px',
             color: '#FFF',
             fontFamily: 'work sans'
           },
@@ -399,7 +399,7 @@ export class PathAnalysisComponent implements OnInit {
           verticalAlign: 'top',
           align: 'left',
           x: 20,
-          y: 5
+          y: 1
 
         },
 
