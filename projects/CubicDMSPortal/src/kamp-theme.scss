@@ -913,6 +913,11 @@ datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
 //*******************************************************
 // mat checkbox css
 
+.mat-checkbox-disabled {
+  cursor: not-allowed !important;
+  opacity: 0.5;
+}
+
 .mat-checkbox-frame {
   border: var(--checkbox-border-color) 1px solid !important;
   border-radius: 2px !important;

@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import Highcharts from 'highcharts';
 import HighchartsMore from 'highcharts/highcharts-more';
 import highchartsSankey from 'highcharts/modules/sankey';
+import { event } from 'jquery';
 
 highchartsSankey(Highcharts);
 HighchartsMore(Highcharts);
@@ -23,7 +24,7 @@ export class PathAnalysisComponent implements OnInit {
 
 
 
-  timePeriodArr = ['Last 7 Days', 'Last 1 month', 'Last 3 months', 'Last 6 months', 'Custom'];
+  timePeriodArr = ['Last 7 Days', 'Last 1 month', 'Last 3 months', 'Last 6 months'];
   selectedPeriod = this.timePeriodArr[0];
   startDate = null;
   endDate = null;
@@ -35,38 +36,41 @@ export class PathAnalysisComponent implements OnInit {
 
   startPointArray = [
     { name: 'Navigation', value: 'Navigation', isSelected: false },
-    { name: 'Phonebook', value: 'Navigation', isSelected: true },
-    { name: 'Airconsole', value: 'Navigation', isSelected: true },
-    { name: 'HVAC', value: 'Navigation', isSelected: true },
+    { name: 'Phonebook', value: 'Phonebook', isSelected: false },
+    { name: 'Airconsole', value: 'Airconsole', isSelected: false },
+    { name: 'HVAC', value: 'HVAC', isSelected: false },
   ]
 
   stepOneArray = [
     { name: 'Navigation', value: 'Navigation', isSelected: false },
-    { name: 'Phonebook', value: 'Navigation', isSelected: true },
-    { name: 'Airconsole', value: 'Navigation', isSelected: true },
-    { name: 'HVAC', value: 'Navigation', isSelected: true },
+    { name: 'Phonebook', value: 'Phonebook', isSelected: false },
+    { name: 'Airconsole', value: 'Airconsole', isSelected: false },
+    { name: 'HVAC', value: 'HVAC', isSelected: false },
   ]
 
   stepTwoArray = [
     { name: 'Navigation', value: 'Navigation', isSelected: false },
-    { name: 'Phonebook', value: 'Navigation', isSelected: true },
-    { name: 'Airconsole', value: 'Navigation', isSelected: true },
-    { name: 'HVAC', value: 'Navigation', isSelected: true },
+    { name: 'Phonebook', value: 'Phonebook', isSelected: false },
+    { name: 'Airconsole', value: 'Airconsole', isSelected: false },
+    { name: 'HVAC', value: 'HVAC', isSelected: false },
   ]
 
   stepThreeArray = [
     { name: 'Navigation', value: 'Navigation', isSelected: false },
-    { name: 'Phonebook', value: 'Navigation', isSelected: true },
-    { name: 'Airconsole', value: 'Navigation', isSelected: true },
-    { name: 'HVAC', value: 'Navigation', isSelected: true },
+    { name: 'Phonebook', value: 'Phonebook', isSelected: false },
+    { name: 'Airconsole', value: 'Airconsole', isSelected: false },
+    { name: 'HVAC', value: 'HVAC', isSelected: false },
   ]
 
   stepFourArray = [
     { name: 'Navigation', value: 'Navigation', isSelected: false },
-    { name: 'Phonebook', value: 'Navigation', isSelected: true },
-    { name: 'Airconsole', value: 'Navigation', isSelected: true },
-    { name: 'HVAC', value: 'Navigation', isSelected: true },
+    { name: 'Phonebook', value: 'Phonebook', isSelected: false },
+    { name: 'Airconsole', value: 'Airconsole', isSelected: false },
+    { name: 'HVAC', value: 'HVAC', isSelected: false },
   ]
+
+  startPointSelectedCache = [];
+  stepOneSelectedCache = [];
 
   isStepStartDisable = false;
   isStepOneDisable = true;
@@ -75,13 +79,12 @@ export class PathAnalysisComponent implements OnInit {
   isStepFourDisable = true;
   showChart = false;
 
-  constructor(private changeDetectorRef:ChangeDetectorRef){
+  constructor(private changeDetectorRef: ChangeDetectorRef) {
 
   }
 
 
   ngOnInit() {
-
   }
 
   getWidthOfDropdown(elementName) {
@@ -116,6 +119,8 @@ export class PathAnalysisComponent implements OnInit {
     this.selectedPeriod = this.formatedDate;
   }
 
+  // ---------------------------- start point functions start ---------------------------- 
+
   resetStartPointDropdown() {
     this.startPointArray.forEach(element => {
       element.isSelected = false;
@@ -123,13 +128,26 @@ export class PathAnalysisComponent implements OnInit {
   }
 
   confirmStartPoint() {
+    this.startPointArray = JSON.parse(JSON.stringify(this.startPointSelectedCache));
     this.isStepOneDisable = false;
     this.showChart = true;
     this.changeDetectorRef.detectChanges();
-    this.createSankeyChart();
+    this.getChartData();
   }
 
+  onStartPointCheckboxChange(event, item) {
+    let ind = this.startPointSelectedCache.findIndex(ele => ele.value === item.value);
+    this.startPointSelectedCache[ind].isSelected = event.checked;
+  }
 
+  onStartPointMenuOpen() {
+    this.startPointSelectedCache = JSON.parse(JSON.stringify(this.startPointArray));
+  }
+
+  // ---------------------------- start point functions end ---------------------------- 
+
+
+  // ---------------------------- step one functions start ---------------------------- 
 
   resetStepOneDropdown() {
     this.stepOneArray.forEach(element => {
@@ -138,11 +156,25 @@ export class PathAnalysisComponent implements OnInit {
   }
 
   confirmStepOnePoint() {
+    this.stepOneArray = JSON.parse(JSON.stringify(this.stepOneSelectedCache));
     this.isStepStartDisable = true
     this.isStepTwoDisable = false;
+    this.getChartData();
   }
 
+  onStepOneMenuOpen() {
+    this.stepOneSelectedCache = JSON.parse(JSON.stringify(this.stepOneArray));
+  }
 
+  onStepOneCheckboxChange(event, item) {
+    let ind = this.stepOneSelectedCache.findIndex(ele => ele.value === item.value);
+    this.stepOneSelectedCache[ind].isSelected = event.checked;
+  }
+
+  // ---------------------------- step one functions end ---------------------------- 
+
+
+  // ---------------------------- step two functions start ---------------------------- 
 
   resetStepTwoDropdown() {
     this.stepTwoArray.forEach(element => {
@@ -153,9 +185,20 @@ export class PathAnalysisComponent implements OnInit {
   confirmStepTwoPoint() {
     this.isStepOneDisable = true
     this.isStepThreeDisable = false;
+    this.getChartData();
+  }
+
+  onStepTwoCheckboxChange(event, item) {
+    let ind = this.stepTwoArray.findIndex(ele => ele.value === item.value);
+    this.stepTwoArray[ind].isSelected = event.checked;
+    this.confirmStepTwoPoint();
   }
 
 
+  // ---------------------------- step two functions end ---------------------------- 
+
+
+  // ---------------------------- step three functions start ---------------------------- 
 
   resetStepThreeDropdown() {
     this.stepThreeArray.forEach(element => {
@@ -166,9 +209,20 @@ export class PathAnalysisComponent implements OnInit {
   confirmStepThreePoint() {
     this.isStepTwoDisable = true;
     this.isStepFourDisable = false;
+    this.getChartData();
+  }
+
+  onStepThreeCheckboxChange(event, item) {
+    let ind = this.stepThreeArray.findIndex(ele => ele.value === item.value);
+    this.stepThreeArray[ind].isSelected = event.checked;
+    this.confirmStepThreePoint();
   }
 
 
+  // ---------------------------- step three functions end ---------------------------- 
+
+
+  // ---------------------------- step four functions start ---------------------------- 
 
   resetStepFourDropdown() {
     this.stepFourArray.forEach(element => {
@@ -178,7 +232,23 @@ export class PathAnalysisComponent implements OnInit {
 
   confirmStepFourPoint() {
     this.isStepThreeDisable = true;
+    this.getChartData();
   }
+
+  onStepFourCheckboxChange(event, item) {
+    let ind = this.stepFourArray.findIndex(ele => ele.value === item.value);
+    this.stepFourArray[ind].isSelected = event.checked;
+    this.confirmStepFourPoint();
+  }
+
+
+  // ---------------------------- step four functions end ---------------------------- 
+
+
+  getChartData() {
+    this.createSankeyChart();
+  }
+
 
 
   onClearEventsClick() {
@@ -193,6 +263,8 @@ export class PathAnalysisComponent implements OnInit {
     this.isStepTwoDisable = true;
     this.isStepThreeDisable = true;
     this.isStepFourDisable = true;
+
+    this.getChartData();
   }
 
   createSankeyChart() {
@@ -219,42 +291,78 @@ export class PathAnalysisComponent implements OnInit {
       tooltip: {
         headerFormat: null,
         pointFormat:
-          '{point.fromNode.name} \u2192 {point.toNode.name}: {point.weight:.2f} ' +
-          'quads',
-        // nodeFormat: '{point.name}: {point.sum:.2f} quads'
+          '{point.fromNode.name} \u2192 {point.toNode.name}: {point.weight} ',
+      },
+      plotOptions: {
+        sankey: {
+          nodeWidth: 16,
+          nodeAlignment: 'top',
+          nodePadding:25
+        }
       },
       series: [{
         keys: ['from', 'to', 'weight'],
         nodes: [
-          { id: 'A', name: 'Source A', description:'12000'},
-          { id: 'B', name: 'Source B' , description:'2000'},
-          { id: 'C', name: 'Source C', description:'5000'},
-          { id: 'D', name: 'Source D', description:'6000'},
-          { id: 'E', name: 'Source E', description:'8000'}
+          { id: 'Here Navigation', name: 'Here Navigation', description: '324100' },
+          { id: 'HVAC', name: 'HVAC', description: '324100' },
+          { id: 'Search charging point', name: 'Search charging point', description: '187900' },
+          { id: 'Phone', name: 'Phone', description: '87900' },
+          { id: 'Parkopedia', name: 'Parkopedia', description: '37600' },
+          { id: 'Airconsole', name: 'Airconsole', description: '7600' },
+          { id: 'Temp Setting', name: 'Temp Setting', description: '30000' },
+          { id: 'Navigate charging station', name: 'Navigate charging station', description: '89900' },
+          { id: 'Favourites', name: 'Favourites', description: '28500' },
+          { id: 'Check more routes', name: 'Check more routes', description: '11000' },
+          { id: 'Voice command', name: 'Voice command', description: '11000' },
+          { id: 'used Airconsole', name: 'used Airconsole', description: '89900' },
+          { id: 'Drop', name: 'Drop', description: '9900' },
+          { id: 'Select Charging station', name: 'Select Charging station', description: '72000' },
+          { id: 'Phone', name: 'Phone', description: '2900' },
+          { id: 'Payment completed', name: 'Payment completed', description: '8700' },
+          { id: 'Failed Transaction', name: 'Failed Transaction', description: '2900' },
+          { id: 'Exit', name: 'Exit', description: '2200' },
+
+
         ],
 
         data: [
-          ['A', 'B', 5],
-          ['A', 'C', 3],
-          ['B', 'D', 2],
-          ['C', 'D', 3],
-          ['D', 'E', 4]
+          ['Here Navigation', 'Search charging point', 5],
+          ['Here Navigation', 'Phone', 3],
+          ['Here Navigation', 'Parkopedia', 2],
+          ['Here Navigation', 'Airconsole', 3],
+          ['HVAC', 'Temp Setting', 4],
+          ['Search charging point', 'Navigate charging station', 3],
+          ['Search charging point', 'Favourites', 2],
+          ['Search charging point', 'Check more routes', 3],
+          ['Search charging point', 'Voice command', 4],
+          ['Phone', 'Navigate charging station', 3],
+          ['Parkopedia', 'Navigate charging station', 2],
+          ['Navigate charging station', 'used Airconsole', 3],
+          ['Navigate charging station', 'Drop', 4],
+          ['Navigate charging station', 'Select Charging station', 3],
+          ['Favourites', 'used Airconsole', 2],
+          ['Check more routes', 'used Airconsole', 3],
+          ['used Airconsole', 'Payment completed', 4],
+          ['Select Charging station', 'Payment completed', 3],
+          ['Select Charging station', 'Exit', 2],
+          ['Drop', 'Failed Transaction', 1],
         ],
 
         dataLabels: {
           enabled: true,
-          nodeFormat:`<div>{point.name}</div> <br> <div>{point.description}</div>`,
+          allowOverlap: true,
+          nodeFormat: `<div>{point.name}</div> <br> <div>{point.description}</div>`,
           style: {
             fontSize: '14px',
             color: '#FFF',
-            fontFamily:'work sans'
+            fontFamily: 'work sans'
           },
           animation: {
             defer: 1500
           },
           verticalAlign: 'top',
           align: 'left',
-          x: 30,
+          x: 20,
           y: 5
 
         },

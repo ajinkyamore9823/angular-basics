@@ -43,9 +43,9 @@
 
     <div class="page-top-cards-div">
 
-      <div class="analysis-info-card active-card">
+      <div class="analysis-info-card"> <!-- add class active-card for active-->
         <div class="">
-          <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+          <img src="assets/img/path-analysis-users.svg" alt="" class="card-images">
         </div>
         <div class="card-data-right-part">
           <div class="card-value-text">
@@ -61,7 +61,7 @@
 
       <div class="analysis-info-card">
         <div class="">
-          <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+          <img src="assets/img/path-analysis-total-drivers.svg" alt="" class="card-images">
         </div>
         <div class="card-data-right-part">
           <div class="card-value-text">
@@ -119,7 +119,7 @@
             Start Point
           </div>
           <div class="event-input-like-box" id="startPoint" #startPointDrop="matMenuTrigger"
-            [matMenuTriggerFor]="startPointMenu">
+            [matMenuTriggerFor]="startPointMenu" (menuOpened)="onStartPointMenuOpen()">
             <div class="dropdown-label-and-value">
               Application
             </div>
@@ -141,8 +141,8 @@
           <div class="event-title">
             Step 1
           </div>
-          <div class="event-input-like-box" id="stepOne" #stepOneDrop="matMenuTrigger"
-            [matMenuTriggerFor]="stepOneMenu">
+          <div class="event-input-like-box" id="stepOne" #stepOneDrop="matMenuTrigger" [matMenuTriggerFor]="stepOneMenu"
+            (menuOpened)="onStepOneMenuOpen()">
             <div class="dropdown-label-and-value">
               Application
             </div>
@@ -225,7 +225,7 @@
 
     </div>
 
-    
+
 
   </div>
 
@@ -247,6 +247,17 @@
           </span>
           {{period}}
         </div>
+
+        <div class="select-time-option" (click)="openCalendar()" [class.active-option]="selectedPeriod==formatedDate"
+          title="{{formatedDate}}">
+          <span class="kamp-selection-panel-checkbox">
+            <img class="disp-none" [class.selection-check]="selectedPeriod==formatedDate"
+              src="assets/img/trip_selected_driver.png" alt="">
+          </span>
+          <span class="date-txt">{{formatedDate ? formatedDate:"Custom"}}</span>
+        </div>
+
+
       </div>
 
     </ng-template>
@@ -266,7 +277,8 @@
 
           <div class="select-options-for-path-drop">
             <div *ngFor="let item of startPointArray" class="drop-option-checkbox">
-              <mat-checkbox [value]="item.value" [checked]="item.isSelected">{{item.name}}</mat-checkbox>
+              <mat-checkbox [value]="item.value" [checked]="item.isSelected"
+                (change)="onStartPointCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
           </div>
 
@@ -296,7 +308,8 @@
 
           <div class="select-options-for-path-drop">
             <div *ngFor="let item of stepOneArray" class="drop-option-checkbox">
-              <mat-checkbox [value]="item.value" [checked]="item.isSelected">{{item.name}}</mat-checkbox>
+              <mat-checkbox [value]="item.value" [checked]="item.isSelected"
+                (change)="onStepOneCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
           </div>
 
@@ -318,23 +331,29 @@
         (keydown)="$event.stopPropagation()">
 
         <div class="select-dropdown-for-path">
-          <div class="kamp-input-box analysis-search-wrapper">
+          <!-- <div class="kamp-input-box analysis-search-wrapper">
             <input class="kamp-input search-fake-dropdown" placeholder="{{'COMMON.SEARCH'|translate}}" type="text"
               (keydown)="$event.stopPropagation()">
             <img class="dropdown-search-icon" src="assets/img/search-icon.svg" alt="">
+          </div> -->
+          <div class="select-max-2-div">
+            <div>
+              Select max 2 events
+            </div>
           </div>
 
           <div class="select-options-for-path-drop">
             <div *ngFor="let item of stepTwoArray" class="drop-option-checkbox">
-              <mat-checkbox [value]="item.value" [checked]="item.isSelected">{{item.name}}</mat-checkbox>
+              <mat-checkbox [value]="item.value" [checked]="item.isSelected"
+                (change)="onStepTwoCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
           </div>
 
           <div class="dropdown-reset-btn">
             <button class="kamp-primary-button analysis-round-btn"
               (click)="stepTwoDrop.closeMenu(); resetStepTwoDropdown()">Reset</button>
-            <button class="kamp-primary-button analysis-round-btn"
-              (click)="stepTwoDrop.closeMenu(); confirmStepTwoPoint()">Confirm</button>
+            <!-- <button class="kamp-primary-button analysis-round-btn"
+              (click)="stepTwoDrop.closeMenu(); confirmStepTwoPoint()">Confirm</button> -->
           </div>
 
         </div>
@@ -348,23 +367,30 @@
         (keydown)="$event.stopPropagation()">
 
         <div class="select-dropdown-for-path">
-          <div class="kamp-input-box analysis-search-wrapper">
+          <!-- <div class="kamp-input-box analysis-search-wrapper">
             <input class="kamp-input search-fake-dropdown" placeholder="{{'COMMON.SEARCH'|translate}}" type="text"
               (keydown)="$event.stopPropagation()">
             <img class="dropdown-search-icon" src="assets/img/search-icon.svg" alt="">
+          </div> -->
+
+          <div class="select-max-2-div">
+            <div>
+              Select max 2 events
+            </div>
           </div>
 
           <div class="select-options-for-path-drop">
             <div *ngFor="let item of stepThreeArray" class="drop-option-checkbox">
-              <mat-checkbox [value]="item.value" [checked]="item.isSelected">{{item.name}}</mat-checkbox>
+              <mat-checkbox [value]="item.value" [checked]="item.isSelected"
+                (change)="onStepThreeCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
           </div>
 
           <div class="dropdown-reset-btn">
             <button class="kamp-primary-button analysis-round-btn"
               (click)="stepThreeDrop.closeMenu(); resetStepThreeDropdown()">Reset</button>
-            <button class="kamp-primary-button analysis-round-btn"
-              (click)="stepThreeDrop.closeMenu(); confirmStepThreePoint()">Confirm</button>
+            <!-- <button class="kamp-primary-button analysis-round-btn"
+              (click)="stepThreeDrop.closeMenu(); confirmStepThreePoint()">Confirm</button> -->
           </div>
 
         </div>
@@ -378,23 +404,30 @@
         (keydown)="$event.stopPropagation()">
 
         <div class="select-dropdown-for-path">
-          <div class="kamp-input-box analysis-search-wrapper">
+          <!-- <div class="kamp-input-box analysis-search-wrapper">
             <input class="kamp-input search-fake-dropdown" placeholder="{{'COMMON.SEARCH'|translate}}" type="text"
               (keydown)="$event.stopPropagation()">
             <img class="dropdown-search-icon" src="assets/img/search-icon.svg" alt="">
+          </div> -->
+
+          <div class="select-max-2-div">
+            <div>
+              Select max 2 events
+            </div>
           </div>
 
           <div class="select-options-for-path-drop">
             <div *ngFor="let item of stepFourArray" class="drop-option-checkbox">
-              <mat-checkbox [value]="item.value" [checked]="item.isSelected">{{item.name}}</mat-checkbox>
+              <mat-checkbox [value]="item.value" [checked]="item.isSelected"
+                (change)="onStepFourCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
           </div>
 
           <div class="dropdown-reset-btn">
             <button class="kamp-primary-button analysis-round-btn"
               (click)="stepFourDrop.closeMenu(); resetStepFourDropdown()">Reset</button>
-            <button class="kamp-primary-button analysis-round-btn"
-              (click)="stepFourDrop.closeMenu(); confirmStepFourPoint()">Confirm</button>
+            <!-- <button class="kamp-primary-button analysis-round-btn"
+              (click)="stepFourDrop.closeMenu(); confirmStepFourPoint()">Confirm</button> -->
           </div>
 
         </div>

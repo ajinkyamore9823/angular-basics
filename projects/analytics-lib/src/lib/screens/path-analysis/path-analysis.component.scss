@@ -110,6 +110,13 @@
 
 .select-dropdown-for-path {
 
+  .select-max-2-div {
+    font-size: 16px;
+    padding: 12px 20px;
+    border-bottom: 1px solid #636465;
+    opacity: 0.5;
+  }
+
   .select-options-for-path-drop {
     display: flex;
     flex-direction: column;
@@ -209,11 +216,11 @@
     width: 12px;
     height: 12px;
   }
-  
+
   .disp-none {
     display: none;
   }
-  
+
   .selection-check {
     display: inline-block !important;
     gap: 12px;
@@ -228,14 +235,15 @@
 }
 
 
-.path-analysis-disable-input{
+.path-analysis-disable-input {
   pointer-events: none;
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.path-analysis-chart-div{
+.path-analysis-chart-div {
   border-top: 1px solid #546271;
   margin-top: 20px;
   margin-bottom: 90px;
+  min-height: 400px;
 }
