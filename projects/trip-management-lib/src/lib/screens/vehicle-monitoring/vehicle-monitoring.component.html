@@ -21,11 +21,11 @@
             </div>
             <div class="btn-container">
               <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="totalVehicles === 0"
-                (click)="onDownloadClick('XLS')">XLS</button>
+                (click)="onDownloadClick('XLS',$event)">XLS</button>
               <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="totalVehicles === 0"
-                (click)="onDownloadClick('CSV')">CSV</button>
+                (click)="onDownloadClick('CSV',$event)">CSV</button>
               <button [ngbTooltip]="downloadTooltip" tooltipClass="download-btn-class" container="body" placement="bottom" class="kamp-secondary-button-with-border option-btn" [disabled]="totalVehicles === 0"
-                (click)="onDownloadClick('PDF')">PDF</button>
+                (click)="onDownloadClick('PDF',$event)">PDF</button>
               </div>
 
               <ng-template #downloadTooltip>
@@ -56,9 +56,8 @@
                   {{'COMMON.NO_DATA_AVAILABLE' | translate}} </mat-option>
                 <mat-option *ngFor="let item of vehicleTypes" [value]="item">
                   <div class="option-name-class">
-                    <span class="panel-checkbox">
-                      <img class="disp-none wd" [class.selection-check]="item == selectedVehicleType" 
-                      src="assets/img/trip_selected_driver.png" alt="">
+                    <span *ngIf="item == selectedVehicleType">
+                      <img src="assets/img/trip_selected_driver.png" class="wd">
                     </span>
                     {{item}}
                   </div>
@@ -79,9 +78,8 @@
                     {{'COMMON.NO_DATA_AVAILABLE' | translate}} </mat-option>
                   <mat-option *ngFor="let item of fuelTypes" [value]="item">
                     <div class="option-name-class">
-                      <span class="panel-checkbox">
-                        <img class="disp-none wd" [class.selection-check]="item == selectedFuelType" 
-                        src="assets/img/trip_selected_driver.png" alt="">
+                      <span *ngIf="item == selectedFuelType" >
+                        <img class="wd" src="assets/img/trip_selected_driver.png" alt="">
                       </span>
                       {{item}}
                     </div>
@@ -316,14 +314,16 @@
                           {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MILEAGE'|translate}}
                         </span>
                         <div class="card-value-div">
-                          {{ selectedVehicle?.currentOdometerReading || 0 }} </div>
+                          {{ selectedVehicle?.currentOdometerReading || 0 }} {{ selectedVehicle?.userPrefUnitDistance === 'miles' 
+                          ? ('DRIVER_MANAGEMENT.DRIVER_HISTORY.MILES' | translate) 
+                          : ('DRIVER_MANAGEMENT.DRIVER_HISTORY.KM' | translate) }} </div>
                       </div>
                     </div>
 
                     <div class="col-md-4 card1 br-none">
                       <div class="card-inner-div">
-                        <span class="card-span">{{getVehicleType(selectedVehicle?.vin)}}</span>
-                        <div class="card-value-div"> {{getBatteryFuelVal(selectedVehicle?.vin)}} </div>
+                        <span class="card-span">{{getVehicleType()}}</span>
+                        <div class="card-value-div"> {{getBatteryFuelVal()}} </div>
                       </div>
                     </div>
 
@@ -421,7 +421,7 @@
                     <div class="progress-bar" [ngClass]="comp.status.toLowerCase()" [style.width.%]="comp.remainingLifePercentage"></div>
                   </div>
                   <div class="component-info">
-                    <div class="component-remaining">{{ comp.remainingMiles }} </div>
+                    <div class="component-remaining">{{ userPreDistance === 'miles' ? comp.remainingMiles : comp.remainingKilometers }} </div>
                     <div class="component-version">{{ comp.version }}</div>
                   </div>
                 
@@ -524,7 +524,7 @@
             </div>
           </div>
             <div class="map-id-container">
-              <div *ngIf="selectedVehicle" id="vehicleLocationMap"></div>
+              <div id="vehicleLocationMap"></div>
             </div>
           </div>
 
@@ -1070,6 +1070,118 @@
               </button>
             </div>
           </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="activeSlide == SERVICE_HISTORY">
+      <div class="service-history-section-1">
+        <div class="col-md-4 vehicle-image">
+          <img class="vehicle-img-size" [src]="vehicleImages[selectedVehicle?.tblVehicleType?.vehicleType]">
+        </div>
+        <div class="col display-web">
+          <div class="col-6 vehicle-card-border-right">
+            <div class="col-md-4 card1">
+              <div class="card-inner-div">
+                <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.MODEL'|translate}}</span>
+                <div class="card-value-div">
+                  {{ selectedVehicle?.tblVehicleModel&&selectedVehicle?.tblVehicleModel?.model.replace("STREETFIGHTER","SEDAN") || ''}}</div>
+                </div>
+            </div>
+    
+            <div class="col-md-4 card1 br-none">
+              <div class="card-inner-div">
+                <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.REGISTRATION_NO'|translate}}</span>
+                <div class="card-value-div">{{selectedVehicle?.licenceNo ? selectedVehicle?.licenceNo:selectedVehicle?.chassisNo}}</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="col-md-4 card1">
+              <div class="card-inner-div">
+                <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VIN'|translate}}</span>
+                <div class="card-value-div"> {{selectedVehicle?.vin}} </div>
+              </div>
+            </div>
+            <div class="col-md-4 card1 br-none">
+              <div class="card-inner-div">
+                <span class="card-span">{{getVehicleType()}}</span>
+                <div class="card-value-div"> {{getBatteryFuelVal()}} </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-history-section-2">
+        <div class="total-count"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.TOTAL_COUNT'|translate}} : {{tableData.length}} </div>
+        <div class="service-history-table kamp-theme-pd-r-pd-l">
+          <ngx-datatable class="bootstrap" [rows]="paginatedTableData[HISTORY_CURR_PAGE - 1]" [limit]="selectedPageSize"
+          [columnMode]="ColumnMode.force" [headerHeight]="44" rowHeight="50">
+
+          <ngx-datatable-column
+            name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.DATE'|translate}}"
+            prop="serviceDate" [draggable]="false" [resizeable]="false" [sortable]="false">
+            <ng-template let-value="value" ngx-datatable-cell-template>
+              <span title="{{value}}">{{ value }}</span>
+            </ng-template>
+          </ngx-datatable-column>
+
+          <ngx-datatable-column
+            name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.SERVICE_TYPE'|translate}}"
+            prop="serviceType" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="250">
+            <ng-template let-value="value" ngx-datatable-cell-template>
+              <span title="{{value}}">{{ value }}</span>
+            </ng-template>
+          </ngx-datatable-column>
+
+          <ngx-datatable-column
+            name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.ODOMETER'|translate}}"
+            prop="odometerReading" [draggable]="false" [resizeable]="false" [sortable]="false">
+            <ng-template let-value="value" ngx-datatable-cell-template>
+              <span title="{{value}}">{{ value }}</span>
+            </ng-template>
+          </ngx-datatable-column>
+
+          <ngx-datatable-column
+            name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.STATUS'|translate}}"
+            prop="status" [draggable]="false" [resizeable]="false" [sortable]="false">
+            <ng-template let-value="value" ngx-datatable-cell-template>
+              <img *ngIf="value?.toLowerCase() === 'completed'" class="complete-icon" src="assets/img/Group 16.svg">
+              <img *ngIf="value?.toLowerCase() === 'in progress'" class="complete-icon" src="assets/img/in-progress.png">
+              <img *ngIf="value?.toLowerCase() === 'failed'" class="complete-icon" src="assets/img/failed.png">
+              <span title="{{value}}">{{ value }}</span>
+            </ng-template>
+          </ngx-datatable-column>
+
+          <ngx-datatable-column
+            name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.SERVICE_HISTORY.TECHNICIAN'|translate}}"
+            prop="technician" [draggable]="false" [resizeable]="false" [sortable]="false">
+            <ng-template let-value="value" ngx-datatable-cell-template>
+              <span title="{{value}}">{{ value }}</span>
+            </ng-template>
+          </ngx-datatable-column>
+
+          </ngx-datatable>
+
+          <div *ngIf="paginatedTableData.length === 0" class="emptyMsg">
+            {{'COMMON.NO_DATA_FOUND'| translate}}
+          </div>
+
+          <div class="row-sb p-3 vcenter page-container-top br-none remove-right-left-padding">
+            <div *ngIf="tableData?.length > 5" class="page-size-container">
+              <span class="page-size-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROW_PER_PAGE'|translate}}</span>
+              <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
+                [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+              </app-dropdown>
+            </div>
+            <div *ngIf="HISTORY_PAGES > 1">
+              <pagination #ndgFPg [pageCount]="HISTORY_PAGES" [visiblePages]="selectedPageSize"
+                (afterPageSelected)="afterTablePageSelected($event)" [currentPage]="HISTORY_CURR_PAGE">
+              </pagination>
+            </div>
+          </div>
+          
         </div>
       </div>
     </ng-container>

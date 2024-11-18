@@ -168,7 +168,9 @@ describe('NewPackagesScreenComponent', () => {
       };
       return translations[key];
     });
-
+    component.uploadDialogRef={
+      close:()=>{}
+    }
     
   });
 

@@ -46,4 +46,10 @@ describe('NumberOnlyDirective', () => {
         expect(directive.onInput( { keyCode: 95 })).toBeFalsy();
         expect(directive.onInput( { keyCode: 98 })).toBeFalsy();
     });
+
+    it('should return true when allowDot is true and charCode is 46', () => {
+        const directive = new NumberOnlyDirective();
+        directive.allowDot = true;
+        expect(directive.onInput({ keyCode: 46 })).toBeTruthy();
+      });
 });

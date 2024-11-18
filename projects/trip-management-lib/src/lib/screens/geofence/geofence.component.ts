@@ -1,10 +1,10 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, Input, OnDestroy, OnInit, ViewChild, ViewChildren } from '@angular/core';
 import { Router } from '@angular/router';
-import {  IntercomService, MenuService, TOASTER_TYPES, UserAuthority, UserPermissionService } from 'common-lib';
-import * as Atlas from 'azure-maps-control';
+import {  IntercomService, MenuService, PaginationComponent, TOASTER_TYPES, UserAuthority, UserPermissionService } from 'common-lib';
+import Atlas from 'azure-maps-control';
 import { MatSidenav } from '@angular/material/sidenav';
 import { MatDialog } from '@angular/material/dialog';
-import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, UntypedFormControl, Validators, FormGroup } from '@angular/forms';
 import { ErrorHandlingService, PopupComponent } from 'common-lib';
 import { DeviceControllerService, VehicleResourceService, GeofenceConfigControllerService, TblViolationDetailsResourceService, TblViolationDetailsControllerService, TblScheduleControllerService, TblViolationReportControllerService, GeofenceAssetMappingControllerService, GeofenceAssetMapppingReqDTO, UserResourceService, GeofenceUserMappingControllerService, GeofenceReportGeneratorControllerService } from 'api-lib';
 
@@ -13,8 +13,11 @@ import { GeofenceUserMappingReqDTO } from 'api-lib/model/geofenceUserMappingReqD
 import { DeleteAssetMappingsReqDTO } from 'api-lib/model/deleteAssetMappingsReqDTO';
 import { Subscription } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
-declare var require: any
-const moment = require('moment-timezone');
+import moment from 'moment-timezone';
+import * as _ from 'lodash';
+import { NgxSpinnerService } from 'ngx-spinner';
+// declare var require: any
+// const moment = require('moment-timezone');
 
 export interface PeriodicElement {
   reportName: string;
@@ -117,9 +120,11 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   GEOFENCE_NAME = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.GEOFENCE_NAME';
   LATITUDE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.LATITUDE';
   LONGITUDE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.LONGITUDE'
+  VEHICLE_LOADING_FAILED = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLE_LOADING_FAILED';
+  VEHICLE_LOADING_FAILED_DUE = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLE_LOADING_FAILED_DUE';
 
   geofence_Name: any;
-  scheduleFormGroup: FormGroup;
+  scheduleFormGroup: UntypedFormGroup;
   dataSource = VIOLATION_DATA;
   createdBy = ''
   // scheduleDataSource = SCHEDULE_DATA;
@@ -294,7 +299,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   };
   geoFenceMap: Atlas.Map;
   violationMap: Atlas.Map;
-  allgeofenceMap: Atlas.Map;
+  allgeofenceMap: any;
   rows: { latitude: number; longitude: number; }[];
 
   single: any[] = [
@@ -417,7 +422,6 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   activeTab: any;
   vehicleTabs = [this.MAPPED_VEHICLES, this.MAP_MORE_VEHICLES]
   DeviceTabs = [this.MAPPED_DEVICES, this.MAP_MORE_DEVICES]
-  CURR_PAGE = 1;
   selectedVehicles: any = [];
   selectedAssetTypeOption: string;
   selectedDevices: any = [];
@@ -444,10 +448,62 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   isCreate = false;
   isEdit = false;
 
+  // ---------------- Variables for Vehicle asset ----------------
+  geofenceAssignedVehicleCount;
+  totalVehicleCountForGeofence;
+  mappedVehiclesForGeo = [];
+  mappedVehiclesForGeoBackupVariable = [];
+  paginatedMappedVehiclesForGeo = [[]];
+  mappedVehiclesForGeoVins = [];
+  unMappedVehiclesForGeo = [];
+  unMappedVehiclesForGeoBackupVariable = [];
+  paginatedUnMappedVehiclesForGeo = [];
+  allVehiclesList: any = [];
+  listOfVehiclesForUnMapping = [];
+  listOfVehiclesForMapping = [];
+
+  pageSizeOptionsForMapped = [
+    { value: "10" },
+    { value: "15" },
+    { value: "20" },
+    { value: "30" },
+    { value: "50" },
+  ];
+  selectedPageSizeForMapped = 15;
+  PAGES_MAPPED=0;
+  CURR_PAGE_MAPPED = 1;
+
+  pageSizeOptionsForUnMapped = [
+    { value: "10" },
+    { value: "15" },
+    { value: "20" },
+    { value: "30" },
+    { value: "50" },
+  ];
+  selectedPageSizeForUnMapped = 15;
+  PAGES_UNMAPPED=0;
+  CURR_PAGE_UNMAPPED = 1;
+  @ViewChild('snav3') public vehicleSideNav : MatSidenav;
+  @ViewChild('sortByForMapped') public sortByForMapped : any;
+  @ViewChild('sortByForUnMapped') public sortByForUnMapped : any;
+
+  vehicleSortByForMapped = "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SORT_BY"
+  vehicleSortByForUnMapped = "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SORT_BY"
+
+  searchVehicleForMapped;
+  searchVehicleForUnMapped;
+
+  // geofence-list changes
+  TOTAL_GEO_PAGE_MAPPED = 0;
+  SELECTED_GEO_PAGE = 1;
+  geofenceSearchText;
+  private debounceGeofenceSearchFun = _.debounce(() => this.getAllGeofences(true), 1000, true);
+
+
   constructor(
     private router: Router,
     private intercom: IntercomService,
-    private _formBuilder: FormBuilder,
+    private _formBuilder: UntypedFormBuilder,
     private dialog: MatDialog,
     private deviceController: DeviceControllerService,
     public vehicleResourceService: VehicleResourceService,
@@ -463,7 +519,8 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     public geofenceReportGeneratorControllerService: GeofenceReportGeneratorControllerService,
     public menuService : MenuService,
     private userPermission:UserPermissionService,
-    private translateService:TranslateService) {
+    private translateService:TranslateService,
+    private ngxSpinnerService: NgxSpinnerService) {
     this.activeSlide = this.tabs[0];
     this.activeScheduleSlide = this.scheduleTabs[0];
   }
@@ -480,11 +537,11 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   ngOnInit(): void {
-    this.scheduleFormGroup = new FormGroup({
-      scheduleName: new FormControl(null, [Validators.required]),
-      recipient: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(\s?[^\s,]+@[^\s,]+\.[^\s,]+\s?,)*(\s?[^\s,]+@[^\s,]+\.[^\s,]+)$/)), Validators.minLength(3)]),
-      mobile: new FormControl(null, [Validators.pattern(new RegExp(/^[+]?\d+(,[+]?\d+)*$/)), Validators.minLength(10)]),
-      durationHours: new FormControl(null, [Validators.required])
+    this.scheduleFormGroup = new UntypedFormGroup({
+      scheduleName: new UntypedFormControl(null, [Validators.required]),
+      recipient: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(\s?[^\s,]+@[^\s,]+\.[^\s,]+\s?,)*(\s?[^\s,]+@[^\s,]+\.[^\s,]+)$/)), Validators.minLength(3)]),
+      mobile: new UntypedFormControl(null, [Validators.pattern(new RegExp(/^[+]?\d+(,[+]?\d+)*$/)), Validators.minLength(10)]),
+      durationHours: new UntypedFormControl(null, [Validators.required])
     });
     // this.intercom.getPersist('selectedId');
     setTimeout(() => {
@@ -499,6 +556,8 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       if(data && data?.customerId){
       this.selectedCustomerId = data.customerId;
         if (this.selectedCustomerId) {
+          this.geofenceSearchText = '';
+          this.SELECTED_GEO_PAGE = 1;
           this.getAllGeofences();
         }
       }
@@ -510,7 +569,12 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     this.getAllTimezones();
     this.setAllGeofences();
 
-    
+    this.scheduleFormGroup = new UntypedFormGroup({
+      scheduleName: new UntypedFormControl(null, [Validators.required]),
+      recipient: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(\s?[^\s,]+@[^\s,]+\.[^\s,]+\s?,)*(\s?[^\s,]+@[^\s,]+\.[^\s,]+)$/)), Validators.minLength(3)]),
+      mobile: new UntypedFormControl(null, [Validators.pattern(new RegExp(/^[+]?\d+(,[+]?\d+)*$/)), Validators.minLength(10)]),
+      durationHours: new UntypedFormControl(null, [Validators.required])
+    });
     this.vehicleCols = ['vin'];
     this.getAllUsers();
     this.getAllGeofenceUsers(this.selectedGeofence.geofenceId)
@@ -597,6 +661,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     this.selectedGeofence = geoFenceList[0];
     this.intercom.setPersist('selectedGeofence', geoFenceList[0]);
     this.selectedGeofence = this.intercom.getPersist('selectedGeofence');
+    this.onSelectItem(this.selectedGeofence);
   }
   // All data of geofence map
   setAllGeofences() {
@@ -671,14 +736,36 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
 
   }
 
-  getAllGeofences() {
-    this.geofenceConfigControllerService.viewAllNonDeletedGeofenceConfigurationByCustomerIdUsingGET(this.selectedCustomerId).subscribe((resp: any) => {
-      if (resp && resp?.length) {
-        this.setGeofenceDetails(resp);
+  onGeofenceSearch(e){
+    this.SELECTED_GEO_PAGE = 1;
+    this.debounceGeofenceSearchFun();
+  }
+
+  afterPageSelectedForGeofence(e){
+    this.SELECTED_GEO_PAGE = e;
+    this.getAllGeofences();
+  }
+
+  getAllGeofences(showLoader = true) {
+    if(showLoader){
+      this.ngxSpinnerService.show();
+    }
+    this.geofenceConfigControllerService.viewAllNonDeletedGeofenceConfigurationUsingGET(
+      this.selectedCustomerId,
+      this.SELECTED_GEO_PAGE - 1,
+      this.geofenceSearchText ? this.geofenceSearchText : undefined,
+      15
+    ).subscribe((resp: any) => {
+      this.ngxSpinnerService.hide();
+      if (resp.content && resp.content?.length) {
+        this.setGeofenceDetails(resp.content);
+        this.TOTAL_GEO_PAGE_MAPPED = resp.totalPages;
+
       } else {
         this.setDefaultGeofenceDetails();
       }
     }, (err) => {
+      this.ngxSpinnerService.hide();
       this.setDefaultGeofenceDetails();
       let errorDetail = err?.error?.detail||'undefined';
       let title = this.translateService.instant(this.GEOFENCE_FETCH_FAILED);
@@ -697,7 +784,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     // Filter assigned devices or vehicles to geofence
     if (value.length > 0) {
       const assetsIds = value.map(data => data.assetId);
-      if (value.assetType == 'DEVICE') {
+      if (value[0].assetTypeName == 'DEVICE') {
         this.selectedDevicesView = this.devices.filter(data => assetsIds.includes(data.deviceId.toString()));
         this.selectedDeviceList = this.selectedDevicesView;
       } else {
@@ -890,6 +977,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   loadVehicleLocationMap() {
+    this.geoFenceMap?.dispose();
     if (this.selectedGeofence.geofenceShapeJson) {
       // console.log("tttt", this.selectedGeofence.geofenceShapeJson)
       const mapStyle = this.selectedGeofence.geofenceBaseConfig.mapThemeStyle || 'road';
@@ -905,7 +993,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
         // style: this.selectedGeofence.geofenceBaseConfig.mapThemeStyle,
         authOptions: {
           authType: Atlas.AuthenticationType.subscriptionKey,
-          subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+          subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
         }
       });
       this.geoFenceMap.events.add('load', () => {
@@ -973,7 +1061,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       zoom: 1.75,
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
       }
     });
     this.allgeofenceMap.events.add('load', () => {
@@ -1142,15 +1230,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     ]
   }
 
-  afterVehicleSortTypeSelected(event) {
-    if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_DESCENDING') {
-      this.selectedVehicleView = this.selectedVehicleView.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
-    } else if (['chassisNo'].includes(event.value)) {
-      this.selectedVehicleView = this.selectedVehicleView.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
-    } else {
-      this.selectedVehicleView = this.selectedVehicleView.sort((a, b) => (a.hierarchy[event.value] > b.hierarchy[event.value]) ? 1 : -1);
-    }
-  }
+
 
   updateSelectedSearchModelForVehicle(searchText: any) {
     if (searchText == "") {
@@ -1476,19 +1556,19 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
 
   selectedTab(tab) {
     this.activeTab = tab;
-    this.getAllAssetmappings()
-    this.filteredVehicles = [];
-    this.clearAllSelectedVehicles();
-    this.clearAllSelectedDevices();
+    if (this.selectedGeofence.assetType === "DEVICE") {
+      this.getAllAssetmappings();
+      this.resetDeviceData();
+    }
   }
   clearAllSelectedDevices() {
-    this.devices.forEach((x: any) => {
+    this.devices?.forEach((x: any) => {
       if (x.isChecked) {
         this.onSelectDevice(x);
       }
       x.isChecked = false;
     });
-    this.filteredDevices.forEach((x: any) => {
+    this.filteredDevices?.forEach((x: any) => {
       if (x.isChecked) {
         this.onSelectDevice(x);
       }
@@ -1497,13 +1577,13 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   clearAllSelectedVehicles() {
-    this.vehicles.forEach((x: any) => {
+    this.vehicles?.forEach((x: any) => {
       if (x.isChecked) {
         this.onSelectVehicle(x);
       }
       x.isChecked = false;
     });
-    this.filteredVehicles.forEach((x: any) => {
+    this.filteredVehicles?.forEach((x: any) => {
       if (x.isChecked) {
         this.onSelectVehicle(x);
       }
@@ -1512,15 +1592,11 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   onSelectDevice(device) {
-    if (this.selectedDevices.length && this.selectedDevices.some(e => e.deviceId === device.deviceId)) {
-      this.selectedDevices = this.selectedDevices.filter(e => e.deviceId !== device.deviceId);
-      // this.isDisabled = false;
-    }
-    else if (this.selectedDevices.filter((x: any) => { if (x.deviceId === device.deviceId) { return x } }).length) {
-      this.selectedDevices = this.selectedDevices.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } });
-      // this.selectedDevicesView = this.selectedDevicesView.filter((x: any) => { if (x.deviceId !== device.deviceId) { return x } })
-    } else {
+    let ind = this.selectedDevices.findIndex(ele => ele.deviceId === device.deviceId);
+    if(ind === -1){
       this.selectedDevices.push(device)
+    }else{
+      this.selectedDevices.splice(ind,1)
     }
   }
 
@@ -1552,27 +1628,22 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     this.onSelectVehicle(vehicle)
   }
   performVehicleAssetMapping() {
-    const updated_fill_missing_details = this.translateService.instant(this.FILL_MISSING_DETAILS);
-    const updated_select_asset = this.translateService.instant(this.SELECT_ASSET);
 
-    if (this.selectedVehicles.length === 0) {
-      this.intercom.showToaster(updated_fill_missing_details, updated_select_asset, TOASTER_TYPES.ERROR);
-      return;
+    if (this.selectedGeofence.assetType === 'VEHICLE') {
+      this.mapVehicleForGeofence();
     } else {
       this.vehicleAssetMapping();
     }
   }
-  performVehicleAssetUnMapping() {
-    const updated_fill_missing_details = this.translateService.instant(this.FILL_MISSING_DETAILS);
-    const updated_select_asset = this.translateService.instant(this.SELECT_ASSET);
 
-    if (this.selectedVehicles.length === 0) {
-      this.intercom.showToaster(updated_fill_missing_details, updated_select_asset, TOASTER_TYPES.ERROR);
-      return;
+  performVehicleAssetUnMapping() {
+    if (this.selectedGeofence.assetType === 'VEHICLE') {
+      this.unMapVehicleForGeofence();
     } else {
       this.vehicleAssetUnMapping();
     }
   }
+
   vehicleAssetUnMapping() {
     const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
     const updated_geo_unmap_progress = this.translateService.instant(this.GEO_UNMAP_PROGRESS);
@@ -1602,19 +1673,16 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
         let vehicleIds = this.selectedVehicles.map(vehicle => vehicle.vin);
         let deviceIds = this.selectedDevices.map(device => device.deviceId);
 
-        // if (deleteAssetMappingsReqDTO.assetType == 'DEVICE') {
-        //   deleteAssetMappingsReqDTO.assetIds = deviceIds;
-        // } else {
-        //   deleteAssetMappingsReqDTO.assetIds = vehicleIds;
-        // }
-        deleteAssetMappingsReqDTO['assetIds'] = vehicleIds;
-
-
+        if (this.selectedGeofence.assetType == 'DEVICE') {
+          deleteAssetMappingsReqDTO.assetIds = deviceIds;
+        } else {
+          deleteAssetMappingsReqDTO.assetIds = vehicleIds;
+        }
 
 
         this.geofenceAssetMappingControllerService.deleteGeofenceAssetMappingsByGeoIdAndAssetIdListUsingPUT(deleteAssetMappingsReqDTO, this.selectedGeofence.geofenceId).subscribe((resp: any) => {
           if (resp) {
-            this.clearAllSelectedVehicles();
+            this.resetDeviceData();
             this.getAllAssetmappings();
             let successMessage = resp.message ? resp.message : updated_geo_unmap_success;
             this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
@@ -1669,14 +1737,15 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
 
         let vehicleIds = this.selectedVehicles.map(vehicle => vehicle.vin);
         let deviceIds = this.selectedDevices.map(device => device.deviceId);
-        if (geofenceAssetMapppingReqDTO.assetTypeName == 'DEVICE') {
+        if (this.selectedGeofence.assetType == 'DEVICE') {
           geofenceAssetMapppingReqDTO.assetIds = deviceIds;
+          geofenceAssetMapppingReqDTO.assetTypeName = 'DEVICE';
         } else {
           geofenceAssetMapppingReqDTO.assetIds = vehicleIds;
         }
         this.geofenceAssetMappingControllerService.createGeofenceAssetMappingUsingPOST(geofenceAssetMapppingReqDTO).subscribe((resp) => {
           if (resp) {
-            this.clearAllSelectedVehicles();
+            this.resetDeviceData();
             this.getAllAssetmappings()
             let successMessage = resp.msg ? resp.msg : updated_asset_mapped;
             this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
@@ -1792,12 +1861,21 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     this.getAllScheduleReports(this.selectedGeofence.geofenceId);
     this.getAllGeofenceUsers(this.selectedGeofence.geofenceId);
   }
-  getAllAssetmappings() {
-    this.geofenceAssetMappingControllerService.getAllGeofenceAssetMappingUsingGET(this.selectedGeofence.geofenceId).subscribe((resp) => {
-      this.extractGeoFenceAssets(resp.content);
-    })
-  }
 
+  getAllAssetmappings() {
+    if (this.selectedGeofence?.geofenceId) {
+      this.geofenceAssetMappingControllerService.getAllGeofenceAssetMappingUsingGET(this.selectedGeofence.geofenceId).subscribe((resp) => {
+        // this.extractGeoFenceAssets(resp.content);
+        this.geofenceAssignedVehicleCount = resp.totalElements;
+        if (resp.content[0].assetTypeName == 'VEHICLE') {
+          this.getCountOfAllVehicles();
+
+        } else {
+          this.extractGeoFenceAssets(resp.content);
+        }
+      });
+    }
+  }
   downloadReport(event: any) {
     const updated_report_not_found = this.translateService.instant(this.REPORT_NOT_FOUND);
     const updated_try_again = this.translateService.instant(this.TRY_AGAIN);
@@ -1827,7 +1905,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
           autoResize: true,
           authOptions: {
             authType: Atlas.AuthenticationType.subscriptionKey,
-            subscriptionKey: 'c_qbw-6pnKIOqGoFKhRFeZcLXVRa0j9Ka-ocrxeMz2M'
+            subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
           }
         });
         this.violationMap.events.add('load', () => {
@@ -1917,4 +1995,321 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     }
     
   }
+
+
+  getCountOfAllVehicles() {
+    this.vehicleResourceService.getAllVehicleDetailsUsingGET(
+      this.selectedCustomerId,
+      undefined,
+      undefined,
+      undefined,
+      0,
+      undefined,
+      1, //size
+      undefined, //sort
+      undefined).subscribe((resp: any) => {
+        this.totalVehicleCountForGeofence = resp.totalElements;
+      }, (err) => {
+        //Error Message
+        let errorDetail = err?.error?.detail;
+        let title = this.translateService.instant(this.VEHICLE_LOADING_FAILED);
+        let desc = this.translateService.instant(this.VEHICLE_LOADING_FAILED_DUE, { errorDetail });
+        this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+      });
+  }
+
+
+  onViewDetailsClick() {
+    this.mappedVehiclesForGeo = [];
+    this.mappedVehiclesForGeoBackupVariable = [];
+    this.unMappedVehiclesForGeo = [];
+    this.unMappedVehiclesForGeoBackupVariable = [];
+
+    console.log(this.selectedGeofence.assetType);
+    if (this.selectedGeofence.assetType === 'VEHICLE') {
+      this.geofenceAssetMappingControllerService.getAllGeofenceAssetMappingUsingGET(this.selectedGeofence.geofenceId,0,this.geofenceAssignedVehicleCount).subscribe((resp) => {
+        let mappedVehiclesVin = resp.content.map((ele:any) => {
+          return ele.assetId;
+        });
+        this.mappedVehiclesForGeoVins = mappedVehiclesVin;
+        this.getAllVehicleDetails();
+      });
+    }
+
+    else if (this.selectedGeofence.assetType === 'DEVICE') {
+      this.getAllAssetmappings();
+    }
+  }
+
+
+  getAllVehicleDetails(){
+    this.vehicleResourceService.getAllVehicleDetailsUsingGET(this.selectedCustomerId, undefined, undefined, undefined,
+      0, undefined, this.totalVehicleCountForGeofence,['faultStatus,desc']).subscribe((resp: any) => {
+        this.allVehiclesList = resp.content;
+        this.createMappedVehicleArray();
+      }, (err) => {
+        //Error Message
+        let errorDetail = err?.error?.detail;
+        let title = this.translateService.instant(this.VEHICLE_LOADING_FAILED);
+        let desc = this.translateService.instant(this.VEHICLE_LOADING_FAILED_DUE, { errorDetail });
+        this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+      });
+  }
+
+  createMappedVehicleArray(){
+    this.mappedVehiclesForGeoVins.forEach(ele => {
+      let obj = this.allVehiclesList.find(element => ele === element.vin);
+      if(obj){
+        this.mappedVehiclesForGeo.push(obj);
+      }
+    });
+    console.log('All mapped veh -> ', this.mappedVehiclesForGeo);
+    this.mappedVehiclesForGeoBackupVariable = this.mappedVehiclesForGeo;
+
+    this.unMappedVehiclesForGeo = this.allVehiclesList.filter(ele => !this.mappedVehiclesForGeoVins.includes(ele.vin));
+    console.log('All unMappedVehiclesForGeo veh -> ', this.unMappedVehiclesForGeo);
+    this.unMappedVehiclesForGeoBackupVariable = this.unMappedVehiclesForGeo
+
+    this.handleMappedVehiclePagination();
+    this.handleUnMappedVehiclePagination();
+
+  }
+
+  afterSelectingPageSizeForMapped(e){
+    this.CURR_PAGE_MAPPED = 1;
+    this.selectedPageSizeForMapped = e.value;
+    this.handleMappedVehiclePagination();
+  }
+
+  afterPageSelectedForMapped(e){
+    this.CURR_PAGE_MAPPED = e;
+  }
+
+  afterSelectingPageSizeForUnMapped(e){
+    this.CURR_PAGE_UNMAPPED = 1;
+    this.selectedPageSizeForUnMapped = e.value;
+    this.handleUnMappedVehiclePagination();
+
+  }
+
+  afterPageSelectedForUnMapped(e){
+    this.CURR_PAGE_UNMAPPED = e;
+  }
+
+  handleMappedVehiclePagination(){
+    this.paginatedMappedVehiclesForGeo = PaginationComponent.processPages(this.mappedVehiclesForGeo,this.PAGES_MAPPED,this.selectedPageSizeForMapped);
+    this.PAGES_MAPPED = this.paginatedMappedVehiclesForGeo.length;
+  }
+
+  handleUnMappedVehiclePagination(){
+    this.paginatedUnMappedVehiclesForGeo = PaginationComponent.processPages(this.unMappedVehiclesForGeo,this.PAGES_UNMAPPED,this.selectedPageSizeForUnMapped);
+    this.PAGES_UNMAPPED = this.paginatedUnMappedVehiclesForGeo.length;
+  }
+
+  onSelectMappedVehicle(item){
+    let index = this.listOfVehiclesForUnMapping.findIndex(ele => ele === item.vin);
+    if(index === -1){
+      this.listOfVehiclesForUnMapping.push(item.vin);
+    }else{
+      this.listOfVehiclesForUnMapping.splice(index,1);
+    }
+    console.log(this.listOfVehiclesForUnMapping);
+  }
+
+  onSelectUnMappedVehicle(item){
+    let index = this.listOfVehiclesForMapping.findIndex(ele => ele === item.vin);
+    if(index === -1){
+      this.listOfVehiclesForMapping.push(item.vin);
+    }else{
+      this.listOfVehiclesForMapping.splice(index,1);
+    }
+    console.log(this.listOfVehiclesForMapping);
+  }
+
+
+  unMapVehicleForGeofence(){
+
+    if (this.listOfVehiclesForUnMapping.length === 0) {
+      const updated_select_asset = this.translateService.instant(this.SELECT_ASSET);  
+      this.intercom.showToaster(updated_select_asset, '', TOASTER_TYPES.ERROR);
+      return;
+    }else{
+      this.unMapVehicleApiCall()
+    }
+  }
+
+  unMapVehicleApiCall() {
+
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_geo_unmap_success = this.translateService.instant(this.GEO_UNMAP_SUCCESS);
+
+    const UnMapVehicleConfirmationPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_ASSET_UNMAPPING",
+        description: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_ASSET_UNMAPPING_DESC',
+        type: TOASTER_TYPES.CONFIRMATION
+      },
+      disableClose: false
+    });
+    UnMapVehicleConfirmationPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        const requestObj = {
+          assetIds: this.listOfVehiclesForUnMapping,
+        };
+        this.geofenceAssetMappingControllerService.deleteGeofenceAssetMappingsByGeoIdAndAssetIdListUsingPUT(requestObj, this.selectedGeofence.geofenceId).subscribe((resp: any) => {
+          if (resp) {
+            this.vehicleSideNav.close();
+            this.getAllAssetmappings();
+            let successMessage = resp.message ? resp.message : updated_geo_unmap_success;
+            this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
+          }
+        }, (err) => {
+          let errorDetail = err?.error?.detail;
+          let title = this.translateService.instant(this.GEO_UNMAP_FAILED);
+          let desc = this.translateService.instant(this.GEO_UNMAP_FAILED_DUE, { errorDetail });
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        });
+      }
+    });
+  }
+
+
+  mapVehicleForGeofence(){
+
+    if (this.listOfVehiclesForMapping.length === 0) {
+      const updated_select_asset = this.translateService.instant(this.SELECT_ASSET);  
+      this.intercom.showToaster(updated_select_asset, '', TOASTER_TYPES.ERROR);
+      return;
+    }else{
+      this.mapVehicleApiCall()
+    }
+  }
+
+  mapVehicleApiCall() {
+
+    const updated_asset_mapped = this.translateService.instant(this.ASSET_MAPPED);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+
+    const mappingConfirmationPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_ASSET_MAPPING",
+        description: 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_ASSET_MAPPING_DESC',
+        type: TOASTER_TYPES.CONFIRMATION
+      },
+      disableClose: false
+    });
+    mappingConfirmationPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        const geofenceAssetMapppingReqDTO: GeofenceAssetMapppingReqDTO = {
+          assetIds: this.listOfVehiclesForMapping,
+          assetTypeName: 'VEHICLE',
+          deviceTypeId: this.selectedGeofence.deviceTypeId,
+          geofenceId: this.selectedGeofence.geofenceId
+        };
+
+        this.geofenceAssetMappingControllerService.createGeofenceAssetMappingUsingPOST(geofenceAssetMapppingReqDTO).subscribe((resp) => {
+          if (resp) {
+            this.vehicleSideNav.close();
+            this.getAllAssetmappings();
+            let successMessage = resp.msg ? resp.msg : updated_asset_mapped;
+            this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
+          }
+        }, (err) => {
+          let errorDetail = err?.error?.detail;
+          let title = this.translateService.instant(this.GEO_ASSET_MAP_FAILED);
+          let desc = this.translateService.instant(this.GEO_ASSET_MAP_FAILED_DUE, { errorDetail });
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        })
+      }
+    });
+  }
+
+  vehicleSideNavClose() {
+    console.log('--------- close start ---------- ');
+
+    this.mappedVehiclesForGeo = [];
+    this.paginatedMappedVehiclesForGeo = [[]];
+    this.mappedVehiclesForGeoVins = [];
+    this.unMappedVehiclesForGeo = [];
+    this.paginatedUnMappedVehiclesForGeo = [];
+    this.listOfVehiclesForUnMapping = [];
+    this.listOfVehiclesForMapping = [];
+    this.mappedVehiclesForGeoBackupVariable = [];
+    this.unMappedVehiclesForGeoBackupVariable = [];
+    this.searchVehicleForMapped = '';
+    this.searchVehicleForUnMapped = '';
+    this.selectedPageSizeForMapped = 15;
+    this.PAGES_MAPPED = 0;
+    this.CURR_PAGE_MAPPED = 1;
+
+    this.selectedPageSizeForUnMapped = 15;
+    this.PAGES_UNMAPPED = 0;
+    this.CURR_PAGE_UNMAPPED = 1;
+
+    this.vehicleSortByForMapped = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SORT_BY';
+    this.vehicleSortByForUnMapped = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SORT_BY';
+
+    if (this.sortByForUnMapped) {
+      this.sortByForUnMapped.setValue('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SORT_BY');
+    }
+    if (this.sortByForMapped) {
+      this.sortByForMapped.setValue('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SORT_BY');
+    }
+
+  }
+
+
+  afterVehicleSortTypeSelected(event) {
+    if (this.activeTab === this.MAPPED_VEHICLES) {
+      this.vehicleSortByForMapped = event.key;
+      if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING') {
+        this.mappedVehiclesForGeo = this.mappedVehiclesForGeo.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
+      } else {
+        this.mappedVehiclesForGeo = this.mappedVehiclesForGeo.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
+      }
+      this.handleMappedVehiclePagination();
+
+    } else if (this.activeTab === this.MAP_MORE_VEHICLES) {
+      this.vehicleSortByForUnMapped = event.key;
+      if (event.key === 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SORT_BY_ASCENDING') {
+        this.unMappedVehiclesForGeo = this.unMappedVehiclesForGeo.sort((a, b) => (a[event.value] > b[event.value]) ? 1 : -1);
+      } else {
+        this.unMappedVehiclesForGeo = this.unMappedVehiclesForGeo.sort((a, b) => (a[event.value] < b[event.value]) ? 1 : -1);
+      }
+      this.handleUnMappedVehiclePagination();
+    }
+
+  }
+
+  handleSearchForVehicle(e) {
+    const text = e.toLowerCase();
+    if (this.activeTab === this.MAPPED_VEHICLES) {
+      if (text){
+        this.mappedVehiclesForGeo = this.mappedVehiclesForGeoBackupVariable.filter((x: any) => x.vin.toLowerCase().includes(text));
+      } else {
+        this.mappedVehiclesForGeo = this.mappedVehiclesForGeoBackupVariable;
+      }
+      this.CURR_PAGE_MAPPED = 1;
+      this.handleMappedVehiclePagination();
+
+    } else if (this.activeTab === this.MAP_MORE_VEHICLES) {
+      if (text){
+        this.unMappedVehiclesForGeo = this.unMappedVehiclesForGeoBackupVariable.filter((x: any) => x.vin.toLowerCase().includes(text));
+      } else {
+        this.unMappedVehiclesForGeo = this.unMappedVehiclesForGeoBackupVariable;
+      }
+      this.CURR_PAGE_UNMAPPED = 1;
+      this.handleUnMappedVehiclePagination();
+    }
+  }
+
+  resetDeviceData(){
+    this.devices?.forEach((x: any) => {
+      x.isChecked = false;
+    });
+    this.selectedDevices = [];
+    this.selectedDevicesView = [];
+  }
+
+
 }

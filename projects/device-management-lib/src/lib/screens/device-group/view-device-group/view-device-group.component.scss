@@ -1281,7 +1281,7 @@
 
 .globe-icon-1 {
   height: 40px;
-  width: 40px;
+  margin-bottom: 10px;
 }
 
 .div-row-sb {
@@ -1393,9 +1393,10 @@
 
 .search-cs {
   display: inline-block;
-  width: 100%;
   font-family: var(--application-primary-font-regular);
   font-size: 16px;
+  width: 415px !important;
+  height: 50px;
 }
 
 .list-cnt {
@@ -1439,4 +1440,14 @@
 .kamp-tab-outer-area{
   justify-content: end;
   height: 60px;
+}
+
+.no-record-class {
+  padding: 20px;
+  line-height: 40px;
+}
+
+.no-record {
+  font-family: var(--application-primary-font-regular);
+  margin-left: 10px;
 }

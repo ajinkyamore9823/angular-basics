@@ -68,7 +68,6 @@
   font-family: var(--application-primary-font-regular);
 }
 .outer-container {
-  padding-right: 24px !important;
 
   .device-form-container {
     max-width: 60%;
@@ -85,7 +84,10 @@
     }
   }
   .device-mgmt-logo{
-    margin-top: 0.25em; height: 44px; width: 22px;
+    height: 44px; width: 22px;
+  }
+  .device-mgmt-logo-2{
+    margin-top: 20px; height: 44px; width: 22px;
   }
   .required-field{
     color: red;
@@ -93,7 +95,4 @@
   .small-text{
     font-size: 12px;
   }
-}
-.second-div{
-  margin: 80px;padding: 80px;
 }

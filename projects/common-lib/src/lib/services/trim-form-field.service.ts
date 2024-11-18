@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { UntypedFormGroup } from '@angular/forms';
 
 @Injectable({
   providedIn: 'root'
@@ -16,7 +16,7 @@ export class TrimFormFieldService {
         if (typeof formData[element] === 'string' && formData[element] !== null && formData[element] !== undefined) {
           formData[element] = formData[element].trim();
           if (childformGroup) {
-            control = (formGroup.get(childformGroup) as FormGroup).get(element);
+            control = (formGroup.get(childformGroup) as UntypedFormGroup).get(element);
           } else {
             control = formGroup.get(element);
           }

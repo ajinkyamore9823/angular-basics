@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Inject, Injectable, Optional } from '@angular/core';
 import { KeycloakService } from 'keycloak-angular';
 import { IntercomService } from 'common-lib';
+import { APP_ENVIRONMENT } from 'api-lib';
 
 // import { KeycloakInstance } from 'keycloak-js';
 
@@ -17,36 +18,28 @@ export interface Realm {
 export class LoginSsoServiceService {
   public _keycloakInstance: KeycloakService;
   private _currentRealm;
-  public keycloaksList =
-   [ {
-      issuer: 'https://rsmkeycloakapp.azurewebsites.net/auth/',
-      realm: 'sso_keycloak',     
-      clientId: 'sso-client',
-      responseType: 'code',
-      scope: 'openid profile email',
-      requireHttps: false,
-      showDebugInformation: true,
-      disableAtHashCheck: true,
-    },
-    {
-      issuer: 'https://rsmkeycloakapp.azurewebsites.net/auth/',
-      realm: 'cummins_poc',
-      clientId: 'cummins-client',
-      responseType: 'code',
-      scope:'openid profile email',
-      requireHttps: false,
-      showDebugInformation: true,
-      disableAtHashCheck: true     
-    },
-  ]
+  public keycloaksList =[];
 
   private isPageReloaded = false;
-  constructor(public keycloakService : KeycloakService,private intercom:IntercomService){ 
+  constructor(@Optional() @Inject(APP_ENVIRONMENT) environment: any, public keycloakService : KeycloakService,private intercom:IntercomService){ 
+    this.keycloaksList = [
+      environment.keycloak,
+      {
+        issuer: 'https://rsmkeycloakapp.azurewebsites.net/auth/',
+        realm: 'cummins_poc',
+        clientId: 'cummins-client',
+        responseType: 'code',
+        scope: 'openid profile email',
+        requireHttps: false,
+        showDebugInformation: true,
+        disableAtHashCheck: true
+      }];
+    
     this._keycloakInstance = new KeycloakService();
     this._currentRealm = {
-      issuer: "https://rsmkeycloakapp.azurewebsites.net/auth/",
-      realm: "sso_keycloak",
-      clientId: "sso-client",
+      issuer: environment.keycloak.issuer,
+      realm: environment.keycloak.realm,
+      clientId: environment.keycloak.clientId,
     };
   }
 

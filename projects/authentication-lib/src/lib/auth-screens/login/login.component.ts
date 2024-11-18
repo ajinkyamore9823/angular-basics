@@ -1,6 +1,6 @@
 import { LocalStorageService, ErrorHandlingService, CryptoServiceService, LoggingService, IntercomService } from 'common-lib';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup , Validators, FormControl } from '@angular/forms';
+import { UntypedFormGroup , Validators, UntypedFormControl } from '@angular/forms';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -9,6 +9,7 @@ import { LoginCheckPopupComponent } from '../../auth-screens/login-check-popup/l
 import { AccountResourceService } from 'api-lib';
 import { take } from 'rxjs/operators';
 import { TranslateService } from '@ngx-translate/core';
+import { LANGUAGE_CODE } from 'common-lib';
 
 @Component({
   selector: 'app-login',
@@ -16,7 +17,7 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
-  loginForm: FormGroup;
+  loginForm: UntypedFormGroup;
   isLoading = false;
   hide = true;
   message: string = '';
@@ -34,6 +35,7 @@ export class LoginComponent implements OnInit {
     private loggingService: LoggingService,
     private accountResourceService: AccountResourceService,
     private translateService:TranslateService,
+    private intercomService:IntercomService
   ) {
     this.translateService.use('en');
     this.theme = cryptoService.decryptData(localStorage.getItem('config')).theme;
@@ -80,9 +82,9 @@ export class LoginComponent implements OnInit {
   }
 
   initForm() {
-    this.loginForm = new FormGroup({
-      username: new FormControl(null, [Validators.required, Validators.maxLength(50)]),
-      password: new FormControl(null, [Validators.required, Validators.maxLength(18)])
+    this.loginForm = new UntypedFormGroup({
+      username: new UntypedFormControl(null, [Validators.required, Validators.maxLength(50)]),
+      password: new UntypedFormControl(null, [Validators.required, Validators.maxLength(18)])
     });
   }
 
@@ -129,11 +131,15 @@ export class LoginComponent implements OnInit {
     this.authService.signIn(this.formControls.username.value.replace(/ /g, ''),
         this.formControls.password.value)
       .then(() => {
-        this.spinnerService.hide();
-        this.message = null;
-        this.msgType = null;
-        this.isLoading = false;
-        this.getAccountDetailsAndRedirectToDashboard();
+        this.accountResourceService.getPreferredLanguageUsingGET().subscribe(res => {
+          let userResponseLanguage = LANGUAGE_CODE.find(ele => ele.code === (res.preferredLang || 'en')	);
+          this.intercomService.setPersist('selectedUserLanguage', userResponseLanguage);
+          this.spinnerService.hide();
+          this.message = null;
+          this.msgType = null;
+          this.isLoading = false;
+          this.getAccountDetailsAndRedirectToDashboard();  
+        });
        
       }).catch(err => {
         this.spinnerService.hide();

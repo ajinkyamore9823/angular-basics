@@ -3,11 +3,11 @@ import { CampaignDataResourceService, DeviceControllerService, DeviceTypeControl
 import { COMPONENT_STATE } from '../../kpit-component/models/all.enum';
 import { IntercomService } from '../../services/intercom.service';
 import { LocalStorageService } from '../../services/local-storage.service';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 
-const moment = moment_;
+// const moment = moment_;
 
 export let multi = [
   {

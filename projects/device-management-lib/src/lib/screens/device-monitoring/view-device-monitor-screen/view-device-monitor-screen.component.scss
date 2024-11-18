@@ -96,6 +96,10 @@
 .content-heading {
   width: fit-content !important ;
 }
+.text-align{
+  position:relative !important;
+  top:8px !important;
+}
 h3{
     text-overflow: ellipsis;
     overflow: hidden;
@@ -110,6 +114,9 @@ h3{
     height: 100% !important;
   }
 
+}
+.kamp-secondary-button-with-border {
+  padding: 7px 25px;
 }
 
 ::ng-deep #testTabStyle .tab{
@@ -333,4 +340,9 @@ width: 100%;
 
 .nd-map-grid{
   display: flow-root
+}
+
+.pd-top-bottom{
+  padding-top: 10px;
+  padding-bottom: 10px;
 }

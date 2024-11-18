@@ -35,7 +35,6 @@ describe('MultiSelectTableVehicleComponent', () => {
 
   it('should initialize with default values', () => {
     expect(component.rows).toEqual([]);
-    expect(component.selected).toEqual([]);
     expect(component.vehicleCols).toEqual(['chassisNo', 'vin', 'engineNo']);
     expect(component.showCheckbox).toBeTruthy();
   });
@@ -75,25 +74,16 @@ describe('MultiSelectTableVehicleComponent', () => {
     expect(component.vehicleCols).toEqual(['col1', 'col2', 'col3']);
   });
 
-  it('should handle onSelect event', () => {
-    spyOn(component.setSelected, 'next');
-    const mockSelected = [{ id: 1, name: 'Vehicle 1' }, { id: 2, name: 'Vehicle 2' }];
-    component.onSelect({ selected: mockSelected });
-    expect(component.selected.length).toBe(2);
-    expect(component.selected[0].isChecked).toBeTruthy();
-    expect(component.selected[1].isChecked).toBeTruthy();
-    expect(component.setSelected.next).toHaveBeenCalledWith(component.selected);
+  it('should emit onSelectVehicle event when checkbox is changed', () => {
+    spyOn(component.onSelectVehicle, 'emit'); 
+    const event = { target: { checked: true } }; 
+    component.onCheckboxChangeFn(event); 
+    expect(component.onSelectVehicle.emit).toHaveBeenCalledWith(event); 
   });
 
   it('should get title for a row', () => {
-    const row = { tblVehicleModel: { model: 'TestModel' } };
+    const row = { model: 'TestModel' };
     expect(component.getTitle(row)).toBe('Model: TestModel');
   });
 
-  it('should handle onActivate event', () => {
-    spyOn(console, 'log');
-    const mockEvent = { type: 'click', row: { id: 1 } };
-    component.onActivate(mockEvent);
-    expect(console.log).toHaveBeenCalledWith('Activate Event', mockEvent);
-  });
 });

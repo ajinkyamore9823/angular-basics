@@ -2,10 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { ErrorHandlingService, IntercomService, PopupComponent, RouterEventsService, TOASTER_TYPES } from 'common-lib';
-import { Location } from '@angular/common';
-import { UnitPreferencesResourceService } from 'api-lib';
+import { emailValidator, ErrorHandlingService, IntercomService, LANGUAGE_CODE, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { AccountResourceService, UnitPreferencesResourceService, UserResourceService } from 'api-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'lib-unit-screen',
@@ -14,7 +14,10 @@ import { NgxSpinnerService } from 'ngx-spinner';
 })
 export class UnitScreenComponent implements OnInit {
 
-  unitsTabEnum = 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE';
+  languages = LANGUAGE_CODE;
+  isCancelConfirmClicked = false;
+
+  unitsTabEnum = 'ROLE_MANAGEMENT.UNIT_SCREEN.ACCOUNT_SETTINGS_TAB';
   mainContentOptions = {
     tabs: [this.unitsTabEnum]
   };
@@ -30,22 +33,28 @@ export class UnitScreenComponent implements OnInit {
     temperature: ''
   };
   unitForm: FormGroup;
+  languageForm: FormGroup;
+  userProfileForm: FormGroup;
+  userProfileRes;
+
   apiResponse: any = [];
   distanceArr = [];
   volumeArr = [];
   temperatureArr = [];
-
+  savedUserMobileCode;
+  selectedCountry;
 
   constructor(
     private formBuilder: FormBuilder,
-    private routerEventsService: RouterEventsService,
-    private router: Router,
+    public router: Router,
     private dialog: MatDialog,
     private intercomService: IntercomService,
-    private location: Location,
     private unitPreferencesResourceService: UnitPreferencesResourceService,
     public errorHandlingService: ErrorHandlingService,
     private ngxSpinnerService: NgxSpinnerService,
+    private userResourceService: UserResourceService,
+    private accountResourceService: AccountResourceService,
+    private translateService: TranslateService
 
   ) {
     this.createForm();
@@ -54,6 +63,7 @@ export class UnitScreenComponent implements OnInit {
 
 
   ngOnInit(): void {
+    this.getUserDetails();
     this.getUserAndDropdownData();
   }
 
@@ -63,6 +73,41 @@ export class UnitScreenComponent implements OnInit {
       distance: ['', Validators.required],
       volume: ['', Validators.required],
       temperature: ['', Validators.required]
+    });
+
+    this.languageForm = this.formBuilder.group({
+      language: []
+    });
+
+    this.userProfileForm = this.formBuilder.group({
+      emailId: [{ value: '', disabled: true }, [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]],
+      phone: [''],
+      address: ['', [Validators.maxLength(100), Validators.pattern(new RegExp(/^\S(.*\S)?$/))]],
+    });
+  }
+
+  getUserDetails() {
+    let userData = this.intercomService.getPersist('userData');
+    this.userResourceService.getUserDetailsByIdUsingGET(userData.id).subscribe((res: any) => {
+      this.userProfileRes = res;
+      this.userProfileRes.preferredLang = res.preferredLang || 'en';
+      let userProfileObj = {
+        emailId: this.userProfileRes.email,
+        phone: this.userProfileRes.phoneNo,
+        address: this.userProfileRes.address,
+      };
+
+      this.savedUserMobileCode = {
+        dialCode: this.userProfileRes.dialCode || '+1',
+        countryCode: this.userProfileRes.countryCode || 'US'
+      }
+
+      this.userProfileForm.setValue(userProfileObj);
+      let userLanguagePref = this.languages.find(ele => ele.code === this.userProfileRes.preferredLang);
+      let obj = {
+        language: userLanguagePref
+      };
+      this.languageForm.setValue(obj);
     });
   }
 
@@ -115,15 +160,38 @@ export class UnitScreenComponent implements OnInit {
 
   //this method checks form values with user preferences from APIs value.
   checkValuesWithOriginals() {
-    //add values in array if new control added in future.
-    let arr = ['distance', 'volume', 'temperature'];
-    let isFormSameWithOriginal = true;
-    arr.forEach(ele => {
-      if (this.unitForm.get(ele).value !== this.originalUserUnitPref[ele]) {
-        isFormSameWithOriginal = false;
-      }
-    });
-    return isFormSameWithOriginal;
+
+    let originalDataObj = {
+      distance: this.originalUserUnitPref['distance'],
+      volume: this.originalUserUnitPref['volume'],
+      temperature: this.originalUserUnitPref['temperature'],
+      emailId: this.userProfileRes?.email,
+      phone: this.userProfileRes?.phoneNo,
+      address: this.userProfileRes?.address,
+      language: this.userProfileRes?.preferredLang,
+      dialCode: this.userProfileRes?.dialCode || '+1',
+      countryCode: this.userProfileRes?.countryCode || 'US'
+
+    }
+
+    let currentFormValues = {
+      distance: this.unitForm.controls['distance']?.value,
+      volume: this.unitForm.controls['volume']?.value,
+      temperature: this.unitForm.controls['temperature']?.value,
+      emailId: this.userProfileForm.controls['emailId']?.value,
+      phone: this.userProfileForm.controls['phone']?.value,
+      address: this.userProfileForm.controls['address']?.value,
+      language: this.languageForm.controls['language']?.value?.code,
+      dialCode: this.selectedCountry?.dialCode,
+      countryCode: this.selectedCountry?.countryCode
+
+    }
+
+    if (JSON.stringify(originalDataObj) === JSON.stringify(currentFormValues)) {
+      return true;
+    } else {
+      return false;
+    }
   }
 
   checkValuesWithSystemDefaults() {
@@ -165,13 +233,19 @@ export class UnitScreenComponent implements OnInit {
 
     restoreConfirmPopup.afterClosed().subscribe((d) => {
       if (d.data === "success") {
-        if (this.apiResponse.userPrefs?.length) {
-          this.deleteUserPrefsForRestore();
-        } else {
-          this.unitForm.setValue(this.originalUserUnitPref);
-          this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
-        }
+        this.unitForm.setValue(this.systemDefaults);
+        const restoreSuccessPopup = this.dialog.open(PopupComponent, {
+          data: {
+            title: 'ROLE_MANAGEMENT.UNIT_SCREEN.RESTORE_POPUP_TITLE',
+            description: 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED',
+            type: TOASTER_TYPES.SUCCESS
+          }
+        });
+        setTimeout(() => {
+          restoreSuccessPopup.close();
+        }, 5000);
       }
+
     });
   }
 
@@ -187,9 +261,16 @@ export class UnitScreenComponent implements OnInit {
 
   //submit btn click.
   submitClick() {
-    if (this.unitForm.invalid) {
+
+    if (this.unitForm.invalid || this.userProfileForm.invalid || this.languageForm.invalid) {
+      if (this.userProfileForm.controls['phone'].invalid || this.userProfileForm.controls['address'].invalid) {
+        this.intercomService.showToaster('COMMON.PLEASE_ENTER_VALID_DETAILS', '', TOASTER_TYPES.ERROR);
+      } else {
+        this.intercomService.showToaster('COMMON.FILL_MISSING_DETAILS', '', TOASTER_TYPES.ERROR);
+      }
       this.unitForm.markAllAsTouched();
-      this.intercomService.showToaster('COMMON.FILL_MISSING_DETAILS', '', TOASTER_TYPES.ERROR);
+      this.userProfileForm.markAllAsTouched();
+      this.languageForm.markAllAsTouched();
       return;
     }
 
@@ -222,22 +303,63 @@ export class UnitScreenComponent implements OnInit {
       userPref.push(obj);
     });
     let requestObj: any = {
-      userId: userId,
-      userPrefs: userPref
+      address: this.userProfileForm.controls['address'].value,
+      email: this.userProfileForm.controls['emailId'].value,
+      phoneNo: this.userProfileForm.controls['phone'].value,
+      preferredLang: this.languageForm.controls['language'].value.code,
+      dialCode: this.userProfileForm.controls['phone'].value ? this.selectedCountry.dialCode : null,
+      countryCode: this.userProfileForm.controls['phone'].value ? this.selectedCountry.countryCode : null,
+      unitConversion: {
+        userId: userId,
+        userPrefs: userPref,
+      },
+      userId: userId
     }
-    this.unitPreferencesResourceService.saveUserUnitPreferencesUsingPOST(requestObj).subscribe(res => {
-      this.originalUserUnitPref = this.unitForm.value;
+
+    this.accountResourceService.updateAccountSettingsUsingPOST(requestObj).subscribe(res => {
+
+      let isLanguageChange = false;
+      if (this.userProfileRes?.preferredLang !== this.languageForm.controls['language']?.value?.code) {
+        isLanguageChange = true;
+      }
+      this.getUserDetails();
       this.getUserAndDropdownData();
-      this.intercomService.showToaster('ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_PREFERENCE', 'ROLE_MANAGEMENT.UNIT_SCREEN.CHANGE_UPDATED', TOASTER_TYPES.SUCCESS);
+
+      const successPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_SAVE_SUCCESS_TITLE',
+          description: 'ROLE_MANAGEMENT.UNIT_SCREEN.UNIT_SAVE_SUCCESS_DESCRIPTION',
+          type: TOASTER_TYPES.SUCCESS
+        }
+      });
+
+      setTimeout(() => {
+        successPopup.close();
+      }, 5000);
+
+      successPopup.afterClosed().subscribe((d) => {
+        if (!isLanguageChange) {
+          this.router.navigate(['/screens/role-mgmt/account-settings'])
+        } else {
+          this.router.navigate(['/screens/role-mgmt/account-settings']).then(() => {
+            this.intercomService.setPersist('selectedUserLanguage', this.languageForm.controls['language']?.value);
+            this.translateService.use(this.languageForm.controls['language']?.value?.code);
+            window.location.reload();
+          });
+        }
+      });
     }, (error) => {
-      this.intercomService.showToaster('COMMON.ERROR_TITLE', error.error.title, TOASTER_TYPES.ERROR);
+      if (error.error.title) {
+        this.intercomService.showToaster('COMMON.ERROR_TITLE', error.error.title, TOASTER_TYPES.ERROR);
+      }
     });
+
   }
 
   //on cancel click.
   cancelClick() {
     if (this.checkValuesWithOriginals()) {
-      this.manageRedirection();
+      this.router.navigate(['/screens/role-mgmt/account-settings']);
     } else {
       const confirmationPopupForCancel = this.dialog.open(PopupComponent, {
         data: {
@@ -247,23 +369,39 @@ export class UnitScreenComponent implements OnInit {
           confirmButtonText: 'COMMON.CONFIRM',
           type: TOASTER_TYPES.CONFIRMATION
         }
-      });
+      }); 8
 
       confirmationPopupForCancel.afterClosed().subscribe((d) => {
         if (d.data === "success") {
-          this.manageRedirection();
+          this.isCancelConfirmClicked = true;
+          this.router.navigate(['/screens/role-mgmt/account-settings']);
         }
       });
     }
   }
 
-  // if we get previous ref then will go there else go to dashboard.
-  manageRedirection() {
-    let previousUrl = this.routerEventsService.getPreviousUrl();
-    if (previousUrl && previousUrl !== '/screens/role-mgmt/user-settings') {
-      this.location.back();
+  managePageLeaveForAccount() {
+    if (this.isCancelConfirmClicked) {
+      return true;
     } else {
-      this.router.navigate(['/screens/dashboard'])
+      return this.checkValuesWithOriginals();
     }
   }
+
+  // if we get previous ref then will go there else go to dashboard.(Function not in use anymore)
+  // manageRedirection() {
+  //   let previousUrl = this.routerEventsService.getPreviousUrl();
+  //   if (previousUrl && previousUrl !== '/screens/role-mgmt/user-settings') {
+  //     this.location.back();
+  //   } else {
+  //     this.router.navigate(['/screens/dashboard'])
+  //   }
+  // }
+
+  changeCountryCode(event) {
+    this.selectedCountry = event;
+    this.userProfileForm.get('phone').setValidators([Validators.minLength(event.minMobileNumber), Validators.maxLength(event.maxMobileNumber)]);
+    this.userProfileForm.get('phone').updateValueAndValidity();
+  }
+
 }

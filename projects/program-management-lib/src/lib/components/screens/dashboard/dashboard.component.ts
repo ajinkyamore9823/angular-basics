@@ -2,7 +2,7 @@ import { Component, OnInit, Renderer2,Inject,InjectionToken, ViewChild  } from '
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { PageOfGetProgramDTO, PageOfGetProjectDTO, ProgramDataResourceService, ProjectDataResourceService } from 'api-lib';
 import { GetProgramDTO } from 'api-lib/model/getProgramDTO';
@@ -29,7 +29,6 @@ export class DashboardComponent implements OnInit {
 
   ) { }
   @ViewChild('dgnPagination') elPagination: any
-  moment: any = moment_;
   breadHeight = 0;
   searchQuery: string = '';
   totalProjects: number;

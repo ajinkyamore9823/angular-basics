@@ -14,7 +14,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 
-import { NgxOrgChartModule } from 'ngx-org-chart';
+// import { NgxOrgChartModule } from 'ngx-org-chart';
 import { NewUserScreenComponent } from './screens/new-user-screen/new-user-screen.component';
 import { EditUserScreenComponent } from './screens/edit-user-screen/edit-user-screen.component';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -75,7 +75,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatFormFieldModule,
     FormsModule,
     ReactiveFormsModule,
-    NgxOrgChartModule,
+    // NgxOrgChartModule,
     MatDialogModule,
     MatCheckboxModule,
     MatRadioModule,
@@ -89,7 +89,6 @@ export function HttpLoaderFactory(http: HttpClient) {
   exports: [
     UserManagementLibComponent,
   ],
-  entryComponents: [],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class UserManagementLibModule { }

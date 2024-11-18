@@ -1,11 +1,11 @@
 <base-layout pageTitle="{{'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_TYPE'|translate}}" breadcrumb="{{'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_TYPE'|translate}} > {{'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.EDIT_DEVICE_TYPE'|translate}}">
-    <div class="container-fluid px-5 row1">
+    <div class="outerr-container">
         <creation-content-area [contentOptions]="contentOptions">
             <form [formGroup]="editDeviceForm" (ngSubmit)="saveDevice()" class="form-css">
 
                 <div class="md-row">
                     <div class="form-group form-flat">
-                        <img class="md-img" src="assets/img/device-management-logo.svg" alt="device-management-logo">
+                        <img class="device-mgmt-logo" src="assets/img/device-management-logo.svg" alt="device-management-logo">
                         <div class="p-2"></div>
                         <div class="w-100">
                             <label for="email">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.DEVICE_TYPE_NAME' | translate }} <span class="span-color">*</span></label>
@@ -24,7 +24,7 @@
                 <div class="xm-3">
                     <div class="form-group form-flat">
                         <img src="assets/img/device-management-logo.svg" alt="device-management-logo"
-                           class="image">
+                        class="device-mgmt-logo">
                         <div class="p-2"></div>
                         <div class="w-100">
                             <label for="email">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.DEVICE_TYPE' | translate }} <span class="span-color">*</span></label>
@@ -41,7 +41,7 @@
                 </div>
                 <div class="xm-row">
                     <div class="form-group form-flat">
-                        <img src="assets/img/device-management-logo.svg" alt="device-management-logo" class="image">
+                        <img src="assets/img/device-management-logo.svg" alt="device-management-logo" class="device-mgmt-logo">
                         <div class="p-2"></div>
                         <div class="w-100">
                             <label for="email">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.EDIT_DEVICE_TYPE.ACRONYM' | translate }} <span class="span-color">*</span></label>
@@ -92,6 +92,4 @@
             </form>
         </creation-content-area>
     </div>
-
-    <div class="row-div" ></div>
 </base-layout>

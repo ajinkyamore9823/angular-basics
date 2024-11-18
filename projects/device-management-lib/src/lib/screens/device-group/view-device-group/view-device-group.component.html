@@ -469,6 +469,9 @@
                       </div>
                     </div>
                   </div>
+                  <div class="no-record" *ngIf="!filteredContents[CURR_PAGE - 1] || filteredContents[CURR_PAGE - 1].length === 0">
+                    {{ 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NO_RECORDS_FOUND' | translate }}
+                  </div>
                 </div>
                 <nav class="mx-auto d-flex top-padding" *ngIf="PAGES > 1">
                   <pagination [currentPage]="CURR_PAGE" [pageCount]="PAGES" [visiblePages]="PER_PAGE"
@@ -652,7 +655,7 @@
               <searchbar [content]="dataSource.data" [searchLabels]="displayedColumns" [(searchModel)]="searchCommand"
                 (afterSearch)="updateCommandList($event)" class="search-cs"></searchbar>
             </div>
-            <div class="device-commands-container">
+            <div class="device-commands-container kamp-theme-pd-r-pd-l">
               <div class="list-container list-cnt" >
                 <div class="data-table-container">
                   <div class="kamp-mat-table">
@@ -693,6 +696,7 @@
                     </mat-table>
                   </div>
                 </div>
+                <span *ngIf="dataSource.data.length === 0" class="no-record-class">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NO_DATA_AVAILABLE' | translate }}</span>
               </div>
             </div>
           </div>

@@ -3,7 +3,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageDataResourceService, AccountResourceService } from 'api-lib';
 import { COMPONENT_STATE, ErrorHandlingService, IntercomService, MenuService, PaginationComponent, PopupComponent, UserAuthority } from 'common-lib';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { HttpErrorResponse } from '@angular/common/http';
 import { LocalStorageService } from 'common-lib';
@@ -48,7 +48,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   displayedColumns: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
   defaultDisplayedColumn: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
   packageVersion : any; 
-  moment: any = moment_;
+  // moment: any = moment_;
   dataSource = [];
   dataSource1 = [];
   selectedDevice;
@@ -146,6 +146,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   selectedTableColumn: any = "7 : Values Selected";
   selectedFacility: 1;
   showMtCheckbox = true;
+  isSelected: boolean = false;
   selectedPackage = this.displayedColumns;
   loggedUser;
   selectedItems: any[] = [];
@@ -418,7 +419,8 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
         item['Target Device'].toLowerCase().includes(searchTerm)
       );
     }
-    this.PAGES = this.dataSource.length;
+    this.totalPackage = this.content.length; // Update the total package count
+    this.PAGES = Math.ceil(this.content.length / this.PER_PAGE);
     this.CURR_PAGE = 1; // Reset to first page when search query changes
     this.dataSource = PaginationComponent.processPages(this.content, this.CURR_PAGE, this.PER_PAGE);
   }
@@ -537,6 +539,8 @@ onApproveClicked(selectedItems: any[]) {
           type:TOASTER_TYPES.SUCCESS
         },
       });
+      this.selectedItems = [];
+      this.isSelected = false;
       setTimeout(() => {
         dialogRefSuccess.close();
       }, 3000); 
@@ -592,6 +596,8 @@ onRejectClicked(selectedItems: any[]) {
           type:TOASTER_TYPES.SUCCESS
         },
       });
+      this.selectedItems = [];
+      this.isSelected = false;
       setTimeout(() => {
         dialogRefSuccess.close();
       }, 4000); 

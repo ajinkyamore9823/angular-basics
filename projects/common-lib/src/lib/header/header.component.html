@@ -9,60 +9,37 @@
   <div class="row-sb vcenter">
     <app-customer-selection-dropdown></app-customer-selection-dropdown>
 
-    <!-- Language Selection Dropdown -->
-    <div style="padding: 10px 0;">
-      <div [matMenuTriggerFor]="languageMenu" class="row-sb vcenter p-2" style="cursor: pointer; border-left: 1px solid rgba(151,151,151,0.4); border-right: 1px solid rgba(151,151,151,0.4);">
-        <div class="d-flex align-items-center">
-          <img [src]="selectedLanguage.flagUrl" alt="{{ selectedLanguage.name }}" style="height: 30px; width: 30px; margin-right: 8px;border-radius: 500px;">
-          <span>{{ selectedLanguage.name }}</span>
-        </div>
-        <mat-icon class="mx-1" style="color: #6D6E70;">expand_more</mat-icon>
-      </div>
-      <mat-menu class="language-filter-box-menu" #languageMenu="matMenu" >
-        <button mat-menu-item *ngFor="let language of languages" (click)="changeLanguage(language)" class="filter-menu-item" [class.selected-row]="selectedLanguage.name == language.name">
-          <!-- <span [class]="selectedLanguage ? 'select-icon-span' : ''">
-            <img src="assets/img/trip_selected_driver.png" alt="" *ngIf="selectedLanguage ">
-          </span> -->
-          <span class="panel-checkbox">
-            <img class="disp-none" [class.selection-check]="selectedLanguage.name == language.name" src="assets/img/trip_selected_driver.png" alt="">
-          </span>
-          <div class="d-flex align-items-center">
-            <img [src]="language.flagUrl" alt="{{ language.name }}" style="height: 30px; width: 30px; margin-right: 8px;border-radius: 500px;">
-            <span>{{ language.name }}</span>
-          </div>
-        </button>
-      </mat-menu>
-    </div>
-
     <div class="cus-name-div">
-      <div [matMenuTriggerFor]="menu" class="row-sb vcenter img-name-div">
+      <div [matMenuTriggerFor]="menu" #logoutMenu="matMenuTrigger" class="row-sb vcenter img-name-div">
         <div *ngIf="loggedInUser.imageUrl" class="profile-round">
           <img src="assets/img/user-profile-placeholder.svg" height="100%" width="100%" alt="User Profile">
         </div>
         <div *ngIf="!loggedInUser.imageUrl" class="user-fab">
           {{ getCustomerProfileLetters(loggedInUser.firstName + ' ' + loggedInUser.lastName) }}
         </div>
-        <mat-icon class="mx-1 expand-more-drop">expand_more</mat-icon>
+        <mat-icon *ngIf="!logoutMenu.menuOpen" class="mx-1 expand-more-drop">expand_more</mat-icon>
+        <mat-icon *ngIf="logoutMenu.menuOpen" class="mx-1 expand-more-drop">expand_less</mat-icon>
+
       </div>
       <mat-menu #menu="matMenu" class="language-filter-box-menu">
         <div>
-          <!-- <div mat-menu-item class="filter-menu-item-user">
+          <div mat-menu-item class="filter-menu-item-user" [routerLink]='["/screens/role-mgmt/account-settings"]'>
             <span>
               <img src="/assets/img/icon/header-settings.svg" alt="">
             </span>
             <span>
-              {{'COMMON.SETTINGS' | translate}}
+              {{'ROLE_MANAGEMENT.ACCOUNT_SETTINGS.ACCOUNT_SETTINGS' | translate}}
             </span>
-          </div> -->
+          </div>
 
-          <div mat-menu-item class="filter-menu-item-user" [routerLink]='["/screens/role-mgmt/user-settings"]'>
+          <!-- <div mat-menu-item class="filter-menu-item-user" [routerLink]='["/screens/role-mgmt/user-settings"]'>
             <span>
               <img src="/assets/img/icon/preference_sort.svg" alt="">
             </span>
             <span>
               {{'ROLE_MANAGEMENT.UNIT_SCREEN.PREFERENCES' | translate}}
             </span>
-          </div>
+          </div> -->
 
           <div mat-menu-item class="filter-menu-item-user" (click)="logout()">
             <span>

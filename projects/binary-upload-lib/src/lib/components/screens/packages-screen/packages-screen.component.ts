@@ -3,7 +3,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, BinaryFileDetailsResourceService } from 'api-lib';
 import { COMPONENT_STATE, ErrorHandlingService, IntercomService, MenuService, PaginationComponent, UserAuthority } from 'common-lib';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { Subscription } from "rxjs";
 import { TranslateService } from '@ngx-translate/core';
@@ -40,7 +40,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   ) { }
   @ViewChild('dgnPagination') elPagination: any
   displayedColumns: string[] = ['FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_NAME', 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_SIZE', 'FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.FILE_TYPE','FILE_MANAGEMENT.BINARY_FILE_UPLOAD.DASHBOARD.CREATED_BY', ' '];
-  moment: any = moment_;
+  // moment: any = moment_;
   dataSource = [];
   dataSource1 = [];
   selectedDevice;
@@ -263,8 +263,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
         Object.values(row).some(value =>
           String(value).toLowerCase().includes(searchTerm)
         )
-      )
+      );
     }
+    this.totalPackage = this.content.length; // Update the total package count
     this.resetPagination();
   }
  /*
@@ -277,10 +278,10 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   }
  
   resetPagination() {
-    this.dataSource = PaginationComponent.processPages(this.content,this.PAGES,this.selectedPageSize)
+    this.dataSource = PaginationComponent.processPages(this.content, 1, this.selectedPageSize);
     this.CURR_PAGE = 1;
-    this.PAGES = this.dataSource.length;
-    if(this.elPagination) {
+    this.PAGES = Math.ceil(this.content.length / this.selectedPageSize);
+    if (this.elPagination) {
       this.elPagination.resetPage();
     }
   }

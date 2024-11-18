@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/cor
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, FileUploadRequestResourceService } from 'api-lib';
 import { ErrorHandlingService, IntercomService, PaginationComponent } from 'common-lib';
-import * as moment_ from 'moment';
+import  moment from 'moment';
 
 import { TOASTER_TYPES } from 'common-lib';
 import { forEach } from 'jszip';
@@ -36,7 +36,6 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
 ;
 
   displayedColumns: string[] = ['SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.NAME', 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.TARGET_DEVICE_TYPE', 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.EFFECTIVE_DATE', 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.CONFIG_TABLE_DETAILS.CREATED_BY'];
-  moment: any = moment_;
   dataSource = [];
   dataSource1 = [];
   selectedDevice;

@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { AccountResourceService } from 'api-lib';
 import { AuthenticationService } from 'authentication-lib';
@@ -38,12 +38,14 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
   selectedCustomerId;
   showRoles = false;
   showCustomers = false;
-  newUserForm: FormGroup;
+  newUserForm: UntypedFormGroup;
   selectedCustomers;
   selectedRoles: any = [];
   roles; missedFields = [];
   isBusy = false;
   allRoles: any;
+  savedUserMobileCode;
+  selectedCountry;
   contentOptions = {
     createBtn: 'USER_MANAGEMENT.NEW_USER.CREATE_USER',
     cancleBtn: 'USER_MANAGEMENT.NEW_USER.CANCEL',
@@ -106,7 +108,9 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
         langKey: this.authenticationService.userDTO.langKey,
         lastModifiedBy: this.authenticationService.userDTO.login,
         tenantId: 4,
-        userDetails: 'test user details'
+        userDetails: 'test user details',
+        countryCode: this.selectedCountry?.countryCode || '+1',
+        dialCode: this.selectedCountry?.dialCode || 'US',
       },
       ...this.newUserForm.value
     }).subscribe((r) => {
@@ -119,7 +123,7 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
         localStorage.removeItem('backupCustomers');
         localStorage.removeItem('backupRoles');
         this.intercom.publish('updateUserList', null);
-        if (this.intercom.model.selectedModule === 'user-mgmt') {
+        if (this.intercom?.model?.selectedModule === 'user-mgmt') {
           this.router.navigateByUrl('/screens/user-mgmt/user-details');
         }
       }, 1000);
@@ -143,30 +147,36 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId;
+      this.selectedCustomerId = data?.customerId;
+      if(this.selectedCustomerId){
       this.userResourceService.rolesWithAuthorityGroupsUsingGET(this.selectedCustomerId).subscribe(roles => {
         this.allRoles = [...roles];
       });
+    }
     });
     this.intercom.setSelectedModule('user-mgmt');
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.DISABLED);
-    this.newUserForm = new FormGroup({
-      firstName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
+    this.newUserForm = new UntypedFormGroup({
+      firstName: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
                                         Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
-      lastName: new FormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
+      lastName: new UntypedFormControl(null, [Validators.required, Validators.pattern(new RegExp(/^(?=[a-zA-Z])([- a-zA-Z]+[a-zA-Z])?$/)),
                                        Validators.required, Validators.pattern(new RegExp(/^[a-zA-Z ]+$/)), Validators.maxLength(50), Validators.minLength(3)]),
-      email: new FormControl(null, [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
-      phoneNumber: new FormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
+      email: new UntypedFormControl(null, [Validators.email, Validators.required, emailValidator, Validators.maxLength(50), Validators.minLength(3)]),
+      phoneNumber: new UntypedFormControl(null, [Validators.maxLength(13), Validators.pattern(new RegExp(/^[+]?[0-9 ]+$/)), Validators.minLength(10)]),
       // imageUrl: new FormControl('https://cdn-icons-png.flaticon.com/512/147/147144.png', [Validators.maxLength(10), Validators.minLength(3)]),
       // userDetails: new FormControl('userDetails', [Validators.maxLength(100)]),
-      userRoles: new FormControl(null, [Validators.required]),
-      selectedCustomers: new FormControl(null, [Validators.required]),
-      tenantId: new FormControl(2)
+      userRoles: new UntypedFormControl(null, [Validators.required]),
+      selectedCustomers: new UntypedFormControl(null, [Validators.required]),
+      tenantId: new UntypedFormControl(2)
     });
     if (!this.intercom.getPersist('selectedCustomer')) {
       // this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
     }
     
+    this.savedUserMobileCode = {
+      dialCode: '+1',
+      countryCode: 'US'
+    }
   }
 
   checkMultipleSpace(ele) {
@@ -184,30 +194,27 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
   }
 
  
-  onRolesClicked(){
-    const dialogRef = this.dialog.open(RolesSelectionPopupComponent, { data: { roles: this.selectedRoles || [] , allRoles: this.allRoles } });
+  onRolesClicked() {
+    const dialogRef = this.dialog.open(RolesSelectionPopupComponent, { data: { roles: this.selectedRoles || [], allRoles: this.allRoles } });
     dialogRef.afterClosed().subscribe(result => {
-
-      console.log('The dialog was closed', result);
-      // this.intercom.setPersist('customersVal',result);
-      this.selectedRoles = result;
-      this.newUserForm.patchValue({ userRoles: result.map(r => r.name).join(', ') });
+      if (result) {
+        this.selectedRoles = result;
+        this.newUserForm.patchValue({ userRoles: result.map(r => r.name).join(', ') });
+      }
     });
   }
 
   onCustomerClicked() {
     const dialogRef = this.dialog.open(CustomerSelectionPopupComponent, {
-        data: {
+      data: {
         customers: this.selectedCustomers || []
       }
     });
     dialogRef.afterClosed().subscribe(result => {
-
-      console.log('The dialog was closed', result);
-      // this.intercom.setPersist('customersVal',result);
-      this.selectedCustomers = result;
-      this.newUserForm.patchValue({ selectedCustomers: result.map(r => r.name).join(', ') });
-
+      if (result) {
+        this.selectedCustomers = result;
+        this.newUserForm.patchValue({ selectedCustomers: result.map(r => r.name).join(', ') });
+      }
     });
   }
 
@@ -237,5 +244,11 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
     this.userResourceService.updateUserRoleUsingPUT(userId, { roles: this.selectedRoles.map(r => r.name) }).subscribe((d) => {
       console.log('d from role',d);
     });
+  }
+
+  changeCountryCode(event) {
+    this.selectedCountry = event;
+    this.newUserForm.get('phoneNumber').setValidators([Validators.minLength(event.minMobileNumber), Validators.maxLength(event.maxMobileNumber)]);
+    this.newUserForm.get('phoneNumber').updateValueAndValidity();
   }
 }

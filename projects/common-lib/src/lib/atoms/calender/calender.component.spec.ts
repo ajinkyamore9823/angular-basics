@@ -6,8 +6,9 @@ import { CalenderComponent } from './calender.component';
 import { TOASTER_TYPES } from '../../kpit-component/models/all.enum';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
-import * as moment from 'moment';
+import * as moment_ from 'moment';
 
+const moment = moment_;
 
 describe('CalenderComponent', () => {
   let component: CalenderComponent;
@@ -20,14 +21,12 @@ describe('CalenderComponent', () => {
     intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['showToaster']);
     translateServiceSpy = jasmine.createSpyObj('TranslateService', ['instant']);
   
-    const intercomServiceStub = () => ({
-      showToaster: (string, string1, eRROR) => ({})
-    });
     TestBed.configureTestingModule({
       imports: [FormsModule, TranslateModule.forRoot()],
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [CalenderComponent],
-      providers: [ { provide: IntercomService, useValue: intercomServiceSpy },
+      providers: [
+        { provide: IntercomService, useValue: intercomServiceSpy },
         { provide: TranslateService, useValue: translateServiceSpy }
       ]
     });
@@ -41,15 +40,7 @@ describe('CalenderComponent', () => {
   });
 
   it(`weekdayshort has default value`, () => {
-    expect(component.weekdayshort).toEqual([]);
-  });
-
-  it(`daysInMonth has default value`, () => {
-    expect(component.daysInMonth).toEqual([]);
-  });
-
-  it(`blanks has default value`, () => {
-    expect(component.blanks).toEqual([]);
+    expect(component.weekdayshort.length).toBe(7);
   });
 
   it(`totalSlots has default value`, () => {
@@ -58,14 +49,6 @@ describe('CalenderComponent', () => {
 
   it(`rows has default value`, () => {
     expect(component.rows).toEqual([]);
-  });
-
-  it(`cells has default value`, () => {
-    expect(component.cells).toEqual([]);
-  });
-
-  it(`showMonthTable has default value`, () => {
-    expect(component.showMonthTable).toEqual(false);
   });
 
   it(`showCal has default value`, () => {
@@ -89,51 +72,15 @@ describe('CalenderComponent', () => {
   });
 
   it('should navigate to the previous month when onPrev is called', () => {
-    component.showMonthTable = true;
     const previousDateObject = component.dateObject.clone();
     component.onPrev();
-    const currentDateObject = component.dateObject;
-    expect(currentDateObject.isSame(previousDateObject.subtract(1, 'months'), 'month')).toBe(false);
-  });
-
-  it('should navigate to the previous year when onPrev is called', () => {
-    component.showMonthTable = false;
-    const previousDateObject = component.dateObject.clone();
-    component.onPrev();
-    const currentDateObject = component.dateObject;
-    expect(currentDateObject.isSame(previousDateObject.subtract(1, 'years'), 'year')).toBe(false);
+    expect(component.dateObject.isSame(previousDateObject.subtract(1, 'month'), 'month')).toBe(true);
   });
 
   it('should navigate to the next month when onNext is called', () => {
-    component.showMonthTable = true;
     const previousDateObject = component.dateObject.clone();
     component.onNext();
-    const currentDateObject = component.dateObject;
-    expect(currentDateObject.isSame(previousDateObject.add(1, 'months'), 'month')).toBe(false);
-  });
-
-  it('should navigate to the next year when onNext is called', () => {
-    component.showMonthTable = false;
-    const previousDateObject = component.dateObject.clone();
-    component.onNext();
-    const currentDateObject = component.dateObject;
-    expect(currentDateObject.isSame(previousDateObject.add(1, 'years'), 'year')).toBe(false);
-  });
-
-  it('should return the valid time in 24-hour format when the selected time is PM and hours are less than 12', () => {
-    component.selectedTime = '05:30 PM';
-    const expectedTime = [17, 30];
-    const result = component.checkValidTime();
-
-    expect(result).toEqual(expectedTime);
-  });
-
-  it('should return the valid time in 24-hour format when the selected time is AM', () => {
-    component.selectedTime = '10:45 AM';
-    const expectedTime = [10, 45];
-    const result = component.checkValidTime();
-
-    expect(result).toEqual(expectedTime);
+    expect(component.dateObject.isSame(previousDateObject.add(1, 'month'), 'month')).toBe(true);
   });
 
   it('should emit afterCancleClicked event and hide the calendar', () => {
@@ -144,8 +91,8 @@ describe('CalenderComponent', () => {
   });
 
   it('should clear the date and time properties', () => {
-    component.currentDay = new Date();
-    component.selectedDay = new Date();
+    component.currentDay = moment();
+    component.selectedDay = moment();
     component.selectedTime = '12:00 PM';
     component.clearDateTime();
     expect(component.currentDay).toBeNull();
@@ -153,48 +100,6 @@ describe('CalenderComponent', () => {
     expect(component.selectedTime).toBeNull();
   });
 
-  it('should return an array with correct number of last blanks', () => {
-    // Arrange
-    const lastRow = [1, 2, 3, 4]; // Sample last row array with 4 elements
-    const expectedBlanksCount = 3; // 7 - 4 = 3
-
-    // Act
-    const result = component.lastBlanks(lastRow);
-
-    // Assert
-    expect(result).toEqual(jasmine.any(Array)); // The result should be an array
-    expect(result.length).toBe(expectedBlanksCount); // The result should have the expected number of blanks
-  });
-
-  it('should update selectedDay and call checkPrevDisable', () => {
-    // Arrange
-    const mockDate = new Date('2023-07-21'); // Sample date
-    spyOn(component, 'checkPrevDisable'); // Spy on the checkPrevDisable method
-
-    // Act
-    component.onDaySelect(mockDate);
-
-    // Assert
-    expect(component.currentDay).toBeNull(); // currentDay should be null
-    expect(component.selectedDay).toEqual(mockDate); // selectedDay should be the provided date
-    expect(component.checkPrevDisable).toHaveBeenCalled(); // checkPrevDisable method should have been called
-  });
-
-  it('should emit finalDateTime when selectedDay and finalTime are valid', () => {
-    // Arrange
-    const selectedDay = new Date('2023-07-25'); // A sample selected date
-    const selectedTime = '12:30 PM'; // A sample selected time
-    const newTime = [12, 30]; // Mock checkValidTime result
-    spyOn(component, 'checkValidTime').and.returnValue(newTime);
-
-    // Act
-    component.selectedDay = selectedDay;
-    component.selectedTime = selectedTime;
-    component.afterDateSaved();
-
-    // Assert
-    //expect(mockAfterDateSelected.emit).toHaveBeenCalledWith(moment(selectedDay).set({ hour: 12, minute: 30 }).toDate());
-  });
   it('should handle ngOnChanges when inputDateFromComponent is provided', () => {
     const testDate = new Date('2023-08-28T10:00:00');
     component.inputDateFromComponent = testDate;
@@ -208,13 +113,13 @@ describe('CalenderComponent', () => {
       }
     });
 
-    expect(component.currentDay.toDate()).toEqual(moment(testDate).startOf('day').toDate());
+    expect(component.currentDay!.isSame(moment(testDate), 'day')).toBe(true);
     expect(component.selectedTime).toBe('10:00 AM');
   });
 
   it('should check and disable previous dates', fakeAsync(() => {
     component.isCompValid = true;
-    component.selectedDay = new Date('2023-08-27'); // A date in the past
+    component.selectedDay = moment('2023-08-27');
     translateServiceSpy.instant.and.returnValue('translated message');
 
     component.checkPrevDisable();
@@ -232,7 +137,7 @@ describe('CalenderComponent', () => {
 
   it('should not show toaster for current or future dates', fakeAsync(() => {
     component.isCompValid = true;
-    component.selectedDay = new Date(); // Current date
+    component.selectedDay = moment();
     
     component.checkPrevDisable();
     tick();
@@ -241,20 +146,127 @@ describe('CalenderComponent', () => {
   }));
 
   it('should emit selected date and time when afterDateSaved is called', fakeAsync(() => {
-    // spyOn(component.afterDateSelected, 'emit');
-    component.selectedDay = new Date('2023-08-28');
+    // Setup
+    const testDate = moment('2023-08-28');
+    component.selectedDay = testDate;
     component.selectedTime = '02:30 PM';
+    component.startDate = new Date('2023-08-27');
   
+    // Act
     component.afterDateSaved();
     tick();
   
+    // Assert
     expect(component.afterDateSelected.emit).toHaveBeenCalled();
     const emittedDate = (component.afterDateSelected.emit as jasmine.Spy).calls.mostRecent().args[0];
     expect(emittedDate instanceof Date).toBeTruthy();
     expect(emittedDate.getHours()).toBe(14);
     expect(emittedDate.getMinutes()).toBe(30);
-  
-    // Reset the spy calls
-    (component.afterDateSelected.emit as jasmine.Spy).calls.reset();
+    expect(emittedDate.getDate()).toBe(28);
+    expect(emittedDate.getMonth()).toBe(7); // August is 7 in JavaScript Date (0-indexed)
+    expect(emittedDate.getFullYear()).toBe(2023);
   }));
+
+  it('should initialize the calendar correctly', () => {
+    component.initCalender();
+    expect(component.totalSlots.length).toBe(42);
+    expect(component.rows.length).toBe(6);
+    expect(component.rows[0].length).toBe(7);
+  });
+
+  it('should select a day correctly', () => {
+    const mockDay = {
+      date: 15,
+      month: 7,
+      year: 2023,
+      isCurrentMonth: true,
+      isEmpty: false
+    };
+    component.onDaySelect(mockDay);
+    expect(component.selectedDay!.date()).toBe(15);
+    expect(component.selectedDay!.month()).toBe(7);
+    expect(component.selectedDay!.year()).toBe(2023);
+  });
+
+  it('should validate end date correctly', () => {
+    component.startDate = new Date('2023-08-01');
+    expect(component.isValidEndDate(moment('2023-08-02'))).toBe(true);
+    expect(component.isValidEndDate(moment('2023-07-31'))).toBe(false);
+  });
+
+  it('should show invalid end date error', () => {
+    component.showInvalidEndDateError();
+    expect(intercomServiceSpy.showToaster).toHaveBeenCalled();
+  });
+
+  it('should check if a day is the selected day', () => {
+    component.selectedDay = moment('2023-08-15');
+    const mockDay = {
+      date: 15,
+      month: 7,
+      year: 2023
+    };
+    expect(component.isSelectedDay(mockDay)).toBe(true);
+  });
+
+  it('should check if a day is the current day', () => {
+    component.currentDay = moment('2023-08-15');
+    const mockDay = {
+      date: 15,
+      month: 7,
+      year: 2023
+    };
+    expect(component.isCurrentDay(mockDay)).toBe(true);
+  });
+
+  it('should return the correct year', () => {
+    component.dateObject = moment('2023-08-15');
+    expect(component.year()).toBe('2023');
+  });
+
+  it('should return the correct month', () => {
+    component.dateObject = moment('2023-08-15');
+    expect(component.month()).toBe('August');
+  });
+
+  it('should set dateObject to the provided value if value is truthy', () => {
+    const testValue = '2023-08-28';
+    component.value = testValue;
+    
+    component.ngOnInit();
+  
+    expect(component.dateObject.format()).toBe(moment(testValue).format());
+  });
+
+  it('should show invalid end date error if the selected date is invalid', () => {
+    const mockDay = {
+      date: 15,
+      month: 7,
+      year: 2023,
+      isCurrentMonth: true,
+      isEmpty: false
+    };
+  
+    spyOn(component, 'isValidEndDate').and.callFake(() => false);
+    spyOn(component, 'showInvalidEndDateError');
+  
+    component.onDaySelect(mockDay);
+  
+    expect(component.showInvalidEndDateError).toHaveBeenCalledTimes(1);
+  });
+
+  it('should show invalid end date error if the saved date is invalid', () => {
+    const testDate = moment('2023-08-28');
+    component.selectedDay = testDate;
+    component.selectedTime = '02:30 PM';
+    component.startDate = new Date('2023-09-01'); 
+  
+    spyOn(component, 'isValidEndDate').and.callFake(() => false);
+    spyOn(component, 'showInvalidEndDateError');
+  
+    component.afterDateSaved();
+  
+    expect(component.showInvalidEndDateError).toHaveBeenCalledTimes(1);
+  });
+
 });

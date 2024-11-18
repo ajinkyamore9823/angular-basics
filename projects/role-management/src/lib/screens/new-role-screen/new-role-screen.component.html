@@ -1,5 +1,5 @@
 <base-layout pageTitle="{{'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_MANAGEMENT' |translate}}" breadcrumb="{{'ROLE_MANAGEMENT.CREATE_ROLE.ROLE_MANAGEMENT > NEW_ROLE' |translate}}">
-  <div class="container-fluid px-5 pr-24">
+  <div class="outerr-container">
     <creation-content-area [contentOptions]="contentOptions">
       <form class="needs-validation" [formGroup]="newRoleForm" (ngSubmit)='createRole()'>
         <div class="form-group form-flat error-block">

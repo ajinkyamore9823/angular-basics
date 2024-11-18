@@ -1,12 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DebugElement, NO_ERRORS_SCHEMA } from '@angular/core';
-import { LocalStorageService } from 'common-lib';
+import { IntercomService, LocalStorageService } from 'common-lib';
 import { ErrorHandlingService } from 'common-lib';
 import { CryptoServiceService } from 'common-lib';
 import { AuthenticationService } from '../../authentication/authentication.service';
 import { Router } from '@angular/router';
 import { LoginComponent } from './login.component';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { AccountResourceService } from 'api-lib';
@@ -20,6 +20,7 @@ describe('LoginComponent', () => {
   let router: jasmine.SpyObj<Router>;
   const user = { username: 'sandeep', password: 'Qwert@1234' };
   let dialog: jasmine.SpyObj<MatDialog>;
+  let intercomService: jasmine.SpyObj<IntercomService>;
 
   beforeEach(() => {
     dialog = jasmine.createSpyObj('MatDialog', ['open']);
@@ -33,6 +34,13 @@ describe('LoginComponent', () => {
       getAllTenant: () => ({}),
       signIn: (arg, value1) => ({ then: () => ({ catch: () => ({}) }) })
     });
+
+    const intercomServiceStub = () => ({
+      showToaster: (string, string1, eRROR) => ({}),
+      getPersist: (string) => ({ id: 72 }),
+    });
+
+
     const routerStub = () => ({ navigate: array => ({}) });
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
@@ -48,19 +56,23 @@ describe('LoginComponent', () => {
         },
         { provide: Router, useFactory: routerStub },
         { provide: MatDialog, useValue: dialog },
-        { provide: AccountResourceService, useFactory: errorHandlingServiceStub }
+        { provide: AccountResourceService, useFactory: errorHandlingServiceStub },
+        { provide: IntercomService, useFactory: intercomServiceStub },
+
       ]
     });
     spyOn(LoginComponent.prototype, 'initForm');
     fixture = TestBed.createComponent(LoginComponent);
     component = fixture.componentInstance;
-    component.loginForm = new FormGroup({
-      username: new FormControl(null, [Validators.required, Validators.maxLength(50)]),
-      password: new FormControl(null, [Validators.required, Validators.maxLength(18)])
+    component.loginForm = new UntypedFormGroup({
+      username: new UntypedFormControl(null, [Validators.required, Validators.maxLength(50)]),
+      password: new UntypedFormControl(null, [Validators.required, Validators.maxLength(18)])
     });
     component.initForm(); // Initialize the login form
     // fixture.detectChanges();
     authService = TestBed.inject(AuthenticationService) as jasmine.SpyObj<AuthenticationService>;
+    intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
+
     router = TestBed.inject(Router) as jasmine.SpyObj<Router>;
   });
 
@@ -278,13 +290,13 @@ describe('LoginComponent', () => {
     component.initForm();
   
     expect(component.loginForm).toBeDefined();
-    expect(component.loginForm instanceof FormGroup).toBe(true);
+    expect(component.loginForm instanceof UntypedFormGroup).toBe(true);
   
     const formControls = component.loginForm.controls;
     expect(formControls.username).toBeDefined();
-    expect(formControls.username instanceof FormControl).toBe(true);
+    expect(formControls.username instanceof UntypedFormControl).toBe(true);
     expect(formControls.password).toBeDefined();
-    expect(formControls.password instanceof FormControl).toBe(true);
+    expect(formControls.password instanceof UntypedFormControl).toBe(true);
   
     // const usernameValidators = formControls.username.validator;
     // expect(usernameValidators).toContain(Validators.required);

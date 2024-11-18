@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testin
 import { EventEmitter, NO_ERRORS_SCHEMA } from '@angular/core';
 import { DeviceTypeControllerService } from 'api-lib';
 import { ErrorHandlingService, IntercomService } from 'common-lib';
-import { FormControl, FormGroup, FormsModule } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, FormsModule } from '@angular/forms';
 import { SharedTableComponent } from './shared-table.component';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -39,8 +39,8 @@ describe('SharedTableComponent', () => {
     component = fixture.componentInstance;
     component.selectedCustomerSubscription = new Subscription();
     component.formDataChanged = new EventEmitter<any>();
-    component.newConfigTblPkgForm = new FormGroup({
-      selectedDate: new FormControl(new Date('2024-08-26'))
+    component.newConfigTblPkgForm = new UntypedFormGroup({
+      selectedDate: new UntypedFormControl(new Date('2024-08-26'))
     });
     intercomService = TestBed.inject(IntercomService); // Inject IntercomService
     spyOn(intercomService, 'getISub').and.returnValue(null);
@@ -275,9 +275,9 @@ describe('SharedTableComponent', () => {
 
   it('should set isDisabled to false and emit correct contentOptions for Upload', () => {
     // Create a test form group with valid state
-    component.newConfigTblPkgForm = new FormGroup({
+    component.newConfigTblPkgForm = new UntypedFormGroup({
       // Mock the valid form controls here...
-      swName: new FormControl('Test Software Name'),
+      swName: new UntypedFormControl('Test Software Name'),
     });
 
     // Set selectedDate and formData.deviceType to mock valid values
@@ -298,9 +298,9 @@ describe('SharedTableComponent', () => {
 
   it('should set isDisabled to false and emit correct contentOptions for Next', () => {
     // Create a test form group with valid state
-    component.newConfigTblPkgForm = new FormGroup({
+    component.newConfigTblPkgForm = new UntypedFormGroup({
       // Mock the valid form controls here...
-      swName: new FormControl('Test Software Name'),
+      swName: new UntypedFormControl('Test Software Name'),
     });
 
     // Set selectedDate and formData.deviceType to mock valid values
@@ -321,9 +321,9 @@ describe('SharedTableComponent', () => {
 
   it('should set isDisabled to true and emit correct contentOptions for invalid state', () => {
     // Create a test form group with invalid state
-    component.newConfigTblPkgForm = new FormGroup({
+    component.newConfigTblPkgForm = new UntypedFormGroup({
       // Mock the invalid form controls here...
-      swName: new FormControl(null), // Invalid control, it should be required.
+      swName: new UntypedFormControl(null), // Invalid control, it should be required.
     });
 
     // Set selectedDate and formData.deviceType to mock valid values
