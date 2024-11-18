@@ -194,6 +194,18 @@ export class PathAnalysisComponent implements OnInit {
     this.confirmStepTwoPoint();
   }
 
+  isCheckboxDisableForStepTwo(item){
+    if(item.isSelected){
+      return false;
+    }else{
+      if(this.stepTwoArray.filter(ele => ele.isSelected).length >= 2){
+        return true;
+      }else{
+        return false;
+      }
+    }
+  }
+
 
   // ---------------------------- step two functions end ---------------------------- 
 
@@ -218,6 +230,18 @@ export class PathAnalysisComponent implements OnInit {
     this.confirmStepThreePoint();
   }
 
+  isCheckboxDisableForStepThree(item){
+    if(item.isSelected){
+      return false;
+    }else{
+      if(this.stepThreeArray.filter(ele => ele.isSelected).length >= 2){
+        return true;
+      }else{
+        return false;
+      }
+    }
+  }
+
 
   // ---------------------------- step three functions end ---------------------------- 
 
@@ -239,6 +263,18 @@ export class PathAnalysisComponent implements OnInit {
     let ind = this.stepFourArray.findIndex(ele => ele.value === item.value);
     this.stepFourArray[ind].isSelected = event.checked;
     this.confirmStepFourPoint();
+  }
+
+  isCheckboxDisableForStepFour(item){
+    if(item.isSelected){
+      return false;
+    }else{
+      if(this.stepFourArray.filter(ele => ele.isSelected).length >= 2){
+        return true;
+      }else{
+        return false;
+      }
+    }
   }
 
 

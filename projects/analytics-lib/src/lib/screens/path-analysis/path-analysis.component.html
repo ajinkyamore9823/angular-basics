@@ -344,7 +344,7 @@
 
           <div class="select-options-for-path-drop">
             <div *ngFor="let item of stepTwoArray" class="drop-option-checkbox">
-              <mat-checkbox [value]="item.value" [checked]="item.isSelected"
+              <mat-checkbox [disabled]="isCheckboxDisableForStepTwo(item)" [value]="item.value" [checked]="item.isSelected"
                 (change)="onStepTwoCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
           </div>
@@ -381,7 +381,7 @@
 
           <div class="select-options-for-path-drop">
             <div *ngFor="let item of stepThreeArray" class="drop-option-checkbox">
-              <mat-checkbox [value]="item.value" [checked]="item.isSelected"
+              <mat-checkbox [disabled]="isCheckboxDisableForStepThree(item)" [value]="item.value" [checked]="item.isSelected"
                 (change)="onStepThreeCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
           </div>
@@ -418,7 +418,7 @@
 
           <div class="select-options-for-path-drop">
             <div *ngFor="let item of stepFourArray" class="drop-option-checkbox">
-              <mat-checkbox [value]="item.value" [checked]="item.isSelected"
+              <mat-checkbox [disabled]="isCheckboxDisableForStepFour(item)" [value]="item.value" [checked]="item.isSelected"
                 (change)="onStepFourCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
           </div>
