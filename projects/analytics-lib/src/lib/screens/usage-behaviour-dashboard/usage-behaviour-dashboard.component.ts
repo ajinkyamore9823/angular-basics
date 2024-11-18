@@ -256,12 +256,8 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       xAxis: {
         type: 'category',
         labels: {
-          // style: {
-          //   color: '#a9adb2!important',
-          //   textDecoration: 'none!important'
-          // }
-          formatter: function () {
-            return '<span style="color: #a9adb2; text-decoration: "none">' + this.value + '</span>';
+          style: {
+            color: '#a9adb2',
           }
         },
         lineWidth: 0,
@@ -310,33 +306,34 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       },
       series: this.chartData.seriesData,
       drilldown: {
+        activeAxisLabelStyle: {
+          color: '#a9adb2',
+          textDecoration: 'none',
+        },
+        activeDataLabelStyle: {
+          color: '#a9adb2',
+          textDecoration: 'none',
+        },
         breadcrumbs: {
           position: {
             align: 'right'
           },
+          showFullPath: false,
+          format: 'Months',
           buttonTheme: {
             style: {
-              color: '#C1D82F',
+              color: 'White',
               fontSize: '14px',
               fontWeight: 'bold',
             },
             states: {
               hover: {
                 style: {
-                  color: 'White',
+                  color: 'Black',
                   fontSize: '14px',
                   fontWeight: 'bold',
-                  opacity: 1
                 }
               },
-              select: {
-                style: {
-                  color: 'White',
-                  fontSize: '14px',
-                  fontWeight: 'bold',
-                  backgroundColor: '#04304C'
-                }
-              }
             }
           },
         },
