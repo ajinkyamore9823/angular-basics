@@ -203,7 +203,7 @@
   line-height: 24px;
   padding: 12px 20px;
   border-bottom: 1px solid var(--input-border);
-  padding-left: 35px;
+  padding-left: 40px;
 
   .kamp-selection-panel-checkbox {
     width: 12px;
@@ -217,14 +217,14 @@
   .selection-check {
     display: inline-block !important;
     gap: 12px;
-  }
-  
-  
-  .active-option {
-    background-color: #2F404C !important;
-    padding-left: 15px;
+    padding-right: 5px;
   }
 
+}
+
+.active-option {
+  background-color: #2F404C !important;
+  padding-left: 15px;
 }
 
 
