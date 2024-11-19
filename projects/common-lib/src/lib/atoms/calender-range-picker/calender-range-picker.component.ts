@@ -4,6 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { DateAdapter, MAT_DATE_FORMATS, MatDateFormats } from '@angular/material/core';
 import { DateRange, MatCalendar, MatDateRangeInput, MatDateRangePicker } from '@angular/material/datepicker';
 import { MatIconModule } from '@angular/material/icon';
+import { TranslateModule } from '@ngx-translate/core';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
@@ -84,7 +85,7 @@ export class CalenderRangePickerComponent implements OnInit {
   templateUrl: "./range-picker-header.component.html",
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [MatButtonModule, MatIconModule],
+  imports: [MatButtonModule, MatIconModule,TranslateModule],
 })
 export class CalenderHeader<D> implements OnDestroy {
   private _destroyed = new Subject<void>();

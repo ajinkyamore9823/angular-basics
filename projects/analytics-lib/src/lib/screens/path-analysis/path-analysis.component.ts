@@ -28,7 +28,7 @@ export class PathAnalysisComponent implements OnInit {
   selectedPeriod = this.timePeriodArr[0];
   startDate = null;
   endDate = null;
-  formatedDate = null;
+  formattedDate = null;
   @ViewChild("rangePickerCal") rangePickerCal: any;
   minDate: Date = new Date(new Date().setFullYear(new Date().getFullYear() - 1));
   maxDate: Date = new Date();
@@ -108,7 +108,7 @@ export class PathAnalysisComponent implements OnInit {
     else {
       this.selectedPeriod = selectedVal;
       this.rangePickerCal.clearPeriod();
-      this.formatedDate = null;
+      this.formattedDate = null;
     }
   }
 
@@ -124,8 +124,8 @@ export class PathAnalysisComponent implements OnInit {
     const options = { year: 'numeric', month: 'short', day: '2-digit' };
     this.startDate = start;
     this.endDate = end;
-    this.formatedDate = start.toLocaleDateString('en-US', options) + " - " + end.toLocaleDateString('en-US', options);
-    this.selectedPeriod = this.formatedDate;
+    this.formattedDate = start.toLocaleDateString('en-US', options) + " - " + end.toLocaleDateString('en-US', options);
+    this.selectedPeriod = this.formattedDate;
   }
 
   // ---------------------------- start point functions start ---------------------------- 
