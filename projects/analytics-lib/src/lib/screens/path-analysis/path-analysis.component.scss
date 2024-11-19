@@ -57,6 +57,16 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 60px;
+
+    .path-clear-button {
+      border-radius: 5px;
+      border: 1px solid #8F9193;
+      text-transform: none;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      padding: 7px 12px;
+    }
   }
 
   .starting-point-warning {
@@ -115,6 +125,7 @@
     padding: 12px 20px;
     border-bottom: 1px solid #636465;
     opacity: 0.5;
+
   }
 
   .select-options-for-path-drop {

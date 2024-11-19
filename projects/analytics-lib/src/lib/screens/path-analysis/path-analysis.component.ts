@@ -34,40 +34,11 @@ export class PathAnalysisComponent implements OnInit {
   maxDate: Date = new Date();
 
 
-  startPointArray = [
-    { name: 'Navigation', value: 'Navigation', isSelected: false },
-    { name: 'Phonebook', value: 'Phonebook', isSelected: false },
-    { name: 'Airconsole', value: 'Airconsole', isSelected: false },
-    { name: 'HVAC', value: 'HVAC', isSelected: false },
-  ]
-
-  stepOneArray = [
-    { name: 'Navigation', value: 'Navigation', isSelected: false },
-    { name: 'Phonebook', value: 'Phonebook', isSelected: false },
-    { name: 'Airconsole', value: 'Airconsole', isSelected: false },
-    { name: 'HVAC', value: 'HVAC', isSelected: false },
-  ]
-
-  stepTwoArray = [
-    { name: 'Navigation', value: 'Navigation', isSelected: false },
-    { name: 'Phonebook', value: 'Phonebook', isSelected: false },
-    { name: 'Airconsole', value: 'Airconsole', isSelected: false },
-    { name: 'HVAC', value: 'HVAC', isSelected: false },
-  ]
-
-  stepThreeArray = [
-    { name: 'Navigation', value: 'Navigation', isSelected: false },
-    { name: 'Phonebook', value: 'Phonebook', isSelected: false },
-    { name: 'Airconsole', value: 'Airconsole', isSelected: false },
-    { name: 'HVAC', value: 'HVAC', isSelected: false },
-  ]
-
-  stepFourArray = [
-    { name: 'Navigation', value: 'Navigation', isSelected: false },
-    { name: 'Phonebook', value: 'Phonebook', isSelected: false },
-    { name: 'Airconsole', value: 'Airconsole', isSelected: false },
-    { name: 'HVAC', value: 'HVAC', isSelected: false },
-  ]
+  startPointArray = [];
+  stepOneArray = [];
+  stepTwoArray = [];
+  stepThreeArray = [];
+  stepFourArray = [];
 
   startPointSelectedCache = [];
   stepOneSelectedCache = [];
@@ -85,10 +56,48 @@ export class PathAnalysisComponent implements OnInit {
 
 
   ngOnInit() {
+    this.getDropDownOptions();
   }
 
   getWidthOfDropdown(elementName) {
     return document.getElementById(elementName).offsetWidth;
+  }
+
+  getDropDownOptions() {
+    this.startPointArray = [
+      { name: 'Navigation', value: 'Navigation', isSelected: false },
+      { name: 'Phonebook', value: 'Phonebook', isSelected: false },
+      { name: 'Airconsole', value: 'Airconsole', isSelected: false },
+      { name: 'HVAC', value: 'HVAC', isSelected: false },
+    ];
+
+    this.stepOneArray = [
+      { name: 'Navigation', value: 'Navigation', isSelected: false },
+      { name: 'Phonebook', value: 'Phonebook', isSelected: false },
+      { name: 'Airconsole', value: 'Airconsole', isSelected: false },
+      { name: 'HVAC', value: 'HVAC', isSelected: false },
+    ];
+
+    this.stepTwoArray = [
+      { name: 'Navigation', value: 'Navigation', isSelected: false },
+      { name: 'Phonebook', value: 'Phonebook', isSelected: false },
+      { name: 'Airconsole', value: 'Airconsole', isSelected: false },
+      { name: 'HVAC', value: 'HVAC', isSelected: false },
+    ];
+
+    this.stepThreeArray = [
+      { name: 'Navigation', value: 'Navigation', isSelected: false },
+      { name: 'Phonebook', value: 'Phonebook', isSelected: false },
+      { name: 'Airconsole', value: 'Airconsole', isSelected: false },
+      { name: 'HVAC', value: 'HVAC', isSelected: false },
+    ];
+
+    this.stepFourArray = [
+      { name: 'Navigation', value: 'Navigation', isSelected: false },
+      { name: 'Phonebook', value: 'Phonebook', isSelected: false },
+      { name: 'Airconsole', value: 'Airconsole', isSelected: false },
+      { name: 'HVAC', value: 'HVAC', isSelected: false },
+    ];
   }
 
 
@@ -194,13 +203,13 @@ export class PathAnalysisComponent implements OnInit {
     this.confirmStepTwoPoint();
   }
 
-  isCheckboxDisableForStepTwo(item){
-    if(item.isSelected){
+  isCheckboxDisableForStepTwo(item) {
+    if (item.isSelected) {
       return false;
-    }else{
-      if(this.stepTwoArray.filter(ele => ele.isSelected).length >= 2){
+    } else {
+      if (this.stepTwoArray.filter(ele => ele.isSelected).length >= 2) {
         return true;
-      }else{
+      } else {
         return false;
       }
     }
@@ -230,13 +239,13 @@ export class PathAnalysisComponent implements OnInit {
     this.confirmStepThreePoint();
   }
 
-  isCheckboxDisableForStepThree(item){
-    if(item.isSelected){
+  isCheckboxDisableForStepThree(item) {
+    if (item.isSelected) {
       return false;
-    }else{
-      if(this.stepThreeArray.filter(ele => ele.isSelected).length >= 2){
+    } else {
+      if (this.stepThreeArray.filter(ele => ele.isSelected).length >= 2) {
         return true;
-      }else{
+      } else {
         return false;
       }
     }
@@ -265,13 +274,13 @@ export class PathAnalysisComponent implements OnInit {
     this.confirmStepFourPoint();
   }
 
-  isCheckboxDisableForStepFour(item){
-    if(item.isSelected){
+  isCheckboxDisableForStepFour(item) {
+    if (item.isSelected) {
       return false;
-    }else{
-      if(this.stepFourArray.filter(ele => ele.isSelected).length >= 2){
+    } else {
+      if (this.stepFourArray.filter(ele => ele.isSelected).length >= 2) {
         return true;
-      }else{
+      } else {
         return false;
       }
     }
@@ -333,7 +342,7 @@ export class PathAnalysisComponent implements OnInit {
         sankey: {
           nodeWidth: 16,
           nodeAlignment: 'top',
-          nodePadding:25
+          nodePadding: 25
         }
       },
       series: [{
