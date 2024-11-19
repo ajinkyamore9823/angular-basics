@@ -3266,7 +3266,8 @@
     "PAGE_LEAVE_DESCRIPTION": "Tiene cambios sin guardar. Por favor, envíe sus cambios o cancele la sesión antes de proceder a otro lugar.",
     "PAGE_LEAVE_CONFIRMATION": "¿Está seguro de que desea proseguir?",
     "LOADING":"Cargando...",
-    "PLEASE_ENTER_VALID_DETAILS":"Por favor ingresa detalles válidos"
+    "PLEASE_ENTER_VALID_DETAILS":"Por favor ingresa detalles válidos",
+    "SELECT_DATE_RANGE":"Seleccionar rango de fechas"
 
   },
   "COLLECTION NAME": "Nombre de la colección",
