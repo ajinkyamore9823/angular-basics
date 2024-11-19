@@ -2889,7 +2889,19 @@
     },
     "PATH_ANALYSIS":{
       "PATH_ANALYSIS":"Path Analysis",
-      "PATH_ANALYSIS_BREADCRUMB":"Analytics > Path Analysis"
+      "PATH_ANALYSIS_BREADCRUMB":"Analytics > Path Analysis",
+      "TOTAL_USERS":"Total Users",
+      "TOTAL_DRIVERS":"Total Drivers",
+      "AVG_DRIVE_DURATION":"Avg. Drive Duration",
+      "SELECT_START":"Select a Starting Point and events to View User Path",
+      "CLEAR_EVENTS":"Clear events",
+      "START_POINT":"Start Point",
+      "APPLICATION":"Application",
+      "STEP_1":"Step 1",
+      "STEP_2":"Step 2",
+      "STEP_3":"Step 3",
+      "STEP_4":"Step 4",
+      "SELECT_2_EVENTS_MAX":"Select max 2 events"
     }
   },
   "COMMON": {

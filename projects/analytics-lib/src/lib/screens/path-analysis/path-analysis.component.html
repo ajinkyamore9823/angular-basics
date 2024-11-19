@@ -52,7 +52,7 @@
             324500
           </div>
           <div class="card-label-text">
-            Total Users
+            {{'ANALYTICS.PATH_ANALYSIS.TOTAL_USERS' | translate}}
           </div>
 
         </div>
@@ -68,7 +68,7 @@
             98760
           </div>
           <div class="card-label-text">
-            Total Drives
+            {{'ANALYTICS.PATH_ANALYSIS.TOTAL_DRIVERS' | translate}}
           </div>
 
         </div>
@@ -84,7 +84,7 @@
             43m 38s
           </div>
           <div class="card-label-text">
-            Avg. Drive Duration
+            {{'ANALYTICS.PATH_ANALYSIS.AVG_DRIVE_DURATION' | translate}}
           </div>
 
         </div>
@@ -98,12 +98,12 @@
 
       <div class="header-for-div">
         <div class="starting-point-warning">
-          Select a Starting Point and events to View User Path
+          {{'ANALYTICS.PATH_ANALYSIS.SELECT_START' | translate}}
         </div>
 
         <div>
           <button class="kamp-secondary-button-with-border" (click)="onClearEventsClick()">
-            <span>Clear events</span>
+            <span>{{'ANALYTICS.PATH_ANALYSIS.CLEAR_EVENTS' | translate}}</span>
             <span><img src="assets/img/path-ana-close.svg" alt="" class="cross-image"></span>
           </button>
 
@@ -116,12 +116,12 @@
 
         <div class="event-inner-div" [ngClass]="isStepStartDisable ? 'path-analysis-disable-input' : ''">
           <div class="event-title">
-            Start Point
+            {{'ANALYTICS.PATH_ANALYSIS.START_POINT' | translate}}
           </div>
           <div class="event-input-like-box" id="startPoint" #startPointDrop="matMenuTrigger"
             [matMenuTriggerFor]="startPointMenu" (menuOpened)="onStartPointMenuOpen()">
             <div class="dropdown-label-and-value">
-              Application
+              {{'ANALYTICS.PATH_ANALYSIS.APPLICATION' | translate}}
             </div>
             <div>
               <img *ngIf="!startPointDrop.menuOpen" src="assets/img/icon/Down Arrow.svg" alt=""
@@ -139,12 +139,12 @@
 
         <div class="event-inner-div" [ngClass]="isStepOneDisable ? 'path-analysis-disable-input' : ''">
           <div class="event-title">
-            Step 1
+            {{'ANALYTICS.PATH_ANALYSIS.STEP_1' | translate}}
           </div>
           <div class="event-input-like-box" id="stepOne" #stepOneDrop="matMenuTrigger" [matMenuTriggerFor]="stepOneMenu"
             (menuOpened)="onStepOneMenuOpen()">
             <div class="dropdown-label-and-value">
-              Application
+              {{'ANALYTICS.PATH_ANALYSIS.APPLICATION' | translate}}
             </div>
             <div>
               <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
@@ -160,12 +160,12 @@
 
         <div class="event-inner-div" [ngClass]="isStepTwoDisable ? 'path-analysis-disable-input' : ''">
           <div class="event-title">
-            Step 2
+            {{'ANALYTICS.PATH_ANALYSIS.STEP_2' | translate}}
           </div>
           <div class="event-input-like-box" id="stepTwo" #stepTwoDrop="matMenuTrigger"
             [matMenuTriggerFor]="stepTwoMenu">
             <div class="dropdown-label-and-value">
-              Application
+              {{'ANALYTICS.PATH_ANALYSIS.APPLICATION' | translate}}
             </div>
             <div>
               <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
@@ -181,12 +181,12 @@
 
         <div class="event-inner-div" [ngClass]="isStepThreeDisable ? 'path-analysis-disable-input' : ''">
           <div class="event-title">
-            Step 3
+            {{'ANALYTICS.PATH_ANALYSIS.STEP_3' | translate}}
           </div>
           <div class="event-input-like-box" id="stepThree" #stepThreeDrop="matMenuTrigger"
             [matMenuTriggerFor]="stepThreeMenu">
             <div class="dropdown-label-and-value">
-              Application
+              {{'ANALYTICS.PATH_ANALYSIS.APPLICATION' | translate}}
             </div>
             <div>
               <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
@@ -202,12 +202,12 @@
 
         <div class="event-inner-div" [ngClass]="isStepFourDisable ? 'path-analysis-disable-input' : ''">
           <div class="event-title">
-            Step 4
+            {{'ANALYTICS.PATH_ANALYSIS.STEP_4' | translate}}
           </div>
           <div class="event-input-like-box" id="stepFour" #stepFourDrop="matMenuTrigger"
             [matMenuTriggerFor]="stepFourMenu">
             <div class="dropdown-label-and-value">
-              Application
+              {{'ANALYTICS.PATH_ANALYSIS.APPLICATION' | translate}}
             </div>
             <div>
               <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
@@ -312,7 +312,7 @@
                 (change)="onStepOneCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
           </div>
-
+          
           <div class="dropdown-reset-btn">
             <button class="kamp-primary-button analysis-round-btn"
               (click)="stepOneDrop.closeMenu(); resetStepOneDropdown()">Reset</button>
@@ -338,7 +338,7 @@
           </div> -->
           <div class="select-max-2-div">
             <div>
-              Select max 2 events
+              {{'ANALYTICS.PATH_ANALYSIS.SELECT_2_EVENTS_MAX' | translate}}   
             </div>
           </div>
 
@@ -375,7 +375,7 @@
 
           <div class="select-max-2-div">
             <div>
-              Select max 2 events
+              {{'ANALYTICS.PATH_ANALYSIS.SELECT_2_EVENTS_MAX' | translate}}
             </div>
           </div>
 
@@ -412,7 +412,7 @@
 
           <div class="select-max-2-div">
             <div>
-              Select max 2 events
+              {{'ANALYTICS.PATH_ANALYSIS.SELECT_2_EVENTS_MAX' | translate}}
             </div>
           </div>
 
