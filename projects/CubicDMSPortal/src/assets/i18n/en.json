@@ -467,7 +467,8 @@
         "COMMAND_SENT_MESSAGE": "Command sent to all the devices of device group",
         "COMMAND_FAILED": "Failed to send command",
         "COMMAND_FAILED_MESSAGE": "Failed to send command to all the devices of device group",
-        "REDIRECT_TO_DEVICE_MONITORING": "Redirect to Device Monitoring"
+        "REDIRECT_TO_DEVICE_MONITORING": "Redirect to Device Monitoring",
+        "NO_RECORDS_FOUND": "No records found"
       },
       "NEW_GROUP": {
         "NEW_GROUP": "New Group",

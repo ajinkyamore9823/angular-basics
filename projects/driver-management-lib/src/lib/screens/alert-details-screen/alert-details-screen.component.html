@@ -1,6 +1,6 @@
 <div class="upper-container row">
   <div class="kamp-mat-table">
-  <mat-table *ngIf="isListView" [dataSource]="paginatedRows[CURR_PAGE-1]">
+  <mat-table *ngIf="isListView" [dataSource]="paginatedRows[CURR_PAGE-1]" class="kamp-theme-pd-r-pd-l">
     <ng-container *ngFor="let col of alertsDisplayedColumns" [matColumnDef]="col">
       <mat-header-cell *matHeaderCellDef [ngClass]="col === ' ' ? 'switch-option-header' : ''">
         <div>{{ col | uppercase | translate}}</div>

@@ -74,6 +74,7 @@ NPM-INSTALL-MANUAL:
   when: manual
   tags:
     - dp_shell_01
+    # - shell_fmp_01
 
 
 BUILD-LIBS:
@@ -109,7 +110,7 @@ BUILD-AZ-DEV:
     expire_in: 1 day
   tags:
     - dp_shell_01
-    #- shell_fmp_01
+    # - shell_fmp_01
 
 
 BUILD-AWS-DEV:
@@ -165,8 +166,8 @@ DEPLOY-AZ-DEV:
   only:
     - development
   tags:
-    # - dp_shell_01
-    - shell_fmp_01
+    - dp_shell_01
+    # - shell_fmp_01
 
 
 DEPLOY-AWS-DEV:
@@ -191,8 +192,8 @@ DEPLOY-AWS-DEV:
   only:
     - development
   tags:
-    # - dp_shell_01
-    - shell_fmp_01
+    - dp_shell_01
+    # - shell_fmp_01
 
 
 UT & COVERAGE INIT:
