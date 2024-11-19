@@ -3149,7 +3149,8 @@
     "PAGE_LEAVE_DESCRIPTION": "Vous avez des modifications non enregistrées. Veuillez soumettre vos modifications ou annuler la session avant de poursuivre ailleurs.",
     "PAGE_LEAVE_CONFIRMATION": "Êtes-vous sûr de vouloir poursuivre ?",
     "LOADING":"Chargement...",
-    "PLEASE_ENTER_VALID_DETAILS":"Veuillez saisir des informations valides"
+    "PLEASE_ENTER_VALID_DETAILS":"Veuillez saisir des informations valides",
+    "SELECT_DATE_RANGE":"Sélectionnez une plage de dates"
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",
