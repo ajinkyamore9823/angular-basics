@@ -80,6 +80,8 @@ import { DtcMasterControllerService } from './api/dtcMasterController.service';
 import { FleetResourceService } from './api/fleetResource.service';
 import { CertificateControllerService } from './api/certificateController.service';
 import { UnitPreferencesResourceService } from './api/unitPreferencesResource.service';
+import { UsageBehaviourResourceService } from './api/usageBehaviourResource.service';
+
 
 /*
     // jscpd:ignore-start
@@ -160,7 +162,8 @@ import { UnitPreferencesResourceService } from './api/unitPreferencesResource.se
     DtcMasterControllerService,
     FleetResourceService,
     CertificateControllerService,
-    UnitPreferencesResourceService
+    UnitPreferencesResourceService,
+    UsageBehaviourResourceService
  ]
 })
 /*
