@@ -1,7 +1,5 @@
-import { AfterViewInit, Component, ElementRef, HostListener, OnInit, SimpleChange, ViewChild } from '@angular/core';
-import { DateRange } from '@angular/material/datepicker';
+import { Component, ElementRef, HostListener, OnInit, SimpleChange, ViewChild } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
-import { MatSelect, MatSelectChange } from '@angular/material/select';
 import { UsageBehaviourResourceService } from 'api-lib';
 import Highcharts from 'highcharts';
 import drilldown from 'highcharts/modules/drilldown';
@@ -22,9 +20,9 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     tabs: ['Dashboard']
   };
   activeSlide = 'Dashboard';
-  selectedTime = 'totalTime'; // Default selection
+  selectedTime = 'totalTime';
 
-  appsArr=['All Applications','Here Navigation','HVAC','Launcher','Air Console','Phone','Phonebook'];
+  appsArr=['All Applications'];
   selectedApp = this.appsArr[0];
   timePeriodArr=['Last 7 Days','Last 1 month','Last 3 months','Last 6 months'];
   selectedPeriod=this.timePeriodArr[0];
@@ -42,6 +40,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.loadAppsDropdown();
     this.selectAllCard(0);
     this.totalTimeGraph();
     this.drillDownGraph();
@@ -56,6 +55,15 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.drillDownGraph();
     this.usersByTime();
     this.userEngagementGraph();
+  }
+
+  loadAppsDropdown()
+  {
+    console.log("this.appsArr: "+this.appsArr);
+    this.usageBehaviourResourceService.getApplicationDropdownUsingGET().
+    subscribe((resp)=>{
+      this.appsArr = [...this.appsArr,...resp.applications];
+    })
   }
 
   onAppChange(selectedVal)

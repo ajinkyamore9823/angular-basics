@@ -42,11 +42,10 @@ export class UsageBehaviourResourceService {
 
     constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
         if (basePath) {
-            this.basePath = basePath;
+            this.basePath = basePath + 'infotainmentmgmt';
         }
         if (configuration) {
             this.configuration = configuration;
-            this.basePath = basePath || configuration.basePath || this.basePath;
         }
     }
 
