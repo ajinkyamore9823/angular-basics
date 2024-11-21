@@ -42,6 +42,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.drillDownGraph();
     this.usersByTime();
     this.userEngagementGraph();
+    this.onPeriodChange(this.timePeriodArr[0]);
   }
 
   @HostListener('window:resize', ['$event'])
@@ -72,9 +73,35 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     else
     {
       this.selectedPeriod=selectedVal;
+      this.formatDates(this.selectedPeriod);
       this.rangePickerCal.clearPeriod();
       this.formatedDate=null;
     }
+  }
+
+  formatDates(selectedPeriod)
+  {
+    this.startDate = new Date();
+    this.endDate = new Date();
+    const options2 = { year: 'numeric', month: '2-digit', day: '2-digit' };
+    switch(selectedPeriod)
+    {
+      case this.timePeriodArr[0]:
+        this.startDate = new Date(new Date().getTime() - 7 * 24 * 60 * 60 * 1000);
+        break;
+      case this.timePeriodArr[1]:
+        this.startDate.setMonth(this.startDate.getMonth() - 1);
+        break;
+      case this.timePeriodArr[2]:
+        this.startDate.setMonth(this.startDate.getMonth() - 3);
+        break;
+      case this.timePeriodArr[3]:
+        this.startDate.setMonth(this.startDate.getMonth() - 6);
+        break;
+    }
+    this.startDate=this.startDate.toLocaleDateString('en-ca', options2);
+    this.endDate=this.endDate.toLocaleDateString('en-ca', options2);
+    // console.log("this.startDate: "+this.startDate+" this.endDate: "+this.endDate);
   }
 
   openCalendar()
@@ -88,8 +115,10 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   
   formatDateRange(start, end) {
     const options = { year: 'numeric', month: 'short', day: '2-digit' };
-    this.startDate = start;
-    this.endDate = end;
+    const options2 = { year: 'numeric', month: '2-digit', day: '2-digit' };
+    this.startDate = start.toLocaleDateString('en-ca', options2);
+    this.endDate = end.toLocaleDateString('en-ca', options2);
+    // console.log("this.startDate: "+this.startDate+" this.endDate: "+this.endDate);
     this.formatedDate=start.toLocaleDateString('en-US', options)+" - "+end.toLocaleDateString('en-US', options);
     this.selectedPeriod=this.formatedDate;
   }
