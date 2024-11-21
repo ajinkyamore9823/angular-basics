@@ -2,6 +2,7 @@ import { AfterViewInit, Component, ElementRef, HostListener, OnInit, SimpleChang
 import { DateRange } from '@angular/material/datepicker';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { MatSelect, MatSelectChange } from '@angular/material/select';
+import { UsageBehaviourResourceService } from 'api-lib';
 import Highcharts from 'highcharts';
 import drilldown from 'highcharts/modules/drilldown';
 
@@ -35,6 +36,10 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   @ViewChild("rangePickerCal") rangePickerCal:any;
   minDate: Date = new Date(new Date().setFullYear(new Date().getFullYear() - 1));
   maxDate: Date = new Date();
+
+  constructor(
+    public usageBehaviourResourceService: UsageBehaviourResourceService,
+  ) {}
 
   ngOnInit() {
     this.selectAllCard(0);
