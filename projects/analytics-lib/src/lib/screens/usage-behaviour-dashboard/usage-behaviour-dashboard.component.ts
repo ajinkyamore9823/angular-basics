@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, OnInit, SimpleChange, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { UsageBehaviourResourceService } from 'api-lib';
 import Highcharts from 'highcharts';
@@ -34,27 +34,29 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   @ViewChild("rangePickerCal") rangePickerCal:any;
   minDate: Date = new Date(new Date().setFullYear(new Date().getFullYear() - 1));
   maxDate: Date = new Date();
+  drillDownChartData: any;
+  selectedCard: string = 'user';
 
   constructor(
     public usageBehaviourResourceService: UsageBehaviourResourceService,
   ) {}
 
   ngOnInit() {
+    this.onPeriodChange(this.timePeriodArr[0]);
     this.loadAppsDropdown();
+    this.loadAllGraphs();
+  }
+
+  loadAllGraphs() {
     this.selectAllCard(0);
     this.totalTimeGraph();
-    this.drillDownGraph();
     this.usersByTime();
     this.userEngagementGraph();
-    this.onPeriodChange(this.timePeriodArr[0]);
   }
 
   @HostListener('window:resize', ['$event'])
   onResized(event: Event) {
-    this.totalTimeGraph();
-    this.drillDownGraph();
-    this.usersByTime();
-    this.userEngagementGraph();
+    this.loadAllGraphs();
   }
 
   loadAppsDropdown()
@@ -69,6 +71,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   onAppChange(selectedVal)
   {
     this.selectedApp=selectedVal;
+    this.loadAllGraphs();
   }
 
   get userMenuData() {
@@ -138,7 +141,21 @@ export class UsageBehaviourDashboardComponent implements OnInit {
 
   selectAllCard(i: number) {
     this.selectedCardIndex = i;
-    this.drillDownGraph();
+    switch (i) {
+      case 0:
+        this.selectedCard = 'user';
+        break;
+      case 1:
+        this.selectedCard = 'drive';
+        break;
+      case 2:
+        this.selectedCard = 'usage';
+        break;
+      case 3:
+        this.selectedCard = 'avg_duration';
+        break;
+    }
+    this.getDrillDownChartData();
   }
 
   getBorderOnSelection(index: number) {
@@ -147,104 +164,6 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     } else {
       return 'none';
     }
-  }
-
-  chartData = {
-    "summary": {
-      "totalUsers": "18,345",
-      "totalDrives": "60,436",
-      "totalDataUsage": "32 GB",
-      "avgDriveDuration": "85m 44s"
-    },
-    "yAxisTitle": "Users",
-    "yAxisUnit": "users",
-    "seriesData": [
-    {
-      "name": "Months",
-      "data": [
-        {
-          "name": "January",
-          "y": 29,
-          "drilldown": "jan"
-        },
-        {
-          "name": "February",
-          "y": 71,
-          "drilldown": "feb"
-        },
-        {
-          "name": "March",
-          "y": 106,
-          "drilldown": "mar"
-        }
-      ]
-    }
-  ],
-    "drilldownData": [
-      {
-        "id": "jan",
-        "name": "January",
-        "data": [
-          ["1 Jan", 5],
-          ["2 Jan", 10],
-          ["3 Jan", 15],
-          ["4 Jan", 25],
-          ["5 Jan", 30],
-          ["6 Jan", 35],
-          ["7 Jan", 15],
-          ["8 Jan", 5],
-          ["9 Jan", 10],
-          ["10 Jan", 15],
-          ["11 Jan", 25],
-          ["12 Jan", 30],
-          ["13 Jan", 35],
-          ["14 Jan", 15],
-          ["15 Jan", 5],
-          ["16 Jan", 10],
-          ["17 Jan", 15],
-          ["18 Jan", 25],
-          ["19 Jan", 30],
-          ["20 Jan", 35],
-          ["21 Jan", 25],
-          ["22 Jan", 30],
-          ["23 Jan", 35],
-          ["24 Jan", 15],
-          ["25 Jan", 5],
-          ["26 Jan", 10],
-          ["27 Jan", 15],
-          ["28 Jan", 25],
-          ["29 Jan", 30],
-          ["30 Jan", 35],
-          ["31 Jan", 35],
-        ]
-      },
-      {
-        "id": "feb",
-        "name": "February",
-        "data": [
-          ["1 Feb", 7],
-          ["2 Feb", 12],
-          ["3 Feb", 20],
-          ["4 Feb", 24],
-          ["5 Feb", 40],
-          ["6 Feb", 15],
-          ["7 Feb", 30]
-        ]
-      },
-      {
-        "id": "mar",
-        "name": "March",
-        "data": [
-          ["1 Mar", 8],
-          ["2 Mar", 14],
-          ["3 Mar", 22],
-          ["4 Mar", 22],
-          ["5 Mar", 22],
-          ["6 Mar", 22],
-          ["7 Mar", 22]
-        ]
-      }
-    ]
   }
 
   tableDetails = [
@@ -280,6 +199,29 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     },
   ];
 
+  //DrillDownChart
+  getDrillDownChartData() {
+    let applicationName;
+    if (this.selectedApp === 'All Applications') {
+      applicationName = 'all';
+    } else {
+      applicationName = this.selectedApp
+    }
+    this.usageBehaviourResourceService.getSummaryUsingGET(applicationName, this.selectedCard, this.startDate, this.endDate).subscribe(resp => {
+      this.drillDownChartData = resp;
+      // Modify the drilldownData here
+      const daysSeries = this.drillDownChartData.drilldownData;
+      // Iterate over the drilldownData and create a drilldownData object for each one
+      const data = daysSeries.map((dataPoint) => ({
+        id: dataPoint.id,
+        name: dataPoint.name,
+        data: dataPoint.data.map((data) => [data.date, data.value]),
+      }));
+      this.drillDownChartData.drilldownData = data;
+      this.drillDownGraph();
+    });
+  }
+
   drillDownGraph() {
     this.options = {
       chart: {
@@ -309,7 +251,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       },
       yAxis: {
         title: {
-          text: this.chartData.yAxisTitle,
+          text: this.drillDownChartData?.yaxisTitle,
           style: {
             color: '#B1B1B1'
           }
@@ -346,7 +288,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           return `<div style="font-size: 13px;">${this.point.name}: ${this.y} </div>`;
         }
       },
-      series: this.chartData.seriesData,
+      series: this.drillDownChartData?.seriesData,
       drilldown: {
         activeAxisLabelStyle: {
           color: '#a9adb2',
@@ -379,7 +321,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             }
           },
         },
-        series: this.chartData.drilldownData,
+        series: this.drillDownChartData?.drilldownData,
       }
     }
     Highcharts.chart('Graph1', this.options);

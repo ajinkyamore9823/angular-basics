@@ -88,7 +88,7 @@
                         <div class="inner-mat-card">
                             <img src="assets/img/totalusers.svg" alt="">
                             <div class="cards-content">
-                                <div class="user-count"> 203535 </div>
+                                <div class="user-count"> {{this.drillDownChartData?.summary.totalUsers}}</div>
                                 <div class="name-css">{{'ANALYTICS.USAGE_BEHAVIOUR.TOTAL_USERS' | translate}}</div>
                             </div>
                         </div>
@@ -99,7 +99,7 @@
                         <div class="inner-mat-card">
                             <img src="assets/img/totalDrives.svg" alt="">
                             <div class="cards-content">
-                                <div class="user-count"> 80437 </div>
+                                <div class="user-count"> {{this.drillDownChartData?.summary.totalDrives}} </div>
                                 <div class="name-css"> {{'ANALYTICS.USAGE_BEHAVIOUR.TOTAL_DRIVES' | translate}}</div>
                             </div>
                         </div>
@@ -110,7 +110,7 @@
                         <div class="inner-mat-card">
                             <img src="assets/img/dataUsage.svg" alt="">
                             <div class="cards-content">
-                                <div class="user-count"> 32 GB </div>
+                                <div class="user-count"> {{this.drillDownChartData?.summary.totalDataUsage}} </div>
                                 <div class="name-css"> {{'ANALYTICS.USAGE_BEHAVIOUR.DATA_USAGE' | translate}}</div>
                             </div>
                         </div>
@@ -121,7 +121,7 @@
                         <div class="inner-mat-card">
                             <img src="assets/img/driverDuration.svg" alt="">
                             <div class="cards-content">
-                                <div class="user-count"> 85m 44s </div>
+                                <div class="user-count">{{this.drillDownChartData?.summary.avgDriveDuration}} </div>
                                 <div class="name-css"> {{'ANALYTICS.USAGE_BEHAVIOUR.AVG_DRIVE_DURATION' | translate}}
                                 </div>
                             </div>
