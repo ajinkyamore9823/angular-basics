@@ -93,7 +93,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       this.rangePickerCal?.clearPeriod();
       this.formatedDate=null;
     }
-    this.setTotalTimeSpendData();
+    this.loadAllGraphs();
   }
 
   setTotalTimeSpendData()
@@ -160,7 +160,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.endDate = end.toLocaleDateString('en-ca', options2);
     this.formatedDate=start.toLocaleDateString('en-US', options)+" - "+end.toLocaleDateString('en-US', options);
     this.selectedPeriod=this.formatedDate;
-    this.setTotalTimeSpendData();
+    this.loadAllGraphs();
   }
 
   selectAllCard(i: number) {
