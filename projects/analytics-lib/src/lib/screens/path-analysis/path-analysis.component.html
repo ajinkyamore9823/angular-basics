@@ -121,7 +121,12 @@
           <div class="event-input-like-box" id="startPoint" #startPointDrop="matMenuTrigger"
             [matMenuTriggerFor]="startPointMenu" (menuOpened)="onStartPointMenuOpen()">
             <div class="dropdown-label-and-value">
-              {{'ANALYTICS.PATH_ANALYSIS.APPLICATION' | translate}}
+              <span *ngIf="showPlaceHolderForStartPoint()" class="path-ana-input-placeholder">
+                Select Start Point
+              </span>
+              <span>
+                {{getStartPointSelectedList()}}
+              </span>
             </div>
             <div>
               <img *ngIf="!startPointDrop.menuOpen" src="assets/img/icon/Down Arrow.svg" alt=""
@@ -144,7 +149,12 @@
           <div class="event-input-like-box" id="stepOne" #stepOneDrop="matMenuTrigger" [matMenuTriggerFor]="stepOneMenu"
             (menuOpened)="onStepOneMenuOpen()">
             <div class="dropdown-label-and-value">
-              {{'ANALYTICS.PATH_ANALYSIS.APPLICATION' | translate}}
+              <span *ngIf="showPlaceHolderForStepOne()" class="path-ana-input-placeholder">
+                Select Step One
+              </span>
+              <span>
+                {{getStepOneSelectedList()}}
+              </span>
             </div>
             <div>
               <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
@@ -165,7 +175,12 @@
           <div class="event-input-like-box" id="stepTwo" #stepTwoDrop="matMenuTrigger"
             [matMenuTriggerFor]="stepTwoMenu">
             <div class="dropdown-label-and-value">
-              {{'ANALYTICS.PATH_ANALYSIS.APPLICATION' | translate}}
+              <span *ngIf="showPlaceHolderForStepTwo()" class="path-ana-input-placeholder">
+                Select Step two
+              </span>
+              <span>
+                {{getStepTwoSelectedList()}}
+              </span>
             </div>
             <div>
               <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
@@ -186,7 +201,12 @@
           <div class="event-input-like-box" id="stepThree" #stepThreeDrop="matMenuTrigger"
             [matMenuTriggerFor]="stepThreeMenu">
             <div class="dropdown-label-and-value">
-              {{'ANALYTICS.PATH_ANALYSIS.APPLICATION' | translate}}
+              <span *ngIf="showPlaceHolderForStepThree()" class="path-ana-input-placeholder">
+                Select Step Three
+              </span>
+              <span> 
+                {{getStepThreeSelectedList()}}
+              </span>
             </div>
             <div>
               <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
@@ -207,7 +227,12 @@
           <div class="event-input-like-box" id="stepFour" #stepFourDrop="matMenuTrigger"
             [matMenuTriggerFor]="stepFourMenu">
             <div class="dropdown-label-and-value">
-              {{'ANALYTICS.PATH_ANALYSIS.APPLICATION' | translate}}
+              <span *ngIf="showPlaceHolderForStepFour()" class="path-ana-input-placeholder">
+                Select Step Four
+              </span>
+              <span> 
+                {{getStepFourSelectedList()}}
+              </span>
             </div>
             <div>
               <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
@@ -312,7 +337,7 @@
                 (change)="onStepOneCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
           </div>
-          
+
           <div class="dropdown-reset-btn">
             <button class="kamp-primary-button analysis-round-btn"
               (click)="stepOneDrop.closeMenu(); resetStepOneDropdown()">Reset</button>
@@ -338,14 +363,14 @@
           </div> -->
           <div class="select-max-2-div">
             <div>
-              {{'ANALYTICS.PATH_ANALYSIS.SELECT_2_EVENTS_MAX' | translate}}   
+              {{'ANALYTICS.PATH_ANALYSIS.SELECT_2_EVENTS_MAX' | translate}}
             </div>
           </div>
 
           <div class="select-options-for-path-drop">
             <div *ngFor="let item of stepTwoArray" class="drop-option-checkbox">
-              <mat-checkbox [disabled]="isCheckboxDisableForStepTwo(item)" [value]="item.value" [checked]="item.isSelected"
-                (change)="onStepTwoCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
+              <mat-checkbox [disabled]="isCheckboxDisableForStepTwo(item)" [value]="item.value"
+                [checked]="item.isSelected" (change)="onStepTwoCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
           </div>
 
@@ -381,7 +406,8 @@
 
           <div class="select-options-for-path-drop">
             <div *ngFor="let item of stepThreeArray" class="drop-option-checkbox">
-              <mat-checkbox [disabled]="isCheckboxDisableForStepThree(item)" [value]="item.value" [checked]="item.isSelected"
+              <mat-checkbox [disabled]="isCheckboxDisableForStepThree(item)" [value]="item.value"
+                [checked]="item.isSelected"
                 (change)="onStepThreeCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
           </div>
@@ -418,7 +444,8 @@
 
           <div class="select-options-for-path-drop">
             <div *ngFor="let item of stepFourArray" class="drop-option-checkbox">
-              <mat-checkbox [disabled]="isCheckboxDisableForStepFour(item)" [value]="item.value" [checked]="item.isSelected"
+              <mat-checkbox [disabled]="isCheckboxDisableForStepFour(item)" [value]="item.value"
+                [checked]="item.isSelected"
                 (change)="onStepFourCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
           </div>

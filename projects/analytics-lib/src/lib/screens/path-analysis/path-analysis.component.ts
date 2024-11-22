@@ -153,6 +153,26 @@ export class PathAnalysisComponent implements OnInit {
     this.startPointSelectedCache = JSON.parse(JSON.stringify(this.startPointArray));
   }
 
+  showPlaceHolderForStartPoint(){
+    let flag = true;
+    this.startPointArray.forEach(ele => {
+      if(ele.isSelected){
+        flag = false;
+      }
+    });
+    return flag;
+  }
+
+  getStartPointSelectedList(){
+    let arr = [];
+    this.startPointArray.forEach(ele => {
+      if(ele.isSelected){
+        arr.push(ele.name);
+      }
+    });
+    return arr.join(', ');
+  }
+
   // ---------------------------- start point functions end ---------------------------- 
 
 
@@ -179,6 +199,27 @@ export class PathAnalysisComponent implements OnInit {
     let ind = this.stepOneSelectedCache.findIndex(ele => ele.value === item.value);
     this.stepOneSelectedCache[ind].isSelected = event.checked;
   }
+
+  showPlaceHolderForStepOne(){
+    let flag = true;
+    this.stepOneArray.forEach(ele => {
+      if(ele.isSelected){
+        flag = false;
+      }
+    });
+    return flag;
+  }
+
+  getStepOneSelectedList(){
+    let arr = [];
+    this.stepOneArray.forEach(ele => {
+      if(ele.isSelected){
+        arr.push(ele.name);
+      }
+    });
+    return arr.join(', ');
+  }
+
 
   // ---------------------------- step one functions end ---------------------------- 
 
@@ -213,6 +254,26 @@ export class PathAnalysisComponent implements OnInit {
         return false;
       }
     }
+  }
+
+  showPlaceHolderForStepTwo(){
+    let flag = true;
+    this.stepTwoArray.forEach(ele => {
+      if(ele.isSelected){
+        flag = false;
+      }
+    });
+    return flag;
+  }
+
+  getStepTwoSelectedList(){
+    let arr = [];
+    this.stepTwoArray.forEach(ele => {
+      if(ele.isSelected){
+        arr.push(ele.name);
+      }
+    });
+    return arr.join(', ');
   }
 
 
@@ -251,6 +312,26 @@ export class PathAnalysisComponent implements OnInit {
     }
   }
 
+  showPlaceHolderForStepThree(){
+    let flag = true;
+    this.stepThreeArray.forEach(ele => {
+      if(ele.isSelected){
+        flag = false;
+      }
+    });
+    return flag;
+  }
+
+  getStepThreeSelectedList(){
+    let arr = [];
+    this.stepThreeArray.forEach(ele => {
+      if(ele.isSelected){
+        arr.push(ele.name);
+      }
+    });
+    return arr.join(', ');
+  }
+
 
   // ---------------------------- step three functions end ---------------------------- 
 
@@ -285,6 +366,27 @@ export class PathAnalysisComponent implements OnInit {
       }
     }
   }
+
+  showPlaceHolderForStepFour(){
+    let flag = true;
+    this.stepFourArray.forEach(ele => {
+      if(ele.isSelected){
+        flag = false;
+      }
+    });
+    return flag;
+  }
+
+  getStepFourSelectedList(){
+    let arr = [];
+    this.stepFourArray.forEach(ele => {
+      if(ele.isSelected){
+        arr.push(ele.name);
+      }
+    });
+    return arr.join(', ');
+  }
+
 
 
   // ---------------------------- step four functions end ---------------------------- 
