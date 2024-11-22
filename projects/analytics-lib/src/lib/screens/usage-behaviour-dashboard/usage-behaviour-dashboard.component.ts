@@ -34,6 +34,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   @ViewChild("rangePickerCal") rangePickerCal:any;
   minDate: Date = new Date(new Date().setFullYear(new Date().getFullYear() - 1));
   maxDate: Date = new Date();
+  timeData=null;
 
   constructor(
     public usageBehaviourResourceService: UsageBehaviourResourceService,
@@ -42,11 +43,11 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   ngOnInit() {
     this.loadAppsDropdown();
     this.selectAllCard(0);
-    this.totalTimeGraph();
     this.drillDownGraph();
     this.usersByTime();
     this.userEngagementGraph();
     this.onPeriodChange(this.timePeriodArr[0]);
+    this.setTotalTimeSpendData();
   }
 
   @HostListener('window:resize', ['$event'])
@@ -59,7 +60,6 @@ export class UsageBehaviourDashboardComponent implements OnInit {
 
   loadAppsDropdown()
   {
-    console.log("this.appsArr: "+this.appsArr);
     this.usageBehaviourResourceService.getApplicationDropdownUsingGET().
     subscribe((resp)=>{
       this.appsArr = [...this.appsArr,...resp.applications];
@@ -69,6 +69,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   onAppChange(selectedVal)
   {
     this.selectedApp=selectedVal;
+    this.setTotalTimeSpendData();
   }
 
   get userMenuData() {
@@ -87,10 +88,35 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     {
       this.selectedPeriod=selectedVal;
       this.formatDates(this.selectedPeriod);
-      this.rangePickerCal.clearPeriod();
+      this.rangePickerCal?.clearPeriod();
       this.formatedDate=null;
     }
+    this.setTotalTimeSpendData();
   }
+
+  setTotalTimeSpendData()
+  {
+    if(this.selectedApp=='All Applications')
+    {
+      this.usageBehaviourResourceService.timeSpentByAppsUsingGET('all',this.startDate,this.endDate).subscribe((resp)=>{
+        this.timeData=resp;
+        this.totalTimeGraph();
+      })
+    }
+    else{
+      const options2 = { year: 'numeric', month: '2-digit', day: '2-digit' };
+      let endDate:any = new Date();
+      let startDate:any = new Date(new Date().getTime() - 6 * 24 * 60 * 60 * 1000);
+      startDate = startDate.toLocaleDateString('en-ca', options2);
+      endDate = endDate.toLocaleDateString('en-ca', options2);
+
+      this.usageBehaviourResourceService.timeSpentByAppUsingGET(this.selectedApp,startDate,endDate).subscribe((resp)=>{
+        this.timeData=resp;
+        this.totalTimeGraph();
+      })
+    }
+  }
+
 
   formatDates(selectedPeriod)
   {
@@ -100,7 +126,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     switch(selectedPeriod)
     {
       case this.timePeriodArr[0]:
-        this.startDate = new Date(new Date().getTime() - 7 * 24 * 60 * 60 * 1000);
+        this.startDate = new Date(new Date().getTime() - 6 * 24 * 60 * 60 * 1000);
         break;
       case this.timePeriodArr[1]:
         this.startDate.setMonth(this.startDate.getMonth() - 1);
@@ -114,7 +140,6 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     }
     this.startDate=this.startDate.toLocaleDateString('en-ca', options2);
     this.endDate=this.endDate.toLocaleDateString('en-ca', options2);
-    // console.log("this.startDate: "+this.startDate+" this.endDate: "+this.endDate);
   }
 
   openCalendar()
@@ -131,9 +156,9 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     const options2 = { year: 'numeric', month: '2-digit', day: '2-digit' };
     this.startDate = start.toLocaleDateString('en-ca', options2);
     this.endDate = end.toLocaleDateString('en-ca', options2);
-    // console.log("this.startDate: "+this.startDate+" this.endDate: "+this.endDate);
     this.formatedDate=start.toLocaleDateString('en-US', options)+" - "+end.toLocaleDateString('en-US', options);
     this.selectedPeriod=this.formatedDate;
+    this.setTotalTimeSpendData();
   }
 
   selectAllCard(i: number) {
@@ -384,7 +409,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     }
     Highcharts.chart('Graph1', this.options);
   }
-
+  
 
   totalTimeGraph() {
 
@@ -407,8 +432,17 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         enabled: false
       },
       xAxis: {
-        categories: ['Here Navigation', 'AirConsole', 'HVAC', 'Launcher', 'Phone', 'PhoneBook'],
-        // categories: this.timeData.totalTimes.map(app => app.application),
+        categories:  this.timeData.totalTimes.map(app => {
+          if(this.selectedApp==this.appsArr[0])  
+          {
+            return app.application;
+          }
+          else
+          {
+            const date=new Date(app.date);
+            return date.toLocaleString('end-US',{weekday: 'short'});
+          }
+        }),
         labels: {
           overflow: 'justify',
           style: {
@@ -463,8 +497,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       },
       series: [{
         name: 'Time',
-        data: [90, 74, 85, 55, 40, 35],
-        // data: this.timeData.totalTimes.map(app => app.timeDuration),
+        data: this.selectedTime=='totalTime' ? this.timeData.totalTimes.map(app => app.timeDuration):this.timeData.averageTime.map(app => app.timeDuration),
         color: '#C1D82F'
       }]
     }

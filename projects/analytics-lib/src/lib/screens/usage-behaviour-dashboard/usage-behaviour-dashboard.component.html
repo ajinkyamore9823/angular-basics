@@ -141,7 +141,7 @@
                     <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.VISUAL_REPRESENTATION' | translate}}</div>
                 </div>
                 <div class="radio-btn">
-                    <mat-radio-group [(ngModel)]="selectedTime">
+                    <mat-radio-group [(ngModel)]="selectedTime" (ngModelChange)="totalTimeGraph()">
                         <mat-radio-button class="mr-8" value="totalTime">{{'ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME' | translate}}</mat-radio-button>
                         <mat-radio-button value="avgTime">{{'ANALYTICS.USAGE_BEHAVIOUR.AVERAGE_TIME' | translate}}</mat-radio-button>
                     </mat-radio-group>
