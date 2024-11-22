@@ -140,6 +140,10 @@
     overflow: auto;
   }
 
+  .hide-value{
+    display:none;
+  }
+
   .drop-option-checkbox {
     padding: 12px 20px;
     border-bottom: 1px solid var(--header-6-d-6-e-7040, rgba(109, 110, 112, 0.40));
