@@ -312,7 +312,7 @@
             <button class="kamp-primary-button analysis-round-btn"
               (click)="startPointDrop.closeMenu(); resetStartPointDropdown()">Reset</button>
             <button class="kamp-primary-button analysis-round-btn"
-              (click)="startPointDrop.closeMenu(); confirmStartPoint()">Confirm</button>
+              (click)="startPointDrop.closeMenu(); confirmStartPoint()" [disabled]="isConfirmDisableForStartPoint()">Confirm</button>
           </div>
 
         </div>
@@ -344,7 +344,7 @@
             <button class="kamp-primary-button analysis-round-btn"
               (click)="stepOneDrop.closeMenu(); resetStepOneDropdown()">Reset</button>
             <button class="kamp-primary-button analysis-round-btn"
-              (click)="stepOneDrop.closeMenu(); confirmStepOnePoint()">Confirm</button>
+              (click)="stepOneDrop.closeMenu(); confirmStepOnePoint()" [disabled]="isConfirmDisableForStepOne()">Confirm</button>
           </div>
 
         </div>

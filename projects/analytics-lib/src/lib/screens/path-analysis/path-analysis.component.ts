@@ -183,6 +183,16 @@ export class PathAnalysisComponent implements OnInit {
     this.searchKeyForStartPoint = event;
   }
 
+  isConfirmDisableForStartPoint(){
+    let flag = true;
+    this.startPointSelectedCache.forEach(ele => {
+      if(ele.isSelected){
+        flag = false;
+      }
+    });
+    return flag;
+  }
+
   // ---------------------------- start point functions end ---------------------------- 
 
 
@@ -236,6 +246,16 @@ export class PathAnalysisComponent implements OnInit {
     this.searchKeyForStepOne = event;
   }
 
+  isConfirmDisableForStepOne(){
+    let flag = true;
+    this.stepOneSelectedCache.forEach(ele => {
+      if(ele.isSelected){
+        flag = false;
+      }
+    });
+    return flag;
+
+  }
 
   // ---------------------------- step one functions end ---------------------------- 
 
