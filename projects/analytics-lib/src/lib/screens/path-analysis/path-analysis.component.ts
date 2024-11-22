@@ -2,7 +2,6 @@ import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import Highcharts from 'highcharts';
 import HighchartsMore from 'highcharts/highcharts-more';
 import highchartsSankey from 'highcharts/modules/sankey';
-import { event } from 'jquery';
 
 highchartsSankey(Highcharts);
 HighchartsMore(Highcharts);
@@ -50,6 +49,9 @@ export class PathAnalysisComponent implements OnInit {
   isStepFourDisable = true;
   showChart = false;
 
+  searchKeyForStartPoint;
+  searchKeyForStepOne;
+
   constructor(private changeDetectorRef: ChangeDetectorRef) {
 
   }
@@ -65,10 +67,12 @@ export class PathAnalysisComponent implements OnInit {
 
   getDropDownOptions() {
     this.startPointArray = [
-      { name: 'Navigation', value: 'Navigation', isSelected: false },
-      { name: 'Phonebook', value: 'Phonebook', isSelected: false },
-      { name: 'Airconsole', value: 'Airconsole', isSelected: false },
+      { name: 'Here Navigation', value: 'Here Navigation', isSelected: false },
       { name: 'HVAC', value: 'HVAC', isSelected: false },
+      { name: 'Launcher', value: 'Launcher', isSelected: false },
+      { name: 'Airconsole', value: 'Airconsole', isSelected: false },
+      { name: 'Phone', value: 'Phone', isSelected: false },
+      { name: 'Phonebook', value: 'Phonebook', isSelected: false },
     ];
 
     this.stepOneArray = [
@@ -131,6 +135,7 @@ export class PathAnalysisComponent implements OnInit {
   // ---------------------------- start point functions start ---------------------------- 
 
   resetStartPointDropdown() {
+    this.searchKeyForStartPoint = '';
     this.startPointArray.forEach(element => {
       element.isSelected = false;
     });
@@ -150,6 +155,7 @@ export class PathAnalysisComponent implements OnInit {
   }
 
   onStartPointMenuOpen() {
+    this.searchKeyForStartPoint = '';
     this.startPointSelectedCache = JSON.parse(JSON.stringify(this.startPointArray));
   }
 
@@ -173,12 +179,27 @@ export class PathAnalysisComponent implements OnInit {
     return arr.join(', ');
   }
 
+  searchStartPoint(event){
+    this.searchKeyForStartPoint = event;
+  }
+
+  isConfirmDisableForStartPoint(){
+    let flag = true;
+    this.startPointSelectedCache.forEach(ele => {
+      if(ele.isSelected){
+        flag = false;
+      }
+    });
+    return flag;
+  }
+
   // ---------------------------- start point functions end ---------------------------- 
 
 
   // ---------------------------- step one functions start ---------------------------- 
 
   resetStepOneDropdown() {
+    this.searchKeyForStepOne = '';
     this.stepOneArray.forEach(element => {
       element.isSelected = false;
     });
@@ -192,6 +213,7 @@ export class PathAnalysisComponent implements OnInit {
   }
 
   onStepOneMenuOpen() {
+    this.searchKeyForStepOne = '';
     this.stepOneSelectedCache = JSON.parse(JSON.stringify(this.stepOneArray));
   }
 
@@ -220,6 +242,20 @@ export class PathAnalysisComponent implements OnInit {
     return arr.join(', ');
   }
 
+  searchStepOne(event){
+    this.searchKeyForStepOne = event;
+  }
+
+  isConfirmDisableForStepOne(){
+    let flag = true;
+    this.stepOneSelectedCache.forEach(ele => {
+      if(ele.isSelected){
+        flag = false;
+      }
+    });
+    return flag;
+
+  }
 
   // ---------------------------- step one functions end ---------------------------- 
 

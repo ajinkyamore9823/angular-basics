@@ -204,7 +204,7 @@
               <span *ngIf="showPlaceHolderForStepThree()" class="path-ana-input-placeholder">
                 Select Event
               </span>
-              <span> 
+              <span>
                 {{getStepThreeSelectedList()}}
               </span>
             </div>
@@ -230,7 +230,7 @@
               <span *ngIf="showPlaceHolderForStepFour()" class="path-ana-input-placeholder">
                 Select Event
               </span>
-              <span> 
+              <span>
                 {{getStepFourSelectedList()}}
               </span>
             </div>
@@ -296,12 +296,13 @@
         <div class="select-dropdown-for-path">
           <div class="kamp-input-box analysis-search-wrapper">
             <input class="kamp-input search-fake-dropdown" placeholder="{{'COMMON.SEARCH'|translate}}" type="text"
-              (keydown)="$event.stopPropagation()">
+              (keydown)="$event.stopPropagation()" (keyup)="searchStartPoint($event.target.value)">
             <img class="dropdown-search-icon" src="assets/img/search-icon.svg" alt="">
           </div>
 
           <div class="select-options-for-path-drop">
-            <div *ngFor="let item of startPointArray" class="drop-option-checkbox">
+            <div *ngFor="let item of startPointArray" class="drop-option-checkbox"
+              [ngClass]="searchKeyForStartPoint?.length ? item.name.toLowerCase().includes(searchKeyForStartPoint?.toLowerCase()) ? 'show-value ' : ' hide-value' : ''">
               <mat-checkbox [value]="item.value" [checked]="item.isSelected"
                 (change)="onStartPointCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
@@ -311,7 +312,7 @@
             <button class="kamp-primary-button analysis-round-btn"
               (click)="startPointDrop.closeMenu(); resetStartPointDropdown()">Reset</button>
             <button class="kamp-primary-button analysis-round-btn"
-              (click)="startPointDrop.closeMenu(); confirmStartPoint()">Confirm</button>
+              (click)="startPointDrop.closeMenu(); confirmStartPoint()" [disabled]="isConfirmDisableForStartPoint()">Confirm</button>
           </div>
 
         </div>
@@ -327,12 +328,13 @@
         <div class="select-dropdown-for-path">
           <div class="kamp-input-box analysis-search-wrapper">
             <input class="kamp-input search-fake-dropdown" placeholder="{{'COMMON.SEARCH'|translate}}" type="text"
-              (keydown)="$event.stopPropagation()">
+              (keydown)="$event.stopPropagation()" (keyup)="searchStepOne($event.target.value)">
             <img class="dropdown-search-icon" src="assets/img/search-icon.svg" alt="">
           </div>
 
           <div class="select-options-for-path-drop">
-            <div *ngFor="let item of stepOneArray" class="drop-option-checkbox">
+            <div *ngFor="let item of stepOneArray" class="drop-option-checkbox"
+            [ngClass]="searchKeyForStepOne?.length ? item.name.toLowerCase().includes(searchKeyForStepOne?.toLowerCase()) ? 'show-value ' : ' hide-value' : ''">
               <mat-checkbox [value]="item.value" [checked]="item.isSelected"
                 (change)="onStepOneCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
@@ -342,7 +344,7 @@
             <button class="kamp-primary-button analysis-round-btn"
               (click)="stepOneDrop.closeMenu(); resetStepOneDropdown()">Reset</button>
             <button class="kamp-primary-button analysis-round-btn"
-              (click)="stepOneDrop.closeMenu(); confirmStepOnePoint()">Confirm</button>
+              (click)="stepOneDrop.closeMenu(); confirmStepOnePoint()" [disabled]="isConfirmDisableForStepOne()">Confirm</button>
           </div>
 
         </div>

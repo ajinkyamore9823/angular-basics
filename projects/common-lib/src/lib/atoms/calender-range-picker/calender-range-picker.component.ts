@@ -73,7 +73,10 @@ export class CalenderRangePickerComponent implements OnInit {
 
   clearPeriod()
   {
+    this.skipReset=true;
     this.dateRangeForm.reset();
+    this.lastValidRange = { startDate: null, endDate: null };
+    this.skipReset=false;
   }
 
 }
