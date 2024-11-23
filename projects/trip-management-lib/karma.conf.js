@@ -48,6 +48,9 @@ module.exports = function (config) {
       }
     },
     singleRun: false,
-    restartOnFileChange: true
+    restartOnFileChange: true,
+    // Extra
+    browserNoActivityTimeout: 9000,
+    browserDisconnectTimeout: 30000
   });
 };
