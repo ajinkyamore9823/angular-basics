@@ -52,7 +52,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.selectAllCard(0);
     this.setTotalTimeSpendData();
     this.usersByTime();
-    this.userEngagementGraph();
+    this.setUserEngData();
   }
 
   @HostListener('window:resize', ['$event'])
@@ -565,8 +565,15 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     Highcharts.chart('Graph3', this.options);
   }
 
-
-  userEngagementGraph() {
+  setUserEngData()
+  {
+    let userEngData=[];
+    this.usageBehaviourResourceService.userEngagementUsingGET('all',this.startDate,this.endDate).subscribe((resp)=>{
+      userEngData=resp;
+      this.userEngagementGraph(userEngData);
+    });
+  }
+  userEngagementGraph(userEngData) {
     this.options = {
       chart: {
         type: 'line',
@@ -585,7 +592,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         text: null
       },
       xAxis: {
-        categories: ['Here Navigation', 'AirConsole', 'HAVC', 'Launcher', 'Phone', 'PhoneBook'],
+        categories: userEngData.map(obj=>obj.application),
         labels: {
           style: {
             color: '#a9adb2'
@@ -637,7 +644,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       },
       series: [{
         name: '',
-        data: [150, 200, 180, 220, 140, 160],
+        data: userEngData.map(obj=>obj.timeDuration),
         color: '#C1D82F'
       }]
     }
