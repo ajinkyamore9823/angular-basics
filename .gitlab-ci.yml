@@ -50,7 +50,6 @@ NPM-INSTALL-AUTO:
       - package-lock.json
   tags:
     - dp_shell_01
-    # - shell_fmp_01
 
 
 NPM-INSTALL-MANUAL:
@@ -93,7 +92,6 @@ BUILD-LIBS:
     expire_in: 1 day
   tags:
     - dp_shell_01
-    # - shell_fmp_01
 
 
 BUILD-AZ-DEV:
@@ -109,7 +107,6 @@ BUILD-AZ-DEV:
     expire_in: 1 day
   tags:
     - dp_shell_01
-    # - shell_fmp_01
 
 
 BUILD-AWS-DEV:
@@ -125,7 +122,6 @@ BUILD-AWS-DEV:
     expire_in: 1 day
   tags:
     - dp_shell_01
-    # - shell_fmp_01
 
 
 # Test job using karma framework
@@ -144,10 +140,8 @@ test:karma:
       - tests-libs.log
     when: always
     expire_in: 5 days
-  # when: manual
   tags:
     - dp_shell_01
-    # - shell_fmp_01
 
 
 DEPLOY-AZ-DEV:
@@ -167,7 +161,6 @@ DEPLOY-AZ-DEV:
     - development
   tags:
     - dp_shell_01
-    # - shell_fmp_01
 
 
 DEPLOY-AWS-DEV:
@@ -193,7 +186,6 @@ DEPLOY-AWS-DEV:
     - development
   tags:
     - dp_shell_01
-    # - shell_fmp_01
 
 
 UT & COVERAGE INIT:
@@ -204,3 +196,7 @@ JSCPD:
   stage: KATAPULT
   dependencies: []
   cache: []
+
+
+# Old Runner Tag:
+# - shell_fmp_01
