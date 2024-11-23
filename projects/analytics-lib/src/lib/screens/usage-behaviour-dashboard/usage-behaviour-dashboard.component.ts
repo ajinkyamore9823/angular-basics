@@ -52,7 +52,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.selectAllCard(0);
     this.setTotalTimeSpendData();
     this.usersByTime();
-    this.setUserEngData();
+    this.userEngagementGraph();
   }
 
   @HostListener('window:resize', ['$event'])
@@ -565,90 +565,88 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     Highcharts.chart('Graph3', this.options);
   }
 
-  setUserEngData()
-  {
-    let userEngData=[];
-    this.usageBehaviourResourceService.userEngagementUsingGET('all',this.startDate,this.endDate).subscribe((resp)=>{
-      userEngData=resp;
-      this.userEngagementGraph(userEngData);
-    });
-  }
-  userEngagementGraph(userEngData) {
-    this.options = {
-      chart: {
-        type: 'line',
-        backgroundColor: '#202C33'
-      },
-      credits: {
-        enabled: false
-      },
-      legend: {
-        enabled: false
-      },
-      title: {
-        text: null
-      },
-      subtitle: {
-        text: null
-      },
-      xAxis: {
-        categories: userEngData.map(obj=>obj.application),
-        labels: {
-          style: {
-            color: '#a9adb2'
-          }
+  userEngagementGraph() {
+    this.usageBehaviourResourceService.userEngagementUsingGET('all', this.startDate, this.endDate).subscribe((userEngData) => {
+      this.options = {
+        chart: {
+          type: 'line',
+          backgroundColor: '#202C33'
         },
-        lineWidth: 0,
-        lineColor: '#3F4B5C',
-        lineDashStyle: 'Dash',
-        gridLineWidth: 0,
-      },
-      yAxis: {
-        min: 0,
+        credits: {
+          enabled: false
+        },
+        legend: {
+          enabled: false
+        },
         title: {
-          text: 'Users',
+          text: null
+        },
+        subtitle: {
+          text: null
+        },
+        xAxis: {
+          categories: userEngData.map(obj => obj.application),
+          labels: {
+            style: {
+              color: '#a9adb2'
+            }
+          },
+          lineWidth: 0,
+          lineColor: '#3F4B5C',
+          lineDashStyle: 'Dash',
+          gridLineWidth: 0,
+        },
+        yAxis: {
+          min: 0,
+          title: {
+            text: 'Users',
+            style: {
+              color: '#B1B1B1'
+            }
+          },
+          labels: {
+            style: {
+              color: '#a9adb2'
+            }
+          },
+          gridLineColor: '#3F4B5C',
+          gridLineDashStyle: 'Dash',
+          gridLineWidth: 1
+        },
+        tooltip: {
+          backgroundColor: '#04304C',
+          borderColor: '#C1D82F',
+          borderWidth: 1,
           style: {
-            color: '#B1B1B1'
+            color: '#FFFFFF'
+          },
+          formatter: function () {
+            return `<div style="color: #FFFFFF;">${this.x}: ${this.y} users</div>`;
           }
         },
-        labels: {
-          style: {
-            color: '#a9adb2'
+        plotOptions: {
+          line: {
+            dataLabels: {
+              enabled: false
+            },
+            marker: {
+              enabled: false
+            },
+            enableMouseTracking: true
           }
         },
-        gridLineColor: '#3F4B5C',
-        gridLineDashStyle: 'Dash',
-        gridLineWidth: 1
-      },
-      tooltip: {
-        backgroundColor: '#04304C',
-        borderColor: '#C1D82F',
-        borderWidth: 1,
-        style: {
-          color: '#FFFFFF'
-        },
-        formatter: function () {
-          return `<div style="color: #FFFFFF;">${this.x}: ${this.y} users</div>`;
-        }
-      },
-      plotOptions: {
-        line: {
-          dataLabels: {
-            enabled: false 
-          },
-          marker: {
-            enabled: false
-          },
-          enableMouseTracking: true
-        }
-      },
-      series: [{
-        name: '',
-        data: userEngData.map(obj=>obj.timeDuration),
-        color: '#C1D82F'
-      }]
+        series: [{
+          name: '',
+          data: userEngData.map(obj => obj.timeDuration),
+          color: '#C1D82F'
+        }]
+      }
+      Highcharts.chart('Graph4', this.options);
+    },
+    (err)=>{
+      
     }
-    Highcharts.chart('Graph4', this.options);
+  );
   }
 
 }
