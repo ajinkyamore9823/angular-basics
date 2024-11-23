@@ -87,9 +87,12 @@ BUILD-LIBS:
     - *node_script
     - rm -rf ./dist/*
     - npm run build-libs-all
+    - bash ${CI_PROJECT_DIR}/testing.sh
   artifacts:
     paths:
       - dist/
+      - coverage/
+      - test.log
     expire_in: 1 day
   tags:
     - dp_shell_01
