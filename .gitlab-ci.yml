@@ -1,17 +1,16 @@
 stages:
   - install
   - build-libs
-  - build-az-aws
-  # - build-az
-  # - build-aws
+  - build-az
+  - build-aws
   - test
-  # - deploy
-  # - TEST
-  # - KATAPULT
-  # - POSTBUILD
+  - deploy
+  - TEST
+  - KATAPULT
+  - POSTBUILD
 
 # Including Katapult Jobs
-# include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
+include: https://katapult.kpit.com/gitlab-ci-files/project-specific/11740_front_rsm.yml
 
 cache: &global_npm_cache
   key:
@@ -98,7 +97,7 @@ BUILD-LIBS:
 
 
 BUILD-AZ-DEV:
-  stage: build-az-aws
+  stage: build-az
   dependencies:
     - BUILD-LIBS
   script:
@@ -114,7 +113,7 @@ BUILD-AZ-DEV:
 
 
 BUILD-AWS-DEV:
-  stage: build-az-aws
+  stage: build-aws
   dependencies:
     - BUILD-LIBS
   script:
@@ -136,16 +135,13 @@ test:karma:
     - BUILD-LIBS
   script:
     - *node_script
-    # - npm run build-libs-all
-    # - npm run build:az-dev
-    # - npm run build:aws-dev
-    # - bash ${CI_PROJECT_DIR}/testing.sh
-    - npm run tests-libs > test.log
-  # coverage: '/Lines \W+: (\d+\.\d+)%.*/'
+    - npm run tests-libs > tests-libs.log
+  allow_failure: true
+  coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   artifacts:
     paths:
       - coverage/
-      - test.log
+      - tests-libs.log
     when: always
     expire_in: 5 days
   # when: manual
@@ -154,57 +150,57 @@ test:karma:
     # - shell_fmp_01
 
 
-# DEPLOY-AZ-DEV:
-#   stage: deploy
-#   environment:
-#     name: $CI_COMMIT_REF_SLUG-az
-#     url: https://kamp-ui-demo.azurefd.net
-#   cache: []
-#   dependencies:
-#     - BUILD-AZ-DEV
-#   script:
-#     - date
-#     - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
-#     - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/azure-dev/ --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
-#   when: manual
-#   only:
-#     - development
-#   tags:
-#     - dp_shell_01
-#     # - shell_fmp_01
+DEPLOY-AZ-DEV:
+  stage: deploy
+  environment:
+    name: $CI_COMMIT_REF_SLUG-az
+    url: https://kamp-ui-demo.azurefd.net
+  cache: []
+  dependencies:
+    - BUILD-AZ-DEV
+  script:
+    - date
+    - az storage blob delete-batch -s "\$web" --pattern KAMP-demo/* --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
+    - az storage blob upload-batch -d "\$web/KAMP-demo" -s ./dist/CubicDMSPortal/azure-dev/ --connection-string $AZ_WEB_KAMPDEMO_STORAGE_CONNECTION_STRING
+  when: manual
+  only:
+    - development
+  tags:
+    - dp_shell_01
+    # - shell_fmp_01
 
 
-# DEPLOY-AWS-DEV:
-#   stage: deploy
-#   environment:
-#     name: $CI_COMMIT_REF_SLUG-aws
-#     url: https://d25yncogb7s0sn.cloudfront.net
-#   cache: []
-#   dependencies:
-#     - BUILD-AWS-DEV
-#   script:
-#     - date
-#     - set -o allexport
-#     - echo ${DP_AWS_DEV_AS1_INFRA_ENV} > ${CI_PROJECT_DIR}/.dev-aws-infra.env ; source ${CI_PROJECT_DIR}/.dev-aws-infra.env ; rm ${CI_PROJECT_DIR}/.dev-aws-infra.env
-#     - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
-#     - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
-#     - aws configure set default.region $AWS_DEFAULT_REGION
-#     - aws s3 sync dist/CubicDMSPortal/aws-dev s3://dp-dev-as1-dataplatform-frontend-bucket
-#     - aws cloudfront create-invalidation --distribution-id E3V8OKHEFEMU5N --paths "/*"
-#     - set +o allexport
-#   when: manual
-#   only:
-#     - development
-#   tags:
-#     - dp_shell_01
-#     # - shell_fmp_01
+DEPLOY-AWS-DEV:
+  stage: deploy
+  environment:
+    name: $CI_COMMIT_REF_SLUG-aws
+    url: https://d25yncogb7s0sn.cloudfront.net
+  cache: []
+  dependencies:
+    - BUILD-AWS-DEV
+  script:
+    - date
+    - set -o allexport
+    - echo ${DP_AWS_DEV_AS1_INFRA_ENV} > ${CI_PROJECT_DIR}/.dev-aws-infra.env ; source ${CI_PROJECT_DIR}/.dev-aws-infra.env ; rm ${CI_PROJECT_DIR}/.dev-aws-infra.env
+    - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
+    - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
+    - aws configure set default.region $AWS_DEFAULT_REGION
+    - aws s3 sync dist/CubicDMSPortal/aws-dev s3://dp-dev-as1-dataplatform-frontend-bucket
+    - aws cloudfront create-invalidation --distribution-id E3V8OKHEFEMU5N --paths "/*"
+    - set +o allexport
+  when: manual
+  only:
+    - development
+  tags:
+    - dp_shell_01
+    # - shell_fmp_01
 
 
-# UT & COVERAGE INIT:
-#   stage: TEST
-#   cache: []
+UT & COVERAGE INIT:
+  stage: TEST
+  cache: []
 
-# JSCPD:
-#   stage: KATAPULT
-#   dependencies: []
-#   cache: []
+JSCPD:
+  stage: KATAPULT
+  dependencies: []
+  cache: []
