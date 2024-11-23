@@ -87,8 +87,8 @@ BUILD-LIBS:
     - *node_script
     - rm -rf ./dist/*
     - npm run build-libs-all
-    # - npm run tests-libs > test.log
-    - bash ${CI_PROJECT_DIR}/testing.sh
+    - npm run tests-libs > test.log
+    # - bash ${CI_PROJECT_DIR}/testing.sh
   artifacts:
     paths:
       - dist/

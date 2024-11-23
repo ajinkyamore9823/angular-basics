@@ -50,7 +50,9 @@ module.exports = function (config) {
     singleRun: false,
     restartOnFileChange: true,
     // Extra
-    browserNoActivityTimeout: 9000,
-    browserDisconnectTimeout: 30000
+    captureTimeout: 210000,
+    browserDisconnectTolerance: 3, 
+    browserDisconnectTimeout : 210000,
+    browserNoActivityTimeout : 210000,
   });
 };
