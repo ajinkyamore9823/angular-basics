@@ -87,13 +87,9 @@ BUILD-LIBS:
     - *node_script
     - rm -rf ./dist/*
     - npm run build-libs-all
-    - npm run tests-libs > test.log
-    # - bash ${CI_PROJECT_DIR}/testing.sh
   artifacts:
     paths:
       - dist/
-      - coverage/
-      - test.log
     when: always
     expire_in: 1 day
   tags:
@@ -143,7 +139,8 @@ test:karma:
     # - npm run build-libs-all
     # - npm run build:az-dev
     # - npm run build:aws-dev
-    - bash ${CI_PROJECT_DIR}/testing.sh
+    # - bash ${CI_PROJECT_DIR}/testing.sh
+    - npm run tests-libs > test.log
   # coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   artifacts:
     paths:
