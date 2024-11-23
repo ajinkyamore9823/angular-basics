@@ -2332,7 +2332,7 @@ button>span {
     overflow: auto;
     display: flex;
     flex-direction: column;
-    row-gap: 2px;
+    row-gap: 5px;
 
   }
 
@@ -2382,6 +2382,8 @@ button>span {
     height: 10px;
     border-radius: 50%;
     margin-top: 3px;
+    position: relative;
+    bottom: 2px;
   }
 
   .dt-component-name{
@@ -2393,6 +2395,8 @@ button>span {
     margin-top: 8px;
     width: 10px; 
     height: 10px;
+    position: relative;
+    bottom: 3px;
   }
 }
 
