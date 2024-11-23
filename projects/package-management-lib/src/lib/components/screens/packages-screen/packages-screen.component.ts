@@ -146,6 +146,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   selectedTableColumn: any = "7 : Values Selected";
   selectedFacility: 1;
   showMtCheckbox = true;
+  isSelected: boolean = false;
   selectedPackage = this.displayedColumns;
   loggedUser;
   selectedItems: any[] = [];
@@ -538,6 +539,8 @@ onApproveClicked(selectedItems: any[]) {
           type:TOASTER_TYPES.SUCCESS
         },
       });
+      this.selectedItems = [];
+      this.isSelected = false;
       setTimeout(() => {
         dialogRefSuccess.close();
       }, 3000); 
@@ -593,6 +596,8 @@ onRejectClicked(selectedItems: any[]) {
           type:TOASTER_TYPES.SUCCESS
         },
       });
+      this.selectedItems = [];
+      this.isSelected = false;
       setTimeout(() => {
         dialogRefSuccess.close();
       }, 4000); 

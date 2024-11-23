@@ -544,9 +544,6 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       durationHours: new UntypedFormControl(null, [Validators.required])
     });
     // this.intercom.getPersist('selectedId');
-    setTimeout(() => {
-      this.loadAllGeofenceMap();
-    }, 500);
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
     this.intercom.setSelectedModule('geofence');
     this.intercom.setPersist('selectedGeofence', {});
@@ -599,6 +596,12 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
         // this.extractGeoFenceAssets(event);
       })
     }
+  }
+
+  openAllGeofence(){
+    setTimeout(() => {
+      this.loadAllGeofenceMap();
+    }, 500);
   }
 
   getVehicleList() {
@@ -1051,13 +1054,14 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
   // Map for all geofence
   loadAllGeofenceMap() {
+    this.allgeofenceMap?.dispose();
     this.allgeofenceMap = new Atlas.Map('allgeofenceMap', {
       center: [-16.147870, 42.469661],
       language: 'en-US',
       view: 'Auto',
       keyboardInteraction: true,
       showFeedbackLink: false,
-      autoResize: true,
+      autoResize: false,
       zoom: 1.75,
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
