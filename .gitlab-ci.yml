@@ -73,7 +73,6 @@ NPM-INSTALL-MANUAL:
   when: manual
   tags:
     - dp_shell_01
-    # - shell_fmp_01
 
 
 BUILD-LIBS:
