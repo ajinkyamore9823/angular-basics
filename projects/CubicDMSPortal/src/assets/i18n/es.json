@@ -2985,13 +2985,14 @@
   },
   "ANALYTICS": {
     "USAGE_BEHAVIOUR": {
-      "USAGE_BEHAVIOUR": "Comportamiento de uso",
-      "BREADCRUMB": "Comportamiento de uso > Panel",
+      "USAGE_BEHAVIOUR_REPORT": "Informe de comportamiento de uso",
+      "BREADCRUMB": "Informe de comportamiento de uso > Panel",
       "TOTAL_USERS": "Total de usuarias",
       "TOTAL_DRIVES": "Unidades totales",
       "DATA_USAGE": "Uso de datos",
       "AVG_DRIVE_DURATION": "Promedio Duración del viaje",
-      "TOTAL_TIME_SPENT": "Tiempo total dedicado a cada aplicación",
+      "TOTAL_TIME_SPENT_ON_EACH": "Tiempo total dedicado a cada aplicación",
+      "TOTAL_TIME_SPENT": "Tiempo total dedicado a la solicitud",
       "VISUAL_REPRESENTATION": "Representación visual para mostrar la duración del uso de cada aplicación",
       "TOTAL_TIME": "Tiempo total",
       "AVERAGE_TIME": "Tiempo promedio",
@@ -3000,7 +3001,12 @@
       "USER_ENGAGEMENT": "Compromiso del usuario",
       "MEASURE_OF": "Una medida de cuán activamente interactúan los usuarios con una aplicación",
       "APPLICATION_HIGHLIGHTS": "Aspectos destacados de la aplicación",
-      "KEY_FEATURES": "Funciones clave dentro de una aplicación que se utilizan ampliamente"
+      "KEY_FEATURES": "Funciones clave dentro de una aplicación que se utilizan ampliamente",
+      "APP_NAME": "Nombre de la aplicación",
+      "FEATURE": "Característica",
+      "USERS":"Usuarias",
+      "FEATURE_NAME": "Nombre de la característica",
+      "AVG_TIME_SPENT": "Promedio Tiempo invertido"
     }
   },
   "COMMON": {

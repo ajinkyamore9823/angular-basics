@@ -2870,13 +2870,14 @@
   },
   "ANALYTICS": {
     "USAGE_BEHAVIOUR": {
-      "USAGE_BEHAVIOUR": "Usage Behaviour",
-        "BREADCRUMB": "Usage Behaviour > Dashboard",
+      "USAGE_BEHAVIOUR_REPORT": "Usage Behaviour Report",
+        "BREADCRUMB": "Usage Behaviour Report > Dashboard",
         "TOTAL_USERS": "Total Users",
         "TOTAL_DRIVES": "Total Drives",
         "DATA_USAGE": "Data Usage",
         "AVG_DRIVE_DURATION": "Avg. Drive Duration",
-        "TOTAL_TIME_SPENT": "Total Time Spent On Each Application",
+        "TOTAL_TIME_SPENT_ON_EACH": "Total Time Spent On Each Application",
+        "TOTAL_TIME_SPENT": "Total Time Spent On Application",
         "VISUAL_REPRESENTATION": "Visual representation to show the duration of usage for each application",
         "TOTAL_TIME": "Total Time",
         "AVERAGE_TIME": "Average Time",
@@ -2885,7 +2886,12 @@
         "USER_ENGAGEMENT": "User Engagement",
         "MEASURE_OF": "A measure of how actively users interact with an application",
         "APPLICATION_HIGHLIGHTS": "Application Highlights",
-        "KEY_FEATURES": "Key features within an application that are widely utilized"
+        "KEY_FEATURES": "Key features within an application that are widely utilized",
+        "APP_NAME": "App Name",
+        "FEATURE": "Feature",
+        "USERS":"Users",
+        "FEATURE_NAME": "Feature Name",
+        "AVG_TIME_SPENT": "Avg. Time Spent"
     },
     "PATH_ANALYSIS":{
       "PATH_ANALYSIS":"Path Analysis",

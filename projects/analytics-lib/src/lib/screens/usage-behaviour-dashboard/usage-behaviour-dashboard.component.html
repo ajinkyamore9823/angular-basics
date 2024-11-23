@@ -1,4 +1,4 @@
-<base-layout pageTitle="{{'ANALYTICS.USAGE_BEHAVIOUR.USAGE_BEHAVIOUR' | translate}}"
+<base-layout pageTitle="{{'ANALYTICS.USAGE_BEHAVIOUR.USAGE_BEHAVIOUR_REPORT' | translate}}"
     breadcrumb="{{'ANALYTICS.USAGE_BEHAVIOUR.BREADCRUMB' | translate}}">
     <div class="outermost-container">
         <div class="tab-mr">
@@ -137,7 +137,7 @@
         <div class="two-graph-section">
             <div class="graph-2">
                 <div class="header-class">
-                    <div class="heading">{{'ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME_SPENT' | translate}}</div>
+                    <div class="heading">{{ this.selectedApp === 'All Applications' ? ('ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME_SPENT_ON_EACH' | translate) : ('ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME_SPENT' | translate) }}</div>
                     <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.VISUAL_REPRESENTATION' | translate}}</div>
                 </div>
                 <div class="radio-btn">
@@ -176,13 +176,13 @@
                     <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.KEY_FEATURES' | translate}}</div>
                 </div>
 
-                <div class="table-section">
+                <div *ngIf="this.selectedApp === 'All Applications'" class="table-section">
                     <table class="table-details">
                         <thead>
                             <tr>
-                                <th>App Name</th>
-                                <th>Feature</th>
-                                <th>Users</th>
+                                <th>{{'ANALYTICS.USAGE_BEHAVIOUR.APP_NAME' | translate}}</th>
+                                <th>{{'ANALYTICS.USAGE_BEHAVIOUR.FEATURE' | translate}}</th>
+                                <th>{{'ANALYTICS.USAGE_BEHAVIOUR.USERS' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -191,6 +191,27 @@
                                 <td>{{ row.feature }}</td>
                                 <td>{{ row.users }}</td>
                             </tr>
+                            <tr *ngIf="tableDetails.length == 0" class="no-data"> {{'COMMON.NO_DATA_AVAILABLE' | translate}} </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div *ngIf="this.selectedApp !== 'All Applications'" class="table-section">
+                    <table class="table-details">
+                        <thead>
+                            <tr>
+                                <th>{{'ANALYTICS.USAGE_BEHAVIOUR.FEATURE_NAME' | translate}}</th>
+                                <th>{{'ANALYTICS.USAGE_BEHAVIOUR.USERS' | translate}}</th>
+                                <th class="align-center">{{'ANALYTICS.USAGE_BEHAVIOUR.AVG_TIME_SPENT' | translate}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let row of applicationTableData">
+                                <td>{{ row.feature }}</td>
+                                <td>{{ row.users }}</td>
+                                <td class="align-center">{{ row.avgTimeSpent }}</td>
+                            </tr>
+                            <tr *ngIf="applicationTableData.length == 0" class="no-data"> {{'COMMON.NO_DATA_AVAILABLE' | translate}} </tr>
                         </tbody>
                     </table>
                 </div>

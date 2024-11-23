@@ -36,7 +36,9 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   maxDate: Date = new Date();
   drillDownChartData: any;
   selectedCard: string = 'user';
-  timeData=null;
+  timeData = null;
+  tableDetails = [];
+  applicationTableData = [];
 
   constructor(
     public usageBehaviourResourceService: UsageBehaviourResourceService,
@@ -51,6 +53,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   loadAllGraphs() {
     this.selectAllCard(0);
     this.setTotalTimeSpendData();
+    this.getAllApplicationHighlightsData();
     this.usersByTime();
     this.userEngagementGraph();
   }
@@ -190,38 +193,19 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     }
   }
 
-  tableDetails = [
-    {
-      "appName": "Here Navigation",
-      "feature": "Finding Shorter Routes",
-      "users": "134"
-    },
-    {
-      "appName": "HVAC",
-      "feature": "Adjusting as per external climate",
-      "users": "127"
-    },
-    {
-      "appName": "Launcher",
-      "feature": "Customization of themes",
-      "users": "98"
-    },
-    {
-      "appName": "AirConsole",
-      "feature": "Mariokart Racing",
-      "users": "67"
-    },
-    {
-      "appName": "Phone",
-      "feature": "Group Calls",
-      "users": "53"
-    },
-    {
-      "appName": "PhoneBook",
-      "feature": "Synching Contacts",
-      "users": "31"
-    },
-  ];
+  //Application Highlights
+  getAllApplicationHighlightsData() {
+    console.log('start date',this.startDate,this.endDate);
+    if(this.selectedApp == 'All Applications') {
+      this.usageBehaviourResourceService.getAllApplicationHighlightsUsingGET(this.startDate, this.endDate).subscribe(resp => {
+        this.tableDetails = resp;
+      });
+    } else {
+      this.usageBehaviourResourceService.getApplicationHighlightsUsingGET(this.selectedApp, this.startDate, this.endDate).subscribe(resp => {
+        this.applicationTableData = resp;
+      });
+    }
+  }
 
   //DrillDownChart
   getDrillDownChartData() {
