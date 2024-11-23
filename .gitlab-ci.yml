@@ -1,7 +1,7 @@
 stages:
   - install
-  # - build-libs
-  # - build-az-aws
+  - build-libs
+  - build-az-aws
   # - build-az
   # - build-aws
   - test
@@ -54,91 +54,90 @@ NPM-INSTALL-AUTO:
     # - shell_fmp_01
 
 
-# NPM-INSTALL-MANUAL:
-#   stage: install
-#   cache:
-#     key:
-#       files:
-#         - package-lock.json
-#     paths:
-#       - .npm/
-#     when: on_success
-#     policy: pull-push
+NPM-INSTALL-MANUAL:
+  stage: install
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+    when: on_success
+    policy: pull-push
 
-#     <<: *global_npm_cache
-#     when: on_success
-#     policy: pull-push
-#   script:
-#     - rm -rf ./node_modules
-#     - *node_script
-#     - npm i --cache .npm --prefer-offline --force
-#   when: manual
-#   tags:
-#     - dp_shell_01
-
-
-# BUILD-LIBS:
-#   stage: build-libs
-#   cache:
-#     <<: *global_npm_cache
-#     when: on_success
-#     policy: pull-push
-#   script:
-#     - *node_script
-#     - rm -rf ./dist/*
-#     # - node_modules/.bin/ngcc
-#     - npm run build-libs-all
-#   artifacts:
-#     paths:
-#       - dist/
-#     expire_in: 1 day
-#   tags:
-#     - dp_shell_01
-#     # - shell_fmp_01
+    <<: *global_npm_cache
+    when: on_success
+    policy: pull-push
+  script:
+    - rm -rf ./node_modules
+    - *node_script
+    - npm i --cache .npm --prefer-offline --force
+  when: manual
+  tags:
+    - dp_shell_01
 
 
-# BUILD-AZ-DEV:
-#   stage: build-az-aws
-#   dependencies:
-#     - BUILD-LIBS
-#   script:
-#     - *node_script
-#     - npm run build:az-dev
-#   artifacts:
-#     paths:
-#       - dist/CubicDMSPortal/azure-dev
-#     expire_in: 1 day
-#   tags:
-#     - dp_shell_01
-#     # - shell_fmp_01
+BUILD-LIBS:
+  stage: build-libs
+  cache:
+    <<: *global_npm_cache
+    when: on_success
+    policy: pull-push
+  script:
+    - *node_script
+    - rm -rf ./dist/*
+    - npm run build-libs-all
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 day
+  tags:
+    - dp_shell_01
+    # - shell_fmp_01
 
 
-# BUILD-AWS-DEV:
-#   stage: build-az-aws
-#   dependencies:
-#     - BUILD-LIBS
-#   script:
-#     - *node_script
-#     - npm run build:aws-dev
-#   artifacts:
-#     paths:
-#       - dist/CubicDMSPortal/aws-dev
-#     expire_in: 1 day
-#   tags:
-#     - dp_shell_01
-#     # - shell_fmp_01
+BUILD-AZ-DEV:
+  stage: build-az-aws
+  dependencies:
+    - BUILD-LIBS
+  script:
+    - *node_script
+    - npm run build:az-dev
+  artifacts:
+    paths:
+      - dist/CubicDMSPortal/azure-dev
+    expire_in: 1 day
+  tags:
+    - dp_shell_01
+    # - shell_fmp_01
+
+
+BUILD-AWS-DEV:
+  stage: build-az-aws
+  dependencies:
+    - BUILD-LIBS
+  script:
+    - *node_script
+    - npm run build:aws-dev
+  artifacts:
+    paths:
+      - dist/CubicDMSPortal/aws-dev
+    expire_in: 1 day
+  tags:
+    - dp_shell_01
+    # - shell_fmp_01
 
 
 # Test job using karma framework
 test:karma:
   stage: test
-  # dependencies:
-  #   - BUILD-LIBS
+  dependencies:
+    - BUILD-LIBS
   script:
     - *node_script
-    - npm run build-libs-all
-    - npm run build:az-dev
-    - npm run build:aws-dev
+    # - npm run build-libs-all
+    # - npm run build:az-dev
+    # - npm run build:aws-dev
     - bash ${CI_PROJECT_DIR}/testing.sh
   # coverage: '/Lines \W+: (\d+\.\d+)%.*/'
   artifacts:
