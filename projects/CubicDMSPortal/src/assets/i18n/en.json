@@ -467,7 +467,8 @@
         "COMMAND_SENT_MESSAGE": "Command sent to all the devices of device group",
         "COMMAND_FAILED": "Failed to send command",
         "COMMAND_FAILED_MESSAGE": "Failed to send command to all the devices of device group",
-        "REDIRECT_TO_DEVICE_MONITORING": "Redirect to Device Monitoring"
+        "REDIRECT_TO_DEVICE_MONITORING": "Redirect to Device Monitoring",
+        "NO_RECORDS_FOUND": "No records found"
       },
       "NEW_GROUP": {
         "NEW_GROUP": "New Group",
@@ -522,14 +523,14 @@
     "DEVICE_MONITORING": {
       "DASHBOARD": {
         "DEVICE_MONITORING_TITLE": "Device Monitoring",
-        "DEVICE_NAME": "Device Name:",
-        "LOGICAL_ID": "Logical-Id:",
-        "SERIAL_NUMBER": "Serial Number:",
-        "DEVICE_TYPE": "Device Type:",
-        "DEVICE_STATUS": "Device Status:",
-        "FAULT_STATUS": "Fault Status:",
-        "OPERATIONAL_STATUS": "Operational Status:",
-        "NEIGHBOURING_DEVICES": "Neighbouring Devices:",
+        "DEVICE_NAME": "Device Name",
+        "LOGICAL_ID": "Logical-Id",
+        "SERIAL_NUMBER": "Serial Number",
+        "DEVICE_TYPE": "Device Type",
+        "DEVICE_STATUS": "Device Status",
+        "FAULT_STATUS": "Fault Status",
+        "OPERATIONAL_STATUS": "Operational Status",
+        "NEIGHBOURING_DEVICES": "Neighbouring Devices",
         "VIEW_DEVICES": "View Devices",
         "DEVICES_FOUND": "Devices Found",
         "CLOSE": "close",

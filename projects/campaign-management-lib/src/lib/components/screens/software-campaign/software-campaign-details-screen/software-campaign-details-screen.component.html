@@ -6,6 +6,7 @@
           <div class="tab-wrapper">
             <div class="py-3">
               <div class="tab-wrapper-inner">
+                <div class="kamp-theme-pd-r-pd-l pd-top">
                 <lib-config-table (actionButtonClick)="onActionButtonClick($event)"
                   (batchRowClicked)="BatchRowClickedd($event)" (stopButtonClicked)="stopButtonClicked($event)"
                   (pauseButtonClicked)="pauseButtonClicked($event)" (resumeButtonClicked)="resumeButtonClicked($event)"
@@ -22,6 +23,7 @@
                   </div>
 
                 </lib-config-table>
+              </div>
 
                 <h3 *ngIf="campaignDataSource.data.length === 0" class="p-1 px-5 no-records-found">
                   {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.WAIT_FETCHING_CAMPAIGN'|translate}}

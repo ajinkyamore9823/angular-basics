@@ -467,7 +467,8 @@
         "COMMAND_SENT_MESSAGE": "Commande envoyée à tous les appareils du groupe d'appareils",
         "COMMAND_FAILED": "Échec de l'envoi de la commande",
         "COMMAND_FAILED_MESSAGE": "Échec de l'envoi de la commande à tous les appareils du groupe d'appareils",
-        "REDIRECT_TO_DEVICE_MONITORING": "Rediriger vers la surveillance des appareils"
+        "REDIRECT_TO_DEVICE_MONITORING": "Rediriger vers la surveillance des appareils",
+        "NO_RECORDS_FOUND": "Aucun enregistrement trouvé"
       },
       "NEW_GROUP": {
         "NEW_GROUP": "Nouveau groupe",
@@ -521,14 +522,14 @@
     "DEVICE_MONITORING": {
       "DASHBOARD": {
         "DEVICE_MONITORING_TITLE": "Surveillance des appareils",
-        "DEVICE_NAME": "Nom de l'appareil :",
-        "LOGICAL_ID": "ID Logique :",
-        "SERIAL_NUMBER": "Numéro de série :",
-        "DEVICE_TYPE": "Type d'appareil :",
-        "DEVICE_STATUS": "Statut de l'appareil :",
-        "FAULT_STATUS": "Statut de panne :",
-        "OPERATIONAL_STATUS": "Statut opérationnel :",
-        "NEIGHBOURING_DEVICES": "Appareils voisins :",
+        "DEVICE_NAME": "Nom de l'appareil",
+        "LOGICAL_ID": "ID Logique",
+        "SERIAL_NUMBER": "Numéro de série",
+        "DEVICE_TYPE": "Type d'appareil",
+        "DEVICE_STATUS": "Statut de l'appareil",
+        "FAULT_STATUS": "Statut de panne",
+        "OPERATIONAL_STATUS": "Statut opérationnel",
+        "NEIGHBOURING_DEVICES": "Appareils voisins",
         "VIEW_DEVICES": "Voir les appareils",
         "DEVICES_FOUND": "Appareils trouvés",
         "CLOSE": "fermer",

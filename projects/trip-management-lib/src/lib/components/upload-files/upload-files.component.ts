@@ -6,7 +6,7 @@ import { SnackBarService } from 'common-lib';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Subscription } from 'rxjs';
 import { SafeUrl } from '@angular/platform-browser';
-import * as JSZip from 'jszip';
+import JSZip from 'jszip';
 
 export interface FileHandle {
   file: File;

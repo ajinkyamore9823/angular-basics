@@ -27,7 +27,7 @@ export class MenuService {
       menuDisplayNameKey : "K_MENU_ANALYTICS",
       menuItems : [ {
         menuId : 37,
-        menuName : "Usage Behaviour",
+        menuName : "Usage Behaviour Report",
         pathUrl : "/screens/analytics/usage-dashboard",
         menuDisplayNameKey : "K_MENU_USAGE-DASHBOARD",
         authorities : ["usage-behaviour:view-dashboard"]

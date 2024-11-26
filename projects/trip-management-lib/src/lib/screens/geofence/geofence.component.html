@@ -1,59 +1,84 @@
-<listing-content-area [listOptions]="listOptions" pageTitle="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLE_GEOFENCE' | translate}}" id="setPgeWdt"
-    breadcrumb="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLE_MANAGEMENT' | translate}} > {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLE_MONITORING' | translate}} > {{activeSlide | translate}}" [selectedDevice]="selectedGeofence"
-    [isCardSideBar]="false">
+<base-layout [listOptions]="listOptions"
+    [pageTitle]="'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLE_GEOFENCE' | translate"
+    breadcrumb="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLE_MANAGEMENT' | translate}} > {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VEHICLE_MONITORING' | translate}} > {{activeSlide | translate}}"
+    [selectedDevice]="selectedGeofence">
 
-    <div class="page-with-tab-and-btns">
-    <div class="tab-and-back-btn">
-        <div class="kamp-tabs">
-            <tabs #tabsComp [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
-            (afterTabSelected)="afterTabSelected($event)"></tabs>
+    <div class="vehicle-geofence-template">
+
+    <div class="vehicle-geofence-list-sidebar col-3">
+    
+        <div class="vehicle-geofence-search-div kamp-input-box">
+            <input type="text" class="kamp-input geofence-search-input-box" [(ngModel)]="geofenceSearchText"
+                (input)="onGeofenceSearch($event)" [placeholder]="'COMMON.SEARCH' | translate" >
+            <img class="geofence-search-icon" src="assets/img/search-icon.svg" height="16" width="16">
         </div>
-        <div class="tab-right-side-buttons">
-            <button *ngIf="isDelete" class="kamp-primary-delete-button red-delete-button"
-                (click)="onGeofenceDelete(selectedGeofence);" title="Delete Geofence"
-                [disabled]="!selectedGeofence?.geofenceBaseConfig || selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
-                <i class="fa fa-trash"></i></button>
-            <button type="button" class="kamp-primary-button"
-                (click)="snav4.toggle();" [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
-                {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIEW_ALL_GEOFENCE' | translate}}</button>
-            <button *ngIf="isEdit" type="button" class="kamp-primary-button"
-                (click)="redirectToEditGeofence();" [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
-                {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.EDIT_GEOFENCE' | translate}}</button>
-            <button *ngIf="isCreate" type="button" class="kamp-primary-button"
-                (click)="redirectToCreateGeofence();" [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
-                {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NEW_GEOFENCE' | translate}}</button>
+    
+        <div class="vehicle-geoence-list-heading">
+            <div class="col-8">
+                {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_NAME' | translate}}
+            </div>
+            <div class="col-4">
+                {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIOLATIONS_COUNT' | translate}}
+            </div>
         </div>
-        <!-- <div class="row">
-            <div class="col-md-6"></div>
-            <div class="col-md-2" st="position: absolute;right: 0;z-index: 10000;top: 0.5em">
-                <app-button st="margin-left: 10px;" class="newBtn" (click)="openConfirmPopup();">New
-                    Geofence</app-button>
+    
+        <div class="list-wrapper">
+            <div class="list-item list-wrap-div-1" (click)="onSelectItem(item)" *ngFor="let item of listOptions.list"
+                [ngClass]=" selectedGeofence.geofenceId === item.geofenceId ? 'onclick-active' : 'item-item'">
+                <span class="list-wrap-span-1 col-8">
+                    <span class="list-wrap-span-2"
+                        [ngClass]="selectedGeofence.geofenceId === item.geofenceId ? 'active-txt' : 'other-txt'">
+                        {{item.geofenceName }}
+                    </span>
+                </span>
+                <span class="list-wrap-span-3 col-4">{{ item.violationCount }}</span>
+    
+                <span *ngIf="item.showPending" class="list-wrap-span-4">{{'COMMON.PENDING' | translate}}</span>
+    
+                <span class="hide list-wrap-span-5" *ngIf="listOptions.showDelete"
+                    (click)="onGeofenceDelete(item)">{{'COMMON.DELETE' | translate}}</span>
             </div>
-            <div class="col-md-2">
-                <button type="button" class="btn btn-secondary" st="margin-left: 10px;" (click)="openConfirmPopup();"
-                    [disabled]="true">Edit
-                    Geofence</button>
-            </div>
-            <div class="col-md-2">
-                <button class="btn btn-danger" st="margin-left: 10px;" (click)="openConfirmPopup();"
-                    [disabled]="false" title="Delete Geofence" [disabled]="true"><i class="fa fa-trash"></i></button>
-            </div>
-        </div> -->
-        <!-- <div st="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
-            <app-button st="margin-left: 10px;" class="newBtn" (click)="openConfirmPopup();">New
-                Geofence</app-button>
-        </div> -->
-        <!-- <div st="position: absolute;right: 11%;z-index: 10000;top: 0.5em;margin: 0 13px;cursor: not-allowed">
-            <button type="button" class="btn btn-secondary" st="margin-left: 10px;" (click)="openConfirmPopup();"
-                [disabled]="true">Edit
-                Geofence</button>
         </div>
-        <div st="cursor: not-allowed; position: absolute;right: 21%;z-index: 10000;top: 0.5em;margin: 0 13px;">
-            <button class="btn btn-danger" st="margin-left: 10px;" (click)="openConfirmPopup();" [disabled]="false"
-                title="Delete Geofence" [disabled]="true"><i class="fa fa-trash"></i></button>
-        </div> -->
+    
+        <div class="vehicle-geofence-list-pagination">
+            <div class="kamp-pagination-with-dropdown">
+                <div class="vehicle-geofence-pagination-box" *ngIf="TOTAL_GEO_PAGE_MAPPED > 1">
+                    <pagination [currentPage]="SELECTED_GEO_PAGE" [pageCount]="TOTAL_GEO_PAGE_MAPPED"
+                        [visiblePages]="selectedPageSizeForMapped"
+                        (afterPageSelected)="afterPageSelectedForGeofence($event)">
+                    </pagination>
+                </div>
+            </div>
+        </div>
+    
+    
     </div>
-</div>
+
+    <div class="vehicle-geofence-right-side col">
+    <div class="page-with-tab-and-btns">
+        <div class="tab-and-back-btn">
+            <div class="kamp-tabs">
+                <tabs #tabsComp [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
+                    (afterTabSelected)="afterTabSelected($event)"></tabs>
+            </div>
+            <div class="tab-right-side-buttons">
+                <button *ngIf="isDelete" class="kamp-primary-delete-button red-delete-button"
+                    (click)="onGeofenceDelete(selectedGeofence);" title="Delete Geofence"
+                    [disabled]="!selectedGeofence?.geofenceBaseConfig || selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
+                    <i class="fa fa-trash"></i></button>
+                <button type="button" class="kamp-primary-button" (click)="snav4.toggle(); openAllGeofence();"
+                    [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
+                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIEW_ALL_GEOFENCE' | translate}}</button>
+                <button *ngIf="isEdit" type="button" class="kamp-primary-button" (click)="redirectToEditGeofence();"
+                    [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
+                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.EDIT_GEOFENCE' | translate}}</button>
+                <button *ngIf="isCreate" type="button" class="kamp-primary-button" (click)="redirectToCreateGeofence();"
+                    [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
+                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.NEW_GEOFENCE' | translate}}</button>
+            </div>
+        </div>
+    </div>
+
     <div *ngIf="geoFenceList.length != 0" class="tab-container">
         <ng-container *ngIf="activeSlide == GEOFENCE_DETAILS">
             <div id="geofencedetails" class="geo-details">
@@ -709,4 +734,7 @@
             </mat-sidenav>
         </mat-sidenav-container>
     </div>
-</listing-content-area>
+
+    </div>
+</div>
+</base-layout>

@@ -449,6 +449,7 @@ textarea::placeholder {
     justify-content: space-between;
     width: 100%;
     margin-top: 12px;
+    padding-right: 17px;
 
     .kamp-tabs {
       flex: 1;
@@ -782,10 +783,6 @@ textarea::placeholder {
   .mat-option.mat-active {
     background-color: #2F404C !important;
   }
-}
-
-.mat-primary .mat-option.mat-selected:not(.mat-option-disabled) {
-  color: #FFFFFF;
 }
 
 
@@ -1334,3 +1331,23 @@ ngb-popover-window {
   }
 }
 
+.outerr-container{
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+.col-md-3.custom-device-card, .col-md-4.custom-device-card, .col-4.custom-device-card{
+  margin-bottom: 20px !important;
+  padding-right: 10px !important;
+  padding-left: 10px !important;
+  margin-top: 0px !important;
+}
+
+.kamp-theme-pd-r-pd-l{
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.mat-primary .mat-option.mat-selected:not(.mat-option-disabled) {
+  color: #FFFFFF;
+}
