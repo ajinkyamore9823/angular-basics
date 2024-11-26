@@ -163,11 +163,27 @@ const routes: Routes = [
         },
       },
       {
+        path: 'analytics',
+        loadChildren: () => import('../certificate-management/certificate-management.module').then(m => m.CertificateManagementModule),
+        data: {
+          breadcrumb: 'Certificate Management',
+          subTitle: 'Certificate Management'
+        },
+      },
+      {
         path: 'certificate-management',
         loadChildren: () => import('../certificate-management/certificate-management.module').then(m => m.CertificateManagementModule),
         data: {
           breadcrumb: 'Certificate Management',
           subTitle: 'Certificate Management'
+        },
+      },
+      {
+        path: 'analytics',
+        loadChildren: () => import('../analytics/analytics.module').then(m => m.AnalyticsModule),
+        data: {
+          breadcrumb: 'Analytics',
+          subTitle: 'Analytics'
         },
       },
 

@@ -1,0 +1,475 @@
+<base-layout [pageTitle]="PATH_ANALYSIS" [breadcrumb]="PATH_ANALYSIS_BREADCRUMB">
+
+  <div class="path-analysis-main-page-div">
+
+
+
+    <div class="page-with-tab-and-btns">
+
+      <!-- <div>
+        <button class="page-tab-back-btn">
+          <img class="" src="assets/img/back.svg" alt="back" height="40">
+        </button>
+      </div> -->
+
+      <div class="tab-and-back-btn">
+        <div class="kamp-tabs">
+          <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            [activeSlide]="activeSlide">
+          </tabs>
+        </div>
+      </div>
+
+      <div class="tab-right-side-buttons">
+        <div class="event-input-like-box-timePeriod" id="timeSelection" #timeSelectionDropdown="matMenuTrigger"
+          [matMenuTriggerFor]="timeSelectionMenu">
+          <div class="dropdown-label-and-value" title="{{formattedDate}}">
+            {{selectedPeriod}}
+          </div>
+          <div>
+            <img *ngIf="!timeSelectionDropdown.menuOpen" src="assets/img/icon/Down Arrow.svg" alt=""
+              class="arrow-for-fake-dropdown">
+            <img *ngIf="timeSelectionDropdown.menuOpen" src="assets/img/icon/Up Arrow.svg" alt=""
+              class="arrow-for-fake-dropdown">
+          </div>
+        </div>
+
+      </div>
+      <lib-calender-range-picker class="range-picker" [showCalenderIcon]="false" [minDate]="minDate" [maxDate]="maxDate"
+        (dateRangeSelected)="onDateRangeSelected($event)" #rangePickerCal></lib-calender-range-picker>
+
+    </div>
+
+
+    <div class="page-top-cards-div">
+
+      <div class="analysis-info-card"> <!-- add class active-card for active-->
+        <div class="">
+          <img src="assets/img/path-analysis-users.svg" alt="" class="card-images">
+        </div>
+        <div class="card-data-right-part">
+          <div class="card-value-text">
+            324500
+          </div>
+          <div class="card-label-text">
+            {{'ANALYTICS.PATH_ANALYSIS.TOTAL_USERS' | translate}}
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="analysis-info-card">
+        <div class="">
+          <img src="assets/img/path-analysis-total-drivers.svg" alt="" class="card-images">
+        </div>
+        <div class="card-data-right-part">
+          <div class="card-value-text">
+            98760
+          </div>
+          <div class="card-label-text">
+            {{'ANALYTICS.PATH_ANALYSIS.TOTAL_DRIVERS' | translate}}
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="analysis-info-card">
+        <div class="">
+          <img src="assets/img/path-ana-card-2.svg" alt="" class="card-images">
+        </div>
+        <div class="card-data-right-part">
+          <div class="card-value-text">
+            43m 38s
+          </div>
+          <div class="card-label-text">
+            {{'ANALYTICS.PATH_ANALYSIS.AVG_DRIVE_DURATION' | translate}}
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="div-for-dropdowns">
+
+      <div class="header-for-div">
+        <div class="starting-point-warning">
+          {{'ANALYTICS.PATH_ANALYSIS.SELECT_START' | translate}}
+        </div>
+
+        <div>
+          <button class="kamp-secondary-button-with-border path-clear-button" (click)="onClearEventsClick()">
+            <span>{{'ANALYTICS.PATH_ANALYSIS.CLEAR_EVENTS' | translate}}</span>
+            <span><img src="assets/img/path-ana-close.svg" alt="" class="cross-image"></span>
+          </button>
+
+        </div>
+      </div>
+
+
+
+      <div class="page-event-points-top-div">
+
+        <div class="event-inner-div" [ngClass]="isStepStartDisable ? 'path-analysis-disable-input' : ''">
+          <div class="event-title">
+            {{'ANALYTICS.PATH_ANALYSIS.START_POINT' | translate}}
+          </div>
+          <div class="event-input-like-box" id="startPoint" #startPointDrop="matMenuTrigger"
+            [matMenuTriggerFor]="startPointMenu" (menuOpened)="onStartPointMenuOpen()">
+            <div class="dropdown-label-and-value">
+              <span *ngIf="showPlaceHolderForStartPoint()" class="path-ana-input-placeholder">
+                Select Application
+              </span>
+              <span>
+                {{getStartPointSelectedList()}}
+              </span>
+            </div>
+            <div>
+              <img *ngIf="!startPointDrop.menuOpen" src="assets/img/icon/Down Arrow.svg" alt=""
+                class="arrow-for-fake-dropdown">
+              <img *ngIf="startPointDrop.menuOpen" src="assets/img/icon/Up Arrow.svg" alt=""
+                class="arrow-for-fake-dropdown">
+            </div>
+
+          </div>
+        </div>
+
+        <div class="path-analysis-double-arrow">
+          <img src="assets/img/icon/path-analysis-arrow.svg" alt="" class="double-arrow">
+        </div>
+
+        <div class="event-inner-div" [ngClass]="isStepOneDisable ? 'path-analysis-disable-input' : ''">
+          <div class="event-title">
+            {{'ANALYTICS.PATH_ANALYSIS.STEP_1' | translate}}
+          </div>
+          <div class="event-input-like-box" id="stepOne" #stepOneDrop="matMenuTrigger" [matMenuTriggerFor]="stepOneMenu"
+            (menuOpened)="onStepOneMenuOpen()">
+            <div class="dropdown-label-and-value">
+              <span *ngIf="showPlaceHolderForStepOne()" class="path-ana-input-placeholder">
+                Select Event
+              </span>
+              <span>
+                {{getStepOneSelectedList()}}
+              </span>
+            </div>
+            <div>
+              <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+              <img *ngIf="false" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+            </div>
+
+          </div>
+        </div>
+
+        <div class="path-analysis-double-arrow">
+          <img src="assets/img/icon/path-analysis-arrow.svg" alt="" class="double-arrow">
+        </div>
+
+        <div class="event-inner-div" [ngClass]="isStepTwoDisable ? 'path-analysis-disable-input' : ''">
+          <div class="event-title">
+            {{'ANALYTICS.PATH_ANALYSIS.STEP_2' | translate}}
+          </div>
+          <div class="event-input-like-box" id="stepTwo" #stepTwoDrop="matMenuTrigger"
+            [matMenuTriggerFor]="stepTwoMenu">
+            <div class="dropdown-label-and-value">
+              <span *ngIf="showPlaceHolderForStepTwo()" class="path-ana-input-placeholder">
+                Select Event
+              </span>
+              <span>
+                {{getStepTwoSelectedList()}}
+              </span>
+            </div>
+            <div>
+              <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+              <img *ngIf="false" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+            </div>
+
+          </div>
+        </div>
+
+        <div class="path-analysis-double-arrow">
+          <img src="assets/img/icon/path-analysis-arrow.svg" alt="" class="double-arrow">
+        </div>
+
+        <div class="event-inner-div" [ngClass]="isStepThreeDisable ? 'path-analysis-disable-input' : ''">
+          <div class="event-title">
+            {{'ANALYTICS.PATH_ANALYSIS.STEP_3' | translate}}
+          </div>
+          <div class="event-input-like-box" id="stepThree" #stepThreeDrop="matMenuTrigger"
+            [matMenuTriggerFor]="stepThreeMenu">
+            <div class="dropdown-label-and-value">
+              <span *ngIf="showPlaceHolderForStepThree()" class="path-ana-input-placeholder">
+                Select Event
+              </span>
+              <span>
+                {{getStepThreeSelectedList()}}
+              </span>
+            </div>
+            <div>
+              <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+              <img *ngIf="false" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+            </div>
+
+          </div>
+        </div>
+
+        <div class="path-analysis-double-arrow">
+          <img src="assets/img/icon/path-analysis-arrow.svg" alt="" class="double-arrow">
+        </div>
+
+        <div class="event-inner-div" [ngClass]="isStepFourDisable ? 'path-analysis-disable-input' : ''">
+          <div class="event-title">
+            {{'ANALYTICS.PATH_ANALYSIS.STEP_4' | translate}}
+          </div>
+          <div class="event-input-like-box" id="stepFour" #stepFourDrop="matMenuTrigger"
+            [matMenuTriggerFor]="stepFourMenu">
+            <div class="dropdown-label-and-value">
+              <span *ngIf="showPlaceHolderForStepFour()" class="path-ana-input-placeholder">
+                Select Event
+              </span>
+              <span>
+                {{getStepFourSelectedList()}}
+              </span>
+            </div>
+            <div>
+              <img src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+              <img *ngIf="false" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <div class="path-analysis-chart-div" *ngIf="showChart">
+        <div class="sankey-chart" id="sankey-chart-div"></div>
+      </div>
+
+    </div>
+
+
+
+  </div>
+
+
+
+
+
+  <!-- below are all menu -->
+
+  <mat-menu class="path-analysis-menu-dropdown" #timeSelectionMenu="matMenu" xPosition="after">
+    <ng-template matMenuContent>
+
+      <div [style.min-width.px]="getWidthOfDropdown('timeSelection')">
+        <div class="select-time-option" (click)="onPeriodChange(period)" [class.active-option]="selectedPeriod==period"
+          *ngFor="let period of timePeriodArr">
+          <span class="kamp-selection-panel-checkbox">
+            <img class="disp-none" [class.selection-check]="selectedPeriod==period"
+              src="assets/img/trip_selected_driver.png" alt="">
+          </span>
+          {{period}}
+        </div>
+
+        <div class="select-time-option" (click)="openCalendar()" [class.active-option]="selectedPeriod==formattedDate"
+          title="{{formattedDate}}">
+          <span class="kamp-selection-panel-checkbox">
+            <img class="disp-none" [class.selection-check]="selectedPeriod==formattedDate"
+              src="assets/img/trip_selected_driver.png" alt="">
+          </span>
+          <span class="date-txt">{{formattedDate ? formattedDate:"Custom"}}</span>
+        </div>
+
+
+      </div>
+
+    </ng-template>
+  </mat-menu>
+
+  <mat-menu class="path-analysis-menu-dropdown" #startPointMenu="matMenu" xPosition="after" yPosition="below">
+    <ng-template matMenuContent>
+      <div [style.min-width.px]="getWidthOfDropdown('startPoint')" (click)="$event.stopPropagation()"
+        (keydown)="$event.stopPropagation()">
+
+        <div class="select-dropdown-for-path">
+          <div class="kamp-input-box analysis-search-wrapper">
+            <input class="kamp-input search-fake-dropdown" placeholder="{{'COMMON.SEARCH'|translate}}" type="text"
+              (keydown)="$event.stopPropagation()" (keyup)="searchStartPoint($event.target.value)">
+            <img class="dropdown-search-icon" src="assets/img/search-icon.svg" alt="">
+          </div>
+
+          <div class="select-options-for-path-drop">
+            <div *ngFor="let item of startPointArray" class="drop-option-checkbox"
+              [ngClass]="searchKeyForStartPoint?.length ? item.name.toLowerCase().includes(searchKeyForStartPoint?.toLowerCase()) ? 'show-value ' : ' hide-value' : ''">
+              <mat-checkbox [value]="item.value" [checked]="item.isSelected"
+                (change)="onStartPointCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
+            </div>
+          </div>
+
+          <div class="dropdown-reset-btn">
+            <button class="kamp-primary-button analysis-round-btn"
+              (click)="startPointDrop.closeMenu(); resetStartPointDropdown()">Reset</button>
+            <button class="kamp-primary-button analysis-round-btn"
+              (click)="startPointDrop.closeMenu(); confirmStartPoint()" [disabled]="isConfirmDisableForStartPoint()">Confirm</button>
+          </div>
+
+        </div>
+      </div>
+    </ng-template>
+  </mat-menu>
+
+  <mat-menu class="path-analysis-menu-dropdown" #stepOneMenu="matMenu" xPosition="after" yPosition="below">
+    <ng-template matMenuContent>
+      <div [style.min-width.px]="getWidthOfDropdown('stepOne')" (click)="$event.stopPropagation()"
+        (keydown)="$event.stopPropagation()">
+
+        <div class="select-dropdown-for-path">
+          <div class="kamp-input-box analysis-search-wrapper">
+            <input class="kamp-input search-fake-dropdown" placeholder="{{'COMMON.SEARCH'|translate}}" type="text"
+              (keydown)="$event.stopPropagation()" (keyup)="searchStepOne($event.target.value)">
+            <img class="dropdown-search-icon" src="assets/img/search-icon.svg" alt="">
+          </div>
+
+          <div class="select-options-for-path-drop">
+            <div *ngFor="let item of stepOneArray" class="drop-option-checkbox"
+            [ngClass]="searchKeyForStepOne?.length ? item.name.toLowerCase().includes(searchKeyForStepOne?.toLowerCase()) ? 'show-value ' : ' hide-value' : ''">
+              <mat-checkbox [value]="item.value" [checked]="item.isSelected"
+                (change)="onStepOneCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
+            </div>
+          </div>
+
+          <div class="dropdown-reset-btn">
+            <button class="kamp-primary-button analysis-round-btn"
+              (click)="stepOneDrop.closeMenu(); resetStepOneDropdown()">Reset</button>
+            <button class="kamp-primary-button analysis-round-btn"
+              (click)="stepOneDrop.closeMenu(); confirmStepOnePoint()" [disabled]="isConfirmDisableForStepOne()">Confirm</button>
+          </div>
+
+        </div>
+      </div>
+    </ng-template>
+  </mat-menu>
+
+  <mat-menu class="path-analysis-menu-dropdown" #stepTwoMenu="matMenu" xPosition="after" yPosition="below">
+    <ng-template matMenuContent>
+      <div [style.min-width.px]="getWidthOfDropdown('stepTwo')" (click)="$event.stopPropagation()"
+        (keydown)="$event.stopPropagation()">
+
+        <div class="select-dropdown-for-path">
+          <!-- <div class="kamp-input-box analysis-search-wrapper">
+            <input class="kamp-input search-fake-dropdown" placeholder="{{'COMMON.SEARCH'|translate}}" type="text"
+              (keydown)="$event.stopPropagation()">
+            <img class="dropdown-search-icon" src="assets/img/search-icon.svg" alt="">
+          </div> -->
+          <div class="select-max-2-div">
+            <div>
+              {{'ANALYTICS.PATH_ANALYSIS.SELECT_2_EVENTS_MAX' | translate}}
+            </div>
+          </div>
+
+          <div class="select-options-for-path-drop">
+            <div *ngFor="let item of stepTwoArray" class="drop-option-checkbox">
+              <mat-checkbox [disabled]="isCheckboxDisableForStepTwo(item)" [value]="item.value"
+                [checked]="item.isSelected" (change)="onStepTwoCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
+            </div>
+          </div>
+
+          <div class="dropdown-reset-btn">
+            <button class="kamp-primary-button analysis-round-btn"
+              (click)="stepTwoDrop.closeMenu(); resetStepTwoDropdown()">Reset</button>
+            <!-- <button class="kamp-primary-button analysis-round-btn"
+              (click)="stepTwoDrop.closeMenu(); confirmStepTwoPoint()">Confirm</button> -->
+          </div>
+
+        </div>
+      </div>
+    </ng-template>
+  </mat-menu>
+
+  <mat-menu class="path-analysis-menu-dropdown" #stepThreeMenu="matMenu" xPosition="after" yPosition="below">
+    <ng-template matMenuContent>
+      <div [style.min-width.px]="getWidthOfDropdown('stepThree')" (click)="$event.stopPropagation()"
+        (keydown)="$event.stopPropagation()">
+
+        <div class="select-dropdown-for-path">
+          <!-- <div class="kamp-input-box analysis-search-wrapper">
+            <input class="kamp-input search-fake-dropdown" placeholder="{{'COMMON.SEARCH'|translate}}" type="text"
+              (keydown)="$event.stopPropagation()">
+            <img class="dropdown-search-icon" src="assets/img/search-icon.svg" alt="">
+          </div> -->
+
+          <div class="select-max-2-div">
+            <div>
+              {{'ANALYTICS.PATH_ANALYSIS.SELECT_2_EVENTS_MAX' | translate}}
+            </div>
+          </div>
+
+          <div class="select-options-for-path-drop">
+            <div *ngFor="let item of stepThreeArray" class="drop-option-checkbox">
+              <mat-checkbox [disabled]="isCheckboxDisableForStepThree(item)" [value]="item.value"
+                [checked]="item.isSelected"
+                (change)="onStepThreeCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
+            </div>
+          </div>
+
+          <div class="dropdown-reset-btn">
+            <button class="kamp-primary-button analysis-round-btn"
+              (click)="stepThreeDrop.closeMenu(); resetStepThreeDropdown()">Reset</button>
+            <!-- <button class="kamp-primary-button analysis-round-btn"
+              (click)="stepThreeDrop.closeMenu(); confirmStepThreePoint()">Confirm</button> -->
+          </div>
+
+        </div>
+      </div>
+    </ng-template>
+  </mat-menu>
+
+  <mat-menu class="path-analysis-menu-dropdown" #stepFourMenu="matMenu" xPosition="after" yPosition="below">
+    <ng-template matMenuContent>
+      <div [style.min-width.px]="getWidthOfDropdown('stepFour')" (click)="$event.stopPropagation()"
+        (keydown)="$event.stopPropagation()">
+
+        <div class="select-dropdown-for-path">
+          <!-- <div class="kamp-input-box analysis-search-wrapper">
+            <input class="kamp-input search-fake-dropdown" placeholder="{{'COMMON.SEARCH'|translate}}" type="text"
+              (keydown)="$event.stopPropagation()">
+            <img class="dropdown-search-icon" src="assets/img/search-icon.svg" alt="">
+          </div> -->
+
+          <div class="select-max-2-div">
+            <div>
+              {{'ANALYTICS.PATH_ANALYSIS.SELECT_2_EVENTS_MAX' | translate}}
+            </div>
+          </div>
+
+          <div class="select-options-for-path-drop">
+            <div *ngFor="let item of stepFourArray" class="drop-option-checkbox">
+              <mat-checkbox [disabled]="isCheckboxDisableForStepFour(item)" [value]="item.value"
+                [checked]="item.isSelected"
+                (change)="onStepFourCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
+            </div>
+          </div>
+
+          <div class="dropdown-reset-btn">
+            <button class="kamp-primary-button analysis-round-btn"
+              (click)="stepFourDrop.closeMenu(); resetStepFourDropdown()">Reset</button>
+            <!-- <button class="kamp-primary-button analysis-round-btn"
+              (click)="stepFourDrop.closeMenu(); confirmStepFourPoint()">Confirm</button> -->
+          </div>
+
+        </div>
+      </div>
+    </ng-template>
+  </mat-menu>
+
+
+
+
+
+
+
+
+
+</base-layout>

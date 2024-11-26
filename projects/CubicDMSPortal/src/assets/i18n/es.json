@@ -2984,6 +2984,32 @@
     "CERTIFICATE_INFO_MSG_3": "El nombre del certificado solo puede contener caracteres alfanuméricos y guiones.",
     "CERTIFICATE_INFO_MSG_4": "Nota: El valor que proporciona puede ser copiado globalmente para ejecutar el servicio. El valor proporcionado no debe incluir información personal identificable o sensible."
   },
+  "ANALYTICS": {
+    "USAGE_BEHAVIOUR": {
+      "USAGE_BEHAVIOUR_REPORT": "Informe de comportamiento de uso",
+      "BREADCRUMB": "Informe de comportamiento de uso > Panel",
+      "TOTAL_USERS": "Total de usuarias",
+      "TOTAL_DRIVES": "Unidades totales",
+      "DATA_USAGE": "Uso de datos",
+      "AVG_DRIVE_DURATION": "Promedio Duración del viaje",
+      "TOTAL_TIME_SPENT_ON_EACH": "Tiempo total dedicado a cada aplicación",
+      "TOTAL_TIME_SPENT": "Tiempo total dedicado a la solicitud",
+      "VISUAL_REPRESENTATION": "Representación visual para mostrar la duración del uso de cada aplicación",
+      "TOTAL_TIME": "Tiempo total",
+      "AVERAGE_TIME": "Tiempo promedio",
+      "USERS_BY_TIME": "Usuarios por hora del día",
+      "VISUAL_ILLUSTRATION": "Ilustración visual de la actividad del usuario en diferentes momentos del día",
+      "USER_ENGAGEMENT": "Compromiso del usuario",
+      "MEASURE_OF": "Una medida de cuán activamente interactúan los usuarios con una aplicación",
+      "APPLICATION_HIGHLIGHTS": "Aspectos destacados de la aplicación",
+      "KEY_FEATURES": "Funciones clave dentro de una aplicación que se utilizan ampliamente",
+      "APP_NAME": "Nombre de la aplicación",
+      "FEATURE": "Característica",
+      "USERS":"Usuarias",
+      "FEATURE_NAME": "Nombre de la característica",
+      "AVG_TIME_SPENT": "Promedio Tiempo invertido"
+    }
+  },
   "COMMON": {
     "SELECTED": "Seleccionado",
     "SCORE":"Puntaje",
@@ -3247,7 +3273,8 @@
     "PAGE_LEAVE_DESCRIPTION": "Tiene cambios sin guardar. Por favor, envíe sus cambios o cancele la sesión antes de proceder a otro lugar.",
     "PAGE_LEAVE_CONFIRMATION": "¿Está seguro de que desea proseguir?",
     "LOADING":"Cargando...",
-    "PLEASE_ENTER_VALID_DETAILS":"Por favor ingresa detalles válidos"
+    "PLEASE_ENTER_VALID_DETAILS":"Por favor ingresa detalles válidos",
+    "SELECT_DATE_RANGE":"Seleccionar rango de fechas"
 
   },
   "COLLECTION NAME": "Nombre de la colección",

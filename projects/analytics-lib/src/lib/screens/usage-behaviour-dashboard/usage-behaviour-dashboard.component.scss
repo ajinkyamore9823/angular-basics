@@ -1,0 +1,227 @@
+.outermost-container {
+    padding: 22px 32px;
+
+    .tab-mr {
+        .app-select-outer-box {
+            flex-direction: row !important;
+        }
+        .range-picker{
+            width: 0px;
+            height: 0px;
+            position: relative;
+            top: 10px;
+        }
+    }
+
+    .event-input-like-box {
+        height: 48px;
+        border-radius: 8px;
+        border: 1px solid var(--input-border);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px;
+        width: 218px;
+    
+        .dropdown-label-and-value {
+          width: 90%;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          text-wrap: nowrap;
+          font-size: 16px;
+        }
+    }
+
+    .app-select-dropdown {
+
+        .app-select-options {
+            display: flex;
+            flex-direction: column;
+        }
+    }
+
+    .graph-section {
+        padding: 32px 0px;
+        display: flex;
+        flex-direction: column;
+        row-gap: 30px;
+
+        .graph-1 {
+            background-color: #202C33;
+            // height: 430px;
+            border-radius: 10px;
+            padding: 24px 30px;
+        }
+
+        .initial-cards {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+            padding-bottom: 24px;
+        }
+
+        .usage-cards {
+            box-sizing: border-box;
+            height: 96px;
+            width: 284px;
+            background-color: #1F2327;
+            border-radius: 10px;
+            padding-left: 36px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .two-graph-section {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+        }
+
+        .graph-2 {
+            background-color: #202C33;
+            padding: 20px 10px;
+            border-radius: 10px;
+            width: calc(50% - 15px); 
+        }
+
+        .header-class {
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .heading {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .radio-btn {
+            display: flex;
+            justify-content: flex-end;
+            padding: 20px 20px;
+        }
+
+        .mr-8 {
+            margin-right: 8px;
+        }
+
+        .mt-70 {
+            margin-top: 70px;
+        }
+
+        .inner-mat-card {
+            position: absolute;
+            right: 0;
+            width: 276px;
+            display: flex;
+            align-items: center;
+            padding-left: 36px;
+        }
+
+        .cards-content {
+            display: flex;
+            flex-direction: column;
+            margin-left: 24px;
+            margin-right: 10px;
+        }
+
+        .user-count {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .name-css {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+    }
+}
+
+::ng-deep .app-dropdown {
+    max-height: 100% !important;
+    font-size: 16px;
+
+    .mat-select-arrow {
+        border-left: 0 !important;
+        border-right: 0 !important;
+        border-top: 0 !important;
+      }
+}
+
+::ng-deep .select-time-option{
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--input-border);
+    line-height: 24px;
+
+    .mat-option-text {
+      display: flex;
+      gap: 12px;
+      
+      .date-txt{
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .kamp-selection-panel-checkbox {
+      width: 12px;
+      height: 12px;
+    }
+
+    .disp-none {
+      display: none;
+    }
+
+    .selection-check {
+      display: inline-block !important;
+    }
+}
+.active-option {
+    background-color: #2F404C !important;
+}
+
+.table-section {
+    display: flex;
+    justify-content: center;
+    margin: 30px;
+    max-height: 360px;
+    overflow-y: auto; 
+}
+
+.table-details {
+   width: 100%;
+}
+
+.table-details th, .table-details td {
+    padding: 10px;
+    height: 50px;
+    border-bottom: 1px solid rgba(187, 191, 196, 0.15);
+}
+
+.table-details th {
+    color: #B1B1B1;
+}
+
+.table-details td {
+    color: #FFF;
+}
+.hide {
+    display: none;
+}
+.align-center {
+    text-align: center;
+}
+.no-data {
+    display: flex;
+    padding: 10px;
+}

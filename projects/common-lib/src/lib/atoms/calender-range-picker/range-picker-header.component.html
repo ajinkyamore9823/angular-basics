@@ -1,0 +1,15 @@
+<div class="range-picker-header">
+    <div class="header-title">
+      <img src="assets/img/calender-back-btn.svg" (click)="closeCal()" alt="back" class="cal-back-btn">
+      <span class="select-range-txt">{{ 'COMMON.SELECT_DATE_RANGE' | translate}}</span>
+    </div>
+    <div class="action-buttons-box">
+    <button mat-icon-button (click)="previousMonthClicked()">
+      <mat-icon class="arrow-icon">keyboard_arrow_left</mat-icon>
+    </button>
+    <span class="header-label">{{periodLabel}}</span>
+    <button mat-icon-button (click)="nextMonthClicked()">
+      <mat-icon class="arrow-icon">keyboard_arrow_right</mat-icon>
+    </button>
+  </div>
+</div>
