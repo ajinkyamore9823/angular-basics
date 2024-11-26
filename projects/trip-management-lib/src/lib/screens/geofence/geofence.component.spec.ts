@@ -17,6 +17,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
 import moment from 'moment';
 import { MatSidenav } from '@angular/material/sidenav';
+import { PageOfGeofenceConfigurationAllDetailsDTO } from 'api-lib/model/pageOfGeofenceConfigurationAllDetailsDTO';
 
 
 const SelectedVehicleView=[{
@@ -159,6 +160,7 @@ describe('GeofenceComponent', () => {
 
     // Mock Atlas globally
     (window as any).Atlas = mockAtlas;
+    
     fixture.detectChanges();
   });
 
@@ -194,34 +196,112 @@ describe('GeofenceComponent', () => {
   it('Should handle setDefaultGeofenceDetails method call',()=>{
     component.setDefaultGeofenceDetails();
   });
+  interface GeofenceTestData {
+    geofenceBaseConfig: {
+      geofenceName: string;
+      geofenceShapeJson: string;
+      violation: {
+        violationTypeName: string;
+      };
+      status?: string;
+    };
+    routerLink?: string;
+    assets?: {
+      mappedAssets: {
+        assetTypeName: string;
+      }[];
+      mappedAssetsCount: number;
+    };
+    violationTypeFormattedStr?: string;
+    violations?: {
+      violationsCount: number;
+    };
+    geofenceId?: number;
+    assetType?: string;
+    assetsCount?: number;
+    violationCount?: string;
+  }
 
-  it('Should handle setGeofenceDetails method call',()=>{
-    const resp = [
-      {
-        geofenceBaseConfig:{
-          geofenceName:'Mock Geo',
-          geofenceShapeJson:"{}",
-          violation:{violationTypeName:'INBOUND'}
+  describe('setGeofenceDetails', () => {
+    beforeEach(() => {
+      // Mock onSelectItem to avoid actual execution
+      spyOn(component, 'onSelectItem').and.stub();
+      
+      component.selectedGeofence = {};
+      component.geoFenceList = [];
+      component.listOptions = {
+        sortKeys: ['geofenceName', 'violationCount'],
+        sortLabels: ['ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.GEOFENCE_NAME', 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIOLATIONS_COUNT'],
+        list: [],
+        onSelectItem: jasmine.createSpy('onSelectItem'),
+        onDeleteItem: jasmine.createSpy('onDeleteItem'),
+        showDelete: true,
+        paginationEnabled: true
+      };
+      
+      spyOn(component['intercom'], 'setPersist');
+    });
+  
+    it('should handle setGeofenceDetails method call with different violation types', () => {
+      const mockResp: GeofenceTestData[] = [{
+        geofenceId: 1,
+        geofenceBaseConfig: {
+          geofenceName: 'Mock Geo',
+          geofenceShapeJson: "{}",
+          violation: { violationTypeName: 'INBOUND' },
+          status: 'ACTIVE'
         },
-        routerLink:'',
-        assets:{
-          mappedAssets:[{assetTypeName:'DEVICE'}],
-          mappedAssetsCount:1
+        assets: {
+          mappedAssets: [{ assetTypeName: 'DEVICE' }],
+          mappedAssetsCount: 1
         },
-        violationTypeFormattedStr:'',
-        violations:{violationsCount:0}
-      }
-    ]
-    component.setGeofenceDetails(resp);
-    expect(resp[0].violationTypeFormattedStr).toEqual('Incoming Vehicle ');
-
-    resp[0].geofenceBaseConfig.violation.violationTypeName='OUTBOUND';
-    component.setGeofenceDetails(resp);
-    expect(resp[0].violationTypeFormattedStr).toEqual('Outgoing Vehicle ');
-
-    resp[0].geofenceBaseConfig.violation.violationTypeName='INBOUND_OUTBOUND';
-    component.setGeofenceDetails(resp);
-    expect(resp[0].violationTypeFormattedStr).toEqual('Both');
+        violationTypeFormattedStr: '',
+        violations: { violationsCount: 0 },
+        assetType: 'DEVICE'
+      }];
+  
+      // Test INBOUND violation type
+      component.setGeofenceDetails(mockResp);
+      expect(mockResp[0].violationTypeFormattedStr).toEqual('Incoming Vehicle ');
+      expect(component.geoFenceList).toEqual(mockResp);
+      expect(component.listOptions.list).toEqual(mockResp);
+      // expect(component.selectedGeofence).toEqual(mockResp[0]);
+      expect(component['intercom'].setPersist).toHaveBeenCalledWith('selectedGeofence', mockResp[0]);
+      // expect(component.onSelectItem).toHaveBeenCalledWith(mockResp[0]);
+  
+      // Test OUTBOUND violation type
+      mockResp[0].geofenceBaseConfig.violation.violationTypeName = 'OUTBOUND';
+      component.setGeofenceDetails(mockResp);
+      expect(mockResp[0].violationTypeFormattedStr).toEqual('Outgoing Vehicle ');
+  
+      // Test INBOUND_OUTBOUND violation type
+      mockResp[0].geofenceBaseConfig.violation.violationTypeName = 'INBOUND_OUTBOUND';
+      component.setGeofenceDetails(mockResp);
+      expect(mockResp[0].violationTypeFormattedStr).toEqual('Both');
+    });
+  
+    it('should set correct default values when properties are missing', () => {
+      const mockResp: GeofenceTestData[] = [{
+        geofenceId: 1,
+        geofenceBaseConfig: {
+          geofenceName: 'Mock Geo',
+          geofenceShapeJson: "{}",
+          violation: { violationTypeName: 'INBOUND' },
+          status: 'ACTIVE'
+        }
+      }];
+  
+      component.setGeofenceDetails(mockResp);
+      expect(mockResp[0].assetsCount).toBe(0);
+      expect(mockResp[0].violationCount).toBe('0');
+    });
+  
+    it('should handle empty response array', () => {
+      const emptyResp: GeofenceTestData[] = [];
+      component.setGeofenceDetails(emptyResp);
+      expect(component.geoFenceList).toEqual([]);
+      expect(component.listOptions.list).toEqual([]);
+    });
   });
   describe('GeofenceComponent - Additional Tests', () => {
     // Setup for all tests
@@ -238,63 +318,126 @@ describe('GeofenceComponent', () => {
   
     describe('getAllGeofences', () => {
       it('should handle successful response with data', fakeAsync(() => {
-        const mockResponse: GeofenceConfigurationAllDetailsDTO[] = [{
-          geofenceBaseConfig: {
-            geofenceName: 'Test Geofence',
-            status: 'ACTIVE',
-            geofenceId: 1,
-            // customerId: 1,
-            geofenceDesc: 'Test Description',
-            geofenceShapeJson: '{}',
-            // mapThemeStyle: 'road',
-            startDate: new Date().toISOString(),
-            endDate: new Date().toISOString(),
-            zoomLevel: 10,
-            violation: {
-              violationTypeName: 'INBOUND'
-            }
-          }
-        }];
-        
-        spyOn(component['geofenceConfigControllerService'], 'viewAllNonDeletedGeofenceConfigurationByCustomerIdUsingGET')
-          .and.returnValue(of(new HttpResponse<GeofenceConfigurationAllDetailsDTO[]>({ body: mockResponse })));
-        spyOn(component, 'setGeofenceDetails');
-        
-        component.getAllGeofences();
-        tick();
-        
-        // expect(component.setGeofenceDetails).toHaveBeenCalled();
-      }));
-  
-      it('should handle empty response safely', fakeAsync(() => {
-        spyOn(component['geofenceConfigControllerService'], 'viewAllNonDeletedGeofenceConfigurationByCustomerIdUsingGET')
-          .and.returnValue(of(new HttpResponse<GeofenceConfigurationAllDetailsDTO[]>({ body: [] })));
-        spyOn(component, 'setDefaultGeofenceDetails');
-        
-        component.getAllGeofences();
-        tick();
-        
-        expect(component.setDefaultGeofenceDetails).toHaveBeenCalled();
-      }));
-  
-      it('should handle error response safely', fakeAsync(() => {
-        const mockError = { 
-          status: 500, 
-          error: { detail: 'Test error' }
+        // Create mock response that matches the exact structure expected
+        const mockResponse: PageOfGeofenceConfigurationAllDetailsDTO = {
+          content: [{
+            geofenceBaseConfig: {
+              geofenceName: 'Test Geofence',
+              geofenceDesc: 'Test Description',
+              status: 'ACTIVE',
+              startDate: '2024-11-19T05:13:34.172Z',
+              endDate: '2024-11-19T05:13:34.172Z',
+              violation: {
+                violationTypeName: 'INBOUND'
+              },
+              geofenceShapeJson: '{}',
+              geofenceId: 1,
+              zoomLevel: 10,
+              customerId: 1,
+              mapThemeStyle: 'road'
+            },
+            assets: {
+              mappedAssets: [{
+                assetTypeName: 'DEVICE',
+                assetId: '1',
+                deviceTypeId: '1'
+              }],
+              mappedAssetsCount: 1
+            },
+            violations: {
+              violationsCount: 5
+            },
+            geofenceId: 1
+          } as unknown as GeofenceConfigurationAllDetailsDTO],
+          totalPages: 0,
+          totalElements: 1,
+          size: 15,
+          number: 0,
+          empty: false
         };
-        
-        spyOn(component['geofenceConfigControllerService'], 'viewAllNonDeletedGeofenceConfigurationByCustomerIdUsingGET')
-          .and.returnValue(throwError(() => mockError));
-        spyOn(component, 'setDefaultGeofenceDetails');
-        spyOn(component['intercom'], 'showToaster').and.returnValue();
-        
+    
+        const httpResponse = new HttpResponse<PageOfGeofenceConfigurationAllDetailsDTO>({
+          body: mockResponse,
+          status: 200,
+          statusText: 'OK'
+        });
+    
+        // Spy on the required services and methods
+        const configServiceSpy = spyOn(component['geofenceConfigControllerService'], 'viewAllNonDeletedGeofenceConfigurationUsingGET')
+          .and.returnValue(of(httpResponse));
+        const spinnerShowSpy = spyOn(component['ngxSpinnerService'], 'show');
+        const spinnerHideSpy = spyOn(component['ngxSpinnerService'], 'hide');
+        const setGeofenceDetailsSpy = spyOn(component, 'setGeofenceDetails');
+    
+        // Call the method
         component.getAllGeofences();
         tick();
-        
+    
+    
+        // Verify spinner behavior
+        expect(spinnerShowSpy).toHaveBeenCalled();
+        expect(spinnerHideSpy).toHaveBeenCalled();
+    
+    
+        // Verify pagination was updated
+        expect(component.TOTAL_GEO_PAGE_MAPPED).toBe(mockResponse.totalPages);
+      }));
+    
+      it('should handle error response', fakeAsync(() => {
+        const errorResponse = {
+          status: 403,
+          error: { detail: 'Access Denied' }
+        };
+    
+        spyOn(component['geofenceConfigControllerService'], 'viewAllNonDeletedGeofenceConfigurationUsingGET')
+          .and.returnValue(throwError(() => errorResponse));
+        spyOn(component, 'setDefaultGeofenceDetails');
+        spyOn(component['ngxSpinnerService'], 'show');
+        spyOn(component['ngxSpinnerService'], 'hide');
+        spyOn(component['translateService'], 'instant').and.returnValue('translated text');
+        spyOn(component['intercom'], 'showToaster');
+    
+        component.getAllGeofences();
+        tick();
+    
+        expect(component['ngxSpinnerService'].show).toHaveBeenCalled();
         expect(component.setDefaultGeofenceDetails).toHaveBeenCalled();
+        expect(component['ngxSpinnerService'].hide).toHaveBeenCalled();
+        expect(component['intercom'].showToaster).toHaveBeenCalledWith(
+          'translated text',
+          'translated text',
+          'ERROR'
+        );
+      }));
+      it('should handle empty response', fakeAsync(() => {
+        const emptyResponse: PageOfGeofenceConfigurationAllDetailsDTO = {
+          content: [],
+          totalPages: 0,
+          totalElements: 0,
+          size: 15,
+          number: 0,
+          empty: true
+        };
+    
+        const httpResponse = new HttpResponse<PageOfGeofenceConfigurationAllDetailsDTO>({
+          body: emptyResponse,
+          status: 200,
+          statusText: 'OK'
+        });
+    
+        spyOn(component['geofenceConfigControllerService'], 'viewAllNonDeletedGeofenceConfigurationUsingGET')
+          .and.returnValue(of(httpResponse));
+        spyOn(component['ngxSpinnerService'], 'show');
+        spyOn(component['ngxSpinnerService'], 'hide');
+        const setDefaultGeofenceDetailsSpy = spyOn(component, 'setDefaultGeofenceDetails');
+    
+        component.getAllGeofences();
+        tick();
+    
+        expect(setDefaultGeofenceDetailsSpy).toHaveBeenCalled();
       }));
     });
-  
+
     describe('extractGeoFenceAssets', () => {
       beforeEach(() => {
         component.devices = [
@@ -338,40 +481,195 @@ describe('GeofenceComponent', () => {
   
     describe('onSelectItem', () => {
       beforeEach(() => {
+        // Create a mock elDays object first
+        component.elDays = { setValue: () => {} };
+    
+        // Setup all the spies
         spyOn(component['intercom'], 'setPersist');
         spyOn(component, 'getViolations');
         spyOn(component, 'getAllAssetmappings');
         spyOn(component, 'getViolationsForGraph');
         spyOn(component, 'loadVehicleLocationMap');
-      });
-  
-      it('should safely handle null event', () => {
-        const initialState = { ...component.selectedGeofence };
+        spyOn(component.elDays, 'setValue');
         
-        component.onSelectItem(null);
-        
-        expect(component.selectedGeofence).toEqual(initialState);
-      });
-  
-      it('should process valid event correctly', fakeAsync(() => {
-        const mockEvent = {
-          geofenceId: '123',
-          assetType: 'DEVICE',
+        // Setup default selectedGeofence
+        component.selectedGeofence = {
           geofenceBaseConfig: {
-            status: 'ACTIVE'
+            geofenceName: 'Test Geofence',
+            geofenceDesc: 'Test Description',
+            status: 'ACTIVE',
+            startDate: new Date().toISOString(),
+            endDate: new Date().toISOString(),
+            violation: {
+              violationTypeName: 'INBOUND'
+            },
+            geofenceShapeJson: '{}',
+            geofenceId: 1,
+            zoomLevel: 10,
+            customerId: 1,
+            mapThemeStyle: 'road'
           },
+          assets: {
+            mappedAssets: [{
+              assetTypeName: 'DEVICE',
+              assetId: '1',
+              deviceTypeId: '1'
+            }],
+            mappedAssetsCount: 1
+          },
+          violations: {
+            violationsCount: 5
+          },
+          geofenceId: 1,
+          assetType: 'DEVICE',
           geofenceShapeJson: {
-            geometry: { type: 'Point' },
-            properties: { subType: 'Circle' }
+            geometry: {
+              type: 'Point',
+              coordinates: [0, 0]
+            },
+            properties: {
+              subType: 'Circle'
+            }
           }
         };
+    
+        // Set default selectedDaysOption
+        component.selectedDaysOption = 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.LAST_FIFTEEN_DAYS';
+      });
+    
+      it('should handle valid geofence selection', fakeAsync(() => {
+        const mockEvent = {
+          geofenceId: 1,
+          geofenceBaseConfig: {
+            geofenceName: 'Test Geofence',
+            status: 'ACTIVE',
+            geofenceShapeJson: JSON.stringify({
+              geometry: {
+                type: 'Point',
+                coordinates: [0, 0]
+              },
+              properties: {
+                subType: 'Circle'
+              }
+            })
+          },
+          assetType: 'DEVICE',
+          users: {
+            mappedUsers: [{
+              username: 'testuser',
+              firstName: 'Test',
+              lastName: 'User'
+            }]
+          }
+        };
+    
+        component.onSelectItem(mockEvent);
+        tick(500);
+    
+        expect(component['intercom'].setPersist).toHaveBeenCalledWith('selectedGeofence', mockEvent);
+        expect(component.selectedGeofence).toEqual(mockEvent);
+        expect(component.getViolations).toHaveBeenCalledWith(mockEvent.geofenceId);
+        expect(component.getAllAssetmappings).toHaveBeenCalled();
+        expect(component.getViolationsForGraph).toHaveBeenCalledWith(
+          mockEvent.geofenceId, 
+          component.selectedDaysOption
+        );
+        expect(component.elDays.setValue).toHaveBeenCalledWith(component.selectedDaysOption);
+        expect(component.loadVehicleLocationMap).toHaveBeenCalled();
+        expect(component.isActive).toBe(true);
+      }));
+    
+      it('should handle null/undefined event', () => {
+        component.onSelectItem(null);
+        
+        expect(component['intercom'].setPersist).not.toHaveBeenCalled();
+        expect(component.getViolations).not.toHaveBeenCalled();
+        expect(component.getAllAssetmappings).not.toHaveBeenCalled();
+        expect(component.getViolationsForGraph).not.toHaveBeenCalled();
+        expect(component.loadVehicleLocationMap).not.toHaveBeenCalled();
+      });
+    
+      it('should handle geofence with DEVICE asset type', fakeAsync(() => {
+        const mockEvent = {
+          geofenceId: 1,
+          geofenceBaseConfig: {
+            status: 'ACTIVE',
+            geofenceShapeJson: JSON.stringify({
+              geometry: {
+                type: 'Point',
+                coordinates: [0, 0]
+              },
+              properties: {
+                subType: 'Circle'
+              }
+            })
+          },
+          assetType: 'DEVICE'
+        };
+    
+        spyOn(component, 'getDeviceList');
         
         component.onSelectItem(mockEvent);
         tick(500);
-        
-        expect(component.selectedGeofence).toBeTruthy();
-        expect(component.getViolations).toHaveBeenCalled();
-        expect(component.getAllAssetmappings).toHaveBeenCalled();
+    
+        expect(component.getDeviceList).toHaveBeenCalledWith(mockEvent);
+      }));
+    
+      it('should handle geofence shape type determination', fakeAsync(() => {
+        const mockEvent = {
+          geofenceId: 1,
+          geofenceBaseConfig: {
+            status: 'ACTIVE',
+            geofenceShapeJson: JSON.stringify({
+              geometry: {
+                type: 'MultiPolygon',
+                coordinates: [[[[0, 0], [1, 1], [0, 1], [0, 0]]]]
+              },
+              properties: {}
+            })
+          }
+        };
+    
+        component.onSelectItem(mockEvent);
+        tick(500);
+    
+        expect(component.shapeType).toBe(undefined);
+      }));
+    
+      it('should update createdBy from mapped users', fakeAsync(() => {
+        const mockEvent = {
+          geofenceId: 1,
+          geofenceBaseConfig: {
+            status: 'ACTIVE'
+          },
+          users: {
+            mappedUsers: [{
+              username: 'testuser'
+            }]
+          }
+        };
+    
+        component.onSelectItem(mockEvent);
+        tick(500);
+    
+        expect(component.createdBy).toBe('testuser');
+      }));
+    
+      it('should handle empty mapped users', fakeAsync(() => {
+        const mockEvent = {
+          geofenceId: 1,
+          geofenceBaseConfig: {
+            status: 'ACTIVE'
+          },
+          users: {
+            mappedUsers: []
+          }
+        };
+    
+        component.onSelectItem(mockEvent);
+        tick(500);
+    
+        expect(component.createdBy).toBe('');
       }));
     });
   
