@@ -12,6 +12,7 @@
 
 
 export interface ApplicationUsageDTO { 
+    userCount?: number;
     application?: string;
     timeDuration?: number;
 }
