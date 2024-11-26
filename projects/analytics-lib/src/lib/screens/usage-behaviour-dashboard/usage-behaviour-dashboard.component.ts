@@ -39,6 +39,8 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   timeData = null;
   tableDetails = [];
   applicationTableData = [];
+  userByTime = [];
+  xAxisTimeDuration = [];
 
   constructor(
     public usageBehaviourResourceService: UsageBehaviourResourceService,
@@ -54,7 +56,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.selectAllCard(0);
     this.setTotalTimeSpendData();
     this.getAllApplicationHighlightsData();
-    this.usersByTime();
+    this.getUserByTimeData();
     this.userEngagementGraph();
   }
 
@@ -193,9 +195,41 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     }
   }
 
+  //UserByTime Graph
+  getUserByTimeData() {
+    this.userByTime = [];
+    let applicationName;
+    if (this.selectedApp === 'All Applications') {
+      applicationName = 'all';
+    } else {
+      applicationName = this.selectedApp
+    }
+    this.usageBehaviourResourceService.getUsersByTimeUsingGET(applicationName).subscribe(resp => {
+      this.xAxisTimeDuration = resp.map(item => item.time);
+      let colors;
+      if (applicationName === 'all') {
+        colors = ['#B0C2CB', '#E4CCFF', '#49B6B4', '#699BF7', '#F4A79D', '#FEFFC5'];
+      } else {
+        colors = ['#C1D82F'];
+      }
+      const applications = resp[0].applicationUsage.map(item => item.application);      
+      applications.forEach((application, index) => {
+        const color = colors[index % colors.length];
+        const seriesItem = {
+          name: application,
+          data: resp.map(item => item.applicationUsage.find(app => app.application === application).userCount),
+          color,
+        };
+        if (!this.userByTime.find((series) => series.name === application)) {
+          this.userByTime.push(seriesItem);
+        }      
+      });
+      this.usersByTime();
+    });
+  }
+
   //Application Highlights
   getAllApplicationHighlightsData() {
-    console.log('start date',this.startDate,this.endDate);
     if(this.selectedApp == 'All Applications') {
       this.usageBehaviourResourceService.getAllApplicationHighlightsUsingGET(this.startDate, this.endDate).subscribe(resp => {
         this.tableDetails = resp;
@@ -431,6 +465,16 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   }
 
   usersByTime() {
+    let legend;
+    if (this.selectedApp !== 'All Applications') {
+      legend = { enabled: false };
+    } else {
+      legend = {
+        itemStyle: {
+          color: '#B1B1B1'
+        }
+      };
+    }
     this.options = {
       chart: {
         type: 'column',
@@ -446,13 +490,9 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       subtitle: {
         text: null
       },
-      legend: {
-        itemStyle: {
-          color: '#B1B1B1'
-        }
-      },
+      legend:legend,
       xAxis: {
-        categories: ['12am - 4am', '4am - 8am', '8am - 12pm', '12pm - 4pm', '4pm - 8pm', '8pm - 12am'],
+        categories: this.xAxisTimeDuration,
         labels: {
           overflow: 'justify',
           style: {
@@ -537,31 +577,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           return { x: tooltipX, y: tooltipY };
       }
       },
-      series: [{
-        name: 'Here Navigation',
-        data: [120, 150, 200, 170, 220, 130],
-        color: '#B0C2CB'
-      }, {
-        name: 'AirConsole',
-        data: [90, 100, 150, 130, 160, 110],
-        color: '#E4CCFF'
-      }, {
-        name: 'HVAC',
-        data: [80, 120, 90, 100, 140, 130],
-        color: '#49B6B4'
-      }, {
-        name: 'Launcher',
-        data: [70, 80, 100, 90, 110, 95],
-        color: '#699BF7'
-      }, {
-        name: 'Phone',
-        data: [60, 70, 80, 75, 85, 65],
-        color: '#F4A79D'
-      }, {
-        name: 'PhoneBook',
-        data: [50, 60, 70, 65, 75, 55],
-        color: '#FEFFC5'
-      }]
+      series: this.userByTime
     }
     Highcharts.chart('Graph3', this.options);
   }
