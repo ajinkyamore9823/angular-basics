@@ -2036,6 +2036,164 @@ button>span {
     border-color: white;
   }
 }
+// Base styles for common elements
+.tire-indicator-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.line-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  left:65px;
+}
+
+.vertical-line {
+  width: 2px;
+  background-color: #FFFFFF;
+}
+
+.indicator-dot {
+  width: 5px;
+  height: 5px;
+  background-color: #FFFFFF;
+  border-radius: 100%;
+  position: relative;
+  left: 12%;
+  top: -2px;
+  // transform: translateX(-50%);
+  // box-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+// Individual tire tooltip styles
+.tire-indicator-container.frontLeft {
+  left: -134px;
+  bottom: 365px;
+  
+  .vertical-line {
+    height: 85px;
+    // transform: rotate(-5deg);
+  }
+  
+  // .indicator-dot {
+  //   // bottom: -4px;
+  // }
+  
+  .tire-info {
+    transform: translateX(-70%);
+    position: relative;
+    bottom: 140px;
+    left: 210px;
+  }
+}
+
+.tire-indicator-container.frontRight {
+  left: 120px;
+  bottom: 460px;
+  
+  .vertical-line {
+    height: 60px;
+    position: relative;
+    top: 50px;
+    right: 20px;
+    // transform: rotate(5deg);
+  }
+  
+  .indicator-dot {
+    left:-20px;
+    top: 45px;
+  }
+  
+  .tire-info {
+    transform: translateX(70%);
+    position: relative;
+    bottom: 65px;
+    right: 30px;
+  }
+}
+
+.tire-indicator-container.rearLeft {
+  bottom: 430px;
+  right: 160px;
+  
+  .vertical-line {
+    height: 50px;
+    position: relative;
+    right: 130px;
+    top: 30px;
+  }
+  
+  .indicator-dot {
+    bottom: -4px;
+    left: -130px;
+    top: -25px;
+  }
+  
+  .tire-info {
+    transform: translateX(-60%);
+    margin-top: 12px;
+    position: relative;
+    top: 15px;
+    left: 50px;
+  }
+}
+
+.tire-indicator-container.rearRight {
+  bottom: 510px;
+  left: 150px;
+  
+  .vertical-line {
+    height: 35px;
+    position: relative;
+    bottom: -130px;
+    right: 230px;
+  }
+  
+  .indicator-dot {
+    position: relative;
+    left: -230px;
+    top: 90px;
+  }
+  
+  .tire-info {
+    transform: translate(60%);
+    margin-top: 12px;
+    position: relative;
+    top: 115px;
+    left: -230px;
+  }
+}
+
+// Common tooltip content styles
+.tire-info {
+  text-align: center;
+  color: rgba(255, 255, 255, 1);
+  
+  .pressure {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+  
+  .details {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 1);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    
+    .separator {
+      opacity: 0.5;
+    }
+  }
+}
 
 ::ng-deep .download-btn-class .tooltip-inner {
   background-color: var(--application-background-color-layer-3) !important;

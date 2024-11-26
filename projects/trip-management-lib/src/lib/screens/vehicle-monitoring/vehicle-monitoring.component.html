@@ -1273,6 +1273,79 @@
             </div>
             <div *ngIf="selectedComponent === 'Tyre (+4)'">
               <img src="assets/img/dt-tyre-car.svg" alt="" class="dt-car-image">
+              <div class="tire-hover-areas">
+                <!-- Front Left Tire -->
+                <div class="hover-area front-left">
+                  <div class="tire-info-tooltip">
+                    <div class="tire-indicator-container frontLeft">
+                      <div class="line-container">
+                        <div class="vertical-line"></div>
+                        <div class="indicator-dot"></div>
+                      </div>
+                      <div class="tire-info">
+                        <div class="pressure">{{tireInfo.frontLeft.pressure}}</div>
+                        <div class="details">
+                          RUL {{tireInfo.frontLeft.rul}} <span class="separator">.</span> {{tireInfo.frontLeft.miles}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+          
+                <!-- Front Right Tire -->
+                <div class="hover-area front-right">
+                  <div class="tire-info-tooltip">
+                    <div class="tire-indicator-container frontRight">
+                      <div class="line-container">
+                        <div class="vertical-line"></div>
+                        <div class="indicator-dot"></div>
+                      </div>
+                      <div class="tire-info">
+                        <div class="pressure">{{tireInfo.frontRight.pressure}}</div>
+                        <div class="details">
+                          RUL {{tireInfo.frontRight.rul}} <span class="separator">.</span> {{tireInfo.frontRight.miles}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+          
+                <!-- Rear Left Tire -->
+                <div class="hover-area rear-left">
+                  <div class="tire-info-tooltip">
+                    <div class="tire-indicator-container rearLeft">
+                      <div class="line-container">
+                        <div class="vertical-line"></div>
+                        <div class="indicator-dot"></div>
+                      </div>
+                      <div class="tire-info">
+                        <div class="pressure">{{tireInfo.rearLeft.pressure}}</div>
+                        <div class="details">
+                          RUL {{tireInfo.rearLeft.rul}} <span class="separator">.</span> {{tireInfo.rearLeft.miles}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+          
+                <!-- Rear Right Tire -->
+                <div class="hover-area rear-right">
+                  <div class="tire-info-tooltip">
+                    <div class="tire-indicator-container rearRight">
+                      <div class="line-container">
+                        <div class="vertical-line"></div>
+                        <div class="indicator-dot"></div>
+                      </div>
+                      <div class="tire-info">
+                        <div class="pressure">{{tireInfo.rearRight.pressure}}</div>
+                        <div class="details">
+                          RUL {{tireInfo.rearRight.rul}} <span class="separator">.</span> {{tireInfo.rearRight.miles}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
             <div *ngIf="selectedComponent === 'Inverter'">
               <img src="assets/img/dt-inverter-car.svg" alt="" class="dt-car-image">

@@ -297,6 +297,29 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   paginatedTableData = [];
   tableData = [];
 
+  tireInfo = {
+    frontLeft: {
+      pressure: 'Pressure L 39.2',
+      rul: '7%',
+      miles: '9K Miles'
+    },
+    frontRight: {
+      pressure: 'Pressure L 39.0',
+      rul: '8%',
+      miles: '10K Miles'
+    },
+    rearLeft: {
+      pressure: 'Pressure R 39.3',
+      rul: '8%',
+      miles: '10K Miles'
+    },
+    rearRight: {
+      pressure: 'Pressure R 38.7',
+      rul: '8%',
+      miles: '10K Miles'
+    }
+  };
+
   // DT variables
   dtComponentList = [
     {name:'Tyre (+4)', health:'Critical', isSelected: false},
