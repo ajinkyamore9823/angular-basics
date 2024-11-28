@@ -5548,6 +5548,164 @@ it('should clear drawn shapes and set drawingManager options to idle', () => {
     //     component.searchDevices(true);
     //   });
     // });
+    describe('Switch cases in getHierarchyData', () => {
+      let deviceControllerMock: any;
+    
+      beforeEach(() => {
+        deviceControllerMock = jasmine.createSpyObj('DeviceController', ['getDeviceWithFilterUsingPOST']);
+        component.deviceController = deviceControllerMock;
+      });
+    
+      // Mock response data setup
+      const mockResponse = {
+        agencies: ['agency1', 'agency2'],
+        operators: ['operator1', 'operator2'],
+        facilities: ['facility1', 'facility2'],
+        station: ['station1', 'station2'],
+        subStation: ['subStation1', 'subStation2'],
+        gateArray: [{arrayName: 'gate1'}, {arrayName: 'gate2'}],
+        activeFaultCodes: ['fault1', 'fault2'],
+        positionName: ['position1', 'position2'],
+        vehicleId: ['vehicle1', 'vehicle2'],
+        devicePositions: ['devicePosition1', 'devicePosition2'],
+        arrayPosition: ['arrayPosition1', 'arrayPosition2']
+      };
+    
+      const testCases = ['deviceType', 'fault', 'operation', 'connection'];
+    
+      testCases.forEach(filterType => {
+        it(`should handle ${filterType} case correctly`, fakeAsync(() => {
+          // Setup
+          deviceControllerMock.getDeviceWithFilterUsingPOST.and.returnValue(of(mockResponse));
+          component.currentSelectedFilter = filterType;
+    
+          // Execute
+          component.getHierarchyData({});
+          flush();
+    
+          // Verify common properties
+          expect(component.agencies).toEqual(mockResponse.agencies);
+          expect(component.operators).toEqual(mockResponse.operators);
+          expect(component.facilities).toEqual(mockResponse.facilities);
+          expect(component.stations).toEqual(mockResponse.station);
+          expect(component.subStation).toEqual(mockResponse.subStation);
+          expect(component.gateArray).toEqual(mockResponse.gateArray);
+          expect(component.faultsList).toEqual([...mockResponse.activeFaultCodes]);
+    
+          // Verify mapped properties
+          expect(component.stationDevicePositions).toEqual(
+            mockResponse.positionName.map(item => ({ key: item }))
+          );
+          expect(component.busIds).toEqual(
+            mockResponse.vehicleId.map(item => ({ busId: item }))
+          );
+          expect(component.devicePositions).toEqual(
+            mockResponse.devicePositions.map(item => ({ key: item }))
+          );
+          expect(component.arrayPositions).toEqual(
+            mockResponse.arrayPosition.map(item => ({ key: item }))
+          );
+        }));
+      });
+    
+      it('should handle null values in positionName mapping', fakeAsync(() => {
+        const responseWithNull = {
+          ...mockResponse,
+          positionName: ['position1', null, 'position2']
+        };
+        deviceControllerMock.getDeviceWithFilterUsingPOST.and.returnValue(of(responseWithNull));
+        component.currentSelectedFilter = 'deviceType';
+    
+        component.getHierarchyData({});
+        flush();
+    
+        expect(component.stationDevicePositions).toEqual(
+          [{ key: 'position1' }, undefined, { key: 'position2' }]
+        );
+      }));
+    
+      it('should handle null values in vehicleId mapping', fakeAsync(() => {
+        const responseWithNull = {
+          ...mockResponse,
+          vehicleId: ['vehicle1', null, 'vehicle2']
+        };
+        deviceControllerMock.getDeviceWithFilterUsingPOST.and.returnValue(of(responseWithNull));
+        component.currentSelectedFilter = 'deviceType';
+    
+        component.getHierarchyData({});
+        flush();
+    
+        expect(component.busIds).toEqual(
+          [{ busId: 'vehicle1' }, undefined, { busId: 'vehicle2' }]
+        );
+      }));
+    
+      it('should handle null values in devicePositions mapping', fakeAsync(() => {
+        const responseWithNull = {
+          ...mockResponse,
+          devicePositions: ['position1', null, 'position2']
+        };
+        deviceControllerMock.getDeviceWithFilterUsingPOST.and.returnValue(of(responseWithNull));
+        component.currentSelectedFilter = 'deviceType';
+    
+        component.getHierarchyData({});
+        flush();
+    
+        expect(component.devicePositions).toEqual(
+          [{ key: 'position1' }, undefined, { key: 'position2' }]
+        );
+      }));
+    
+      it('should handle null values in arrayPosition mapping', fakeAsync(() => {
+        const responseWithNull = {
+          ...mockResponse,
+          arrayPosition: ['position1', null, 'position2']
+        };
+        deviceControllerMock.getDeviceWithFilterUsingPOST.and.returnValue(of(responseWithNull));
+        component.currentSelectedFilter = 'deviceType';
+    
+        component.getHierarchyData({});
+        flush();
+    
+        expect(component.arrayPositions).toEqual(
+          [{ key: 'position1' }, undefined, { key: 'position2' }]
+        );
+      }));
+    
+      it('should handle empty arrays in response', fakeAsync(() => {
+        const emptyResponse = {
+          agencies: [],
+          operators: [],
+          facilities: [],
+          station: [],
+          subStation: [],
+          gateArray: [],
+          activeFaultCodes: [],
+          positionName: [],
+          vehicleId: [],
+          devicePositions: [],
+          arrayPosition: []
+        };
+        deviceControllerMock.getDeviceWithFilterUsingPOST.and.returnValue(of(emptyResponse));
+        component.currentSelectedFilter = 'deviceType';
+    
+        component.getHierarchyData({});
+        flush();
+    
+        expect(component.agencies).toEqual([]);
+        expect(component.operators).toEqual([]);
+        expect(component.facilities).toEqual([]);
+        expect(component.stations).toEqual([]);
+        expect(component.subStation).toEqual([]);
+        expect(component.gateArray).toEqual([]);
+        expect(component.faultsList).toEqual([]);
+        expect(component.stationDevicePositions).toEqual([]);
+        expect(component.busIds).toEqual([]);
+        expect(component.devicePositions).toEqual([]);
+        expect(component.arrayPositions).toEqual([]);
+      }));
+    });
+    
     
 
 
