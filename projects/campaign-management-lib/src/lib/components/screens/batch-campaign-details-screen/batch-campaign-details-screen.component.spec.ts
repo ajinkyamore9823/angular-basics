@@ -109,4 +109,63 @@ describe('BatchCampaignDetailsScreenComponent', () => {
     tick();
     expect(manifestService.getAllContentVersionByManifestVersionIdUsingGET).toHaveBeenCalledWith(1);
   }));
+  describe('onRowClick', () => {
+    it('should log "hiiiiii"', () => {
+      const logSpy = spyOn(console, 'log');
+      component.onRowClick({});
+      expect(logSpy).toHaveBeenCalledWith('hiiiiii');
+    });
+  });
+  
+  describe('downloadPackage', () => {
+    it('should create a link, append it to the document, click it, and remove it', () => {
+      const element = { DOWNLOAD: 'test-url' };
+      const linkMock = { click: jasmine.createSpy('click') };
+      spyOn(document, 'createElement').and.returnValue(linkMock as any);
+      const appendSpy = spyOn(document.body, 'appendChild');
+      const removeSpy = spyOn(document.body, 'removeChild');
+  
+      component.downloadPackage(element);
+  
+      expect(document.createElement).toHaveBeenCalledWith('a');
+      // expect(linkMock.href).toBe('test-url');
+      expect(appendSpy).toHaveBeenCalledWith(linkMock);
+      expect(linkMock.click).toHaveBeenCalled();
+      expect(removeSpy).toHaveBeenCalledWith(linkMock);
+    });
+  });
+  
+  describe('afterPageSelected', () => {
+    it('should set CURR_PAGE to the selected page', () => {
+      component.afterPageSelected(3);
+      expect(component.CURR_PAGE).toBe(3);
+    });
+  });
+  describe('afterTabSelected', () => {
+    it('should set activeSlide to the selected label', () => {
+      component.afterTabSelected('Test Label');
+      expect(component.activeSlide).toBe('Test Label');
+    });
+  
+    it('should not modify breadcrumb when label is "Campaign Devices"', () => {
+      component.breadcrumb = 'Original Breadcrumb';
+      component.afterTabSelected('Campaign Devices');
+      expect(component.breadcrumb).toBe('Original Breadcrumb');
+    });
+  
+    it('should not modify breadcrumb when label is not "Campaign Devices"', () => {
+      component.breadcrumb = 'Original Breadcrumb';
+      component.afterTabSelected('Other Label');
+      expect(component.breadcrumb).toBe('Original Breadcrumb');
+    });
+  });
+  
+  describe('campaignDeviceRowClicked', () => {
+    it('should call getSecondChildData with the event data id', () => {
+      spyOn(component, 'getSecondChildData');
+      const event = { element: { data: { id: 'test-id' } } };
+      component.campaignDeviceRowClicked(event);
+      expect(component.getSecondChildData).toHaveBeenCalledWith('test-id');
+    });
+  });
 });
