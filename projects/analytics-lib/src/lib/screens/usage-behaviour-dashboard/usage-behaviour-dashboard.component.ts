@@ -553,8 +553,14 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         style: {
           color: '#FFFFFF'
         },
-        outside: true,
         formatter: function() {
+
+          const allPointsZero = this.points.every(point => point.y === 0);
+
+          if (allPointsZero) {
+            return false;
+          }
+
           const isFirstPoint = this.points[0].point.index === 0;
           const isLastPoint = this.points[0].point.index === this.points[0].series.data.length - 1;
           
@@ -569,10 +575,10 @@ export class UsageBehaviourDashboardComponent implements OnInit {
 
           let s = `<div style="position: relative; display: flex; align-items: center; justify-content: center;">`;
           this.points.forEach(point => {
-              s += `<span style="color:${point.color}; font-size: 15px; margin-left:10px;margin-right:8px; height=40px">&#11044;</span> 
+              s += `<span style="color:${point.color}; font-size: 15px; margin-left:10px;margin-right:8px;">&#11044;</span> 
                     <span style="height=40px;font-size: 13px;display: flex; align-items: center;">${point.y}</span>`;
           });
-          s += `<div style="position: absolute; top: 22px; left: ${pointerLeft}; margin-left: -5px; 
+          s += `<div style="position: absolute; top: 20px; left: ${pointerLeft}; margin-left: -5px; 
           border: 1px solid #C1D82F; display: block; width: 14px; height: 14px; 
           transform: rotate(45deg); background-color: #04304C; 
           border-left: 0; border-top: 0; z-index: 1000; pointer-events: none;"></div>`;
@@ -583,11 +589,16 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           const chart = this.chart;
           const tooltipX = Math.min(
               Math.max(0, point.plotX + chart.plotLeft - labelWidth / 2), // Prevent tooltip from going too far left
-              chart.chartWidth - labelWidth // Prevent tooltip from going too far right
+              chart.chartWidth - labelWidth - 20 // Prevent tooltip from going too far right
           );
-          const tooltipY = point.plotY + this.chart.plotTop - labelHeight - 10; // 10 pixels above the bar
+          let tooltipY = point.plotY + this.chart.plotTop - labelHeight - 10; // 10 pixels above the bar
+
+          if (tooltipY < 0) {
+            tooltipY = point.plotY + chart.plotTop - labelHeight; // Flip the tooltip below the point
+          }
+
           return { x: tooltipX, y: tooltipY };
-      }
+        }
       },
       series: this.userByTime
     }
