@@ -1828,4 +1828,74 @@ describe('DeviceTypeScreenComponent', () => {
   it('should handle getDevicesForDeviceType method call',()=>{
     component.getDevicesForDeviceType();
   });
+  describe('updateComponents method', () => {
+    let component: DeviceTypeScreenComponent;
+    let fixture: ComponentFixture<DeviceTypeScreenComponent>;
+  
+    beforeEach(() => {
+      fixture = TestBed.createComponent(DeviceTypeScreenComponent);
+      component = fixture.componentInstance;
+      
+      // Spy on all possible setup methods
+      spyOn(component, 'setUpHWComponents');
+      spyOn(component, 'setUpWBCommands');
+      spyOn(component, 'setUpDevicestatusCodes');
+      spyOn(component, 'setUpEPCommands');
+      spyOn(component, 'setUpSoftwareComponents');
+    });
+  
+    it('should reset data arrays before setting up components', () => {
+      // Setup initial state
+      component.data = [1, 2, 3];
+      component.fitleredRefData = [4, 5, 6];
+  
+      // Call method
+      component.updateComponents('DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.HARDWARE_COMPONENTS');
+  
+      // Verify arrays are reset
+      expect(component.data).toEqual([]);
+      expect(component.fitleredRefData).toEqual([]);
+    });
+  
+    it('should update componentSelected with the provided name', () => {
+      const testName = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.HARDWARE_COMPONENTS';
+      component.updateComponents(testName);
+      expect(component.componentSelected).toBe(testName);
+    });
+  
+    it('should call setUpHWComponents for HARDWARE_COMPONENTS case', () => {
+      component.updateComponents('DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.HARDWARE_COMPONENTS');
+      expect(component.setUpHWComponents).toHaveBeenCalled();
+    });
+  
+    it('should call setUpWBCommands for WRITEBACK_COMMANDS case', () => {
+      component.updateComponents('DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.WRITEBACK_COMMANDS');
+      expect(component.setUpWBCommands).toHaveBeenCalled();
+    });
+  
+    it('should call setUpDevicestatusCodes for DEVICE_STATUS_CODES case', () => {
+      component.updateComponents('DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_STATUS_CODES');
+      expect(component.setUpDevicestatusCodes).toHaveBeenCalled();
+    });
+  
+    it('should call setUpEPCommands for DEVICE_CONFIGURATION_PARAMETER_HELP case', () => {
+      component.updateComponents('DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_CONFIGURATION_PARAMETER_HELP');
+      expect(component.setUpEPCommands).toHaveBeenCalled();
+    });
+  
+    it('should call setUpSoftwareComponents for default case', () => {
+      component.updateComponents('UNKNOWN_CASE');
+      expect(component.setUpSoftwareComponents).toHaveBeenCalled();
+    });
+  
+    it('should not call multiple setup methods for a single case', () => {
+      component.updateComponents('DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.HARDWARE_COMPONENTS');
+      
+      expect(component.setUpHWComponents).toHaveBeenCalledTimes(1);
+      expect(component.setUpWBCommands).not.toHaveBeenCalled();
+      expect(component.setUpDevicestatusCodes).not.toHaveBeenCalled();
+      expect(component.setUpEPCommands).not.toHaveBeenCalled();
+      expect(component.setUpSoftwareComponents).not.toHaveBeenCalled();
+    });
+  });
 });

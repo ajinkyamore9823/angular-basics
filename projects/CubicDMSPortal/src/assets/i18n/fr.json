@@ -2897,6 +2897,32 @@
     "CERTIFICATE_INFO_MSG_3": "Le nom du certificat ne peut contenir que des caractères alphanumériques et des tirets.",
     "CERTIFICATE_INFO_MSG_4": "Remarque : La valeur que vous fournissez peut être copiée globalement pour exécuter le service. La valeur fournie ne doit pas inclure d'informations personnellement identifiables ou sensibles."
   },
+  "ANALYTICS": {
+    "USAGE_BEHAVIOUR": {
+      "USAGE_BEHAVIOUR_REPORT": "Rapport sur le comportement d'utilisation",
+      "BREADCRUMB": "Rapport sur le comportement d'utilisation > Tableau de bord",
+      "TOTAL_USERS": "Nombre total d'utilisateurs",
+      "TOTAL_DRIVES": "Nombre total de lecteurs",
+      "DATA_USAGE": "Utilisation des données",
+      "AVG_DRIVE_DURATION": "Moy. Durée du trajet",
+      "TOTAL_TIME_SPENT_ON_EACH": "Temps total passé sur chaque application",
+      "TOTAL_TIME_SPENT": "Temps total passé sur la candidature",
+      "VISUAL_REPRESENTATION": "Représentation visuelle pour montrer la durée d'utilisation de chaque application",
+      "TOTAL_TIME": "Durée totale",
+      "AVERAGE_TIME": "Temps moyen",
+      "USERS_BY_TIME": "Utilisateurs par heure de la journée",
+      "VISUAL_ILLUSTRATION": "Illustration visuelle de l'activité des utilisateurs à différents moments de la journée",
+      "USER_ENGAGEMENT": "Engagement des utilisateurs",
+      "MEASURE_OF": "Une mesure de la façon dont les utilisateurs interagissent activement avec une application",
+      "APPLICATION_HIGHLIGHTS": "Points forts de l'application",
+      "KEY_FEATURES": "Fonctionnalités clés d'une application largement utilisées",
+      "APP_NAME": "Nom de l'application",
+      "FEATURE": "Fonctionnalité",
+      "USERS":"Utilisatrices",
+      "FEATURE_NAME": "Nom de la fonctionnalité",
+      "AVG_TIME_SPENT": "Moy. Temps passé"
+    }
+  },
   "COMMON": {
     "SELECTED": "Sélectionné",
     "SCORE":"Score",
@@ -3160,7 +3186,8 @@
     "PAGE_LEAVE_DESCRIPTION": "Vous avez des modifications non enregistrées. Veuillez soumettre vos modifications ou annuler la session avant de poursuivre ailleurs.",
     "PAGE_LEAVE_CONFIRMATION": "Êtes-vous sûr de vouloir poursuivre ?",
     "LOADING":"Chargement...",
-    "PLEASE_ENTER_VALID_DETAILS":"Veuillez saisir des informations valides"
+    "PLEASE_ENTER_VALID_DETAILS":"Veuillez saisir des informations valides",
+    "SELECT_DATE_RANGE":"Sélectionnez une plage de dates"
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",

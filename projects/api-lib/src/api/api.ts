@@ -144,6 +144,8 @@ export * from './certificateController.service'
 import { CertificateControllerService } from './certificateController.service';
 export * from './unitPreferencesResource.service'
 import { UnitPreferencesResourceService } from './unitPreferencesResource.service';
+export * from './usageBehaviourResource.service'
+import { UsageBehaviourResourceService } from './usageBehaviourResource.service';
 
 
 
@@ -178,5 +180,5 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     GeofenceReportGeneratorControllerService,TripSessionControllerService,VehicleResourceService,KdmServerResourceService,
     BatteryRangeControllerService, BlobFileResourceService, ProjectDataResourceService, ProgramDataResourceService,
     PlanTripControllerService,FilterVehiclesResourceService,DtcMasterControllerService,FleetResourceService,
-    CertificateControllerService,UnitPreferencesResourceService
+    CertificateControllerService,UnitPreferencesResourceService,UsageBehaviourResourceService
 ];

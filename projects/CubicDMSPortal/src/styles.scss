@@ -304,3 +304,16 @@ body {
 .astriks-color {
   color: red;
 }
+
+.path-analysis-menu-dropdown{
+  border: 1px solid var(--application-primary-color) ;
+  border-radius: 8px !important;
+  background-color: var(--application-background-color-layer-3);
+  color: #FFF;
+  max-width: none !important;
+  // max-height: 300px !important;
+
+  .mat-menu-content:not(:empty){
+    padding: 0 !important;
+  }
+}

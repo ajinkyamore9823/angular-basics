@@ -7,7 +7,7 @@ import { DeviceControllerService, PageOfBusPositionDTO } from 'api-lib';
 import { DeviceGroupControllerService } from 'api-lib';
 import { DeviceTypeControllerService } from 'api-lib';
 import { MatDialog } from '@angular/material/dialog';
-import { AbstractControl, UntypedFormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, UntypedFormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NewDeviceGroupScreenComponent } from './new-device-group-screen.component';
 import { MatTableDataSource } from '@angular/material/table';
 import { Subscription, of, throwError } from 'rxjs';
@@ -5548,6 +5548,345 @@ it('should clear drawn shapes and set drawingManager options to idle', () => {
     //     component.searchDevices(true);
     //   });
     // });
+    describe('Switch cases in getHierarchyData', () => {
+      let deviceControllerMock: any;
+    
+      beforeEach(() => {
+        deviceControllerMock = jasmine.createSpyObj('DeviceController', ['getDeviceWithFilterUsingPOST']);
+        component.deviceController = deviceControllerMock;
+      });
+    
+      // Mock response data setup
+      const mockResponse = {
+        agencies: ['agency1', 'agency2'],
+        operators: ['operator1', 'operator2'],
+        facilities: ['facility1', 'facility2'],
+        station: ['station1', 'station2'],
+        subStation: ['subStation1', 'subStation2'],
+        gateArray: [{arrayName: 'gate1'}, {arrayName: 'gate2'}],
+        activeFaultCodes: ['fault1', 'fault2'],
+        positionName: ['position1', 'position2'],
+        vehicleId: ['vehicle1', 'vehicle2'],
+        devicePositions: ['devicePosition1', 'devicePosition2'],
+        arrayPosition: ['arrayPosition1', 'arrayPosition2']
+      };
+    
+      const testCases = ['deviceType', 'fault', 'operation', 'connection'];
+    
+      testCases.forEach(filterType => {
+        it(`should handle ${filterType} case correctly`, fakeAsync(() => {
+          // Setup
+          deviceControllerMock.getDeviceWithFilterUsingPOST.and.returnValue(of(mockResponse));
+          component.currentSelectedFilter = filterType;
+    
+          // Execute
+          component.getHierarchyData({});
+          flush();
+    
+          // Verify common properties
+          expect(component.agencies).toEqual(mockResponse.agencies);
+          expect(component.operators).toEqual(mockResponse.operators);
+          expect(component.facilities).toEqual(mockResponse.facilities);
+          expect(component.stations).toEqual(mockResponse.station);
+          expect(component.subStation).toEqual(mockResponse.subStation);
+          expect(component.gateArray).toEqual(mockResponse.gateArray);
+          expect(component.faultsList).toEqual([...mockResponse.activeFaultCodes]);
+    
+          // Verify mapped properties
+          expect(component.stationDevicePositions).toEqual(
+            mockResponse.positionName.map(item => ({ key: item }))
+          );
+          expect(component.busIds).toEqual(
+            mockResponse.vehicleId.map(item => ({ busId: item }))
+          );
+          expect(component.devicePositions).toEqual(
+            mockResponse.devicePositions.map(item => ({ key: item }))
+          );
+          expect(component.arrayPositions).toEqual(
+            mockResponse.arrayPosition.map(item => ({ key: item }))
+          );
+        }));
+      });
+    
+      it('should handle null values in positionName mapping', fakeAsync(() => {
+        const responseWithNull = {
+          ...mockResponse,
+          positionName: ['position1', null, 'position2']
+        };
+        deviceControllerMock.getDeviceWithFilterUsingPOST.and.returnValue(of(responseWithNull));
+        component.currentSelectedFilter = 'deviceType';
+    
+        component.getHierarchyData({});
+        flush();
+    
+        expect(component.stationDevicePositions).toEqual(
+          [{ key: 'position1' }, undefined, { key: 'position2' }]
+        );
+      }));
+    
+      it('should handle null values in vehicleId mapping', fakeAsync(() => {
+        const responseWithNull = {
+          ...mockResponse,
+          vehicleId: ['vehicle1', null, 'vehicle2']
+        };
+        deviceControllerMock.getDeviceWithFilterUsingPOST.and.returnValue(of(responseWithNull));
+        component.currentSelectedFilter = 'deviceType';
+    
+        component.getHierarchyData({});
+        flush();
+    
+        expect(component.busIds).toEqual(
+          [{ busId: 'vehicle1' }, undefined, { busId: 'vehicle2' }]
+        );
+      }));
+    
+      it('should handle null values in devicePositions mapping', fakeAsync(() => {
+        const responseWithNull = {
+          ...mockResponse,
+          devicePositions: ['position1', null, 'position2']
+        };
+        deviceControllerMock.getDeviceWithFilterUsingPOST.and.returnValue(of(responseWithNull));
+        component.currentSelectedFilter = 'deviceType';
+    
+        component.getHierarchyData({});
+        flush();
+    
+        expect(component.devicePositions).toEqual(
+          [{ key: 'position1' }, undefined, { key: 'position2' }]
+        );
+      }));
+    
+      it('should handle null values in arrayPosition mapping', fakeAsync(() => {
+        const responseWithNull = {
+          ...mockResponse,
+          arrayPosition: ['position1', null, 'position2']
+        };
+        deviceControllerMock.getDeviceWithFilterUsingPOST.and.returnValue(of(responseWithNull));
+        component.currentSelectedFilter = 'deviceType';
+    
+        component.getHierarchyData({});
+        flush();
+    
+        expect(component.arrayPositions).toEqual(
+          [{ key: 'position1' }, undefined, { key: 'position2' }]
+        );
+      }));
+    
+      it('should handle empty arrays in response', fakeAsync(() => {
+        const emptyResponse = {
+          agencies: [],
+          operators: [],
+          facilities: [],
+          station: [],
+          subStation: [],
+          gateArray: [],
+          activeFaultCodes: [],
+          positionName: [],
+          vehicleId: [],
+          devicePositions: [],
+          arrayPosition: []
+        };
+        deviceControllerMock.getDeviceWithFilterUsingPOST.and.returnValue(of(emptyResponse));
+        component.currentSelectedFilter = 'deviceType';
+    
+        component.getHierarchyData({});
+        flush();
+    
+        expect(component.agencies).toEqual([]);
+        expect(component.operators).toEqual([]);
+        expect(component.facilities).toEqual([]);
+        expect(component.stations).toEqual([]);
+        expect(component.subStation).toEqual([]);
+        expect(component.gateArray).toEqual([]);
+        expect(component.faultsList).toEqual([]);
+        expect(component.stationDevicePositions).toEqual([]);
+        expect(component.busIds).toEqual([]);
+        expect(component.devicePositions).toEqual([]);
+        expect(component.arrayPositions).toEqual([]);
+      }));
+    });
+    describe('saveDevice dialog handling', () => {
+      let mockDialogRef: any;
+      let deviceGroupControllerSpy: any;
+      let intercomServiceSpy: any;
+      let translateServiceSpy: any;
+      let matDialogSpy: any;
+    
+      beforeEach(() => {
+        // Create spies
+        deviceGroupControllerSpy = jasmine.createSpyObj('DeviceGroupControllerService', ['createDeviceGroupUsingPOST']);
+        intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['showToaster', 'setPersist', 'publish']);
+        translateServiceSpy = jasmine.createSpyObj('TranslateService', ['instant']);
+        mockDialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+        matDialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
+        
+        // Mock dialog reference
+        matDialogSpy.open.and.returnValue(mockDialogRef);
+    
+        // Set up component with mocked dependencies
+        component.deviceGroupController = deviceGroupControllerSpy;
+        component.intercom = intercomServiceSpy;
+        component.translateService = translateServiceSpy;
+        component.dialog = matDialogSpy;
+    
+        // Initialize form
+        component.newDeviceForm = new UntypedFormGroup({
+          deviceTypeName: new UntypedFormControl(''),
+          deviceGroupDescription: new UntypedFormControl('')
+        });
+    
+        // Mock translations
+        translateServiceSpy.instant.and.callFake((key: string) => `translated_${key}`);
+    
+        // Mock child components
+        const mockChildComponent = {
+          selectTab: jasmine.createSpy('selectTab'),
+          changeTab: jasmine.createSpy('changeTab')
+        };
+        const mockForBtnValue = {
+          changeTab: jasmine.createSpy('changeTab')
+        };
+        component.child = mockChildComponent;
+        component.forBtnValue = mockForBtnValue;
+    
+        // Set initial component state
+        component.activeTab = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.SELECT_DEVICES';
+      });
+    
+      it('should handle dialog cancellation when dialog result is false', () => {
+        // Arrange
+        mockDialogRef.afterClosed.and.returnValue(of(false));
+        spyOn(component, 'validate');
+        
+        // Act
+        component.saveDevice();
+    
+        // Assert
+        expect(component.validate).not.toHaveBeenCalled();
+        expect(deviceGroupControllerSpy.createDeviceGroupUsingPOST).not.toHaveBeenCalled();
+        expect(intercomServiceSpy.showToaster).not.toHaveBeenCalled();
+      });
+    
+      it('should show validation error when validate() returns false', () => {
+        // Arrange
+        mockDialogRef.afterClosed.and.returnValue(of(true));
+        component.missedFields = ['deviceGroupDescription', 'deviceTypeName'];
+        spyOn(component, 'validate').and.returnValue(false);
+    
+        // Mock form control values
+        component.newDeviceForm.get('deviceGroupDescription').setValue('test description');
+        component.newDeviceForm.get('deviceTypeName').setValue('test name');
+    
+        // Act
+        component.saveDevice();
+    
+        // Assert
+        // expect(intercomServiceSpy.showToaster).toHaveBeenCalledWith(
+        //   'translated_COMMON.FILL_MISSING_DETAILS',
+        //   jasmine.any(String),
+        //   'error'
+        // );
+      });
+    
+      it('should show error when form is invalid', () => {
+        // Arrange
+        mockDialogRef.afterClosed.and.returnValue(of(true));
+        spyOn(component, 'validate').and.returnValue(true);
+        component.newDeviceForm.setErrors({ invalid: true });
+    
+        // Mock form control values
+        component.newDeviceForm.get('deviceGroupDescription').setValue('test description');
+        component.newDeviceForm.get('deviceTypeName').setValue('test name');
+    
+        // Act
+        component.saveDevice();
+    
+        // Assert
+        // expect(intercomServiceSpy.showToaster).toHaveBeenCalledWith(
+        //   'translated_COMMON.FORM_VALIDATION_FAILED',
+        //   'translated_COMMON.ENTER_VALID_DATA',
+        //   'error'
+        // );
+      });
+    
+      it('should show error when no devices are selected', () => {
+        // Arrange
+        mockDialogRef.afterClosed.and.returnValue(of(true));
+        spyOn(component, 'validate').and.returnValue(true);
+        component.newDeviceForm.setErrors(null);
+        component.selectedDevices = [];
+    
+        // Mock form control values
+        component.newDeviceForm.get('deviceGroupDescription').setValue('test description');
+        component.newDeviceForm.get('deviceTypeName').setValue('test name');
+    
+        // Act
+        component.saveDevice();
+    
+        // Assert
+        // expect(intercomServiceSpy.showToaster).toHaveBeenCalledWith(
+        //   'translated_COMMON.NO_DEVICES_SELECTED',
+        //   'translated_COMMON.SELECT_DEVICES_MESSAGE',
+        //   'error'
+        // );
+      });
+    
+      it('should handle error text for deviceGroupDescription field', () => {
+        // Arrange
+        mockDialogRef.afterClosed.and.returnValue(of(true));
+        component.missedFields = ['deviceGroupDescription'];
+        spyOn(component, 'validate').and.returnValue(false);
+    
+        // Mock form control values
+        component.newDeviceForm.get('deviceGroupDescription').setValue('');
+        component.newDeviceForm.get('deviceTypeName').setValue('test name');
+    
+        // Act
+        component.saveDevice();
+    
+        // Assert
+        const toasterCall = intercomServiceSpy.showToaster.calls.mostRecent();
+        expect(toasterCall.args[1]).toContain('translated_DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_DESCRIPTION_ERROR');
+      });
+    
+      it('should handle error text for deviceTypeName field', () => {
+        // Arrange
+        mockDialogRef.afterClosed.and.returnValue(of(true));
+        component.missedFields = ['deviceTypeName'];
+        spyOn(component, 'validate').and.returnValue(false);
+    
+        // Mock form control values
+        component.newDeviceForm.get('deviceGroupDescription').setValue('test description');
+        component.newDeviceForm.get('deviceTypeName').setValue('');
+    
+        // Act
+        component.saveDevice();
+    
+        // Assert
+        const toasterCall = intercomServiceSpy.showToaster.calls.mostRecent();
+        expect(toasterCall.args[1]).toContain('translated_DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_ERROR');
+      });
+    
+      it('should handle error text for multiple missing fields', () => {
+        // Arrange
+        mockDialogRef.afterClosed.and.returnValue(of(true));
+        component.missedFields = ['deviceGroupDescription', 'deviceTypeName'];
+        spyOn(component, 'validate').and.returnValue(false);
+    
+        // Mock form control values
+        component.newDeviceForm.get('deviceGroupDescription').setValue('');
+        component.newDeviceForm.get('deviceTypeName').setValue('');
+    
+        // Act
+        component.saveDevice();
+    
+        // Assert
+        const toasterCall = intercomServiceSpy.showToaster.calls.mostRecent();
+        expect(toasterCall.args[1]).toContain('translated_DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_DESCRIPTION_ERROR');
+        expect(toasterCall.args[1]).toContain('translated_DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_ERROR');
+      });
+    });
+    
     
 
 

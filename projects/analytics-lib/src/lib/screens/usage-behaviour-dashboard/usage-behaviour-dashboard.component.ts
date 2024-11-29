@@ -1,0 +1,681 @@
+import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
+import { MatMenuTrigger } from '@angular/material/menu';
+import { UsageBehaviourResourceService } from 'api-lib';
+import Highcharts from 'highcharts';
+import drilldown from 'highcharts/modules/drilldown';
+
+drilldown(Highcharts);
+
+@Component({
+  selector: 'lib-usage-behaviour-dashboard',
+  templateUrl: './usage-behaviour-dashboard.component.html',
+  styleUrls: ['./usage-behaviour-dashboard.component.scss']
+})
+export class UsageBehaviourDashboardComponent implements OnInit {
+
+  selectedCardIndex: number = 0;
+  public options: any;
+  @ViewChild('graphDiv') graphDiv: ElementRef;
+  mainContentOptions = {
+    tabs: ['Dashboard']
+  };
+  activeSlide = 'Dashboard';
+  selectedTime = 'totalTime';
+
+  appsArr=['All Applications'];
+  selectedApp = this.appsArr[0];
+  timePeriodArr=['Last 7 Days','Last 1 month','Last 3 months','Last 6 months'];
+  selectedPeriod=this.timePeriodArr[0];
+  startDate = null;
+  endDate = null;
+  formatedDate=null;
+  @ViewChild(MatMenuTrigger, { static: true, read: ElementRef })
+  userMenu: ElementRef<HTMLElement>;
+  @ViewChild("rangePickerCal") rangePickerCal:any;
+  minDate: Date = new Date(
+    new Date().setFullYear(new Date().getFullYear() - 1) + + 24 * 60 * 60 * 1000
+  );
+  maxDate: Date = new Date();
+  drillDownChartData: any;
+  selectedCard: string = 'user';
+  timeData = null;
+  tableDetails = [];
+  applicationTableData = [];
+  userByTime = [];
+  xAxisTimeDuration = [];
+
+  constructor(
+    public usageBehaviourResourceService: UsageBehaviourResourceService,
+  ) {}
+
+  ngOnInit() {
+    this.onPeriodChange(this.timePeriodArr[0]);
+    this.loadAppsDropdown();
+    this.loadAllGraphs();
+  }
+
+  loadAllGraphs() {
+    this.selectAllCard(0);
+    this.setTotalTimeSpendData();
+    this.getAllApplicationHighlightsData();
+    this.getUserByTimeData();
+    this.userEngagementGraph();
+  }
+
+  @HostListener('window:resize', ['$event'])
+  onResized(event: Event) {
+    this.loadAllGraphs();
+  }
+
+  loadAppsDropdown()
+  {
+    this.usageBehaviourResourceService.getApplicationDropdownUsingGET().
+    subscribe((resp)=>{
+      this.appsArr = [...this.appsArr,...resp.applications];
+    })
+  }
+
+  onAppChange(selectedVal)
+  {
+    this.selectedApp=selectedVal;
+    this.loadAllGraphs();
+  }
+
+  get userMenuData() {
+    return {
+      menuWidth: this.userMenu.nativeElement.clientWidth
+    };
+  }
+
+  onPeriodChange(selectedVal)
+  {
+    if(!this.timePeriodArr.includes(selectedVal))
+    {
+      this.openCalendar();
+    }
+    else
+    {
+      this.selectedPeriod=selectedVal;
+      this.formatDates(this.selectedPeriod);
+      this.rangePickerCal?.clearPeriod();
+      this.formatedDate=null;
+    }
+    this.loadAllGraphs();
+  }
+
+  setTotalTimeSpendData()
+  {
+    if(this.selectedApp=='All Applications')
+    {
+      this.usageBehaviourResourceService.timeSpentByAppsUsingGET('all',this.startDate,this.endDate).subscribe((resp)=>{
+        this.timeData=resp;
+        this.totalTimeGraph();
+      })
+    }
+    else{
+      const options2 = { year: 'numeric', month: '2-digit', day: '2-digit' };
+      let endDate:any = new Date();
+      let startDate:any = new Date(new Date().getTime() - 6 * 24 * 60 * 60 * 1000);
+      startDate = startDate.toLocaleDateString('en-ca', options2);
+      endDate = endDate.toLocaleDateString('en-ca', options2);
+
+      this.usageBehaviourResourceService.timeSpentByAppUsingGET(this.selectedApp,this.startDate,this.endDate).subscribe((resp)=>{
+        this.timeData=resp;
+        this.totalTimeGraph();
+      })
+    }
+  }
+
+
+  formatDates(selectedPeriod)
+  {
+    this.startDate = new Date();
+    this.endDate = new Date();
+    const options2 = { year: 'numeric', month: '2-digit', day: '2-digit' };
+    switch(selectedPeriod)
+    {
+      case this.timePeriodArr[0]:
+        this.startDate = new Date(new Date().getTime() - 6 * 24 * 60 * 60 * 1000);
+        break;
+      case this.timePeriodArr[1]:
+        this.startDate.setMonth(this.startDate.getMonth() - 1);
+        break;
+      case this.timePeriodArr[2]:
+        this.startDate.setMonth(this.startDate.getMonth() - 3);
+        break;
+      case this.timePeriodArr[3]:
+        this.startDate.setMonth(this.startDate.getMonth() - 6);
+        break;
+    }
+    this.startDate=this.startDate.toLocaleDateString('en-ca', options2);
+    this.endDate=this.endDate.toLocaleDateString('en-ca', options2);
+  }
+
+  openCalendar()
+  {
+    this.rangePickerCal.openDatePicker();
+  }
+
+  onDateRangeSelected(dateRange) {
+    this.formatDateRange(dateRange.start,dateRange.end);
+  }
+  
+  formatDateRange(start, end) {
+    const options = { year: 'numeric', month: 'short', day: '2-digit' };
+    const options2 = { year: 'numeric', month: '2-digit', day: '2-digit' };
+    this.startDate = start.toLocaleDateString('en-ca', options2);
+    this.endDate = end.toLocaleDateString('en-ca', options2);
+    this.formatedDate=start.toLocaleDateString('en-US', options)+" - "+end.toLocaleDateString('en-US', options);
+    this.selectedPeriod=this.formatedDate;
+    this.loadAllGraphs();
+  }
+
+  selectAllCard(i: number) {
+    this.selectedCardIndex = i;
+    switch (i) {
+      case 0:
+        this.selectedCard = 'user';
+        break;
+      case 1:
+        this.selectedCard = 'drive';
+        break;
+      case 2:
+        this.selectedCard = 'usage';
+        break;
+      case 3:
+        this.selectedCard = 'avg_duration';
+        break;
+    }
+    this.getDrillDownChartData();
+  }
+
+  getBorderOnSelection(index: number) {
+    if (this.selectedCardIndex === index) {
+      return '8px solid #C1D82F';
+    } else {
+      return 'none';
+    }
+  }
+
+  //UserByTime Graph
+  getUserByTimeData() {
+    this.userByTime = [];
+    let applicationName;
+    if (this.selectedApp === 'All Applications') {
+      applicationName = 'all';
+    } else {
+      applicationName = this.selectedApp
+    }
+    this.usageBehaviourResourceService.getUsersByTimeUsingGET(applicationName).subscribe(resp => {
+      this.xAxisTimeDuration = resp.map(item => item.time);
+      let colors;
+      if (applicationName === 'all') {
+        colors = ['#B0C2CB', '#E4CCFF', '#49B6B4', '#699BF7', '#F4A79D', '#FEFFC5'];
+      } else {
+        colors = ['#C1D82F'];
+      }
+      const applications = resp[0].applicationUsage.map(item => item.application);      
+      applications.forEach((application, index) => {
+        const color = colors[index % colors.length];
+        const seriesItem = {
+          name: application,
+          data: resp.map(item => item.applicationUsage.find(app => app.application === application).userCount),
+          color,
+        };
+        if (!this.userByTime.find((series) => series.name === application)) {
+          this.userByTime.push(seriesItem);
+        }      
+      });
+      this.usersByTime();
+    });
+  }
+
+  //Application Highlights
+  getAllApplicationHighlightsData() {
+    if(this.selectedApp == 'All Applications') {
+      this.usageBehaviourResourceService.getAllApplicationHighlightsUsingGET(this.startDate, this.endDate).subscribe(resp => {
+        this.tableDetails = resp;
+      });
+    } else {
+      this.usageBehaviourResourceService.getApplicationHighlightsUsingGET(this.selectedApp, this.startDate, this.endDate).subscribe(resp => {
+        this.applicationTableData = resp;
+      });
+    }
+  }
+
+  //DrillDownChart
+  getDrillDownChartData() {
+    let applicationName;
+    if (this.selectedApp === 'All Applications') {
+      applicationName = 'all';
+    } else {
+      applicationName = this.selectedApp
+    }
+    this.usageBehaviourResourceService.getSummaryUsingGET(applicationName, this.selectedCard, this.startDate, this.endDate).subscribe(resp => {
+      this.drillDownChartData = resp;
+      // Modify the drilldownData here
+      const daysSeries = this.drillDownChartData.drilldownData;
+      // Iterate over the drilldownData and create a drilldownData object for each one
+      const data = daysSeries.map((dataPoint) => ({
+        id: dataPoint.id,
+        name: dataPoint.name,
+        data: dataPoint.data.map((data) => [data.date, data.value]),
+      }));
+      this.drillDownChartData.drilldownData = data;
+      this.drillDownGraph();
+    });
+  }
+
+  drillDownGraph() {
+    this.options = {
+      chart: {
+        type: 'column',
+        backgroundColor: '#202C33',
+      },
+      credits: {
+        enabled: false
+      },
+      title: {
+        text: null
+      },
+      legend: {
+        enabled: false
+      },
+      xAxis: {
+        type: 'category',
+        labels: {
+          style: {
+            color: '#a9adb2',
+          }
+        },
+        lineWidth: 0,
+        lineColor: '#3F4B5C',
+        lineDashStyle: 'Dash',
+        gridLineWidth: 0,
+      },
+      yAxis: {
+        title: {
+          text: this.drillDownChartData?.yaxisTitle,
+          style: {
+            color: '#B1B1B1'
+          }
+        },
+        labels: {
+          style: {
+            color: '#a9adb2'
+          }
+        },
+        gridLineColor: '#3F4B5C',
+        gridLineDashStyle: 'Dash',
+        gridLineWidth: 1
+      },
+      plotOptions: {
+        series: {
+          borderWidth: 0,
+          pointWidth: 30,
+          borderRadius: 20,
+          dataLabels: {
+            enabled: false,
+          },
+          color: '#C1D82F',
+        },
+      },
+      tooltip: {
+        useHTML: true,
+        backgroundColor: '#04304C',
+        borderColor: '#C1D82F',
+        borderWidth: 1,
+        style: {
+          color: '#FFFFFF'
+        },
+        formatter: function () {
+          return `<div style="font-size: 13px;">${this.point.name}: ${this.y} </div>`;
+        }
+      },
+      series: this.drillDownChartData?.seriesData,
+      drilldown: {
+        activeAxisLabelStyle: {
+          color: '#a9adb2',
+          textDecoration: 'none',
+        },
+        activeDataLabelStyle: {
+          color: '#a9adb2',
+          textDecoration: 'none',
+        },
+        breadcrumbs: {
+          position: {
+            align: 'right'
+          },
+          showFullPath: false,
+          format: 'Months',
+          buttonTheme: {
+            style: {
+              color: 'White',
+              fontSize: '14px',
+              fontWeight: 'bold',
+            },
+            states: {
+              hover: {
+                style: {
+                  color: 'Black',
+                  fontSize: '14px',
+                  fontWeight: 'bold',
+                }
+              },
+            }
+          },
+        },
+        series: this.drillDownChartData?.drilldownData,
+      }
+    }
+    Highcharts.chart('Graph1', this.options);
+  }
+  
+
+  totalTimeGraph() {
+
+    this.options = {
+      chart: {
+        type: 'column',
+        zoomType: 'xy',
+        backgroundColor: '#202C33',
+      },
+      credits: {
+        enabled: false
+      },
+      title: {
+        text: null
+      },
+      subtitle: {
+        text: null
+      },
+      legend: {
+        enabled: false
+      },
+      xAxis: {
+        categories:  this.timeData.totalTimes.map(app => {
+          if(this.selectedApp==this.appsArr[0])  
+          {
+            return app.application;
+          }
+          else
+          {
+            if(this.timeData.interval=='Day')
+            {
+              let today= new Date();
+              let thisYear = today.getFullYear();
+              let completeDate = new Date(`${app.date}, ${thisYear}`);
+              if(completeDate > today)
+              {
+                completeDate = new Date(`${app.date}, ${thisYear-1}`);
+              }
+              return completeDate.toLocaleString('end-US',{weekday: 'short'});
+            }
+            return app.date;
+          }
+        }),
+        labels: {
+          overflow: 'justify',
+          style: {
+            color: '#a9adb2'
+          }
+        },
+        lineWidth: 0,
+        lineColor: '#3F4B5C',
+        lineDashStyle: 'Dash',
+        gridLineWidth: 0,
+      },
+      yAxis: {
+        min: 0,
+        title: {
+          text: 'Time in mins',
+          style: {
+            color: '#B1B1B1'
+          }
+        },
+        labels: {
+          overflow: 'justify',
+          style: {
+            color: '#a9adb2'
+          }
+        },
+        gridLineColor: '#3F4B5C',
+        gridLineDashStyle: 'Dash',
+        gridLineWidth: 1,
+      },
+      plotOptions: {
+        column: {
+          stacking: 'normal',
+          borderWidth: 0,
+          pointWidth: 20.5,
+          borderRadius: 20,
+          dataLabels: {
+            enabled: false 
+          }
+        }
+      },
+      tooltip: {
+        useHTML: true,
+        backgroundColor: '#04304C',
+        borderColor: '#C1D82F',
+        borderWidth: 1,
+        style: {
+          color: '#FFFFFF'
+        },
+        formatter: function () {
+          return `<div style="font-size: 13px;">${this.x}: ${this.y} mins</div>`;
+        }
+      },
+      series: [{
+        name: 'Time',
+        data: this.selectedTime=='totalTime' ? this.timeData.totalTimes.map(app => app.timeDuration):this.timeData.averageTime.map(app => app.timeDuration),
+        color: '#C1D82F'
+      }]
+    }
+    Highcharts.chart('Graph2', this.options);
+
+  }
+
+  usersByTime() {
+    let legend;
+    if (this.selectedApp !== 'All Applications') {
+      legend = { enabled: false };
+    } else {
+      legend = {
+        itemStyle: {
+          color: '#B1B1B1'
+        }
+      };
+    }
+    this.options = {
+      chart: {
+        type: 'column',
+        zoomType: 'xy',
+        backgroundColor: '#202C33'
+      },
+      credits: {
+        enabled: false
+      },
+      title: {
+        text: null
+      },
+      subtitle: {
+        text: null
+      },
+      legend:legend,
+      xAxis: {
+        categories: this.xAxisTimeDuration,
+        labels: {
+          overflow: 'justify',
+          style: {
+            color: '#a9adb2'
+          }
+        },
+        lineWidth: 1,
+        lineColor: '#3F4B5C',
+        gridLineWidth: 0,
+      },
+      yAxis: {
+        min: 0,
+        title: {
+          text: 'Total Users',
+          style: {
+            color: '#B1B1B1'
+          }
+        },
+        labels: {
+          overflow: 'justify',
+          style: {
+            color: '#a9adb2'
+          }
+        },
+        gridLineColor: '#3F4B5C', 
+        gridLineDashStyle: 'Dash',
+        gridLineWidth: 1, 
+      },
+      plotOptions: {
+        column: {
+          stacking: 'normal',
+          borderWidth: 0, 
+          pointWidth: 20.5, 
+          borderRadius: 20,
+          dataLabels: {
+            enabled: false 
+          }
+        }
+      },
+      tooltip: {
+        shared: true,
+        useHTML: true,
+        backgroundColor: '#04304C',
+        borderColor: '#C1D82F',
+        borderWidth: 1,
+        style: {
+          color: '#FFFFFF'
+        },
+        outside: true,
+        formatter: function() {
+          const isFirstPoint = this.points[0].point.index === 0;
+          const isLastPoint = this.points[0].point.index === this.points[0].series.data.length - 1;
+          
+          let pointerLeft;
+          if (isFirstPoint) {
+            pointerLeft = "44%";
+          } else if (isLastPoint) {
+            pointerLeft = "79%";
+          } else {
+            pointerLeft = "50%";
+          }
+
+          let s = `<div style="position: relative; display: flex; align-items: center; justify-content: center;">`;
+          this.points.forEach(point => {
+              s += `<span style="color:${point.color}; font-size: 15px; margin-left:10px;margin-right:8px; height=40px">&#11044;</span> 
+                    <span style="height=40px;font-size: 13px;display: flex; align-items: center;">${point.y}</span>`;
+          });
+          s += `<div style="position: absolute; top: 22px; left: ${pointerLeft}; margin-left: -5px; 
+          border: 1px solid #C1D82F; display: block; width: 14px; height: 14px; 
+          transform: rotate(45deg); background-color: #04304C; 
+          border-left: 0; border-top: 0; z-index: 1000; pointer-events: none;"></div>`;
+          s += `</div>`;
+          return s;
+        },
+        positioner: function (labelWidth, labelHeight, point) {
+          const chart = this.chart;
+          const tooltipX = Math.min(
+              Math.max(0, point.plotX + chart.plotLeft - labelWidth / 2), // Prevent tooltip from going too far left
+              chart.chartWidth - labelWidth // Prevent tooltip from going too far right
+          );
+          const tooltipY = point.plotY + this.chart.plotTop - labelHeight - 10; // 10 pixels above the bar
+          return { x: tooltipX, y: tooltipY };
+      }
+      },
+      series: this.userByTime
+    }
+    Highcharts.chart('Graph3', this.options);
+  }
+
+  userEngagementGraph() {
+    this.usageBehaviourResourceService.userEngagementUsingGET('all', this.startDate, this.endDate).subscribe((userEngData) => {
+      this.options = {
+        chart: {
+          type: 'line',
+          backgroundColor: '#202C33'
+        },
+        credits: {
+          enabled: false
+        },
+        legend: {
+          enabled: false
+        },
+        title: {
+          text: null
+        },
+        subtitle: {
+          text: null
+        },
+        xAxis: {
+          categories: userEngData.map(obj => obj.application),
+          labels: {
+            style: {
+              color: '#a9adb2'
+            }
+          },
+          lineWidth: 0,
+          lineColor: '#3F4B5C',
+          lineDashStyle: 'Dash',
+          gridLineWidth: 0,
+        },
+        yAxis: {
+          min: 0,
+          title: {
+            text: 'Users',
+            style: {
+              color: '#B1B1B1'
+            }
+          },
+          labels: {
+            style: {
+              color: '#a9adb2'
+            }
+          },
+          gridLineColor: '#3F4B5C',
+          gridLineDashStyle: 'Dash',
+          gridLineWidth: 1
+        },
+        tooltip: {
+          backgroundColor: '#04304C',
+          borderColor: '#C1D82F',
+          borderWidth: 1,
+          style: {
+            color: '#FFFFFF'
+          },
+          formatter: function () {
+            return `<div style="color: #FFFFFF;">${this.x}: ${this.y} users</div>`;
+          }
+        },
+        plotOptions: {
+          line: {
+            dataLabels: {
+              enabled: false
+            },
+            marker: {
+              enabled: false
+            },
+            enableMouseTracking: true
+          }
+        },
+        series: [{
+          name: '',
+          data: userEngData.map(obj => obj.timeDuration),
+          color: '#C1D82F'
+        }]
+      }
+      Highcharts.chart('Graph4', this.options);
+    },
+    (err)=>{
+      
+    }
+  );
+  }
+
+}

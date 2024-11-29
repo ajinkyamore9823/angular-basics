@@ -2899,6 +2899,48 @@
     "CERTIFICATE_INFO_MSG_3": "Certificate Name Can Only Contain Alphanumeric Characters And Dashes.",
     "CERTIFICATE_INFO_MSG_4": "Note: The Value You Provide May Be Copied Globally To Run The Service. The Value Provided Should Not Include Personally Identifiable Or Sensitive Information."
   },
+  "ANALYTICS": {
+    "USAGE_BEHAVIOUR": {
+      "USAGE_BEHAVIOUR_REPORT": "Usage Behaviour Report",
+        "BREADCRUMB": "Usage Behaviour Report > Dashboard",
+        "TOTAL_USERS": "Total Users",
+        "TOTAL_DRIVES": "Total Drives",
+        "DATA_USAGE": "Data Usage",
+        "AVG_DRIVE_DURATION": "Avg. Drive Duration",
+        "TOTAL_TIME_SPENT_ON_EACH": "Total Time Spent On Each Application",
+        "TOTAL_TIME_SPENT": "Total Time Spent On Application",
+        "VISUAL_REPRESENTATION": "Visual representation to show the duration of usage for each application",
+        "TOTAL_TIME": "Total Time",
+        "AVERAGE_TIME": "Average Time",
+        "USERS_BY_TIME": "Users By Time of the Day",
+        "VISUAL_ILLUSTRATION": "Visual illustration for user activity at different times of the day",
+        "USER_ENGAGEMENT": "User Engagement",
+        "MEASURE_OF": "A measure of how actively users interact with an application",
+        "APPLICATION_HIGHLIGHTS": "Application Highlights",
+        "KEY_FEATURES": "Key features within an application that are widely utilized",
+        "APP_NAME": "App Name",
+        "FEATURE": "Feature",
+        "USERS":"Users",
+        "FEATURE_NAME": "Feature Name",
+        "AVG_TIME_SPENT": "Avg. Time Spent"
+    },
+    "PATH_ANALYSIS":{
+      "PATH_ANALYSIS":"Path Analysis",
+      "PATH_ANALYSIS_BREADCRUMB":"Analytics > Path Analysis",
+      "TOTAL_USERS":"Total Users",
+      "TOTAL_DRIVERS":"Total Drivers",
+      "AVG_DRIVE_DURATION":"Avg. Drive Duration",
+      "SELECT_START":"Select a Starting Point and events to View User Path",
+      "CLEAR_EVENTS":"Clear events",
+      "START_POINT":"Start Point",
+      "APPLICATION":"Application",
+      "STEP_1":"Step 1",
+      "STEP_2":"Step 2",
+      "STEP_3":"Step 3",
+      "STEP_4":"Step 4",
+      "SELECT_2_EVENTS_MAX":"Select max 2 events"
+    }
+  },
   "COMMON": {
     "SELECTED": "Selected",
     "FILE_DATA":"File Data",
@@ -3162,7 +3204,9 @@
     "PAGE_LEAVE_DESCRIPTION":"You have unsaved changes. Please submit your changes or cancel session before proceeding somewhere else.",
     "PAGE_LEAVE_CONFIRMATION":"Are you sure you want to proceed?",
     "LOADING":"Loading...",
-    "PLEASE_ENTER_VALID_DETAILS":"Please enter valid details"
+    "PLEASE_ENTER_VALID_DETAILS":"Please enter valid details",
+    "SELECT_DATE_RANGE":"Select Date Range"
+
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",

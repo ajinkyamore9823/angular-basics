@@ -1,0 +1,8 @@
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ic_info_close_grey" opacity="0.5">
+<rect x="16" y="16" width="16" height="16" transform="rotate(-180 16 16)" stroke="#314050"/>
+<path id="Stroke 1" d="M11 10.9998L5 4.99981" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Stroke 2" d="M5 11L11 5" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="Oval" cx="8" cy="8" r="7.5" transform="rotate(-180 8 8)" stroke="white"/>
+</g>
+</svg>

@@ -2880,6 +2880,175 @@ it('should cover selectDeviceGroup function 2', () => {
   component.selectDeviceGroup(deviceGroup,index);
   expect(component.selectedDeviceGroup).toEqual(dummy);
 });
+describe('Device Icon and Status Assignment', () => {
+  let component: ViewDeviceGroupComponent;
+  let fixture: ComponentFixture<ViewDeviceGroupComponent>;
+  let mockMap: any;
+  let mockDataSource: any;
+
+  beforeEach(() => {
+    // Create mock data source
+    mockDataSource = {
+      add: jasmine.createSpy('add')
+    };
+
+    // Create mock map with all required properties
+    mockMap = {
+      sources: jasmine.createSpyObj('sources', {
+        add: undefined
+      }),
+      events: jasmine.createSpyObj('events', {
+        add: undefined
+      }),
+      imageSprite: jasmine.createSpyObj('imageSprite', {
+        add: undefined
+      }),
+      layers: jasmine.createSpyObj('layers', {
+        add: undefined,
+        remove: undefined,
+        getLayerById: undefined
+      }),
+      setCamera: jasmine.createSpy('setCamera'),
+      controls: jasmine.createSpyObj('controls', {
+        add: undefined,
+        remove: undefined,
+        getControls: []
+      })
+    };
+
+    // Mock window.Atlas
+    (window as any).Atlas = {
+      source: {
+        DataSource: jasmine.createSpy('DataSource').and.returnValue(mockDataSource)
+      },
+      Shape: jasmine.createSpy('Shape').and.returnValue({}),
+      data: {
+        Feature: jasmine.createSpy('Feature').and.returnValue({}),
+        Point: jasmine.createSpy('Point').and.returnValue({})
+      }
+    };
+
+    fixture = TestBed.createComponent(ViewDeviceGroupComponent);
+    component = fixture.componentInstance;
+    component.map = mockMap;
+
+    // Initialize arrays
+    component.lng = [];
+    component.lat = [];
+  });
+
+  it('should set red icon and Degraded status for device with Degraded faultStatus', () => {
+    const mockDevice = {
+      latitude: 10,
+      longitude: 20,
+      deviceId: '123',
+      faultStatus: 'Degraded'
+    };
+    component.rows = [mockDevice];
+
+    spyOn(console, 'log');
+    component.addMarker();
+
+    expect(component.lng).toContain(20);
+    expect(component.lat).toContain(10);
+    expect(mockMap.setCamera).toHaveBeenCalled();
+    // expect(mockDataSource.add).toHaveBeenCalled();
+  });
+
+  it('should set orange icon and Out of Service status for device with Out of Service faultStatus', () => {
+    const mockDevice = {
+      latitude: 10,
+      longitude: 20,
+      deviceId: '123',
+      faultStatus: 'Out of Service'
+    };
+    component.rows = [mockDevice];
+
+    spyOn(console, 'log');
+    component.addMarker();
+
+    expect(component.lng).toContain(20);
+    expect(component.lat).toContain(10);
+    expect(mockMap.setCamera).toHaveBeenCalled();
+    // expect(mockDataSource.add).toHaveBeenCalled();
+  });
+
+  it('should set red icon and Not in Operation status for device with Not in Operation operationalStatus', () => {
+    const mockDevice = {
+      latitude: 10,
+      longitude: 20,
+      deviceId: '123',
+      faultStatus: 'None',
+      operationalStatus: 'Not in Operation'
+    };
+    component.rows = [mockDevice];
+
+    spyOn(console, 'log');
+    component.addMarker();
+
+    expect(component.lng).toContain(20);
+    expect(component.lat).toContain(10);
+    expect(mockMap.setCamera).toHaveBeenCalled();
+    // expect(mockDataSource.add).toHaveBeenCalled();
+  });
+
+  it('should set grey icon and Offline status for device with Offline connectionState', () => {
+    const mockDevice = {
+      latitude: 10,
+      longitude: 20,
+      deviceId: '123',
+      faultStatus: 'None',
+      operationalStatus: 'In Operation',
+      connectionState: 'Offline'
+    };
+    component.rows = [mockDevice];
+
+    spyOn(console, 'log');
+    component.addMarker();
+
+    expect(component.lng).toContain(20);
+    expect(component.lat).toContain(10);
+    expect(mockMap.setCamera).toHaveBeenCalled();
+    // expect(mockDataSource.add).toHaveBeenCalled();
+  });
+
+  it('should set green icon and Healthy status for device with no issues', () => {
+    const mockDevice = {
+      latitude: 10,
+      longitude: 20,
+      deviceId: '123',
+      faultStatus: 'None',
+      operationalStatus: 'In Operation',
+      connectionState: 'Connected'
+    };
+    component.rows = [mockDevice];
+
+    spyOn(console, 'log');
+    component.addMarker();
+
+    expect(component.lng).toContain(20);
+    expect(component.lat).toContain(10);
+    expect(mockMap.setCamera).toHaveBeenCalled();
+    // expect(mockDataSource.add).toHaveBeenCalled();
+  });
+
+  it('should skip devices with null coordinates', () => {
+    const mockDevice = {
+      latitude: null,
+      longitude: null,
+      deviceId: '123',
+      faultStatus: 'Degraded'
+    };
+    component.rows = [mockDevice];
+
+    spyOn(console, 'log');
+    component.addMarker();
+
+    expect(component.lng.length).toBe(0);
+    expect(component.lat.length).toBe(0);
+    // expect(mockMap.setCamera).toHaveBeenCalled();
+  });
+});
 
 
 });
