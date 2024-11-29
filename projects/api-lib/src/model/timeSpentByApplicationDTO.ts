@@ -14,5 +14,6 @@ import { TimeRecordDTO } from './timeRecordDTO';
 
 export interface TimeSpentByApplicationDTO { 
     averageTime?: Array<TimeRecordDTO>;
+    interval?: string;
     totalTimes?: Array<TimeRecordDTO>;
 }
