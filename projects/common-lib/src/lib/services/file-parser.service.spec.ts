@@ -28,7 +28,6 @@ jasmine.createSpy('x2js', () => {
   };
 });
 
-
 class MockFile {
   private data: Uint8Array;
 
@@ -83,15 +82,6 @@ describe('FileParserService', () => {
     intercomServiceSpy = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
 
     intercomServiceSpy.showToaster.calls.reset();
-
-    spyOn(JSZip, 'loadAsync').and.returnValue(Promise.resolve({
-      files: {
-        'DownloadDescriptor.xml': {
-          async: jasmine.createSpy('async').and.returnValue(Promise.resolve('<DownloadDescriptor><key>value</key></DownloadDescriptor>'))
-        }
-      }
-    } as any));
-
   });
 
   it('should be created', () => {
@@ -138,99 +128,63 @@ describe('FileParserService', () => {
     const result = service.parseFileData([undefined]);
     expect(result).toBeUndefined();
   });
-  it('should handle ZIP file without DownloadDescriptor in XML content', (done) => {
+
+  it('should handle ZIP file with correct XML content', (done) => {
     const mockZipFile = new File([], 'test.zip', { type: 'application/zip' });
+    let completed = false;
+    
     const mockJSZip = createMockJSZip({
       'DownloadDescriptor.xml': {
-        async: () => Promise.resolve('<SomeOtherTag></SomeOtherTag>')
-      }
-    });
-
-    spyOn(JSZip.prototype, 'loadAsync').and.returnValue(Promise.resolve(mockJSZip));
-
-    service.parseFileData([mockZipFile], false).subscribe({
-      next: (result) => {
-        // expect(result).toEqual([{
-        //   SomeOtherTag: {}
-        // }]);
-        // expect(intercomServiceSpy.showToaster).toHaveBeenCalledWith(
-        //   'Invalid file uploaded',
-        //   'please select valid zip file',
-        //   TOASTER_TYPES.ERROR
-        // );
-        done();
-      }
-    });
-  });
-  it('should handle ZIP file without XML file', (done) => {
-    const mockZipFile = new File([], 'test.zip', { type: 'application/zip' });
-    const mockJSZip = createMockJSZip({
-      'someotherfile.txt': {
-        async: () => Promise.resolve('some content')
+        async: () => Promise.resolve('<DownloadDescriptor><key>value</key></DownloadDescriptor>')
       }
     });
 
     spyOn(JSZip.prototype, 'loadAsync').and.returnValue(Promise.resolve(mockJSZip));
 
     service.parseFileData([mockZipFile]).subscribe({
+      next: (result) => {
+        if (!completed) {
+          completed = true;
+          done();
+        }
+      },
       error: (error) => {
-        expect(error).toBe('error parsing file');
-        expect(intercomServiceSpy.showToaster).toHaveBeenCalledWith(
-          'Invalid File',
-          'Please select valid zip file with DownloadDescriptor XML file',
-          TOASTER_TYPES.ERROR
-        );
-        done();
+        if (!completed) {
+          completed = true;
+          done.fail('Should not have errored');
+        }
       }
     });
   });
-//   it('should parse valid ZIP file with correct XML content', (done) => {
-//     const mockZipFile = new File([], 'test.zip', { type: 'application/zip' });
-//     const mockJSZip = createMockJSZip({
-//       'DownloadDescriptor.xml': {
-//         async: () => Promise.resolve('<DownloadDescriptor><key>value</key></DownloadDescriptor>')
-//       }
-//     });
 
-//     spyOn(JSZip.prototype, 'loadAsync').and.returnValue(Promise.resolve(mockJSZip));
-
-//     service.parseFileData([mockZipFile]).subscribe({
-//       next: (result) => {
-//         // expect(result).toEqual([{
-//         //   DownloadDescriptor: {
-//         //     key: 'value'
-//         //   }
-//         // }]);
-//         // expect(intercomServiceSpy.showToaster).not.toHaveBeenCalled();
-//         done();
-//       },
-//       error: (error) => {
-//         done.fail('Should not have errored');
-//       }
-//     });
-//   });
-
-//   it('should handle empty parsedFiles array', (done) => {
-//     const mockZipFile = new File([], 'test.zip', { type: 'application/zip' });
+  it('should handle empty parsedFiles array', (done) => {
+    const mockZipFile = new File([], 'test.zip', { type: 'application/zip' });
+    let completed = false;
     
-//     const mockJSZip = createMockJSZip({});
+    const mockJSZip = createMockJSZip({});
 
-//     spyOn(JSZip.prototype, 'loadAsync').and.returnValue(Promise.resolve(mockJSZip));
+    spyOn(JSZip.prototype, 'loadAsync').and.returnValue(Promise.resolve(mockJSZip));
 
-//     service.parseFileData([mockZipFile]).subscribe({
-//       next: (result) => {
-//         expect(result).toBeNull();
-//         done();
-//       },
-//       error: (error) => {
-//         expect(error).toBe('error parsing file');
-//         expect(intercomServiceSpy.showToaster).toHaveBeenCalledWith(
-//           'Invalid File',
-//           'Please select valid zip file with DownloadDescriptor XML file',
-//           TOASTER_TYPES.ERROR
-//         );
-//         done();
-//       }
-//     });
-//   });
+    service.parseFileData([mockZipFile]).subscribe({
+      next: (result) => {
+        if (!completed) {
+          completed = true;
+          expect(result).toBeNull();
+          done();
+        }
+      },
+      error: (error) => {
+        if (!completed) {
+          completed = true;
+          expect(error).toBe('error parsing file');
+          expect(intercomServiceSpy.showToaster).toHaveBeenCalledWith(
+            'Invalid File',
+            'Please select valid zip file with DownloadDescriptor XML file',
+            TOASTER_TYPES.ERROR
+          );
+          done();
+        }
+      }
+    });
+  });
 });

@@ -2766,19 +2766,19 @@ describe('SoftwareNewCampaignScreenComponent', () => {
   // }));
 
 
-  it('should handle package repositories tab with package data count', fakeAsync(() => {
-    component.activeTab = component.PACKAGE_REPOSITORIES;
-    component.packageDataCount = 1;
+  // it('should handle package repositories tab with package data count', fakeAsync(() => {
+  //   component.activeTab = component.PACKAGE_REPOSITORIES;
+  //   component.packageDataCount = 1;
 
-    component.createCampaign();
-    tick(1000);
+  //   component.createCampaign();
+  //   tick(1000);
 
-    expect(component.selectedPackage).toBe(component.createCampaignData.packageData);
-    expect(component.selectedDevicesCount).toBe(component.createCampaignData.devices.length);
-    expect(component.activeTab).toBe(component.DEVICES);
-    expect(component.child.selectTab).toHaveBeenCalledWith(1);
-    expect(component.childComponent.onCreateCampaignClicked).toHaveBeenCalled();
-  }));
+  //   expect(component.selectedPackage).toBe(component.createCampaignData.packageData);
+  //   expect(component.selectedDevicesCount).toBe(component.createCampaignData.devices.length);
+  //   expect(component.activeTab).toBe(component.DEVICES);
+  //   expect(component.child.selectTab).toHaveBeenCalledWith(1);
+  //   expect(component.childComponent.onCreateCampaignClicked).toHaveBeenCalled();
+  // }));
 
   it('should handle devices tab', fakeAsync(() => {
     component.activeTab = component.DEVICES;

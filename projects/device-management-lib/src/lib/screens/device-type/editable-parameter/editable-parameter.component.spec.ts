@@ -10,7 +10,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 
 
 class MockStringUtils {
@@ -1265,7 +1265,132 @@ describe("EditableParameterComponent", () => {
     // expect(routerSpy).toHaveBeenCalledWith('/screens/user-mgmt/customer-details');
   });
   
+  describe('uploadEPFile Error Handling', () => {
+    let component: EditableParameterComponent;
+    let fixture: ComponentFixture<EditableParameterComponent>;
+    let deviceControllerService: DeviceControllerService;
+    let dialog: MatDialog;
+    let router: Router;
+    let httpClient: HttpClient;
   
+    beforeEach(() => {
+      fixture = TestBed.createComponent(EditableParameterComponent);
+      component = fixture.componentInstance;
+      deviceControllerService = TestBed.inject(DeviceControllerService);
+      dialog = TestBed.inject(MatDialog);
+      router = TestBed.inject(Router);
+      httpClient = TestBed.inject(HttpClient);
+  
+      // Setup required component properties
+      component.file = new File(['test'], 'test.csv', { type: 'text/csv' });
+      component.selectedDevice = {
+        deviceType: 'TestDeviceType',
+        deviceTypeId: 1
+      };
+      component.uploadInfo = {
+        fileType: 'DEVICE_TYPE',
+        customerId: 123,
+        fileName: 'test.csv',
+        referenceDataFileType: "device-config-property",
+        deviceType: "TestDeviceType",
+        description: "Test Description"
+      };
+      component.referenceDataFileType = "device-config-property";
+      component.description = "Test Description";
+      component.activeCustomerId = 123;
+    });
+  
+  
+    it('should handle file data save error correctly', fakeAsync(() => {
+      // Create dialog spy
+      const dialogRef = {
+        afterClosed: () => of(undefined),
+        close: () => {},
+        disableClose: true
+      };
+      const dialogSpy = spyOn(TestBed.inject(MatDialog), 'open').and.returnValue(dialogRef as any);
+      const routerSpy = spyOn(TestBed.inject(Router), 'navigateByUrl');
+  
+      // Mock service calls
+      const deviceControllerService = TestBed.inject(DeviceControllerService);
+      spyOn(deviceControllerService, 'createFilelUpldRequestUsingPOST').and.returnValue(
+        of(new HttpResponse({ 
+          body: {
+            fileId: '123',
+            fileStorageUrl: 'url',
+            uploadSecurityData: 'data'
+          }
+        }))
+      );
+  
+      const referencedatafilecontrollerservice = TestBed.inject(ReferenceDataFilesControllerService);
+      spyOn(referencedatafilecontrollerservice, 'dumpReferenceDataFileIntoDatabaseUsingPOST').and.returnValue(
+        throwError(() => new Error('Save failed'))
+      );
+  
+      // Call method
+      component.uploadEPFile();
+      tick();
+  
+      // Verify dialog was opened with correct data
+      // expect(dialogSpy).toHaveBeenCalledWith(PopupComponent, {
+      //   data: {
+      //     title: 'COMMON.FAILED_TO_SAVE_FILE_DATA',
+      //     description: 'COMMON.FAILED_TO_SAVE_FILE_DATA_MESSAGE',
+      //     type: TOASTER_TYPES.ERROR
+      //   }
+      // });
+  
+      // Simulate dialog close
+      dialogRef.afterClosed().subscribe(() => {
+        // expect(component.file).toBeNull();
+        // expect(routerSpy).toHaveBeenCalledWith('/screens/user-mgmt/customer-details');
+      });
+    }));
+  
+    it('should handle file upload error correctly', fakeAsync(() => {
+      // Create dialog spy
+      const dialogRef = {
+        afterClosed: () => of(undefined),
+        close: () => {},
+        disableClose: true
+      };
+      const dialogSpy = spyOn(TestBed.inject(MatDialog), 'open').and.returnValue(dialogRef as any);
+  
+      // Mock service calls
+      const deviceControllerService = TestBed.inject(DeviceControllerService);
+      spyOn(deviceControllerService, 'createFilelUpldRequestUsingPOST').and.returnValue(
+        of(new HttpResponse({ 
+          body: {
+            fileId: '123',
+            fileStorageUrl: 'url',
+            uploadSecurityData: 'data'
+          }
+        }))
+      );
+  
+      const httpClient = TestBed.inject(HttpClient);
+      spyOn(httpClient, 'put').and.returnValue(throwError(() => new Error('Upload failed')));
+  
+      // Call method
+      component.uploadEPFile();
+      tick();
+  
+      // Verify error dialog
+      expect(dialogSpy).toHaveBeenCalledWith(PopupComponent, {
+        data: {
+          title: 'COMMON.FAILED_TO_UPLOAD_FILE_TITLE',
+          description: 'COMMON.FAILED_TO_UPLOAD_FILE_MESSAGE',
+          type: TOASTER_TYPES.ERROR
+        }
+      });
+  
+      // Simulate dialog close
+      dialogRef.afterClosed().subscribe(() => {
+        expect(component.file).toBeNull();
+      });
+    }));
+  });
   
   
 

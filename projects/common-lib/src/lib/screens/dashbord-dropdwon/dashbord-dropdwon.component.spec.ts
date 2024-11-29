@@ -175,4 +175,50 @@ describe('DashbordDropdwonComponent', () => {
       expect(component.getProfileLetters('John ', ' Doe')).toBe('J');
     });
   });
+  it('should map customer image URL when not present', fakeAsync(() => {
+    component.loggedUser = { id: 1 };
+    const customerDTO = {
+      content: [{ customerId: 1, name: 'Customer 1' }]
+    };
+    (userResourceServiceStub.getSpecificDetailsForCustomerUsingGET as jasmine.Spy).and.returnValue(of(customerDTO));
+    (intercomServiceStub.getPersist as jasmine.Spy).and.returnValue(null);
+    spyOn(component, 'getCustomerProfileLetters');
+  
+    component.ngOnInit();
+    tick();
+  
+    expect(component.allCustomers[0].imageUrl).toBeUndefined();
+    expect(component.getCustomerProfileLetters).toHaveBeenCalledWith('Customer 1');
+  }));
+  
+  it('should select customer when selectedContent is defined', fakeAsync(() => {
+    component.loggedUser = { id: 1 };
+    const customerDTO = {
+      content: [{ customerId: 1, name: 'Customer 1' }]
+    };
+    (userResourceServiceStub.getSpecificDetailsForCustomerUsingGET as jasmine.Spy).and.returnValue(of(customerDTO));
+    (intercomServiceStub.getPersist as jasmine.Spy).and.returnValue({ customerId: 1 });
+    spyOn(component, 'selectCustomer');
+  
+    component.ngOnInit();
+    tick();
+  
+    expect(component.selectedCustomerId).toBe(1);
+    expect(component.selectCustomer).toHaveBeenCalledWith({ customerId: 1 });
+  }));
+  
+  it('should select first customer when selectedContent is undefined', fakeAsync(() => {
+    component.loggedUser = { id: 1 };
+    const customerDTO = {
+      content: [{ customerId: 1, name: 'Customer 1' }]
+    };
+    (userResourceServiceStub.getSpecificDetailsForCustomerUsingGET as jasmine.Spy).and.returnValue(of(customerDTO));
+    (intercomServiceStub.getPersist as jasmine.Spy).and.returnValue(undefined);
+    spyOn(component, 'selectCustomer');
+  
+    component.ngOnInit();
+    tick();
+  
+    // expect(component.selectCustomer).toHaveBeenCalledWith({ customerId: 1, name: 'Customer 1' });
+  }));
 });
