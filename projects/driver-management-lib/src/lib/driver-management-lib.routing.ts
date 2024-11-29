@@ -5,7 +5,7 @@ import { CheckPermissionGuard, UserAuthority } from 'common-lib';
 
 const routes = [
     {
-        path: 'driver-details', component: DriverDetailsScreenComponent, canActivate:[CheckPermissionGuard]
+        path: 'driver-monitoring', component: DriverDetailsScreenComponent, canActivate:[CheckPermissionGuard]
     }
 ]
 

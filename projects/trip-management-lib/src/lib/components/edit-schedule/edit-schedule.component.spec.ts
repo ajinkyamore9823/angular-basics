@@ -81,7 +81,7 @@ describe('EditScheduleComponent', () => {
     fixture.detectChanges()
 
     // Expect that the navigateByUrl method is called with the correct route
-    expect(spyNavigateByUrl).toHaveBeenCalledWith('/screens/trip-mgmt/vehicle-geofence');
+    expect(spyNavigateByUrl).toHaveBeenCalledWith('/screens/vehicle-mgmt/vehicle-geofence');
   });
 
   it('should toggle showCal variable when showCalender is clicked', fakeAsync(() => {
@@ -210,7 +210,7 @@ describe('EditScheduleComponent', () => {
 
     fixture.detectChanges();
     expect(mockoncancel).toHaveBeenCalled()
-    expect(spyNavigateByUrl).toHaveBeenCalledWith('/screens/trip-mgmt/vehicle-geofence');
+    expect(spyNavigateByUrl).toHaveBeenCalledWith('/screens/vehicle-mgmt/vehicle-geofence');
     expect(mockresetScheduleDetails).toHaveBeenCalled()
     expect(tblScheduleControllerServiceSpy).toHaveBeenCalled()
     expect(IntercomService.showToaster).toHaveBeenCalledWith('ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SUCCESS', res.message, TOASTER_TYPES.SUCCESS);

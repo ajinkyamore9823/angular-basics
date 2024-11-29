@@ -165,7 +165,7 @@ export class EditVehicleMonitoringComponent implements OnInit {
 
     this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
     if (!this.selectedVehicle && Object.keys(this.selectedVehicle).length === 0){
-      this.router.navigateByUrl('/screens/trip-mgmt/vehicle-monitoring');
+      this.router.navigateByUrl('/screens/vehicle-mgmt/vehicle-monitoring');
     }
     this.newVehicleForm = new UntypedFormGroup({
       licenceNo: new UntypedFormControl(null,
@@ -212,7 +212,7 @@ export class EditVehicleMonitoringComponent implements OnInit {
   }
 
   onCancel() {
-    this.router.navigateByUrl('/screens/trip-mgmt/vehicle-monitoring');
+    this.router.navigateByUrl('/screens/vehicle-mgmt/vehicle-monitoring');
   }
   /*
     // jscpd:ignore-end

@@ -372,7 +372,7 @@ describe('TripPlanningComponent', () => {
   it('should handle cancel click', () => {
     spyOn(router, 'navigateByUrl');
     component.onCancelClick();
-    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/trip-planning/dashboard-planned-trip');
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/driver-mgmt/dashboard-planned-trip');
   });
 
   it('should handle error on submit click', fakeAsync(() => {

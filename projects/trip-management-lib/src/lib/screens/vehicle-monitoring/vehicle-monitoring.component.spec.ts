@@ -1579,7 +1579,7 @@ describe('VehicleMonitoringComponent', () => {
     component.onViewClick();
 
     expect(intercomService.getPersist).toHaveBeenCalledWith('selectedVehicle');
-    expect(router.navigate).toHaveBeenCalledWith(['/screens/trip-mgmt/vehicle-monitoring/comp-list'], {
+    expect(router.navigate).toHaveBeenCalledWith(['/screens/vehicle-mgmt/vehicle-monitoring/comp-list'], {
       queryParams: {
         vehicleId: 27,
         model: undefined,

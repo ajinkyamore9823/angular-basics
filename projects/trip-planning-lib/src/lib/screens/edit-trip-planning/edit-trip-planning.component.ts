@@ -129,7 +129,7 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       tripId: this.data.tripId,
     };
     this.router.navigate(
-      ['/screens/trip-planning/edit-trip-details'],
+      ['/screens/driver-mgmt/edit-trip-details'],
       { queryParams: reqData }
     );
   }
@@ -137,7 +137,7 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
   public goToDashboardPlanningTrip() {
     const reqData = {};
     this.router.navigate(
-      ['/screens/trip-planning/dashboard-planned-trip'],
+      ['/screens/driver-mgmt/dashboard-planned-trip'],
       { queryParams: reqData }
     );
   }
@@ -291,7 +291,7 @@ export class EditTripPlanningComponent implements OnInit, OnDestroy {
       tripId: this.data.tripId,
     };
     this.router.navigate(
-      ['/screens/trip-planning/edit-vehicles-driver'],
+      ['/screens/driver-mgmt/edit-vehicles-driver'],
       { queryParams: reqData }
     );
   }

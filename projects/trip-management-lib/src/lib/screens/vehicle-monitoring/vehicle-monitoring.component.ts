@@ -329,7 +329,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   onEditClicked() {
-    this.router.navigateByUrl('/screens/trip-mgmt/edit-vehicle-monitoring');
+    this.router.navigateByUrl('/screens/vehicle-mgmt/edit-vehicle-monitoring');
   }
 
   ngOnInit(): void {
@@ -1855,7 +1855,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
 
   redirectToTripDetails() {
-    this.router.navigate(['screens/trip-mgmt/trip-details']);
+    this.router.navigate(['screens/vehicle-mgmt/trip-details']);
   }
 
   getBorderColorForFault() {
@@ -2058,7 +2058,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   onViewClick() {
     this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
     if (this.selectedVehicle.vehicleId) {
-      this.router.navigate(['/screens/trip-mgmt/vehicle-monitoring/comp-list'], {
+      this.router.navigate(['/screens/vehicle-mgmt/vehicle-monitoring/comp-list'], {
         queryParams: {
           vehicleId: this.selectedVehicle.vehicleId,
           model: this.selectedVehicle.model,

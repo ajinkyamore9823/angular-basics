@@ -172,7 +172,7 @@ export class EditVehiclesDriverComponent implements OnInit, OnDestroy  {
     };
 
     this.route.navigate(
-      ['/screens/trip-planning/edit-trip-vehicle-details'],
+      ['/screens/driver-mgmt/edit-trip-vehicle-details'],
       { queryParams: reqData }
     );
   }

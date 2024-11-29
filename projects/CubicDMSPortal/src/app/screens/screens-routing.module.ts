@@ -113,13 +113,21 @@ const routes: Routes = [
         },
       },
       {
-        path: 'trip-mgmt',
+        path: 'vehicle-mgmt',
         loadChildren: () => import('../trip-management/trip-management.module').then(m => m.TripManagementModule),
         data: {
           breadcrumb: 'Trip Management',
           subTitle: 'Trip Management'
         },
       },
+      // {
+      //   path: 'trip-mgmt',
+      //   loadChildren: () => import('../trip-management/trip-management.module').then(m => m.TripManagementModule),
+      //   data: {
+      //     breadcrumb: 'Trip Management',
+      //     subTitle: 'Trip Management'
+      //   },
+      // },
       {
         path: 'data-science',
         loadChildren: () => import('../trip-management/trip-management.module').then(m => m.TripManagementModule),
@@ -136,7 +144,14 @@ const routes: Routes = [
           subTitle: 'Trip Planning'
         },
       },
-
+      {
+        path: 'driver-mgmt',
+        loadChildren: () => import('../trip-planning/trip-planning.module').then(m => m.TripPlanningModule),
+        data: {
+          breadcrumb: 'Trip Planning',
+          subTitle: 'Trip Planning'
+        },
+      },
       {
         path: 'program-management',
         loadChildren: () => import('../program-management/program-management.module').then(m => m.ProgramManagementModule),
@@ -171,7 +186,7 @@ const routes: Routes = [
         },
       },
       {
-        path: 'certificate-management',
+        path: 'device-mgmts',
         loadChildren: () => import('../certificate-management/certificate-management.module').then(m => m.CertificateManagementModule),
         data: {
           breadcrumb: 'Certificate Management',

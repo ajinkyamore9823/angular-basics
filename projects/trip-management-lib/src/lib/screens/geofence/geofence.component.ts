@@ -638,7 +638,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     geoFenceList.forEach(data => {
       const geoFenceConfig = data.geofenceBaseConfig;
       let violationTypeFormattedStr = '';
-      data['routerLink'] = '/screens/trip-mgmt/vehicle-monitoring';
+      data['routerLink'] = '/screens/vehicle-mgmt/vehicle-monitoring';
       if (geoFenceConfig.violation.violationTypeName == 'INBOUND') {
         violationTypeFormattedStr = 'Incoming Vehicle '
       } else if (geoFenceConfig.violation.violationTypeName == 'OUTBOUND') {
@@ -902,11 +902,11 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   }
 
   redirectToCreateGeofence() {
-    this.router.navigate(['screens/trip-mgmt/geofence-create']);
+    this.router.navigate(['screens/vehicle-mgmt/geofence-create']);
   }
 
   redirectToEditGeofence() {
-    this.router.navigate(['screens/trip-mgmt/geofence-edit']);
+    this.router.navigate(['screens/vehicle-mgmt/geofence-edit']);
   }
 
   afterTabSelected(tab: string) {

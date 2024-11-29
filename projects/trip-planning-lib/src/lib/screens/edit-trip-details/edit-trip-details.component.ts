@@ -571,7 +571,7 @@ export class EditTripDetailsComponent implements OnInit {
     };
 
     this.route.navigate(
-      ['/screens/trip-planning/edit-trip-vehicle-details'],
+      ['/screens/driver-mgmt/edit-trip-vehicle-details'],
       { queryParams: reqData }
     );
   }
@@ -634,7 +634,7 @@ export class EditTripDetailsComponent implements OnInit {
           action: 'edit'
         }
       });
-      this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
+      this.route.navigateByUrl('/screens/driver-mgmt/dashboard-planned-trip')
 
     }, (error) => {
       if (error.error.title === 'PLAN_TRIP_ALREADY_EXIST') {

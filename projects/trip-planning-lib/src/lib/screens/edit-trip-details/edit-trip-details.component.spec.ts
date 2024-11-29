@@ -280,7 +280,7 @@ describe('EditTripDetailsComponent', () => {
 
     expect(mockPlanTripControllerService.updatePlannedTripUsingPUT).toHaveBeenCalled();
     expect(mockMatDialog.open).toHaveBeenCalled();
-    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/trip-planning/dashboard-planned-trip');
+    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/driver-mgmt/dashboard-planned-trip');
     flush();
   }));
 
@@ -519,7 +519,7 @@ describe('EditTripDetailsComponent', () => {
 
     expect(mockPlanTripControllerService.updatePlannedTripUsingPUT).toHaveBeenCalled();
     expect(mockMatDialog.open).toHaveBeenCalled();
-    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/trip-planning/dashboard-planned-trip');
+    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/driver-mgmt/dashboard-planned-trip');
   }));
 
   it('should handle error when saving edit trip details', fakeAsync(() => {
@@ -638,7 +638,7 @@ describe('EditTripDetailsComponent', () => {
 
     expect(mockPlanTripControllerService.updatePlannedTripUsingPUT).toHaveBeenCalled();
     expect(mockMatDialog.open).toHaveBeenCalled();
-    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/trip-planning/dashboard-planned-trip');
+    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/driver-mgmt/dashboard-planned-trip');
   }));
 
   it('should handle error when saving edit trip details', fakeAsync(() => {
@@ -954,7 +954,7 @@ describe('EditTripDetailsComponent', () => {
   //     123, jasmine.objectContaining(expectedObj)
   //   );
   
-  //   expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/trip-planning/dashboard-planned-trip');
+  //   expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/driver-mgmt/dashboard-planned-trip');
   // }));
   
   

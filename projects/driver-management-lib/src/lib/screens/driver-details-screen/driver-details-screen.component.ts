@@ -154,7 +154,7 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
       // this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.selectedDriver = user;
         this.intercom.setPersist('selectedDriver', user);
-        // this.router.navigateByUrl(`/screens/driver-mgmt/driver-details`);
+        // this.router.navigateByUrl(`/screens/driver-mgmt/driver-monitoring`);
       // });
     } else {
       this.intercom.setPersist('selectedDriver', user);

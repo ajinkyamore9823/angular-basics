@@ -357,7 +357,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
   }
 
   onCancelClick() {
-    this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
+    this.route.navigateByUrl('/screens/driver-mgmt/dashboard-planned-trip')
   }
 
   showSummaryScreen(){
@@ -684,7 +684,7 @@ export class TripPlanningComponent implements OnInit, OnDestroy {
           selectedDropData: this.selectedDropData
         }
       });
-      this.route.navigateByUrl('/screens/trip-planning/dashboard-planned-trip')
+      this.route.navigateByUrl('/screens/driver-mgmt/dashboard-planned-trip')
 
     }, (error) => {
       if (error.error.title === 'PLAN_TRIP_ALREADY_EXIST') {
