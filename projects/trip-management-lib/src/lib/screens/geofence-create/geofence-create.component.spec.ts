@@ -17,6 +17,7 @@ import * as Atlas from 'azure-maps-control';// Import Azure Maps library or mock
 import * as AtlasRest from 'azure-maps-rest'; // Import Azure Maps REST library or mock it
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools'; // Import Azure Maps Drawing Tools library or mock it
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
 
 
 const createMockAbstractControl = (): Partial<AbstractControl> => ({
@@ -4423,6 +4424,276 @@ describe('ngOnInit', () => {
     expect(addEventListenerSpy.calls.argsFor(1)[0]).toBe('click');
   });
 });
+it('should handle validation when selectedAssetTypeOption is DEVICE and geoFenceId is set', () => {
+  component.geoFenceId = 123;
+  component.selectedAssetTypeOption = component.DEVICE;
+  component.selectedFilterTypeOption = component.DEVICES;
+  component.selectedDevices = [];
+  
+  const intercomService: any = component['intercom'];
+  spyOn(intercomService, 'showToaster');
+  spyOn(component, 'saveAssetMappingDetails');
 
+  component.geoFenceAssetMappingValidation();
+
+  expect(intercomService.showToaster).toHaveBeenCalledWith(
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_MISSING_DETAILS',
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_ASSET_VEHICLE',
+    'ERROR'
+  );
+  expect(component.saveAssetMappingDetails).not.toHaveBeenCalled();
+});
+
+it('should handle DEVICE asset mapping with valid data', () => {
+  component.geoFenceId = 123;
+  component.selectedAssetTypeOption = component.DEVICE;
+  component.selectedFilterTypeOption = component.DEVICES;
+  component.selectedDevices = [
+    { deviceId: '1' },
+    { deviceId: '2' },
+    { deviceId: '2' } // Duplicate to test filtering
+  ];
+  component.filterCriteriaForDevices = {
+    deviceTypeId: '456',
+    selectedConnectionStatus: '',
+    selectedAgencies: '',
+    selectedDevicePositions: '',
+    selectedOperators: '',
+    selectedFaultsStatus: '',
+    selectedOperationalStatus: ''
+  };
+
+  spyOn(component, 'saveAssetMappingDetails');
+
+  component.geoFenceAssetMappingValidation();
+
+  expect(component.saveAssetMappingDetails).toHaveBeenCalledWith({
+    assetTypeName: 'DEVICE',
+    geofenceId: 123,
+    assetIds: ['1', '2'],
+    deviceTypeId: 456
+  });
+});
+
+it('should handle VEHICLE asset mapping with valid data', () => {
+  component.geoFenceId = 123;
+  component.selectedAssetTypeOption = component.VEHICLE;
+  component.selectedVehiclesList = ['VIN1', 'VIN2'];
+
+  spyOn(component, 'saveAssetMappingDetails');
+
+  component.geoFenceAssetMappingValidation();
+
+  expect(component.saveAssetMappingDetails).toHaveBeenCalledWith({
+    assetTypeName: 'VEHICLE',
+    geofenceId: 123,
+    assetIds: ['VIN1', 'VIN2']
+  });
+});
+
+it('should show error when VEHICLE is selected but no vehicles are selected', () => {
+  component.geoFenceId = 123;
+  component.selectedAssetTypeOption = component.VEHICLE;
+  component.selectedVehiclesList = [];
+
+  const intercomService: any = component['intercom'];
+  spyOn(intercomService, 'showToaster');
+  spyOn(component, 'saveAssetMappingDetails');
+
+  component.geoFenceAssetMappingValidation();
+
+  expect(intercomService.showToaster).toHaveBeenCalledWith(
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.FILL_MISSING_DETAILS',
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SELECT_ASSET_VEHICLE',
+    'ERROR'
+  );
+  expect(component.saveAssetMappingDetails).not.toHaveBeenCalled();
+});
+
+it('should handle viewSelectedForVehicleClick error', () => {
+  const errorResponse = { status: 404, error: { detail: 'Error' } };
+  
+  spyOn(component.vehicleResourceService, 'getAllVehicleDetailsUsingGET')
+    .and.returnValue(throwError(errorResponse));
+  spyOn(component['ngxSpinnerService'], 'hide');
+  spyOn(component.intercom, 'showToaster');
+  
+  component.viewSelectedForVehicleClick();
+  
+  expect(component['ngxSpinnerService'].hide).toHaveBeenCalled();
+  expect(component.intercom.showToaster).toHaveBeenCalledWith(
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLE_LOADING_FAILED',
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.VEHICLE_LOADING_FAILED_DUE',
+    'ERROR'
+  );
+});
+
+it('should handle pagination and filtering methods', () => {
+  // Page size selection
+  const pageSizeEvent = { value: 20 };
+  spyOn(component, 'getVehicleList');
+  
+  component.afterSelectingPageSizeForVehicle(pageSizeEvent);
+  expect(component.selectedPageSizeForVehicle).toBe(20);
+  expect(component.getVehicleList).toHaveBeenCalled();
+
+  // Page selection
+  component.afterPageSelectedForVehicle(3);
+  expect(component.VEHICLE_CURR_PAGE).toBe(3);
+  expect(component.getVehicleList).toHaveBeenCalledTimes(2);
+
+  // Vehicle type selection
+  spyOn(component, 'getFiltersForSort');
+  component.afterSelectingVehicleType({ value: 'type1' });
+  expect(component.selectedVehicleType).toBe('type1');
+  expect(component.getFiltersForSort).toHaveBeenCalled();
+
+  // Fuel type selection 
+  component.afterSelectingFuelType({ value: 'fuel1' });
+  expect(component.selectedFuelType).toBe('fuel1');
+  expect(component.getFiltersForSort).toHaveBeenCalledTimes(2);
+
+  // Vehicle brand selection
+  component.afterSelectingVehicleBrand({ value: ['brand1'] });
+  expect(component.selectedVehicleBrands).toEqual(['brand1']);
+
+  // Close vehicle brand
+  component.onCloseVehicleBrand();
+  expect(component.getFiltersForSort).toHaveBeenCalledTimes(3);
+
+  // Apply filters
+  component.paginationOfVehicle = { resetPage: jasmine.createSpy('resetPage') };
+  component.applyAssetMappingFilters();
+  expect(component.VEHICLE_CURR_PAGE).toBe(1);
+  expect(component.paginationOfVehicle.resetPage).toHaveBeenCalled();
+  expect(component.getVehicleList).toHaveBeenCalledTimes(3);
+});
+
+it('should handle vehicle checkbox selection', () => {
+  component.selectedVehiclesList = ['VIN1'];
+  spyOn(component, 'handleSelectedVehicle');
+  
+  // Add new VIN
+  component.onClickOfVehicleCheckBox({ vin: 'VIN2' });
+  expect(component.selectedVehiclesList).toEqual(['VIN1', 'VIN2']);
+  
+  // Remove existing VIN
+  component.onClickOfVehicleCheckBox({ vin: 'VIN1' });
+  expect(component.selectedVehiclesList).toEqual(['VIN2']);
+  
+  expect(component.handleSelectedVehicle).toHaveBeenCalledTimes(2);
+});
+
+it('should handle key events', () => {
+  const event = { 
+    key: 'Enter',
+    preventDefault: jasmine.createSpy('preventDefault')
+  };
+  spyOn(component, 'mapSearch');
+  
+  component.preventKeyEvents(event);
+  
+  expect(event.preventDefault).toHaveBeenCalled();
+  expect(component.mapSearch).toHaveBeenCalled();
+});
+
+it('should handle pagination for selected vehicles', () => {
+  spyOn(component, 'handlePaginationForSelectedVehicle');
+  
+  component.afterPageSelectedForSelectedVeh(5);
+  expect(component.CURR_PAGE_SELECTED_VEH).toBe(5);
+
+  component.afterSelectingPageSizeForSelectedVeh({ value: 20 });
+  expect(component.CURR_PAGE_SELECTED_VEH).toBe(1);
+  expect(component.selectedPageSizeForSelectedVeh).toBe(20);
+  expect(component.handlePaginationForSelectedVehicle).toHaveBeenCalled();
+});
+it('should not open confirmation popup when no reset conditions are met', () => {
+  // Clear all conditions that would trigger reset
+  component.fromDate = null;
+  component.toDate = null;
+  component.secondFormGroup.get('location').setValue('');
+  component.secondFormGroup.get('location').markAsPristine();
+  component.selectedViolationTypeOption = null;
+  component.selectedAlertTypeOption = null;
+ 
+  // Need to spy after setting up conditions since translateService.instant is called regardless
+  spyOn(component, 'openConfirmationPopup');
+  spyOn(component.translateService, 'instant').and.callFake((key) => key);
+ 
+  component.resetMapSetting();
+ 
+  expect(component.openConfirmationPopup).not.toHaveBeenCalled();
+ });
+ 
+ it('should open confirmation popup when only fromDate is set', () => {
+  component.fromDate = new Date();
+  component.toDate = null;
+  component.secondFormGroup.get('location').setValue('');
+  component.selectedViolationTypeOption = null;
+  component.selectedAlertTypeOption = null;
+ 
+  spyOn(component, 'openConfirmationPopup');
+  spyOn(component.translateService, 'instant').and.callFake((key) => key);
+ 
+  component.resetMapSetting();
+ 
+  expect(component.openConfirmationPopup).toHaveBeenCalledWith(
+    'GEOFENCE_DETAILS',
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_RESET',
+    'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.CONFIRM_RESET_DESC'
+  );
+ });
+ it('should get filtered dropdown data with all parameters undefined', () => {
+  const mockResponse = new HttpResponse({
+    body: {
+      vehicleTypes: ['type1', 'type2'],
+      brands: ['brand1', 'brand2'], 
+      fuelTypes: ['fuel1', 'fuel2']
+    }
+  });
+ 
+  spyOn(component.vehicleResourceService, 'getFilteredDropdownDataUsingGET')
+    .and.returnValue(of(mockResponse));
+ 
+  component.getFiltersForSort();
+ 
+  expect(component.vehicleResourceService.getFilteredDropdownDataUsingGET)
+    .toHaveBeenCalledWith(component.selectedCustomerId, undefined, undefined, undefined);
+  expect(component.vehicleTypes).toEqual(undefined);
+  expect(component.vehicleBrands).toEqual(undefined);
+  expect(component.fuelTypes).toEqual(undefined);
+ });
+ 
+ it('should get filtered dropdown data with all parameters defined', () => {
+  component.selectedVehicleBrands = ['brand1', 'brand2'];
+  component.selectedFuelType = 'fuel1';
+  component.selectedVehicleType = 'type1';
+ 
+  const mockResponse = new HttpResponse({
+    body: {
+      vehicleTypes: ['type1'],
+      brands: ['brand1'],
+      fuelTypes: ['fuel1']
+    }
+  });
+ 
+  spyOn(component.vehicleResourceService, 'getFilteredDropdownDataUsingGET')
+    .and.returnValue(of(mockResponse));
+ 
+  component.getFiltersForSort();
+ 
+  expect(component.vehicleResourceService.getFilteredDropdownDataUsingGET)
+    .toHaveBeenCalledWith(
+      component.selectedCustomerId,
+      'brand1,brand2',
+      'fuel1', 
+      'type1'
+    );
+  expect(component.vehicleTypes).toEqual(undefined);
+  expect(component.vehicleBrands).toEqual(undefined);
+  expect(component.fuelTypes).toEqual(undefined);
+ });
+ 
 
 });
