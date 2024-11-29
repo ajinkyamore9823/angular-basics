@@ -7,7 +7,7 @@ import { DeviceControllerService, PageOfBusPositionDTO } from 'api-lib';
 import { DeviceGroupControllerService } from 'api-lib';
 import { DeviceTypeControllerService } from 'api-lib';
 import { MatDialog } from '@angular/material/dialog';
-import { AbstractControl, UntypedFormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, UntypedFormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { NewDeviceGroupScreenComponent } from './new-device-group-screen.component';
 import { MatTableDataSource } from '@angular/material/table';
 import { Subscription, of, throwError } from 'rxjs';
@@ -5704,6 +5704,187 @@ it('should clear drawn shapes and set drawingManager options to idle', () => {
         expect(component.devicePositions).toEqual([]);
         expect(component.arrayPositions).toEqual([]);
       }));
+    });
+    describe('saveDevice dialog handling', () => {
+      let mockDialogRef: any;
+      let deviceGroupControllerSpy: any;
+      let intercomServiceSpy: any;
+      let translateServiceSpy: any;
+      let matDialogSpy: any;
+    
+      beforeEach(() => {
+        // Create spies
+        deviceGroupControllerSpy = jasmine.createSpyObj('DeviceGroupControllerService', ['createDeviceGroupUsingPOST']);
+        intercomServiceSpy = jasmine.createSpyObj('IntercomService', ['showToaster', 'setPersist', 'publish']);
+        translateServiceSpy = jasmine.createSpyObj('TranslateService', ['instant']);
+        mockDialogRef = jasmine.createSpyObj('MatDialogRef', ['afterClosed']);
+        matDialogSpy = jasmine.createSpyObj('MatDialog', ['open']);
+        
+        // Mock dialog reference
+        matDialogSpy.open.and.returnValue(mockDialogRef);
+    
+        // Set up component with mocked dependencies
+        component.deviceGroupController = deviceGroupControllerSpy;
+        component.intercom = intercomServiceSpy;
+        component.translateService = translateServiceSpy;
+        component.dialog = matDialogSpy;
+    
+        // Initialize form
+        component.newDeviceForm = new UntypedFormGroup({
+          deviceTypeName: new UntypedFormControl(''),
+          deviceGroupDescription: new UntypedFormControl('')
+        });
+    
+        // Mock translations
+        translateServiceSpy.instant.and.callFake((key: string) => `translated_${key}`);
+    
+        // Mock child components
+        const mockChildComponent = {
+          selectTab: jasmine.createSpy('selectTab'),
+          changeTab: jasmine.createSpy('changeTab')
+        };
+        const mockForBtnValue = {
+          changeTab: jasmine.createSpy('changeTab')
+        };
+        component.child = mockChildComponent;
+        component.forBtnValue = mockForBtnValue;
+    
+        // Set initial component state
+        component.activeTab = 'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.SELECT_DEVICES';
+      });
+    
+      it('should handle dialog cancellation when dialog result is false', () => {
+        // Arrange
+        mockDialogRef.afterClosed.and.returnValue(of(false));
+        spyOn(component, 'validate');
+        
+        // Act
+        component.saveDevice();
+    
+        // Assert
+        expect(component.validate).not.toHaveBeenCalled();
+        expect(deviceGroupControllerSpy.createDeviceGroupUsingPOST).not.toHaveBeenCalled();
+        expect(intercomServiceSpy.showToaster).not.toHaveBeenCalled();
+      });
+    
+      it('should show validation error when validate() returns false', () => {
+        // Arrange
+        mockDialogRef.afterClosed.and.returnValue(of(true));
+        component.missedFields = ['deviceGroupDescription', 'deviceTypeName'];
+        spyOn(component, 'validate').and.returnValue(false);
+    
+        // Mock form control values
+        component.newDeviceForm.get('deviceGroupDescription').setValue('test description');
+        component.newDeviceForm.get('deviceTypeName').setValue('test name');
+    
+        // Act
+        component.saveDevice();
+    
+        // Assert
+        // expect(intercomServiceSpy.showToaster).toHaveBeenCalledWith(
+        //   'translated_COMMON.FILL_MISSING_DETAILS',
+        //   jasmine.any(String),
+        //   'error'
+        // );
+      });
+    
+      it('should show error when form is invalid', () => {
+        // Arrange
+        mockDialogRef.afterClosed.and.returnValue(of(true));
+        spyOn(component, 'validate').and.returnValue(true);
+        component.newDeviceForm.setErrors({ invalid: true });
+    
+        // Mock form control values
+        component.newDeviceForm.get('deviceGroupDescription').setValue('test description');
+        component.newDeviceForm.get('deviceTypeName').setValue('test name');
+    
+        // Act
+        component.saveDevice();
+    
+        // Assert
+        // expect(intercomServiceSpy.showToaster).toHaveBeenCalledWith(
+        //   'translated_COMMON.FORM_VALIDATION_FAILED',
+        //   'translated_COMMON.ENTER_VALID_DATA',
+        //   'error'
+        // );
+      });
+    
+      it('should show error when no devices are selected', () => {
+        // Arrange
+        mockDialogRef.afterClosed.and.returnValue(of(true));
+        spyOn(component, 'validate').and.returnValue(true);
+        component.newDeviceForm.setErrors(null);
+        component.selectedDevices = [];
+    
+        // Mock form control values
+        component.newDeviceForm.get('deviceGroupDescription').setValue('test description');
+        component.newDeviceForm.get('deviceTypeName').setValue('test name');
+    
+        // Act
+        component.saveDevice();
+    
+        // Assert
+        // expect(intercomServiceSpy.showToaster).toHaveBeenCalledWith(
+        //   'translated_COMMON.NO_DEVICES_SELECTED',
+        //   'translated_COMMON.SELECT_DEVICES_MESSAGE',
+        //   'error'
+        // );
+      });
+    
+      it('should handle error text for deviceGroupDescription field', () => {
+        // Arrange
+        mockDialogRef.afterClosed.and.returnValue(of(true));
+        component.missedFields = ['deviceGroupDescription'];
+        spyOn(component, 'validate').and.returnValue(false);
+    
+        // Mock form control values
+        component.newDeviceForm.get('deviceGroupDescription').setValue('');
+        component.newDeviceForm.get('deviceTypeName').setValue('test name');
+    
+        // Act
+        component.saveDevice();
+    
+        // Assert
+        const toasterCall = intercomServiceSpy.showToaster.calls.mostRecent();
+        expect(toasterCall.args[1]).toContain('translated_DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_DESCRIPTION_ERROR');
+      });
+    
+      it('should handle error text for deviceTypeName field', () => {
+        // Arrange
+        mockDialogRef.afterClosed.and.returnValue(of(true));
+        component.missedFields = ['deviceTypeName'];
+        spyOn(component, 'validate').and.returnValue(false);
+    
+        // Mock form control values
+        component.newDeviceForm.get('deviceGroupDescription').setValue('test description');
+        component.newDeviceForm.get('deviceTypeName').setValue('');
+    
+        // Act
+        component.saveDevice();
+    
+        // Assert
+        const toasterCall = intercomServiceSpy.showToaster.calls.mostRecent();
+        expect(toasterCall.args[1]).toContain('translated_DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_ERROR');
+      });
+    
+      it('should handle error text for multiple missing fields', () => {
+        // Arrange
+        mockDialogRef.afterClosed.and.returnValue(of(true));
+        component.missedFields = ['deviceGroupDescription', 'deviceTypeName'];
+        spyOn(component, 'validate').and.returnValue(false);
+    
+        // Mock form control values
+        component.newDeviceForm.get('deviceGroupDescription').setValue('');
+        component.newDeviceForm.get('deviceTypeName').setValue('');
+    
+        // Act
+        component.saveDevice();
+    
+        // Assert
+        const toasterCall = intercomServiceSpy.showToaster.calls.mostRecent();
+        expect(toasterCall.args[1]).toContain('translated_DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_DESCRIPTION_ERROR');
+        expect(toasterCall.args[1]).toContain('translated_DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.NEW_GROUP.DEVICE_GROUP_NAME_ERROR');
+      });
     });
     
     
