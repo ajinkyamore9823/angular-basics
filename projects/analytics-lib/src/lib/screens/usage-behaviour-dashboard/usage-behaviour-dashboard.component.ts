@@ -32,7 +32,9 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   @ViewChild(MatMenuTrigger, { static: true, read: ElementRef })
   userMenu: ElementRef<HTMLElement>;
   @ViewChild("rangePickerCal") rangePickerCal:any;
-  minDate: Date = new Date(new Date().setFullYear(new Date().getFullYear() - 1));
+  minDate: Date = new Date(
+    new Date().setFullYear(new Date().getFullYear() - 1) + + 24 * 60 * 60 * 1000
+  );
   maxDate: Date = new Date();
   drillDownChartData: any;
   selectedCard: string = 'user';
@@ -117,7 +119,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       startDate = startDate.toLocaleDateString('en-ca', options2);
       endDate = endDate.toLocaleDateString('en-ca', options2);
 
-      this.usageBehaviourResourceService.timeSpentByAppUsingGET(this.selectedApp,startDate,endDate).subscribe((resp)=>{
+      this.usageBehaviourResourceService.timeSpentByAppUsingGET(this.selectedApp,this.startDate,this.endDate).subscribe((resp)=>{
         this.timeData=resp;
         this.totalTimeGraph();
       })
@@ -398,8 +400,18 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           }
           else
           {
-            const date=new Date(app.date);
-            return date.toLocaleString('end-US',{weekday: 'short'});
+            if(this.timeData.interval=='Day')
+            {
+              let today= new Date();
+              let thisYear = today.getFullYear();
+              let completeDate = new Date(`${app.date}, ${thisYear}`);
+              if(completeDate > today)
+              {
+                completeDate = new Date(`${app.date}, ${thisYear-1}`);
+              }
+              return completeDate.toLocaleString('end-US',{weekday: 'short'});
+            }
+            return app.date;
           }
         }),
         labels: {
