@@ -339,9 +339,9 @@ export class UnitScreenComponent implements OnInit {
 
       successPopup.afterClosed().subscribe((d) => {
         if (!isLanguageChange) {
-          this.router.navigate(['/screens/role-mgmt/account-settings'])
+          this.router.navigate(['/screens/identity-and-governance/account-settings'])
         } else {
-          this.router.navigate(['/screens/role-mgmt/account-settings']).then(() => {
+          this.router.navigate(['/screens/identity-and-governance/account-settings']).then(() => {
             this.intercomService.setPersist('selectedUserLanguage', this.languageForm.controls['language']?.value);
             this.translateService.use(this.languageForm.controls['language']?.value?.code);
             window.location.reload();
@@ -359,7 +359,7 @@ export class UnitScreenComponent implements OnInit {
   //on cancel click.
   cancelClick() {
     if (this.checkValuesWithOriginals()) {
-      this.router.navigate(['/screens/role-mgmt/account-settings']);
+      this.router.navigate(['/screens/identity-and-governance/account-settings']);
     } else {
       const confirmationPopupForCancel = this.dialog.open(PopupComponent, {
         data: {
@@ -374,7 +374,7 @@ export class UnitScreenComponent implements OnInit {
       confirmationPopupForCancel.afterClosed().subscribe((d) => {
         if (d.data === "success") {
           this.isCancelConfirmClicked = true;
-          this.router.navigate(['/screens/role-mgmt/account-settings']);
+          this.router.navigate(['/screens/identity-and-governance/account-settings']);
         }
       });
     }
@@ -391,7 +391,7 @@ export class UnitScreenComponent implements OnInit {
   // if we get previous ref then will go there else go to dashboard.(Function not in use anymore)
   // manageRedirection() {
   //   let previousUrl = this.routerEventsService.getPreviousUrl();
-  //   if (previousUrl && previousUrl !== '/screens/role-mgmt/user-settings') {
+  //   if (previousUrl && previousUrl !== '/screens/identity-and-governance/user-settings') {
   //     this.location.back();
   //   } else {
   //     this.router.navigate(['/screens/dashboard'])

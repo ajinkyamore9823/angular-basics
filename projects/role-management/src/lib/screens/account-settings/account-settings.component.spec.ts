@@ -78,7 +78,7 @@ describe('AccountSettingsComponent', () => {
     const router = component['router']; 
     const navigateSpy = spyOn(router, 'navigate');
     component.navigateToEditAccount();
-    expect(navigateSpy).toHaveBeenCalledWith(['/screens/role-mgmt/user-settings']);
+    expect(navigateSpy).toHaveBeenCalledWith(['/screens/identity-and-governance/user-settings']);
   });
 
   

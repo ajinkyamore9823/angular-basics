@@ -34,20 +34,7 @@ export class NavSidebarComponent implements OnInit {
       "menuDisplayNameKey": "K_MENU_DASHBOARD",
       "authorities": ["dashboard:view-dashboard"]
     }]
-  }, {
-    "menuGroupId": 3,
-    "groupName": "Role Management",
-    "imageUrl": "assets/img/Role.svg",
-    "toolTip": "Role Management",
-    "menuDisplayNameKey": "K_MENU_ROLE_MANAGEMENT",
-    "menuItems": [{
-      "menuId": 2,
-      "menuName": "Role Management",
-      "pathUrl": "/screens/role-mgmt/role-privileges",
-      "menuDisplayNameKey": "K_MENU_ROLE_MANAGEMENT",
-      "authorities": ["roles:view-all-roles", "roles:view-my-roles", "roles:create-role", "roles:update-role"]
-    }]
-  }, {
+  },{
     "menuGroupId": 4,
     "groupName": "Device Management",
     "imageUrl": "assets/img/Device.svg",
@@ -220,6 +207,13 @@ export class NavSidebarComponent implements OnInit {
       "pathUrl": "/screens/identity-and-governance/user-details",
       "menuDisplayNameKey": "K_MENU_USER_MANAGEMENT",
       "authorities": ["users:user-activation", "users:view-all-users", "users:view-user-profile", "users:role-mapping", "users:create-user", "users:update-user"]
+    },
+    {
+      "menuId": 244,
+      "menuName": "Role Management",
+      "pathUrl": "/screens/identity-and-governance/role-privileges",
+      "menuDisplayNameKey": "K_MENU_ROLE_MANAGEMENT",
+      "authorities": ["roles:view-all-roles", "roles:view-my-roles", "roles:create-role", "roles:update-role"]
     }]
   }];
   // @ViewChild(CdkAccordion) cdkSideNav = CdkAccordion;

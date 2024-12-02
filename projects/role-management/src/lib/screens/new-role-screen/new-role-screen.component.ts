@@ -77,7 +77,7 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
   }
 
   cancleClicked() {
-    this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+    this.router.navigateByUrl('/screens/identity-and-governance/role-privileges');
   }
 
   validate() {
@@ -141,14 +141,14 @@ export class NewRoleScreenComponent implements OnInit, OnDestroy {
         (resp) => {
           this.intercom.setPersist('selectedRole', resp);
           this.intercom.showToaster(updated_success, updated_role_created, TOASTER_TYPES.SUCCESS);
-          this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+          this.router.navigateByUrl('/screens/identity-and-governance/role-privileges');
           return resp;
         },
         (err) => {
           if (err.status === 201) {
             this.intercom.setPersist('selectedRole', err);
             this.intercom.showToaster(updated_success, updated_role_created, TOASTER_TYPES.SUCCESS);
-            this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+            this.router.navigateByUrl('/screens/identity-and-governance/role-privileges');
             return;
           }
           let title = this.translateService.instant(this.FAILED_TO_CREATE_ROLE);

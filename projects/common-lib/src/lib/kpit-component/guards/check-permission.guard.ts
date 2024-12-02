@@ -29,8 +29,6 @@ export class CheckPermissionGuard  {
     let userAuthority = this.userPermissionSerive.checkAuthority(
       route.data?.requiredPermission
     );
-    return checkMenuGroup && (route.data?.requiredPermission
-      ? userAuthority
-      : true);
+    return checkMenuGroup && (route.data?.requiredPermission ? userAuthority : true);
   }
 }

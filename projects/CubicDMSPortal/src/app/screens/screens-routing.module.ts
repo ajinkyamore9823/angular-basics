@@ -95,7 +95,7 @@ const routes: Routes = [
         },
       },
       {
-        path: 'role-mgmt',
+        path: 'identity-and-governance',
         loadChildren: () => import('../role-management/role-management.module').then(m => m.RoleManagementModule),
         data: {
           breadcrumb: 'Dashboard',
@@ -127,14 +127,6 @@ const routes: Routes = [
           subTitle: 'Trip Management'
         },
       },
-      // {
-      //   path: 'trip-mgmt',
-      //   loadChildren: () => import('../trip-management/trip-management.module').then(m => m.TripManagementModule),
-      //   data: {
-      //     breadcrumb: 'Trip Management',
-      //     subTitle: 'Trip Management'
-      //   },
-      // },
       {
         path: 'data-science',
         loadChildren: () => import('../trip-management/trip-management.module').then(m => m.TripManagementModule),
