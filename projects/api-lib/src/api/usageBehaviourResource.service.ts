@@ -245,10 +245,6 @@ export class UsageBehaviourResourceService {
             throw new Error('Required parameter application was null or undefined when calling getSummaryUsingGET.');
         }
 
-        if (filter === null || filter === undefined) {
-            throw new Error('Required parameter filter was null or undefined when calling getSummaryUsingGET.');
-        }
-
         if (fromDate === null || fromDate === undefined) {
             throw new Error('Required parameter fromDate was null or undefined when calling getSummaryUsingGET.');
         }

@@ -3008,6 +3008,24 @@
       "USERS":"Usuarias",
       "FEATURE_NAME": "Nombre de la característica",
       "AVG_TIME_SPENT": "Promedio Tiempo invertido"
+    },
+    "PATH_ANALYSIS": {
+      "PATH_ANALYSIS": "Análisis de Ruta",
+      "PATH_ANALYSIS_BREADCRUMB": "Análisis > Análisis de Ruta",
+      "TOTAL_USERS": "Usuarios Totales",
+      "TOTAL_DRIVES": "Paseos Totales",
+      "AVG_DRIVE_DURATION": "Duración media del paseo",
+      "SELECT_START": "Seleccione un punto de partida y eventos para ver la ruta del usuario",
+      "CLEAR_EVENTS": "Limpiar eventos",
+      "START_POINT": "Punto de partida",
+      "APPLICATION": "Aplicación",
+      "STEP_1": "Paso 1",
+      "STEP_2": "Paso 2",
+      "STEP_3": "Paso 3",
+      "STEP_4": "Paso 4",
+      "SELECT_2_EVENTS_MAX": "Seleccione máximo 2 eventos",
+      "SELECT_APPLICATION": "Seleccione Aplicación",
+      "SELECT_EVENT": "Seleccione Evento"
     }
   },
   "COMMON": {

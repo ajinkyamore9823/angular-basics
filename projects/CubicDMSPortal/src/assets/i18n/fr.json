@@ -2891,6 +2891,24 @@
       "USERS":"Utilisatrices",
       "FEATURE_NAME": "Nom de la fonctionnalité",
       "AVG_TIME_SPENT": "Moy. Temps passé"
+    },
+    "PATH_ANALYSIS": {
+      "PATH_ANALYSIS": "Analyse de Parcours",
+      "PATH_ANALYSIS_BREADCRUMB": "Analytique > Analyse de Parcours",
+      "TOTAL_USERS": "Utilisateurs Totales",
+      "TOTAL_DRIVES": "Conduites Totales",
+      "AVG_DRIVE_DURATION": "Durée moyenne de conduite",
+      "SELECT_START": "Sélectionnez un point de départ et des événements pour voir le parcours de l'utilisateur",
+      "CLEAR_EVENTS": "Effacer les événements",
+      "START_POINT": "Point de départ",
+      "APPLICATION": "Application",
+      "STEP_1": "Étape 1",
+      "STEP_2": "Étape 2",
+      "STEP_3": "Étape 3",
+      "STEP_4": "Étape 4",
+      "SELECT_2_EVENTS_MAX": "Sélectionnez maximum 2 événements",
+      "SELECT_APPLICATION": "Sélectionnez Application",
+      "SELECT_EVENT": "Sélectionnez Événement"
     }
   },
   "COMMON": {

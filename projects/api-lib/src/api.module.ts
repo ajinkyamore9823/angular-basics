@@ -81,6 +81,7 @@ import { FleetResourceService } from './api/fleetResource.service';
 import { CertificateControllerService } from './api/certificateController.service';
 import { UnitPreferencesResourceService } from './api/unitPreferencesResource.service';
 import { UsageBehaviourResourceService } from './api/usageBehaviourResource.service';
+import { PathAnalysisResourceService } from './api/pathAnalysisResource.service';
 
 
 /*
@@ -163,7 +164,8 @@ import { UsageBehaviourResourceService } from './api/usageBehaviourResource.serv
     FleetResourceService,
     CertificateControllerService,
     UnitPreferencesResourceService,
-    UsageBehaviourResourceService
+    UsageBehaviourResourceService,
+    PathAnalysisResourceService
  ]
 })
 /*
