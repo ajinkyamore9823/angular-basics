@@ -113,7 +113,7 @@ describe('CustomerSelectionScreenComponent', () => {
     
     expect(userServcice.getCustomersByIdUsingGET).toHaveBeenCalledWith(1);
     expect(intercomServ.setPersist).toHaveBeenCalledWith('selectedCustomer', customer);
-    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/user-mgmt/user-details');
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/identity-and-governance/user-details');
   });
 
 });

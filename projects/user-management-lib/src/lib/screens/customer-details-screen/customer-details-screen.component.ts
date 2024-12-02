@@ -973,7 +973,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
 
 
   onCreateClicked() {
-    this.router.navigateByUrl('/screens/user-mgmt/new-customer');
+    this.router.navigateByUrl('/screens/identity-and-governance/new-customer');
   }
 
   // onEditClicked() {
@@ -1512,7 +1512,7 @@ export class CustomerDetailsScreenComponent implements OnInit {
   onHumbergClick() {
     // console.log('clicked from cusotmer');
 
-    this.router.navigateByUrl("/screens/user-mgmt/upload-ref-data");
+    this.router.navigateByUrl("/screens/identity-and-governance/upload-ref-data");
   }
   afterSelectingSortParams(event) {
     this.sortType = [];

@@ -35,19 +35,6 @@ export class NavSidebarComponent implements OnInit {
       "authorities": ["dashboard:view-dashboard"]
     }]
   }, {
-    "menuGroupId": 2,
-    "groupName": "User Management",
-    "imageUrl": "assets/img/User.svg",
-    "toolTip": "User Management",
-    "menuDisplayNameKey": "K_MENU_USER_MANAGEMENT",
-    "menuItems": [{
-      "menuId": 1,
-      "menuName": "User Management",
-      "pathUrl": "/screens/user-mgmt/user-details",
-      "menuDisplayNameKey": "K_MENU_USER_MANAGEMENT",
-      "authorities": ["users:user-activation", "users:view-all-users", "users:view-user-profile", "users:role-mapping", "users:create-user", "users:update-user"]
-    }]
-  }, {
     "menuGroupId": 3,
     "groupName": "Role Management",
     "imageUrl": "assets/img/Role.svg",
@@ -138,19 +125,6 @@ export class NavSidebarComponent implements OnInit {
       "authorities": ["file-mgmt:create-package-version", "file-mgmt:update-package-version", "file-mgmt:view-package-versions"]
     }]
   }, {
-    "menuGroupId": 8,
-    "groupName": "Customer Management",
-    "imageUrl": "assets/img/Customer.svg",
-    "toolTip": "Customer Management",
-    "menuDisplayNameKey": "K_MENU_CUSTOMER_MANAGEMENT",
-    "menuItems": [{
-      "menuId": 12,
-      "menuName": "Customer Management",
-      "pathUrl": "/screens/user-mgmt/customer-details",
-      "menuDisplayNameKey": "K_MENU_CUSTOMER_MANAGEMENT",
-      "authorities": ["customers:create-customer", "customers:manage-customer-access", "customers:view-customers", "customers:view-all-customers", "customers:update-customer"]
-    }]
-  }, {
     "menuGroupId": 9,
     "groupName": "Driver Management",
     "imageUrl": "assets/img/Fleet.svg",
@@ -226,18 +200,26 @@ export class NavSidebarComponent implements OnInit {
       "menuDisplayNameKey": "K_MENU_ELECTRIC_POWER_STEERING",
       "authorities": ["Trip Management-Electric Power Steering"]
     }]
-  }, {
-    "menuGroupId": 16,
-    "groupName": "Certificate Management",
-    "imageUrl": "assets/img/certificate-menu.png",
-    "toolTip": "Certificate Management",
-    "menuDisplayNameKey": "K_MENU_CERTIFICATE_MANAGEMENT",
+  },
+  {
+    "menuGroupId": 123,
+    "groupName": "Identity and Governance",
+    "imageUrl": "assets/img/User.svg",
+    "toolTip": "Identity and Governance",
+    "menuDisplayNameKey": "K_MENU_DATA_SCIENCE",
     "menuItems": [{
-      "menuId": 36,
-      "menuName": "Download Certificate",
-      "pathUrl": "/screens/certificate-management/download-certificate",
-      "menuDisplayNameKey": "K_MENU_DOWNLOAD_CERTIFICATE",
-      "authorities": ["certificate-management:download-certificate"]
+      "menuId": 12,
+      "menuName": "Customer Management",
+      "pathUrl": "/screens/identity-and-governance/customer-details",
+      "menuDisplayNameKey": "K_MENU_CUSTOMER_MANAGEMENT",
+      "authorities": ["customers:create-customer", "customers:manage-customer-access", "customers:view-customers", "customers:view-all-customers", "customers:update-customer"]
+    },
+    {
+      "menuId": 1,
+      "menuName": "User Management",
+      "pathUrl": "/screens/identity-and-governance/user-details",
+      "menuDisplayNameKey": "K_MENU_USER_MANAGEMENT",
+      "authorities": ["users:user-activation", "users:view-all-users", "users:view-user-profile", "users:role-mapping", "users:create-user", "users:update-user"]
     }]
   }];
   // @ViewChild(CdkAccordion) cdkSideNav = CdkAccordion;

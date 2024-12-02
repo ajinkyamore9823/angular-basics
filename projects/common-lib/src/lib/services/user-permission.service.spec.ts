@@ -41,7 +41,7 @@ describe('UserPermissionService', () => {
   it('should return true if library route is found in menuGroups', () => {
     const userData = {
       menuGroups: [
-        { menuItems: [{ pathUrl: '/screens/user-mgmt/user-details' }] },
+        { menuItems: [{ pathUrl: '/screens/identity-and-governance/user-details' }] },
       ],
     };
     intercomServiceSpy.getPersist.and.returnValue(userData);
@@ -53,7 +53,7 @@ describe('UserPermissionService', () => {
   it('should return false if library route is not found in menuGroups', () => {
     const userData = {
       menuGroups: [
-        { menuItems: [{ pathUrl: '/screens/user-mgmt/user-details' }] },
+        { menuItems: [{ pathUrl: '/screens/identity-and-governance/user-details' }] },
       ],
     };
     intercomServiceSpy.getPersist.and.returnValue(userData);

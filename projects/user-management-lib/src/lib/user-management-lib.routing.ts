@@ -30,7 +30,7 @@ const routes = [
     },
     {
         path: '**',
-        redirectTo: '/screens/user-mgmt/customer-selection',
+        redirectTo: '/screens/test-data/customer-selection',
         pathMath: 'full'
 
     }

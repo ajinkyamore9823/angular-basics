@@ -22,6 +22,9 @@ export class CheckPermissionGuard  {
       state.url.split("/")[2]
     );
 
+    // To-Do - Once BE is ready with menu changes - pls remove below line - 26 
+    checkMenuGroup = true;
+
     // to check if the user has the perticular authority to perform an action or not
     let userAuthority = this.userPermissionSerive.checkAuthority(
       route.data?.requiredPermission

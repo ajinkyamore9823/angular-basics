@@ -29,7 +29,7 @@ describe('CheckPermissionGuard', () => {
     let routeSnapshot: ActivatedRouteSnapshot = new ActivatedRouteSnapshot();
     let routerStateSnapshot: RouterStateSnapshot = jasmine.createSpyObj('RouterStateSnapshot', ['toString']);
 
-    routerStateSnapshot.url = '/screens/user-mgmt/user-details';
+    routerStateSnapshot.url = '/screens/identity-and-governance/user-details';
     routeSnapshot.data = {requiredPermission:'users:create-user'}
 
     userPermissionServiceSpy.checkMenuGroup.and.returnValue(true);
@@ -50,7 +50,7 @@ describe('CheckPermissionGuard', () => {
 
     userPermissionServiceSpy.checkMenuGroup.and.returnValue(true);
 
-    routerStateSnapshot.url = '/screens/user-mgmt/user-details';
+    routerStateSnapshot.url = '/screens/identity-and-governance/user-details';
 
     // Act
     const result = guard.canActivate(routeSnapshot, routerStateSnapshot);

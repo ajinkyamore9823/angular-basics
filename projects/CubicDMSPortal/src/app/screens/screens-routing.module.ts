@@ -22,15 +22,22 @@ const routes: Routes = [
           subTitle: 'Dashboard'
         },
       },
+      // {
+      //   path: 'user-mgmt',
+      //   loadChildren: () => import('../user-management/user-management.module').then(m => m.UserManagementModule),
+      //   data: {
+      //     breadcrumb: 'Dashboard',
+      //     subTitle: 'Dashboard'
+      //   },
+      // },
       {
-        path: 'user-mgmt',
+        path: 'identity-and-governance',
         loadChildren: () => import('../user-management/user-management.module').then(m => m.UserManagementModule),
         data: {
           breadcrumb: 'Dashboard',
           subTitle: 'Dashboard'
         },
       },
-
       {
         path: 'software-management',
         loadChildren: () => import('../software-management/software-management.module').then(m => m.SoftwareManagementModule),
