@@ -144,7 +144,7 @@
                     </div>
                 </div>
                 <div class="radio-btn">
-                    <mat-radio-group [(ngModel)]="selectedTime" (ngModelChange)="totalTimeGraph()">
+                    <mat-radio-group *ngIf="timeData?.averageTime?.length"[(ngModel)]="selectedTime" (ngModelChange)="totalTimeGraph()">
                         <mat-radio-button class="mr-8" [value]="timeData?.totalTimes?.length ? 'totalTime' : null" [checked]="timeData?.totalTimes?.length && selectedTime === 'totalTime'"
                         [disabled]="!timeData?.totalTimes?.length">{{'ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME' | translate}}</mat-radio-button>
                         <mat-radio-button [value]="timeData?.averageTime?.length ? 'averageTime' : null"
