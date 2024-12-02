@@ -139,6 +139,9 @@
                 <div class="header-class">
                     <div class="heading">{{ this.selectedApp === 'All Applications' ? ('ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME_SPENT_ON_EACH' | translate) : ('ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME_SPENT' | translate) }}</div>
                     <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.VISUAL_REPRESENTATION' | translate}}</div>
+                    <div class="no-data"  *ngIf="!timeData?.totalTimes?.length">
+                        {{'COMMON.NO_DATA_AVAILABLE' | translate}}
+                    </div>
                 </div>
                 <div class="radio-btn">
                     <mat-radio-group [(ngModel)]="selectedTime" (ngModelChange)="totalTimeGraph()">
@@ -156,6 +159,9 @@
                 <div class="header-class">
                     <div class="heading">{{'ANALYTICS.USAGE_BEHAVIOUR.USERS_BY_TIME' | translate}}</div>
                     <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.VISUAL_ILLUSTRATION' | translate}}</div>
+                    <div class="no-data"  *ngIf="!userByTime?.length">
+                        {{'COMMON.NO_DATA_AVAILABLE' | translate}}
+                      </div>
                 </div>
 
                 <div class="mt-70" id="Graph3"></div>
@@ -168,6 +174,9 @@
                 <div class="header-class">
                     <div class="heading">{{'ANALYTICS.USAGE_BEHAVIOUR.USER_ENGAGEMENT' | translate}}</div>
                     <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.MEASURE_OF' | translate}}</div>
+                    <div class="no-data" *ngIf="!drillDownChartData?.seriesData?.length">
+                        {{'COMMON.NO_DATA_AVAILABLE' | translate}}
+                    </div>
                 </div>
                 <div id="Graph4"></div>
             </div>
