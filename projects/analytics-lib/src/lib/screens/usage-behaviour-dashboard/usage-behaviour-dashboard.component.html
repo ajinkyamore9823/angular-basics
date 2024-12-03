@@ -41,7 +41,7 @@
                         </ng-template>
                       </mat-menu>
 
-                        <div class="event-input-like-box" #timeSelectDrop="matMenuTrigger" id="timeSelection" [matMenuTriggerFor]="timeSelectionMenu">
+                        <div class="event-input-like-box" #timeSelectDrop="matMenuTrigger" id="TimeSelectionMenu" [matMenuTriggerFor]="timeSelectionMenu">
                             <div class="dropdown-label-and-value" title="{{formatedDate}}">
                               {{selectedPeriod}}
                             </div>
@@ -54,7 +54,7 @@
 
                         <mat-menu class="path-analysis-menu-dropdown" #timeSelectionMenu="matMenu" xPosition="after">
                             <ng-template matMenuContent let-menuWidth="menuWidth">
-                              <div [style.min-width.px]="getWidthOfDropdown('timeSelection')">
+                              <div [style.min-width.px]="getWidthOfDropdown('TimeSelectionMenu')">
                                 
                                 <div class="app-select-dropdown">
                                   <div class="app-select-options">
