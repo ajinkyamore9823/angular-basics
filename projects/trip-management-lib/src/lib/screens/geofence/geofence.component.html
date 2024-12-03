@@ -66,7 +66,7 @@
                     (click)="onGeofenceDelete(selectedGeofence);" title="Delete Geofence"
                     [disabled]="!selectedGeofence?.geofenceBaseConfig || selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
                     <i class="fa fa-trash"></i></button>
-                <button type="button" class="kamp-primary-button" (click)="snav4.toggle(); openAllGeofence();"
+                <button type="button" class="kamp-primary-button" (click)="snav4.toggle();"
                     [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
                     {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIEW_ALL_GEOFENCE' | translate}}</button>
                 <button *ngIf="isEdit" type="button" class="kamp-primary-button" (click)="redirectToEditGeofence();"
