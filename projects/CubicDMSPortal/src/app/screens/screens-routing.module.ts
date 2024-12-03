@@ -71,14 +71,6 @@ const routes: Routes = [
         },
       },
       {
-        path: 'binary-upload',
-        loadChildren: () => import('../binary-upload/binary-upload.module').then(m => m.BinaryUploadModule),
-        data: {
-          breadcrumb: 'Software Management',
-          subTitle: 'Software Management'
-        },
-      },
-      {
         path: 'remote-software-management',
         loadChildren: () => import('../package-management/package-management.module').then(m => m.PackageManagementModule),
         data: {
@@ -92,6 +84,14 @@ const routes: Routes = [
         data: {
           breadcrumb: 'Dashboard',
           subTitle: 'Dashboard'
+        },
+      },
+      {
+        path: 'remote-software-management',
+        loadChildren: () => import('../binary-upload/binary-upload.module').then(m => m.BinaryUploadModule),
+        data: {
+          breadcrumb: 'Software Management',
+          subTitle: 'Software Management'
         },
       },
       {

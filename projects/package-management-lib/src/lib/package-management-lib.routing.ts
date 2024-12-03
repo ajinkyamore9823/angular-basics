@@ -4,7 +4,7 @@ import { PackagesScreenComponent } from './components/screens/packages-screen/pa
 
 const routes = [
     { path: 'packages', component: PackagesScreenComponent },
-    { path: '**', redirectTo: '/screens/remote-software-management/packages', pathMath: 'full' },
+    // { path: '**', redirectTo: '/screens/remote-software-management/packages', pathMath: 'full' },
 ];
 
 @NgModule({

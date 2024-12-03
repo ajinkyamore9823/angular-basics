@@ -91,6 +91,13 @@ export class NavSidebarComponent implements OnInit {
       "pathUrl": "/screens/remote-software-management/packages",
       "menuDisplayNameKey": "K_MENU_PACKAGE_MANAGEMENT",
       "authorities": ["packages:create-content", "packages:view-contents", "packages:create-package", "packages:update-package", "packages:view-all-packages", "packages:view-packages", "packages:update-content", "packages:view-all-contents", "packages:upload-content", "packages:approve-package"]
+    },
+    {
+      "menuId": 8,
+      "menuName": "Binary File Upload",
+      "pathUrl": "/screens/remote-software-management/binary-packages",
+      "menuDisplayNameKey": "K_MENU_BINARY_FILE_UPLOAD",
+      "authorities": ["file-mgmt:view-binary-files", "file-mgmt:upload-binary-file"]
     }]
   }, {
     "menuGroupId": 6,
@@ -99,12 +106,6 @@ export class NavSidebarComponent implements OnInit {
     "toolTip": "File Management",
     "menuDisplayNameKey": "K_MENU_FILE_MANAGEMENT",
     "menuItems": [{
-      "menuId": 8,
-      "menuName": "Binary File Upload",
-      "pathUrl": "/screens/binary-upload/packages",
-      "menuDisplayNameKey": "K_MENU_BINARY_FILE_UPLOAD",
-      "authorities": ["file-mgmt:view-binary-files", "file-mgmt:upload-binary-file"]
-    }, {
       "menuId": 9,
       "menuName": "Package Version Management",
       "pathUrl": "/screens/software-version/packages",

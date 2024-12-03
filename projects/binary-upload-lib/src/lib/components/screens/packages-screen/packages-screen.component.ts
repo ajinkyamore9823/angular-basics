@@ -83,7 +83,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
 
 
   onNewFileClicked() {
-    this.router.navigateByUrl('/screens/binary-upload/new');
+    this.router.navigateByUrl('/screens/remote-software-management/binary-new');
   }
 
   showCalender(element) {

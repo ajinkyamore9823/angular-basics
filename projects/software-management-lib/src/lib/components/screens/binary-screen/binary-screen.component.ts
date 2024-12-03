@@ -293,7 +293,7 @@ handleDateSelection(selectedDate: Date) {
     this.router.navigate(['/screens/software-version/packages']);
   }
   onBinaryClicked(){
-    this.router.navigate(['/screens/binary-upload/packages']);
+    this.router.navigate(['/screens/remote-software-management/binary-packages']);
   }
 
   updateUser() { }
