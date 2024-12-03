@@ -110,11 +110,11 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.selectedPeriod = this.timePeriodArr[0];
   }
 
-  Change(selectedVal)
+  onAppChange(selectedVal)
   {
     this.selectedApp=selectedVal;
     this.loadAllGraphs();
-  }onApp
+  }
 
   getWidthOfDropdown(elementName) {
     return document.getElementById(elementName).offsetWidth;
