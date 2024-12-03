@@ -29,8 +29,6 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   startDate = null;
   endDate = null;
   formatedDate=null;
-  @ViewChild(MatMenuTrigger, { static: true, read: ElementRef })
-  userMenu: ElementRef<HTMLElement>;
   @ViewChild("rangePickerCal") rangePickerCal:any;
   minDate: Date = new Date(
     new Date().setFullYear(new Date().getFullYear() - 1) + + 24 * 60 * 60 * 1000
@@ -81,10 +79,8 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.loadAllGraphs();
   }
 
-  get userMenuData() {
-    return {
-      menuWidth: this.userMenu.nativeElement.clientWidth
-    };
+  getWidthOfDropdown(elementName) {
+    return document.getElementById(elementName).offsetWidth;
   }
 
   onPeriodChange(selectedVal)
