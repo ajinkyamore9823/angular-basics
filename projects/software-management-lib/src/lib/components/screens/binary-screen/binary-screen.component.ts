@@ -290,7 +290,7 @@ handleDateSelection(selectedDate: Date) {
   }
 
   onPackageClicked() {
-    this.router.navigate(['/screens/software-version/packages']);
+    this.router.navigate(['/screens/remote-software-management/software-version-packages']);
   }
   onBinaryClicked(){
     this.router.navigate(['/screens/remote-software-management/binary-packages']);

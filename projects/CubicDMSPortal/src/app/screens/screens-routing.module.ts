@@ -63,7 +63,7 @@ const routes: Routes = [
         },
       },
       {
-        path: 'software-version',
+        path: 'remote-software-management',
         loadChildren: () => import('../software-version/software-version.module').then(m => m.SoftwareVersionModule),
         data: {
           breadcrumb: 'Software Management',
