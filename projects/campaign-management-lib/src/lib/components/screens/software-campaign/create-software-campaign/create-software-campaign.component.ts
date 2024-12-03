@@ -200,7 +200,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   }
 
   onCancel() {
-    this.router.navigateByUrl('/screens/campaign-management/software-new-campaign');
+    this.router.navigateByUrl('/screens/remote-software-management/software-new-campaign');
   }
 
   onCreateClicked() {
@@ -312,9 +312,9 @@ export class CreateSoftwareCampaignComponent implements OnInit {
         localStorage.removeItem('selectedPackageVersionId');
         successPopup.close();
         if (this.createCampaignPayload.contentType === "CONFIG") {
-          this.router.navigateByUrl("screens/campaign-management/list")
+          this.router.navigateByUrl("screens/remote-software-management/list")
         } else if (this.createCampaignPayload.contentType === "SOFTWARE") {
-          this.router.navigateByUrl("screens/campaign-management/software-list")
+          this.router.navigateByUrl("screens/remote-software-management/software-list")
         }
       }, 600);
     }, (err: any) => {
@@ -407,7 +407,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   }
 
   goBack() {
-    this.router.navigateByUrl('/screens/campaign-management/software-list');
+    this.router.navigateByUrl('/screens/remote-software-management/software-list');
   }
 
   /*
@@ -427,9 +427,9 @@ export class CreateSoftwareCampaignComponent implements OnInit {
         localStorage.removeItem('selectedPackageVersionId');
         successDiaglo.close();
         if (this.createCampaignPayload.contentType === "CONFIG") {
-          this.router.navigateByUrl("screens/campaign-management/list")
+          this.router.navigateByUrl("screens/remote-software-management/list")
         } else if (this.createCampaignPayload.contentType === "SOFTWARE") {
-          this.router.navigateByUrl("screens/campaign-management/software-list")
+          this.router.navigateByUrl("screens/remote-software-management/software-list")
 
         }
       }, 600);

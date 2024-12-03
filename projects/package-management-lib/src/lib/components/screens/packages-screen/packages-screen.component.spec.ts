@@ -164,13 +164,13 @@ describe('PackagesScreenComponent', () => {
   it('should call onUploadFileClicked and navigate to the correct URL', () => {
     spyOn(component['router'], 'navigateByUrl');
     component.onUploadFileClicked();
-    expect(component['router'].navigateByUrl).toHaveBeenCalledWith('/screens/software-management/new');
+    expect(component['router'].navigateByUrl).toHaveBeenCalledWith('/screens/remote-software-managements/new');
   });
 
   it('should call onCreateBundleClicked and navigate to the correct URL', () => {
     spyOn(component['router'], 'navigateByUrl');
     component.onCreateBundleClicked();
-    expect(component['router'].navigateByUrl).toHaveBeenCalledWith('/screens/software-management/binary');
+    expect(component['router'].navigateByUrl).toHaveBeenCalledWith('/screens/remote-software-managements/binary');
   });
 
   it('should set the correct value of show based on selectedRow and element', () => {
@@ -520,7 +520,7 @@ describe('PackagesScreenComponent', () => {
     component.onExternalLinkClicked(testElement);
     // Assert
     expect(intercom.setPersist).toHaveBeenCalledWith('selectedPackage', testElement);
-     expect(component['router'].navigateByUrl).toHaveBeenCalledWith(`/screens/software-management/details/${testElement.Id}`);
+     expect(component['router'].navigateByUrl).toHaveBeenCalledWith(`/screens/remote-software-managements/details/${testElement.Id}`);
   });
 
 

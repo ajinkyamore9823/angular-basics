@@ -61,11 +61,11 @@ export class PackagesScreenComponent implements OnInit {
   // ];
 
   // onPackageClicked() {
-  //   this.router.navigateByUrl('/screens/software-management/new');
+  //   this.router.navigateByUrl('/screens/remote-software-managements/new');
   // }
 
   // onBinaryClicked(){
-  //   this.router.navigateByUrl('/screens/software-management/binary');
+  //   this.router.navigateByUrl('/screens/remote-software-managements/binary');
   // }
 
   // showCalender(element) {
@@ -101,7 +101,7 @@ export class PackagesScreenComponent implements OnInit {
   // onExternalLinkClicked(element) {
   //   console.log(element);
   //   this.intercom.setPersist('selectedPackage', element);
-  //   this.router.navigateByUrl(`/screens/software-management/details/${element.Id}`);
+  //   this.router.navigateByUrl(`/screens/remote-software-managements/details/${element.Id}`);
   // }
 
   // mouseEnter(row) {

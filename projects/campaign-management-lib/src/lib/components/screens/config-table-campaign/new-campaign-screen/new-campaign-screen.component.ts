@@ -562,7 +562,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   }
 
   goBack() {
-    this.router.navigateByUrl('/screens/campaign-management/list');
+    this.router.navigateByUrl('/screens/remote-software-management/list');
   }
 
   selectedTab(tab) {

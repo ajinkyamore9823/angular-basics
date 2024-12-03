@@ -127,7 +127,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   onExternalLinkClicked(element) {
     console.log(element);
     this.intercom.setPersist('selectedPackage', element);
-    this.router.navigateByUrl(`/screens/software-management/details/${element.Id}`);
+    this.router.navigateByUrl(`/screens/remote-software-managements/details/${element.Id}`);
   }
 
   mouseEnter(row) {

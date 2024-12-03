@@ -168,7 +168,7 @@ export class PackagesScreenComponent implements OnInit {
   }
 
   goBack() {
-    this.router.navigateByUrl('/screens/campaign-management/software-list');
+    this.router.navigateByUrl('/screens/remote-software-management/software-list');
   }
  
   ngOnInit(): void {

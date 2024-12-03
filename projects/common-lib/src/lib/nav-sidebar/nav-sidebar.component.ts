@@ -75,20 +75,20 @@ export class NavSidebarComponent implements OnInit {
     } ]
   }, {
     "menuGroupId": 5,
-    "groupName": "Software Management",
+    "groupName": "Remote Software Management",
     "imageUrl": "assets/img/Software.svg",
     "toolTip": "Software Management",
     "menuDisplayNameKey": "K_MENU_SOFTWARE_MANAGEMENT",
     "menuItems": [{
       "menuId": 6,
       "menuName": "Software Campaign Management",
-      "pathUrl": "/screens/campaign-management/software-list",
+      "pathUrl": "/screens/remote-software-management/software-list",
       "menuDisplayNameKey": "K_MENU_SOFTWARE_CAMPAIGN_MANAGEMENT",
       "authorities": ["campaigns:create-campaign", "campaigns:start-campaign", "campaigns:cancel-campaign", "campaigns:view-all-campaigns", "campaigns:view-campaigns", "campaigns:approve-campaign", "campaigns:update-campaign"]
     }, {
       "menuId": 7,
       "menuName": "Package Management",
-      "pathUrl": "/screens/package-management/packages",
+      "pathUrl": "/screens/remote-software-management/packages",
       "menuDisplayNameKey": "K_MENU_PACKAGE_MANAGEMENT",
       "authorities": ["packages:create-content", "packages:view-contents", "packages:create-package", "packages:update-package", "packages:view-all-packages", "packages:view-packages", "packages:update-content", "packages:view-all-contents", "packages:upload-content", "packages:approve-package"]
     }]

@@ -199,7 +199,7 @@ describe('CreateCampaignPopupComponent', () => {
   describe('onNewCampaignClicked', () => {
     it('should navigate to new campaign page', () => {
       component.onNewCampaignClicked();
-      expect(routerSpy.navigateByUrl).toHaveBeenCalledWith("/screens/campaign-management/software-new-campaign");
+      expect(routerSpy.navigateByUrl).toHaveBeenCalledWith("/screens/remote-software-management/software-new-campaign");
     });
   });
 

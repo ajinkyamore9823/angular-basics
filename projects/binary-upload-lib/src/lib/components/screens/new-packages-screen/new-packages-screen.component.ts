@@ -359,7 +359,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
             }
           });
           successPopup.afterClosed().subscribe(() => {
-            this.router.navigate(['/screens/software-management/packages']);
+            this.router.navigate(['/screens/remote-software-managements/packages']);
           });
         }));
       },
@@ -535,7 +535,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
         }
       });
       successPopup.afterClosed().subscribe(() => {
-        this.router.navigate(['/screens/software-management/packages']);
+        this.router.navigate(['/screens/remote-software-managements/packages']);
       });
     }, error => {
       const failPopup = this.dialog.open(PopupComponent, {

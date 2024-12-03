@@ -76,7 +76,7 @@ describe('ConfigTableViewComponent', () => {
   it('should navigate to upload-table-package on onPackageClicked', () => {
     const navigateSpy = spyOn(router, 'navigateByUrl');
     component.onPackageClicked();
-    expect(navigateSpy).toHaveBeenCalledWith('/screens/campaign-management/upload-table-package');
+    expect(navigateSpy).toHaveBeenCalledWith('/screens/remote-software-management/upload-table-package');
   });
 
   it('should set show property correctly in showCalender', () => {
@@ -128,7 +128,7 @@ describe('ConfigTableViewComponent', () => {
     const navigateSpy = spyOn(router, 'navigateByUrl');
     component.onRowClicked(element);
     expect(intercomService.setPersist).toHaveBeenCalledWith('selectedPackage', element);
-    expect(navigateSpy).toHaveBeenCalledWith('/screens/campaign-management/config-table-details?id=123');
+    expect(navigateSpy).toHaveBeenCalledWith('/screens/remote-software-management/config-table-details?id=123');
   });
 
   it('should set and clear selectedRow on mouse enter and leave', () => {

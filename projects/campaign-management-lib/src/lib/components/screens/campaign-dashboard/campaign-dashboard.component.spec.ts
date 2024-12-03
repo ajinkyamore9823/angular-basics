@@ -689,7 +689,7 @@ describe('CampaignDashboardComponent', () => {
 
       component.onViewClick(mockItem);
 
-      expect(router.navigate).toHaveBeenCalledWith(['/screens/campaign-management/software-details', mockItem.id]);
+      expect(router.navigate).toHaveBeenCalledWith(['/screens/remote-software-management/software-details', mockItem.id]);
     });
 
     it('should not navigate if severity is not HIGH', () => {

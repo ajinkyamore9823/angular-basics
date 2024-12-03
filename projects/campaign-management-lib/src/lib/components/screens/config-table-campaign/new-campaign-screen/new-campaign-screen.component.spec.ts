@@ -608,7 +608,7 @@ describe('NewCampaignScreenComponent', () => {
 
     component.goBack();
 
-    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/campaign-management/list');
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/remote-software-management/list');
   });
 
   it('selectedTab when tab is Devices',fakeAsync(()=>{

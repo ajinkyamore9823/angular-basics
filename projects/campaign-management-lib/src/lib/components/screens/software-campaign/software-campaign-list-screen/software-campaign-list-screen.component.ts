@@ -125,7 +125,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   }
   
   onNewCampaignClicked() {
-    this.router.navigateByUrl("/screens/campaign-management/software-new-campaign");
+    this.router.navigateByUrl("/screens/remote-software-management/software-new-campaign");
   }
 
   afterTabSelected(label) {
@@ -149,7 +149,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     this.campaignDataSource.data = [...this.campaignDataSource.data]
 
     console.log("datasource", this.campaignDataSource.data);
-    this.router.navigateByUrl(`/screens/campaign-management/software-details/${event.element.data.id}`);
+    this.router.navigateByUrl(`/screens/remote-software-management/software-details/${event.element.data.id}`);
 
   }
 

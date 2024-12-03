@@ -39,7 +39,7 @@ const routes: Routes = [
         },
       },
       {
-        path: 'software-management',
+        path: 'remote-software-managements',
         loadChildren: () => import('../software-management/software-management.module').then(m => m.SoftwareManagementModule),
         data: {
           breadcrumb: 'Software Management',
@@ -47,7 +47,7 @@ const routes: Routes = [
         },
       },
       {
-        path: 'campaign-management',
+        path: 'remote-software-management',
         loadChildren: () => import('../campaign-management/campaign-management.module').then(m => m.CampaignManagementModule),
         data: {
           breadcrumb: 'Campaign Management',
@@ -79,7 +79,7 @@ const routes: Routes = [
         },
       },
       {
-        path: 'package-management',
+        path: 'remote-software-management',
         loadChildren: () => import('../package-management/package-management.module').then(m => m.PackageManagementModule),
         data: {
           breadcrumb: 'Software Management',

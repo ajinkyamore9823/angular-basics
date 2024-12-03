@@ -49,7 +49,7 @@ export class ConfigTableDetailsComponent implements OnInit {
   }
 
   onPackageClicked() {
-    this.router.navigateByUrl('/screens/campaign-management/upload-table-package');
+    this.router.navigateByUrl('/screens/remote-software-management/upload-table-package');
   }
 
   getPackageData() {
