@@ -9,40 +9,52 @@
                             [activeSlide]="activeSlide">
                         </tabs>
                     </div>
-
                     <div class="tab-right-side-buttons">
-                        <div class="kamp-input-box app-select-outer-box">
-                            <mat-form-field class="kamp-selection-panel app-dropdown filter-dropdown-form-field">
-                                <mat-select panelClass="kamp-selection-panel-header app-selection-panel"
-                                    (selectionChange)="onAppChange(singleAppSelect.value)" [value]="selectedApp"
-                                    #singleAppSelect>
-                                    <mat-option *ngFor="let app of appsArr" [value]="app">
-                                        <span class="kamp-selection-panel-checkbox">
-                                            <img class="disp-none" [class.selection-check]="selectedApp==app"
-                                                src="assets/img/trip_selected_driver.png" alt="">
-                                        </span>
-                                        {{app}}
-                                    </mat-option>
-                                </mat-select>
-																<img *ngIf="!singleAppSelect.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
-																<img *ngIf="singleAppSelect.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
-                            </mat-form-field>
+                      <div class="event-input-like-box" id="AppSelectionMenu" #appDrop="matMenuTrigger" [matMenuTriggerFor]="appSelectionMenu">
+                        <div class="dropdown-label-and-value">
+                          {{selectedApp}}
                         </div>
+                        <div>
+                          <img *ngIf="!appDrop.menuOpen" src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+                          <img *ngIf="appDrop.menuOpen" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+                        </div>
+                    
+                      </div>
+                    
+                      <mat-menu class="path-analysis-menu-dropdown" #appSelectionMenu="matMenu" xPosition="after">
+                        <ng-template matMenuContent let-menuWidth="menuWidth">
+                          <div [style.min-width.px]="getWidthOfDropdown('AppSelectionMenu')">
+                    
+                            <div class="app-select-dropdown">
+                              <div class="app-select-options">
+                                <mat-option class="select-time-option" (click)="onAppChange(app)" [class.active-option]="selectedApp==app"
+                                  *ngFor="let app of appsArr" [value]="app">
+                                  <span class="kamp-selection-panel-checkbox">
+                                    <img class="disp-none" [class.selection-check]="selectedApp==app"
+                                      src="assets/img/trip_selected_driver.png" alt="">
+                                  </span>
+                                  {{app}}
+                                </mat-option>
+                              </div>
+                            </div>
+                          </div>
+                        </ng-template>
+                      </mat-menu>
 
-                        <div class="event-input-like-box" #startPointDrop="matMenuTrigger" [matMenuTriggerFor]="startPointMenu" [matMenuTriggerData]="userMenuData" data-tooltip="This is the full tooltip text">
+                        <div class="event-input-like-box" #timeSelectDrop="matMenuTrigger" id="TimeSelectionMenu" [matMenuTriggerFor]="timeSelectionMenu">
                             <div class="dropdown-label-and-value" title="{{formatedDate}}">
                               {{selectedPeriod}}
                             </div>
                             <div>
-                              <img *ngIf="!startPointDrop.menuOpen" src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
-                              <img *ngIf="startPointDrop.menuOpen" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+                              <img *ngIf="!timeSelectDrop.menuOpen" src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
+                              <img *ngIf="timeSelectDrop.menuOpen" src="assets/img/icon/Up Arrow.svg" alt="" class="arrow-for-fake-dropdown">
                             </div>
                   
                         </div>
 
-                        <mat-menu class="path-analysis-menu-dropdown" #startPointMenu="matMenu" xPosition="after">
+                        <mat-menu class="path-analysis-menu-dropdown" #timeSelectionMenu="matMenu" xPosition="after">
                             <ng-template matMenuContent let-menuWidth="menuWidth">
-                              <div [style.width.px]="menuWidth">
+                              <div [style.min-width.px]="getWidthOfDropdown('TimeSelectionMenu')">
                                 
                                 <div class="app-select-dropdown">
                                   <div class="app-select-options">
@@ -139,11 +151,16 @@
                 <div class="header-class">
                     <div class="heading">{{ this.selectedApp === 'All Applications' ? ('ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME_SPENT_ON_EACH' | translate) : ('ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME_SPENT' | translate) }}</div>
                     <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.VISUAL_REPRESENTATION' | translate}}</div>
+                    <div class="no-data"  *ngIf="!timeData?.totalTimes?.length">
+                        {{'COMMON.NO_DATA_AVAILABLE' | translate}}
+                    </div>
                 </div>
                 <div class="radio-btn">
-                    <mat-radio-group [(ngModel)]="selectedTime" (ngModelChange)="totalTimeGraph()">
-                        <mat-radio-button class="mr-8" value="totalTime">{{'ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME' | translate}}</mat-radio-button>
-                        <mat-radio-button value="avgTime">{{'ANALYTICS.USAGE_BEHAVIOUR.AVERAGE_TIME' | translate}}</mat-radio-button>
+                    <mat-radio-group *ngIf="timeData?.averageTime?.length"[(ngModel)]="selectedTime" (ngModelChange)="totalTimeGraph()">
+                        <mat-radio-button class="mr-8" [value]="timeData?.totalTimes?.length ? 'totalTime' : null" [checked]="timeData?.totalTimes?.length && selectedTime === 'totalTime'"
+                        [disabled]="!timeData?.totalTimes?.length">{{'ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME' | translate}}</mat-radio-button>
+                        <mat-radio-button [value]="timeData?.averageTime?.length ? 'averageTime' : null"
+                        [checked]="timeData?.averageTime?.length && selectedTime === 'averageTime'" [disabled]="!timeData?.averageTime?.length">{{'ANALYTICS.USAGE_BEHAVIOUR.AVERAGE_TIME' | translate}}</mat-radio-button>
                     </mat-radio-group>
                 </div>
             
@@ -154,6 +171,9 @@
                 <div class="header-class">
                     <div class="heading">{{'ANALYTICS.USAGE_BEHAVIOUR.USERS_BY_TIME' | translate}}</div>
                     <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.VISUAL_ILLUSTRATION' | translate}}</div>
+                    <div class="no-data"  *ngIf="!userByTime?.length">
+                        {{'COMMON.NO_DATA_AVAILABLE' | translate}}
+                      </div>
                 </div>
 
                 <div class="mt-70" id="Graph3"></div>
@@ -166,6 +186,9 @@
                 <div class="header-class">
                     <div class="heading">{{'ANALYTICS.USAGE_BEHAVIOUR.USER_ENGAGEMENT' | translate}}</div>
                     <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.MEASURE_OF' | translate}}</div>
+                    <div class="no-data" *ngIf="!drillDownChartData?.seriesData?.length">
+                        {{'COMMON.NO_DATA_AVAILABLE' | translate}}
+                    </div>
                 </div>
                 <div id="Graph4"></div>
             </div>
@@ -201,15 +224,15 @@
                         <thead>
                             <tr>
                                 <th>{{'ANALYTICS.USAGE_BEHAVIOUR.FEATURE_NAME' | translate}}</th>
-                                <th>{{'ANALYTICS.USAGE_BEHAVIOUR.USERS' | translate}}</th>
-                                <th class="align-center">{{'ANALYTICS.USAGE_BEHAVIOUR.AVG_TIME_SPENT' | translate}}</th>
+                                <th class="app-table-head-2">{{'ANALYTICS.USAGE_BEHAVIOUR.USERS' | translate}}</th>
+                                <th class="app-table-head-3">{{'ANALYTICS.USAGE_BEHAVIOUR.AVG_TIME_SPENT' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr *ngFor="let row of applicationTableData">
                                 <td>{{ row.feature }}</td>
                                 <td>{{ row.users }}</td>
-                                <td class="align-center">{{ row.avgTimeSpent }}</td>
+                                <td>{{ row.avgTimeSpent }}</td>
                             </tr>
                             <tr *ngIf="applicationTableData.length == 0" class="no-data"> {{'COMMON.NO_DATA_AVAILABLE' | translate}} </tr>
                         </tbody>

@@ -29,8 +29,6 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   startDate = null;
   endDate = null;
   formatedDate=null;
-  @ViewChild(MatMenuTrigger, { static: true, read: ElementRef })
-  userMenu: ElementRef<HTMLElement>;
   @ViewChild("rangePickerCal") rangePickerCal:any;
   minDate: Date = new Date(
     new Date().setFullYear(new Date().getFullYear() - 1) + + 24 * 60 * 60 * 1000
@@ -40,6 +38,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   selectedCard: string = 'user';
   timeData = null;
   tableDetails = [];
+  isDropdownDisabled = false;
   applicationTableData = [];
   userByTime = [];
   xAxisTimeDuration = [];
@@ -67,12 +66,48 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.loadAllGraphs();
   }
 
-  loadAppsDropdown()
-  {
+  loadAppsDropdown() {
     this.usageBehaviourResourceService.getApplicationDropdownUsingGET().
-    subscribe((resp)=>{
-      this.appsArr = [...this.appsArr,...resp.applications];
-    })
+    subscribe({
+      next: (resp) => {
+        if (resp.applications && resp.applications.length > 0) {
+          this.appsArr = ['All Applications', ...resp.applications];
+          this.selectedApp = this.appsArr[0];
+          this.enableDropdowns();
+        } else {
+          this.handleNoData();
+        }
+      },
+      error: () => {
+        this.handleNoData();
+      }
+    });
+  }
+  
+  private handleNoData() {
+    this.appsArr = ['Select Application'];
+    this.selectedApp = 'Select Application';
+    this.timePeriodArr = ['Select Timeline'];
+    this.selectedPeriod = 'Select Timeline';
+    this.disableDropdowns();
+  }
+  
+  private disableDropdowns() {
+    const dropdowns = document.querySelectorAll('.app-select-outer-box, .event-input-like-box') as NodeListOf<HTMLElement>;
+    dropdowns.forEach(dropdown => {
+      dropdown.style.pointerEvents = 'none';
+      dropdown.style.opacity = '0.6';
+    });
+  }
+  
+  private enableDropdowns() {
+    const dropdowns = document.querySelectorAll('.app-select-outer-box, .event-input-like-box') as NodeListOf<HTMLElement>;
+    dropdowns.forEach(dropdown => {
+      dropdown.style.pointerEvents = 'auto';
+      dropdown.style.opacity = '1';
+    });
+    this.timePeriodArr = ['Last 7 Days', 'Last 1 month', 'Last 3 months', 'Last 6 months'];
+    this.selectedPeriod = this.timePeriodArr[0];
   }
 
   onAppChange(selectedVal)
@@ -81,10 +116,8 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.loadAllGraphs();
   }
 
-  get userMenuData() {
-    return {
-      menuWidth: this.userMenu.nativeElement.clientWidth
-    };
+  getWidthOfDropdown(elementName) {
+    return document.getElementById(elementName).offsetWidth;
   }
 
   onPeriodChange(selectedVal)
@@ -553,8 +586,14 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         style: {
           color: '#FFFFFF'
         },
-        outside: true,
         formatter: function() {
+
+          const allPointsZero = this.points.every(point => point.y === 0);
+
+          if (allPointsZero) {
+            return false;
+          }
+
           const isFirstPoint = this.points[0].point.index === 0;
           const isLastPoint = this.points[0].point.index === this.points[0].series.data.length - 1;
           
@@ -569,10 +608,10 @@ export class UsageBehaviourDashboardComponent implements OnInit {
 
           let s = `<div style="position: relative; display: flex; align-items: center; justify-content: center;">`;
           this.points.forEach(point => {
-              s += `<span style="color:${point.color}; font-size: 15px; margin-left:10px;margin-right:8px; height=40px">&#11044;</span> 
+              s += `<span style="color:${point.color}; font-size: 15px; margin-left:10px;margin-right:8px;">&#11044;</span> 
                     <span style="height=40px;font-size: 13px;display: flex; align-items: center;">${point.y}</span>`;
           });
-          s += `<div style="position: absolute; top: 22px; left: ${pointerLeft}; margin-left: -5px; 
+          s += `<div style="position: absolute; top: 20px; left: ${pointerLeft}; margin-left: -5px; 
           border: 1px solid #C1D82F; display: block; width: 14px; height: 14px; 
           transform: rotate(45deg); background-color: #04304C; 
           border-left: 0; border-top: 0; z-index: 1000; pointer-events: none;"></div>`;
@@ -583,11 +622,16 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           const chart = this.chart;
           const tooltipX = Math.min(
               Math.max(0, point.plotX + chart.plotLeft - labelWidth / 2), // Prevent tooltip from going too far left
-              chart.chartWidth - labelWidth // Prevent tooltip from going too far right
+              chart.chartWidth - labelWidth - 20 // Prevent tooltip from going too far right
           );
-          const tooltipY = point.plotY + this.chart.plotTop - labelHeight - 10; // 10 pixels above the bar
+          let tooltipY = point.plotY + this.chart.plotTop - labelHeight - 10; // 10 pixels above the bar
+
+          if (tooltipY < 0) {
+            tooltipY = point.plotY + chart.plotTop - labelHeight; // Flip the tooltip below the point
+          }
+
           return { x: tooltipX, y: tooltipY };
-      }
+        }
       },
       series: this.userByTime
     }

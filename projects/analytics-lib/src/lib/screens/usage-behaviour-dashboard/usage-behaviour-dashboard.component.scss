@@ -97,11 +97,15 @@
             font-size: 20px;
             font-weight: 700;
             margin-bottom: 8px;
+            line-height: 24px;
+            color: #FFFFFF;
         }
 
         .description {
-            font-size: 14px;
+            font-size: 12px;
             font-weight: 300;
+            line-height: 24px;
+            color: #FFFFFF;
         }
 
         .radio-btn {
@@ -218,8 +222,11 @@
 .hide {
     display: none;
 }
-.align-center {
-    text-align: center;
+.app-table-head-2 {
+    width: 25%;
+}
+.app-table-head-3 {
+    width: 30%;
 }
 .no-data {
     display: flex;
