@@ -1,7 +1,7 @@
 import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { UsageBehaviourResourceService } from 'api-lib';
-import Highcharts from 'highcharts';
+import Highcharts, { offset } from 'highcharts';
 import drilldown from 'highcharts/modules/drilldown';
 
 drilldown(Highcharts);
@@ -134,6 +134,14 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       this.formatedDate=null;
     }
     this.loadAllGraphs();
+  }
+  getTimelineDisplay(): string {
+    if (this.selectedPeriod === this.timePeriodArr[0]) {
+      const today = new Date();
+      const weekAgo = new Date(today.getTime() - 6 * 24 * 60 * 60 * 1000);
+      return `${weekAgo.toLocaleString('default', { month: 'short' })} ${weekAgo.getDate()} - ${today.toLocaleString('default', { month: 'short' })} ${today.getDate()}`;
+    }
+    return this.selectedPeriod.replace('Last ', '');
   }
 
   setTotalTimeSpendData()
@@ -318,8 +326,12 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         type: 'category',
         labels: {
           style: {
-            color: '#a9adb2',
-          }
+          color: '#767676',
+          fontWeight: '400',
+          fontFamily: 'Inter',
+          fontSize: '13.78px'
+          },
+          rotation: -90,
         },
         lineWidth: 0,
         lineColor: '#3F4B5C',
@@ -330,12 +342,19 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         title: {
           text: this.drillDownChartData?.yaxisTitle,
           style: {
-            color: '#B1B1B1'
-          }
+            color: '#767676',
+          fontWeight: '700',
+          fontFamily: 'Inter',
+          fontSize: '13.78px'
+          },
+          offset: 50
         },
         labels: {
           style: {
-            color: '#a9adb2'
+            color: '#767676',
+          fontWeight: '700',
+          fontFamily: 'Inter',
+          fontSize: '13.78px'
           }
         },
         gridLineColor: '#3F4B5C',
@@ -450,7 +469,10 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         labels: {
           overflow: 'justify',
           style: {
-            color: '#a9adb2'
+            color: '#B1B1B1',
+          fontWeight: '500',
+          fontFamily: 'work-sans',
+          fontSize: '12px'
           }
         },
         lineWidth: 0,
@@ -463,13 +485,20 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         title: {
           text: 'Time in mins',
           style: {
-            color: '#B1B1B1'
-          }
+            color: '#B1B1B1',
+          fontWeight: '500',
+          fontFamily: 'work-sans',
+          fontSize: '12px'
+          },
+          offset: 50
         },
         labels: {
           overflow: 'justify',
           style: {
-            color: '#a9adb2'
+          color: '#B1B1B1',
+          fontWeight: '700',
+          fontFamily: 'work-sans',
+          fontSize: '13.78px'
           }
         },
         gridLineColor: '#3F4B5C',
@@ -516,7 +545,10 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     } else {
       legend = {
         itemStyle: {
-          color: '#B1B1B1'
+          color: '#FFFFFF',
+          fontWeight: '700',
+          fontFamily: 'work-sans',
+          fontSize: '12px'
         }
       };
     }
@@ -541,7 +573,10 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         labels: {
           overflow: 'justify',
           style: {
-            color: '#a9adb2'
+            color: '#B1B1B1',
+            fontWeight: '500',
+            fontFamily: 'work-sans',
+            fontSize: '12px'
           }
         },
         lineWidth: 1,
@@ -553,13 +588,20 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         title: {
           text: 'Total Users',
           style: {
-            color: '#B1B1B1'
-          }
+            color: '#B1B1B1',
+            fontWeight: '400',
+            fontFamily: 'work-sans',
+            fontSize: '13.78px'
+          },
+          offset: 50
         },
         labels: {
           overflow: 'justify',
           style: {
-            color: '#a9adb2'
+            color: '#B1B1B1',
+            fontWeight: '700',
+            fontFamily: 'work-sans',
+            fontSize: '12px'
           }
         },
         gridLineColor: '#3F4B5C', 
@@ -661,7 +703,10 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           categories: userEngData.map(obj => obj.application),
           labels: {
             style: {
-              color: '#a9adb2'
+              color: '#B1B1B1',
+              fontWeight: '500',
+              fontFamily: 'work-sans',
+              fontSize: '12px'
             }
           },
           lineWidth: 0,
@@ -674,12 +719,19 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           title: {
             text: 'Users',
             style: {
-              color: '#B1B1B1'
-            }
+              color: '#B1B1B1',
+              fontWeight: '500',
+              fontFamily: 'work-sans',
+              fontSize: '12px'
+          },
+          offset: 50
           },
           labels: {
             style: {
-              color: '#a9adb2'
+              color: '#B1B1B1',
+              fontWeight: '700',
+              fontFamily: 'work-sans',
+              fontSize: '13.78px'
             }
           },
           gridLineColor: '#3F4B5C',
