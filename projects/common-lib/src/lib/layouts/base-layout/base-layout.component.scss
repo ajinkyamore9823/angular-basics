@@ -48,7 +48,8 @@
 
 .h-100{
   height: calc(100vh - 140px) !important;
-  overflow: auto;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
 }
 
 .app-header-class{

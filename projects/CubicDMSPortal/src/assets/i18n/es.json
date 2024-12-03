@@ -1958,6 +1958,36 @@
         "DOWNLOAD_AS": "Descargar como:",
         "DOWNLOAD_CONFIRM_MSG": "Está a punto de descargar la lista RUL de componentes para VIN: {{vinId}} en formato {{fileFormat}}.",
         "DOWNLOAD_SUCCESS_MSG": "Lista RUL de componentes para VIN: {{vinId}}.{{fileFormat}} se ha descargado correctamente"
+      },
+      "DIGITAL_TWIN":{
+        "DIGITAL_TWIN":"Gemelo digital",
+        "VEHICLE": "Vehículo",
+        "CRITICAL": "Crítica (por debajo del 10%)",
+        "BAD": "Mal",
+        "OK": "OK",
+        "GOOD": "Bueno",
+        "LAST_UPDATED_ON": "Última actualización el",
+        "MILES": "Millas",
+        "HOURS": "Horas",
+        "TIRES": "Llantas",
+        "INVERTER": "Inversor",
+        "AIR_FILTER": "Filtro de Aire",
+        "LITHIUM_BATTERY": "Batería de Ion de Litio",
+        "ONBOARD_CHARGER": "Cargador a Bordo",
+        "THERMAL_MANAGEMENT": "Gestión Térmica",
+        "THERMAL_DESC": "Enfriamiento ineficiente que causa sobrecalentamiento frecuente",
+        "HIGH_POWER_DEMAND": "Alta demanda de potencia",
+        "HIGH_POWER_DESC": "El funcionamiento continuo ha causado un estrés excesivo.",
+        "FREQ_LOAD": "Variación de carga frecuente",
+        "FREQ_LOAD_DESC": "La aceleración y desaceleración rápidas han causado fatiga mecánica y eléctrica",
+        "FRONT_LEFT_TIRE": "Llanta Frontal Izquierda",
+        "TIRE_TREAD_DEPTH": "Profundidad de banda de rodadura de la llanta",
+        "REMAINING_DEPTH": "Profundidad restante de la llanta",
+        "BACK_LEFT_TIRE": "Llanta Trasera Izquierda",
+        "FRONT_RIGHT_TIRE": "Llanta Frontal Derecha",
+        "BACK_RIGHT_TIRE": "Llanta Trasera Derecha",
+        "GENERAL_DEPTH_RANGE": "Rango de profundidad general",
+        "ABOVE": "Arriba"
       }
     },
     "VEHICLE_GEOFENCE": {
@@ -3008,6 +3038,24 @@
       "USERS":"Usuarias",
       "FEATURE_NAME": "Nombre de la característica",
       "AVG_TIME_SPENT": "Promedio Tiempo invertido"
+    },
+    "PATH_ANALYSIS": {
+      "PATH_ANALYSIS": "Análisis de Ruta",
+      "PATH_ANALYSIS_BREADCRUMB": "Análisis > Análisis de Ruta",
+      "TOTAL_USERS": "Usuarios Totales",
+      "TOTAL_DRIVES": "Paseos Totales",
+      "AVG_DRIVE_DURATION": "Duración media del paseo",
+      "SELECT_START": "Seleccione un punto de partida y eventos para ver la ruta del usuario",
+      "CLEAR_EVENTS": "Limpiar eventos",
+      "START_POINT": "Punto de partida",
+      "APPLICATION": "Aplicación",
+      "STEP_1": "Paso 1",
+      "STEP_2": "Paso 2",
+      "STEP_3": "Paso 3",
+      "STEP_4": "Paso 4",
+      "SELECT_2_EVENTS_MAX": "Seleccione máximo 2 eventos",
+      "SELECT_APPLICATION": "Seleccione Aplicación",
+      "SELECT_EVENT": "Seleccione Evento"
     }
   },
   "COMMON": {

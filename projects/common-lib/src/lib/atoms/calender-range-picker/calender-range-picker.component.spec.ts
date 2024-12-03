@@ -132,7 +132,7 @@ describe('CalenderHeader', () => {
     const matDateRangePickerStub = {close:()=>{}};
 
     TestBed.configureTestingModule({
-      imports: [ CalenderHeader ],
+      imports: [ CalenderHeader, TranslateModule.forRoot()  ],
       providers: [
         { provide: MatCalendar, useValue: calendarStub },
         { provide: DateAdapter, useValue: dateAdapterStub },
