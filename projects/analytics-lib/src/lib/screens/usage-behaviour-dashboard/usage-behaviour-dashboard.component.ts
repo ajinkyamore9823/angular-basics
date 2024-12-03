@@ -40,6 +40,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   selectedCard: string = 'user';
   timeData = null;
   tableDetails = [];
+  isDropdownDisabled = false;
   applicationTableData = [];
   userByTime = [];
   xAxisTimeDuration = [];
@@ -67,19 +68,55 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.loadAllGraphs();
   }
 
-  loadAppsDropdown()
-  {
+  loadAppsDropdown() {
     this.usageBehaviourResourceService.getApplicationDropdownUsingGET().
-    subscribe((resp)=>{
-      this.appsArr = [...this.appsArr,...resp.applications];
-    })
+    subscribe({
+      next: (resp) => {
+        if (resp.applications && resp.applications.length > 0) {
+          this.appsArr = ['All Applications', ...resp.applications];
+          this.selectedApp = this.appsArr[0];
+          this.enableDropdowns();
+        } else {
+          this.handleNoData();
+        }
+      },
+      error: () => {
+        this.handleNoData();
+      }
+    });
+  }
+  
+  private handleNoData() {
+    this.appsArr = ['Select Application'];
+    this.selectedApp = 'Select Application';
+    this.timePeriodArr = ['Select Timeline'];
+    this.selectedPeriod = 'Select Timeline';
+    this.disableDropdowns();
+  }
+  
+  private disableDropdowns() {
+    const dropdowns = document.querySelectorAll('.app-select-outer-box, .event-input-like-box') as NodeListOf<HTMLElement>;
+    dropdowns.forEach(dropdown => {
+      dropdown.style.pointerEvents = 'none';
+      dropdown.style.opacity = '0.6';
+    });
+  }
+  
+  private enableDropdowns() {
+    const dropdowns = document.querySelectorAll('.app-select-outer-box, .event-input-like-box') as NodeListOf<HTMLElement>;
+    dropdowns.forEach(dropdown => {
+      dropdown.style.pointerEvents = 'auto';
+      dropdown.style.opacity = '1';
+    });
+    this.timePeriodArr = ['Last 7 Days', 'Last 1 month', 'Last 3 months', 'Last 6 months'];
+    this.selectedPeriod = this.timePeriodArr[0];
   }
 
-  onAppChange(selectedVal)
+  Change(selectedVal)
   {
     this.selectedApp=selectedVal;
     this.loadAllGraphs();
-  }
+  }onApp
 
   get userMenuData() {
     return {
