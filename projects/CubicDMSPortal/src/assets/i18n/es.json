@@ -3276,7 +3276,8 @@
     "LOADING":"Cargando...",
     "PLEASE_ENTER_VALID_DETAILS":"Por favor ingresa detalles válidos",
     "SELECT_DATE_RANGE":"Seleccionar rango de fechas",
-    "REMOTE_SOFT_MGMT": "Gestión Remota de Software"
+    "REMOTE_SOFT_MGMT": "Gestión Remota de Software",
+     "IDENTITY_AND_GOV": "Identidad y Gobernanza"
 
   },
   "COLLECTION NAME": "Nombre de la colección",

@@ -3159,7 +3159,8 @@
     "LOADING":"Chargement...",
     "PLEASE_ENTER_VALID_DETAILS":"Veuillez saisir des informations valides",
     "SELECT_DATE_RANGE":"Sélectionnez une plage de dates",
-    "REMOTE_SOFT_MGMT": "Gestion des logiciels à distance"
+    "REMOTE_SOFT_MGMT": "Gestion des logiciels à distance",
+    "IDENTITY_AND_GOV": "Identité et gouvernance"
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",

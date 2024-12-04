@@ -3177,7 +3177,8 @@
     "LOADING":"Loading...",
     "PLEASE_ENTER_VALID_DETAILS":"Please enter valid details",
     "SELECT_DATE_RANGE":"Select Date Range",
-    "REMOTE_SOFT_MGMT": "Remote Software Management"
+    "REMOTE_SOFT_MGMT": "Remote Software Management",
+    "IDENTITY_AND_GOV": "Identity and Governance"
 
   },
   "COLLECTION NAME": "COLLECTION NAME",
