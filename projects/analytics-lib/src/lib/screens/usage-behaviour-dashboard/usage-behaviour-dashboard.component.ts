@@ -1,5 +1,6 @@
 import { Component, ElementRef, HostListener, OnInit, ViewChild } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
+import { TranslateService } from '@ngx-translate/core';
 import { UsageBehaviourResourceService } from 'api-lib';
 import Highcharts, { offset } from 'highcharts';
 import drilldown from 'highcharts/modules/drilldown';
@@ -16,15 +17,25 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   selectedCardIndex: number = 0;
   public options: any;
   @ViewChild('graphDiv') graphDiv: ElementRef;
+  DASHBOARD = 'ANALYTICS.USAGE_BEHAVIOUR.DASHBOARD';
   mainContentOptions = {
-    tabs: ['Dashboard']
+    tabs: [this.DASHBOARD]
   };
-  activeSlide = 'Dashboard';
+  activeSlide = this.DASHBOARD;
   selectedTime = 'totalTime';
-
-  appsArr=['All Applications'];
+  ALL_APPLICATIONS = 'COMMON.ALL_APPLICATIONS';
+  appsArr=[this.ALL_APPLICATIONS];
   selectedApp = this.appsArr[0];
-  timePeriodArr=['Last 7 Days','Last 1 month','Last 3 months','Last 6 months'];
+  LAST_7_DAYS = 'COMMON.LAST_7_DAYS';
+  LAST_1_MONTH = 'COMMON.LAST_1_MONTH';
+  LAST_3_MONTH = 'COMMON.LAST_3_MONTH';
+  LAST_6_MONTH = 'COMMON.LAST_6_MONTH';
+  timePeriodArr=[
+    {name:this.LAST_7_DAYS, value:'Last 7 Days'},
+    {name:this.LAST_1_MONTH, value:'Last 1 month'},
+    {name:this.LAST_3_MONTH, value:'Last 3 months'},
+    {name:this.LAST_6_MONTH, value:'Last 6 months'}
+  ];
   selectedPeriod=this.timePeriodArr[0];
   startDate = null;
   endDate = null;
@@ -44,10 +55,12 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   xAxisTimeDuration = [];
 
   constructor(
-    public usageBehaviourResourceService: UsageBehaviourResourceService,
+    private usageBehaviourResourceService: UsageBehaviourResourceService,
+    private translateService:TranslateService
   ) {}
 
   ngOnInit() {
+    console.log("All: "+this.ALL_APPLICATIONS);
     this.onPeriodChange(this.timePeriodArr[0]);
     this.loadAppsDropdown();
     this.loadAllGraphs();
@@ -71,7 +84,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     subscribe({
       next: (resp) => {
         if (resp.applications && resp.applications.length > 0) {
-          this.appsArr = ['All Applications', ...resp.applications];
+          this.appsArr = [...this.appsArr, ...resp.applications];
           this.selectedApp = this.appsArr[0];
           this.enableDropdowns();
         } else {
@@ -85,10 +98,12 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   }
   
   private handleNoData() {
-    this.appsArr = ['Select Application'];
-    this.selectedApp = 'Select Application';
-    this.timePeriodArr = ['Select Timeline'];
-    this.selectedPeriod = 'Select Timeline';
+    const SELECT_APPLICATION = this.translateService.instant('COMMON.SELECT_APPLICATION');
+    const SELECT_TIMELINE = this.translateService.instant('COMMON.SELECT_TIMELINE');
+    this.appsArr = [SELECT_APPLICATION];
+    this.selectedApp = SELECT_APPLICATION;
+    this.timePeriodArr = [{name:SELECT_TIMELINE, value:'Select Timeline'}];
+    this.selectedPeriod = {name:SELECT_TIMELINE, value:'Select Timeline'};
     this.disableDropdowns();
   }
   
@@ -106,7 +121,12 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       dropdown.style.pointerEvents = 'auto';
       dropdown.style.opacity = '1';
     });
-    this.timePeriodArr = ['Last 7 Days', 'Last 1 month', 'Last 3 months', 'Last 6 months'];
+    this.timePeriodArr = [
+      {name:this.LAST_7_DAYS, value:'Last 7 Days'},
+      {name:this.LAST_1_MONTH, value:'Last 1 month'},
+      {name:this.LAST_3_MONTH, value:'Last 3 months'},
+      {name:this.LAST_6_MONTH, value:'Last 6 months'}
+    ];
     this.selectedPeriod = this.timePeriodArr[0];
   }
 
@@ -146,7 +166,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
 
   setTotalTimeSpendData()
   {
-    if(this.selectedApp=='All Applications')
+    if(this.selectedApp==this.appsArr[0])
     {
       this.usageBehaviourResourceService.timeSpentByAppsUsingGET('all',this.startDate,this.endDate).subscribe((resp)=>{
         this.timeData=resp;
@@ -207,7 +227,10 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.startDate = start.toLocaleDateString('en-ca', options2);
     this.endDate = end.toLocaleDateString('en-ca', options2);
     this.formatedDate=start.toLocaleDateString('en-US', options)+" - "+end.toLocaleDateString('en-US', options);
-    this.selectedPeriod=this.formatedDate;
+    this.selectedPeriod={
+      name:this.formatedDate,
+      value:this.formatedDate
+    }
     this.loadAllGraphs();
   }
 
@@ -242,7 +265,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   getUserByTimeData() {
     this.userByTime = [];
     let applicationName;
-    if (this.selectedApp === 'All Applications') {
+    if (this.selectedApp === this.appsArr[0]) {
       applicationName = 'all';
     } else {
       applicationName = this.selectedApp
@@ -273,7 +296,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
 
   //Application Highlights
   getAllApplicationHighlightsData() {
-    if(this.selectedApp == 'All Applications') {
+    if(this.selectedApp == this.appsArr[0]) {
       this.usageBehaviourResourceService.getAllApplicationHighlightsUsingGET(this.startDate, this.endDate).subscribe(resp => {
         this.tableDetails = resp;
       });
@@ -287,7 +310,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   //DrillDownChart
   getDrillDownChartData() {
     let applicationName;
-    if (this.selectedApp === 'All Applications') {
+    if (this.selectedApp === this.appsArr[0]) {
       applicationName = 'all';
     } else {
       applicationName = this.selectedApp
@@ -558,7 +581,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
 
   usersByTime() {
     let legend;
-    if (this.selectedApp !== 'All Applications') {
+    if (this.selectedApp !== this.appsArr[0]) {
       legend = { enabled: false };
     } else {
       legend = {

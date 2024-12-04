@@ -12,7 +12,7 @@
                     <div class="tab-right-side-buttons">
                       <div class="event-input-like-box" id="AppSelectionMenu" #appDrop="matMenuTrigger" [matMenuTriggerFor]="appSelectionMenu">
                         <div class="dropdown-label-and-value">
-                          {{selectedApp}}
+                          {{selectedApp | translate}}
                         </div>
                         <div>
                           <img *ngIf="!appDrop.menuOpen" src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
@@ -33,7 +33,7 @@
                                     <img class="disp-none" [class.selection-check]="selectedApp==app"
                                       src="assets/img/trip_selected_driver.png" alt="">
                                   </span>
-                                  {{app}}
+                                  {{app | translate}}
                                 </mat-option>
                               </div>
                             </div>
@@ -43,7 +43,7 @@
 
                         <div class="event-input-like-box" #timeSelectDrop="matMenuTrigger" id="TimeSelectionMenu" [matMenuTriggerFor]="timeSelectionMenu">
                             <div class="dropdown-label-and-value" title="{{formatedDate}}">
-                              {{selectedPeriod}}
+                              {{selectedPeriod.name | translate}}
                             </div>
                             <div>
                               <img *ngIf="!timeSelectDrop.menuOpen" src="assets/img/icon/Down Arrow.svg" alt="" class="arrow-for-fake-dropdown">
@@ -58,19 +58,19 @@
                                 
                                 <div class="app-select-dropdown">
                                   <div class="app-select-options">
-                                    <mat-option class="select-time-option" (click)="onPeriodChange(period)" [class.active-option]="selectedPeriod==period" *ngFor="let period of timePeriodArr"  [value]="period">
+                                    <mat-option class="select-time-option" (click)="onPeriodChange(period)" [class.active-option]="selectedPeriod.value==period.value" *ngFor="let period of timePeriodArr"  [value]="period.value">
                                         <span class="kamp-selection-panel-checkbox">
-                                            <img class="disp-none" [class.selection-check]="selectedPeriod==period"
+                                            <img class="disp-none" [class.selection-check]="selectedPeriod.value==period.value"
                                                 src="assets/img/trip_selected_driver.png" alt="">
                                         </span>
-                                        {{period}}
+                                        {{period.name | translate}}
                                     </mat-option>
-                                    <mat-option class="select-time-option" (click)="openCalendar()" [class.active-option]="selectedPeriod==formatedDate" [value]="formatedDate" title="{{formatedDate}}">
+                                    <mat-option class="select-time-option" (click)="openCalendar()" [class.active-option]="selectedPeriod.value==formatedDate" [value]="formatedDate" title="{{formatedDate}}">
                                         <span class="kamp-selection-panel-checkbox">
-                                            <img class="disp-none" [class.selection-check]="selectedPeriod==formatedDate"
+                                            <img class="disp-none" [class.selection-check]="selectedPeriod.value==formatedDate"
                                                 src="assets/img/trip_selected_driver.png" alt="">
                                         </span>
-                                        <span class="date-txt">{{formatedDate ? formatedDate:"Custom"}}</span>
+                                        <span class="date-txt">{{formatedDate ? formatedDate:"COMMON.CUSTOM"|translate}}</span>
                                     </mat-option>
                         
                                   </div>
@@ -152,7 +152,7 @@
         <div class="two-graph-section">
             <div class="graph-2">
                 <div class="header-class">
-                    <div class="heading">{{ this.selectedApp === 'All Applications' ? ('ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME_SPENT_ON_EACH' | translate) : ('ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME_SPENT' | translate) }}</div>
+                    <div class="heading">{{ selectedApp === appsArr[0] ? ('ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME_SPENT_ON_EACH' | translate) : ('ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME_SPENT' | translate) }}</div>
                     <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.VISUAL_REPRESENTATION' | translate}}</div>
                     <div class="no-data"  *ngIf="!timeData?.totalTimes?.length">
                         {{'COMMON.NO_DATA_AVAILABLE' | translate}}
@@ -185,7 +185,7 @@
         </div>
 
         <div class="two-graph-section">
-            <div [ngClass]="{'hide': selectedApp.toLowerCase() !== 'all applications'}" class="graph-2">
+            <div [ngClass]="{'hide': selectedApp != appsArr[0]}" class="graph-2">
                 <div class="header-class">
                     <div class="heading">{{'ANALYTICS.USAGE_BEHAVIOUR.USER_ENGAGEMENT' | translate}}</div>
                     <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.MEASURE_OF' | translate}}</div>
@@ -202,7 +202,7 @@
                     <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.KEY_FEATURES' | translate}}</div>
                 </div>
 
-                <div *ngIf="this.selectedApp === 'All Applications'" class="table-section">
+                <div *ngIf="this.selectedApp == appsArr[0]" class="table-section">
                     <table class="table-details">
                         <thead>
                             <tr>
@@ -222,7 +222,7 @@
                     </table>
                 </div>
 
-                <div *ngIf="this.selectedApp !== 'All Applications'" class="table-section">
+                <div *ngIf="this.selectedApp != appsArr[0]" class="table-section">
                     <table class="table-details">
                         <thead>
                             <tr>

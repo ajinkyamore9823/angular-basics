@@ -2901,6 +2901,7 @@
   },
   "ANALYTICS": {
     "USAGE_BEHAVIOUR": {
+      "DASHBOARD": "Dashboard",
       "USAGE_BEHAVIOUR_REPORT": "Usage Behaviour Report",
         "BREADCRUMB": "Usage Behaviour Report > Dashboard",
         "TOTAL_USERS": "Total Users",
@@ -3207,8 +3208,16 @@
     "PAGE_LEAVE_CONFIRMATION":"Are you sure you want to proceed?",
     "LOADING":"Loading...",
     "PLEASE_ENTER_VALID_DETAILS":"Please enter valid details",
-    "SELECT_DATE_RANGE":"Select Date Range"
-
+    "SELECT_DATE_RANGE":"Select Date Range",
+    "MIN_RANGE_VALIDATION_MESSAGE":"Please select a time period of at least 7 days to view the information",
+    "LAST_7_DAYS" : "Last 7 Days",
+    "LAST_1_MONTH" : "Last 1 month",
+    "LAST_3_MONTH" : "Last 3 months",
+    "LAST_6_MONTH" : "Last 6 month",
+    "CUSTOM":"Custom",
+    "ALL_APPLICATIONS": "All Applications",
+    "SELECT_APPLICATION":"Select Application",
+    "SELECT_TIMELINE":"Select Timeline"
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",
