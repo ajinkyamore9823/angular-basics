@@ -2899,6 +2899,7 @@
   },
   "ANALYTICS": {
     "USAGE_BEHAVIOUR": {
+      "DASHBOARD": "Tableau de bord",
       "USAGE_BEHAVIOUR_REPORT": "Rapport sur le comportement d'utilisation",
       "BREADCRUMB": "Rapport sur le comportement d'utilisation > Tableau de bord",
       "TOTAL_USERS": "Nombre total d'utilisateurs",
@@ -3212,7 +3213,10 @@
     "LAST_3_MONTH": "3 derniers mois",
     "LAST_6_MONTH": "6 derniers mois",
     "CUSTOM":"Personnalisé",
-    "ALL_APPLICATIONS": "Toutes les candidatures"
+    "ALL_APPLICATIONS": "Toutes les candidatures",
+    "SELECT_APPLICATION":"Sélectionnez l'Application",
+    "SELECT_TIMELINE":"Sélectionnez la Chronologie"
+
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",

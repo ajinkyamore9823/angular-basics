@@ -169,7 +169,7 @@ export class PathAnalysisComponent implements OnInit {
   }
 
   getDataForCards() {
-    this.usageBehaviourResourceService.getSummaryUsingGET('all',undefined,this.startDate,this.endDate).subscribe(res => {
+    this.usageBehaviourResourceService.getSummaryUsingGET('all', undefined, this.startDate, this.endDate).subscribe(res => {
       this.totalUsers = res.summary.totalUsers;
       this.totalDrives = res.summary.totalDrives;
       this.totalAvgDriveDuration = res.summary.avgDriveDuration;
@@ -180,9 +180,9 @@ export class PathAnalysisComponent implements OnInit {
     if (this.showChart) {
       let selectedApplications = this.startPointArray.filter(ele => ele.isSelected).map(ele => ele.name);
       this.pathAnalysisResourceService.getPathAnalysisDataUsingGET(selectedApplications, this.startDate, this.endDate).subscribe(resp => {
-        if(!resp.data?.length){
+        if (!resp.data?.length) {
           this.showNoDataFound = true;
-        }else{
+        } else {
           this.showNoDataFound = false;
         }
         this.chartResponse = resp;
@@ -200,7 +200,7 @@ export class PathAnalysisComponent implements OnInit {
         this.isStepOneDisable = false;
         this.isStepTwoDisable = true;
         this.isStepThreeDisable = true;
-        this.isStepFourDisable = true;    
+        this.isStepFourDisable = true;
       });
     }
   }
@@ -209,6 +209,7 @@ export class PathAnalysisComponent implements OnInit {
   // ---------------------------- start point functions start ---------------------------- 
 
   resetStartPointDropdown() {
+    this.stepOneArray = [];
     this.chartData = [];
     this.chartDataDuplicate = [];
     this.chartResponse = [];
@@ -290,6 +291,7 @@ export class PathAnalysisComponent implements OnInit {
 
 
   resetStepOneDropdown() {
+    this.stepTwoArray = [];
     this.chartData = this.chartDataDuplicate;
     this.searchKeyForStepOne = '';
     this.stepOneArray.forEach(element => {
@@ -367,6 +369,8 @@ export class PathAnalysisComponent implements OnInit {
 
 
   resetStepTwoDropdown() {
+    this.stepThreeArray = [];
+
     this.chartData = this.chartDataDuplicate;
     this.stepTwoArray.forEach(element => {
       element.isSelected = false;
@@ -443,6 +447,7 @@ export class PathAnalysisComponent implements OnInit {
 
 
   resetStepThreeDropdown() {
+    this.stepFourArray = [];
     this.chartData = this.chartDataDuplicate;
     this.stepThreeArray.forEach(element => {
       element.isSelected = false;

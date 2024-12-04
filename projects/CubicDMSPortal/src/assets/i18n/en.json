@@ -2901,6 +2901,7 @@
   },
   "ANALYTICS": {
     "USAGE_BEHAVIOUR": {
+      "DASHBOARD": "Dashboard",
       "USAGE_BEHAVIOUR_REPORT": "Usage Behaviour Report",
         "BREADCRUMB": "Usage Behaviour Report > Dashboard",
         "TOTAL_USERS": "Total Users",
@@ -3214,7 +3215,9 @@
     "LAST_3_MONTH" : "Last 3 months",
     "LAST_6_MONTH" : "Last 6 month",
     "CUSTOM":"Custom",
-    "ALL_APPLICATIONS": "All Applications"
+    "ALL_APPLICATIONS": "All Applications",
+    "SELECT_APPLICATION":"Select Application",
+    "SELECT_TIMELINE":"Select Timeline"
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",
