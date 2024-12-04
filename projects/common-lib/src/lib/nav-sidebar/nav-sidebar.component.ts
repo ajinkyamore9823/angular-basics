@@ -94,6 +94,12 @@ export class NavSidebarComponent implements OnInit {
         "pathUrl": "/screens/vehicle-mgmt/vehicle-geofence",
         "menuDisplayNameKey": "K_MENU_VEHICLE_GEOFENCE",
         "authorities": ["geofence:update-geofence-config", "geofence:delete-geofence-config", "geofence:create-geofence-config", "geofence:activate-geofence-config", "geofence:deactivate-geofence-config"]
+      }, {
+        "menuId": 34,
+        "menuName": "Digital Twin",
+        "pathUrl": "/screens/vehicle-mgmt/digital-twin",
+        "menuDisplayNameKey": "K_MENU_DIGITAL_TWIN",
+        "authorities": [""]
       }]
     },
     {
