@@ -24,7 +24,7 @@
         <div class="event-input-like-box-timePeriod" id="timeSelection" #timeSelectionDropdown="matMenuTrigger"
           [matMenuTriggerFor]="timeSelectionMenu">
           <div class="dropdown-label-and-value" title="{{formattedDate}}">
-            {{selectedPeriod}}
+            {{selectedPeriod.name | translate}}
           </div>
           <div>
             <img *ngIf="!timeSelectionDropdown.menuOpen" src="assets/img/icon/Down Arrow.svg" alt=""
@@ -269,22 +269,22 @@
     <ng-template matMenuContent>
 
       <div [style.min-width.px]="getWidthOfDropdown('timeSelection')">
-        <div class="select-time-option" (click)="onPeriodChange(period)" [class.active-option]="selectedPeriod==period"
+        <div class="select-time-option" (click)="onPeriodChange(period)" [class.active-option]="selectedPeriod.value==period.value"
           *ngFor="let period of timePeriodArr">
           <span class="kamp-selection-panel-checkbox">
-            <img class="disp-none" [class.selection-check]="selectedPeriod==period"
+            <img class="disp-none" [class.selection-check]="selectedPeriod.value==period.value"
               src="assets/img/trip_selected_driver.png" alt="">
           </span>
-          {{period}}
+          {{period.name | translate}}
         </div>
 
-        <div class="select-time-option" (click)="openCalendar()" [class.active-option]="selectedPeriod==formattedDate"
+        <div class="select-time-option" (click)="openCalendar()" [class.active-option]="selectedPeriod.value==formattedDate"
           title="{{formattedDate}}">
           <span class="kamp-selection-panel-checkbox">
-            <img class="disp-none" [class.selection-check]="selectedPeriod==formattedDate"
+            <img class="disp-none" [class.selection-check]="selectedPeriod.value==formattedDate"
               src="assets/img/trip_selected_driver.png" alt="">
           </span>
-          <span class="date-txt">{{formattedDate ? formattedDate:"Custom"}}</span>
+          <span class="date-txt">{{formattedDate ? formattedDate:"COMMON.CUSTOM" | translate}}</span>
         </div>
 
 

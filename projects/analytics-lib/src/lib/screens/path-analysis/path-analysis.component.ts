@@ -22,7 +22,16 @@ export class PathAnalysisComponent implements OnInit {
   };
   activeSlide = this.PATH_ANALYSIS
 
-  timePeriodArr = ['Last 7 Days', 'Last 1 month', 'Last 3 months', 'Last 6 months'];
+  LAST_7_DAYS = 'COMMON.LAST_7_DAYS';
+  LAST_1_MONTH = 'COMMON.LAST_1_MONTH';
+  LAST_3_MONTH = 'COMMON.LAST_3_MONTH';
+  LAST_6_MONTH = 'COMMON.LAST_6_MONTH';
+  timePeriodArr=[
+    {name:this.LAST_7_DAYS, value:'Last 7 Days'},
+    {name:this.LAST_1_MONTH, value:'Last 1 month'},
+    {name:this.LAST_3_MONTH, value:'Last 3 months'},
+    {name:this.LAST_6_MONTH, value:'Last 6 months'}
+  ];
   selectedPeriod = this.timePeriodArr[0];
   startDate = null;
   endDate = null;
@@ -123,7 +132,7 @@ export class PathAnalysisComponent implements OnInit {
       this.openCalendar();
     }
     else {
-      this.selectedPeriod = selectedVal;
+      this.selectedPeriod.value = selectedVal;
       this.formatDates(this.selectedPeriod);
       this.rangePickerCal?.clearPeriod();
       this.formattedDate = null;
@@ -146,7 +155,10 @@ export class PathAnalysisComponent implements OnInit {
     this.startDate = start.toLocaleDateString('en-ca', options2);
     this.endDate = end.toLocaleDateString('en-ca', options2);
     this.formattedDate = start.toLocaleDateString('en-US', options) + " - " + end.toLocaleDateString('en-US', options);
-    this.selectedPeriod = this.formattedDate;
+    this.selectedPeriod = {
+      name:this.formattedDate,
+      value:this.formattedDate
+    }
     this.getDataForPathAnalysisScreen()
   }
 

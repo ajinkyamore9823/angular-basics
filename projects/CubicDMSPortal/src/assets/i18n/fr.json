@@ -3205,7 +3205,14 @@
     "PAGE_LEAVE_CONFIRMATION": "Êtes-vous sûr de vouloir poursuivre ?",
     "LOADING":"Chargement...",
     "PLEASE_ENTER_VALID_DETAILS":"Veuillez saisir des informations valides",
-    "SELECT_DATE_RANGE":"Sélectionnez une plage de dates"
+    "SELECT_DATE_RANGE":"Sélectionnez une plage de dates",
+    "MIN_RANGE_VALIDATION_MESSAGE":"Veuillez sélectionner une période d'au moins 7 jours pour afficher les informations",
+    "LAST_7_DAYS" : "7 derniers jours",
+    "LAST_1_MONTH": "Dernier mois",
+    "LAST_3_MONTH": "3 derniers mois",
+    "LAST_6_MONTH": "6 derniers mois",
+    "CUSTOM":"Personnalisé",
+    "ALL_APPLICATIONS": "Toutes les candidatures"
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",
