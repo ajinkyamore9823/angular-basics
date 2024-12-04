@@ -8,6 +8,7 @@ import { ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { TranslateModule } from '@ngx-translate/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 describe('CalenderRangePickerComponent', () => {
   let component: CalenderRangePickerComponent;
@@ -15,11 +16,15 @@ describe('CalenderRangePickerComponent', () => {
   let formBuilder:FormBuilder;
 
   beforeEach(() => {
+    const snackBarStub = ()=>({
+      open: (ar1,arg2,arg3)=>({})
+    })
     TestBed.configureTestingModule({
       declarations: [CalenderRangePickerComponent],
       imports: [FormsModule, ReactiveFormsModule, HttpClientTestingModule, TranslateModule.forRoot()],
       providers:[
-        FormBuilder
+        FormBuilder,
+        {provide: MatSnackBar, useFactory:snackBarStub}
       ]
     });
     fixture = TestBed.createComponent(CalenderRangePickerComponent);

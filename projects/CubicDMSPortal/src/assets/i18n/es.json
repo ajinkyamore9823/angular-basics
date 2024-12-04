@@ -3016,6 +3016,7 @@
   },
   "ANALYTICS": {
     "USAGE_BEHAVIOUR": {
+      "DASHBOARD": "Tablero",
       "USAGE_BEHAVIOUR_REPORT": "Informe de comportamiento de uso",
       "BREADCRUMB": "Informe de comportamiento de uso > Panel",
       "TOTAL_USERS": "Total de usuarias",
@@ -3322,7 +3323,16 @@
     "PAGE_LEAVE_CONFIRMATION": "¿Está seguro de que desea proseguir?",
     "LOADING":"Cargando...",
     "PLEASE_ENTER_VALID_DETAILS":"Por favor ingresa detalles válidos",
-    "SELECT_DATE_RANGE":"Seleccionar rango de fechas"
+    "SELECT_DATE_RANGE":"Seleccionar rango de fechas",
+    "MIN_RANGE_VALIDATION_MESSAGE":"Por favor seleccione un período de tiempo de al menos 7 días para ver la información",
+    "LAST_7_DAYS": "Últimos 7 días",
+    "LAST_1_MONTH": "Último 1 mes",
+    "LAST_3_MONTH": "Últimos 3 meses",
+    "LAST_6_MONTH": "Últimos 6 meses",
+    "CUSTOM":"Personalizado",
+    "ALL_APPLICATIONS": "Todas las aplicaciones",
+    "SELECT_APPLICATION":"Seleccione Aplicación",
+    "SELECT_TIMELINE":"Seleccione Línea de Tiempo"
 
   },
   "COLLECTION NAME": "Nombre de la colección",
