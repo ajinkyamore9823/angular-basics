@@ -915,6 +915,11 @@ datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
   opacity: 0.5;
 }
 
+.no-disable-show.mat-checkbox-disabled {
+  cursor: pointer !important;
+  opacity: 1;
+}
+
 .mat-checkbox-frame {
   border: var(--checkbox-border-color) 1px solid !important;
   border-radius: 2px !important;
