@@ -2828,12 +2828,12 @@
       "NO_LOCALITY_FOUND": "No Locality Found",
       "ROOT_CA_PREFIX": "Root CA Prefix",
       "ENTER_ROOT_CA_PREFIX": "Enter Root CA Prefix",
-      "ROOT_CERTIFICATE_BREADCRUMB": "Generate Certificate > Root Certificate",
+      "ROOT_CERTIFICATE_BREADCRUMB": "Device Management > Generate Device Certificate > Root Certificate",
       "GENERATE": "Generate"
     },
     "INTERMEDIATE_CERTIFICATE": {
       "INTERMEDIATE_CERTIFICATE": "Intermediate Certificate",
-      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Generate Certificate > Intermediate Certificate",
+      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Device Management > Generate Device Certificate > Intermediate Certificate",
       "SELECT_ROOT_CERTIFICATE": "Select Root Certificate",
       "INTERMEDIATE_CERTIFICATE_NAME": "Intermediate Certificate Name",
       "ENTER_INTERMEDIATE_CERTIFICATE_NAME": "Enter Intermediate Certificate Name",
@@ -2842,7 +2842,7 @@
     },
     "LEAF_CERTIFICATE": {
       "LEAF_CERTIFICATE": "Leaf Certificate",
-      "LEAF_CERTIFICATE_BREADCRUMB": "Generate Certificate > Leaf Certificate",
+      "LEAF_CERTIFICATE_BREADCRUMB": "Device Management > Generate Device Certificate > Leaf Certificate",
       "SELECT_ROOT_CERTIFICATE": "Select Root Certificate",
       "SELECT_INTERMEDIATE_CERTIFICATE": "Select Intermediate Certificate",
       "LEAF_CERTIFICATE_NAME": "Leaf Certificate Name",

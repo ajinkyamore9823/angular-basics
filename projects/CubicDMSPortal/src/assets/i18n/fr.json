@@ -2826,12 +2826,12 @@
       "NO_LOCALITY_FOUND": "Localité non trouvée",
       "ROOT_CA_PREFIX": "Préfixe du CA Racine",
       "ENTER_ROOT_CA_PREFIX": "Entrez le Préfixe du CA Racine",
-      "ROOT_CERTIFICATE_BREADCRUMB": "Générer Certificat > Certificat Racine",
+      "ROOT_CERTIFICATE_BREADCRUMB": "Gestion des appareils > Générer un certificat de périphérique > Certificat Racine",
       "GENERATE": "Générer"
     },
     "INTERMEDIATE_CERTIFICATE": {
       "INTERMEDIATE_CERTIFICATE": "Certificat Intermédiaire",
-      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Générer Certificat > Certificat Intermédiaire",
+      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Gestion des appareils > Générer un certificat de périphérique > Certificat Intermédiaire",
       "SELECT_ROOT_CERTIFICATE": "Sélectionner Certificat Racine",
       "INTERMEDIATE_CERTIFICATE_NAME": "Nom du Certificat Intermédiaire",
       "ENTER_INTERMEDIATE_CERTIFICATE_NAME": "Entrez le Nom du Certificat Intermédiaire",
@@ -2840,7 +2840,7 @@
     },
     "LEAF_CERTIFICATE": {
       "LEAF_CERTIFICATE": "Certificat de Feuille",
-      "LEAF_CERTIFICATE_BREADCRUMB": "Générer Certificat > Certificat de Feuille",
+      "LEAF_CERTIFICATE_BREADCRUMB": "Gestion des appareils > Générer un certificat de périphérique > Certificat de Feuille",
       "SELECT_ROOT_CERTIFICATE": "Sélectionner Certificat Racine",
       "SELECT_INTERMEDIATE_CERTIFICATE": "Sélectionner Certificat Intermédiaire",
       "LEAF_CERTIFICATE_NAME": "Nom du Certificat de Feuille",

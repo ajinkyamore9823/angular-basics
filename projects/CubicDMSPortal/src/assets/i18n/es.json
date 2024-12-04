@@ -2943,12 +2943,12 @@
       "NO_LOCALITY_FOUND": "Localidad no encontrada",
       "ROOT_CA_PREFIX": "Prefijo del CA Raíz",
       "ENTER_ROOT_CA_PREFIX": "Ingrese el Prefijo del CA Raíz",
-      "ROOT_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado Raíz",
+      "ROOT_CERTIFICATE_BREADCRUMB": "Gestión de dispositivos > Generar certificado de dispositivo > Certificado Raíz",
       "GENERATE": "Generar"
     },
     "INTERMEDIATE_CERTIFICATE": {
       "INTERMEDIATE_CERTIFICATE": "Certificado Intermedio",
-      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado Intermedio",
+      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Gestión de dispositivos > Generar certificado de dispositivo > Certificado Intermedio",
       "SELECT_ROOT_CERTIFICATE": "Seleccionar Certificado Raíz",
       "INTERMEDIATE_CERTIFICATE_NAME": "Nombre del Certificado Intermedio",
       "ENTER_INTERMEDIATE_CERTIFICATE_NAME": "Ingrese el Nombre del Certificado Intermedio",
@@ -2957,7 +2957,7 @@
     },
     "LEAF_CERTIFICATE": {
       "LEAF_CERTIFICATE": "Certificado de Hoja",
-      "LEAF_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado de Hoja",
+      "LEAF_CERTIFICATE_BREADCRUMB": "Gestión de dispositivos > Generar certificado de dispositivo > Certificado de Hoja",
       "SELECT_ROOT_CERTIFICATE": "Seleccionar Certificado Raíz",
       "SELECT_INTERMEDIATE_CERTIFICATE": "Seleccionar Certificado Intermedio",
       "LEAF_CERTIFICATE_NAME": "Nombre del Certificado de Hoja",
