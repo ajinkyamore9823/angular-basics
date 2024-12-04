@@ -255,6 +255,7 @@
     }
   },
   "DEVICE_MANAEMENT": {
+    "DEVICE_MANAGEMENT": "Device Management",
     "DEVICE_TYPE_MANAGEMENT": {
       "DASHBOARD": {
         "NEW_DEVICE_TYPE": "New Device Type",
@@ -2850,7 +2851,7 @@
       "ENTER_LEAF_CA_PREFIX": "Enter Leaf CA Prefix"
     },
     "DOWNLOAD_CERTIFICATE": {
-      "DOWNLOAD_CERTIFICATE": "Download Cretificate",
+      "DOWNLOAD_CERTIFICATE": "Download Device Cretificate",
       "GET_CERTIFICATE": "Get Certificate",
       "CERTIFICATE_TYPE": "Certificate Type",
       "CERTIFICATE_NAME": "Certificate Name",
@@ -2863,7 +2864,7 @@
     "INTERMEDIATE_CERTIFICATE_GENERATED": "Intermediate Certificate generated",
     "LEAF_CERTIFICATE_GENERATED": "Leaf Certificate generated",
     "CERTIFICATE_DOWNLOADED": "Certificate Downloaded",
-    "GENERATE_CERTIFICATE": "Generate Certificate",
+    "GENERATE_CERTIFICATE": "Generate Device Certificate",
     "CERTIFICATE_INFO_MSG_1": "The Value Must Not Be Empty.",
     "CERTIFICATE_INFO_MSG_2": "The Value Must Be Between 3 to 64 Characters Long.",
     "CERTIFICATE_INFO_MSG_3": "Certificate Name Can Only Contain Alphanumeric Characters And Dashes.",

@@ -63,14 +63,14 @@ export class NavSidebarComponent implements OnInit {
       },
       {
         "menuId": 35,
-        "menuName": "Generate Certificate",
+        "menuName": "Generate Device Certificate",
         "pathUrl": "/screens/device-mgmts/generate-certificate",
         "menuDisplayNameKey": "K_MENU_GENERATE_CERTIFICATE",
         "authorities": ["certificate-management:generate-certificate"]
       },
       {
         "menuId": 36,
-        "menuName": "Download Certificate",
+        "menuName": "Download Device Certificate",
         "pathUrl": "/screens/device-mgmts/download-certificate",
         "menuDisplayNameKey": "K_MENU_DOWNLOAD_CERTIFICATE",
         "authorities": ["certificate-management:download-certificate"]

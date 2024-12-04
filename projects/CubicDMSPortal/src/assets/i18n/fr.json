@@ -255,6 +255,7 @@
     }
   },
   "DEVICE_MANAEMENT": {
+    "DEVICE_MANAGEMENT": "Gestion des appareils",
     "DEVICE_TYPE_MANAGEMENT": {
       "DASHBOARD": {
         "NEW_DEVICE_TYPE": "Nouveau type d'appareil",
@@ -2848,7 +2849,7 @@
       "ENTER_LEAF_CA_PREFIX": "Entrez le Préfixe du CA de Feuille"
     },
     "DOWNLOAD_CERTIFICATE": {
-      "DOWNLOAD_CERTIFICATE": "Télécharger Certificat",
+      "DOWNLOAD_CERTIFICATE": "Télécharger le certificat d'appareil",
       "GET_CERTIFICATE": "Obtenir Certificat",
       "CERTIFICATE_TYPE": "Type de Certificat",
       "CERTIFICATE_NAME": "Nom du Certificat",
@@ -2861,7 +2862,7 @@
     "INTERMEDIATE_CERTIFICATE_GENERATED": "Certificat intermédiaire généré",
     "LEAF_CERTIFICATE_GENERATED": "Certificat de feuille généré",
     "CERTIFICATE_DOWNLOADED": "Certificat téléchargé",
-    "GENERATE_CERTIFICATE": "Générer Certificat",
+    "GENERATE_CERTIFICATE": "Générer un certificat de périphérique",
     "CERTIFICATE_INFO_MSG_1": "La valeur ne doit pas être vide.",
     "CERTIFICATE_INFO_MSG_2": "La valeur doit comporter entre 3 et 64 caractères de longueur.",
     "CERTIFICATE_INFO_MSG_3": "Le nom du certificat ne peut contenir que des caractères alphanumériques et des tirets.",
