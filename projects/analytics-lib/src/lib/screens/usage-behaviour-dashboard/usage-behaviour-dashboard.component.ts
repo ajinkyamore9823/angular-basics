@@ -161,7 +161,13 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       const weekAgo = new Date(today.getTime() - 6 * 24 * 60 * 60 * 1000);
       return `${weekAgo.toLocaleString('default', { month: 'short' })} ${weekAgo.getDate()} - ${today.toLocaleString('default', { month: 'short' })} ${today.getDate()}`;
     }
-    return this.selectedPeriod.replace('Last ', '');
+    if (typeof this.selectedPeriod.value === 'string') {
+      return this.selectedPeriod.value.replace('Last ', '');
+    } else {
+      // Handle the case where this.selectedPeriod.value is not a string
+      // You could return a default value, throw an error, etc.
+      return 'Invalid period';
+    }
   }
 
   setTotalTimeSpendData()
