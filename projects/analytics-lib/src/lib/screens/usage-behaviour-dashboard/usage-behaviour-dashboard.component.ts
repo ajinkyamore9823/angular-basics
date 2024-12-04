@@ -308,10 +308,24 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   }
 
   drillDownGraph() {
+    const seriesData = this.drillDownChartData?.seriesData || [];
+    const xAxisLabelCount = seriesData.length; // Count the number of x-axis labels
+    const rotation = xAxisLabelCount > 8 ? -90 : 0; // Set rotation based on the count
+
     this.options = {
       chart: {
         type: 'column',
         backgroundColor: '#202C33',
+        events: {
+          load: function() {
+            // Ensure the chart is redrawn after the options are set
+            this.xAxis[0].update({
+              labels: {
+                rotation: rotation
+              }
+            });
+          }
+        }
       },
       credits: {
         enabled: false
@@ -326,12 +340,13 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         type: 'category',
         labels: {
           style: {
-          color: '#767676',
-          fontWeight: '400',
-          fontFamily: 'Inter',
-          fontSize: '13.78px'
+            color: '#767676',
+            fontWeight: '700',
+            fontFamily: 'var(--application-primary-font-regular)',
+            fontSize: '13.78px'
           },
-          rotation: -90,
+          rotation: rotation, // Initial rotation
+          staggerLines: rotation === -90 ? 2 : 1 // Optional: stagger labels if rotated
         },
         lineWidth: 0,
         lineColor: '#3F4B5C',
@@ -343,18 +358,18 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           text: this.drillDownChartData?.yaxisTitle,
           style: {
             color: '#767676',
-          fontWeight: '700',
-          fontFamily: 'Inter',
-          fontSize: '13.78px'
+            fontWeight: '700',
+            fontFamily: 'var(--application-primary-font-regular)',
+            fontSize: '13.78px'
           },
           offset: 50
         },
         labels: {
           style: {
             color: '#767676',
-          fontWeight: '700',
-          fontFamily: 'Inter',
-          fontSize: '13.78px'
+            fontWeight: '700',
+            fontFamily: 'var(--application-primary-font-regular)',
+            fontSize: '13.78px'
           }
         },
         gridLineColor: '#3F4B5C',
@@ -384,14 +399,14 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           return `<div style="font-size: 13px;">${this.point.name}: ${this.y} </div>`;
         }
       },
-      series: this.drillDownChartData?.seriesData,
+      series: seriesData,
       drilldown: {
         activeAxisLabelStyle: {
-          color: '#a9adb2',
+          color: '#767676',
           textDecoration: 'none',
         },
         activeDataLabelStyle: {
-          color: '#a9adb2',
+          color: '#767676',
           textDecoration: 'none',
         },
         breadcrumbs: {
@@ -402,17 +417,19 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           format: 'Months',
           buttonTheme: {
             style: {
-              color: 'White',
-              fontSize: '14px',
-              fontWeight: 'bold',
+              color: '#767676',
+              fontSize: '13.78px',
+              fontWeight: '700',
             },
+            rotation: 0,
             states: {
               hover: {
                 style: {
-                  color: 'Black',
-                  fontSize: '14px',
-                  fontWeight: 'bold',
-                }
+                  color: '#767676',
+                  fontSize: '12px',
+                  fontWeight: '700',
+                },
+                rotation: 0,
               },
             }
           },
@@ -420,8 +437,9 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         series: this.drillDownChartData?.drilldownData,
       }
     }
+    
     Highcharts.chart('Graph1', this.options);
-  }
+}
   
 
   totalTimeGraph() {
@@ -471,7 +489,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           style: {
             color: '#B1B1B1',
           fontWeight: '500',
-          fontFamily: 'work-sans',
+          fontFamily: 'var(--application-primary-font-regular)',
           fontSize: '12px'
           }
         },
@@ -487,7 +505,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           style: {
             color: '#B1B1B1',
           fontWeight: '500',
-          fontFamily: 'work-sans',
+          fontFamily: 'var(--application-primary-font-regular)',
           fontSize: '12px'
           },
           offset: 50
@@ -497,7 +515,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           style: {
           color: '#B1B1B1',
           fontWeight: '700',
-          fontFamily: 'work-sans',
+          fontFamily: 'var(--application-primary-font-regular)',
           fontSize: '13.78px'
           }
         },
@@ -547,7 +565,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         itemStyle: {
           color: '#FFFFFF',
           fontWeight: '700',
-          fontFamily: 'work-sans',
+          fontFamily: 'var(--application-primary-font-regular)',
           fontSize: '12px'
         }
       };
@@ -575,7 +593,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           style: {
             color: '#B1B1B1',
             fontWeight: '500',
-            fontFamily: 'work-sans',
+            fontFamily: 'var(--application-primary-font-regular)',
             fontSize: '12px'
           }
         },
@@ -590,7 +608,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           style: {
             color: '#B1B1B1',
             fontWeight: '400',
-            fontFamily: 'work-sans',
+            fontFamily: 'var(--application-primary-font-regular)',
             fontSize: '13.78px'
           },
           offset: 50
@@ -600,7 +618,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           style: {
             color: '#B1B1B1',
             fontWeight: '700',
-            fontFamily: 'work-sans',
+            fontFamily: 'var(--application-primary-font-regular)',
             fontSize: '12px'
           }
         },
@@ -705,7 +723,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             style: {
               color: '#B1B1B1',
               fontWeight: '500',
-              fontFamily: 'work-sans',
+              fontFamily: 'var(--application-primary-font-regular)',
               fontSize: '12px'
             }
           },
@@ -721,7 +739,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             style: {
               color: '#B1B1B1',
               fontWeight: '500',
-              fontFamily: 'work-sans',
+              fontFamily: 'var(--application-primary-font-regular)',
               fontSize: '12px'
           },
           offset: 50
@@ -730,7 +748,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             style: {
               color: '#B1B1B1',
               fontWeight: '700',
-              fontFamily: 'work-sans',
+              fontFamily: 'var(--application-primary-font-regular)',
               fontSize: '13.78px'
             }
           },
