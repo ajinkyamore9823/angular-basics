@@ -722,7 +722,7 @@
     "SOFTWARE_CAMPAIGN_MANAGEMENT": {
       "DASHBOARD": {
         "SOFTWARE_CAMPAIGN_MANAGEMENT": "Software Campaign Management",
-        "SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN": "Software Campaign Management > Campaign",
+        "SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN": "Remote Software Management > Software Campaign Management > Campaign",
         "NEW_CAMPAIGN": "New Campaign",
         "ROW_PER_PAGE": "Row per page",
         "WAIT_WHILE_CAMPAIGN_APPROVE": "Please wait while campaign is approving",
@@ -939,7 +939,7 @@
         "BATCH_STATUS": "BATCH STATUS",
         "PLAY": "PLAY",
         "ACTION": "ACTION",
-        "BREADCRUMB": "Software Campaign Management > Campaign Details",
+        "BREADCRUMB": "Remote Software Management > Software Campaign Management > Campaign Details",
         "DESCRIPTION": "DESCRIPTION",
         "TARGET_DEVICE_TYPE": "TARGET DEVICE TYPE",
         "CAMPAIGN_STATUS": "CAMPAIGN STATUS",
@@ -3175,7 +3175,8 @@
     "PAGE_LEAVE_CONFIRMATION":"Are you sure you want to proceed?",
     "LOADING":"Loading...",
     "PLEASE_ENTER_VALID_DETAILS":"Please enter valid details",
-    "SELECT_DATE_RANGE":"Select Date Range"
+    "SELECT_DATE_RANGE":"Select Date Range",
+    "REMOTE_SOFT_MGMT": "Remote Software Management"
 
   },
   "COLLECTION NAME": "COLLECTION NAME",
