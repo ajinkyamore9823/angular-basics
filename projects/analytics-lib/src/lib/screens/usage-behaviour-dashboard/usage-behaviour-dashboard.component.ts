@@ -164,8 +164,6 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     if (typeof this.selectedPeriod.value === 'string') {
       return this.selectedPeriod.value.replace('Last ', '');
     } else {
-      // Handle the case where this.selectedPeriod.value is not a string
-      // You could return a default value, throw an error, etc.
       return 'Invalid period';
     }
   }
