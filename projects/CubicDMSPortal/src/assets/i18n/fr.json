@@ -721,7 +721,7 @@
     "SOFTWARE_CAMPAIGN_MANAGEMENT": {
       "DASHBOARD": {
         "SOFTWARE_CAMPAIGN_MANAGEMENT": "Gestion de la Campagne Logicielle",
-        "SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN": "Gestion de la Campagne Logicielle > Campagne",
+        "SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN": "Gestion des logiciels à distance > Gestion de la Campagne Logicielle > Campagne",
         "NEW_CAMPAIGN": "Nouvelle Campagne",
         "ROW_PER_PAGE": "Ligne par page",
         "WAIT_WHILE_CAMPAIGN_APPROVE": "Veuillez patienter pendant l'approbation de la campagne",
@@ -938,7 +938,7 @@
         "BATCH_STATUS": "STATUT DU LOT",
         "PLAY": "JOUER",
         "ACTION": "ACTION",
-        "BREADCRUMB": "Gestion de campagne logicielle > Détails de la campagne",
+        "BREADCRUMB": "Gestion des logiciels à distance > Gestion de campagne logicielle > Détails de la campagne",
         "DESCRIPTION": "DESCRIPTION",
         "TARGET_DEVICE_TYPE": "TYPE DE DISPOSITIF CIBLE",
         "CAMPAIGN_STATUS": "ÉTAT DE LA CAMPAGNE",
@@ -3157,7 +3157,8 @@
     "PAGE_LEAVE_CONFIRMATION": "Êtes-vous sûr de vouloir poursuivre ?",
     "LOADING":"Chargement...",
     "PLEASE_ENTER_VALID_DETAILS":"Veuillez saisir des informations valides",
-    "SELECT_DATE_RANGE":"Sélectionnez une plage de dates"
+    "SELECT_DATE_RANGE":"Sélectionnez une plage de dates",
+    "REMOTE_SOFT_MGMT": "Gestion des logiciels à distance"
   },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",

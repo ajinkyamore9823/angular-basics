@@ -720,7 +720,7 @@
     "SOFTWARE_CAMPAIGN_MANAGEMENT": {
       "DASHBOARD": {
         "SOFTWARE_CAMPAIGN_MANAGEMENT": "Gestión de Campañas de Software",
-        "SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN": "Gestión de Campañas de Software > Campaña",
+        "SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN": "Gestión Remota de Software > Gestión de Campañas de Software > Campaña",
         "NEW_CAMPAIGN": "Nueva Campaña",
         "ROW_PER_PAGE": "Filas por página",
         "WAIT_WHILE_CAMPAIGN_APPROVE": "Espere mientras se aprueba la campaña",
@@ -937,7 +937,7 @@
         "BATCH_STATUS": "ESTADO DEL LOTE",
         "PLAY": "REPRODUCIR",
         "ACTION": "ACCIÓN",
-        "BREADCRUMB": "Gestión de Campañas de Software > Detalles de la Campaña",
+        "BREADCRUMB": "Gestión Remota de Software > Gestión de Campañas de Software > Detalles de la Campaña",
         "DESCRIPTION": "DESCRIPCIÓN",
         "TARGET_DEVICE_TYPE": "TIPO DE DISPOSITIVO OBJETIVO",
         "CAMPAIGN_STATUS": "ESTADO DE LA CAMPAÑA",
@@ -3274,7 +3274,8 @@
     "PAGE_LEAVE_CONFIRMATION": "¿Está seguro de que desea proseguir?",
     "LOADING":"Cargando...",
     "PLEASE_ENTER_VALID_DETAILS":"Por favor ingresa detalles válidos",
-    "SELECT_DATE_RANGE":"Seleccionar rango de fechas"
+    "SELECT_DATE_RANGE":"Seleccionar rango de fechas",
+    "REMOTE_SOFT_MGMT": "Gestión Remota de Software"
 
   },
   "COLLECTION NAME": "Nombre de la colección",
