@@ -1832,7 +1832,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   getVehicleType() {
     if (this.selectedVehicle) {
-      if (this.selectedVehicle.vehicleFuelTypeDTO.fuelTypeName === 'Electric') {
+      if (this.selectedVehicle.vehicleFuelTypeDTO?.fuelTypeName === 'Electric') {
         return this.translateService.instant(this.BATTERY)
       } else {
         return this.translateService.instant(this.FUEL)
@@ -1842,9 +1842,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   getBatteryFuelVal() {
     if (this.selectedVehicle) {
-      const value = this.selectedVehicle.vehicleFuelTypeDTO.fuelBatteryRemaining;
-      const unit = this.selectedVehicle.vehicleFuelTypeDTO.fuelTypeName === 'Electric' ? 
-                   '%' : this.selectedVehicle.vehicleFuelTypeDTO.fuelUnit;
+      const value = this.selectedVehicle.vehicleFuelTypeDTO?.fuelBatteryRemaining;
+      const unit = this.selectedVehicle.vehicleFuelTypeDTO?.fuelTypeName === 'Electric' ? 
+                   '%' : this.selectedVehicle.vehicleFuelTypeDTO?.fuelUnit;
       return value + ' ' + unit;
     }
   }
