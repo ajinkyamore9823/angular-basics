@@ -111,6 +111,23 @@ describe('CalenderRangePickerComponent', () => {
     });
   });
 
+  it('should restore the range if only start date select', () => {
+    component.lastValidRange = { startDate: '2024-11-01', endDate: '2024-11-09' };
+
+    component.dateRangeForm.setValue({
+      startDate: '2024-11-03',
+      endDate: null,
+    });
+
+    component.onRangeClose()
+    fixture.detectChanges();
+
+    expect(component.dateRangeForm.value).toEqual({
+      startDate: '2024-11-01',
+      endDate: '2024-11-09',
+    });
+  });
+
   it('should clear the date range form on calling clearPeriod', () => {
     component.dateRangeForm.setValue({ startDate: new Date(2023, 0, 1), endDate: new Date(2023, 0, 8) });
     component.clearPeriod();
