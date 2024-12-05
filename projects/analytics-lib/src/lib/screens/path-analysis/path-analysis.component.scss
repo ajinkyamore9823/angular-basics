@@ -119,6 +119,14 @@
       }
     }
 
+    .path-analysis-disable-input {
+      opacity: 0.5;
+    
+      .event-input-like-box{
+        cursor: not-allowed;
+      }
+    }
+
     .arrow-for-fake-dropdown {}
   }
 }
@@ -256,11 +264,7 @@
 }
 
 
-.path-analysis-disable-input {
-  pointer-events: none;
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+
 
 .path-analysis-chart-div {
   border-top: 1px solid #546271;

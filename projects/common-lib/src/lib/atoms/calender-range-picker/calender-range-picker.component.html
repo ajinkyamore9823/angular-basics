@@ -4,5 +4,5 @@
         <input matEndDate [min]="minDate" [max]="maxDate" formControlName="endDate">
     </mat-date-range-input>
     <mat-datepicker-toggle matIconSuffix *ngIf="showCalenderIcon" [for]="picker">Custom</mat-datepicker-toggle>
-    <mat-date-range-picker #picker [calendarHeaderComponent]="calenderHeader"></mat-date-range-picker>
+    <mat-date-range-picker (closed)="onRangeClose()" #picker [calendarHeaderComponent]="calenderHeader"></mat-date-range-picker>
 </mat-form-field>

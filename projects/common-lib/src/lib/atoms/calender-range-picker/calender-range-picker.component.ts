@@ -89,6 +89,16 @@ export class CalenderRangePickerComponent implements OnInit {
     this.skipReset=false;
   }
 
+  onRangeClose(){
+    if(!this.dateRangeForm.controls['startDate'].value || !this.dateRangeForm.controls['endDate'].value ){
+      this.skipReset=true;
+      this.dateRangeForm.setValue({
+        startDate: this.lastValidRange.startDate,
+        endDate: this.lastValidRange.endDate
+      }, { emitEvent: false });
+      this.skipReset=false;
+    }
+  }
 }
 
 

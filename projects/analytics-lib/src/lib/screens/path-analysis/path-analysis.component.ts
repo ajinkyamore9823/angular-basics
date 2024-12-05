@@ -209,6 +209,7 @@ export class PathAnalysisComponent implements OnInit {
   // ---------------------------- start point functions start ---------------------------- 
 
   resetStartPointDropdown() {
+    this.isStepOneDisable = true;
     this.stepOneArray = [];
     this.chartData = [];
     this.chartDataDuplicate = [];
@@ -274,6 +275,16 @@ export class PathAnalysisComponent implements OnInit {
     return flag;
   }
 
+  isResetDisableForStartPoint() {
+    let flag = true;
+    this.startPointArray.forEach(ele => {
+      if (ele.isSelected) {
+        flag = false;
+      }
+    });
+    return flag;
+  }
+
   // ---------------------------- start point functions end ---------------------------- 
 
 
@@ -291,6 +302,8 @@ export class PathAnalysisComponent implements OnInit {
 
 
   resetStepOneDropdown() {
+    this.isStepTwoDisable = true;
+
     this.stepTwoArray = [];
     this.chartData = this.chartDataDuplicate;
     this.searchKeyForStepOne = '';
@@ -354,6 +367,17 @@ export class PathAnalysisComponent implements OnInit {
 
   }
 
+  isResetDisableForStepOne() {
+    let flag = true;
+    this.stepOneArray.forEach(ele => {
+      if (ele.isSelected) {
+        flag = false;
+      }
+    });
+    return flag;
+
+  }
+
   // ---------------------------- step one functions end ---------------------------- 
 
 
@@ -369,6 +393,8 @@ export class PathAnalysisComponent implements OnInit {
 
 
   resetStepTwoDropdown() {
+    this.isStepThreeDisable = true;
+
     this.stepThreeArray = [];
 
     this.chartData = this.chartDataDuplicate;
@@ -431,6 +457,17 @@ export class PathAnalysisComponent implements OnInit {
     return arr.join(', ');
   }
 
+  isResetDisableForStepTwo() {
+    let flag = true;
+    this.stepTwoArray.forEach(ele => {
+      if (ele.isSelected) {
+        flag = false;
+      }
+    });
+    return flag;
+
+  }
+
 
   // ---------------------------- step two functions end ---------------------------- 
 
@@ -447,6 +484,7 @@ export class PathAnalysisComponent implements OnInit {
 
 
   resetStepThreeDropdown() {
+    this.isStepFourDisable = true;
     this.stepFourArray = [];
     this.chartData = this.chartDataDuplicate;
     this.stepThreeArray.forEach(element => {
@@ -506,6 +544,17 @@ export class PathAnalysisComponent implements OnInit {
       }
     });
     return arr.join(', ');
+  }
+
+  isResetDisableForStepThree() {
+    let flag = true;
+    this.stepThreeArray.forEach(ele => {
+      if (ele.isSelected) {
+        flag = false;
+      }
+    });
+    return flag;
+
   }
 
 
@@ -583,6 +632,16 @@ export class PathAnalysisComponent implements OnInit {
     return arr.join(', ');
   }
 
+  isResetDisableForStepFour() {
+    let flag = true;
+    this.stepFourArray.forEach(ele => {
+      if (ele.isSelected) {
+        flag = false;
+      }
+    });
+    return flag;
+
+  }
 
 
 
