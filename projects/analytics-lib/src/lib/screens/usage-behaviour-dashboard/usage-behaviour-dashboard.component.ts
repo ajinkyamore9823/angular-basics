@@ -79,55 +79,12 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.loadAllGraphs();
   }
 
-  loadAppsDropdown() {
+  loadAppsDropdown()
+  {
     this.usageBehaviourResourceService.getApplicationDropdownUsingGET().
-    subscribe({
-      next: (resp) => {
-        if (resp.applications && resp.applications.length > 0) {
-          this.appsArr = [...this.appsArr, ...resp.applications];
-          this.selectedApp = this.appsArr[0];
-          this.enableDropdowns();
-        } else {
-          this.handleNoData();
-        }
-      },
-      error: () => {
-        this.handleNoData();
-      }
-    });
-  }
-  
-  private handleNoData() {
-    const SELECT_APPLICATION = this.translateService.instant('COMMON.SELECT_APPLICATION');
-    const SELECT_TIMELINE = this.translateService.instant('COMMON.SELECT_TIMELINE');
-    this.appsArr = [SELECT_APPLICATION];
-    this.selectedApp = SELECT_APPLICATION;
-    this.timePeriodArr = [{name:SELECT_TIMELINE, value:'Select Timeline'}];
-    this.selectedPeriod = {name:SELECT_TIMELINE, value:'Select Timeline'};
-    this.disableDropdowns();
-  }
-  
-  private disableDropdowns() {
-    const dropdowns = document.querySelectorAll('.app-select-outer-box, .event-input-like-box') as NodeListOf<HTMLElement>;
-    dropdowns.forEach(dropdown => {
-      dropdown.style.pointerEvents = 'none';
-      dropdown.style.opacity = '0.6';
-    });
-  }
-  
-  private enableDropdowns() {
-    const dropdowns = document.querySelectorAll('.app-select-outer-box, .event-input-like-box') as NodeListOf<HTMLElement>;
-    dropdowns.forEach(dropdown => {
-      dropdown.style.pointerEvents = 'auto';
-      dropdown.style.opacity = '1';
-    });
-    this.timePeriodArr = [
-      {name:this.LAST_7_DAYS, value:'Last 7 Days'},
-      {name:this.LAST_1_MONTH, value:'Last 1 month'},
-      {name:this.LAST_3_MONTH, value:'Last 3 months'},
-      {name:this.LAST_6_MONTH, value:'Last 6 months'}
-    ];
-    this.selectedPeriod = this.timePeriodArr[0];
+    subscribe((resp)=>{
+      this.appsArr = [...this.appsArr,...resp.applications];
+    })
   }
 
   onAppChange(selectedVal)
