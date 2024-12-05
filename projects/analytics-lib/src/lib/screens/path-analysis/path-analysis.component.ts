@@ -132,7 +132,7 @@ export class PathAnalysisComponent implements OnInit {
       this.openCalendar();
     }
     else {
-      this.selectedPeriod.value = selectedVal;
+      this.selectedPeriod = selectedVal;
       this.formatDates(this.selectedPeriod);
       this.rangePickerCal?.clearPeriod();
       this.formattedDate = null;
