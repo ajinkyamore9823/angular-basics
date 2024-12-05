@@ -93,12 +93,15 @@
         <div class="graph-section">
 
             <div class="graph-1">
+                <div class="timeline-stamp-graph">
+                    {{getTimelineDisplay()}}
+                </div>
 
                 <div class="initial-cards">
                     <mat-card class="usage-cards" [ngStyle]="{'border-left': getBorderOnSelection(0)}"
                         (click)="selectAllCard(0)">
                         <div class="inner-mat-card">
-                            <img src="assets/img/totalusers.svg" alt="">
+                            <img class= "icon-size" src="assets/img/totalusers.svg" alt="">
                             <div class="cards-content">
                                 <div class="user-count"> {{this.drillDownChartData?.summary.totalUsers}}</div>
                                 <div class="name-css">{{'ANALYTICS.USAGE_BEHAVIOUR.TOTAL_USERS' | translate}}</div>
@@ -109,7 +112,7 @@
                     <mat-card class="usage-cards" [ngStyle]="{'border-left': getBorderOnSelection(1)}"
                         (click)="selectAllCard(1)">
                         <div class="inner-mat-card">
-                            <img src="assets/img/totalDrives.svg" alt="">
+                            <img class= "icon-size" src="assets/img/totalDrives.svg" alt="">
                             <div class="cards-content">
                                 <div class="user-count"> {{this.drillDownChartData?.summary.totalDrives}} </div>
                                 <div class="name-css"> {{'ANALYTICS.USAGE_BEHAVIOUR.TOTAL_DRIVES' | translate}}</div>
@@ -120,7 +123,7 @@
                     <mat-card class="usage-cards" [ngStyle]="{'border-left': getBorderOnSelection(2)}"
                         (click)="selectAllCard(2)">
                         <div class="inner-mat-card">
-                            <img src="assets/img/dataUsage.svg" alt="">
+                            <img class= "icon-size" src="assets/img/dataUsage.svg" alt="">
                             <div class="cards-content">
                                 <div class="user-count"> {{this.drillDownChartData?.summary.totalDataUsage}} </div>
                                 <div class="name-css"> {{'ANALYTICS.USAGE_BEHAVIOUR.DATA_USAGE' | translate}}</div>
@@ -131,7 +134,7 @@
                     <mat-card class="usage-cards" [ngStyle]="{'border-left': getBorderOnSelection(3)}"
                         (click)="selectAllCard(3)">
                         <div class="inner-mat-card">
-                            <img src="assets/img/driverDuration.svg" alt="">
+                            <img class= "icon-size" src="assets/img/driverDuration.svg" alt="">
                             <div class="cards-content">
                                 <div class="user-count">{{this.drillDownChartData?.summary.avgDriveDuration}} </div>
                                 <div class="name-css"> {{'ANALYTICS.USAGE_BEHAVIOUR.AVG_DRIVE_DURATION' | translate}}
@@ -142,7 +145,7 @@
 
                 </div>
 
-                <div id="Graph1"></div>
+                <div id="Graph1" class="graph-1-height"></div>
             </div>
 
 
@@ -157,14 +160,14 @@
                 </div>
                 <div class="radio-btn">
                     <mat-radio-group *ngIf="timeData?.averageTime?.length"[(ngModel)]="selectedTime" (ngModelChange)="totalTimeGraph()">
-                        <mat-radio-button class="mr-8" [value]="timeData?.totalTimes?.length ? 'totalTime' : null" [checked]="timeData?.totalTimes?.length && selectedTime === 'totalTime'"
-                        [disabled]="!timeData?.totalTimes?.length">{{'ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME' | translate}}</mat-radio-button>
+                        <mat-radio-button class="mr-8" [value]="timeData?.totalTimes?.length ? 'totalTime' : null"
+                        >{{'ANALYTICS.USAGE_BEHAVIOUR.TOTAL_TIME' | translate}}</mat-radio-button>
                         <mat-radio-button [value]="timeData?.averageTime?.length ? 'averageTime' : null"
-                        [checked]="timeData?.averageTime?.length && selectedTime === 'averageTime'" [disabled]="!timeData?.averageTime?.length">{{'ANALYTICS.USAGE_BEHAVIOUR.AVERAGE_TIME' | translate}}</mat-radio-button>
+                        >{{'ANALYTICS.USAGE_BEHAVIOUR.AVERAGE_TIME' | translate}}</mat-radio-button>
                     </mat-radio-group>
                 </div>
             
-                <div id="Graph2"></div>
+                <div class="graph-2-padding" id="Graph2"></div>
             </div>
 
             <div class="graph-2">
@@ -190,7 +193,7 @@
                         {{'COMMON.NO_DATA_AVAILABLE' | translate}}
                     </div>
                 </div>
-                <div id="Graph4"></div>
+                <div class="graph-4-padding" id="Graph4"></div>
             </div>
         
             <div class="graph-2">
