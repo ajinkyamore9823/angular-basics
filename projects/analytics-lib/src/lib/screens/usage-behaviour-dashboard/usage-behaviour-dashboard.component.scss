@@ -5,7 +5,8 @@
         .app-select-outer-box {
             flex-direction: row !important;
         }
-        .range-picker{
+
+        .range-picker {
             width: 0px;
             height: 0px;
             position: relative;
@@ -23,13 +24,13 @@
         justify-content: space-between;
         padding: 12px;
         width: 218px;
-    
+
         .dropdown-label-and-value {
-          width: 90%;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          text-wrap: nowrap;
-          font-size: 16px;
+            width: 90%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-wrap: nowrap;
+            font-size: 16px;
         }
     }
 
@@ -53,14 +54,17 @@
             border-radius: 10px;
             padding: 24px 30px;
         }
-        .graph-1-height{
-            position:relative;
-            top:50px;
+
+        .graph-1-height {
+            position: relative;
+            top: 50px;
         }
-        .graph-4-padding{
+
+        .graph-4-padding {
             padding: 20px 20px 0px 0px;
         }
-        .graph-2-padding{
+
+        .graph-2-padding {
             padding: 20px 20px 0px 0px;
         }
 
@@ -93,7 +97,7 @@
             background-color: #202C33;
             padding: 20px 10px;
             border-radius: 10px;
-            width: calc(50% - 15px); 
+            width: calc(50% - 15px);
         }
 
         .header-class {
@@ -114,7 +118,7 @@
         .description {
             font-size: 12px;
             font-weight: 300;
-            line-height: 24px;
+            // line-height: 24px;
             color: #FFFFFF;
         }
 
@@ -145,7 +149,7 @@
         .cards-content {
             display: flex;
             flex-direction: column;
-            gap:4px;
+            gap: 4px;
             margin-left: 24px;
             margin-right: 10px;
         }
@@ -171,42 +175,44 @@
         border-left: 0 !important;
         border-right: 0 !important;
         border-top: 0 !important;
-      }
+    }
 }
 
-::ng-deep .select-time-option{
+::ng-deep .select-time-option {
     padding: 12px 20px;
     border-bottom: 1px solid var(--input-border);
     line-height: 24px;
 
     .mat-option-text {
-      display: flex;
-      gap: 12px;
-      
-      .date-txt{
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
+        display: flex;
+        gap: 12px;
+
+        .date-txt {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
     }
 
     .kamp-selection-panel-checkbox {
-      width: 12px;
-      height: 12px;
+        width: 12px;
+        height: 12px;
     }
 
     .disp-none {
-      display: none;
+        display: none;
     }
 
     .selection-check {
-      display: inline-block !important;
+        display: inline-block !important;
     }
 }
+
 .active-option {
     background-color: #2F404C !important;
 }
-.tab-right-side-buttons{
-    position:relative;
+
+.tab-right-side-buttons {
+    position: relative;
     left: 15px;
 }
 
@@ -215,14 +221,15 @@
     justify-content: center;
     margin: 30px;
     max-height: 360px;
-    overflow-y: auto; 
+    overflow-y: auto;
 }
 
 .table-details {
-   width: 100%;
+    width: 100%;
 }
 
-.table-details th, .table-details td {
+.table-details th,
+.table-details td {
     padding: 10px;
     height: 50px;
     border-bottom: 1px solid rgba(187, 191, 196, 0.15);
@@ -235,23 +242,28 @@
 .table-details td {
     color: #FFF;
 }
+
 .hide {
     display: none;
 }
+
 .app-table-head-2 {
     width: 25%;
 }
+
 .app-table-head-3 {
     width: 30%;
 }
+
 ::ng-deep .mat-radio-label {
     .mat-radio-label-content {
-    font-weight: 700;
-    font-size: 12px;
-    color: #B1B1B1 !important;
-    line-height: 14.52px;
+        font-weight: 700;
+        font-size: 12px;
+        color: #B1B1B1 !important;
+        line-height: 14.52px;
     }
 }
+
 .timeline-stamp-graph {
     position: relative;
     text-align: right;
@@ -266,7 +278,8 @@
     display: flex;
     padding: 10px;
 }
-.icon-size{
+
+.icon-size {
     height: 48px;
     width: 55.5px;
     // border: 3.2px;
