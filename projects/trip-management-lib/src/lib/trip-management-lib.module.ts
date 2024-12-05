@@ -65,6 +65,7 @@ import { VehicleComponentListComponent } from './screens/vehicle-component-list/
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { DownloadPopupComponent } from './components/download-popup/download-popup.component';
 import { VehicleComponentGraphComponent } from './screens/vehicle-component-graph/vehicle-component-graph.component';
+import { DigitalTwinComponent } from './screens/digital-twin/digital-twin.component';
 
 /*
     // jscpd:ignore-start
@@ -108,7 +109,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     HideExtensionPipe,
     VehicleComponentListComponent,
     DownloadPopupComponent,
-    VehicleComponentGraphComponent
+    VehicleComponentGraphComponent,
+    DigitalTwinComponent
   ],
   imports: [
     TranslateModule.forRoot({
