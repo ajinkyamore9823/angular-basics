@@ -1367,6 +1367,7 @@
   },
   "DRIVER_MANAGEMENT": {
     "DASHBOARD": {
+      "DRIVER_MONITORING": "Driver Monitoring",
       "VEHICLE_REGISTRATION": "VEHICLE REGISTRATION",
       "FAULTS": "FAULTS",
       "DATE_TIME": "DATE TIME",
@@ -1430,8 +1431,8 @@
   "ROUTE_MANAGEMENT": {
     "ROUTE_PLANNING": {
       "DASHBOARD": {
-        "PAGETITLE": "Route Management",
-        "BREADCRUMB": "Route Management > Route Dashboard",
+        "PAGETITLE": "Route Planning",
+        "BREADCRUMB": "Driver Management > Route Planning > Route Dashboard",
         "ROUTE_DASHBOARD": "Route Dashboard",
         "TOTAL": "Total",
         "TRIPS": "trips",
@@ -1460,7 +1461,7 @@
         "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator"
       },
       "CREATE_ROUTE": {
-        "BREADCRUMB": "Route Management > Create Route > Route Details",
+        "BREADCRUMB": "Driver Management > Route Planning > Create Route > Route Details",
         "BACK": "Back",
         "CANCEL": "cancel",
         "NEXT": "Next",
@@ -1512,10 +1513,10 @@
         "ROUTE_START_ERROR": "Route start date & time should occur before trip end date & time.",
         "SELECT_VALID_STOP": "Please select valid stop location.",
         "START_END_CANNOT_SAME": "Start and end dates cannot be the same.",
-        "VEHICLE_BREADCRUMB": "Route Management > Create Route > Vehicles & Drivers",
+        "VEHICLE_BREADCRUMB": "Driver Management > Route Planning > Create Route > Vehicles & Drivers",
         "SELECT_VALID_START_END": "Please select valid start and end dates.",
-        "ROUTE_DETAILS_BREADCRUMB": "Route Management > Create Route > Route Details",
-        "SUMMARY_BREADCRUMB": "Route Management > Create Route > Summary",
+        "ROUTE_DETAILS_BREADCRUMB": "Driver Management > Route Planning > Create Route > Route Details",
+        "SUMMARY_BREADCRUMB": "Driver Management > Route Planning > Create Route > Summary",
         "STOP_NAME_EXIST": "Stop name already exists.",
         "START_DESTINATION_CANNOT_SAME": "Start location and Destination locations cannot be the same.",
         "SELECT_VALID_START_DESTINATION": "Please select valid start location and destination location.",
@@ -1539,8 +1540,8 @@
       },
       "EDIT_ROUTE": {
         "ROUTE_MANAGEMENT": "Route Management",
-        "ROUTE_NAME_BREADCRUMB": "Route Management > Route Dashboard > Route Name > ",
-        "ROUTE_DASH_BREADCRUMB": "Route Management > Route Dashboard > ",
+        "ROUTE_NAME_BREADCRUMB": "Driver Management > Route Planning > Route Dashboard > ",
+        "ROUTE_DASH_BREADCRUMB": "Driver Management > Route Planning > Route Dashboard > ",
         "EDIT_VEHICLE_BREADCRUMB":"> Edit Route: Vehicles & Drivers",
         "BACK": "Back",
         "UPDATE": "Update",
@@ -1573,8 +1574,8 @@
         "YES_TO_PROCEED": "Please click Yes to proceed.",
         "DRIVER_CHANGE_PROGRESS": "Driver change in progress !",
         "CHANGED_SUCCESS": "Vehicle driver changed successfully !",
-        "TRIP_BREADCRUMB": "Trip Management > Trip Dashboard > ",
-        "TRIP_DETAILS_BREADCRUMB": "> Edit Trip: Trip details",
+        "TRIP_BREADCRUMB": "Driver Management > Route Planning > Route Dashboard > ",
+        "TRIP_DETAILS_BREADCRUMB": "> Edit Route: Route details",
         "CANCEL": "Cancel",
         "SAVE": "Save",
         "ROUTE_DETAILS_EDIT": "Route Details: Edit Route",
