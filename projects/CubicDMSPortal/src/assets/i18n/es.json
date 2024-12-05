@@ -1485,6 +1485,7 @@
   },
   "DRIVER_MANAGEMENT": {
     "DASHBOARD": {
+      "DRIVER_MONITORING": "Monitoreo del conductor",
       "VEHICLE_REGISTRATION": "Registro de Vehículos",
       "FAULTS": "Fallas",
       "DATE_TIME": "Fecha y Hora",
@@ -1548,8 +1549,8 @@
   "ROUTE_MANAGEMENT": {
     "ROUTE_PLANNING": {
       "DASHBOARD": {
-        "PAGETITLE": "Gestión de rutas",
-        "BREADCRUMB": "Gestión de rutas > Panel de ruta",
+        "PAGETITLE": "Planificación de rutas",
+        "BREADCRUMB": "Gestión de conductores > Planificación de rutas > Panel de ruta",
         "ROUTE_DASHBOARD": "Panel de ruta",
         "TOTAL": "Total",
         "TRIPS": "excursiones",
@@ -1578,7 +1579,7 @@
         "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo, comuníquese con el administrador"
       },
       "CREATE_ROUTE": {
-        "BREADCRUMB": "Gestión de rutas > Crear ruta > Detalles de la ruta",
+        "BREADCRUMB": "Gestión de conductores > Planificación de rutas > Crear ruta > Detalles de la ruta",
         "BACK": "Atrás",
         "CANCEL": "Cancelar",
         "NEXT": "Próxima",
@@ -1630,10 +1631,10 @@
         "ROUTE_START_ERROR": "La fecha y hora de inicio de la ruta deben ser anteriores a la fecha y hora de finalización del viaje.",
         "SELECT_VALID_STOP": "Seleccione una ubicación de parada válida.",
         "START_END_CANNOT_SAME": "Las fechas de inicio y finalización no pueden ser las mismas.",
-        "VEHICLE_BREADCRUMB": "Gestión de rutas > Crear ruta > Vehículos y conductores",
+        "VEHICLE_BREADCRUMB": "Gestión de conductores > Planificación de rutas > Crear ruta > Vehículos y conductores",
         "SELECT_VALID_START_END": "Seleccione fechas de inicio y finalización válidas.",
-        "ROUTE_DETAILS_BREADCRUMB": "Gestión de rutas > Crear ruta > Detalles de la ruta",
-        "SUMMARY_BREADCRUMB": "Gestión de rutas > Crear ruta > Resumen",
+        "ROUTE_DETAILS_BREADCRUMB": "Gestión de conductores > Planificación de rutas > Crear ruta > Detalles de la ruta",
+        "SUMMARY_BREADCRUMB": "Gestión de conductores > Planificación de rutas > Crear ruta > Resumen",
         "STOP_NAME_EXIST": "El nombre de la parada ya existe.",
         "START_DESTINATION_CANNOT_SAME": "La ubicación de inicio y las ubicaciones de destino no pueden ser las mismas.",
         "SELECT_VALID_START_DESTINATION": "Seleccione una ubicación de inicio y una ubicación de destino válidas.",
@@ -1657,8 +1658,8 @@
       },
       "EDIT_ROUTE": {
         "ROUTE_MANAGEMENT": "Gestión de rutas",
-        "ROUTE_NAME_BREADCRUMB": "Gestión de rutas > Panel de ruta > Nombre de la ruta > ",
-        "ROUTE_DASH_BREADCRUMB": "Gestión de rutas > Panel de ruta > ",
+        "ROUTE_NAME_BREADCRUMB": "Gestión de conductores > Planificación de rutas > Panel de ruta > ",
+        "ROUTE_DASH_BREADCRUMB": "Gestión de conductores > Planificación de rutas > Panel de ruta > ",
         "EDIT_VEHICLE_BREADCRUMB":"> Editar ruta: vehículos y conductores",
         "BACK": "Atrás",
         "UPDATE": "Actualizar",
@@ -1691,7 +1692,7 @@
         "YES_TO_PROCEED": "Haga clic en Sí para continuar.",
         "DRIVER_CHANGE_PROGRESS": "¡Cambio de conductor en progreso!",
         "CHANGED_SUCCESS": "¡El conductor del vehículo cambió exitosamente!",
-        "TRIP_BREADCRUMB": "Gestión de rutas > Panel de ruta > ",
+        "TRIP_BREADCRUMB": "Gestión de conductores > Planificación de rutas > Panel de ruta > ",
         "TRIP_DETAILS_BREADCRUMB": "> Editar ruta: Detalles de la ruta",
         "CANCEL": "Cancelar",
         "SAVE": "Ahorrar",

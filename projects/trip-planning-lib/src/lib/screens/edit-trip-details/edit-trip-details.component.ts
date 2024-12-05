@@ -64,7 +64,7 @@ export class EditTripDetailsComponent implements OnInit {
   public tripDetails: any = [];
   public fromDate: any;
   public tripEndDate: any;
-  public breadcrumb = 'Route Management > Route Dashboard > Route Name > Edit Route: Route details';
+  public breadcrumb = 'Driver Management > Route Planning > Route Dashboard';
   public typeOneWay = 'oneway';
   public typeReturn = 'return';
   public typeCar = 'Car';

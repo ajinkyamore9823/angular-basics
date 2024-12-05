@@ -79,7 +79,7 @@ export class NavSidebarComponent implements OnInit {
     {
       "menuGroupId": 10,
       "groupName": "Vehicle Management",
-      "imageUrl": "assets/img/Trip-planning-menu.svg",
+      "imageUrl": "assets/img/Vehicle.svg",
       "toolTip": "Vehicle Management",
       "menuDisplayNameKey": "K_MENU_ROUTE_MANAGEMENT",
       "menuItems": [{
@@ -158,6 +158,27 @@ export class NavSidebarComponent implements OnInit {
           "menuDisplayNameKey": "K_MENU_SOFTWARE_CAMPAIGN_MANAGEMENT",
           "authorities": ["campaigns:create-campaign", "campaigns:start-campaign", "campaigns:cancel-campaign", "campaigns:view-all-campaigns", "campaigns:view-campaigns", "campaigns:approve-campaign", "campaigns:update-campaign"]
         }]
+    },
+    {
+      "menuGroupId" : 17,
+      "groupName" : "Analytics",
+      "imageUrl" : "assets/img/Analytics.svg",
+      "toolTip" : "Analytics",
+      "menuDisplayNameKey" : "K_MENU_ANALYTICS",
+      "menuItems" : [ {
+        "menuId" : 37,
+        "menuName" : "Usage Behaviour Report",
+        "pathUrl" : "/screens/analytics/usage-dashboard",
+        "menuDisplayNameKey" : "K_MENU_USAGE-DASHBOARD",
+        "authorities" : ["usage-behaviour:view-dashboard"]
+      },
+      {
+        "menuId" : 38,
+        "menuName" : "Path Analysis",
+        "pathUrl" : "/screens/analytics/path-analysis",
+        "menuDisplayNameKey" : "K_MENU_PATH-ANALYSIS",
+        "authorities" : ["path-analysis:view-path-analysis"]
+      }]
     },
     {
       "menuGroupId": 123,

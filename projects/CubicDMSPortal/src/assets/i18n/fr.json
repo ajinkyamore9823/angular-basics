@@ -35,7 +35,7 @@
       "QUICK_LINKS": "Liens rapides",
       "VEHICLE_MONITORING": "Suivi du véhicule",
       "VEHICLE_GEOFENCE": "Clôture géographique du véhicule",
-      "DRIVER_MANAGEMENT": "Gestion des conducteurs",
+      "DRIVER_MANAGEMENT": "Gestion des pilotes",
       "ALERTS_AND_NOTIFICATIONS": "Alertes et notifications",
       "VEHICLE_VIN": "VIN du véhicule",
       "NO_ALERTS_AND_NOTIFICATIONS_FOUND": "Aucune alerte ni notification trouvée",
@@ -1366,6 +1366,7 @@
   },
   "DRIVER_MANAGEMENT": {
     "DASHBOARD": {
+      "DRIVER_MONITORING": "Surveillance des conducteurs",
       "VEHICLE_REGISTRATION": "IMMATRICULATION DU VÉHICULE",
       "FAULTS": "DÉFAUTS",
       "DATE_TIME": "DATE ET HEURE",
@@ -1380,7 +1381,7 @@
       "NO_TRIP_DATA_FOUND_FOR_SELECTED_VEHICLE": "Aucune donnée de trajet trouvée pour le véhicule sélectionné",
       "HARSH_BREAKING": "Freinage Brutal",
       "NO_DEVICES_FOUND_WITH_SELECTED_FILTER": "Aucun appareil trouvé avec le filtre sélectionné",
-      "DRIVER_MANAGEMENT": "Gestion des Conducteurs",
+      "DRIVER_MANAGEMENT": "Gestion des pilotes",
       "DRIVER_SCORE_FAILED": "Échec de la récupération du score du conducteur",
       "DRIVER_SCORE_FAILED_DESC": "Échec de la récupération du score du conducteur en raison de \"{{errorDetail}}\"",
       "ACCESS_DENIED_TITLE": "Accès Refusé",
@@ -1429,8 +1430,8 @@
   "ROUTE_MANAGEMENT": {
     "ROUTE_PLANNING": {
       "DASHBOARD": {
-        "PAGETITLE": "Gestion des itinéraires",
-        "BREADCRUMB": "Gestion des itinéraires > Tableau de bord des itinéraires",
+        "PAGETITLE": "Planification d'itinéraire",
+        "BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Tableau de bord des itinéraires",
         "ROUTE_DASHBOARD": "Tableau de bord des itinéraires",
         "TOTAL": "Total",
         "TRIPS": "voyages",
@@ -1459,7 +1460,7 @@
         "NOT_HAVE_PERMISSION": "Votre rôle actuel n'a pas la permission d'effectuer le rôle respectif, veuillez contacter l'administrateur"
       },
       "CREATE_ROUTE": {
-        "BREADCRUMB": "Gestion des itinéraires > Créer un itinéraire > Détails de l'itinéraire",
+        "BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Créer un itinéraire > Détails de l'itinéraire",
         "BACK": "Retour",
         "CANCEL": "annuler",
         "NEXT": "Suivant",
@@ -1511,10 +1512,10 @@
         "ROUTE_START_ERROR": "La date et l'heure de début de l'itinéraire doivent être antérieures à la date et l'heure de fin du voyage.",
         "SELECT_VALID_STOP": "Veuillez sélectionner un lieu d'arrêt valide.",
         "START_END_CANNOT_SAME": "Les dates de début et de fin ne peuvent pas être les mêmes.",
-        "VEHICLE_BREADCRUMB": "Gestion des itinéraires > Créer un itinéraire > Véhicules et conducteurs",
+        "VEHICLE_BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Créer un itinéraire > Véhicules et conducteurs",
         "SELECT_VALID_START_END": "Veuillez sélectionner des dates de début et de fin valides.",
-        "ROUTE_DETAILS_BREADCRUMB": "Gestion des itinéraires > Créer un itinéraire > Détails de l'itinéraire",
-        "SUMMARY_BREADCRUMB": "Gestion des itinéraires > Créer un itinéraire > Résumé",
+        "ROUTE_DETAILS_BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Créer un itinéraire > Détails de l'itinéraire",
+        "SUMMARY_BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Créer un itinéraire > Résumé",
         "STOP_NAME_EXIST": "Le nom de l'arrêt existe déjà.",
         "START_DESTINATION_CANNOT_SAME": "Le lieu de départ et les lieux de destination ne peuvent pas être les mêmes.",
         "SELECT_VALID_START_DESTINATION": "Veuillez sélectionner un lieu de départ et de destination valide.",
@@ -1538,9 +1539,9 @@
       },
       "EDIT_ROUTE": {
         "ROUTE_MANAGEMENT": "Gestion des itinéraires",
-        "ROUTE_NAME_BREADCRUMB": "Gestion des itinéraires > Tableau de bord des itinéraires > Nom de l'itinéraire > ",
-        "ROUTE_DASH_BREADCRUMB": "Gestion des itinéraires > Tableau de bord des itinéraires > ",
-        "EDIT_VEHICLE_BREADCRUMB":"> Modifier l'itinéraire : véhicules et conducteurs",
+        "ROUTE_NAME_BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Tableau de bord des itinéraires > ",
+        "ROUTE_DASH_BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Tableau de bord des itinéraires > ",
+        "EDIT_VEHICLE_BREADCRUMB":"> Modifier l'itinéraire : véhicules et conducteurs",
         "BACK": "Retour",
         "UPDATE": "Mettre à jour",
         "ROUTE_NAME": "Nom de l'itinéraire",
@@ -1572,8 +1573,8 @@
         "YES_TO_PROCEED": "Veuillez cliquer sur Oui pour continuer.",
         "DRIVER_CHANGE_PROGRESS": "Changement de conducteur en cours !",
         "CHANGED_SUCCESS": "Conducteur du véhicule changé avec succès !",
-        "TRIP_BREADCRUMB": "Gestion des voyages > Tableau de bord des voyages > ",
-        "TRIP_DETAILS_BREADCRUMB": "> Modifier le voyage : Détails du voyage",
+        "TRIP_BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Tableau de bord des itinéraires > ",
+        "TRIP_DETAILS_BREADCRUMB": "> Modifier l'itinéraire : détails de l'itinéraire",
         "CANCEL": "Annuler",
         "SAVE": "Sauvegarder",
         "ROUTE_DETAILS_EDIT": "Détails de l'itinéraire : Modifier l'itinéraire",
