@@ -3019,6 +3019,7 @@
   },
   "ANALYTICS": {
     "USAGE_BEHAVIOUR": {
+      "ANALYTICS": "Analítica",
       "USAGE_BEHAVIOUR_REPORT": "Informe de comportamiento de uso",
       "BREADCRUMB": "Informe de comportamiento de uso > Panel",
       "TOTAL_USERS": "Total de usuarias",

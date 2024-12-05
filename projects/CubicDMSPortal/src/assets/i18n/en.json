@@ -2904,6 +2904,7 @@
   },
   "ANALYTICS": {
     "USAGE_BEHAVIOUR": {
+      "ANALYTICS": "Analytics",
       "USAGE_BEHAVIOUR_REPORT": "Usage Behaviour Report",
         "BREADCRUMB": "Usage Behaviour Report > Dashboard",
         "TOTAL_USERS": "Total Users",

@@ -2902,6 +2902,7 @@
   },
   "ANALYTICS": {
     "USAGE_BEHAVIOUR": {
+      "ANALYTICS": "Analytique",
       "USAGE_BEHAVIOUR_REPORT": "Rapport sur le comportement d'utilisation",
       "BREADCRUMB": "Rapport sur le comportement d'utilisation > Tableau de bord",
       "TOTAL_USERS": "Nombre total d'utilisateurs",
