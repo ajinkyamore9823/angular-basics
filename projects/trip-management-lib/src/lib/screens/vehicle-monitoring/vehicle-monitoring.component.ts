@@ -148,7 +148,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   // selectedDevice: any;
   mainContentOptions = {
     createBtn: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING',
-    tabs: [this.STATUS, this.TRIPS, this.DATA, this.SERVICE_HISTORY, this.DIGITAL_TWIN],
+    tabs: [this.STATUS, this.TRIPS, this.DATA, this.SERVICE_HISTORY],
     onEditClicked: this.onEditClicked.bind(this),
     permissions: [UserAuthority.USER.CREATE_USER],
   };
@@ -297,63 +297,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   paginatedTableData = [];
   tableData = [];
 
-  tireInfo = {
-    frontLeft: {
-      pressure: 'Pressure L 39.2',
-      rul: '7%',
-      miles: '9K Miles'
-    },
-    frontRight: {
-      pressure: 'Pressure L 39.0',
-      rul: '8%',
-      miles: '10K Miles'
-    },
-    rearLeft: {
-      pressure: 'Pressure R 39.3',
-      rul: '8%',
-      miles: '10K Miles'
-    },
-    rearRight: {
-      pressure: 'Pressure R 38.7',
-      rul: '8%',
-      miles: '10K Miles'
-    }
-  };
-
-  // DT variables
-  dtComponentList = [
-    {name:'Tyre (+4)', health:'Critical', isSelected: false},
-    {name:'Inverter', health:'Critical', isSelected: false},
-    {name:'Air Filter', health:'Bad', isSelected: false},
-    {name:'Lithium Ion Battery', health:'Bad', isSelected: false},
-    {name:'Onboard Charger', health:'Bad', isSelected: false},
-    {name:'Power Inverter', health:'Bad', isSelected: false},
-    {name:'Electric Motor', health:'Ok', isSelected: false},
-    {name:'Thermal System', health:'Ok', isSelected: false},
-    {name:'Traction (EV) Batteries', health:'Ok', isSelected: false},
-    {name:'On Board Charger', health:'Ok', isSelected: false},
-    {name:'Clutch', health:'Ok', isSelected: false},
-    {name:'High Voltage Battery', health:'Good', isSelected: false},
-    {name:'Electric Power Steering', health:'Good', isSelected: false},
-    {name:'Window Lifter', health:'Good', isSelected: false},
-
-    {name:'Tyre (+4)', health:'Critical', isSelected: false},
-    {name:'Inverter', health:'Critical', isSelected: false},
-    {name:'Air Filter', health:'Bad', isSelected: false},
-    {name:'Lithium Ion Battery', health:'Bad', isSelected: false},
-    {name:'Onboard Charger', health:'Bad', isSelected: false},
-    {name:'Power Inverter', health:'Bad', isSelected: false},
-    {name:'Electric Motor', health:'Ok', isSelected: false},
-    {name:'Thermal System', health:'Ok', isSelected: false},
-    {name:'Traction (EV) Batteries', health:'Ok', isSelected: false},
-    {name:'On Board Charger', health:'Ok', isSelected: false},
-    {name:'Clutch', health:'Ok', isSelected: false},
-    {name:'High Voltage Battery', health:'Good', isSelected: false},
-    {name:'Electric Power Steering', health:'Good', isSelected: false},
-    {name:'Window Lifter', health:'Good', isSelected: false},
-  ] 
-
-
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
     public vehicleResourceService: VehicleResourceService,
@@ -390,23 +333,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   onEditClicked() {
     this.router.navigateByUrl('/screens/vehicle-mgmt/edit-vehicle-monitoring');
-  }
-  onComponentClick(componentName: string) {
-    // If clicking the same component, deselect it
-    if (this.selectedComponent === componentName) {
-      this.selectedComponent = null;
-    } else {
-      this.selectedComponent = componentName;
-    }
-    
-    // Update selection state in the list
-    this.dtComponentList = this.dtComponentList.map(item => {
-      if (item.name === componentName) {
-        return { ...item, isSelected: this.selectedComponent !== null }
-      } else {
-        return { ...item, isSelected: false };
-      }
-    });
   }
 
   ngOnInit(): void {
@@ -2143,21 +2069,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           searchVin: this.SearchTextVin
         }
       });      
-    }
-  }
-
-  getClassForDtComp(color){
-    switch(color){
-      case 'Critical' :
-        return 'red-card';
-      case 'Bad' :
-        return 'orange-card';
-      case 'Ok' :
-        return 'yellow-card';
-      case 'Good' :
-        return 'green-card';
-      default :
-        return 'red-card';
     }
   }
 
