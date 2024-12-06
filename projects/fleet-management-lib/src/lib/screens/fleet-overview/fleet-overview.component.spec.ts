@@ -1132,7 +1132,132 @@ describe('FleetOverviewComponent', () => {
       loadCallback(); // Invoke the callback to simulate the event
     }
   });
-
+  it('should call all methods in getAllGraphData and handle responses correctly', () => {
+    // Mock loadMap to prevent XHR requests
+    spyOn(component, 'loadMap').and.returnValue();
+  
+    // Mock responses
+    const mockResponses = {
+      fuelCost: {
+        fuelCostDetail: [
+          { monthOfFuelCost: 'Jan', yearOfFuelCost: '2024', fuelCost: 100 }
+        ]
+      },
+      serviceCost: {
+        serviceCostDetails: [
+          { monthOfServiceCost: 'Jan', yearOfServiceCost: '2024', serviceCost: 200 }
+        ]
+      },
+      vehiclePerformance: {
+        vehiclePerformance: [
+          { paramName: 'Performance1', remainingLife: 80 }
+        ]
+      },
+      predictiveAnalytics: {
+        analyticsDetail: [
+          { paramName: 'Analytics1', remainingLife: 90 }
+        ]
+      },
+      trips: {
+        totalDistanceMiles: 1000,
+        totalTripCount: 50,
+        monthwiseTripDetails: [
+          { month: 'Jan', year: '2024', tripCount: 10, distanceInMiles: 100 }
+        ]
+      },
+      vehicleHealth: {
+        vehicleStatusParam: {
+          activeDuty: 5,
+          availableForDuty: 3,
+          notAvailableForDuty: 2
+        },
+        maintainenceStatusParam: {
+          upToDate: 4,
+          scheduled: 2,
+          maintaineneceDue: 1,
+          overDue: 1
+        }
+      },
+      location: {
+        locationData: {
+          locationDetails: [
+            { latitude: 40, longitude: -70 }
+          ]
+        }
+      },
+      alerts: {
+        activeFaultsDTO: [
+          { faultId: '1', description: 'Test Fault' }
+        ]
+      }
+    };
+  
+    // Configure mock service responses
+    mockFleetResourceService.getFuelCostByFleetIdUsingGET.and.returnValue(of(mockResponses.fuelCost));
+    mockFleetResourceService.getServiceCostByFleetIdUsingGET.and.returnValue(of(mockResponses.serviceCost));
+    mockFleetResourceService.getAllVehiclePerformanceDetailsByFleetIdUsingGET.and.returnValue(of(mockResponses.vehiclePerformance));
+    mockFleetResourceService.getPredictiveAnalyticsByFleetIdUsingGET.and.returnValue(of(mockResponses.predictiveAnalytics));
+    mockFleetResourceService.getTripsAndDistanceUsingGET.and.returnValue(of(mockResponses.trips));
+    mockFleetResourceService.getAllVehicleHealthByFleetIdUsingGET.and.returnValue(of(mockResponses.vehicleHealth));
+    mockFleetResourceService.getLocationByFleetIdUsingGET.and.returnValue(of(mockResponses.location));
+    mockFleetResourceService.getSortedActiveFaultsByFleetIdUsingGET.and.returnValue(of(mockResponses.alerts));
+  
+    // Setup component
+    component.selectedFleet = { fleetId: '123', vins: ['VIN1', 'VIN2'] };
+  
+    // Call the method
+    component.getAllGraphData();
+  
+    // Verify service calls
+    expect(mockFleetResourceService.getFuelCostByFleetIdUsingGET).toHaveBeenCalledWith('123');
+    expect(mockFleetResourceService.getServiceCostByFleetIdUsingGET).toHaveBeenCalledWith('123');
+    expect(mockFleetResourceService.getAllVehiclePerformanceDetailsByFleetIdUsingGET).toHaveBeenCalledWith('123');
+    expect(mockFleetResourceService.getPredictiveAnalyticsByFleetIdUsingGET).toHaveBeenCalledWith('123');
+    expect(mockFleetResourceService.getTripsAndDistanceUsingGET).toHaveBeenCalledWith('123');
+    expect(mockFleetResourceService.getAllVehicleHealthByFleetIdUsingGET).toHaveBeenCalledWith('123');
+    expect(mockFleetResourceService.getLocationByFleetIdUsingGET).toHaveBeenCalledWith('123');
+    expect(mockFleetResourceService.getSortedActiveFaultsByFleetIdUsingGET).toHaveBeenCalledWith('123');
+  
+    // Trigger response callbacks
+    mockFleetResourceService.getFuelCostByFleetIdUsingGET('123').subscribe(() => {
+      expect(component.multi2).toEqual([{ name: 'Jan 2024', value: 100 }]);
+    });
+  
+    mockFleetResourceService.getServiceCostByFleetIdUsingGET('123').subscribe(() => {
+      expect(component.multi3).toEqual([{ name: 'Jan 2024', value: 200 }]);
+    });
+  
+    mockFleetResourceService.getAllVehiclePerformanceDetailsByFleetIdUsingGET('123').subscribe(() => {
+      expect(component.commandList).toEqual([{
+        'FLEET_MANAGEMENT.DASHBOARD.PARAMS': 'Performance1',
+        'FLEET_MANAGEMENT.DASHBOARD.RAMAINING_LIFE': '80.00',
+        'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_COUNT': 2
+      }]);
+    });
+  
+    mockFleetResourceService.getPredictiveAnalyticsByFleetIdUsingGET('123').subscribe(() => {
+      expect(component.fleetAnalytics).toEqual([{
+        'FLEET_MANAGEMENT.DASHBOARD.PARAMS': 'Analytics1',
+        'FLEET_MANAGEMENT.DASHBOARD.RAMAINING_LIFE': '90.00',
+        'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_COUNT': 2
+      }]);
+    });
+  
+    mockFleetResourceService.getTripsAndDistanceUsingGET('123').subscribe(() => {
+      expect(component.currentDistance).toBe(undefined);
+      expect(component.currentTrips).toBe(50);
+    });
+  
+    mockFleetResourceService.getAllVehicleHealthByFleetIdUsingGET('123').subscribe(() => {
+      expect(component.vehicleStatusActive).toBe(5);
+      expect(component.vehicleStatusAvailableForDuty).toBe(3);
+      expect(component.vehicleStatusNotAvailable).toBe(2);
+      expect(component.maintenanceUpToDate).toBe(4);
+      expect(component.maintenanceScheduled).toBe(2);
+      expect(component.maintenanceDue).toBe(1);
+      expect(component.maintenanceOverDue).toBe(1);
+    });
+  });
 
 
 

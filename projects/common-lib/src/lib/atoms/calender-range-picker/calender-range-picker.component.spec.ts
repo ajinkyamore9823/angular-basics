@@ -8,6 +8,7 @@ import { ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { TranslateModule } from '@ngx-translate/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 describe('CalenderRangePickerComponent', () => {
   let component: CalenderRangePickerComponent;
@@ -15,11 +16,15 @@ describe('CalenderRangePickerComponent', () => {
   let formBuilder:FormBuilder;
 
   beforeEach(() => {
+    const snackBarStub = ()=>({
+      open: (ar1,arg2,arg3)=>({})
+    })
     TestBed.configureTestingModule({
       declarations: [CalenderRangePickerComponent],
       imports: [FormsModule, ReactiveFormsModule, HttpClientTestingModule, TranslateModule.forRoot()],
       providers:[
-        FormBuilder
+        FormBuilder,
+        {provide: MatSnackBar, useFactory:snackBarStub}
       ]
     });
     fixture = TestBed.createComponent(CalenderRangePickerComponent);
@@ -106,6 +111,23 @@ describe('CalenderRangePickerComponent', () => {
     });
   });
 
+  it('should restore the range if only start date select', () => {
+    component.lastValidRange = { startDate: '2024-11-01', endDate: '2024-11-09' };
+
+    component.dateRangeForm.setValue({
+      startDate: '2024-11-03',
+      endDate: null,
+    });
+
+    component.onRangeClose()
+    fixture.detectChanges();
+
+    expect(component.dateRangeForm.value).toEqual({
+      startDate: '2024-11-01',
+      endDate: '2024-11-09',
+    });
+  });
+
   it('should clear the date range form on calling clearPeriod', () => {
     component.dateRangeForm.setValue({ startDate: new Date(2023, 0, 1), endDate: new Date(2023, 0, 8) });
     component.clearPeriod();
@@ -132,7 +154,7 @@ describe('CalenderHeader', () => {
     const matDateRangePickerStub = {close:()=>{}};
 
     TestBed.configureTestingModule({
-      imports: [ CalenderHeader ],
+      imports: [ CalenderHeader, TranslateModule.forRoot()  ],
       providers: [
         { provide: MatCalendar, useValue: calendarStub },
         { provide: DateAdapter, useValue: dateAdapterStub },

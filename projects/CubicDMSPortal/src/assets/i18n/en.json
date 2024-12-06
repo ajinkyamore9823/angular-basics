@@ -2905,6 +2905,7 @@
   "ANALYTICS": {
     "USAGE_BEHAVIOUR": {
       "ANALYTICS": "Analytics",
+      "DASHBOARD": "Dashboard",
       "USAGE_BEHAVIOUR_REPORT": "Usage Behaviour Report",
         "BREADCRUMB": "Usage Behaviour Report > Dashboard",
         "TOTAL_USERS": "Total Users",
@@ -2928,21 +2929,23 @@
         "FEATURE_NAME": "Feature Name",
         "AVG_TIME_SPENT": "Avg. Time Spent"
     },
-    "PATH_ANALYSIS":{
-      "PATH_ANALYSIS":"Path Analysis",
-      "PATH_ANALYSIS_BREADCRUMB":"Analytics > Path Analysis",
-      "TOTAL_USERS":"Total Users",
-      "TOTAL_DRIVERS":"Total Drivers",
-      "AVG_DRIVE_DURATION":"Avg. Drive Duration",
-      "SELECT_START":"Select a Starting Point and events to View User Path",
-      "CLEAR_EVENTS":"Clear events",
-      "START_POINT":"Start Point",
-      "APPLICATION":"Application",
-      "STEP_1":"Step 1",
-      "STEP_2":"Step 2",
-      "STEP_3":"Step 3",
-      "STEP_4":"Step 4",
-      "SELECT_2_EVENTS_MAX":"Select max 2 events"
+    "PATH_ANALYSIS": {
+      "PATH_ANALYSIS": "Path Analysis",
+      "PATH_ANALYSIS_BREADCRUMB": "Analytics > Path Analysis",
+      "TOTAL_USERS": "Total Users",
+      "TOTAL_DRIVES": "Total Drives",
+      "AVG_DRIVE_DURATION": "Avg. Drive Duration",
+      "SELECT_START": "Select a Starting Point and events to View User Path",
+      "CLEAR_EVENTS": "Clear events",
+      "START_POINT": "Start Point",
+      "APPLICATION": "Application",
+      "STEP_1": "Step 1",
+      "STEP_2": "Step 2",
+      "STEP_3": "Step 3",
+      "STEP_4": "Step 4",
+      "SELECT_2_EVENTS_MAX": "Select max 2 events",
+      "SELECT_APPLICATION": "Select Application",
+      "SELECT_EVENT": "Select Event"
     }
   },
   "COMMON": {
@@ -3211,8 +3214,16 @@
     "PLEASE_ENTER_VALID_DETAILS":"Please enter valid details",
     "SELECT_DATE_RANGE":"Select Date Range",
     "REMOTE_SOFT_MGMT": "Remote Software Management",
-    "IDENTITY_AND_GOV": "Identity and Governance"
-
+    "IDENTITY_AND_GOV": "Identity and Governance",
+    "MIN_RANGE_VALIDATION_MESSAGE":"Please select a time period of at least 7 days to view the information",
+    "LAST_7_DAYS" : "Last 7 Days",
+    "LAST_1_MONTH" : "Last 1 month",
+    "LAST_3_MONTH" : "Last 3 months",
+    "LAST_6_MONTH" : "Last 6 month",
+    "CUSTOM":"Custom",
+    "ALL_APPLICATIONS": "All Applications",
+    "SELECT_APPLICATION":"Select Application",
+    "SELECT_TIMELINE":"Select Timeline"
   },
   "COLLECTION NAME": "COLLECTION NAME",
   "DEVICE TYPE": "DEVICE TYPE",

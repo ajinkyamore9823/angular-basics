@@ -2,7 +2,7 @@
 
     <div class="dc-div-1" title="{{one.serialNo || 'NA'}}">
         <mat-checkbox *ngIf="allowSelection||allowSelection === undefined" title="{{one.serialNo}}"
-            (click)="onChecked(one)" class="example-margin block-display" [checked]="one.isChecked" [disabled]="true">
+            (click)="onChecked(one)" class="no-disable-show example-margin block-display" [checked]="one.isChecked" [disabled]="true">
             <span class="text-wrap">{{showVehicle ? one.chassisNo || "NA" : one.serialNo || "NA"}}</span>
         </mat-checkbox>
         <span *ngIf="allowSelection == false" class="text-wrap">{{showVehicle ? one.chassisNo : one.serialNo ||

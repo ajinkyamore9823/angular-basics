@@ -4,7 +4,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { DateAdapter, MAT_DATE_FORMATS, MatDateFormats } from '@angular/material/core';
 import { DateRange, MatCalendar, MatDateRangeInput, MatDateRangePicker } from '@angular/material/datepicker';
 import { MatIconModule } from '@angular/material/icon';
-import { TranslateModule } from '@ngx-translate/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
@@ -24,7 +25,9 @@ export class CalenderRangePickerComponent implements OnInit {
   skipReset = false;
   calenderHeader = CalenderHeader;
 
-  constructor(private fb:FormBuilder){}
+  constructor(private fb:FormBuilder,
+    private translateService: TranslateService,
+    private snackBar: MatSnackBar){}
   
   ngOnInit(): void {
     this.dateRangeForm = this.fb.group({
@@ -57,14 +60,21 @@ export class CalenderRangePickerComponent implements OnInit {
   }
 
   restoreLastValidRange() {
-    // if (this.lastValidRange.startDate && this.lastValidRange.endDate) {
+
+    const errorStr = this.translateService.instant('COMMON.MIN_RANGE_VALIDATION_MESSAGE')
+      this.snackBar.open(errorStr, '', {
+        duration: 3000,
+        verticalPosition: 'bottom',
+        horizontalPosition: 'right',
+        panelClass: 'snackbar-error'
+      });
+
       this.skipReset=true;
       this.dateRangeForm.setValue({
         startDate: this.lastValidRange.startDate,
         endDate: this.lastValidRange.endDate
       }, { emitEvent: false });
       this.skipReset=false;
-    // }
   }
 
   openDatePicker(): void {
@@ -79,6 +89,16 @@ export class CalenderRangePickerComponent implements OnInit {
     this.skipReset=false;
   }
 
+  onRangeClose(){
+    if(!this.dateRangeForm.controls['startDate'].value || !this.dateRangeForm.controls['endDate'].value ){
+      this.skipReset=true;
+      this.dateRangeForm.setValue({
+        startDate: this.lastValidRange.startDate,
+        endDate: this.lastValidRange.endDate
+      }, { emitEvent: false });
+      this.skipReset=false;
+    }
+  }
 }
 
 

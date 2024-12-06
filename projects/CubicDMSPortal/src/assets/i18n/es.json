@@ -3020,6 +3020,7 @@
   "ANALYTICS": {
     "USAGE_BEHAVIOUR": {
       "ANALYTICS": "Analítica",
+      "DASHBOARD": "Tablero",
       "USAGE_BEHAVIOUR_REPORT": "Informe de comportamiento de uso",
       "BREADCRUMB": "Informe de comportamiento de uso > Panel",
       "TOTAL_USERS": "Total de usuarias",
@@ -3042,6 +3043,24 @@
       "USERS":"Usuarias",
       "FEATURE_NAME": "Nombre de la característica",
       "AVG_TIME_SPENT": "Promedio Tiempo invertido"
+    },
+    "PATH_ANALYSIS": {
+      "PATH_ANALYSIS": "Análisis de Ruta",
+      "PATH_ANALYSIS_BREADCRUMB": "Análisis > Análisis de Ruta",
+      "TOTAL_USERS": "Usuarios Totales",
+      "TOTAL_DRIVES": "Paseos Totales",
+      "AVG_DRIVE_DURATION": "Duración media del paseo",
+      "SELECT_START": "Seleccione un punto de partida y eventos para ver la ruta del usuario",
+      "CLEAR_EVENTS": "Limpiar eventos",
+      "START_POINT": "Punto de partida",
+      "APPLICATION": "Aplicación",
+      "STEP_1": "Paso 1",
+      "STEP_2": "Paso 2",
+      "STEP_3": "Paso 3",
+      "STEP_4": "Paso 4",
+      "SELECT_2_EVENTS_MAX": "Seleccione máximo 2 eventos",
+      "SELECT_APPLICATION": "Seleccione Aplicación",
+      "SELECT_EVENT": "Seleccione Evento"
     }
   },
   "COMMON": {
@@ -3308,9 +3327,18 @@
     "PAGE_LEAVE_CONFIRMATION": "¿Está seguro de que desea proseguir?",
     "LOADING":"Cargando...",
     "PLEASE_ENTER_VALID_DETAILS":"Por favor ingresa detalles válidos",
-    "SELECT_DATE_RANGE":"Seleccionar rango de fechas",
+    "SELECT_DATE_RANGE": "Seleccionar rango de fechas",
     "REMOTE_SOFT_MGMT": "Gestión Remota de Software",
-     "IDENTITY_AND_GOV": "Identidad y Gobernanza"
+    "IDENTITY_AND_GOV": "Identidad y Gobernanza",
+    "MIN_RANGE_VALIDATION_MESSAGE": "Por favor seleccione un período de tiempo de al menos 7 días para ver la información",
+    "LAST_7_DAYS": "Últimos 7 días",
+    "LAST_1_MONTH": "Último 1 mes",
+    "LAST_3_MONTH": "Últimos 3 meses",
+    "LAST_6_MONTH": "Últimos 6 meses",
+    "CUSTOM":"Personalizado",
+    "ALL_APPLICATIONS": "Todas las aplicaciones",
+    "SELECT_APPLICATION":"Seleccione Aplicación",
+    "SELECT_TIMELINE":"Seleccione Línea de Tiempo"
 
   },
   "COLLECTION NAME": "Nombre de la colección",

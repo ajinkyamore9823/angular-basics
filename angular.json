@@ -1003,9 +1003,9 @@
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
-            "main": "projects/certificate-management-lib/src/test.ts",
-            "tsConfig": "projects/certificate-management-lib/tsconfig.spec.json",
-            "karmaConfig": "projects/certificate-management-lib/karma.conf.js"
+            "main": "projects/analytics-lib-lib/src/test.ts",
+            "tsConfig": "projects/analytics-lib/tsconfig.spec.json",
+            "karmaConfig": "projects/analytics-lib/karma.conf.js"
           }
         }
       }
