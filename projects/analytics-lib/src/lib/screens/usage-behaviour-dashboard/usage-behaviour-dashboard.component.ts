@@ -42,7 +42,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   formatedDate = null;
   @ViewChild("rangePickerCal") rangePickerCal: any;
   minDate: Date = new Date(
-    new Date().setFullYear(new Date().getFullYear() - 1) + + 24 * 60 * 60 * 1000
+    new Date().setFullYear(new Date().getFullYear() - 1) + 24 * 60 * 60 * 1000
   );
   maxDate: Date = new Date();
   drillDownChartData: any;
@@ -151,13 +151,16 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         this.startDate = new Date(new Date().getTime() - 6 * 24 * 60 * 60 * 1000);
         break;
       case this.timePeriodArr[1]:
-        this.startDate.setMonth(this.startDate.getMonth() - 1);
+        this.startDate = this.startDate.setMonth(this.startDate.getMonth()-1);
+        this.startDate = new Date(this.startDate + 24 * 60 * 60 * 1000);
         break;
       case this.timePeriodArr[2]:
-        this.startDate.setMonth(this.startDate.getMonth() - 3);
+        this.startDate = this.startDate.setMonth(this.startDate.getMonth()-3);
+        this.startDate = new Date(this.startDate + 24 * 60 * 60 * 1000);
         break;
       case this.timePeriodArr[3]:
-        this.startDate.setMonth(this.startDate.getMonth() - 6);
+        this.startDate = this.startDate.setMonth(this.startDate.getMonth()-6);
+        this.startDate = new Date(this.startDate + 24 * 60 * 60 * 1000);
         break;
     }
     this.startDate = this.startDate.toLocaleDateString('en-ca', options2);
