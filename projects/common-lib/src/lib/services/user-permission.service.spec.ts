@@ -45,7 +45,7 @@ describe('UserPermissionService', () => {
       ],
     };
     intercomServiceSpy.getPersist.and.returnValue(userData);
-    const result = service.checkMenuGroup('user-mgmt');
+    const result = service.checkMenuGroup('identity-and-governance');
     expect(result).toBe(true);
     expect(intercomServiceSpy.getPersist).toHaveBeenCalledWith('userData');
   });

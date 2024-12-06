@@ -38,7 +38,7 @@ describe('CheckPermissionGuard', () => {
     const result = guard.canActivate(routeSnapshot, routerStateSnapshot);
 
     expect(result).toBe(true);
-    expect(userPermissionServiceSpy.checkMenuGroup).toHaveBeenCalledWith('user-mgmt'); 
+    expect(userPermissionServiceSpy.checkMenuGroup).toHaveBeenCalledWith('identity-and-governance'); 
     expect(userPermissionServiceSpy.checkAuthority).toHaveBeenCalledWith('users:create-user'); 
   });
 
@@ -57,6 +57,6 @@ describe('CheckPermissionGuard', () => {
 
     // Assert
     expect(result).toBe(true);
-    expect(userPermissionServiceSpy.checkMenuGroup).toHaveBeenCalledWith('user-mgmt');
+    expect(userPermissionServiceSpy.checkMenuGroup).toHaveBeenCalledWith('identity-and-governance');
   });
 });
