@@ -33,6 +33,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   ColumnMode = ColumnMode;
   STATUS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.STATUS';
+  SUMMARY = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SUMMARY';
   TRIPS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.TRIPS';
   DATA = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DATA';
   SERVICE_HISTORY = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SERVICE_HISTORY'
@@ -148,7 +149,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   // selectedDevice: any;
   mainContentOptions = {
     createBtn: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING',
-    tabs: [this.STATUS, this.TRIPS, this.DATA, this.SERVICE_HISTORY],
+    tabs: [this.SUMMARY, this.TRIPS, this.DATA, this.SERVICE_HISTORY],
     onEditClicked: this.onEditClicked.bind(this),
     permissions: [UserAuthority.USER.CREATE_USER],
   };
@@ -341,7 +342,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       if(vin?.length){
         this.SearchTextVin = vin;
       }
-      this.activeSlide = this.STATUS;
+      this.activeSlide = this.SUMMARY;
       this.getToFromDates('month');
       this.intercom.setSelectedModule('trip-mgmt');
       const fleetId = params.get('fleetId');
@@ -752,7 +753,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         }
         this.selectedVehicle = response[0];
         
-        if (this.activeSlide === this.STATUS) {
+        if (this.activeSlide === this.SUMMARY) {
           this.getVehicleCardsData(event);
             this.loadVehicleLocationMap();
         }
@@ -957,7 +958,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     //   this.getTripSessions();
     // }
     // else 
-    if (tab === this.STATUS) {
+    if (tab === this.SUMMARY) {
       this.subscribeToVehicleLocation();
       this.getVehicleCardsData(this.selectedVehicle);
       setTimeout(() => {

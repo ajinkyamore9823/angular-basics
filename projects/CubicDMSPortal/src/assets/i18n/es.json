@@ -1758,6 +1758,7 @@
         "ENABLE_TRACKING": "Habilitar seguimiento",
         "DISABLE_TRACKING": "Deshabilitar seguimiento",
         "STATUS": "Estado",
+        "SUMMARY": "Resumen",
         "TRIPS": "Excursiones",
         "DATA": "Datos",
         "SERVICE_HISTORY": "Historial de servicio",

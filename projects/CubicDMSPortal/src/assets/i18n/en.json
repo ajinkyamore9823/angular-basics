@@ -1640,6 +1640,7 @@
         "ENABLE_TRACKING": "Enable Tracking",
         "DISABLE_TRACKING": "Disable Tracking",
         "STATUS": "Status",
+        "SUMMARY": "Summary",
         "TRIPS": "Trips",
         "DATA": "Data",
         "SERVICE_HISTORY": "Service History",

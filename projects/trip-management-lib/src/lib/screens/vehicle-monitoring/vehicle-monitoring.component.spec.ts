@@ -1471,7 +1471,7 @@ describe('VehicleMonitoringComponent', () => {
     // expect(component.getTripSessions).toHaveBeenCalledTimes(2);
     // expect(component.unSubscribeLiveLocation).toHaveBeenCalled();
 
-    component.afterTabSelected(component.STATUS);
+    component.afterTabSelected(component.SUMMARY);
     expect(component.refreshCal).toHaveBeenCalled();
     expect(component.subscribeToVehicleLocation).toHaveBeenCalled();
     expect(component.getVehicleCardsData).toHaveBeenCalledWith(component.selectedVehicle);
@@ -1713,7 +1713,7 @@ describe('VehicleMonitoringComponent', () => {
       chassisNo: 'CHASSIS-NO'
     };
   
-    component.activeSlide = component.STATUS;
+    component.activeSlide = component.SUMMARY;
   
     component.onSelectItem(mockEvent);
   
