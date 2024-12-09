@@ -14,7 +14,6 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 
 
-
 @NgModule({
   declarations: [
     AnalyticsLibComponent,
@@ -32,7 +31,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     MatSelectModule,
     MatFormFieldModule,
     MatMenuModule,
-    MatCheckboxModule
+    MatCheckboxModule,
   ],
   exports: [
     AnalyticsLibComponent

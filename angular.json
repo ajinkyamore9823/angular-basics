@@ -1003,7 +1003,7 @@
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
-            "main": "projects/analytics-lib-lib/src/test.ts",
+            "main": "projects/analytics-lib/src/test.ts",
             "tsConfig": "projects/analytics-lib/tsconfig.spec.json",
             "karmaConfig": "projects/analytics-lib/karma.conf.js"
           }
