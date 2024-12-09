@@ -60,7 +60,6 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    console.log("All: " + this.ALL_APPLICATIONS);
     this.onPeriodChange(this.timePeriodArr[0]);
     this.loadAppsDropdown();
     this.loadAllGraphs();
@@ -286,6 +285,10 @@ export class UsageBehaviourDashboardComponent implements OnInit {
 
   drillDownGraph() {
     const seriesData = this.drillDownChartData?.seriesData || [];
+    if (seriesData.length > 0) {
+      seriesData[0].data = seriesData[0].data.map((obj) => obj.y == 0 ?
+        { name: obj.name, y: obj.y, drilldown: null } : obj);
+    }
 
 
     const daysDiff = this.formatedDate ?
@@ -616,7 +619,6 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         }
       },
       tooltip: {
-        shared: true,
         useHTML: true,
         backgroundColor: '#04304C',
         borderColor: '#C1D82F',
@@ -624,52 +626,8 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         style: {
           color: '#FFFFFF'
         },
-        formatter: function () {
-
-          const allPointsZero = this.points.every(point => point.y === 0);
-
-          if (allPointsZero) {
-            return false;
-          }
-
-          const isFirstPoint = this.points[0].point.index === 0;
-          const isLastPoint = this.points[0].point.index === this.points[0].series.data.length - 1;
-
-          let pointerLeft;
-          if (isFirstPoint) {
-            pointerLeft = "44%";
-          } else if (isLastPoint) {
-            pointerLeft = "79%";
-          } else {
-            pointerLeft = "50%";
-          }
-
-          let s = `<div style="position: relative; display: flex; align-items: center; justify-content: center;">`;
-          this.points.forEach(point => {
-            s += `<span style="color:${point.color}; font-size: 15px; margin-left:10px;margin-right:8px;">&#11044;</span> 
-                    <span style="height=40px;font-size: 13px;display: flex; align-items: center;">${point.y}</span>`;
-          });
-          s += `<div style="position: absolute; top: 20px; left: ${pointerLeft}; margin-left: -5px; 
-          border: 1px solid #C1D82F; display: block; width: 14px; height: 14px; 
-          transform: rotate(45deg); background-color: #04304C; 
-          border-left: 0; border-top: 0; z-index: 1000; pointer-events: none;"></div>`;
-          s += `</div>`;
-          return s;
-        },
-        positioner: function (labelWidth, labelHeight, point) {
-          const chart = this.chart;
-          const tooltipX = Math.min(
-            Math.max(0, point.plotX + chart.plotLeft - labelWidth / 2), // Prevent tooltip from going too far left
-            chart.chartWidth - labelWidth - 20 // Prevent tooltip from going too far right
-          );
-          let tooltipY = point.plotY + this.chart.plotTop - labelHeight - 10; // 10 pixels above the bar
-
-          if (tooltipY < 0) {
-            tooltipY = point.plotY + chart.plotTop - labelHeight; // Flip the tooltip below the point
-          }
-
-          return { x: tooltipX, y: tooltipY };
-        }
+        headerFormat: '',
+        pointFormat: '<span style="color:{point.color};">&#11044;</span> {point.y}'
       },
       series: this.userByTime
     }

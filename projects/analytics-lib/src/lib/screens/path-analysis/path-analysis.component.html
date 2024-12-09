@@ -119,7 +119,7 @@
             {{'ANALYTICS.PATH_ANALYSIS.START_POINT' | translate}}
           </div>
           <div class="event-input-like-box" id="startPoint" #startPointDrop="matMenuTrigger"
-            [matMenuTriggerFor]="!isStepStartDisable ? startPointMenu : '' " (menuOpened)="onStartPointMenuOpen()">
+            [matMenuTriggerFor]="!isStepStartDisable ? startPointMenu : null " (menuOpened)="onStartPointMenuOpen()">
             <div class="dropdown-label-and-value">
               <span *ngIf="showPlaceHolderForStartPoint()" class="path-ana-input-placeholder">
                 {{"ANALYTICS.PATH_ANALYSIS.SELECT_APPLICATION" | translate}}
@@ -147,7 +147,7 @@
             {{'ANALYTICS.PATH_ANALYSIS.STEP_1' | translate}}
           </div>
           <div class="event-input-like-box" id="stepOne" #stepOneDrop="matMenuTrigger"
-            [matMenuTriggerFor]="!isStepOneDisable ? stepOneMenu : ''" (menuOpened)="onStepOneMenuOpen()">
+            [matMenuTriggerFor]="!isStepOneDisable ? stepOneMenu : null" (menuOpened)="onStepOneMenuOpen()">
             <div class="dropdown-label-and-value">
               <span *ngIf="showPlaceHolderForStepOne()" class="path-ana-input-placeholder">
                 {{"ANALYTICS.PATH_ANALYSIS.SELECT_EVENT" | translate}}
@@ -175,7 +175,7 @@
             {{'ANALYTICS.PATH_ANALYSIS.STEP_2' | translate}}
           </div>
           <div class="event-input-like-box" id="stepTwo" #stepTwoDrop="matMenuTrigger"
-            [matMenuTriggerFor]="!isStepTwoDisable ? stepTwoMenu : '' ">
+            [matMenuTriggerFor]="!isStepTwoDisable ? stepTwoMenu : null ">
             <div class="dropdown-label-and-value">
               <span *ngIf="showPlaceHolderForStepTwo()" class="path-ana-input-placeholder">
                 {{"ANALYTICS.PATH_ANALYSIS.SELECT_EVENT" | translate}}
@@ -203,7 +203,7 @@
             {{'ANALYTICS.PATH_ANALYSIS.STEP_3' | translate}}
           </div>
           <div class="event-input-like-box" id="stepThree" #stepThreeDrop="matMenuTrigger"
-            [matMenuTriggerFor]="!isStepThreeDisable ? stepThreeMenu : '' ">
+            [matMenuTriggerFor]="!isStepThreeDisable ? stepThreeMenu : null ">
             <div class="dropdown-label-and-value">
               <span *ngIf="showPlaceHolderForStepThree()" class="path-ana-input-placeholder">
                 {{"ANALYTICS.PATH_ANALYSIS.SELECT_EVENT" | translate}}
@@ -231,7 +231,7 @@
             {{'ANALYTICS.PATH_ANALYSIS.STEP_4' | translate}}
           </div>
           <div class="event-input-like-box" id="stepFour" #stepFourDrop="matMenuTrigger"
-            [matMenuTriggerFor]="!isStepFourDisable ? stepFourMenu : '' ">
+            [matMenuTriggerFor]="!isStepFourDisable ? stepFourMenu : null ">
             <div class="dropdown-label-and-value">
               <span *ngIf="showPlaceHolderForStepFour()" class="path-ana-input-placeholder">
                 {{"ANALYTICS.PATH_ANALYSIS.SELECT_EVENT" | translate}}

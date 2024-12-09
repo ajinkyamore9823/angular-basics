@@ -15,7 +15,10 @@ module.exports = function (config) {
       require('@angular-devkit/build-angular/plugins/karma')
     ],
     client: {
-      clearContext: false // leave Jasmine Spec Runner output visible in browser
+      clearContext: false, // leave Jasmine Spec Runner output visible in browser
+      jasmine:{
+        random:false
+      }
     },
     coverageReporter: {
       dir: require('path').join(__dirname, '../../coverage/analytics-lib'),
@@ -27,7 +30,7 @@ module.exports = function (config) {
       fixWebpackSourcePaths: true
     }, 
     reporters: ['progress', 'junit', 'kjhtml'],
-    junitReporter: {reporters: ['progress', 'kjhtml'],
+    junitReporter: {
       outputDir: require('path').join(__dirname, '../../coverage/analytics-lib/test-results'), // choose the directory you want to save your report to
       outputFile: 'test-results.xml', // choose the name of your report file
       suite: '', // suite will become the package name attribute in xml testsuite element
@@ -35,7 +38,7 @@ module.exports = function (config) {
     },
     port: 9876,
     colors: true,
-    logLevel: config.LOG_INFO,
+    logLevel: config.LOG_ERROR,
     autoWatch: true,
     browsers: ['Chrome', 'ChromeHeadlessCI'],
     customLaunchers: {
@@ -45,6 +48,11 @@ module.exports = function (config) {
       }
     },
     singleRun: false,
-    restartOnFileChange: true
+    restartOnFileChange: true,
+    // Extra
+    captureTimeout: 210000,
+    browserDisconnectTolerance: 3, 
+    browserDisconnectTimeout : 210000,
+    browserNoActivityTimeout : 210000,
   });
 };
