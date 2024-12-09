@@ -951,6 +951,7 @@
     },
     "PACKAGE_MANAGEMENT": {
       "DASHBOARD": {
+        "PACKAGE_MANAGEMENT": "Gestion des paquets",
         "PACKAGE": "Paquet",
         "ALL_PACKAGES": "Tous les Paquets",
         "MY_PACKAGES": "Mes Paquets",
@@ -1093,7 +1094,7 @@
         "TARGET_DEVICE_TYPE": "Types de Dispositifs Cibles:"
       },
       "DETAILS": {
-        "BREADCRUMB": "Gestion des Logiciels > Détails",
+        "BREADCRUMB": "Gestion des paquets > Détails",
         "NEW_PKG": "Nouveau Paquet",
         "NO_RECORDS_FOUND": "Aucun Enregistrement Trouvé",
         "PKG_DETAILS": "Détails du Paquet",
@@ -1110,6 +1111,7 @@
   "FILE_MANAGEMENT": {
     "BINARY_FILE_UPLOAD": {
       "DASHBOARD": {
+        "BINARY_FILE_UPLOAD": "Téléchargement de fichiers binaires",
         "PACKAGE_REPOSITORY_MANAGEMENT": "Gestion du Référentiel de Paquets",
         "BINARY_FILES": "Fichiers Binaires",
         "NEW_FILE": "Nouveau Fichier",
