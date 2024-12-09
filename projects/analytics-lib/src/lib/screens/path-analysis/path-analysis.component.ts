@@ -668,7 +668,6 @@ export class PathAnalysisComponent implements OnInit {
     this.chartData = [];
     this.chartDataDuplicate = [];
 
-    this.changeDetectorRef.detectChanges();
     this.currentDataSteps = 'start-point'
 
   }
@@ -751,28 +750,6 @@ export class PathAnalysisComponent implements OnInit {
 
 
   filterChartData(filterInput) {
-    // this.chartData = [
-    //   ['Here Navigation', 'Search charging point', 500],
-    //   ['Here Navigation', 'Phone', 200],
-    //   ['Here Navigation', 'Parkopedia', 200],
-    //   ['Here Navigation', 'Airconsole', 100],
-    //   ['HVAC', 'Temp Setting', 200],
-    //   ['Search charging point', 'Navigate charging station', 200],
-    //   ['Search charging point', 'Favourites', 200],
-    //   ['Search charging point', 'Check more routes', 50],
-    //   ['Search charging point', 'Voice command', 50],
-    //   ['Phone', 'Navigate charging station', 200],
-    //   ['Parkopedia', 'Navigate charging station', 200],
-    //   ['Navigate charging station', 'used Airconsole', 200],
-    //   ['Navigate charging station', 'Drop', 200],
-    //   ['Navigate charging station', 'Select Charging station', 200],
-    //   ['Favourites', 'used Airconsole', 200],
-    //   ['Check more routes', 'used Airconsole', 50],
-    //   ['used Airconsole', 'Payment completed', 450],
-    //   ['Select Charging station', 'Payment completed', 150],
-    //   ['Select Charging station', 'Exit', 50],
-    //   ['Drop', 'Failed Transaction', 200],
-    // ].map(([source, target, weight]) => ({ source, target, weight }));
 
     this.findRecursiveBackwardTargets(filterInput);
     this.findRecursiveForwardTargets(filterInput);
