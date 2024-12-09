@@ -475,7 +475,7 @@ describe('EditVehiclesDriverComponent', () => {
       component.goToEditTripPlanning();
   
       expect(mockRouter.navigate).toHaveBeenCalledWith(
-        ['/screens/trip-planning/edit-trip-vehicle-details'],
+        ['/screens/driver-mgmt/edit-trip-vehicle-details'],
         { queryParams: { tripId: '1' } }  // Update this to match the actual tripId
       );
     });

@@ -105,7 +105,7 @@ describe("EditableParameterComponent", () => {
     fixture.detectChanges();
 
     expect(navigateByUrlspy).toHaveBeenCalledWith(
-      "/screens/user-mgmt/customer-details"
+      "/screens/identity-and-governance/customer-details"
     );
   });
 
@@ -1262,7 +1262,7 @@ describe("EditableParameterComponent", () => {
     // });
   
     // Check that after the popup is closed, file is set to null and navigation occurs
-    // expect(routerSpy).toHaveBeenCalledWith('/screens/user-mgmt/customer-details');
+    // expect(routerSpy).toHaveBeenCalledWith('/screens/identity-and-governance/customer-details');
   });
   
   describe('uploadEPFile Error Handling', () => {

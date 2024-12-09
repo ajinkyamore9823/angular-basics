@@ -192,7 +192,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
   }
 
   onCreateClicked() {
-    this.router.navigateByUrl("/screens/role-mgmt/new-role");
+    this.router.navigateByUrl("/screens/identity-and-governance/new-role");
   }
 
   onEditClicked() {
@@ -200,7 +200,7 @@ export class RolePrivilegesScreenComponent implements OnInit, OnDestroy{
     const updated_no_role_available =  this.translateService.instant(this.NO_ROLE_AVAILABLE);
 
     if (this.selectedRole?.id) {
-      this.router.navigateByUrl("/screens/role-mgmt/edit-role");
+      this.router.navigateByUrl("/screens/identity-and-governance/edit-role");
     } else {
       this.intercom.showToaster(
         updated_error,

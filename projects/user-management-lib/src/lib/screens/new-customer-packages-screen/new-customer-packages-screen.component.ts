@@ -479,7 +479,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
                 }
               });
               successPopUp.afterClosed().subscribe(() => {
-                this.router.navigateByUrl('/screens/user-mgmt/customer-details');
+                this.router.navigateByUrl('/screens/identity-and-governance/customer-details');
               });
             });
           }, (error) => {
@@ -493,7 +493,7 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
             });
             failPopup.afterClosed().subscribe(() => {
               this.file = null;
-              this.router.navigateByUrl('/screens/user-mgmt/customer-details');
+              this.router.navigateByUrl('/screens/identity-and-governance/customer-details');
             });
 
           })
@@ -522,6 +522,6 @@ export class NewCustomerPackagesScreenComponent implements OnInit {
   */
 
   goBack() {
-    this.router.navigateByUrl('/screens/user-mgmt/customer-details');
+    this.router.navigateByUrl('/screens/identity-and-governance/customer-details');
   }
 }

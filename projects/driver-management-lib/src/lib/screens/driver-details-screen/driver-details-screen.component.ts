@@ -69,7 +69,7 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
   };
 
   onNewUserClicked() {
-    // this.router.navigateByUrl('/screens/user-mgmt/new-user');
+    // this.router.navigateByUrl('/screens/identity-and-governance/new-user');
   }
 
   afterTabSelected(label) {
@@ -78,7 +78,7 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
 
   onEditClicked() {
     if (this.selectedDriver) {
-      // this.router.navigateByUrl(`/screens/user-mgmt/edit-user`);
+      // this.router.navigateByUrl(`/screens/identity-and-governance/edit-user`);
     }
   }
 
@@ -154,7 +154,7 @@ export class DriverDetailsScreenComponent implements OnInit, OnDestroy {
       // this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.selectedDriver = user;
         this.intercom.setPersist('selectedDriver', user);
-        // this.router.navigateByUrl(`/screens/driver-mgmt/driver-details`);
+        // this.router.navigateByUrl(`/screens/driver-mgmt/driver-monitoring`);
       // });
     } else {
       this.intercom.setPersist('selectedDriver', user);

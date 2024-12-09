@@ -165,7 +165,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
   //   return authorities.includes(authority);
   // }
   goBack() {
-    this.router.navigateByUrl('/screens/package-management/packages');
+    this.router.navigateByUrl('/screens/remote-software-management/packages');
   }
 
   /*
@@ -351,7 +351,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
             }
           });
           successPopup.afterClosed().subscribe(() => {
-            this.router.navigate(['/screens/package-management/packages']);
+            this.router.navigate(['/screens/remote-software-management/packages']);
           });
         }));
       },
@@ -562,7 +562,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy {
         }
       });
       this.uploadDialogRef.afterClosed().subscribe(() => {
-        this.router.navigate(['/screens/package-management/packages']);
+        this.router.navigate(['/screens/remote-software-management/packages']);
       });
     }, error => {
       const failPopup = this.dialog.open(PopupComponent, {

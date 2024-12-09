@@ -29,7 +29,7 @@ describe('CheckPermissionGuard', () => {
     let routeSnapshot: ActivatedRouteSnapshot = new ActivatedRouteSnapshot();
     let routerStateSnapshot: RouterStateSnapshot = jasmine.createSpyObj('RouterStateSnapshot', ['toString']);
 
-    routerStateSnapshot.url = '/screens/user-mgmt/user-details';
+    routerStateSnapshot.url = '/screens/identity-and-governance/user-details';
     routeSnapshot.data = {requiredPermission:'users:create-user'}
 
     userPermissionServiceSpy.checkMenuGroup.and.returnValue(true);
@@ -38,7 +38,7 @@ describe('CheckPermissionGuard', () => {
     const result = guard.canActivate(routeSnapshot, routerStateSnapshot);
 
     expect(result).toBe(true);
-    expect(userPermissionServiceSpy.checkMenuGroup).toHaveBeenCalledWith('user-mgmt'); 
+    expect(userPermissionServiceSpy.checkMenuGroup).toHaveBeenCalledWith('identity-and-governance'); 
     expect(userPermissionServiceSpy.checkAuthority).toHaveBeenCalledWith('users:create-user'); 
   });
 
@@ -50,13 +50,13 @@ describe('CheckPermissionGuard', () => {
 
     userPermissionServiceSpy.checkMenuGroup.and.returnValue(true);
 
-    routerStateSnapshot.url = '/screens/user-mgmt/user-details';
+    routerStateSnapshot.url = '/screens/identity-and-governance/user-details';
 
     // Act
     const result = guard.canActivate(routeSnapshot, routerStateSnapshot);
 
     // Assert
     expect(result).toBe(true);
-    expect(userPermissionServiceSpy.checkMenuGroup).toHaveBeenCalledWith('user-mgmt');
+    expect(userPermissionServiceSpy.checkMenuGroup).toHaveBeenCalledWith('identity-and-governance');
   });
 });

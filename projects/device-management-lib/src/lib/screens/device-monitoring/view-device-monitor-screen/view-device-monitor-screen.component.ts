@@ -40,7 +40,8 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   VERSION_NUMBER = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.VERSION_NUMBER';
   DEVICE_TYPE = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.DEVICE_TYPE';
   REVISION_NUMBER = 'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.REVISION_NUMBER';
-  COMPONENT_FILE_NAME:'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.COMPONENT_FILE_NAME'
+  COMPONENT_FILE_NAME:'DEVICE_MANAEMENT.DEVICE_MONITORING.DEVICE_MANIFEST.COMPONENT_FILE_NAME';
+  DEVICE_MANAGEMENT = 'DEVICE_MANAEMENT.DEVICE_MANAGEMENT';
 
 
   subscription: Subscription;
@@ -617,14 +618,15 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
   createBreadcrumb(Breadcrumb, activeStatusSlide) {
     const page_title = this.translateService.instant(this.DEVICE_MONITORING_TITLE);
     let updatedBreadcrumb = '';
+    const deviceManagement = this.translateService.instant(this.DEVICE_MANAGEMENT);
     this.translateSubscription = this.translateService.get(Breadcrumb).subscribe((translateRes: string) => {
       updatedBreadcrumb = translateRes;
     })
     if (activeStatusSlide) {
       const updatedActiveStatusSlide = this.translateService.instant(activeStatusSlide);
-      return `${page_title} > ${updatedBreadcrumb} > ${updatedActiveStatusSlide}`;
+      return `${deviceManagement} > ${page_title} > ${updatedBreadcrumb} > ${updatedActiveStatusSlide}`;
     }
-    return `${page_title} > ${updatedBreadcrumb}`;
+    return `${deviceManagement} > ${page_title} > ${updatedBreadcrumb}`;
   }
 
   afterTabSelected(tab: string) {

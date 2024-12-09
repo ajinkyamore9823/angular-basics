@@ -116,9 +116,9 @@ export class PopupScreenComponent implements OnInit {
       localStorage.removeItem('selectedPackageVersionId');
       successDiaglo.close();
       if (this.createCampaignPayload.contentType === "CONFIG") {
-        this.router.navigateByUrl("screens/campaign-management/list")
+        this.router.navigateByUrl("screens/remote-software-management/list")
       } else if (this.createCampaignPayload.contentType === "SOFTWARE") {
-        this.router.navigateByUrl("screens/campaign-management/software-list")
+        this.router.navigateByUrl("screens/remote-software-management/software-list")
 
       }
     }, 600);

@@ -118,7 +118,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
 
 
   onNewCampaignClicked() {
-    this.router.navigateByUrl("/screens/campaign-management/software-new-campaign");
+    this.router.navigateByUrl("/screens/remote-software-management/software-new-campaign");
   }
 
   ngOnDestroy(): void {
@@ -456,7 +456,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
   }
 
   onPrevClick() {
-    this.router.navigateByUrl('/screens/campaign-management/software-list');
+    this.router.navigateByUrl('/screens/remote-software-management/software-list');
   }
 
   getConfigPackageVersionsByManifest(manifestVersionId: number) {

@@ -124,7 +124,7 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
         localStorage.removeItem('backupRoles');
         this.intercom.publish('updateUserList', null);
         if (this.intercom?.model?.selectedModule === 'user-mgmt') {
-          this.router.navigateByUrl('/screens/user-mgmt/user-details');
+          this.router.navigateByUrl('/screens/identity-and-governance/user-details');
         }
       }, 1000);
     }, (err) => {
@@ -170,7 +170,7 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
       tenantId: new UntypedFormControl(2)
     });
     if (!this.intercom.getPersist('selectedCustomer')) {
-      // this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
+      // this.router.navigateByUrl('/screens/identity-and-governance/customer-selection');
     }
     
     this.savedUserMobileCode = {
@@ -190,7 +190,7 @@ export class NewUserScreenComponent implements OnInit, OnDestroy {
     localStorage.removeItem('backupCustomers');
     localStorage.removeItem('backupRoles');
     window.history.back();
-    // this.router.navigateByUrl('/screens/user-mgmt/user-details')
+    // this.router.navigateByUrl('/screens/identity-and-governance/user-details')
   }
 
  

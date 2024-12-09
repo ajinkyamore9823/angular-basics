@@ -151,7 +151,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
   */
 
   goBack() {
-    this.router.navigateByUrl('/screens/binary-upload/packages');
+    this.router.navigateByUrl('/screens/remote-software-management/binary-packages');
   }
 
    /*
@@ -359,7 +359,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
             }
           });
           successPopup.afterClosed().subscribe(() => {
-            this.router.navigate(['/screens/software-management/packages']);
+            this.router.navigate(['/screens/remote-software-managements/binary-packages']);
           });
         }));
       },
@@ -482,7 +482,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
     });
     dialogRef.disableClose = false;
     dialogRef.afterClosed().subscribe(() => {
-      this.router.navigate(['/screens/binary-upload/packages']);
+      this.router.navigate(['/screens/remote-software-management/binary-packages']);
     });
     console.log('form clear no error');
   }
@@ -535,7 +535,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
         }
       });
       successPopup.afterClosed().subscribe(() => {
-        this.router.navigate(['/screens/software-management/packages']);
+        this.router.navigate(['/screens/remote-software-managements/binary-packages']);
       });
     }, error => {
       const failPopup = this.dialog.open(PopupComponent, {
@@ -707,7 +707,7 @@ export class NewPackagesScreenComponent implements OnInit, OnDestroy{
                   type:TOASTER_TYPES.SUCCESS
                 }
               });
-              this.router.navigate(['/screens/binary-upload/packages']);
+              this.router.navigate(['/screens/remote-software-management/binary-packages']);
             },
             (error => {
               uploadingPopup.close();

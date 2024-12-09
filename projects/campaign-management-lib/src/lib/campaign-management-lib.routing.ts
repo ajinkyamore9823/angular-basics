@@ -28,7 +28,7 @@ const routes = [
     { path: 'software-details/:id', component: SoftwareCampaignDetailsScreenComponent },
     { path: 'software-new-campaign', component: SoftwareNewCampaignScreenComponent,  data:{requiredPermission:UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN }, canActivate:[CheckPermissionGuard] },
     { path: 'campaign-dashboard', component: CampaignDashboardComponent, canActivate:[roleAuthorityGuard], data: { screen: 'Campaign Dashboard' }  },
-    { path: '**', redirectTo: '/screens/campaign-management/list', pathMath: 'full' },
+    // { path: '**', redirectTo: '/screens/remote-software-management/list', pathMath: 'full' },
 ];
 
 @NgModule({

@@ -16,6 +16,7 @@ import { ElectricPowerSteeringComponent } from './screens/electric-power-steerin
 import { EpsUploadDataComponent } from './screens/eps-upload-data/eps-upload-data.component';
 import { VehicleComponentListComponent } from './screens/vehicle-component-list/vehicle-component-list.component';
 import { VehicleComponentGraphComponent } from './screens/vehicle-component-graph/vehicle-component-graph.component';
+import { DigitalTwinComponent } from './screens/digital-twin/digital-twin.component';
 
 const routes: Routes = [
   { path: 'vehicle-monitoring/fleet/:fleetId', component: VehicleMonitoringComponent },
@@ -41,6 +42,7 @@ const routes: Routes = [
   { path: 'electric-power-steering/:tab', component:ElectricPowerSteeringComponent},
   { path: 'eps-upload-data',component:EpsUploadDataComponent},
   { path: 'vehicle-monitoring/comp-graph',component:VehicleComponentGraphComponent},
+  { path: 'digital-twin' ,component:DigitalTwinComponent}
 ];
 
 @NgModule({

@@ -1580,7 +1580,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
       this.geoFenceId = resp.id;
       let successMessage = resp.message ? resp.message : updated_geo_updated_success;
       this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
-      this.router.navigate(['screens/trip-mgmt/vehicle-geofence']);
+      this.router.navigate(['screens/vehicle-mgmt/vehicle-geofence']);
     }, (err) => {
       let errorDetail = err?.error?.detail||'undefined';
       let title = this.translateService.instant(this.GEO_UPDATION_FAILED);
@@ -1674,7 +1674,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     this.geofenceAssetMappingControllerService.createGeofenceAssetMappingUsingPOST(requestBody).subscribe((resp) => {
       let successMessage = resp.msg ? resp.msg : updated_asset_mapped;
       this.intercom.showToaster(updated_success, successMessage, TOASTER_TYPES.SUCCESS);
-      this.router.navigate(['screens/trip-mgmt/vehicle-geofence']);
+      this.router.navigate(['screens/vehicle-mgmt/vehicle-geofence']);
     }, (err) => {
       let errorDetail = err?.error?.detail||'undefined';
         let title = this.translateService.instant(this.GEO_ASSET_MAP_FAILED);
@@ -1735,7 +1735,7 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
     if(this.myStepper.selectedIndex === 1) {
       this.myStepper.previous();
     } else {
-      this.router.navigate(['screens/trip-mgmt/vehicle-geofence']);
+      this.router.navigate(['screens/vehicle-mgmt/vehicle-geofence']);
     }
   }
 

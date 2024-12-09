@@ -241,11 +241,11 @@ export class VehicleComponentListComponent implements OnInit {
 
   onBackClick() {
     if (this.searchTextVin && this.fleetId?.length) {
-      this.router.navigate([`/screens/trip-mgmt/vehicle-monitoring/${this.searchTextVin}/${this.fleetId}`]);
+      this.router.navigate([`/screens/vehicle-mgmt/vehicle-monitoring/${this.searchTextVin}/${this.fleetId}`]);
     } else if (this.fleetId?.length) {
-      this.router.navigate([`/screens/trip-mgmt/vehicle-monitoring/fleet/${this.fleetId}`]);
+      this.router.navigate([`/screens/vehicle-mgmt/vehicle-monitoring/fleet/${this.fleetId}`]);
     } else {
-      this.router.navigate(['screens/trip-mgmt/vehicle-monitoring']);
+      this.router.navigate(['screens/vehicle-mgmt/vehicle-monitoring']);
     }
   }
 }

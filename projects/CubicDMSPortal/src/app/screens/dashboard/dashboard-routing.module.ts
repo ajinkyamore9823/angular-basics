@@ -14,7 +14,7 @@ const routes: Routes = [
       const dashboardUrl = localStorage.getItem('dashboardUrl');
       if (dashboardUrl === '/screens/fleet-mgmt/fleet-overview') {
         return FleetOverviewComponent;
-      } else if (dashboardUrl === '/screens/campaign-management/campaign-dashboard') {
+      } else if (dashboardUrl === '/screens/remote-software-management/campaign-dashboard') {
         return CampaignDashboardComponent
       } else {
         return FleetOverviewComponent;

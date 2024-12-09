@@ -76,7 +76,7 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
   }
 
   onNewCampaignClicked() {
-    this.router.navigateByUrl("/screens/campaign-management/software-new-campaign");
+    this.router.navigateByUrl("/screens/remote-software-management/software-new-campaign");
 
   }
 
@@ -235,7 +235,7 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
   }
 
   onPrevClick() {
-    this.router.navigateByUrl('/screens/campaign-management/software-list');
+    this.router.navigateByUrl('/screens/remote-software-management/software-list');
   }
 
    /*

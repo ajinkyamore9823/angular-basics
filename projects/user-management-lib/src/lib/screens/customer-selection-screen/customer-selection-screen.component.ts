@@ -106,7 +106,7 @@ export class CustomerSelectionScreenComponent implements OnInit, AfterViewInit {
   selectCustomer(customer: any) {
     this.userResourceService.getCustomersByIdUsingGET(customer.customerId).subscribe((d) => {
       this.interCom.setPersist('selectedCustomer', customer);
-      this.router.navigateByUrl(`/screens/user-mgmt/user-details`);
+      this.router.navigateByUrl(`/screens/identity-and-governance/user-details`);
       this.interCom.setComponentState('user-mgmt-lib-sidebar', COMPONENT_STATE.SHOW);
     });
 

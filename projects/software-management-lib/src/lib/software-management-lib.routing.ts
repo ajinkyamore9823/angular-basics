@@ -11,7 +11,7 @@ const routes = [
     { path: 'new', component: NewPackagesScreenComponent },
     { path: 'details/:id', component: PackagesDetailsComponent },
     { path: 'binary', component:BinaryScreenComponent},
-    { path: '**', redirectTo: '/screens/software-management/packages', pathMath: 'full' },
+    { path: '**', redirectTo: '/screens/remote-software-managements/packages', pathMath: 'full' },
 ];
 
 @NgModule({

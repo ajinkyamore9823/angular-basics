@@ -166,7 +166,7 @@ export class EditScheduleComponent implements OnInit {
     this.onCancel();
   }
   onCancel() {
-    this.router.navigateByUrl('/screens/trip-mgmt/vehicle-geofence');
+    this.router.navigateByUrl('/screens/vehicle-mgmt/vehicle-geofence');
   }
   resetScheduleDetails() {
     this.updateScheduleFormGroup.reset();

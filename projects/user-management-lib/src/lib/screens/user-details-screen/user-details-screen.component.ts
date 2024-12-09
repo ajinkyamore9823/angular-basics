@@ -78,12 +78,12 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
 */
  
   onNewUserClicked() {
-    this.router.navigateByUrl('/screens/user-mgmt/new-user');
+    this.router.navigateByUrl('/screens/identity-and-governance/new-user');
   }
 
   onEditClicked() {
     if (this.selectedUser) {
-      this.router.navigateByUrl(`/screens/user-mgmt/edit-user`);
+      this.router.navigateByUrl(`/screens/identity-and-governance/edit-user`);
     }
   }
  
@@ -161,7 +161,7 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
       this.userService.getUserDetailsByIdUsingGET(user.userId).subscribe((userDetails: any) => {
         this.selectedUser = userDetails;
         this.intercom.setPersist('selectedUser', userDetails);
-        //this.router.navigateByUrl(`/screens/user-mgmt/user-details`);
+        //this.router.navigateByUrl(`/screens/identity-and-governance/user-details`);
       });
     } else {
       this.intercom.setPersist('selectedUser', user);

@@ -94,7 +94,7 @@ describe('TripDetailsComponent', () => {
 
   it('should redirect to driver score screen', () => {
     component.redirectToDriverscoreScreen();
-    expect(router.navigate).toHaveBeenCalledWith(['/screens/driver-mgmt/driver-details']);
+    expect(router.navigate).toHaveBeenCalledWith(['/screens/driver-mgmt/driver-monitoring']);
   });
 
   it('should update selectedTrip and call getTripSessions on onSelectItem', () => {

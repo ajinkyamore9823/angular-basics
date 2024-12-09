@@ -156,7 +156,7 @@ describe('PackagesScreenComponent', () => {
   //   component.onExternalLinkClicked(element);
   
   //   expect(intercomMock.setPersist).toBeTruthy();
-  //   expect(routerMock.navigateByUrl).toHaveBeenCalledWith(`/screens/software-management/details/${element.Id}`);
+  //   expect(routerMock.navigateByUrl).toHaveBeenCalledWith(`/screens/remote-software-managements/details/${element.Id}`);
   // });
 
   // it('should set the selectedRow property to the provided row', () => {

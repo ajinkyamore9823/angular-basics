@@ -160,7 +160,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   }
 
   onCreateTripClick() {
-    this.route.navigateByUrl('/screens/trip-planning/assign-trip');
+    this.route.navigateByUrl('/screens/driver-mgmt/assign-trip');
   }
 
   // when user clicks on change driver link in perticular row
@@ -171,7 +171,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
       tripId: row.tripId
     };
     this.route.navigate(
-      ['/screens/trip-planning/assign-driver'],
+      ['/screens/driver-mgmt/assign-driver'],
       { queryParams: reqData }
     );
   }
@@ -204,7 +204,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
 
     };
     this.route.navigate(
-      ['/screens/trip-planning/edit-trip-vehicle-details'],
+      ['/screens/driver-mgmt/edit-trip-vehicle-details'],
       { queryParams: reqData }
     );
   }

@@ -738,13 +738,13 @@ describe('GeofenceComponent', () => {
     it('should navigate to create geofence page', () => {
       spyOn(component['router'], 'navigate');
       component.redirectToCreateGeofence();
-      expect(component['router'].navigate).toHaveBeenCalledWith(['screens/trip-mgmt/geofence-create']);
+      expect(component['router'].navigate).toHaveBeenCalledWith(['screens/vehicle-mgmt/geofence-create']);
     });
 
     it('should navigate to edit geofence page', () => {
       spyOn(component['router'], 'navigate');
       component.redirectToEditGeofence();
-      expect(component['router'].navigate).toHaveBeenCalledWith(['screens/trip-mgmt/geofence-edit']);
+      expect(component['router'].navigate).toHaveBeenCalledWith(['screens/vehicle-mgmt/geofence-edit']);
     });
   });
 
