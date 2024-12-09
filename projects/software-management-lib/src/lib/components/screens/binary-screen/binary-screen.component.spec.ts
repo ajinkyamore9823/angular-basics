@@ -292,12 +292,12 @@ describe('BinaryScreenComponent', () => {
 
   it('should navigate to the software version packages when onPackageClicked is called', () => {
     component.onPackageClicked();
-    expect(mockRouter.navigate).not.toHaveBeenCalledWith(['/screens/software-version/packages']);
+    expect(mockRouter.navigate).not.toHaveBeenCalledWith(['/screens/remote-software-management/software-version-packages']);
   });
 
   it('should navigate to the binary packages when onBinaryClicked is called', () => {
     component.onBinaryClicked();
-    expect(mockRouter.navigate).not.toHaveBeenCalledWith(['/screens/software-version/packages']);
+    expect(mockRouter.navigate).not.toHaveBeenCalledWith(['/screens/remote-software-management/software-version-packages']);
   });
 
   it('should update selectedPackageVersion with provided data', () => {

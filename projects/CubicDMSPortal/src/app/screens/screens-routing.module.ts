@@ -22,17 +22,24 @@ const routes: Routes = [
           subTitle: 'Dashboard'
         },
       },
+      // {
+      //   path: 'user-mgmt',
+      //   loadChildren: () => import('../user-management/user-management.module').then(m => m.UserManagementModule),
+      //   data: {
+      //     breadcrumb: 'Dashboard',
+      //     subTitle: 'Dashboard'
+      //   },
+      // },
       {
-        path: 'user-mgmt',
+        path: 'identity-and-governance',
         loadChildren: () => import('../user-management/user-management.module').then(m => m.UserManagementModule),
         data: {
           breadcrumb: 'Dashboard',
           subTitle: 'Dashboard'
         },
       },
-
       {
-        path: 'software-management',
+        path: 'remote-software-managements',
         loadChildren: () => import('../software-management/software-management.module').then(m => m.SoftwareManagementModule),
         data: {
           breadcrumb: 'Software Management',
@@ -40,7 +47,7 @@ const routes: Routes = [
         },
       },
       {
-        path: 'campaign-management',
+        path: 'remote-software-management',
         loadChildren: () => import('../campaign-management/campaign-management.module').then(m => m.CampaignManagementModule),
         data: {
           breadcrumb: 'Campaign Management',
@@ -56,7 +63,7 @@ const routes: Routes = [
         },
       },
       {
-        path: 'software-version',
+        path: 'remote-software-management',
         loadChildren: () => import('../software-version/software-version.module').then(m => m.SoftwareVersionModule),
         data: {
           breadcrumb: 'Software Management',
@@ -64,15 +71,7 @@ const routes: Routes = [
         },
       },
       {
-        path: 'binary-upload',
-        loadChildren: () => import('../binary-upload/binary-upload.module').then(m => m.BinaryUploadModule),
-        data: {
-          breadcrumb: 'Software Management',
-          subTitle: 'Software Management'
-        },
-      },
-      {
-        path: 'package-management',
+        path: 'remote-software-management',
         loadChildren: () => import('../package-management/package-management.module').then(m => m.PackageManagementModule),
         data: {
           breadcrumb: 'Software Management',
@@ -88,7 +87,15 @@ const routes: Routes = [
         },
       },
       {
-        path: 'role-mgmt',
+        path: 'remote-software-management',
+        loadChildren: () => import('../binary-upload/binary-upload.module').then(m => m.BinaryUploadModule),
+        data: {
+          breadcrumb: 'Software Management',
+          subTitle: 'Software Management'
+        },
+      },
+      {
+        path: 'identity-and-governance',
         loadChildren: () => import('../role-management/role-management.module').then(m => m.RoleManagementModule),
         data: {
           breadcrumb: 'Dashboard',
@@ -113,7 +120,7 @@ const routes: Routes = [
         },
       },
       {
-        path: 'trip-mgmt',
+        path: 'vehicle-mgmt',
         loadChildren: () => import('../trip-management/trip-management.module').then(m => m.TripManagementModule),
         data: {
           breadcrumb: 'Trip Management',
@@ -136,7 +143,14 @@ const routes: Routes = [
           subTitle: 'Trip Planning'
         },
       },
-
+      {
+        path: 'driver-mgmt',
+        loadChildren: () => import('../trip-planning/trip-planning.module').then(m => m.TripPlanningModule),
+        data: {
+          breadcrumb: 'Trip Planning',
+          subTitle: 'Trip Planning'
+        },
+      },
       {
         path: 'program-management',
         loadChildren: () => import('../program-management/program-management.module').then(m => m.ProgramManagementModule),
@@ -171,7 +185,7 @@ const routes: Routes = [
         },
       },
       {
-        path: 'certificate-management',
+        path: 'device-mgmts',
         loadChildren: () => import('../certificate-management/certificate-management.module').then(m => m.CertificateManagementModule),
         data: {
           breadcrumb: 'Certificate Management',

@@ -233,7 +233,7 @@ export class DataTableComponent implements OnInit {
 
   onEditSchedule(id: any) {
 
-    this.router.navigateByUrl('/screens/trip-mgmt/edit-schedule/' + id);
+    this.router.navigateByUrl('/screens/vehicle-mgmt/edit-schedule/' + id);
     
   }
 

@@ -179,7 +179,7 @@ describe('GeofenceCreateComponent', () => {
 
     component.cancelClicked();
     fixture.detectChanges()
-    expect(navigateSpy).not.toHaveBeenCalledWith(['screens/trip-mgmt/vehicle-geofence']);
+    expect(navigateSpy).not.toHaveBeenCalledWith(['screens/vehicle-mgmt/vehicle-geofence']);
     expect(stepperMock.previous).toHaveBeenCalled();
   });
   it('Test for cancelClicked ,when selectedIndex is not equal to 1 ,route to vehicle-geofence ', () => {
@@ -190,7 +190,7 @@ describe('GeofenceCreateComponent', () => {
     Object.defineProperty(component, 'myStepper', { value: stepperMock })
     component.cancelClicked()
     fixture.detectChanges()
-    expect(navigateByUrlspy).toHaveBeenCalledWith(['screens/trip-mgmt/vehicle-geofence'])
+    expect(navigateByUrlspy).toHaveBeenCalledWith(['screens/vehicle-mgmt/vehicle-geofence'])
     expect(stepperMock.previous).not.toHaveBeenCalled()
 
   });
@@ -3791,7 +3791,7 @@ it('Test for updateGeoFenceConfigDetails when editPageOpen is true, with sucess 
     'GeoFence updated successfully ! ',
     'SUCCESS'
   );  
-  expect(navigateByUrlspy).toHaveBeenCalledWith(['screens/trip-mgmt/vehicle-geofence'])
+  expect(navigateByUrlspy).toHaveBeenCalledWith(['screens/vehicle-mgmt/vehicle-geofence'])
 
 
 });
@@ -3916,7 +3916,7 @@ it('Test for saveAssetMappingDetails , with sucess of api', () => {
     'SUCCESS'
   );  
 
-  expect(navigateByUrlspy).toHaveBeenCalledWith(['screens/trip-mgmt/vehicle-geofence'])
+  expect(navigateByUrlspy).toHaveBeenCalledWith(['screens/vehicle-mgmt/vehicle-geofence'])
 
 });
 
@@ -3949,7 +3949,7 @@ it('Test for saveAssetMappingDetails , with failure(403) of api', () => {
     'ERROR'
   );  
 
-  expect(navigateByUrlspy).not.toHaveBeenCalledWith(['screens/trip-mgmt/vehicle-geofence'])
+  expect(navigateByUrlspy).not.toHaveBeenCalledWith(['screens/vehicle-mgmt/vehicle-geofence'])
 
 });
 
@@ -3981,7 +3981,7 @@ it('Test for saveAssetMappingDetails , with failure of api', () => {
     'ERROR'
   );  
 
-  expect(navigateByUrlspy).not.toHaveBeenCalledWith(['screens/trip-mgmt/vehicle-geofence'])
+  expect(navigateByUrlspy).not.toHaveBeenCalledWith(['screens/vehicle-mgmt/vehicle-geofence'])
 
 });
 

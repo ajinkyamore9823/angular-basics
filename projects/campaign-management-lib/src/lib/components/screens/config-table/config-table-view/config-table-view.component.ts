@@ -55,7 +55,7 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
     // jscpd:ignore-start
   */
   onPackageClicked() {
-    this.router.navigateByUrl('/screens/campaign-management/upload-table-package');
+    this.router.navigateByUrl('/screens/remote-software-management/upload-table-package');
   }
 
   showCalender(element) {
@@ -98,7 +98,7 @@ export class ConfigTableViewComponent implements OnInit, OnDestroy {
   onRowClicked(element) {
     console.log('Row clicked', element);
     this.intercom.setPersist('selectedPackage', element);
-    this.router.navigateByUrl(`/screens/campaign-management/config-table-details?id=${element.Id}`);
+    this.router.navigateByUrl(`/screens/remote-software-management/config-table-details?id=${element.Id}`);
   }
 
   mouseEnter(row) {

@@ -1,0 +1,994 @@
+.container-fluid {
+  
+    .count-span {
+      font-size: 24px !important;
+      font-weight: 500 !important;
+      line-height: 34px !important;
+    }
+  }
+  
+  .row-set {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+  
+  .bg-color {
+    background-color: #202B37;
+    max-height: 85vh;
+  }
+  
+  .listing-sidebar-wrapper {
+    // background-color: #202B37;
+    max-height: 100%;
+  
+    .vehicle-search {
+      display: flex;
+      border: 1px solid var(--input-border);
+      border-radius: 5px;
+      padding: 10px 12px;
+      align-items: center;
+      height: 50px;
+      margin: 16px 16px 8px 16px;
+  
+      .search-icon {
+        height: 16px;
+        width: 16px;
+        margin-top: 7px;
+      }
+    
+      .search-input {
+        background: var(--input-background);
+        outline: none;
+        border: none;
+        color: var(--input-text-color);
+        width: 100%;
+        font-size: 16px;
+      }
+  
+    .list-search-div {
+      padding: 16px 16px 8px 16px;
+      display: inline-block;
+      width: 100%;
+      font-size: 16px;
+    }
+  
+  }
+    .card-text-heading {
+      font-size: 13px;
+      line-height: 16px;
+      color: #FFFFFF;
+      opacity: 0.5;
+    }
+  
+    .sort-wrapper {
+      flex: 1;
+      padding-bottom: 5px;
+      display: flex;
+      border-bottom: 1px solid rgba(224, 223, 223, 0.29);
+      padding: 8px 17px 8px 16px;
+      align-items: center;
+    }
+  
+    .title {
+      flex-grow: 1;
+      font-size: 13px;
+      line-height: 16px;
+    }
+  
+    .grouping {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  
+    .btn-class {
+      background: transparent;
+      border: 1px solid #B0C4DE;
+      color: #B0C4DE;
+      border-radius: 4px;
+      padding: 5px;
+    }
+  
+    .mr-16 {
+      margin-right: 16px;
+    }
+     
+    .display{
+      padding: 12px 24px 16px 16px;
+      border-bottom: 1px solid rgba(224,223,223,.29);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 24px;
+    }
+  
+    .filer-class {
+      padding: 12px 24px 16px 16px;
+      border-bottom: 1px solid rgba(224,223,223,.29);
+  
+      .label-class {
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 24px;
+        margin-bottom: 7px;
+      }
+    }
+  
+    ::ng-deep .filter-drops {
+      font-size: 16px;
+  
+      .mat-select-arrow {
+          border-left: 0 !important;
+          border-right: 0 !important;
+          border-top: 0 !important;
+      }
+  }
+    .reset-apply-btn {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px;
+    }
+  
+    .icon-class {
+      width: 24px;
+      height: 24px;
+      color: #FFFFFF !important;
+    }
+  
+    .selected-card {
+      background-color: #13496D !important;
+      color: #FFFFFF !important;
+    }
+  
+    .mat-card-header {
+      padding: 0px 10px;
+      font-family: var(--application-primary-font-regular);
+      font-size: 14px;
+      letter-spacing: 0;
+      line-height: 30px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  
+    .mat-card-header-span {
+      font-family: var(--application-primary-font-medium);
+      font-style: normal;
+      font-size: 16px;
+    }
+  
+    .mat-divider-color {
+      border-color: #7b7b7b !important;
+    }
+  
+    .div-vin {
+      padding-left: 10px;
+      display: flex;
+      align-items: center;
+      text-align: start;
+      border-bottom-left-radius: 8px;
+    }
+  
+    .flex-2 {
+      flex: 2;
+    }
+  
+    .vin-label-div {
+      font-style: normal;
+      font-size: 10px;
+      line-height: 12px;
+      color: #FFFFFF;
+      opacity: 0.5;
+      padding-top: 20px;
+    }
+  
+    .vin-value-div {
+      font-size: 14px;
+      letter-spacing: 0;
+      line-height: 18px;
+    }
+  
+    .info-btn {
+      background: transparent;
+      color: white;
+      opacity: 0.5;
+      border: none;
+      padding-top: 20px;
+      padding-right: 12px;
+      cursor: default;
+    }
+  
+  }
+  
+   ::ng-deep .download-btn-class .tooltip-inner {
+    background-color: var(--application-background-color-layer-3) !important;
+    padding: 0 10px 10px 10px !important;
+    border-radius: 8px;
+    width: fit-content;
+    max-width: max-content;
+    border: 1px solid var(--application-primary-color);
+    margin-top: 13px;
+  }
+  ::ng-deep .download-btn-class .tooltip-inner::before {
+    content: "";
+    position: relative;
+    top: -8px;
+    left: 50%;
+    margin-left: -5px;
+    border: 1px solid var(--application-primary-color);
+    display: block;
+    width: 15px;
+    height: 15px;
+    transform: rotate(45deg);
+    opacity: 1;
+    background-color: var(--application-background-color-layer-3) !important;
+    border-right: 0;
+    border-bottom: 0;
+    word-wrap: break-word;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .option-btn {
+    padding: 5px 8px;
+    height: 34px;
+    text-transform: none;
+    margin-right: 8px;
+    min-width: fit-content;
+    color: #B0C4DE;
+    border: 1px solid #B0C4DE;
+    font-size: 13px;
+  }
+  
+  .option-btn:hover {
+    background-color: #8FBCFF;
+    color: black;
+  }
+  
+   .select-placeholder {
+    color: white !important;
+    font-size: 16px;
+  }
+  
+  .wd {
+    width: auto;
+    height: auto;
+  }
+  
+  .wd-16 {
+    width: 16px;
+    height: 16px;
+    margin-top: 5px;
+  }
+  
+   ::ng-deep .custom-checkbox .mat-pseudo-checkbox {
+    border: var(--checkbox-border-color) 1px solid !important;
+    border-radius: 2px !important;
+    background-color: var(--checkbox-unchecked-background-color) !important;
+  }
+  
+  ::ng-deep .custom-checkbox .mat-pseudo-checkbox-checked {
+    border-color: var(--application-primary-color) !important;
+    background-color: var(--application-primary-color) !important;
+  }
+  
+  ::ng-deep .custom-checkbox .mat-pseudo-checkbox-disabled {
+    display: none;
+  }
+  
+  .card-container {
+    display: flex;
+    flex-direction: column;
+    padding: 0px 16px;
+    max-height: 65vh; 
+    overflow-x: auto;
+  }
+  
+  .vehicle-card {
+    margin-top: 10px;
+    min-height: 94px;
+    border-radius: 8px;
+    background-color: #293746;
+    // cursor: pointer;
+  }
+  
+   ::ng-deep .vehicle-info-class .tooltip-inner {
+    background-color: var(--application-background-color-layer-3) !important;
+    padding: 10px;
+    border-radius: 8px;
+    width: fit-content;
+    max-width: max-content;
+    border: 1px solid var(--application-primary-color);
+    text-align: start;
+  
+    .card-infoicon-div {
+      font-weight: 100;
+      font-size: 10px;
+      color: #FFFFFF;
+      opacity: 0.5;
+    }
+  
+    .card-infoicon-span {
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      color: #FFFFFF;
+    }
+  
+    .mat-divider {
+      border-color: white;
+    }
+  }
+  
+   .m-10 {
+    margin: 10px 0px 0px 4px;
+  }
+  
+  .center-align {
+    justify-content: center !important;
+  }
+  
+  .pd-24 {
+    padding-left: 24px;
+  }
+  
+   .sticky-container {
+    position: sticky;
+    right: 0;
+    background-color: var(--application-background-color-layer-2);
+  }
+  
+  .tab-container {
+    background-color: transparent;
+    margin-top: 24px;
+  }
+  
+   .digital-twin-card-top-div {
+    height: 95px;
+    background-color: var(--application-background-color-layer-3);
+    width: 100%;
+    margin-bottom: 24px;
+    display: flex;
+  
+    .dt-vehicle-name-div {
+      width: 27%;
+      border-right: 1px solid rgba(109, 110, 112, 0.40);
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      row-gap: 4px;
+    }
+  
+    .dt-vehicle-component-health-type {
+      height: 100%;
+      border-right: 1px solid rgba(109, 110, 112, 0.40);
+      width: 18.25%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      row-gap: 4px;
+      cursor: pointer;
+    }
+  
+    .no-right-br {
+      border-right: none;
+    }
+  
+    .dt-card-label {
+      font-size: 14px;
+      line-height: 18px;
+      opacity: 0.5;
+    }
+  
+    .dt-card-value {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  
+    .dt-health-value-div {
+      display: flex;
+      column-gap: 10px;
+    }
+  
+    .round-card-with-color {
+      width: 50px;
+      border-radius: 20px;
+      height: 10px;
+      align-self: center;
+    }
+  
+  }
+  
+  .dt-2nd-div-header {
+    display: flex;
+    padding: 12px 16px;
+    align-items: center;
+    justify-content: space-between;
+    background: #293746;
+    border-radius: 10px 10px 0 0;
+  
+    .dt-car-name-label {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  
+    .date-created-div{
+      font-size: 16px;
+      line-height: 24px;
+      opacity: 0.5;
+    }
+  }
+  
+  .dt-car-display-and-list {
+    display: flex;
+    background-color: var(--application-background-color-layer-3);
+    height: 535px;
+  
+    .dt-car-div {
+      border-right: 1px solid #344754;
+      width: 70%;
+      padding: 90px 60px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+  
+    .dt-component-list {
+      width: 30%;
+      padding: 0 20px;
+      margin: 20px 0;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      row-gap: 5px;
+  
+    }
+  
+    .dt-car-image {
+      width: 546px;
+      height: 353px;
+    }
+  
+    .dt-car-component-info {
+      display: flex;
+      flex-direction: column;
+      row-gap: 20px;
+      height: min-content;
+      position: absolute;
+      left: 40px;
+      bottom: 40px;
+  
+      .comp-name {
+        font-size: 18px;
+        line-height: 20px;
+        letter-spacing: 0.1px;
+        font-family: var(--application-primary-font-bold);
+      }
+  
+      .comp-percentage {
+        font-size: 38px;
+        line-height: 20px;
+        letter-spacing: 0.1px;
+      }
+  
+      .comp-desc {
+        font-size: 16px;
+        line-height: 20px;
+        letter-spacing: 0.1px;
+      }
+    }
+  
+    .dt-component-list-with-color {
+      display: flex;
+      align-items: center;
+      column-gap: 10px;
+      padding: 5px;
+    }
+  
+    .dt-round-dot{
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 3px;
+      position: relative;
+      bottom: 2px;
+    }
+  
+    .dt-component-name{
+      font-size: 16px;
+      font-family: var(--application-primary-font-medium);
+    }
+  
+    .dt-cross-icon{
+      margin-top: 8px;
+      width: 10px; 
+      height: 10px;
+      position: relative;
+      bottom: 3px;
+    }
+  }
+  
+  .dt-tyre-div-header{
+    display: flex;
+    padding: 12px 16px;
+    align-items: center;
+    justify-content: space-between;
+    background: #293746;
+    border-radius: 10px 10px 0 0;
+    margin-top: 24px;
+  
+    .dt-tyre-label {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+  
+  .dt-tyre-info-div{
+    display: flex;
+    background-color: var(--application-background-color-layer-3);
+    // padding: 20px;
+    // justify-content: center;
+    align-items: center;
+    position: relative;
+  
+    .dt-inverter-left-part {
+      display: flex;
+      gap: 50px; 
+    }
+    .dt-tyre-left-part-2 {
+      display: flex;
+      gap: 50px; 
+      height: 530px;
+    }
+  
+    .dt-tyre-image-div{
+      width: 923px;
+      height: 460px;
+      // background-color: #00B918;
+    }
+    .image-container {
+      width: 360px;
+      height: 300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-right: 1px solid #344754;
+      position: relative; 
+    }
+  
+    .inverter {
+      width: 270px;
+      height: 250px;
+      align-self: auto;
+    }
+    
+    .inverter-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: white;
+      gap: 15px; 
+    }
+    
+    .inverter-info {
+      display: grid; 
+      grid-template-rows: auto auto;
+  }
+    
+  .inverter-info h3 {
+      grid-row: 1; 
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      text-wrap: nowrap;
+  }
+    
+  .inverter-info p {
+      grid-row: 2; 
+      margin: 13px 0 0;
+      font-size: 16px;
+      font-weight: 400;
+  }
+    .air-filter{
+      width: 293px;
+      height: 200px;
+      align-self: auto;
+    }
+  
+  }
+  .image-container-2{
+    position: relative;
+    left: 200px;
+    top:40px;
+  }
+  .tyre-text{
+    position: relative;
+    text-align: right;
+    color:rgba(255, 255, 255, 1);
+    right: 605px;
+    bottom:445px;
+    // top: 85px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 21.11px;
+  }
+  .tyre-text-2{
+    position: relative;
+    text-align: right;
+    font-size: 12px;
+    color: #9e9e9e;
+    right: 605px;
+    bottom: 435px;
+    font-weight: 400;
+    line-height: 14.08px;
+  }
+  .tyre-text-3{
+    position: relative;
+    text-align: right;
+    color: #fff;
+    right: 605px;
+    bottom: 415px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+  .tyre-text-4{
+    position: relative;
+    text-align: right;
+    color: #fff;
+    right: 605px;
+    bottom: 405px;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  .back-left-tyre-text {
+    position: relative;
+    text-align: right;
+    color: #fff;
+    right: 605px;
+    font-weight: 700;
+    font-size: 18px;
+    bottom: 220px;
+    line-height: 21.11px;
+  }
+  .back-left-tyre-text-2 {
+    position: relative;
+    text-align: right;
+    color: #9e9e9e;
+    right: 605px;
+    font-size: 12px;
+    bottom: 210px;
+    font-weight: 400;
+    line-height: 14.08px;
+  }
+  .back-left-tyre-text-3{
+    position: relative;
+    text-align: right;
+    color: #fff;
+    right: 605px;
+    bottom: 190px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+  .back-left-tyre-text-4 {
+    position: relative;
+    text-align: right;
+    color: #fff;
+    right: 605px;
+    bottom: 180px;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  .front-right-tyre-text{
+    position: relative;
+    color:#fff;
+    text-align: left;
+    left: 605px;
+    font-weight: 700;
+    font-size: 18px;
+    bottom: 595px;
+    line-height: 21.11px;
+  }
+  .front-right-tyre-text-2 {
+    position: relative;
+    text-align: left;
+    color: #9e9e9e;
+    left: 605px;
+    font-size: 12px;
+    bottom: 585px;
+    font-weight: 400;
+    line-height: 14.08px;
+  }
+  .front-right-tyre-text-3{
+    position: relative;
+    text-align: left;
+    left: 605px;
+    color: #fff;
+    bottom : 565px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+  .front-right-tyre-text-4 {
+    position: relative;
+    text-align: left;
+    left: 605px;
+    color: #fff;
+    bottom:555px;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  .back-right-tyre-text{
+    position: relative;
+    color:#fff;
+    text-align: left;
+    left: 605px;
+    font-weight: 700;
+    font-size: 18px;
+    bottom: 375px;
+    line-height: 21.11px;
+  }
+  .back-right-tyre-text-2{
+    position: relative;
+    text-align: left;
+    color: #9e9e9e;
+    left: 605px;
+    font-size: 12px;
+    bottom: 365px;
+    font-weight: 400;
+    line-height: 14.08px;
+  }
+  .back-right-tyre-text-3{
+    position: relative;
+    text-align: left;
+    left: 605px;
+    color: #fff;
+    bottom: 345px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+  .back-right-tyre-text-4{
+    position: relative;
+    text-align: left;
+    left: 605px;
+    color: #fff;
+    bottom: 335px;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  .text-class-tyre{
+    position: relative;
+    font-family: Work Sans;
+    right: 170px;
+    color:rgba(255, 255, 255, 1);
+    font-weight: 400;
+    line-height: 14.08px;
+    font-size: 12px;
+    bottom: 770px;
+  }
+  .text-class-tyre-2{
+    position: relative;
+    color:rgba(255, 255, 255, 1);
+    font-size: 18px;
+    font-family: Work Sans;
+    line-height: 21.11px;
+    bottom: 760px;
+    right: 170px;
+    font-weight: 400;
+  }
+  
+  .red-card{
+    background: #DF1E16;
+  }
+  
+  .orange-card{
+    background: #F77C00;
+  }
+  
+  .yellow-card{
+    background: #FFD600;
+  }
+  
+  .green-card{
+    background: #6FD207;
+  }
+
+  .tire-indicator-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+  
+  .line-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    left:65px;
+  }
+  
+  .vertical-line {
+    width: 2px;
+    background-color: #FFFFFF;
+  }
+  
+  .indicator-dot {
+    width: 5px;
+    height: 5px;
+    background-color: #FFFFFF;
+    border-radius: 100%;
+    position: relative;
+    left: 12%;
+    top: -2px;
+    // transform: translateX(-50%);
+    // box-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+  }
+  
+  // Individual tire tooltip styles
+  .tire-indicator-container.frontLeft {
+    left: -134px;
+    bottom: 365px;
+    
+    .vertical-line {
+      height: 85px;
+      // transform: rotate(-5deg);
+    }
+    
+    // .indicator-dot {
+    //   // bottom: -4px;
+    // }
+    
+    .tire-info {
+      transform: translateX(-70%);
+      position: relative;
+      bottom: 140px;
+      left: 210px;
+    }
+  }
+  
+  .tire-indicator-container.frontRight {
+    left: 120px;
+    bottom: 460px;
+    
+    .vertical-line {
+      height: 60px;
+      position: relative;
+      top: 50px;
+      right: 20px;
+      // transform: rotate(5deg);
+    }
+    
+    .indicator-dot {
+      left:-20px;
+      top: 45px;
+    }
+    
+    .tire-info {
+      transform: translateX(70%);
+      position: relative;
+      bottom: 65px;
+      right: 30px;
+    }
+  }
+  
+  .tire-indicator-container.rearLeft {
+    bottom: 430px;
+    right: 160px;
+    
+    .vertical-line {
+      height: 50px;
+      position: relative;
+      right: 130px;
+      top: 30px;
+    }
+    
+    .indicator-dot {
+      bottom: -4px;
+      left: -130px;
+      top: -25px;
+    }
+    
+    .tire-info {
+      transform: translateX(-60%);
+      margin-top: 12px;
+      position: relative;
+      top: 15px;
+      left: 50px;
+    }
+  }
+  
+  .tire-indicator-container.rearRight {
+    bottom: 510px;
+    left: 150px;
+    
+    .vertical-line {
+      height: 35px;
+      position: relative;
+      bottom: -130px;
+      right: 230px;
+    }
+    
+    .indicator-dot {
+      position: relative;
+      left: -230px;
+      top: 90px;
+    }
+    
+    .tire-info {
+      transform: translate(60%);
+      margin-top: 12px;
+      position: relative;
+      top: 115px;
+      left: -230px;
+    }
+  }
+  
+  // Common tooltip content styles
+  .tire-info {
+    text-align: center;
+    color: rgba(255, 255, 255, 1);
+    
+    .pressure {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+    
+    .details {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 1);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      
+      .separator {
+        opacity: 0.5;
+      }
+    }
+  }
+  
+  ::ng-deep .download-btn-class .tooltip-inner {
+    background-color: var(--application-background-color-layer-3) !important;
+    padding: 0 10px 10px 10px !important;
+    border-radius: 8px;
+    width: fit-content;
+    max-width: max-content;
+    border: 1px solid var(--application-primary-color);
+    margin-top: 13px;
+  }
+  ::ng-deep .download-btn-class .tooltip-inner::before {
+    content: "";
+    position: relative;
+    top: -8px;
+    left: 50%;
+    margin-left: -5px;
+    border: 1px solid var(--application-primary-color);
+    display: block;
+    width: 15px;
+    height: 15px;
+    transform: rotate(45deg);
+    opacity: 1;
+    background-color: var(--application-background-color-layer-3) !important;
+    border-right: 0;
+    border-bottom: 0;
+    word-wrap: break-word;
+    z-index: 10;
+    pointer-events: none;
+  }
+  
+  ::ng-deep .tooltip.show{
+    opacity: 1 !important;
+  }
+  

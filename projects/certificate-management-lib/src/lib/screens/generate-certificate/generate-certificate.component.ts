@@ -72,7 +72,7 @@ export class GenerateCertificateComponent implements OnInit {
 
   afterTabSelected(event) {
     const urlPart = this.getUrlName(event);
-    this.router.navigate([`/screens/certificate-management/generate-certificate/${urlPart}`]);
+    this.router.navigate([`/screens/device-mgmts/generate-certificate/${urlPart}`]);
   }
 
 

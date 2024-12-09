@@ -6,13 +6,13 @@ import { PopupScreenComponent } from './components/screens/popup-screen/popup-sc
 
 
 const routes = [
-  { path: 'packages', component: PackagesScreenComponent },
+  { path: 'software-version-packages', component: PackagesScreenComponent },
 
 
   { path: 'popup', component: PopupScreenComponent },
 
 
-  { path: '**', redirectTo: '/screens/software-version/version', pathMath: 'full' },
+  // { path: '**', redirectTo: '/screens/software-version/version', pathMath: 'full' },
 ];
 
 @NgModule({

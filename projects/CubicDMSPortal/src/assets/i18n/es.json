@@ -256,6 +256,7 @@
     }
   },
   "DEVICE_MANAEMENT": {
+    "DEVICE_MANAGEMENT": "Gestión de dispositivos",
     "DEVICE_TYPE_MANAGEMENT": {
       "DASHBOARD": {
         "NEW_DEVICE_TYPE": "Nuevo Tipo de Dispositivo",
@@ -720,7 +721,7 @@
     "SOFTWARE_CAMPAIGN_MANAGEMENT": {
       "DASHBOARD": {
         "SOFTWARE_CAMPAIGN_MANAGEMENT": "Gestión de Campañas de Software",
-        "SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN": "Gestión de Campañas de Software > Campaña",
+        "SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN": "Gestión Remota de Software > Gestión de Campañas de Software > Campaña",
         "NEW_CAMPAIGN": "Nueva Campaña",
         "ROW_PER_PAGE": "Filas por página",
         "WAIT_WHILE_CAMPAIGN_APPROVE": "Espere mientras se aprueba la campaña",
@@ -937,7 +938,7 @@
         "BATCH_STATUS": "ESTADO DEL LOTE",
         "PLAY": "REPRODUCIR",
         "ACTION": "ACCIÓN",
-        "BREADCRUMB": "Gestión de Campañas de Software > Detalles de la Campaña",
+        "BREADCRUMB": "Gestión Remota de Software > Gestión de Campañas de Software > Detalles de la Campaña",
         "DESCRIPTION": "DESCRIPCIÓN",
         "TARGET_DEVICE_TYPE": "TIPO DE DISPOSITIVO OBJETIVO",
         "CAMPAIGN_STATUS": "ESTADO DE LA CAMPAÑA",
@@ -1484,6 +1485,7 @@
   },
   "DRIVER_MANAGEMENT": {
     "DASHBOARD": {
+      "DRIVER_MONITORING": "Monitoreo del conductor",
       "VEHICLE_REGISTRATION": "Registro de Vehículos",
       "FAULTS": "Fallas",
       "DATE_TIME": "Fecha y Hora",
@@ -1547,8 +1549,8 @@
   "ROUTE_MANAGEMENT": {
     "ROUTE_PLANNING": {
       "DASHBOARD": {
-        "PAGETITLE": "Gestión de rutas",
-        "BREADCRUMB": "Gestión de rutas > Panel de ruta",
+        "PAGETITLE": "Planificación de rutas",
+        "BREADCRUMB": "Gestión de conductores > Planificación de rutas > Panel de ruta",
         "ROUTE_DASHBOARD": "Panel de ruta",
         "TOTAL": "Total",
         "TRIPS": "excursiones",
@@ -1577,7 +1579,7 @@
         "NOT_HAVE_PERMISSION": "Su rol actual no tiene permiso para desempeñar el rol respectivo, comuníquese con el administrador"
       },
       "CREATE_ROUTE": {
-        "BREADCRUMB": "Gestión de rutas > Crear ruta > Detalles de la ruta",
+        "BREADCRUMB": "Gestión de conductores > Planificación de rutas > Crear ruta > Detalles de la ruta",
         "BACK": "Atrás",
         "CANCEL": "Cancelar",
         "NEXT": "Próxima",
@@ -1629,10 +1631,10 @@
         "ROUTE_START_ERROR": "La fecha y hora de inicio de la ruta deben ser anteriores a la fecha y hora de finalización del viaje.",
         "SELECT_VALID_STOP": "Seleccione una ubicación de parada válida.",
         "START_END_CANNOT_SAME": "Las fechas de inicio y finalización no pueden ser las mismas.",
-        "VEHICLE_BREADCRUMB": "Gestión de rutas > Crear ruta > Vehículos y conductores",
+        "VEHICLE_BREADCRUMB": "Gestión de conductores > Planificación de rutas > Crear ruta > Vehículos y conductores",
         "SELECT_VALID_START_END": "Seleccione fechas de inicio y finalización válidas.",
-        "ROUTE_DETAILS_BREADCRUMB": "Gestión de rutas > Crear ruta > Detalles de la ruta",
-        "SUMMARY_BREADCRUMB": "Gestión de rutas > Crear ruta > Resumen",
+        "ROUTE_DETAILS_BREADCRUMB": "Gestión de conductores > Planificación de rutas > Crear ruta > Detalles de la ruta",
+        "SUMMARY_BREADCRUMB": "Gestión de conductores > Planificación de rutas > Crear ruta > Resumen",
         "STOP_NAME_EXIST": "El nombre de la parada ya existe.",
         "START_DESTINATION_CANNOT_SAME": "La ubicación de inicio y las ubicaciones de destino no pueden ser las mismas.",
         "SELECT_VALID_START_DESTINATION": "Seleccione una ubicación de inicio y una ubicación de destino válidas.",
@@ -1656,8 +1658,8 @@
       },
       "EDIT_ROUTE": {
         "ROUTE_MANAGEMENT": "Gestión de rutas",
-        "ROUTE_NAME_BREADCRUMB": "Gestión de rutas > Panel de ruta > Nombre de la ruta > ",
-        "ROUTE_DASH_BREADCRUMB": "Gestión de rutas > Panel de ruta > ",
+        "ROUTE_NAME_BREADCRUMB": "Gestión de conductores > Planificación de rutas > Panel de ruta > ",
+        "ROUTE_DASH_BREADCRUMB": "Gestión de conductores > Planificación de rutas > Panel de ruta > ",
         "EDIT_VEHICLE_BREADCRUMB":"> Editar ruta: vehículos y conductores",
         "BACK": "Atrás",
         "UPDATE": "Actualizar",
@@ -1690,7 +1692,7 @@
         "YES_TO_PROCEED": "Haga clic en Sí para continuar.",
         "DRIVER_CHANGE_PROGRESS": "¡Cambio de conductor en progreso!",
         "CHANGED_SUCCESS": "¡El conductor del vehículo cambió exitosamente!",
-        "TRIP_BREADCRUMB": "Gestión de rutas > Panel de ruta > ",
+        "TRIP_BREADCRUMB": "Gestión de conductores > Planificación de rutas > Panel de ruta > ",
         "TRIP_DETAILS_BREADCRUMB": "> Editar ruta: Detalles de la ruta",
         "CANCEL": "Cancelar",
         "SAVE": "Ahorrar",
@@ -1752,10 +1754,11 @@
     "VEHICLE_MONITORING": {
       "DASHBOARD": {
         "VEHICLE_MONITORING": "Monitoreo de vehículos",
-        "BREADCRUMB": "Gestión de rutas > Monitoreo de vehículos",
+        "BREADCRUMB": "Gestión de vehículos > Monitoreo de vehículos",
         "ENABLE_TRACKING": "Habilitar seguimiento",
         "DISABLE_TRACKING": "Deshabilitar seguimiento",
         "STATUS": "Estado",
+        "SUMMARY": "Resumen",
         "TRIPS": "Excursiones",
         "DATA": "Datos",
         "SERVICE_HISTORY": "Historial de servicio",
@@ -1879,7 +1882,7 @@
         "VEHICLE_ACTIVE": "La sesión de seguimiento activo del vehículo ya existe.",
         "TRACKING_STOPPED": "El seguimiento se detuvo correctamente para el viaje_{{id}}",
         "TRIP_MANAGEMENT":"Gestión de viajes",
-        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Gestión de viaje >> Detalles del viaje >> Ruta",
+        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Gestión de vehículos >> Gestión de viaje >> Detalles del viaje >> Ruta",
         "VIEW_DRIVER_SCORE":"Ver puntuación del conductor",
         "MAX_SPEED":"Máxima velocidad",
         "LITTER_FUEL":"Litro de combustible",
@@ -1929,7 +1932,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Monitoreo de vehículos",
-        "BREADCRUMB": "Gestión de rutas > Monitoreo de vehículos > Estado > Lista de componentes",
+        "BREADCRUMB": "Gestión de vehículos > Monitoreo de vehículos > Estado > Lista de componentes",
         "COMPONENTS_LIST": "Lista de componentes",
         "CONFIRM_DOWNLOAD": "Confirmar descarga",
         "SORT_BY": "Ordenar por",
@@ -1961,6 +1964,7 @@
       },
       "DIGITAL_TWIN":{
         "DIGITAL_TWIN":"Gemelo digital",
+        "BREADCRUMB": "Gestión de vehículos > Gemelo digital",
         "VEHICLE": "Vehículo",
         "CRITICAL": "Crítica (por debajo del 10%)",
         "BAD": "Mal",
@@ -2972,12 +2976,12 @@
       "NO_LOCALITY_FOUND": "Localidad no encontrada",
       "ROOT_CA_PREFIX": "Prefijo del CA Raíz",
       "ENTER_ROOT_CA_PREFIX": "Ingrese el Prefijo del CA Raíz",
-      "ROOT_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado Raíz",
+      "ROOT_CERTIFICATE_BREADCRUMB": "Gestión de dispositivos > Generar certificado de dispositivo > Certificado Raíz",
       "GENERATE": "Generar"
     },
     "INTERMEDIATE_CERTIFICATE": {
       "INTERMEDIATE_CERTIFICATE": "Certificado Intermedio",
-      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado Intermedio",
+      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Gestión de dispositivos > Generar certificado de dispositivo > Certificado Intermedio",
       "SELECT_ROOT_CERTIFICATE": "Seleccionar Certificado Raíz",
       "INTERMEDIATE_CERTIFICATE_NAME": "Nombre del Certificado Intermedio",
       "ENTER_INTERMEDIATE_CERTIFICATE_NAME": "Ingrese el Nombre del Certificado Intermedio",
@@ -2986,7 +2990,7 @@
     },
     "LEAF_CERTIFICATE": {
       "LEAF_CERTIFICATE": "Certificado de Hoja",
-      "LEAF_CERTIFICATE_BREADCRUMB": "Generar Certificado > Certificado de Hoja",
+      "LEAF_CERTIFICATE_BREADCRUMB": "Gestión de dispositivos > Generar certificado de dispositivo > Certificado de Hoja",
       "SELECT_ROOT_CERTIFICATE": "Seleccionar Certificado Raíz",
       "SELECT_INTERMEDIATE_CERTIFICATE": "Seleccionar Certificado Intermedio",
       "LEAF_CERTIFICATE_NAME": "Nombre del Certificado de Hoja",
@@ -2995,7 +2999,7 @@
       "ENTER_LEAF_CA_PREFIX": "Ingrese el Prefijo del CA de Hoja"
     },
     "DOWNLOAD_CERTIFICATE": {
-      "DOWNLOAD_CERTIFICATE": "Descargar Certificado",
+      "DOWNLOAD_CERTIFICATE": "Descargar certificado de dispositivo",
       "GET_CERTIFICATE": "Obtener Certificado",
       "CERTIFICATE_TYPE": "Tipo de Certificado",
       "CERTIFICATE_NAME": "Nombre del Certificado",
@@ -3008,7 +3012,7 @@
     "INTERMEDIATE_CERTIFICATE_GENERATED": "Intermediate Certificate generated",
     "LEAF_CERTIFICATE_GENERATED": "Leaf Certificate generated",
     "CERTIFICATE_DOWNLOADED": "Certificate Downloaded",
-    "GENERATE_CERTIFICATE": "Generar Certificado",
+    "GENERATE_CERTIFICATE": "Generar certificado de dispositivo",
     "CERTIFICATE_INFO_MSG_1": "El valor no debe estar vacío.",
     "CERTIFICATE_INFO_MSG_2": "El valor debe tener entre 3 y 64 caracteres de longitud.",
     "CERTIFICATE_INFO_MSG_3": "El nombre del certificado solo puede contener caracteres alfanuméricos y guiones.",
@@ -3016,6 +3020,7 @@
   },
   "ANALYTICS": {
     "USAGE_BEHAVIOUR": {
+      "ANALYTICS": "Analítica",
       "DASHBOARD": "Tablero",
       "USAGE_BEHAVIOUR_REPORT": "Informe de comportamiento de uso",
       "BREADCRUMB": "Informe de comportamiento de uso > Panel",
@@ -3323,8 +3328,10 @@
     "PAGE_LEAVE_CONFIRMATION": "¿Está seguro de que desea proseguir?",
     "LOADING":"Cargando...",
     "PLEASE_ENTER_VALID_DETAILS":"Por favor ingresa detalles válidos",
-    "SELECT_DATE_RANGE":"Seleccionar rango de fechas",
-    "MIN_RANGE_VALIDATION_MESSAGE":"Por favor seleccione un período de tiempo de al menos 7 días para ver la información",
+    "SELECT_DATE_RANGE": "Seleccionar rango de fechas",
+    "REMOTE_SOFT_MGMT": "Gestión Remota de Software",
+    "IDENTITY_AND_GOV": "Identidad y Gobernanza",
+    "MIN_RANGE_VALIDATION_MESSAGE": "Por favor seleccione un período de tiempo de al menos 7 días para ver la información",
     "LAST_7_DAYS": "Últimos 7 días",
     "LAST_1_MONTH": "Último 1 mes",
     "LAST_3_MONTH": "Últimos 3 meses",

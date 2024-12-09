@@ -357,11 +357,6 @@ describe('VehicleMonitoringComponent', () => {
       longitude:73.52747,
       latitude:18.74951
     };
-    component.dtComponentList = [
-      { name: 'Component 1',  health: '',isSelected: false },
-      { name: 'Component 2', health: '', isSelected: false },
-      { name: 'Component 3', health: '', isSelected: false }
-    ];
   });
 
   it('should create', () => {
@@ -1476,7 +1471,7 @@ describe('VehicleMonitoringComponent', () => {
     // expect(component.getTripSessions).toHaveBeenCalledTimes(2);
     // expect(component.unSubscribeLiveLocation).toHaveBeenCalled();
 
-    component.afterTabSelected(component.STATUS);
+    component.afterTabSelected(component.SUMMARY);
     expect(component.refreshCal).toHaveBeenCalled();
     expect(component.subscribeToVehicleLocation).toHaveBeenCalled();
     expect(component.getVehicleCardsData).toHaveBeenCalledWith(component.selectedVehicle);
@@ -1589,7 +1584,7 @@ describe('VehicleMonitoringComponent', () => {
     component.onViewClick();
 
     expect(intercomService.getPersist).toHaveBeenCalledWith('selectedVehicle');
-    expect(router.navigate).toHaveBeenCalledWith(['/screens/trip-mgmt/vehicle-monitoring/comp-list'], {
+    expect(router.navigate).toHaveBeenCalledWith(['/screens/vehicle-mgmt/vehicle-monitoring/comp-list'], {
       queryParams: {
         vehicleId: 27,
         model: undefined,
@@ -1683,68 +1678,6 @@ describe('VehicleMonitoringComponent', () => {
     expect(component.HISTORY_CURR_PAGE).toBe(page);
   });
 
-  it('should deselect the same component', () => {
-    component.selectedComponent = 'Component 1';
-    component.onComponentClick('Component 1');
-    expect(component.selectedComponent).toBeNull();
-    expect(component.dtComponentList[0].isSelected).toBe(false);
-  });
-
-  it('should select a different component', () => {
-    component.selectedComponent = 'Component 1';
-    component.onComponentClick('Component 2');
-    expect(component.selectedComponent).toBe('Component 2');
-    expect(component.dtComponentList[1].isSelected).toBe(true);
-    expect(component.dtComponentList[0].isSelected).toBe(false);
-    expect(component.dtComponentList[2].isSelected).toBe(false);
-  });
-
-  it('should select the component when initially no component is selected', () => {
-    component.selectedComponent = null;
-    component.onComponentClick('Component 1');
-    expect(component.selectedComponent).toBe('Component 1');
-    expect(component.dtComponentList[0].isSelected).toBe(true);
-    expect(component.dtComponentList[1].isSelected).toBe(false);
-    expect(component.dtComponentList[2].isSelected).toBe(false);
-  });
-  
-  describe('getClassForDtComp function', () => {
-    it('should return the correct class for Critical color', () => {
-      const result = component.getClassForDtComp('Critical');
-      expect(result).toBe('red-card');
-    });
-  
-    it('should return the correct class for Bad color', () => {
-      const result = component.getClassForDtComp('Bad');
-      expect(result).toBe('orange-card');
-    });
-  
-    it('should return the correct class for Ok color', () => {
-      const result =component. getClassForDtComp('Ok');
-      expect(result).toBe('yellow-card');
-    });
-  
-    it('should return the correct class for Good color', () => {
-      const result = component.getClassForDtComp('Good');
-      expect(result).toBe('green-card');
-    });
-  
-    it('should return the default class for unknown color', () => {
-      const result = component.getClassForDtComp('Unknown');
-      expect(result).toBe('red-card');
-    });
-  
-    it('should return the default class for null color', () => {
-      const result = component.getClassForDtComp(null);
-      expect(result).toBe('red-card');
-    });
-  
-    it('should return the default class for undefined color', () => {
-      const result = component.getClassForDtComp(undefined);
-      expect(result).toBe('red-card');
-    });
-  });
-
   it('should call serviceHistoryTableData when onSelectItem is called with SERVICE_HISTORY tab active', () => {
     spyOn(component, 'refreshCal');
     spyOn(component, 'unSubscribeLiveLocation');
@@ -1780,7 +1713,7 @@ describe('VehicleMonitoringComponent', () => {
       chassisNo: 'CHASSIS-NO'
     };
   
-    component.activeSlide = component.STATUS;
+    component.activeSlide = component.SUMMARY;
   
     component.onSelectItem(mockEvent);
   

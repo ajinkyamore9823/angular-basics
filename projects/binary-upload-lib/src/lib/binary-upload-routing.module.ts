@@ -6,13 +6,13 @@ import { NewPackagesScreenComponent } from './components/screens/new-packages-sc
 import { CheckPermissionGuard, UserAuthority } from 'common-lib';
 
 const routes = [
-  { path: 'packages', component: PackagesScreenComponent, canActivate:[CheckPermissionGuard] },
+  { path: 'binary-packages', component: PackagesScreenComponent, canActivate:[CheckPermissionGuard] },
 
 
-  { path: 'new', component: NewPackagesScreenComponent, data:{requiredPermission:UserAuthority.FILE_MANAGEMENT.UPLOAD_BINARY_FILE}, canActivate:[CheckPermissionGuard]  },
+  { path: 'binary-new', component: NewPackagesScreenComponent, data:{requiredPermission:UserAuthority.FILE_MANAGEMENT.UPLOAD_BINARY_FILE}, canActivate:[CheckPermissionGuard]  },
 
 
-  { path: '**', redirectTo: '/screens/binary-upload/upload', pathMath: 'full' },
+  // { path: '**', redirectTo: '/screens/remote-software-management/upload', pathMath: 'full' },
 ];
 
 @NgModule({

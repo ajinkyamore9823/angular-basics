@@ -69,7 +69,7 @@ describe('SoftwareCampaignListScreenComponent', () => {
   });
 
   it('should navigate to the correct URL when onNewCampaignClicked is called', () => {
-    const expectedUrl = "/screens/campaign-management/software-new-campaign";
+    const expectedUrl = "/screens/remote-software-management/software-new-campaign";
     component.onNewCampaignClicked();
     expect(routerMock.navigateByUrl).toHaveBeenCalledWith(expectedUrl);
   });
@@ -108,7 +108,7 @@ describe('SoftwareCampaignListScreenComponent', () => {
 
   it('should handle campaignRowClicked correctly', () => {
     const mockEvent = { element: { data: { id: 1 } } };
-    const expectedUrl = '/screens/campaign-management/software-details/1';
+    const expectedUrl = '/screens/remote-software-management/software-details/1';
   
     component.campaignDataSource = new MatTableDataSource([{ id: 1, name: 'Campaign 1' }]);
   

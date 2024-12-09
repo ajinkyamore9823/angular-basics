@@ -182,7 +182,7 @@ export class CampaignDetailsScreenComponent implements OnInit {
     // jscpd:ignore-start
  */
   onPrevClick() {
-    this.router.navigateByUrl('/screens/campaign-management/list');
+    this.router.navigateByUrl('/screens/remote-software-management/list');
   }
 
   getConfigPackageVersionsByManifest(manifestVersionId: number) {

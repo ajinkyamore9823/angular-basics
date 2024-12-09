@@ -70,7 +70,7 @@ export class TripDetailsComponent implements OnInit {
 
     // if (label === 'Driver Scoring') {
     //   // this.intercom.setPersist('selectedDriver', driverDisplayList[0]);
-    // this.router.navigate(['/screens/driver-mgmt/driver-details']);
+    // this.router.navigate(['/screens/driver-mgmt/driver-monitoring']);
     // }
   }
   userPreDistance = '';
@@ -575,7 +575,7 @@ export class TripDetailsComponent implements OnInit {
   }
 
   redirectToDriverscoreScreen() {
-    this.router.navigate(['/screens/driver-mgmt/driver-details']);
+    this.router.navigate(['/screens/driver-mgmt/driver-monitoring']);
   }
 
   getSpeedPoint(arr) {

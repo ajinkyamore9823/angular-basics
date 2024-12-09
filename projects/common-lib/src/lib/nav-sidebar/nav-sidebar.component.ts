@@ -19,6 +19,7 @@ export class NavSidebarComponent implements OnInit {
   navItems: any = [];
   showMenuForDashboard: boolean = false;
   openSidebarBool = false;
+
   // @ViewChild(CdkAccordion) cdkSideNav = CdkAccordion;
   constructor(
     private intercom: IntercomService,
@@ -72,6 +73,8 @@ export class NavSidebarComponent implements OnInit {
       };
     });
     this.navItems = this.navItems.filter(item => item !== null);
+
+
 
     console.log('***************** -> ',this.navItems);
     

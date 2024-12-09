@@ -28,12 +28,12 @@ const routes = [
         path: 'edit-user',
         component: EditUserScreenComponent, data: { breadcrumb: 'Edit User',requiredPermission:UserAuthority.USER.UPDATE_USER}, canActivate:[CheckPermissionGuard]  
     },
-    {
-        path: '**',
-        redirectTo: '/screens/user-mgmt/customer-selection',
-        pathMath: 'full'
+    // {
+    //     path: '**',
+    //     redirectTo: '/screens/identity-and-governance/customer-selection',
+    //     pathMath: 'full'
 
-    }
+    // }
 ];
 
 @NgModule({

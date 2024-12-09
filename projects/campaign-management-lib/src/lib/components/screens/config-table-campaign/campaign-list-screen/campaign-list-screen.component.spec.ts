@@ -92,7 +92,7 @@ describe('CampaignListScreenComponent', () => {
 
     component.onNewCampaignClicked();
     
-    expect(router.navigateByUrl).toHaveBeenCalledWith("/screens/campaign-management/new-campaign");
+    expect(router.navigateByUrl).toHaveBeenCalledWith("/screens/remote-software-management/new-campaign");
   });
 
   it('should handle If Campaign part of afterTabSelected',()=>{
@@ -128,7 +128,7 @@ describe('CampaignListScreenComponent', () => {
     component.campaignRowClicked(event);
 
         
-    expect(router.navigateByUrl).toHaveBeenCalledWith(`/screens/campaign-management/details/${event.element.data.id}`);
+    expect(router.navigateByUrl).toHaveBeenCalledWith(`/screens/remote-software-management/details/${event.element.data.id}`);
   });
 
   it('should handle getAllPackages',()=>{

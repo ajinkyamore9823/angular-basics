@@ -255,6 +255,7 @@
     }
   },
   "DEVICE_MANAEMENT": {
+    "DEVICE_MANAGEMENT": "Device Management",
     "DEVICE_TYPE_MANAGEMENT": {
       "DASHBOARD": {
         "NEW_DEVICE_TYPE": "New Device Type",
@@ -722,7 +723,7 @@
     "SOFTWARE_CAMPAIGN_MANAGEMENT": {
       "DASHBOARD": {
         "SOFTWARE_CAMPAIGN_MANAGEMENT": "Software Campaign Management",
-        "SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN": "Software Campaign Management > Campaign",
+        "SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN": "Remote Software Management > Software Campaign Management > Campaign",
         "NEW_CAMPAIGN": "New Campaign",
         "ROW_PER_PAGE": "Row per page",
         "WAIT_WHILE_CAMPAIGN_APPROVE": "Please wait while campaign is approving",
@@ -939,7 +940,7 @@
         "BATCH_STATUS": "BATCH STATUS",
         "PLAY": "PLAY",
         "ACTION": "ACTION",
-        "BREADCRUMB": "Software Campaign Management > Campaign Details",
+        "BREADCRUMB": "Remote Software Management > Software Campaign Management > Campaign Details",
         "DESCRIPTION": "DESCRIPTION",
         "TARGET_DEVICE_TYPE": "TARGET DEVICE TYPE",
         "CAMPAIGN_STATUS": "CAMPAIGN STATUS",
@@ -1366,6 +1367,7 @@
   },
   "DRIVER_MANAGEMENT": {
     "DASHBOARD": {
+      "DRIVER_MONITORING": "Driver Monitoring",
       "VEHICLE_REGISTRATION": "VEHICLE REGISTRATION",
       "FAULTS": "FAULTS",
       "DATE_TIME": "DATE TIME",
@@ -1429,8 +1431,8 @@
   "ROUTE_MANAGEMENT": {
     "ROUTE_PLANNING": {
       "DASHBOARD": {
-        "PAGETITLE": "Route Management",
-        "BREADCRUMB": "Route Management > Route Dashboard",
+        "PAGETITLE": "Route Planning",
+        "BREADCRUMB": "Driver Management > Route Planning > Route Dashboard",
         "ROUTE_DASHBOARD": "Route Dashboard",
         "TOTAL": "Total",
         "TRIPS": "trips",
@@ -1459,7 +1461,7 @@
         "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator"
       },
       "CREATE_ROUTE": {
-        "BREADCRUMB": "Route Management > Create Route > Route Details",
+        "BREADCRUMB": "Driver Management > Route Planning > Create Route > Route Details",
         "BACK": "Back",
         "CANCEL": "cancel",
         "NEXT": "Next",
@@ -1511,10 +1513,10 @@
         "ROUTE_START_ERROR": "Route start date & time should occur before trip end date & time.",
         "SELECT_VALID_STOP": "Please select valid stop location.",
         "START_END_CANNOT_SAME": "Start and end dates cannot be the same.",
-        "VEHICLE_BREADCRUMB": "Route Management > Create Route > Vehicles & Drivers",
+        "VEHICLE_BREADCRUMB": "Driver Management > Route Planning > Create Route > Vehicles & Drivers",
         "SELECT_VALID_START_END": "Please select valid start and end dates.",
-        "ROUTE_DETAILS_BREADCRUMB": "Route Management > Create Route > Route Details",
-        "SUMMARY_BREADCRUMB": "Route Management > Create Route > Summary",
+        "ROUTE_DETAILS_BREADCRUMB": "Driver Management > Route Planning > Create Route > Route Details",
+        "SUMMARY_BREADCRUMB": "Driver Management > Route Planning > Create Route > Summary",
         "STOP_NAME_EXIST": "Stop name already exists.",
         "START_DESTINATION_CANNOT_SAME": "Start location and Destination locations cannot be the same.",
         "SELECT_VALID_START_DESTINATION": "Please select valid start location and destination location.",
@@ -1538,8 +1540,8 @@
       },
       "EDIT_ROUTE": {
         "ROUTE_MANAGEMENT": "Route Management",
-        "ROUTE_NAME_BREADCRUMB": "Route Management > Route Dashboard > Route Name > ",
-        "ROUTE_DASH_BREADCRUMB": "Route Management > Route Dashboard > ",
+        "ROUTE_NAME_BREADCRUMB": "Driver Management > Route Planning > Route Dashboard > ",
+        "ROUTE_DASH_BREADCRUMB": "Driver Management > Route Planning > Route Dashboard > ",
         "EDIT_VEHICLE_BREADCRUMB":"> Edit Route: Vehicles & Drivers",
         "BACK": "Back",
         "UPDATE": "Update",
@@ -1572,8 +1574,8 @@
         "YES_TO_PROCEED": "Please click Yes to proceed.",
         "DRIVER_CHANGE_PROGRESS": "Driver change in progress !",
         "CHANGED_SUCCESS": "Vehicle driver changed successfully !",
-        "TRIP_BREADCRUMB": "Trip Management > Trip Dashboard > ",
-        "TRIP_DETAILS_BREADCRUMB": "> Edit Trip: Trip details",
+        "TRIP_BREADCRUMB": "Driver Management > Route Planning > Route Dashboard > ",
+        "TRIP_DETAILS_BREADCRUMB": "> Edit Route: Route details",
         "CANCEL": "Cancel",
         "SAVE": "Save",
         "ROUTE_DETAILS_EDIT": "Route Details: Edit Route",
@@ -1634,10 +1636,11 @@
     "VEHICLE_MONITORING": {
       "DASHBOARD": {
         "VEHICLE_MONITORING": "Vehicle Monitoring",
-        "BREADCRUMB": "Route Management > Vehicle Monitoring",
+        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring",
         "ENABLE_TRACKING": "Enable Tracking",
         "DISABLE_TRACKING": "Disable Tracking",
         "STATUS": "Status",
+        "SUMMARY": "Summary",
         "TRIPS": "Trips",
         "DATA": "Data",
         "SERVICE_HISTORY": "Service History",
@@ -1763,7 +1766,7 @@
         "VEHICLE_ACTIVE": "Vehicle active track session already exist.",
         "TRACKING_STOPPED": "Tracking stopped successfully for Trip_{{id}}",
         "TRIP_MANAGEMENT":"Trip Management",
-        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Trip Management >> Trip Details >> Route",
+        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Vehicle Management >> Trip Management >> Trip Details >> Route",
         "VIEW_DRIVER_SCORE":"View Driver Score",
         "MAX_SPEED":"Max Speed",
         "LITTER_FUEL":"Litre fuel",
@@ -1814,7 +1817,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Vehicle Monitoring",
-        "BREADCRUMB": "Route Management > Vehicle Monitoring > Status > Components List",
+        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring > Status > Components List",
         "COMPONENTS_LIST": "Components List",
         "CONFIRM_DOWNLOAD": "Confirm Download",
         "SORT_BY": "Sort by",
@@ -1846,6 +1849,7 @@
       },
       "DIGITAL_TWIN":{
         "DIGITAL_TWIN":"Digital Twin",
+        "BREADCRUMB": "Vehicle Management > Digital Twin",
         "VEHICLE": "Vehicle",
         "CRITICAL": "Critical (Below 10%)",
         "BAD": "Bad",
@@ -2857,12 +2861,12 @@
       "NO_LOCALITY_FOUND": "No Locality Found",
       "ROOT_CA_PREFIX": "Root CA Prefix",
       "ENTER_ROOT_CA_PREFIX": "Enter Root CA Prefix",
-      "ROOT_CERTIFICATE_BREADCRUMB": "Generate Certificate > Root Certificate",
+      "ROOT_CERTIFICATE_BREADCRUMB": "Device Management > Generate Device Certificate > Root Certificate",
       "GENERATE": "Generate"
     },
     "INTERMEDIATE_CERTIFICATE": {
       "INTERMEDIATE_CERTIFICATE": "Intermediate Certificate",
-      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Generate Certificate > Intermediate Certificate",
+      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Device Management > Generate Device Certificate > Intermediate Certificate",
       "SELECT_ROOT_CERTIFICATE": "Select Root Certificate",
       "INTERMEDIATE_CERTIFICATE_NAME": "Intermediate Certificate Name",
       "ENTER_INTERMEDIATE_CERTIFICATE_NAME": "Enter Intermediate Certificate Name",
@@ -2871,7 +2875,7 @@
     },
     "LEAF_CERTIFICATE": {
       "LEAF_CERTIFICATE": "Leaf Certificate",
-      "LEAF_CERTIFICATE_BREADCRUMB": "Generate Certificate > Leaf Certificate",
+      "LEAF_CERTIFICATE_BREADCRUMB": "Device Management > Generate Device Certificate > Leaf Certificate",
       "SELECT_ROOT_CERTIFICATE": "Select Root Certificate",
       "SELECT_INTERMEDIATE_CERTIFICATE": "Select Intermediate Certificate",
       "LEAF_CERTIFICATE_NAME": "Leaf Certificate Name",
@@ -2880,7 +2884,7 @@
       "ENTER_LEAF_CA_PREFIX": "Enter Leaf CA Prefix"
     },
     "DOWNLOAD_CERTIFICATE": {
-      "DOWNLOAD_CERTIFICATE": "Download Cretificate",
+      "DOWNLOAD_CERTIFICATE": "Download Device Cretificate",
       "GET_CERTIFICATE": "Get Certificate",
       "CERTIFICATE_TYPE": "Certificate Type",
       "CERTIFICATE_NAME": "Certificate Name",
@@ -2893,7 +2897,7 @@
     "INTERMEDIATE_CERTIFICATE_GENERATED": "Intermediate Certificate generated",
     "LEAF_CERTIFICATE_GENERATED": "Leaf Certificate generated",
     "CERTIFICATE_DOWNLOADED": "Certificate Downloaded",
-    "GENERATE_CERTIFICATE": "Generate Certificate",
+    "GENERATE_CERTIFICATE": "Generate Device Certificate",
     "CERTIFICATE_INFO_MSG_1": "The Value Must Not Be Empty.",
     "CERTIFICATE_INFO_MSG_2": "The Value Must Be Between 3 to 64 Characters Long.",
     "CERTIFICATE_INFO_MSG_3": "Certificate Name Can Only Contain Alphanumeric Characters And Dashes.",
@@ -2901,6 +2905,7 @@
   },
   "ANALYTICS": {
     "USAGE_BEHAVIOUR": {
+      "ANALYTICS": "Analytics",
       "DASHBOARD": "Dashboard",
       "USAGE_BEHAVIOUR_REPORT": "Usage Behaviour Report",
         "BREADCRUMB": "Usage Behaviour Report > Dashboard",
@@ -3209,6 +3214,8 @@
     "LOADING":"Loading...",
     "PLEASE_ENTER_VALID_DETAILS":"Please enter valid details",
     "SELECT_DATE_RANGE":"Select Date Range",
+    "REMOTE_SOFT_MGMT": "Remote Software Management",
+    "IDENTITY_AND_GOV": "Identity and Governance",
     "MIN_RANGE_VALIDATION_MESSAGE":"Please select a time period of at least 7 days to view the information",
     "LAST_7_DAYS" : "Last 7 Days",
     "LAST_1_MONTH" : "Last 1 month",

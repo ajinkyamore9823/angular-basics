@@ -601,7 +601,7 @@ export class SoftwareNewCampaignScreenComponent implements OnInit, OnChanges, Af
 
 
   goBack() {
-    this.router.navigateByUrl('/screens/campaign-management/software-list');
+    this.router.navigateByUrl('/screens/remote-software-management/software-list');
   }
 
   selectedTab(tab) {

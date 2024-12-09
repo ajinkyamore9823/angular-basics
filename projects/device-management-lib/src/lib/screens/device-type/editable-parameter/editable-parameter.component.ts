@@ -356,7 +356,7 @@ export class EditableParameterComponent implements OnInit {
             });
             failPopup.afterClosed().subscribe(() => {
               this.file = null;
-              this.router.navigateByUrl('/screens/user-mgmt/customer-details');
+              this.router.navigateByUrl('/screens/identity-and-governance/customer-details');
             });
 
           })
@@ -384,7 +384,7 @@ export class EditableParameterComponent implements OnInit {
   */
 
   goBack() {
-    this.router.navigateByUrl('/screens/user-mgmt/customer-details');
+    this.router.navigateByUrl('/screens/identity-and-governance/customer-details');
   }
 }
 

@@ -193,7 +193,7 @@ describe('SoftwareCampaignDetailsScreenComponent', () => {
 
   it('should navigate to software list on onPrevClick', () => {
     component.onPrevClick();
-    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/campaign-management/software-list');
+    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/remote-software-management/software-list');
   });
 
   it('should get config package versions by manifest', (done) => {
@@ -397,7 +397,7 @@ describe('SoftwareCampaignDetailsScreenComponent', () => {
     it('should navigate to the new campaign page', () => {
       component.onNewCampaignClicked();
 
-      expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/campaign-management/software-new-campaign');
+      expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/remote-software-management/software-new-campaign');
     });
   });
 

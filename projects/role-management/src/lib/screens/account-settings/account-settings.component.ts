@@ -37,7 +37,7 @@ export class AccountSettingsComponent implements OnInit {
   }
 
   navigateToEditAccount() {
-    this.router.navigate(['/screens/role-mgmt/user-settings']);
+    this.router.navigate(['/screens/identity-and-governance/user-settings']);
   }
 
   getUserDetails() {

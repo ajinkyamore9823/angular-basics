@@ -33,6 +33,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   ColumnMode = ColumnMode;
   STATUS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.STATUS';
+  SUMMARY = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SUMMARY';
   TRIPS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.TRIPS';
   DATA = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DATA';
   SERVICE_HISTORY = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SERVICE_HISTORY'
@@ -148,7 +149,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   // selectedDevice: any;
   mainContentOptions = {
     createBtn: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING',
-    tabs: [this.STATUS, this.TRIPS, this.DATA, this.SERVICE_HISTORY, this.DIGITAL_TWIN],
+    tabs: [this.SUMMARY, this.TRIPS, this.DATA, this.SERVICE_HISTORY],
     onEditClicked: this.onEditClicked.bind(this),
     permissions: [UserAuthority.USER.CREATE_USER],
   };
@@ -297,63 +298,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   paginatedTableData = [];
   tableData = [];
 
-  tireInfo = {
-    frontLeft: {
-      pressure: 'Pressure L 39.2',
-      rul: '7%',
-      miles: '9K Miles'
-    },
-    frontRight: {
-      pressure: 'Pressure L 39.0',
-      rul: '8%',
-      miles: '10K Miles'
-    },
-    rearLeft: {
-      pressure: 'Pressure R 39.3',
-      rul: '8%',
-      miles: '10K Miles'
-    },
-    rearRight: {
-      pressure: 'Pressure R 38.7',
-      rul: '8%',
-      miles: '10K Miles'
-    }
-  };
-
-  // DT variables
-  dtComponentList = [
-    {name:'Tyre (+4)', health:'Critical', isSelected: false},
-    {name:'Inverter', health:'Critical', isSelected: false},
-    {name:'Air Filter', health:'Bad', isSelected: false},
-    {name:'Lithium Ion Battery', health:'Bad', isSelected: false},
-    {name:'Onboard Charger', health:'Bad', isSelected: false},
-    {name:'Power Inverter', health:'Bad', isSelected: false},
-    {name:'Electric Motor', health:'Ok', isSelected: false},
-    {name:'Thermal System', health:'Ok', isSelected: false},
-    {name:'Traction (EV) Batteries', health:'Ok', isSelected: false},
-    {name:'On Board Charger', health:'Ok', isSelected: false},
-    {name:'Clutch', health:'Ok', isSelected: false},
-    {name:'High Voltage Battery', health:'Good', isSelected: false},
-    {name:'Electric Power Steering', health:'Good', isSelected: false},
-    {name:'Window Lifter', health:'Good', isSelected: false},
-
-    {name:'Tyre (+4)', health:'Critical', isSelected: false},
-    {name:'Inverter', health:'Critical', isSelected: false},
-    {name:'Air Filter', health:'Bad', isSelected: false},
-    {name:'Lithium Ion Battery', health:'Bad', isSelected: false},
-    {name:'Onboard Charger', health:'Bad', isSelected: false},
-    {name:'Power Inverter', health:'Bad', isSelected: false},
-    {name:'Electric Motor', health:'Ok', isSelected: false},
-    {name:'Thermal System', health:'Ok', isSelected: false},
-    {name:'Traction (EV) Batteries', health:'Ok', isSelected: false},
-    {name:'On Board Charger', health:'Ok', isSelected: false},
-    {name:'Clutch', health:'Ok', isSelected: false},
-    {name:'High Voltage Battery', health:'Good', isSelected: false},
-    {name:'Electric Power Steering', health:'Good', isSelected: false},
-    {name:'Window Lifter', health:'Good', isSelected: false},
-  ] 
-
-
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
     public vehicleResourceService: VehicleResourceService,
@@ -389,24 +333,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   onEditClicked() {
-    this.router.navigateByUrl('/screens/trip-mgmt/edit-vehicle-monitoring');
-  }
-  onComponentClick(componentName: string) {
-    // If clicking the same component, deselect it
-    if (this.selectedComponent === componentName) {
-      this.selectedComponent = null;
-    } else {
-      this.selectedComponent = componentName;
-    }
-    
-    // Update selection state in the list
-    this.dtComponentList = this.dtComponentList.map(item => {
-      if (item.name === componentName) {
-        return { ...item, isSelected: this.selectedComponent !== null }
-      } else {
-        return { ...item, isSelected: false };
-      }
-    });
+    this.router.navigateByUrl('/screens/vehicle-mgmt/edit-vehicle-monitoring');
   }
 
   ngOnInit(): void {
@@ -415,7 +342,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       if(vin?.length){
         this.SearchTextVin = vin;
       }
-      this.activeSlide = this.STATUS;
+      this.activeSlide = this.SUMMARY;
       this.getToFromDates('month');
       this.intercom.setSelectedModule('trip-mgmt');
       const fleetId = params.get('fleetId');
@@ -826,7 +753,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         }
         this.selectedVehicle = response[0];
         
-        if (this.activeSlide === this.STATUS) {
+        if (this.activeSlide === this.SUMMARY) {
           this.getVehicleCardsData(event);
             this.loadVehicleLocationMap();
         }
@@ -1031,7 +958,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     //   this.getTripSessions();
     // }
     // else 
-    if (tab === this.STATUS) {
+    if (tab === this.SUMMARY) {
       this.subscribeToVehicleLocation();
       this.getVehicleCardsData(this.selectedVehicle);
       setTimeout(() => {
@@ -1909,7 +1836,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   getVehicleType() {
     if (this.selectedVehicle) {
-      if (this.selectedVehicle.vehicleFuelTypeDTO.fuelTypeName === 'Electric') {
+      if (this.selectedVehicle.vehicleFuelTypeDTO?.fuelTypeName === 'Electric') {
         return this.translateService.instant(this.BATTERY)
       } else {
         return this.translateService.instant(this.FUEL)
@@ -1919,9 +1846,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   getBatteryFuelVal() {
     if (this.selectedVehicle) {
-      const value = this.selectedVehicle.vehicleFuelTypeDTO.fuelBatteryRemaining;
-      const unit = this.selectedVehicle.vehicleFuelTypeDTO.fuelTypeName === 'Electric' ? 
-                   '%' : this.selectedVehicle.vehicleFuelTypeDTO.fuelUnit;
+      const value = this.selectedVehicle.vehicleFuelTypeDTO?.fuelBatteryRemaining;
+      const unit = this.selectedVehicle.vehicleFuelTypeDTO?.fuelTypeName === 'Electric' ? 
+                   '%' : this.selectedVehicle.vehicleFuelTypeDTO?.fuelUnit;
       return value + ' ' + unit;
     }
   }
@@ -1932,7 +1859,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
 
   redirectToTripDetails() {
-    this.router.navigate(['screens/trip-mgmt/trip-details']);
+    this.router.navigate(['screens/vehicle-mgmt/trip-details']);
   }
 
   getBorderColorForFault() {
@@ -2135,7 +2062,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   onViewClick() {
     this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
     if (this.selectedVehicle.vehicleId) {
-      this.router.navigate(['/screens/trip-mgmt/vehicle-monitoring/comp-list'], {
+      this.router.navigate(['/screens/vehicle-mgmt/vehicle-monitoring/comp-list'], {
         queryParams: {
           vehicleId: this.selectedVehicle.vehicleId,
           model: this.selectedVehicle.model,
@@ -2143,21 +2070,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
           searchVin: this.SearchTextVin
         }
       });      
-    }
-  }
-
-  getClassForDtComp(color){
-    switch(color){
-      case 'Critical' :
-        return 'red-card';
-      case 'Bad' :
-        return 'orange-card';
-      case 'Ok' :
-        return 'yellow-card';
-      case 'Good' :
-        return 'green-card';
-      default :
-        return 'red-card';
     }
   }
 

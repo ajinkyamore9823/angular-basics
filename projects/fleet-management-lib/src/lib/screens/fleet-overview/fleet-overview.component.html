@@ -23,7 +23,7 @@
           <div class="total">
             <div class="total-inner">
               <div class="vehicles-text">{{'FLEET_MANAGEMENT.DASHBOARD.TOTAL_VEHICLES' | translate}}</div>
-              <div class="vehicles-count" [routerLink]="selectedFleet?.vins?.length  ? ['/screens/trip-mgmt/vehicle-monitoring/fleet', selectedFleet?.fleetId] : null ">
+              <div class="vehicles-count" [routerLink]="selectedFleet?.vins?.length  ? ['/screens/vehicle-mgmt/vehicle-monitoring/fleet', selectedFleet?.fleetId] : null ">
                 {{fleetList?.length ? selectedFleet?.vins?.length : 0}}
               </div>
               <div>
@@ -280,7 +280,7 @@
               <div class="col-md-8 list-heading" [routerLink]="[link.pathUrl]">
                 {{link.displayName | translate}}
               </div>
-              <div class="link-position" [routerLink]="['/screens/trip-mgmt/vehicle-geofence']">
+              <div class="link-position" [routerLink]="['/screens/vehicle-mgmt/vehicle-geofence']">
               <img class="link-icon"
                 src="../../../assets/img/icon/logout.svg"
                 mattooltip="Redirect to Vehicle Geofence" mattooltipposition="right" mattooltiphidedelay="200">
@@ -304,7 +304,7 @@
         <div *ngFor="let item of faultDataList">
           
             <div class="card-border">
-              <div class="row" [routerLink]="['/screens/trip-mgmt/vehicle-monitoring',item.vin, selectedFleet?.fleetId]"
+              <div class="row" [routerLink]="['/screens/vehicle-mgmt/vehicle-monitoring',item.vin, selectedFleet?.fleetId]"
                 [ngClass]="item.severity === 'MEDIUM' || item.severity === 'LOW' ? 'border-yellow': 'border-red' ">
                 <div class="col-md-11">
                   <div class="resolution-class">
@@ -352,7 +352,7 @@
       <div>{{'FLEET_MANAGEMENT.DASHBOARD.LAST_UPDATED_ON' | translate}} {{selectedVehicleLocation?.locationAt | date: 'MMM dd, YYYY, hh:mm:ss a'}}</div>
       <div *ngIf="!trackingStarted" class="tracking-btn">
         <button mat-flat-button class="newBtn monitor-btn" id="startTrackingBtn"
-          [routerLink]="['/screens/trip-mgmt/vehicle-monitoring',selectedVehicleLocation.vin, selectedFleet?.fleetId]">
+          [routerLink]="['/screens/vehicle-mgmt/vehicle-monitoring',selectedVehicleLocation.vin, selectedFleet?.fleetId]">
           {{'FLEET_MANAGEMENT.DASHBOARD.MONITOR' | translate}}
         </button>
       </div>

@@ -167,7 +167,7 @@ export class BinaryScreenComponent implements OnInit, OnDestroy {
   }
 
   goBack() {
-    this.router.navigateByUrl('/screens/package-management/packages');
+    this.router.navigateByUrl('/screens/remote-software-management/packages');
   }
 
   showCalender() {
@@ -290,10 +290,10 @@ handleDateSelection(selectedDate: Date) {
   }
 
   onPackageClicked() {
-    this.router.navigate(['/screens/software-version/packages']);
+    this.router.navigate(['/screens/remote-software-management/software-version-packages']);
   }
   onBinaryClicked(){
-    this.router.navigate(['/screens/binary-upload/packages']);
+    this.router.navigate(['/screens/remote-software-management/binary-packages']);
   }
 
   updateUser() { }
@@ -405,7 +405,7 @@ handleDateSelection(selectedDate: Date) {
     this.intercom.showToaster(updated_please_wait, updated_bin_file_mapping, TOASTER_TYPES.LOADING, 20);
     this.packageDataResourceService.createFileDownloadReqUsingPOST(requestJSON).subscribe((resp) => {
       this.intercom.showToaster(updated_success, updated_bin_file_mapped, TOASTER_TYPES.SUCCESS);
-      this.router.navigate(['/screens/package-management/packages']);
+      this.router.navigate(['/screens/remote-software-management/packages']);
     }, (err) => {
       let errorDetail = err?.error?.detail||'undefined';
       let title = this.translateService.instant(this.BIN_MAPPING_FAILED);

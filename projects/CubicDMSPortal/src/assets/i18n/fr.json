@@ -35,7 +35,7 @@
       "QUICK_LINKS": "Liens rapides",
       "VEHICLE_MONITORING": "Suivi du véhicule",
       "VEHICLE_GEOFENCE": "Clôture géographique du véhicule",
-      "DRIVER_MANAGEMENT": "Gestion des conducteurs",
+      "DRIVER_MANAGEMENT": "Gestion des pilotes",
       "ALERTS_AND_NOTIFICATIONS": "Alertes et notifications",
       "VEHICLE_VIN": "VIN du véhicule",
       "NO_ALERTS_AND_NOTIFICATIONS_FOUND": "Aucune alerte ni notification trouvée",
@@ -255,6 +255,7 @@
     }
   },
   "DEVICE_MANAEMENT": {
+    "DEVICE_MANAGEMENT": "Gestion des appareils",
     "DEVICE_TYPE_MANAGEMENT": {
       "DASHBOARD": {
         "NEW_DEVICE_TYPE": "Nouveau type d'appareil",
@@ -721,7 +722,7 @@
     "SOFTWARE_CAMPAIGN_MANAGEMENT": {
       "DASHBOARD": {
         "SOFTWARE_CAMPAIGN_MANAGEMENT": "Gestion de la Campagne Logicielle",
-        "SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN": "Gestion de la Campagne Logicielle > Campagne",
+        "SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN": "Gestion des logiciels à distance > Gestion de la Campagne Logicielle > Campagne",
         "NEW_CAMPAIGN": "Nouvelle Campagne",
         "ROW_PER_PAGE": "Ligne par page",
         "WAIT_WHILE_CAMPAIGN_APPROVE": "Veuillez patienter pendant l'approbation de la campagne",
@@ -938,7 +939,7 @@
         "BATCH_STATUS": "STATUT DU LOT",
         "PLAY": "JOUER",
         "ACTION": "ACTION",
-        "BREADCRUMB": "Gestion de campagne logicielle > Détails de la campagne",
+        "BREADCRUMB": "Gestion des logiciels à distance > Gestion de campagne logicielle > Détails de la campagne",
         "DESCRIPTION": "DESCRIPTION",
         "TARGET_DEVICE_TYPE": "TYPE DE DISPOSITIF CIBLE",
         "CAMPAIGN_STATUS": "ÉTAT DE LA CAMPAGNE",
@@ -1365,6 +1366,7 @@
   },
   "DRIVER_MANAGEMENT": {
     "DASHBOARD": {
+      "DRIVER_MONITORING": "Surveillance des conducteurs",
       "VEHICLE_REGISTRATION": "IMMATRICULATION DU VÉHICULE",
       "FAULTS": "DÉFAUTS",
       "DATE_TIME": "DATE ET HEURE",
@@ -1379,7 +1381,7 @@
       "NO_TRIP_DATA_FOUND_FOR_SELECTED_VEHICLE": "Aucune donnée de trajet trouvée pour le véhicule sélectionné",
       "HARSH_BREAKING": "Freinage Brutal",
       "NO_DEVICES_FOUND_WITH_SELECTED_FILTER": "Aucun appareil trouvé avec le filtre sélectionné",
-      "DRIVER_MANAGEMENT": "Gestion des Conducteurs",
+      "DRIVER_MANAGEMENT": "Gestion des pilotes",
       "DRIVER_SCORE_FAILED": "Échec de la récupération du score du conducteur",
       "DRIVER_SCORE_FAILED_DESC": "Échec de la récupération du score du conducteur en raison de \"{{errorDetail}}\"",
       "ACCESS_DENIED_TITLE": "Accès Refusé",
@@ -1428,8 +1430,8 @@
   "ROUTE_MANAGEMENT": {
     "ROUTE_PLANNING": {
       "DASHBOARD": {
-        "PAGETITLE": "Gestion des itinéraires",
-        "BREADCRUMB": "Gestion des itinéraires > Tableau de bord des itinéraires",
+        "PAGETITLE": "Planification d'itinéraire",
+        "BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Tableau de bord des itinéraires",
         "ROUTE_DASHBOARD": "Tableau de bord des itinéraires",
         "TOTAL": "Total",
         "TRIPS": "voyages",
@@ -1458,7 +1460,7 @@
         "NOT_HAVE_PERMISSION": "Votre rôle actuel n'a pas la permission d'effectuer le rôle respectif, veuillez contacter l'administrateur"
       },
       "CREATE_ROUTE": {
-        "BREADCRUMB": "Gestion des itinéraires > Créer un itinéraire > Détails de l'itinéraire",
+        "BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Créer un itinéraire > Détails de l'itinéraire",
         "BACK": "Retour",
         "CANCEL": "annuler",
         "NEXT": "Suivant",
@@ -1510,10 +1512,10 @@
         "ROUTE_START_ERROR": "La date et l'heure de début de l'itinéraire doivent être antérieures à la date et l'heure de fin du voyage.",
         "SELECT_VALID_STOP": "Veuillez sélectionner un lieu d'arrêt valide.",
         "START_END_CANNOT_SAME": "Les dates de début et de fin ne peuvent pas être les mêmes.",
-        "VEHICLE_BREADCRUMB": "Gestion des itinéraires > Créer un itinéraire > Véhicules et conducteurs",
+        "VEHICLE_BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Créer un itinéraire > Véhicules et conducteurs",
         "SELECT_VALID_START_END": "Veuillez sélectionner des dates de début et de fin valides.",
-        "ROUTE_DETAILS_BREADCRUMB": "Gestion des itinéraires > Créer un itinéraire > Détails de l'itinéraire",
-        "SUMMARY_BREADCRUMB": "Gestion des itinéraires > Créer un itinéraire > Résumé",
+        "ROUTE_DETAILS_BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Créer un itinéraire > Détails de l'itinéraire",
+        "SUMMARY_BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Créer un itinéraire > Résumé",
         "STOP_NAME_EXIST": "Le nom de l'arrêt existe déjà.",
         "START_DESTINATION_CANNOT_SAME": "Le lieu de départ et les lieux de destination ne peuvent pas être les mêmes.",
         "SELECT_VALID_START_DESTINATION": "Veuillez sélectionner un lieu de départ et de destination valide.",
@@ -1537,9 +1539,9 @@
       },
       "EDIT_ROUTE": {
         "ROUTE_MANAGEMENT": "Gestion des itinéraires",
-        "ROUTE_NAME_BREADCRUMB": "Gestion des itinéraires > Tableau de bord des itinéraires > Nom de l'itinéraire > ",
-        "ROUTE_DASH_BREADCRUMB": "Gestion des itinéraires > Tableau de bord des itinéraires > ",
-        "EDIT_VEHICLE_BREADCRUMB":"> Modifier l'itinéraire : véhicules et conducteurs",
+        "ROUTE_NAME_BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Tableau de bord des itinéraires > ",
+        "ROUTE_DASH_BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Tableau de bord des itinéraires > ",
+        "EDIT_VEHICLE_BREADCRUMB":"> Modifier l'itinéraire : véhicules et conducteurs",
         "BACK": "Retour",
         "UPDATE": "Mettre à jour",
         "ROUTE_NAME": "Nom de l'itinéraire",
@@ -1571,8 +1573,8 @@
         "YES_TO_PROCEED": "Veuillez cliquer sur Oui pour continuer.",
         "DRIVER_CHANGE_PROGRESS": "Changement de conducteur en cours !",
         "CHANGED_SUCCESS": "Conducteur du véhicule changé avec succès !",
-        "TRIP_BREADCRUMB": "Gestion des voyages > Tableau de bord des voyages > ",
-        "TRIP_DETAILS_BREADCRUMB": "> Modifier le voyage : Détails du voyage",
+        "TRIP_BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Tableau de bord des itinéraires > ",
+        "TRIP_DETAILS_BREADCRUMB": "> Modifier l'itinéraire : détails de l'itinéraire",
         "CANCEL": "Annuler",
         "SAVE": "Sauvegarder",
         "ROUTE_DETAILS_EDIT": "Détails de l'itinéraire : Modifier l'itinéraire",
@@ -1633,10 +1635,11 @@
     "VEHICLE_MONITORING": {
       "DASHBOARD": {
         "VEHICLE_MONITORING": "Surveillance des véhicules",
-        "BREADCRUMB": "Gestion des itinéraires > Surveillance des véhicules",
+        "BREADCRUMB": "Gestion des véhicules > Surveillance des véhicules",
         "ENABLE_TRACKING": "Activer le suivi",
         "DISABLE_TRACKING": "Désactiver le suivi",
         "STATUS": "Statut",
+        "SUMMARY": "Résumé",
         "TRIPS": "Voyages",
         "DATA": "Données",
         "SERVICE_HISTORY": "Historique des services",
@@ -1762,7 +1765,7 @@
         "VEHICLE_ACTIVE": "Session de suivi actif du véhicule déjà existante.",
         "TRACKING_STOPPED": "Le suivi s'est arrêté avec succès pour le trajet_{{id}}",
         "TRIP_MANAGEMENT":"Gestion des voyages",
-        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Gestion du voyage >> Détails du voyage >> Itinéraire",
+        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Gestion des véhicules >> Gestion du voyage >> Détails du voyage >> Itinéraire",
         "VIEW_DRIVER_SCORE":"Afficher le score du conducteur",
         "MAX_SPEED":"Vitesse maximale",
         "LITTER_FUEL":"Litre de carburant",
@@ -1812,7 +1815,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Surveillance des véhicules",
-        "BREADCRUMB": "Gestion des itinéraires > Surveillance des véhicules > Statut > Liste des composants",
+        "BREADCRUMB": "Gestion des véhicules > Surveillance des véhicules > Statut > Liste des composants",
         "COMPONENTS_LIST": "Liste des composants",
         "CONFIRM_DOWNLOAD": "Confirmer le téléchargement",
         "SORT_BY": "Trier par",
@@ -1844,6 +1847,7 @@
       },
       "DIGITAL_TWIN":{
         "DIGITAL_TWIN":"Jumeau numérique",
+        "BREADCRUMB": "Gestion des véhicules > Jumeau numérique",
         "VEHICLE": "Véhicule",
         "CRITICAL": "Critique (inférieur à 10 %)",
         "BAD": "Mauvais",
@@ -2855,12 +2859,12 @@
       "NO_LOCALITY_FOUND": "Localité non trouvée",
       "ROOT_CA_PREFIX": "Préfixe du CA Racine",
       "ENTER_ROOT_CA_PREFIX": "Entrez le Préfixe du CA Racine",
-      "ROOT_CERTIFICATE_BREADCRUMB": "Générer Certificat > Certificat Racine",
+      "ROOT_CERTIFICATE_BREADCRUMB": "Gestion des appareils > Générer un certificat de périphérique > Certificat Racine",
       "GENERATE": "Générer"
     },
     "INTERMEDIATE_CERTIFICATE": {
       "INTERMEDIATE_CERTIFICATE": "Certificat Intermédiaire",
-      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Générer Certificat > Certificat Intermédiaire",
+      "INTERMEDIATE_CERTIFICATE_BREADCRUMB": "Gestion des appareils > Générer un certificat de périphérique > Certificat Intermédiaire",
       "SELECT_ROOT_CERTIFICATE": "Sélectionner Certificat Racine",
       "INTERMEDIATE_CERTIFICATE_NAME": "Nom du Certificat Intermédiaire",
       "ENTER_INTERMEDIATE_CERTIFICATE_NAME": "Entrez le Nom du Certificat Intermédiaire",
@@ -2869,7 +2873,7 @@
     },
     "LEAF_CERTIFICATE": {
       "LEAF_CERTIFICATE": "Certificat de Feuille",
-      "LEAF_CERTIFICATE_BREADCRUMB": "Générer Certificat > Certificat de Feuille",
+      "LEAF_CERTIFICATE_BREADCRUMB": "Gestion des appareils > Générer un certificat de périphérique > Certificat de Feuille",
       "SELECT_ROOT_CERTIFICATE": "Sélectionner Certificat Racine",
       "SELECT_INTERMEDIATE_CERTIFICATE": "Sélectionner Certificat Intermédiaire",
       "LEAF_CERTIFICATE_NAME": "Nom du Certificat de Feuille",
@@ -2878,7 +2882,7 @@
       "ENTER_LEAF_CA_PREFIX": "Entrez le Préfixe du CA de Feuille"
     },
     "DOWNLOAD_CERTIFICATE": {
-      "DOWNLOAD_CERTIFICATE": "Télécharger Certificat",
+      "DOWNLOAD_CERTIFICATE": "Télécharger le certificat d'appareil",
       "GET_CERTIFICATE": "Obtenir Certificat",
       "CERTIFICATE_TYPE": "Type de Certificat",
       "CERTIFICATE_NAME": "Nom du Certificat",
@@ -2891,7 +2895,7 @@
     "INTERMEDIATE_CERTIFICATE_GENERATED": "Certificat intermédiaire généré",
     "LEAF_CERTIFICATE_GENERATED": "Certificat de feuille généré",
     "CERTIFICATE_DOWNLOADED": "Certificat téléchargé",
-    "GENERATE_CERTIFICATE": "Générer Certificat",
+    "GENERATE_CERTIFICATE": "Générer un certificat de périphérique",
     "CERTIFICATE_INFO_MSG_1": "La valeur ne doit pas être vide.",
     "CERTIFICATE_INFO_MSG_2": "La valeur doit comporter entre 3 et 64 caractères de longueur.",
     "CERTIFICATE_INFO_MSG_3": "Le nom du certificat ne peut contenir que des caractères alphanumériques et des tirets.",
@@ -2899,6 +2903,7 @@
   },
   "ANALYTICS": {
     "USAGE_BEHAVIOUR": {
+      "ANALYTICS": "Analytique",
       "DASHBOARD": "Tableau de bord",
       "USAGE_BEHAVIOUR_REPORT": "Rapport sur le comportement d'utilisation",
       "BREADCRUMB": "Rapport sur le comportement d'utilisation > Tableau de bord",
@@ -3207,6 +3212,8 @@
     "LOADING":"Chargement...",
     "PLEASE_ENTER_VALID_DETAILS":"Veuillez saisir des informations valides",
     "SELECT_DATE_RANGE":"Sélectionnez une plage de dates",
+    "REMOTE_SOFT_MGMT": "Gestion des logiciels à distance",
+    "IDENTITY_AND_GOV": "Identité et gouvernance",
     "MIN_RANGE_VALIDATION_MESSAGE":"Veuillez sélectionner une période d'au moins 7 jours pour afficher les informations",
     "LAST_7_DAYS" : "7 derniers jours",
     "LAST_1_MONTH": "Dernier mois",

@@ -115,7 +115,7 @@ export class EditUserScreenComponent implements OnInit, OnDestroy {
       this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
         const userId = +params.get('userId');
         // if (userId === 0) {
-          // this.router.navigateByUrl('/screens/user-mgmt/customer-selection');
+          // this.router.navigateByUrl('/screens/identity-and-governance/customer-selection');
         // } else {
         if(userId != 0){
 

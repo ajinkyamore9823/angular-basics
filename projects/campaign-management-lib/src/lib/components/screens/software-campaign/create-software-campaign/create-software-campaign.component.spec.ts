@@ -275,7 +275,7 @@ describe('CreateSoftwareCampaignComponent', () => {
   describe('goBack', () => {
     it('should navigate to software list', () => {
       component.goBack();
-      expect(component['router'].navigateByUrl).toHaveBeenCalledWith('/screens/campaign-management/software-list');
+      expect(component['router'].navigateByUrl).toHaveBeenCalledWith('/screens/remote-software-management/software-list');
     });
   });
 
@@ -418,7 +418,7 @@ describe('CreateSoftwareCampaignComponent', () => {
   describe('goBack', () => {
     it('should navigate to software list', () => {
       component.goBack();
-      expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/campaign-management/software-list');
+      expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/remote-software-management/software-list');
     });
   });
   describe('onCreateCampaignClicked', () => {
@@ -531,7 +531,7 @@ describe('CreateSoftwareCampaignComponent', () => {
       tick(600);
   
       expect(localStorage.removeItem).toHaveBeenCalledWith('selectedPackageVersionId');
-      expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('screens/campaign-management/list');
+      expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('screens/remote-software-management/list');
     }));
   
     it('should handle successful campaign creation for SOFTWARE content type', fakeAsync(() => {
@@ -560,7 +560,7 @@ describe('CreateSoftwareCampaignComponent', () => {
       tick(600);
   
       expect(localStorage.removeItem).toHaveBeenCalledWith('selectedPackageVersionId');
-      expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('screens/campaign-management/software-list');
+      expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('screens/remote-software-management/software-list');
     }));
   
     it('should handle error when creating campaign', fakeAsync(() => {
@@ -643,7 +643,7 @@ describe('CreateSoftwareCampaignComponent', () => {
   describe('onCancleClicked and onCancel', () => {
     it('should navigate to software-new-campaign page', () => {
       component.onCancleClicked();
-      expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/campaign-management/software-new-campaign');
+      expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/remote-software-management/software-new-campaign');
     });
   });
   

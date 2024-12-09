@@ -97,7 +97,7 @@ describe('DashboardPlannedTripComponent', () => {
   it('should navigate to assign-trip page when onCreateTripClick is called', fakeAsync(() => {
     tick();
     component.onCreateTripClick();
-    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/trip-planning/assign-trip');
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/driver-mgmt/assign-trip');
   }));
 
   it('should fetch trips on init', fakeAsync(() => {
@@ -109,7 +109,7 @@ describe('DashboardPlannedTripComponent', () => {
     component.onEditClick(mockRow);
     tick();
     expect(router.navigate).toHaveBeenCalledWith(
-      ['/screens/trip-planning/edit-trip-vehicle-details'],
+      ['/screens/driver-mgmt/edit-trip-vehicle-details'],
       { queryParams: { tripId: 123 } }
     );
   }));
@@ -178,7 +178,7 @@ describe('DashboardPlannedTripComponent', () => {
     tick();
   
     expect(router.navigate).toHaveBeenCalledWith(
-      ['/screens/trip-planning/assign-driver'],
+      ['/screens/driver-mgmt/assign-driver'],
       { queryParams: expectedQueryParams }
     );
   }));
@@ -477,7 +477,7 @@ describe('DashboardPlannedTripComponent', () => {
     tick();
 
     expect(router.navigate).toHaveBeenCalledWith(
-      ['/screens/trip-planning/assign-driver'],
+      ['/screens/driver-mgmt/assign-driver'],
       { queryParams: expectedQueryParams }
     );
   }));

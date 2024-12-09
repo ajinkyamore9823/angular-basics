@@ -301,7 +301,7 @@ describe('UserDetailsScreenComponent', () => {
       const routerStub: Router = fixture.debugElement.injector.get(Router);
       spyOn(routerStub, 'navigateByUrl').and.callThrough();
       component.onEditClicked();
-      expect(routerStub.navigateByUrl).toBeTruthy('/screens/user-mgmt/edit-user');
+      expect(routerStub.navigateByUrl).toBeTruthy('/screens/identity-and-governance/edit-user');
       expect(routerStub.navigateByUrl).toBeTruthy();
     });
 
@@ -310,7 +310,7 @@ describe('UserDetailsScreenComponent', () => {
       };
         component.selectedUser = mockSelectedUser;
         component.onEditClicked();
-        expect(component.selectedUser).toBeTruthy('/screens/user-mgmt/edit-user');
+        expect(component.selectedUser).toBeTruthy('/screens/identity-and-governance/edit-user');
     });
   });
 

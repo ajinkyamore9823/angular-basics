@@ -196,7 +196,7 @@ describe('DataTableComponent', () => {
     fixture.detectChanges()
 
     // Expect that the navigateByUrl method is called with the correct route
-    expect(spyNavigateByUrl).toHaveBeenCalledWith(`/screens/trip-mgmt/edit-schedule/${scheduleId}`);
+    expect(spyNavigateByUrl).toHaveBeenCalledWith(`/screens/vehicle-mgmt/edit-schedule/${scheduleId}`);
   });
 
 

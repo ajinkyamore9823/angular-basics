@@ -63,7 +63,7 @@ export class PackagesDetailsComponent implements OnInit {
   */
  
   onPackageClicked() {
-    this.router.navigateByUrl('/screens/software-management/new');
+    this.router.navigateByUrl('/screens/remote-software-managements/new');
   }
 
   getPackageData() {

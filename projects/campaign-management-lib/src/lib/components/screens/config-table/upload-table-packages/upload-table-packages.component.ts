@@ -130,7 +130,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
   onEditClicked() { }
 
   onCreateClicked() {
-    this.router.navigateByUrl('/screens/campaign-management/upload-table-packages');
+    this.router.navigateByUrl('/screens/remote-software-management/upload-table-packages');
   }
   /*
     // jscpd:ignore-start
@@ -157,7 +157,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
     // jscpd:ignore-start
   */
   goBack() {
-    this.router.navigateByUrl('/screens/campaign-management/config-table-view');
+    this.router.navigateByUrl('/screens/remote-software-management/config-table-view');
   }
   
   onUploadClicked() {
@@ -320,7 +320,7 @@ export class UploadTablePackagesComponent implements OnInit, OnDestroy {
             }
           });
           successPopup.afterClosed().subscribe(() => {
-            this.router.navigate(['/screens/campaign-management/config-table-view']);
+            this.router.navigate(['/screens/remote-software-management/config-table-view']);
           });
         }));
       },

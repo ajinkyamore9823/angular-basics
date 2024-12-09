@@ -168,14 +168,14 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   uploadPermission:string = UserAuthority.PACKAGES.UPLOAD_CONTENT;
 
   onUploadFileClicked() {
-    this.router.navigateByUrl('/screens/software-management/new');
+    this.router.navigateByUrl('/screens/remote-software-managements/new');
   }
 
   /*
     // jscpd:ignore-start
   */
   onCreateBundleClicked() {
-    this.router.navigateByUrl('/screens/software-management/binary');
+    this.router.navigateByUrl('/screens/remote-software-managements/binary');
   }
 
   showCalender(element) {
@@ -238,7 +238,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   onExternalLinkClicked(element) {
     console.log(element);
     this.intercom.setPersist('selectedPackage', element);
-    this.router.navigateByUrl(`/screens/software-management/details/${element.Id}`);
+    this.router.navigateByUrl(`/screens/remote-software-managements/details/${element.Id}`);
   }
 
   mouseEnter(row) {

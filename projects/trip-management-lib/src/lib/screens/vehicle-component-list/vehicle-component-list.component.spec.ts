@@ -306,17 +306,17 @@ describe('VehicleComponentListComponent', () => {
     component.fleetId = 'test-fleet-id';
     component.onBackClick();
     expect(routerSpy).toHaveBeenCalledTimes(1);
-    expect(routerSpy).toHaveBeenCalledWith(['/screens/trip-mgmt/vehicle-monitoring/test-vin/test-fleet-id']);
+    expect(routerSpy).toHaveBeenCalledWith(['/screens/vehicle-mgmt/vehicle-monitoring/test-vin/test-fleet-id']);
   
     component.searchTextVin = null;
     component.onBackClick();
     expect(routerSpy).toHaveBeenCalledTimes(2);
-    expect(routerSpy).toHaveBeenCalledWith(['/screens/trip-mgmt/vehicle-monitoring/fleet/test-fleet-id']);
+    expect(routerSpy).toHaveBeenCalledWith(['/screens/vehicle-mgmt/vehicle-monitoring/fleet/test-fleet-id']);
   
     component.fleetId = null;
     component.onBackClick();
     expect(routerSpy).toHaveBeenCalledTimes(3);
-    expect(routerSpy).toHaveBeenCalledWith(['screens/trip-mgmt/vehicle-monitoring']);
+    expect(routerSpy).toHaveBeenCalledWith(['screens/vehicle-mgmt/vehicle-monitoring']);
   });
   describe('onDownloadClick', () => {
     it('should handle 404 error with Blob response', fakeAsync(() => {

@@ -65,7 +65,7 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
   };
 
   cancleClicked() {
-    this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+    this.router.navigateByUrl('/screens/identity-and-governance/role-privileges');
   }
 
 
@@ -163,7 +163,7 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
                 this.intercom.showToaster(updated_role_updated, updated_role_updated_desc, TOASTER_TYPES.SUCCESS);
                 this.intercom.setPersist('selectedRole', resp);
                 this.intercom.showToaster(updated_success, updated_role_updated_success, TOASTER_TYPES.SUCCESS);
-                this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+                this.router.navigateByUrl('/screens/identity-and-governance/role-privileges');
       
                 return resp;
               },
@@ -205,7 +205,7 @@ export class EditRoleScreenComponent implements OnInit, OnDestroy {
     this.selectedRole = this.intercom.getPersist('selectedRole');
         this.newRoleForm.controls['roleInput'].setValue(this.selectedRole.name)
     if (!this.selectedRole.name) {
-      this.router.navigateByUrl('/screens/role-mgmt/role-privileges');
+      this.router.navigateByUrl('/screens/identity-and-governance/role-privileges');
     }
 
 

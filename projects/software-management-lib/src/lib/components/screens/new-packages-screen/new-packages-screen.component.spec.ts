@@ -580,7 +580,7 @@ describe('NewPackagesScreenComponent', () => {
     
 
     // Verify that the router.navigate method is called with the expected route
-    //expect(routerMock.navigate).toHaveBeenCalledWith(['/screens/software-management/packages']);
+    //expect(routerMock.navigate).toHaveBeenCalledWith(['/screens/remote-software-managements/packages']);
 
     // Verify any other expected behavior or assertions based on the method implementation
   });

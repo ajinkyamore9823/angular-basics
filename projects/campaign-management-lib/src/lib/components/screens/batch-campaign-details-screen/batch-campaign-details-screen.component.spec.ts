@@ -94,10 +94,10 @@ describe('BatchCampaignDetailsScreenComponent', () => {
 
   it('should handle UI navigation', () => {
     component.onNewCampaignClicked();
-    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/campaign-management/software-new-campaign');
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/remote-software-management/software-new-campaign');
 
     component.onPrevClick();
-    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/campaign-management/software-list');
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/screens/remote-software-management/software-list');
   });
 
   it('should handle package operations', fakeAsync(() => {

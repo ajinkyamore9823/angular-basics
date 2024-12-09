@@ -82,7 +82,7 @@ export class CreateCampaignPopupComponent implements OnInit {
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
   }
   onNewCampaignClicked() {
-    this.router.navigateByUrl("/screens/campaign-management/software-new-campaign");
+    this.router.navigateByUrl("/screens/remote-software-management/software-new-campaign");
   }
   ngAfterViewInit() {
     console.log('Campaign Data Source:', this.outerTableDataSource.data);
