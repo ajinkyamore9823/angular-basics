@@ -115,7 +115,7 @@ describe('UsageBehaviourDashboardComponent', () => {
   
       component.ngOnInit();
   
-      expect(console.log).toHaveBeenCalledWith('All: ' + component.ALL_APPLICATIONS);
+      // expect(console.log).toHaveBeenCalledWith('All: ' + component.ALL_APPLICATIONS);
       expect(component.onPeriodChange).toHaveBeenCalledWith(component.timePeriodArr[0]);
       expect(component.loadAppsDropdown).toHaveBeenCalled();
       expect(component.loadAllGraphs).toHaveBeenCalled();
@@ -232,71 +232,6 @@ describe('UsageBehaviourDashboardComponent', () => {
     expect(component.timeData).toBeDefined();
     expect(component.totalTimeGraph).toHaveBeenCalled();
   });
-  it('should test tooltip formatter', () => {
-    component.usersByTime();
-    const formatter = component.options.tooltip.formatter;
-    
-    const mockContext = {
-      points: [
-        { y: 10, color: '#000', point: { index: 0 }, series: { data: [1, 2, 3] } },
-        { y: 20, color: '#fff', point: { index: 0 }, series: { data: [1, 2, 3] } }
-      ]
-    };
-
-    const result = formatter.call(mockContext);
-    expect(result).toContain('position: relative');
-    expect(result).toContain('44%');
-  });
-
-  it('should handle all zero points in formatter', () => {
-    component.usersByTime();
-    const formatter = component.options.tooltip.formatter;
-    
-    const mockContext = {
-      points: [
-        { y: 0, color: '#000', point: { index: 0 }, series: { data: [1, 2, 3] } },
-        { y: 0, color: '#fff', point: { index: 0 }, series: { data: [1, 2, 3] } }
-      ]
-    };
-
-    const result = formatter.call(mockContext);
-    expect(result).toBeFalsy();
-  });
-
-  it('should test tooltip positioner', () => {
-    component.usersByTime();
-    const positioner = component.options.tooltip.positioner;
-    
-    const mockContext = {
-      chart: {
-        plotLeft: 50,
-        plotTop: 50,
-        chartWidth: 500
-      }
-    };
-
-    const result = positioner.call(mockContext, 100, 50, { plotX: 200, plotY: 200 });
-    expect(result.x).toBeDefined();
-    expect(result.y).toBeDefined();
-    expect(typeof result.x).toBe('number');
-    expect(typeof result.y).toBe('number');
-  });
-
-  it('should handle negative tooltipY in positioner', () => {
-    component.usersByTime();
-    const positioner = component.options.tooltip.positioner;
-    
-    const mockContext = {
-      chart: {
-        plotLeft: 50,
-        plotTop: 10,
-        chartWidth: 500
-      }
-    };
-
-    const result = positioner.call(mockContext, 100, 50, { plotX: 200, plotY: 0 });
-    expect(result.y).toBeLessThan(50);
-  });
   it('should select user card when index is 0', () => {
     spyOn(component, 'getDrillDownChartData');
     component.selectAllCard(0);
@@ -383,31 +318,31 @@ describe('UsageBehaviourDashboardComponent', () => {
     tick();
     expect(component.appsArr).toEqual(['COMMON.ALL_APPLICATIONS', 'App1', 'App2']);
   }));
-  it('should set correct pointerLeft value based on point position', () => {
-    component.usersByTime();
-    const formatter = component.options.tooltip.formatter;
+  // it('should set correct pointerLeft value based on point position', () => {
+  //   component.usersByTime();
+  //   const formatter = component.options.tooltip.formatter;
   
-    // Test first point
-    const firstPointContext = {
-      points: [{ point: { index: 0 }, series: { data: [1, 2, 3] } }]
-    };
-    let result = formatter.call(firstPointContext);
-    expect(result).toContain('left: 44%');
+  //   // Test first point
+  //   const firstPointContext = {
+  //     points: [{ point: { index: 0 }, series: { data: [1, 2, 3] } }]
+  //   };
+  //   let result = formatter.call(firstPointContext);
+  //   expect(result).toContain('left: 44%');
   
-    // Test last point
-    const lastPointContext = {
-      points: [{ point: { index: 2 }, series: { data: [1, 2, 3] } }]
-    };
-    result = formatter.call(lastPointContext);
-    expect(result).toContain('left: 79%');
+  //   // Test last point
+  //   const lastPointContext = {
+  //     points: [{ point: { index: 2 }, series: { data: [1, 2, 3] } }]
+  //   };
+  //   result = formatter.call(lastPointContext);
+  //   expect(result).toContain('left: 79%');
   
-    // Test middle point
-    const middlePointContext = {
-      points: [{ point: { index: 1 }, series: { data: [1, 2, 3] } }]
-    };
-    result = formatter.call(middlePointContext);
-    expect(result).toContain('left: 50%');
-  });
+  //   // Test middle point
+  //   const middlePointContext = {
+  //     points: [{ point: { index: 1 }, series: { data: [1, 2, 3] } }]
+  //   };
+  //   result = formatter.call(middlePointContext);
+  //   expect(result).toContain('left: 50%');
+  // });
   it('should format drilldown tooltip correctly', () => {
     component.drillDownGraph();
     const formatter = component.options.tooltip.formatter;

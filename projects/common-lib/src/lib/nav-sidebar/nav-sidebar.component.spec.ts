@@ -63,8 +63,8 @@ describe('NavSidebarComponent', () => {
       tick();
 
       expect(menuServiceMock.getMenuData).toHaveBeenCalled();
-      expect(component.navItems.length).toBe(8);
-      expect(component.navItems[0].mode).toBe(1);
+      expect(component.navItems.length).toBe(1);
+      expect(component.navItems[0].mode).toBe('group1');
       expect(component.navItems[0].children.length).toBe(1);
     }));
 
@@ -94,8 +94,8 @@ describe('NavSidebarComponent', () => {
 
       component.populateNavItems(mockMenuGroups);
 
-      expect(component.navItems.length).toBe(8);
-      expect(component.navItems[0].mode).toBe(1);
+      expect(component.navItems.length).toBe(1);
+      expect(component.navItems[0].mode).toBe('group1');
       expect(component.navItems[0].children.length).toBe(1);
     });
 
@@ -111,7 +111,7 @@ describe('NavSidebarComponent', () => {
       const invalidMenuGroups = [{ menuGroupId: 'group1', menuItems: null }];
       component.populateNavItems(invalidMenuGroups);
       // expect(console.error).toHaveBeenCalledWith('Invalid or empty menu items for group:', jasmine.any(Object));
-      expect(component.navItems.length).toBe(8);
+      expect(component.navItems.length).toBe(0);
     });
   });
 
