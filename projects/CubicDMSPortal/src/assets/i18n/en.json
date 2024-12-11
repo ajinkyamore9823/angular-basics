@@ -420,6 +420,7 @@
     },
     "DEVICE_GROUP_MANAGEMENT": {
       "DASHBOARD": {
+        "DEVICE_GROUP_MGMT": "Device Group Management",
         "NEW_GROUP": "NEW GROUP",
         "EDIT_GROUP": "EDIT GROUP",
         "DEVICE_GROUP_NAME": "Device Group Name:",
@@ -1768,7 +1769,7 @@
         "VEHICLE_ACTIVE": "Vehicle active track session already exist.",
         "TRACKING_STOPPED": "Tracking stopped successfully for Trip_{{id}}",
         "TRIP_MANAGEMENT":"Trip Management",
-        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Vehicle Management >> Trip Management >> Trip Details >> Route",
+        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Vehicle Management > Vehicle Monitoring > Trips > Trip Details",
         "VIEW_DRIVER_SCORE":"View Driver Score",
         "MAX_SPEED":"Max Speed",
         "LITTER_FUEL":"Litre fuel",
