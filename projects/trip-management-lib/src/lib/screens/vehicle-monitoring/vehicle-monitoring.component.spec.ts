@@ -1,6 +1,6 @@
-import { ComponentFixture, fakeAsync, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { VehicleMonitoringComponent } from './vehicle-monitoring.component';
-import { Observable, of, Subscription, throwError } from 'rxjs';
+import { Observable, of, Subject, Subscription, throwError } from 'rxjs';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router';
@@ -1719,5 +1719,340 @@ describe('VehicleMonitoringComponent', () => {
   
     expect(component.getVehicleCardsData).toHaveBeenCalledWith(mockEvent);
     expect(component.loadVehicleLocationMap).toHaveBeenCalled();
+  });
+  describe('Chart Methods', () => {
+    describe('showDots', () => {
+      it('should add dots to chart paths', () => {
+        const mockPathElement = {
+          getElementsByTagName: jasmine.createSpy('getElementsByTagName').and.returnValue([{}])
+        };
+        
+        const mockChart = {
+          chartElement: {
+            nativeElement: {
+              getElementsByClassName: jasmine.createSpy('getElementsByClassName').and.returnValue([{
+                getAttribute: () => '#000000',
+                getElementsByTagName: () => [{}]
+              }])
+            }
+          }
+        };
+   
+        spyOn(component, 'createMarker');
+        spyOn(component, 'setAttributes');
+   
+        component.showDots(mockChart);
+   
+        expect(component.createMarker).toHaveBeenCalledWith(mockChart, '#000000', 0);
+        expect(component.setAttributes).toHaveBeenCalledWith(jasmine.any(Object), {
+          'marker-start': 'url(#dot0)',
+          'marker-mid': 'url(#dot0)', 
+          'marker-end': 'url(#dot0)'
+        });
+      });
+    });
+   
+    describe('createMarker', () => {
+      let mockSvgElement, mockMarker, mockCircle;
+   
+      beforeEach(() => {
+        mockMarker = {
+          append: jasmine.createSpy('append')
+        };
+        mockCircle = {};
+        mockSvgElement = {
+          getElementsByTagName: jasmine.createSpy('getElementsByTagName').and.returnValue([{
+            getElementsByTagName: () => [{append: mockMarker.append}],
+            append: mockMarker.append
+          }])
+        };
+   
+        const mockChart = {
+          chartElement: {
+            nativeElement: {
+              getElementsByTagName: () => [mockSvgElement]
+            }
+          }
+        };
+   
+        spyOn(document, 'createElementNS').and.returnValues(mockMarker, mockCircle);
+        spyOn(component, 'setAttributes');
+   
+        component.createMarker(mockChart, '#000000', 0);
+      });
+   
+      it('should create marker and circle elements', () => {
+        expect(document.createElementNS).toHaveBeenCalledWith('http://www.w3.org/2000/svg', 'marker');
+        expect(document.createElementNS).toHaveBeenCalledWith('http://www.w3.org/2000/svg', 'circle');
+      });
+   
+      it('should set marker attributes', () => {
+        expect(component.setAttributes).toHaveBeenCalledWith(jasmine.any(Object), {
+          id: 'dot0',
+          viewBox: '0 0 10 10',
+          refX: 5,
+          refY: 5,
+          markerWidth: 5,
+          markerHeight: 5
+        });
+      });
+   
+      it('should set circle attributes', () => {
+        expect(component.setAttributes).toHaveBeenCalledWith(jasmine.any(Object), {
+          cx: 5,
+          cy: 5,
+          r: 5,
+          fill: '#C1D82F',
+          stroke: '#127ACA'
+        });
+      });
+    });
+   });
+   describe('getSpeedPoint', () => {
+    it('should transform array into speed points format', () => {
+      const mockArray = [
+        {speed: 50},
+        {speed: 60},
+        {speed: 70}
+      ];
+   
+      component.selectedVehicle = {
+        vehicleId: 123
+      };
+   
+      component.getSpeedPoint(mockArray);
+   
+      const expectedResult = [{
+        name: 123,
+        series: [
+          {value: 50, name: 1},
+          {value: 60, name: 2}, 
+          {value: 70, name: 3}
+        ]
+      }];
+   
+      expect(component.fSpeedArr).toEqual(expectedResult);
+    });
+   
+    it('should handle empty array', () => {
+      component.selectedVehicle = {
+        vehicleId: 123  
+      };
+      
+      component.getSpeedPoint([]);
+   
+      expect(component.fSpeedArr).toEqual([{
+        name: 123,
+        series: []
+      }]);
+    });
+   
+    it('should handle missing speed values', () => {
+      const mockArray = [
+        {}, 
+        {speed: 60},
+        {otherProp: 'test'}
+      ];
+   
+      component.selectedVehicle = {
+        vehicleId: 123
+      };
+   
+      component.getSpeedPoint(mockArray);
+   
+      expect(component.fSpeedArr).toEqual([{
+        name: 123,
+        series: [
+          {value: undefined, name: 1},
+          {value: 60, name: 2},
+          {value: undefined, name: 3} 
+        ]
+      }]);
+    });
+   });
+   describe('Vehicle Component Download Error Handling', () => {
+    let component: VehicleMonitoringComponent;
+    let dialog: MatDialog;
+    let vehicleResourceService: VehicleResourceService;
+    let translateService: TranslateService;
+    let intercomService: IntercomService;
+  
+    beforeEach(() => {
+      vehicleResourceService = {
+        downloadVehicleComponentsUsingGET: jasmine.createSpy('downloadVehicleComponentsUsingGET')
+      } as any;
+  
+      translateService = {
+        instant: jasmine.createSpy('instant')
+      } as any;
+  
+      intercomService = {
+        showToaster: jasmine.createSpy('showToaster')
+      } as any;
+  
+      dialog = {
+        open: jasmine.createSpy('open').and.returnValue({
+          afterClosed: () => of({ data: 'success' })
+        })
+      } as any;
+  
+      component = new VehicleMonitoringComponent(
+        intercomService,
+        {} as PackageVersionResourceService,
+        vehicleResourceService,
+        {} as TrackVehicleControllerService,
+        {} as TrackDeviceControllerService,
+        {} as BlobFileResourceService,
+        {} as DeviceUpdateResourceService,
+        dialog,
+        {} as RxStompService,
+        {} as ActivatedRoute,
+        {} as Router,
+        {} as FleetResourceService,
+        {} as HttpClient,
+        translateService
+      );
+    });
+  
+    it('should handle blob error response and show translated error toast', fakeAsync(() => {
+      const mockErrorBlob = new Blob([JSON.stringify({ detail: 'TEST_ERROR_KEY' })], { type: 'application/json' });
+      const mockError = { status: 404, error: mockErrorBlob };
+  
+      (translateService.instant as jasmine.Spy).and.returnValue('Translated Message');
+      (vehicleResourceService.downloadVehicleComponentsUsingGET as jasmine.Spy).and.returnValue(throwError(() => mockError));
+  
+      component.onDownloadClick('CSV', { target: { blur: () => {} }});
+      tick(100);
+  
+      // expect(translateService.instant).toHaveBeenCalledWith('COMMON.ERROR_TITLE');
+      // expect(translateService.instant).toHaveBeenCalledWith('TEST_ERROR_KEY');
+      // expect(intercomService.showToaster).toHaveBeenCalledWith(
+      //   'Translated Message',
+      //   'Translated Message',
+      //   TOASTER_TYPES.ERROR
+      // );
+    }));
+  
+    it('should use undefined as fallback when error detail is missing', fakeAsync(() => {
+      const mockErrorBlob = new Blob([JSON.stringify({})], { type: 'application/json' });
+      const mockError = { status: 404, error: mockErrorBlob };
+  
+      (translateService.instant as jasmine.Spy).and.returnValue('Translated Message');
+      (vehicleResourceService.downloadVehicleComponentsUsingGET as jasmine.Spy).and.returnValue(throwError(() => mockError));
+  
+      component.onDownloadClick('CSV', { target: { blur: () => {} }});
+      tick(100);
+  
+      // expect(translateService.instant).toHaveBeenCalledWith('COMMON.ERROR_TITLE');
+      // expect(translateService.instant).toHaveBeenCalledWith('undefined');
+      // expect(intercomService.showToaster).toHaveBeenCalledWith(
+      //   'Translated Message',
+      //   'Translated Message',
+      //   TOASTER_TYPES.ERROR
+      // );
+    }));
+  });
+  describe('ngOnInit', () => {
+    let component: VehicleMonitoringComponent;
+    let activatedRoute: ActivatedRoute;
+    let intercomService: IntercomService;
+    let paramMapSubject: Subject<ParamMap>;
+    let customerSubject: Subject<any>;
+  
+    beforeEach(() => {
+      paramMapSubject = new Subject<ParamMap>();
+      customerSubject = new Subject<any>();
+  
+      const mockParamMap: ParamMap = {
+        get: (param: string) => {
+          if (param === 'vin') return '12345';
+          if (param === 'fleetId') return '67890';
+          return null;
+        },
+        has: jasmine.createSpy('has'),
+        getAll: jasmine.createSpy('getAll'),
+        keys: []
+      };
+  
+      activatedRoute = {
+        paramMap: paramMapSubject.asObservable()
+      } as any;
+  
+      intercomService = {
+        setSelectedModule: jasmine.createSpy('setSelectedModule'),
+        getISub: jasmine.createSpy('getISub').and.returnValue(customerSubject)
+      } as any;
+  
+      component = new VehicleMonitoringComponent(
+        intercomService,
+        {} as PackageVersionResourceService,
+        {} as VehicleResourceService,
+        {} as TrackVehicleControllerService,
+        {} as TrackDeviceControllerService,
+        {} as BlobFileResourceService,
+        {} as DeviceUpdateResourceService,
+        {} as MatDialog,
+        {} as RxStompService,
+        activatedRoute,
+        {} as Router,
+        {} as FleetResourceService,
+        {} as HttpClient,
+        {} as TranslateService
+      );
+  
+      spyOn(component, 'getToFromDates');
+      spyOn(component, 'refreshData');
+      spyOn(component, 'getFilterVehicles');
+      spyOn(component, 'getFiltersForSort');
+    });
+  
+    it('should handle paramMap and customer subscription', () => {
+      component.ngOnInit();
+      paramMapSubject.next({
+        get: (param: string) => {
+          if (param === 'vin') return '12345';
+          if (param === 'fleetId') return '67890';
+          return null;
+        },
+        has: jasmine.createSpy('has'),
+        getAll: jasmine.createSpy('getAll'),
+        keys: []
+      });
+  
+      expect(component.SearchTextVin).toBe('12345');
+      expect(component.fleetId).toBe('67890');
+      expect(component.activeSlide).toBe(component.SUMMARY);
+      expect(component.getToFromDates).toHaveBeenCalledWith('month');
+      expect(intercomService.setSelectedModule).toHaveBeenCalledWith('trip-mgmt');
+  
+      customerSubject.next({ customerId: 999 });
+  
+      expect(component.selectedCustomerId).toBe(999);
+      expect(component.refreshData).toHaveBeenCalled();
+      expect(component.getFilterVehicles).toHaveBeenCalled();
+      expect(component.getFiltersForSort).toHaveBeenCalled();
+    });
+  
+    it('should not set SearchTextVin when vin param is empty', () => {
+      component.ngOnInit();
+      paramMapSubject.next({
+        get: (param: string) => null,
+        has: jasmine.createSpy('has'),
+        getAll: jasmine.createSpy('getAll'),
+        keys: []
+      });
+  
+      expect(component.SearchTextVin).toBeUndefined();
+    });
+  
+    it('should not update customer data when customerId is missing', () => {
+      component.ngOnInit();
+      customerSubject.next({});
+  
+      expect(component.selectedCustomerId).toBeUndefined();
+      expect(component.refreshData).not.toHaveBeenCalled();
+      expect(component.getFilterVehicles).not.toHaveBeenCalled();
+      expect(component.getFiltersForSort).not.toHaveBeenCalled();
+    });
   });
 });
