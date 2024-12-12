@@ -193,8 +193,10 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      this.selectedCustomerId = data.customerId
-      this.onRadioPackageclick();
+      this.selectedCustomerId = data?.customerId;
+      if (this.selectedCustomerId) {
+        this.onRadioPackageclick();
+      }
     });
     console.log("ngoninit called")
     this.queueService.getAccountDetailsUsingGET().subscribe((userDetails: any) => {
@@ -444,7 +446,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   onRadioPackageclick() {
     this.searchQuery = '';
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, this.selectedCustomerId,null, null,0, 1000).subscribe((data: any) => {
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, this.selectedCustomerId, null, null, 0, 1000).subscribe((data: any) => {
       this.content = this.content = this.mapPackageDetails(data.content);
       this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
       this.dataSource1 = this.content; // Stored for sorting
@@ -453,10 +455,10 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
       this.totalPackage = this.content.length;
       console.log("data", data);
       console.log("Transformed content array:", this.content);
-    console.log('Package Version Object:',this.content[0].packageVersionId);
-    this.anyCheckboxSelected();
+      this.selectedPackageVersionId = this.content[0].Id; // Assuming you want to select the first package version by default
+      // console.log('Package Version Object:',this.content[0]?.packageVersionId);
+      this.anyCheckboxSelected();
     });
-    this.selectedPackageVersionId = this.content[0].Id; // Assuming you want to select the first package version by default
     this.anyCheckboxSelected();
   }
 
