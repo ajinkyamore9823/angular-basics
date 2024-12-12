@@ -1798,7 +1798,7 @@
       },
       "EDIT": {
         "VEHICLE_MANAGEMENT": "Vehicle Management",
-        "BREADCRUMB": "Vehicle Management > Vehicle monitoring > Edit Vehicle",
+        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring > Edit Vehicle",
         "FRIENDLY_NAME": "Friendly Name:",
         "REGISTRATION_NO": "Registration No",
         "EDIT_VEHICLE": "Edit Vehicle",
@@ -1820,7 +1820,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Vehicle Monitoring",
-        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring > Status > Components List",
+        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring > Summary > Components List",
         "COMPONENTS_LIST": "Components List",
         "CONFIRM_DOWNLOAD": "Confirm Download",
         "SORT_BY": "Sort by",
@@ -2887,7 +2887,7 @@
       "ENTER_LEAF_CA_PREFIX": "Enter Leaf CA Prefix"
     },
     "DOWNLOAD_CERTIFICATE": {
-      "DOWNLOAD_CERTIFICATE": "Download Device Cretificate",
+      "DOWNLOAD_CERTIFICATE": "Download Device Certificate",
       "GET_CERTIFICATE": "Get Certificate",
       "CERTIFICATE_TYPE": "Certificate Type",
       "CERTIFICATE_NAME": "Certificate Name",
