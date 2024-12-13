@@ -29,45 +29,52 @@ export class SelectSearchComponent implements OnInit, OnChanges {
   dataFound = false;
   @Input() maxSelection: any;
   @Input() showSelectAll = true;
+  private documentClickHandler: any;
   constructor(private translate:TranslateService) {
     // this.isSelectAll = false;
   }
 
   ngOnInit(): void {
-    console.log(this)
-    this.options = this.options ? this.options : [];
-    this.dataFound = this.options.length > 0 ? true : false;
-    this.optionArray = this.options ? this.options : [];
-    this.optionCheckArr = []
-    this.searchPlaceholder = this.searchPlaceholder ? this.searchPlaceholder : 'COMMON.SEARCH';
+    this.options = this.options || [];
+    this.dataFound = this.options.length > 0;
+    this.optionArray = [...this.options];
+    this.optionCheckArr = [];
+    this.searchPlaceholder = this.searchPlaceholder || 'COMMON.SEARCH';
+
+    // Initialize selections from parent component
     this.options.forEach((item) => {
-      const isAvailable = this.selectedOptionArr.find(el => el[this.key] === item[this.key])
-      this.optionCheckArr.push({
+      const option = {
         [this.key]: item[this.key],
         [this.valueKey]: item[this.valueKey],
-        selected: isAvailable && isAvailable.selected ? true : false
-      });
+        selected: item.selected || false
+      };
+      this.optionCheckArr.push(option);
+      if(option.selected) {
+        this.selectedOptionArr.push(item);
+      }
     });
 
-    document.addEventListener('click', (e) => {
-      if (this.menu && !this.menu.nativeElement.contains(e.target)) {
-        this.showMenu = false;
-      } else {
-        // this.showMenu = true;
-      }
-      if (document.getElementsByClassName("menu-option-wrapper").length === 0) {
-        this.optionCheckArr = this.optionArray;
-      }
-    });
-    console.log(55555555 ,this.value, this.selectedLabel)
-    if (this.selectedLabel == undefined || this.selectedLabel == null) {
-      if (this.value) {
-        this.selectedLabel = this.value;
-      } else {
-        this.selectedLabel = 'COMMON.SELECT';
-      }
+    // Set initial dropdown state
+    if(this.selectedOptionArr.length > 0) {
+      this.selectedLabel = `${this.selectedOptionArr.length} ${this.dropdownName} selected`;
+    } else {
+      this.selectedLabel = 'COMMON.SELECT';
     }
 
+    // Keep reference of all options
+    if(document.getElementsByClassName("menu-option-wrapper").length === 0) {
+      this.optionCheckArr = [...this.optionArray];
+    }
+    this.documentClickHandler = (e: any) => {
+      if (this.menu && !this.menu.nativeElement.contains(e.target)) {
+        this.showMenu = false;
+      }
+    };
+
+    document.addEventListener('click', this.documentClickHandler);
+  }
+  ngOnDestroy(): void {
+    document.removeEventListener('click', this.documentClickHandler);
   }
 
   checkIfAllSelected() {

@@ -142,7 +142,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
       value: 'Action Taken By'
     }
   ];
-  selectedtableColumns = [];
+  selectedtableColumns : any;
   selectedTableColumn: any = "7 : Values Selected";
   selectedFacility: 1;
   showMtCheckbox = true;
@@ -215,7 +215,12 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     this.intercom.setSelectedModule('software-mgmt');
     // this.getPackagesData();
     this.breadHeight = this.intercom.getPersist('breadHeight');
-  
+
+    this.selectedtableColumns = this.defaultDisplayedColumn.join(',');
+    this.packageOptions = this.packageOptions.map(opt => ({
+      ...opt,
+      selected: this.defaultDisplayedColumn.includes(opt.value)
+    }));
   }
   /*
     // jscpd:ignore-end
