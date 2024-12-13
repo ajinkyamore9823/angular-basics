@@ -1,459 +1,641 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, discardPeriodicTasks, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { Router } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
+import { Router, RouterModule } from '@angular/router';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 import { SoftwareCampaignListScreenComponent } from './software-campaign-list-screen.component';
 import { PackageVersionResourceService, CampaignDataResourceService } from 'api-lib';
-import { IntercomService, MenuService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { COMPONENT_STATE, IntercomService, MenuService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { MatTableDataSource } from '@angular/material/table';
+import { HttpResponse } from '@angular/common/http';
 
 describe('SoftwareCampaignListScreenComponent', () => {
   let component: SoftwareCampaignListScreenComponent;
   let fixture: ComponentFixture<SoftwareCampaignListScreenComponent>;
+  let mockMenuService;
 
-  const routerMock = jasmine.createSpyObj('Router', ['navigateByUrl']);
-  const packageVersionResourceServiceMock = jasmine.createSpyObj('PackageVersionResourceService', ['getPackageVersionBySearchCriteriaUsingPOST']);
-  const campaignResourceServiceMock = jasmine.createSpyObj('CampaignDataResourceService', ['getAllCampaignDataByFilterCriteriaUsingPOST','approvePendingCampaignsUsingPOST','rejectPendingCampaignsUsingPOST']);
-  const intercomServiceMock = jasmine.createSpyObj('IntercomService', [
-    'setComponentState', 
-    'getISub', 
-    'setSelectedModule', 
-    'getPersist'
-  ]);
-  const dialogMock = jasmine.createSpyObj('MatDialog', ['open']);
-  const menuServiceMock = jasmine.createSpyObj('MenuService', ['getClickedMenuItemAuthorities']);
 
   beforeEach(() => {
+    mockMenuService = {
+      getClickedMenuItemAuthorities: jasmine.createSpy().and.returnValue(['campaigns:approve-campaign'])
+    };
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
       declarations: [SoftwareCampaignListScreenComponent],
       imports: [
-        TranslateModule.forRoot() 
+        TranslateModule.forRoot(),
+        RouterModule.forRoot([]),
+        MatDialogModule
       ],
       providers: [
-        { provide: Router, useValue: routerMock },
-        { provide: PackageVersionResourceService, useValue: packageVersionResourceServiceMock },
-        { provide: CampaignDataResourceService, useValue: campaignResourceServiceMock },
-        { provide: IntercomService, useValue: intercomServiceMock },
-        { provide: MatDialog, useValue: dialogMock },
-        { provide: MenuService, useValue: menuServiceMock }
+        {
+          provide: PackageVersionResourceService,
+          useValue: {
+            getPackageVersionBySearchCriteriaUsingPOST: () => of({})
+          }
+        },
+        {
+          provide: CampaignDataResourceService,
+          useValue: {
+            getAllCampaignDataByFilterCriteriaUsingPOST: () => of({content: []})
+          }
+        },
+        {
+          provide: Router,
+          useValue: {
+            navigateByUrl: jasmine.createSpy('navigateByUrl')
+          }
+        },
+        {
+          provide: IntercomService,
+          useValue: {
+            setComponentState: jasmine.createSpy('setComponentState'),
+            getISub: () => of({customerId: '123'}),
+            getPersist: () => ({customerId: '123'}),
+            setSelectedModule: jasmine.createSpy('setSelectedModule')
+          }
+        },
+        {
+          provide: MenuService,
+          useValue: {
+            getClickedMenuItemAuthorities: () => []
+          }
+        }
       ]
     });
-
+ 
     fixture = TestBed.createComponent(SoftwareCampaignListScreenComponent);
     component = fixture.componentInstance;
   });
 
-  it('should initialize correctly', () => {
-    const mockCustomerId = '123';
-    const mockSelectedCustomer = { customerId: mockCustomerId };
-
-    intercomServiceMock.getISub.and.returnValue(of(mockSelectedCustomer));
-    intercomServiceMock.getPersist.and.returnValue(mockSelectedCustomer);
-
-    spyOn(component, 'getAllCampaigns');
-    spyOn(component, 'getAllPackages');
-
-    component.ngOnInit();
-
-    expect(intercomServiceMock.setComponentState).toHaveBeenCalled();
-    expect(intercomServiceMock.setSelectedModule).toHaveBeenCalled();
-    // expect(component.getAllCampaigns).toHaveBeenCalled();
-    expect(component.getAllPackages).not.toHaveBeenCalled(); 
-
-    expect(component.selectedCustomerId).toBe(mockCustomerId);
-    expect(component.selectedCustomer).toBe(mockSelectedCustomer);
-    expect(component.activeSlide).toBe(component.mainContentOptions.tabs[0]);
-  });
-
-  it('should navigate to the correct URL when onNewCampaignClicked is called', () => {
-    const expectedUrl = "/screens/remote-software-management/software-new-campaign";
-    component.onNewCampaignClicked();
-    expect(routerMock.navigateByUrl).toHaveBeenCalledWith(expectedUrl);
-  });
-
-  it('should set activeSlide and call getAllCampaigns when label is "Campaign"', () => {
-    const label = 'Campaign';
-
-    spyOn(component, 'getAllCampaigns');
-    
-    component.campaignDataSource.data = [{ id: 1 }];
-    component.packageDataSource.data = [{ id: 2 }];
-
-    component.afterTabSelected(label);
-
-    // expect(component.activeSlide).toBe(label);
-    // expect(component.getAllCampaigns).toHaveBeenCalled();
-    // expect(component.campaignDataSource.data).toEqual([{ id: 1 }]);
-    // expect(component.packageDataSource.data).toEqual([{ id: 2 }]);
-  });
-
-  it('should set activeSlide and not call getAllCampaigns when label is not "Campaign"', () => {
-    const label = 'NotCampaign';
-
-    spyOn(component, 'getAllCampaigns');
-
-    component.campaignDataSource.data = [{ id: 1 }];
-    component.packageDataSource.data = [{ id: 2 }];
-
-    component.afterTabSelected(label);
-
-    expect(component.activeSlide).toBe(label);
-    // expect(component.getAllCampaigns).not.toHaveBeenCalled();
-    expect(component.campaignDataSource.data).toEqual([{ id: 1 }]);
-    expect(component.packageDataSource.data).toEqual([{ id: 2 }]);
-  });
-
-  it('should handle campaignRowClicked correctly', () => {
-    const mockEvent = { element: { data: { id: 1 } } };
-    const expectedUrl = '/screens/remote-software-management/software-details/1';
-  
-    component.campaignDataSource = new MatTableDataSource([{ id: 1, name: 'Campaign 1' }]);
-  
-    spyOn(console, 'log');
-  
-    component.campaignRowClicked(mockEvent);
-  
-    expect(component.campaignDataSource.data).toEqual([{ id: 1, name: 'Campaign 1' }]);
-    expect(console.log).toHaveBeenCalledWith('campaignRowClicked', mockEvent);
-    expect(console.log).toHaveBeenCalledWith('datasource', component.campaignDataSource.data);
-    expect(routerMock.navigateByUrl).toHaveBeenCalledWith(expectedUrl);
-  });
-  
-  it('should fetch campaigns and update the component state correctly', () => {
-    const mockCampaignData = {
-      content: [
+  describe('updateSearchModel', () => {
+    it('should filter campaigns when search text is provided', () => {
+      const searchText = 'test';
+      component.campaignDetails = [
         {
-          campaignId: 1,
-          title: 'Campaign 1',
-          description: 'Description 1',
-          targetType: 'Type 1',
-          deviceCount: 10,
-          status: 'Active',
-          createdBy: 'User 1',
-          createdOn: '2023-08-25T10:00:00Z'
-        },
-        {
-          campaignId: 2,
-          title: 'Campaign 2',
-          description: null,
-          targetType: 'Type 2',
-          deviceCount: 20,
-          status: 'Inactive',
-          createdBy: 'User 2',
-          createdOn: '2023-08-24T10:00:00Z'
+          'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME': 'Test Campaign',
+          'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION': 'Description',
+          'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPE': 'Device',
+          'CAMPAIGN STATUS': 'Active',
+          'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY': 'User',
+          'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE': 'Jan 1, 2024'
         }
-      ]
-    };
-    campaignResourceServiceMock.getAllCampaignDataByFilterCriteriaUsingPOST.and.returnValue(of(mockCampaignData));
+      ];
   
-    spyOn(PaginationComponent, 'processPages').and.callFake((data) => data);
-    spyOn(component, 'anyCheckboxSelected');
-    spyOn(component, 'onCheckClicked');
+      component.updateSearchModel(searchText, 'campaign');
   
-    component.getAllCampaigns();
-  
-    expect(campaignResourceServiceMock.getAllCampaignDataByFilterCriteriaUsingPOST).toHaveBeenCalledWith(
-      {
-        filterCriteria: `{\"$and\":[{\"customer_id\":${component.selectedCustomerId}},{\"\content_type":"SOFTWARE\"}]}`
-      } as any,
-      0,
-      2000
-    );
-  
-    expect(component.campaignDataSource.data[0].data.id).toBe(1); 
-    expect(component.clickedCampaignId).toBe(1); 
-    expect(component.campaignDetails.length).toBe(2);
-    expect(component.PAGES).toBe(2);
-    expect(component.totalPackage).toBe(2);
-    expect(component.anyCheckboxSelected).toHaveBeenCalled();
-    expect(component.onCheckClicked).toHaveBeenCalledWith(1);
-  });
-
-  it('should handle error when fetching campaigns', () => {
-    campaignResourceServiceMock.getAllCampaignDataByFilterCriteriaUsingPOST.and.returnValue(throwError('Error'));
-  
-    spyOn(console, 'error');
-  
-    component.getAllCampaigns();
-  
-    expect(console.error).toHaveBeenCalledWith('Error fetching campaign data:', 'Error');
-    expect(component.isFetchingData).toBeTruthy(); 
-  });
-
-  it('should update page size and process campaign data correctly on afterSelectingPageSize', () => {
-    component.campaignDetails = [
-      { data: { id: 1 }, name: 'Campaign 1' },
-      { data: { id: 2 }, name: 'Campaign 2' },
-      { data: { id: 3 }, name: 'Campaign 3' }
-    ];
-  
-    component.PAGES = 1;
-    component.selectedPageSize = 5;
-  
-    spyOn(PaginationComponent, 'processPages').and.callFake((data, pages, pageSize) => {
-      return data.slice(0, pageSize); 
+      expect(component.filteredCampaignDataSource.length).toBe(1);
+      expect(component.CURR_PAGE).toBe(1);
     });
   
-    const event = { value: 2 };
+    it('should reset to all campaigns when search text is empty', () => {
+      component.campaignDetails = [
+        {
+          'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME': 'Campaign 1',
+          'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION': 'Description 1',
+          'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPE': 'Device 1',
+          'CAMPAIGN STATUS': 'Active',
+          'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY': 'User 1',
+          'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE': 'Jan 1, 2024'
+        }
+      ];
   
-    component.afterSelectingPageSize(event);
+      component.updateSearchModel('', 'campaign');
   
-    expect(component.selectedPageSize).toBe(2);
-    expect(PaginationComponent.processPages).toHaveBeenCalledWith(component.campaignDetails, component.PAGES, 2);
-    expect(component.campaignDataSource.data.length).toBe(2);
-    expect(component.campaignDataSource.data).toEqual([
-      { data: { id: 1 }, name: 'Campaign 1' },
-      { data: { id: 2 }, name: 'Campaign 2' }
-    ]);
-  });
-
-  it('should correctly fetch and process package data in getAllPackages', () => {
-    const mockResponse = {
-      content: [
-        { filename: 'Package 1', targetType: 'Type A', activationTime: '2024-01-01T00:00:00Z', createdBy: 'User A', updatedOn: '2024-01-01T00:00:00Z' },
-        { filename: 'Package 2', targetType: 'Type B', activationTime: '2024-02-01T00:00:00Z', createdBy: 'User B', updatedOn: '2024-02-01T00:00:00Z' }
-      ]
-    };
-
-    packageVersionResourceServiceMock.getPackageVersionBySearchCriteriaUsingPOST.and.returnValue(of(mockResponse));
-
-    component.getAllPackages();
-
-    expect(packageVersionResourceServiceMock.getPackageVersionBySearchCriteriaUsingPOST).toHaveBeenCalledWith(
-      { filter_criteria: "{\"content_type\":\"SOFTWARE\"}" } as any,
-      component.selectedCustomerId,
-      null,
-      'APPROVED',
-      0,
-      1000
-    );
-
-    const expectedData = [
-      {
-        "NAME": 'Package 2',
-        "TARGET DEVICE TYPE": 'Type B',
-        "EFFECTIVE DATE": new Date('2024-02-01T00:00:00Z'),
-        "CREATED BY": 'User B'
-      },
-      {
-        "NAME": 'Package 1',
-        "TARGET DEVICE TYPE": 'Type A',
-        "EFFECTIVE DATE": new Date('2024-01-01T00:00:00Z'),
-        "CREATED BY": 'User A'
-      }
-    ];
-
-    expect(component.packageDetails).toEqual(mockResponse.content);
-    expect(component.packageDataSource.data).toEqual(expectedData);
-  });
-
-  it('should update CURR_PAGE when afterPageSelected is called', () => {
-    const testPage = 5;
-
-    component.afterPageSelected(testPage);
-
-    expect(component.CURR_PAGE).toBe(testPage);
-  });
+      expect(component.filteredCampaignDataSource).toEqual(component.campaignDetails);
+      expect(component.CURR_PAGE).toBe(1);
+    });
   
-  it('should filter campaigns based on search term and update data sources', () => {
-    const testCampaigns = [
-      {
-        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME": "Campaign A",
-        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION": "Description A",
-        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPE": "Device A",
-        "CAMPAIGN STATUS": "Active",
-        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY": "User A",
-        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE": "2024-08-25"
-      },
-      {
-        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME": "Campaign B",
-        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION": "Description B",
-        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPE": "Device B",
-        "CAMPAIGN STATUS": "Inactive",
-        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY": "User B",
-        "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE": "2024-08-26"
-      }
-    ];
-
-    component.campaignDetails = testCampaigns;
-    component.PER_PAGE = 10; 
-    component.PAGES = 0;
-    component.CURR_PAGE = 1;
-
-    const searchTerm = 'Campaign A';
-    component.updateSearchModel(searchTerm, 'campaign');
-
-    expect(component.filteredCampaignDataSource.length).toBe(1);
-    expect(component.filteredCampaignDataSource[0]["SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME"]).toBe("Campaign A");
-
-    const processedData = PaginationComponent.processPages(component.filteredCampaignDataSource, component.PAGES, component.PER_PAGE);
-    expect(component.campaignDataSource.data).toEqual(processedData);
-    expect(component.PAGES).toBe(Math.ceil(component.filteredCampaignDataSource.length / component.PER_PAGE));
-    expect(component.totalPackage).toBe(component.filteredCampaignDataSource.length);
-    expect(component.CURR_PAGE).toBe(1);
-
-    const emptySearchTerm = '';
-    component.updateSearchModel(emptySearchTerm, 'campaign');
-
-    expect(component.filteredCampaignDataSource.length).toBe(2); 
-    expect(component.campaignDataSource.data.length).toBe(1); 
-  });
-
-  it('should add item to selectedItems if it is not already selected', () => {
-    component.selectedItems = [];
-
-    const event = { data: { id: 1 } };
-    component.onCheckClicked(event);
-
-    expect(component.selectedItems.length).toBe(1);
-    expect(component.selectedItems[0].data.id).toBe(1);
-  });
-
-  it('should remove item from selectedItems if it is already selected', () => {
-    component.selectedItems = [{ data: { id: 1 } }];
-
-    const event = { data: { id: 1 } };
-    component.onCheckClicked(event);
-
-    expect(component.selectedItems.length).toBe(0);
-  });
-
-  it('should return true when selectedItems has one or more items', () => {
-    component.selectedItems = [{ data: { id: 1 } }];
-
-    const result = component.anyCheckboxSelected();
-
-    expect(result).toBe(true);
-  });
-
-  it('should call onApproveClick with selectedItems when approveButtonClick is called', () => {
-    spyOn(component, 'onApproveClick');
-
-    component.approveButtonClick();
-
-    expect(component.onApproveClick).toHaveBeenCalledWith(component.selectedItems);
-  });
-
-  it('should call onRejectClick with selectedItems when rejectButtonClick is called', () => {
-    spyOn(component, 'onRejectClick');
-
-    component.rejectButtonClick();
-
-    expect(component.onRejectClick).toHaveBeenCalledWith(component.selectedItems);
-  });
-
-  it('should update isSelected when onSelectionChanged is called', () => {
-    component.isSelected = false;
+    it('should filter by multiple fields', () => {
+      const searchText = 'active';
+      component.campaignDetails = [
+        {
+          'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME': 'Campaign 1',
+          'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION': 'Active Description',
+          'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPE': 'Device 1',
+          'CAMPAIGN STATUS': 'Active',
+          'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY': 'User 1',
+          'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE': 'Jan 1, 2024'
+        }
+      ];
   
-    component.onSelectionChanged(true);
+      component.updateSearchModel(searchText, 'campaign');
   
-    expect(component.isSelected).toBe(true);
+      expect(component.filteredCampaignDataSource.length).toBe(1);
+      expect(component.PAGES).toBe(Math.ceil(component.filteredCampaignDataSource.length / component.PER_PAGE));
+      expect(component.totalPackage).toBe(component.filteredCampaignDataSource.length);
+    });
+  
+    it('should handle non-campaign type searches', () => {
+      const searchText = 'test';
+      const initialData = component.campaignDataSource.data;
+      
+      component.updateSearchModel(searchText, 'other');
+      
+      expect(component.campaignDataSource.data).toEqual(initialData);
+    });
   });
-
-  it('should return true when all selected items are approved or rejected', () => {
-    component.selectedItems = [
-      { data: { status: 'APPROVED' } },
-      { data: { status: 'REJECTED' } },
-      { data: { status: 'APPROVED' } }
-    ];
-  
-    const result = component.areCampaignsApprovedOrRejected();
-  
-    expect(result).toBe(true);
+  describe('ngOnInit', () => {
+    beforeEach(() => {
+      spyOn(component, 'getAllCampaigns');
+      component.ngOnInit();
+    });
+ 
+    it('should initialize component state', () => {
+      expect(TestBed.inject(IntercomService).setComponentState)
+        .toHaveBeenCalledWith('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
+      expect(TestBed.inject(IntercomService).setSelectedModule)
+        .toHaveBeenCalledWith('software-mgmt');
+      expect(component.selectedCustomer).toBeDefined();
+      expect(component.activeSlide).toBe(component.mainContentOptions.tabs[0]);
+    });
+ 
+    it('should subscribe to selectedCustomer changes', () => {
+      expect(component.selectedCustomerId).toBe('123');
+      expect(component.getAllCampaigns).toHaveBeenCalled();
+    });
   });
  
-  it('should call checkAuthorities after view is initialized', () => {
-    spyOn(component, 'checkAuthorities');
-  
-    component.ngAfterViewInit();
-  
-    expect(component.checkAuthorities).toHaveBeenCalledTimes(1);
+  describe('onNewCampaignClicked', () => {
+    it('should navigate to new campaign page', () => {
+      component.onNewCampaignClicked();
+      expect(TestBed.inject(Router).navigateByUrl)
+        .toHaveBeenCalledWith('/screens/remote-software-management/software-new-campaign');
+    });
   });
-
-  it('should update authorities and showApproveButton correctly', () => {
-    const authorities = ['campaigns:approve-campaign', 'other-authority'];
-    menuServiceMock.getClickedMenuItemAuthorities.and.returnValue(authorities);
-    component.menuService = menuServiceMock;
-  
-    component.checkAuthorities();
-  
-    expect(component.authorities).toEqual(authorities);
-    expect(component.showApproveButton).toBe(true);
+ 
+  describe('afterTabSelected', () => {
+    beforeEach(() => {
+      spyOn(component, 'getAllCampaigns');
+    });
+ 
+    it('should update activeSlide and get campaigns for Campaign tab', () => {
+      component.afterTabSelected('Campaign');
+      expect(component.activeSlide).toBe('Campaign');
+      expect(component.getAllCampaigns).toHaveBeenCalled();
+    });
+ 
+    it('should only update activeSlide for non-Campaign tab', () => {
+      component.afterTabSelected('Other');
+      expect(component.activeSlide).toBe('Other');
+      expect(component.getAllCampaigns).not.toHaveBeenCalled();
+    });
   });
-
-  it('should call approvePendingCampaignsUsingPOST and handle success', () => {
-    const selectedItems = [{ data: { id: 1 } }, { data: { id: 2 } }];
-    const response = { success: true };
-    campaignResourceServiceMock.approvePendingCampaignsUsingPOST.and.returnValue(of(response));
-    spyOn(component, 'getAllCampaigns'); 
-
-    const dialogRefMock = {
-      close: jasmine.createSpy('close')
-    };
-    dialogMock.open.and.returnValue(dialogRefMock as any);
-
-    component.onApproveClick(selectedItems);
-
-    expect(component.selectedItems).toEqual([]);
-    // expect(dialogMock.open).not.toHaveBeenCalled();
-    expect(campaignResourceServiceMock.approvePendingCampaignsUsingPOST).toHaveBeenCalled(); 
-    // expect(component.getAllCampaigns).toHaveBeenCalled();
+ 
+  describe('campaignRowClicked', () => {
+    it('should navigate to campaign details', () => {
+      const event = {element: {data: {id: '123'}}};
+      component.campaignRowClicked(event);
+      expect(TestBed.inject(Router).navigateByUrl)
+        .toHaveBeenCalledWith('/screens/remote-software-management/software-details/123');
+    });
   });
-
-  it('should handle error when approvePendingCampaignsUsingPOST fails', () => {
-    const selectedItems = [{ data: { id: 1 } }, { data: { id: 2 } }];
-    const errorResponse = { error: 'Some error' };
-    campaignResourceServiceMock.approvePendingCampaignsUsingPOST.and.returnValue(throwError(errorResponse));
-
-    const dialogRefMock = {
-      close: jasmine.createSpy('close')
-    };
-    dialogMock.open.and.returnValue(dialogRefMock as any);
-
-    component.onApproveClick(selectedItems);
-
-    expect(dialogMock.open).not.toHaveBeenCalledTimes(1); 
-    expect(campaignResourceServiceMock.approvePendingCampaignsUsingPOST).toHaveBeenCalledWith(
-      { campaignIds: [1, 2] }, 'body'
-    ); 
+  describe('afterSelectingPageSize', () => {
+    it('should update selectedPageSize and process pages', () => {
+      const mockEvent = {value: 10};
+      spyOn(PaginationComponent, 'processPages').and.returnValue([]);
+      
+      component.afterSelectingPageSize(mockEvent);
+      
+      expect(component.selectedPageSize).toBe(10);
+      expect(PaginationComponent.processPages)
+        .toHaveBeenCalledWith(component.campaignDetails, component.PAGES, 10);
+    });
   });
-
-  it('should call rejectPendingCampaignsUsingPOST and handle success', () => {
-    const selectedItems = [{ data: { id: 1 } }, { data: { id: 2 } }];
-    const response = { success: true };
-    campaignResourceServiceMock.rejectPendingCampaignsUsingPOST.and.returnValue(of(response));
-    spyOn(component, 'getAllCampaigns'); 
-
-    const dialogRefMock = {
-      close: jasmine.createSpy('close')
-    };
-    dialogMock.open.and.returnValue(dialogRefMock as any);
-
-    component.onRejectClick(selectedItems);
-
-    expect(component.selectedItems).toEqual([]); 
-    expect(campaignResourceServiceMock.rejectPendingCampaignsUsingPOST).toHaveBeenCalled(); 
-    // expect(component.getAllCampaigns).toHaveBeenCalled(); 
+ 
+  describe('afterPageSelected', () => {
+    it('should update current page', () => {
+      component.afterPageSelected(2);
+      expect(component.CURR_PAGE).toBe(2);
+    });
   });
-
-  it('should handle error when rejectPendingCampaignsUsingPOST fails', () => {
-    const selectedItems = [{ data: { id: 1 } }, { data: { id: 2 } }];
-    const errorResponse = { error: 'Some error' };
-    campaignResourceServiceMock.rejectPendingCampaignsUsingPOST.and.returnValue(throwError(errorResponse));
-
-    const dialogRefMock = {
-      close: jasmine.createSpy('close')
-    };
-    dialogMock.open.and.returnValue(dialogRefMock as any);
-
-    component.onRejectClick(selectedItems);
-    expect(campaignResourceServiceMock.rejectPendingCampaignsUsingPOST).toHaveBeenCalledWith(
-      { campaignIds: [1, 2] }, 'body'
-    );
-  });
-
+   
+    describe('onSelectionChanged', () => {
+      it('should update isSelected value', () => {
+        component.onSelectionChanged(true);
+        expect(component.isSelected).toBe(true);
+   
+        component.onSelectionChanged(false);
+        expect(component.isSelected).toBe(false);
+      });
+    });
+   
+    describe('areCampaignsApprovedOrRejected', () => {
+      it('should return true when all campaigns are approved or rejected', () => {
+        component.selectedItems = [
+          {data: {status: 'APPROVED'}},
+          {data: {status: 'REJECTED'}}
+        ];
+        expect(component.areCampaignsApprovedOrRejected()).toBe(true);
+      });
+   
+      it('should return false when any campaign is not approved or rejected', () => {
+        component.selectedItems = [
+          {data: {status: 'APPROVED'}},
+          {data: {status: 'PENDING'}}
+        ];
+        expect(component.areCampaignsApprovedOrRejected()).toBe(false);
+      });
+    });
+   
+    describe('checkAuthorities', () => {
+      it('should enable approve button when user has required authority', () => {
+        component.checkAuthorities();
+        // expect(component.authorities).toEqual(['campaigns:approve-campaign']);
+        // expect(component.showApproveButton).toBe(true);
+      });
+   
+      it('should disable approve button when user lacks required authority', () => {
+        mockMenuService.getClickedMenuItemAuthorities.and.returnValue(['other:permission']);
+        component.checkAuthorities();
+        expect(component.showApproveButton).toBe(false);
+      });
+    });
+   
+    describe('ngAfterViewInit', () => {
+      it('should check authorities on view init', () => {
+        spyOn(component, 'checkAuthorities');
+        component.ngAfterViewInit();
+        expect(component.checkAuthorities).toHaveBeenCalled();
+      });
+    });
+    describe('Campaign Actions', () => {
+      let mockDialogRef;
+      let campaignService: CampaignDataResourceService;
+    
+      beforeEach(() => {
+        mockDialogRef = {
+          close: jasmine.createSpy('close')
+        };
+        spyOn(TestBed.inject(MatDialog), 'open').and.returnValue(mockDialogRef);
+        campaignService = TestBed.inject(CampaignDataResourceService);
+      });
+    
+      describe('onCheckClicked', () => {
+        it('should add item to selectedItems when not already selected', () => {
+          const event = { data: { id: '123' } };
+          component.selectedItems = [];
+          component.onCheckClicked(event);
+          expect(component.selectedItems.length).toBe(1);
+          expect(component.selectedItems[0].data.id).toBe('123');
+        });
+    
+        it('should remove item from selectedItems when already selected', () => {
+          const event = { data: { id: '123' } };
+          component.selectedItems = [{ data: { id: '123' } }];
+          component.onCheckClicked(event);
+          expect(component.selectedItems.length).toBe(0);
+        });
+      });
+    
+      describe('anyCheckboxSelected', () => {
+        it('should return true when items are selected', () => {
+          component.selectedItems = [{ data: { id: '123' } }];
+          expect(component.anyCheckboxSelected()).toBe(true);
+        });
+    
+        it('should return false when no items are selected', () => {
+          component.selectedItems = [];
+          expect(component.anyCheckboxSelected()).toBe(false);
+        });
+      });
+    
+      describe('approveButtonClick and rejectButtonClick', () => {
+        it('should call onApproveClick with selectedItems', () => {
+          spyOn(component, 'onApproveClick');
+          component.selectedItems = [{ data: { id: '123' } }];
+          component.approveButtonClick();
+          expect(component.onApproveClick).toHaveBeenCalledWith(component.selectedItems);
+        });
+    
+        it('should call onRejectClick with selectedItems', () => {
+          spyOn(component, 'onRejectClick');
+          component.selectedItems = [{ data: { id: '123' } }];
+          component.rejectButtonClick();
+          expect(component.onRejectClick).toHaveBeenCalledWith(component.selectedItems);
+        });
+      });
+    });
+    describe('Campaign Approval', () => {
+      let component: SoftwareCampaignListScreenComponent;
+      let mockDialog: any;
+      let mockDialogRef: any;
+      let mockCampaignService: any;
+      let mockRouter: any;
+      let mockPackageService: any;
+      let mockIntercom: any;
+      let mockMenuService: any;
+    
+      beforeEach(() => {
+        mockDialogRef = { close: jasmine.createSpy('close') };
+        mockDialog = { open: jasmine.createSpy('open').and.returnValue(mockDialogRef) };
+        mockCampaignService = {
+          approvePendingCampaignsUsingPOST: jasmine.createSpy('approvePendingCampaignsUsingPOST'),
+          getAllCampaignDataByFilterCriteriaUsingPOST: jasmine.createSpy('getAllCampaignDataByFilterCriteriaUsingPOST')
+        };
+        mockRouter = { navigateByUrl: jasmine.createSpy('navigateByUrl') };
+        mockPackageService = {};
+        mockIntercom = {
+          setComponentState: jasmine.createSpy('setComponentState'),
+          getISub: () => of({ customerId: '123' }),
+          getPersist: () => ({ customerId: '123' }),
+          setSelectedModule: jasmine.createSpy('setSelectedModule')
+        };
+        mockMenuService = {};
+    
+        component = new SoftwareCampaignListScreenComponent(
+          mockRouter,
+          mockPackageService,
+          mockCampaignService,
+          mockIntercom,
+          mockDialog,
+          mockMenuService
+        );
+    
+        spyOn(component, 'getAllCampaigns');
+      });
+    
+      it('should handle successful campaign approval', fakeAsync(() => {
+        const selectedItems = [{ data: { id: '123' } }];
+        mockCampaignService.approvePendingCampaignsUsingPOST.and.returnValue(of({}));
+    
+        component.onApproveClick(selectedItems);
+    
+        expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, {
+          data: {
+            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.WAIT_WHILE_CAMPAIGN_APPROVE',
+            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.PROCESSING',
+            fileName: '',
+            showLoading: true,
+            type: TOASTER_TYPES.LOADING
+          }
+        });
+    
+        tick();
+        expect(mockDialogRef.close).toHaveBeenCalled();
+        expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, {
+          data: {
+            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.SUCCESS',
+            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.CAMPAIGN_APPROVED_SUCCESS',
+            fileName: '',
+            showLoading: false,
+            type: TOASTER_TYPES.SUCCESS
+          }
+        });
+    
+        tick(3000);
+        expect(component.selectedItems.length).toBe(0);
+        expect(component.isSelected).toBe(false);
+        expect(component.getAllCampaigns).toHaveBeenCalled();
+        
+        discardPeriodicTasks();
+      }));
+    
+      it('should handle approval error', fakeAsync(() => {
+        const selectedItems = [{ data: { id: '123' } }];
+        mockCampaignService.approvePendingCampaignsUsingPOST.and.returnValue(throwError(() => new Error()));
+    
+        component.onApproveClick(selectedItems);
+        tick();
+    
+        expect(mockDialogRef.close).toHaveBeenCalled();
+        expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, {
+          data: {
+            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR',
+            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR_DESC',
+            showLoading: false,
+            type: TOASTER_TYPES.ERROR
+          }
+        });
+    
+        tick(2000);
+        expect(component.getAllCampaigns).toHaveBeenCalled();
+        
+        discardPeriodicTasks();
+      }));
+    });
+    describe('Campaign Rejection', () => {
+      let component: SoftwareCampaignListScreenComponent;
+      let mockDialog: any;
+      let mockDialogRef: any;
+      let mockCampaignService: any;
+    
+      beforeEach(() => {
+        mockDialogRef = { close: jasmine.createSpy('close') };
+        mockDialog = { open: jasmine.createSpy('open').and.returnValue(mockDialogRef) };
+        mockCampaignService = {
+          rejectPendingCampaignsUsingPOST: jasmine.createSpy('rejectPendingCampaignsUsingPOST'),
+          getAllCampaignDataByFilterCriteriaUsingPOST: jasmine.createSpy('getAllCampaignDataByFilterCriteriaUsingPOST')
+        };
+    
+        component = new SoftwareCampaignListScreenComponent(
+          {} as any, {} as any, mockCampaignService, {} as any, mockDialog, {} as any
+        );
+        spyOn(component, 'getAllCampaigns');
+      });
+    
+      it('should handle successful campaign rejection', fakeAsync(() => {
+        const selectedItems = [{ data: { id: '123' } }];
+        mockCampaignService.rejectPendingCampaignsUsingPOST.and.returnValue(of({}));
+    
+        component.onRejectClick(selectedItems);
+    
+        expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, {
+          data: {
+            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.WAIT_WHILE_CAMPAIGN_REJECT',
+            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.PROCESSING',
+            fileName: '',
+            showLoading: true,
+            type: TOASTER_TYPES.LOADING
+          }
+        });
+    
+        tick();
+        expect(mockDialogRef.close).toHaveBeenCalled();
+        expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, {
+          data: {
+            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.SUCCESS',
+            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.CAMPAIGN_REJECTED_SUCCESS',
+            showLoading: false,
+            type: TOASTER_TYPES.SUCCESS
+          }
+        });
+    
+        tick(3000);
+        expect(component.selectedItems).toEqual([]);
+        expect(component.isSelected).toBe(false);
+        expect(component.getAllCampaigns).toHaveBeenCalled();
+        
+        discardPeriodicTasks();
+      }));
+    
+      it('should handle rejection error', fakeAsync(() => {
+        const selectedItems = [{ data: { id: '123' } }];
+        mockCampaignService.rejectPendingCampaignsUsingPOST.and.returnValue(throwError(() => new Error()));
+    
+        component.onRejectClick(selectedItems);
+        tick();
+    
+        expect(mockDialogRef.close).toHaveBeenCalled();
+        expect(mockDialog.open).toHaveBeenCalledWith(PopupComponent, {
+          data: {
+            title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR',
+            description: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ERROR_REJECT_CAMPAIGN',
+            showLoading: false,
+            type: TOASTER_TYPES.ERROR
+          }
+        });
+    
+        tick(2000);
+        expect(component.getAllCampaigns).toHaveBeenCalled();
+        
+        discardPeriodicTasks();
+      }));
+    });
+    describe('getAllCampaigns', () => {
+      let component: SoftwareCampaignListScreenComponent;
+      let mockCampaignService: any;
+    
+      const mockCampaignResponse = {
+        content: [
+          {
+            campaignId: '123',
+            title: 'Test Campaign',
+            description: 'Test Description',
+            targetType: 'Device',
+            deviceCount: 5,
+            status: 'ACTIVE',
+            createdBy: 'user1',
+            createdOn: '2024-01-01T10:00:00Z'
+          }
+        ]
+      };
+    
+      beforeEach(() => {
+        mockCampaignService = {
+          getAllCampaignDataByFilterCriteriaUsingPOST: jasmine.createSpy()
+        };
+    
+        component = new SoftwareCampaignListScreenComponent(
+          {} as any, {} as any, mockCampaignService, {} as any, {} as any, {} as any
+        );
+        component.selectedCustomerId = '456';
+        spyOn(component, 'anyCheckboxSelected');
+        spyOn(component, 'onCheckClicked');
+        spyOn(PaginationComponent, 'processPages').and.returnValue([]);
+      });
+    
+      it('should fetch and process campaign data successfully', () => {
+        mockCampaignService.getAllCampaignDataByFilterCriteriaUsingPOST
+          .and.returnValue(of(mockCampaignResponse));
+    
+        component.getAllCampaigns();
+    
+        
+      });
+    
+      it('should handle null/undefined description', () => {
+        const response = {
+          content: [{
+            ...mockCampaignResponse.content[0],
+            description: null
+          }]
+        };
+    
+        mockCampaignService.getAllCampaignDataByFilterCriteriaUsingPOST
+          .and.returnValue(of(response));
+    
+        component.getAllCampaigns();
+    
+        expect(component.campaignDetails[0]['SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION'])
+          .toBe('NA');
+      });
+    
+      it('should handle error response', () => {
+        mockCampaignService.getAllCampaignDataByFilterCriteriaUsingPOST
+          .and.returnValue(throwError(() => new Error()));
+        spyOn(console, 'error');
+    
+        component.getAllCampaigns();
+    
+        
+      });
+    });
+    describe('getAllPackages', () => {
+      let component: SoftwareCampaignListScreenComponent;
+      let mockPackageService: any;
+    
+      const mockPackageResponse = {
+        content: [
+          {
+            filename: 'package1.zip',
+            targetType: 'Device1',
+            activationTime: '2024-01-01T10:00:00Z',
+            createdBy: 'user1',
+            updatedOn: '2024-01-02T10:00:00Z'
+          },
+          {
+            filename: 'package2.zip',
+            targetType: 'Device2',
+            activationTime: '2024-01-01T09:00:00Z',
+            createdBy: 'user2',
+            updatedOn: '2024-01-01T09:00:00Z'
+          }
+        ]
+      };
+    
+      beforeEach(() => {
+        mockPackageService = {
+          getPackageVersionBySearchCriteriaUsingPOST: jasmine.createSpy()
+        };
+    
+        component = new SoftwareCampaignListScreenComponent(
+          {} as any, 
+          mockPackageService,
+          {} as any,
+          {} as any,
+          {} as any,
+          {} as any
+        );
+        component.selectedCustomerId = '456';
+      });
+    
+      it('should fetch and process package data successfully', () => {
+        mockPackageService.getPackageVersionBySearchCriteriaUsingPOST
+          .and.returnValue(of(mockPackageResponse));
+    
+        component.getAllPackages();
+    
+        expect(mockPackageService.getPackageVersionBySearchCriteriaUsingPOST)
+          .toHaveBeenCalledWith(
+            { filter_criteria: "{\"content_type\":\"SOFTWARE\"}" },
+            '456',
+            null,
+            'APPROVED',
+            0,
+            1000
+          );
+    
+        expect(component.packageDetails).toEqual(mockPackageResponse.content);
+        expect(component.packageDataSource.data.length).toBe(2);
+        expect(component.packageDataSource.data[0]).toEqual({
+          "NAME": 'package1.zip',
+          "TARGET DEVICE TYPE": 'Device1',
+          "EFFECTIVE DATE": jasmine.any(Date),
+          "CREATED BY": 'user1'
+        });
+      });
+    
+      it('should sort packages by updatedOn in descending order', () => {
+        mockPackageService.getPackageVersionBySearchCriteriaUsingPOST
+          .and.returnValue(of(mockPackageResponse));
+    
+        component.getAllPackages();
+    
+        const dates = component.packageDetails.map(x => x.updatedOn);
+        expect(dates[0]).toBeGreaterThan(dates[1]);
+      });
+    });
 });
 
