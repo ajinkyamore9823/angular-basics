@@ -5,6 +5,7 @@
   },
   "FLEET_MANAGEMENT": {
     "DASHBOARD": {
+      "DASHBOARD": "Dashboard",
       "FLEET_OVERVIEW": "Fleet Overview",
       "TOTAL_FLEET": "Total Fleets",
       "OVERVIEW": "Overview",
@@ -179,7 +180,7 @@
     },
     "DASHBOARD": {
       "ROLE_MANAGEMENT": "Role Management",
-      "ROLE_MANAGEMENT > ROLE_PRIVILAGES": "Role Management > Role Privilages",
+      "ROLE_MANAGEMENT > ROLE_PRIVILAGES": "Role Management > Role Privileges",
       "NO_ROLES_FOUND_FOR_THE_SELECTED_CUSTOMER": "No roles found for the selected customer",
       "CREATE_ROLE": "Create Role",
       "EDIT_ROLE": "Edit Role",

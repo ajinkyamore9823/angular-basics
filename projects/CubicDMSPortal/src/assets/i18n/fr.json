@@ -5,6 +5,7 @@
   },
   "FLEET_MANAGEMENT": {
     "DASHBOARD": {
+      "DASHBOARD": "Tableau de bord",
       "FLEET_OVERVIEW": "Aperçu de la flotte",
       "TOTAL_FLEET": "Total des flottes",
       "OVERVIEW": "Aperçu",
