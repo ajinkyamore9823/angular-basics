@@ -5,6 +5,7 @@
   },
   "FLEET_MANAGEMENT": {
     "DASHBOARD": {
+      "DASHBOARD": "Dashboard",
       "FLEET_OVERVIEW": "Fleet Overview",
       "TOTAL_FLEET": "Total Fleets",
       "OVERVIEW": "Overview",
@@ -179,7 +180,7 @@
     },
     "DASHBOARD": {
       "ROLE_MANAGEMENT": "Role Management",
-      "ROLE_MANAGEMENT > ROLE_PRIVILAGES": "Role Management > Role Privilages",
+      "ROLE_MANAGEMENT > ROLE_PRIVILAGES": "Role Management > Role Privileges",
       "NO_ROLES_FOUND_FOR_THE_SELECTED_CUSTOMER": "No roles found for the selected customer",
       "CREATE_ROLE": "Create Role",
       "EDIT_ROLE": "Edit Role",
@@ -420,6 +421,7 @@
     },
     "DEVICE_GROUP_MANAGEMENT": {
       "DASHBOARD": {
+        "DEVICE_GROUP_MGMT": "Device Group Management",
         "NEW_GROUP": "NEW GROUP",
         "EDIT_GROUP": "EDIT GROUP",
         "DEVICE_GROUP_NAME": "Device Group Name:",
@@ -1768,7 +1770,7 @@
         "VEHICLE_ACTIVE": "Vehicle active track session already exist.",
         "TRACKING_STOPPED": "Tracking stopped successfully for Trip_{{id}}",
         "TRIP_MANAGEMENT":"Trip Management",
-        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Vehicle Management >> Trip Management >> Trip Details >> Route",
+        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Vehicle Management > Vehicle Monitoring > Trips > Trip Details",
         "VIEW_DRIVER_SCORE":"View Driver Score",
         "MAX_SPEED":"Max Speed",
         "LITTER_FUEL":"Litre fuel",
@@ -1797,7 +1799,7 @@
       },
       "EDIT": {
         "VEHICLE_MANAGEMENT": "Vehicle Management",
-        "BREADCRUMB": "Vehicle Management > Vehicle monitoring > Edit Vehicle",
+        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring > Edit Vehicle",
         "FRIENDLY_NAME": "Friendly Name:",
         "REGISTRATION_NO": "Registration No",
         "EDIT_VEHICLE": "Edit Vehicle",
@@ -1819,7 +1821,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Vehicle Monitoring",
-        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring > Status > Components List",
+        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring > Summary > Components List",
         "COMPONENTS_LIST": "Components List",
         "CONFIRM_DOWNLOAD": "Confirm Download",
         "SORT_BY": "Sort by",
@@ -2886,7 +2888,7 @@
       "ENTER_LEAF_CA_PREFIX": "Enter Leaf CA Prefix"
     },
     "DOWNLOAD_CERTIFICATE": {
-      "DOWNLOAD_CERTIFICATE": "Download Device Cretificate",
+      "DOWNLOAD_CERTIFICATE": "Download Device Certificate",
       "GET_CERTIFICATE": "Get Certificate",
       "CERTIFICATE_TYPE": "Certificate Type",
       "CERTIFICATE_NAME": "Certificate Name",

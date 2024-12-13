@@ -63,6 +63,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
   xAxisLabel1: string = 'FLEET_MANAGEMENT.DASHBOARD.MONTH';
   yAxisLabel1: string = 'FLEET_MANAGEMENT.DASHBOARD.COST_IN_DOLLARS';
   FLEET_OVERVIEW = 'FLEET_MANAGEMENT.DASHBOARD.FLEET_OVERVIEW';
+  DASHBOARD = 'FLEET_MANAGEMENT.DASHBOARD.DASHBOARD';
   
   colorScheme1 = {
     domain: ['#CA6A08'],

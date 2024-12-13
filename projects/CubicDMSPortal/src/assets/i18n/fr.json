@@ -5,6 +5,7 @@
   },
   "FLEET_MANAGEMENT": {
     "DASHBOARD": {
+      "DASHBOARD": "Tableau de bord",
       "FLEET_OVERVIEW": "Aperçu de la flotte",
       "TOTAL_FLEET": "Total des flottes",
       "OVERVIEW": "Aperçu",
@@ -420,6 +421,7 @@
     },
     "DEVICE_GROUP_MANAGEMENT": {
       "DASHBOARD": {
+        "DEVICE_GROUP_MGMT": "Gestion des groupes de périphériques",
         "NEW_GROUP": "NOUVEAU GROUPE",
         "EDIT_GROUP": "MODIFIER LE GROUPE",
         "DEVICE_GROUP_NAME": "Nom du groupe d'appareils :",
@@ -1767,7 +1769,7 @@
         "VEHICLE_ACTIVE": "Session de suivi actif du véhicule déjà existante.",
         "TRACKING_STOPPED": "Le suivi s'est arrêté avec succès pour le trajet_{{id}}",
         "TRIP_MANAGEMENT":"Gestion des voyages",
-        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Gestion des véhicules >> Gestion du voyage >> Détails du voyage >> Itinéraire",
+        "TRIP_MANAGEMENT_TRIP_DETAILS_ROUTE":"Gestion des véhicules > Surveillance des véhicules > Trajets > Détails du trajet",
         "VIEW_DRIVER_SCORE":"Afficher le score du conducteur",
         "MAX_SPEED":"Vitesse maximale",
         "LITTER_FUEL":"Litre de carburant",
@@ -1817,7 +1819,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Surveillance des véhicules",
-        "BREADCRUMB": "Gestion des véhicules > Surveillance des véhicules > Statut > Liste des composants",
+        "BREADCRUMB": "Gestion des véhicules > Surveillance des véhicules > Résumé > Liste des composants",
         "COMPONENTS_LIST": "Liste des composants",
         "CONFIRM_DOWNLOAD": "Confirmer le téléchargement",
         "SORT_BY": "Trier par",
