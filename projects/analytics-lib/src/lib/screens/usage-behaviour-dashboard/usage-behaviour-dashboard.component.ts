@@ -615,6 +615,14 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           borderRadius: 20,
           dataLabels: {
             enabled: false
+          },
+          states: {
+            hover: {
+              brightness: 0.2,
+            },
+            inactive: {
+              opacity: 1,
+            }
           }
         }
       },
