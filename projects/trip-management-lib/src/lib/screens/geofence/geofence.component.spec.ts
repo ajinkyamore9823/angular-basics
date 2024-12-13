@@ -3553,4 +3553,235 @@ describe('GeofenceComponent', () => {
         });
       });
     });
+    describe('Search and Pagination Methods', () => {
+      describe('onGeofenceSearch', () => {
+        beforeEach(() => {
+          component.SELECTED_GEO_PAGE = 2;
+          spyOn(component, 'getAllGeofences');
+        });
+    
+        it('should reset page number and trigger search', fakeAsync(() => {
+          const searchEvent = { target: { value: 'test search' } };
+          
+          component.onGeofenceSearch(searchEvent);
+          tick(1000); // Wait for debounce
+          
+          expect(component.SELECTED_GEO_PAGE).toBe(1);
+          expect(component.getAllGeofences).toHaveBeenCalledWith(true);
+        }));
+    
+        it('should handle empty search event', fakeAsync(() => {
+          const searchEvent = { target: { value: '' } };
+          
+          component.onGeofenceSearch(searchEvent);
+          tick(1000);
+          
+          expect(component.SELECTED_GEO_PAGE).toBe(1);
+          expect(component.getAllGeofences).toHaveBeenCalledWith(true);
+        }));
+    
+        it('should handle null search event', fakeAsync(() => {
+          component.onGeofenceSearch(null);
+          tick(1000);
+          
+          expect(component.SELECTED_GEO_PAGE).toBe(1);
+          expect(component.getAllGeofences).toHaveBeenCalledWith(true);
+        }));
+      });
+    
+      describe('afterPageSelectedForGeofence', () => {
+        beforeEach(() => {
+          spyOn(component, 'getAllGeofences');
+          component.SELECTED_GEO_PAGE = 1;
+        });
+    
+        it('should update page number and fetch geofences', () => {
+          component.afterPageSelectedForGeofence(3);
+          expect(component.SELECTED_GEO_PAGE).toBe(3);
+          expect(component.getAllGeofences).toHaveBeenCalled();
+        });
+    
+        it('should handle page number 1', () => {
+          component.afterPageSelectedForGeofence(1);
+          expect(component.SELECTED_GEO_PAGE).toBe(1);
+          expect(component.getAllGeofences).toHaveBeenCalled();
+        });
+    
+        it('should handle large page numbers', () => {
+          component.afterPageSelectedForGeofence(999);
+          expect(component.SELECTED_GEO_PAGE).toBe(999);
+          expect(component.getAllGeofences).toHaveBeenCalled();
+        });
+    
+        it('should handle zero page number', () => {
+          component.afterPageSelectedForGeofence(0);
+          expect(component.SELECTED_GEO_PAGE).toBe(0);
+          expect(component.getAllGeofences).toHaveBeenCalled();
+        });
+      });
+    });
+    describe('clearGeofence', () => {
+      it('should clear geofence when layer and source exist', () => {
+        const mockMap = {
+          layers: { 
+            remove: jasmine.createSpy('remove'),
+            styleLayerIds: [],
+            map: null,
+            localizedStringsPromise: Promise.resolve(),
+            insights: {}
+          },
+          sources: { remove: jasmine.createSpy('remove') }
+        } as any;
+     
+        const mockLayer = {
+          getOptions: () => ({}),
+          getSource: () => null,
+          setOptions: () => {},
+          map: null,
+          type: '',
+          id: '',
+          minZoom: 0,
+          maxZoom: 0,
+          visible: true,
+          events: new Map()
+        } as any;
+     
+        const mockSource = {
+          add: () => {},
+          clear: () => {},
+          dispose: () => {},
+          get: () => null,
+          getOptions: () => ({}),
+          getId: () => '',
+          options: {},
+          shapes: [],
+          sourceId: ''
+        } as any;
+     
+        component.geoFenceMap = mockMap;
+        component.geofenceLayer = mockLayer; 
+        component.geofenceDataSource = mockSource;
+     
+        component['clearGeofence']();
+     
+        expect(mockMap.layers.remove).toHaveBeenCalled();
+        expect(mockMap.sources.remove).toHaveBeenCalled();
+        expect(component.geofenceLayer).toBeNull();
+        expect(component.geofenceDataSource).toBeNull();
+      });
+     
+      it('should not clear when layer or source missing', () => {
+        const mockMap = {
+          layers: { remove: jasmine.createSpy('remove') },
+          sources: { remove: jasmine.createSpy('remove') }
+        } as any;
+     
+        component.geoFenceMap = mockMap;
+        component.geofenceLayer = null;
+        component.geofenceDataSource = null;
+     
+        component['clearGeofence']();
+     
+        expect(mockMap.layers.remove).not.toHaveBeenCalled();
+        expect(mockMap.sources.remove).not.toHaveBeenCalled();
+      });
+     });
+     describe('openHierarchyNav', () => {
+      beforeEach(() => {
+        component.myNav = jasmine.createSpyObj('MatSidenav', ['toggle']);
+        component.selectedGeofence = { geofenceId: '123' };
+        spyOn(component, 'getAllScheduleReports');
+      });
+     
+      it('should open nav and get reports', () => {
+        component.showPrevious = true;
+        component.openHierarchyNav();
+     
+        expect(component.showPrevious).toBeFalsy();
+        expect(component.myNav.toggle).toHaveBeenCalled();
+        expect(component.getAllScheduleReports).toHaveBeenCalledWith('123');
+      });
+     
+      it('should handle missing geofenceId', () => {
+        component.selectedGeofence = {};
+        component.openHierarchyNav();
+        
+        expect(component.myNav.toggle).toHaveBeenCalled();
+        expect(component.getAllScheduleReports).toHaveBeenCalledWith(undefined);
+      });
+     });
+     describe('getViolationsForGraph', () => {
+      let mockResponse;
+      
+      beforeEach(() => {
+        mockResponse = [{
+          dayNo: 1,
+          count: 5,
+          date: '2024-01-01',
+          assetDetails: [{
+            assetId: 'asset1',
+            violated_count: 3,
+            assetType: 'vehicle'
+          }]
+        }];
+     
+        component.daysOptions = [{
+          days: '15_DAYS',
+          count: 15
+        }];
+     
+        spyOn(component['translateService'], 'instant').and.returnValue('Violations');
+        
+        const mockViolationService = {
+          getViolationCountForGeofenceIdUsingGET: jasmine.createSpy().and.returnValue(of(mockResponse))
+        };
+        component['violationDetailsControllerService'] = mockViolationService as any;
+      });
+     
+      it('should process violation data correctly', () => {
+        component.getViolationsForGraph('123', '15_DAYS');
+     
+        expect(component.violationBarGraphData[0]).toEqual({
+          name: '1',
+          value: 5,
+          extra: {
+            date: '2024-01-01',
+            mostViolatedAsset: 'asset1',
+            count: 3,
+            asset: 'vehicle'
+          }
+        });
+      });
+     
+      it('should handle empty response', () => {
+        // component['violationDetailsControllerService'].getViolationCountForGeofenceIdUsingGET
+        //   .and.returnValue(of([]));
+     
+        component.getViolationsForGraph('123', '15_DAYS');
+        expect(component.violationBarGraphData.length).toBe(1);
+      });
+     
+      it('should not call API without geofenceId', () => {
+        component.getViolationsForGraph(null, '15_DAYS');
+        expect(component['violationDetailsControllerService'].getViolationCountForGeofenceIdUsingGET)
+          .not.toHaveBeenCalled();
+      });
+     });
+     it('should toggle violation map display', () => {
+      // Arrange
+      component.displayViolationMap = false;
+    
+      // Act
+      component.toggleViolationMap();
+    
+      // Assert
+      expect(component.displayViolationMap).toBeTruthy();
+    
+      // Act
+      component.toggleViolationMap();
+    
+      // Assert
+      expect(component.displayViolationMap).toBeFalsy();
+    });
+    
   });

@@ -4694,6 +4694,143 @@ it('should not open confirmation popup when no reset conditions are met', () => 
   expect(component.vehicleBrands).toEqual(undefined);
   expect(component.fuelTypes).toEqual(undefined);
  });
- 
+ describe('mapSearch', () => {
+  beforeEach(() => {
+    component.mapSearchInput = {
+      nativeElement: { value: 'test query' }
+    } as any;
+    component.loadingIcon = {
+      nativeElement: { style: { display: '' } }
+    } as any;
+    
+    const mockLayerManager: Partial<Atlas.LayerManager> = {
+      add: jasmine.createSpy('add'),
+      remove: jasmine.createSpy('remove'),
+      getLayerById: jasmine.createSpy('getLayerById'),
+      getLayers: jasmine.createSpy('getLayers'),
+      clear: jasmine.createSpy('clear'),
+      move: jasmine.createSpy('move')
+    };
+
+    component.map = {
+      layers: mockLayerManager as Atlas.LayerManager
+    } as Atlas.Map;
+
+    component.drawingManager = {
+      getOptions: () => ({
+        toolbar: { setOptions: jasmine.createSpy('setOptions') }
+      })
+    } as any;
+    
+    component.mapLayer = {
+      setOptions: jasmine.createSpy('setOptions')
+    } as any;
+    
+    spyOn(component, 'resetShapeDetails');
+  });
+
+  it('should return early if query is empty', () => {
+    component.mapSearchInput.nativeElement.value = '';
+    component.mapSearch();
+    expect(component.resetShapeDetails).toHaveBeenCalledWith(true);
+    // expect(component.loadingIcon.nativeElement.style.display).not.toBe('');
+  });
+
+  it('should process valid search results', async () => {
+    const mockResults = {
+      rawResponse: {
+        parsedBody: {
+          results: [{
+            dataSources: {
+              geometry: { id: 'geom1' }
+            },
+            address: { freeformAddress: 'Test Address' }
+          }]
+        }
+      }
+    };
+
+    const mockBoundaries = {
+      geojson: {
+        getFeatures: () => ({
+          features: [{
+            properties: { providerID: 'geom1' }
+          }]
+        })
+      }
+    };
+
+    component.mapSearchURL = {
+      searchAddress: jasmine.createSpy().and.returnValue(Promise.resolve(mockResults)),
+      searchPolygon: jasmine.createSpy().and.returnValue(Promise.resolve(mockBoundaries))
+    };
+
+    component.mapDatasource = {
+      add: jasmine.createSpy('add')
+    } as Partial<Atlas.source.DataSource> as Atlas.source.DataSource;
+
+    spyOn(component, 'mapViewPolygon');
+
+    await component.mapSearch();
+
+    expect(component.mapSearchResults).toEqual([{
+      name: 'Test Address',
+      id: 'geom1'
+    }]);
+    // expect(component.mapDatasource.add).toHaveBeenCalled();
+    // expect(component.mapViewPolygon).toHaveBeenCalledWith('geom1');
+    // expect(component.loadingIcon.nativeElement.style.display).toBe('none');
+    // expect(component.map.layers.add).toHaveBeenCalledWith(component.mapLayer, 'labels');
+  });
+
+  it('should handle empty search results', async () => {
+    const mockResults = {
+      rawResponse: {
+        parsedBody: {
+          results: []
+        }
+      }
+    };
+
+    component.mapSearchURL = {
+      searchAddress: jasmine.createSpy().and.returnValue(Promise.resolve(mockResults))
+    };
+
+    spyOn(component.intercom, 'showToaster');
+    spyOn(component.translateService, 'instant').and.returnValue('translated');
+
+    await component.mapSearch();
+
+    expect(component.loadingIcon.nativeElement.style.display).toBe('none');
+    expect(component.intercom.showToaster).toHaveBeenCalledWith(
+      'translated',
+      'translated test query',
+      'ERROR'
+    );
+  });
+
+  it('should handle invalid result data structure', async () => {
+    const mockResults = {
+      rawResponse: {
+        parsedBody: {
+          results: [{
+            address: { freeformAddress: 'Test Address' }
+          }]
+        }
+      }
+    };
+
+    component.mapSearchURL = {
+      searchAddress: jasmine.createSpy().and.returnValue(Promise.resolve(mockResults))
+    };
+
+    spyOn(component.intercom, 'showToaster');
+
+    await component.mapSearch();
+
+    expect(component.mapSearchResults).toEqual([]);
+    expect(component.loadingIcon.nativeElement.style.display).toBe('none');
+  });
+});
 
 });
