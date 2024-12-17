@@ -266,7 +266,7 @@
 
 
 
-.path-analysis-chart-div {
+.path-analysis-chart-div-outer {
   border-top: 1px solid #546271;
   margin-top: 20px;
   margin-bottom: 90px;
@@ -278,4 +278,24 @@
     font-size: 30px;
     opacity: 0.5;
   }
+}
+
+.path-analysis-chart-div.div-column1 {
+  width: 20%;
+}
+
+.path-analysis-chart-div.div-column2 { 
+  width: 40%;
+}
+
+.path-analysis-chart-div.div-column3 { 
+  width: 60%;
+}
+
+.path-analysis-chart-div.div-column4 { 
+  width: 80%;
+}
+
+.path-analysis-chart-div.div-column5 { 
+  width: 100%;
 }

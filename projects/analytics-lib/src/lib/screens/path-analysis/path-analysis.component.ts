@@ -3,6 +3,7 @@ import { PathAnalysisResourceService, UsageBehaviourResourceService } from 'api-
 import Highcharts from 'highcharts';
 import HighchartsMore from 'highcharts/highcharts-more';
 import highchartsSankey from 'highcharts/modules/sankey';
+import { element } from 'protractor';
 
 highchartsSankey(Highcharts);
 HighchartsMore(Highcharts);
@@ -69,6 +70,7 @@ export class PathAnalysisComponent implements OnInit {
   currentDataSteps = 'start-point' // start-point, step-1, step-2, step-3, step-4,
 
   showNoDataFound = false;
+  numberOfColumns = 0;
 
   totalUsers;
   totalDrives;
@@ -97,7 +99,7 @@ export class PathAnalysisComponent implements OnInit {
 
   getDropDownOptions() {
     this.usageBehaviourResourceService.getApplicationDropdownUsingGET().subscribe((resp) => {
-      this.startPointArray = resp.applications.map((ele) => ({ name: ele, value: ele, isSelected: false }));
+      this.startPointArray = resp.applications.filter(element => element.toLowerCase() !== 'passengerlauncher').map((ele) => ({ name: ele, value: ele, isSelected: false }));
     });
   }
 
@@ -673,15 +675,21 @@ export class PathAnalysisComponent implements OnInit {
   }
 
   createSankeyChart() {
+
+    let startPointSelectedArray = this.startPointArray.filter(item => item.isSelected).length;
+    let stepOneArraySelectedArray = this.stepOneArray.filter(item => item.isSelected).length;
+
+    let highchartHeight = startPointSelectedArray > 1 ?
+      (stepOneArraySelectedArray <= 3 && stepOneArraySelectedArray > 0) ? 300 : 900 : 500;
+
+
     let nodeData = this.chartResponse?.nodes?.map((ele) => ({ id: ele.id, name: ele.name, description: ele.totalCount }));
-
     let linkData = this.chartData?.map(({ source, target, count }) => ([source, target, count]));
-
 
     let options: Highcharts.Options = {
       chart: {
         backgroundColor: '#212c38',
-        height: 600
+        height: highchartHeight
       },
       credits: {
         enabled: false
@@ -741,12 +749,66 @@ export class PathAnalysisComponent implements OnInit {
 
     }
 
+    this.getTotalColumns();
     Highcharts.chart('sankey-chart-div', options);
-
+    // console.log('getTotalColumns()',this.getTotalColumns());
+    
   }
 
 
+  // this function writtens total number of columns and based on that we are setting width steps wise
+  getTotalColumns() {
+    let nodes = this.chartResponse?.nodes; // List of nodes
+    let links = this.chartData;  // List of links (source, target, count)
 
+    if (links?.length > 0) {
+      // Function to calculate number of columns
+      function calculateSankeyLevels(links: { source: string; target: string }[]) {
+        const levels: Map<string, number> = new Map(); // Map to store levels of nodes
+        let visited = new Set<string>();
+
+        // Recursive function to compute levels
+        function getLevel(node: string): number {
+          if (levels.has(node)) return levels.get(node)!; // Return if already calculated
+
+          let maxParentLevel = -1;
+          for (let link of links) {
+            if (link.target === node) {
+              let parentLevel = getLevel(link.source); // Get level of parent
+              maxParentLevel = Math.max(maxParentLevel, parentLevel);
+            }
+          }
+
+          let nodeLevel = maxParentLevel + 1; // Current node level
+          levels.set(node, nodeLevel); // Store in the levels map
+          return nodeLevel;
+        }
+
+        // Start calculating levels for all nodes
+        for (let link of links) {
+          if (!visited.has(link.source)) {
+            getLevel(link.source);
+            visited.add(link.source);
+          }
+          if (!visited.has(link.target)) {
+            getLevel(link.target);
+            visited.add(link.target);
+          }
+        }
+
+        // Find maximum level (number of columns)
+        let maxColumn = Math.max(...Array.from(levels.values()));
+        return maxColumn; // Columns are 0-indexed
+      }
+
+      // Calculate the number of columns
+      this.numberOfColumns = calculateSankeyLevels(links);
+      // console.log('Total number of columns in the Sankey chart:', numberOfColumns);
+
+      return this.numberOfColumns;
+    }
+
+  }
 
 
   filterChartData(filterInput) {

@@ -252,11 +252,16 @@
 
       </div>
 
-      <div class="path-analysis-chart-div" *ngIf="showChart">
+      <div class="path-analysis-chart-div-outer">
         <div *ngIf="showNoDataFound" class="no-data-found-div">
           {{'COMMON.NO_DATA_FOUND' | translate}}
         </div>
-        <div class="sankey-chart" id="sankey-chart-div"></div>
+        <div *ngIf="showChart" class="path-analysis-chart-div" 
+            [ngClass]="{'div-column1': numberOfColumns === 1, 'div-column2' : numberOfColumns === 2, 
+                        'div-column3' : numberOfColumns === 3,'div-column4' : numberOfColumns === 4, 
+                        'div-column5' : numberOfColumns === 5 }">
+          <div class="sankey-chart" id="sankey-chart-div"></div>
+        </div>
       </div>
 
 
