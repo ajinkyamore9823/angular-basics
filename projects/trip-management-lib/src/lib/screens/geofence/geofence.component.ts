@@ -341,6 +341,9 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
   public colorScheme = {
     domain: ['rgb(18,122, 202, 0.4)']
   };
+  private mapLoadingAttempts = 0;
+  private readonly MAX_LOADING_ATTEMPTS = 3;
+  private mapInitializationTimeout: any;
   geoFenceDataSource: Atlas.source.DataSource;
   geoFenceLayer: Atlas.layer.PolygonLayer;
   geofenceDataSource: Atlas.source.DataSource;
@@ -579,8 +582,40 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     this.getAllUsers();
     this.getAllGeofenceUsers(this.selectedGeofence.geofenceId)
   }
+  openAllGeofencesMap() {
+    this.myNav1.open().then(() => {
+      
+      setTimeout(() => {
+        this.loadAllGeofenceMap();
+      }, 100);
+    });
+  }
+  
+  
+  toggleAllGeofencesMap() {
+    if (this.myNav1.opened) {
+      this.myNav1.close();
+      // Cleanup map when closing
+      if (this.allgeofenceMap) {
+        this.allgeofenceMap.markers.clear(); // Clear all markers
+        this.allgeofenceMap.dispose();
+        this.allgeofenceMap = null;
+      }
+      this.mapLoadingAttempts = 0;
+    } else {
+      this.openAllGeofencesMap();
+    }
+  }
   
   ngOnDestroy(): void {
+    if (this.allgeofenceMap) {
+      this.allgeofenceMap.markers.clear();
+      this.allgeofenceMap.dispose();
+      this.allgeofenceMap = null;
+    }
+    if (this.mapInitializationTimeout) {
+      clearTimeout(this.mapInitializationTimeout);
+    }
     this.selectedCustomerSubscription.unsubscribe();
   }
 
@@ -1049,34 +1084,78 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       });
     }
   }
-  // Map for all geofence
   loadAllGeofenceMap() {
-    this.allgeofenceMap = new Atlas.Map('allgeofenceMap', {
-      center: [-16.147870, 42.469661],
-      language: 'en-US',
-      view: 'Auto',
-      keyboardInteraction: true,
-      showFeedbackLink: false,
-      autoResize: true,
-      zoom: 1.75,
-      authOptions: {
-        authType: Atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
+    // Clear any existing timeout
+    if (this.mapInitializationTimeout) {
+      clearTimeout(this.mapInitializationTimeout);
+    }
+  
+    // Show loading spinner
+    this.ngxSpinnerService.show();
+  
+    // Wait for next frame to ensure container is ready
+    window.requestAnimationFrame(() => {
+      const container = document.getElementById('allgeofenceMap');
+  
+      // Store container dimensions 
+      const width = container.offsetWidth;
+      const height = container.offsetHeight;
+  
+      // Only initialize map if container has actual dimensions
+      if (width > 0 && height > 0) {
+        try {
+          this.allgeofenceMap = new Atlas.Map('allgeofenceMap', {
+            center: [-16.147870, 42.469661],
+            language: 'en-US',
+            view: 'Auto',
+            keyboardInteraction: true,
+            showFeedbackLink: false,
+            autoResize: true,
+            zoom: 1.75,
+            authOptions: {
+              authType: Atlas.AuthenticationType.subscriptionKey,
+              subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
+            }
+          });
+  
+          this.allgeofenceMap.events.add('load', () => {
+            this.allgeofenceMap.controls.add(new Atlas.control.ZoomControl(), {
+              position: Atlas.ControlPosition.BottomRight
+            });
+            this.allgeofenceMap.controls.add(new FullscreenControl({
+              style: 'auto'
+            }), {
+              position: Atlas.ControlPosition.BottomRight
+            });
+          });
+          this.allgeofenceMap.events.add('ready', () => {
+            this.setAllGeofences();
+            this.ngxSpinnerService.hide();
+          });
+  
+          // Handle map load errors
+          this.allgeofenceMap.events.add('error', () => {
+            
+          });
+  
+        } catch (error) {
+        }
+      } else {
+        // Container not ready, retry after delay if under max attempts
+        this.retryMapLoading();
       }
     });
-    this.allgeofenceMap.events.add('load', () => {
-      this.allgeofenceMap.controls.add(new Atlas.control.ZoomControl(), {
-        position: Atlas.ControlPosition.BottomRight
-      });
-      this.allgeofenceMap.controls.add(new FullscreenControl({
-        style: 'auto'
-      }), {
-        position: Atlas.ControlPosition.BottomRight
-      });
-    });
-    this.allgeofenceMap.events.add('ready', () => {
-      this.setAllGeofences();
-    });
+  }
+  
+  private retryMapLoading() {
+    this.mapLoadingAttempts++;
+    if (this.mapLoadingAttempts < this.MAX_LOADING_ATTEMPTS) {
+      this.mapInitializationTimeout = setTimeout(() => {
+        this.loadAllGeofenceMap();
+      }, 100);
+    } else {
+      this.mapLoadingAttempts = 0;
+    }
   }
 
   createShape(dataSource) {

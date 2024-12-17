@@ -3783,5 +3783,98 @@ describe('GeofenceComponent', () => {
       // Assert
       expect(component.displayViolationMap).toBeFalsy();
     });
+    describe('Map Methods', () => {
+      let mockNav1: any;
+      let mockAllGeofenceMap: any;
     
+      beforeEach(() => {
+        // Create mock sidenav
+        mockNav1 = {
+          open: jasmine.createSpy('open'),
+          close: jasmine.createSpy('close'),
+          opened: false
+        };
+        mockNav1.open.and.returnValue(Promise.resolve());
+    
+        // Create mock map
+        mockAllGeofenceMap = {
+          markers: jasmine.createSpyObj('markers', ['clear']),
+          dispose: jasmine.createSpy('dispose')
+        };
+    
+        // Assign mocks to component
+        component.myNav1 = mockNav1;
+        component.allgeofenceMap = mockAllGeofenceMap;
+    
+        // Spy on loadAllGeofenceMap
+        spyOn(component, 'loadAllGeofenceMap');
+    
+        // Setup subscription mock
+        component.selectedCustomerSubscription = jasmine.createSpyObj('Subscription', ['unsubscribe']);
+      });
+    
+      describe('toggleAllGeofencesMap', () => {
+        it('should close nav and cleanup map when opened', () => {
+          // Setup
+          mockNav1.opened = true;
+    
+          // Execute
+          component.toggleAllGeofencesMap();
+    
+          // Assert
+          expect(mockNav1.close).toHaveBeenCalled();
+          expect(mockAllGeofenceMap.markers.clear).toHaveBeenCalled();
+          expect(mockAllGeofenceMap.dispose).toHaveBeenCalled();
+          expect(component.allgeofenceMap).toBeNull();
+        });
+    
+        it('should handle null map when closing', () => {
+          // Setup
+          mockNav1.opened = true;
+          component.allgeofenceMap = null;
+    
+          // Execute
+          component.toggleAllGeofencesMap();
+    
+          // Assert
+          expect(mockNav1.close).toHaveBeenCalled();
+        });
+    
+        it('should call openAllGeofencesMap when nav is closed', () => {
+          // Setup
+          mockNav1.opened = false;
+          spyOn(component, 'openAllGeofencesMap');
+    
+          // Execute
+          component.toggleAllGeofencesMap();
+    
+          // Assert
+          expect(component.openAllGeofencesMap).toHaveBeenCalled();
+        });
+      });
+    
+      describe('ngOnDestroy', () => {
+        it('should cleanup map and unsubscribe', () => {
+          // Execute
+          component.ngOnDestroy();
+    
+          // Assert
+          expect(mockAllGeofenceMap.markers.clear).toHaveBeenCalled();
+          expect(mockAllGeofenceMap.dispose).toHaveBeenCalled();
+          expect(component.allgeofenceMap).toBeNull();
+          expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
+        });
+    
+        it('should handle null map during cleanup', () => {
+          // Setup
+          component.allgeofenceMap = null;
+    
+          // Execute
+          component.ngOnDestroy();
+    
+          // Assert
+          expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
+        });
+      });
+    });
   });
