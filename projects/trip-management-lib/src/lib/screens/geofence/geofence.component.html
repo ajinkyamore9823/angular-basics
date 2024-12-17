@@ -66,9 +66,10 @@
                     (click)="onGeofenceDelete(selectedGeofence);" title="Delete Geofence"
                     [disabled]="!selectedGeofence?.geofenceBaseConfig || selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
                     <i class="fa fa-trash"></i></button>
-                <button type="button" class="kamp-primary-button" (click)="snav4.toggle();"
+                    <button type="button" class="kamp-primary-button" (click)="toggleAllGeofencesMap()"
                     [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
-                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIEW_ALL_GEOFENCE' | translate}}</button>
+                    {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.VIEW_ALL_GEOFENCE' | translate}}
+                  </button>
                 <button *ngIf="isEdit" type="button" class="kamp-primary-button" (click)="redirectToEditGeofence();"
                     [disabled]="selectedGeofence?.geofenceBaseConfig?.geofenceName==='NA'">
                     {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.EDIT_GEOFENCE' | translate}}</button>
@@ -718,7 +719,7 @@
                         <div class="devices-count alignment">
                             <h2 class="toolbar-filler font">
                                 {{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.ALL_GEOFENCES' | translate}}</h2>
-                            <button mat-icon-button (click)="snav4.toggle()"
+                            <button mat-icon-button (click)="toggleAllGeofencesMap()"
                                 class="mat-icon-button sidenav-toggle-button btn-position" [hidden]="!snav4.opened">
                                 <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
                             </button>
