@@ -3,9 +3,10 @@ import * as Atlas from 'azure-maps-control';
 import { TrackVehicleControllerService, TripSessionControllerService, VehicleResourceService } from 'api-lib';
 import { IntercomService } from 'common-lib';
 import { Router } from '@angular/router';
-import * as _moment from 'moment';
-
-const moment = _moment;
+// import * as _moment from 'moment';
+import  moment from "moment";
+ 
+// const moment = _moment;
 
 declare let FullscreenControl;
 @Component({
