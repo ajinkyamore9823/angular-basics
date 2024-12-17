@@ -148,7 +148,8 @@ export * from './usageBehaviourResource.service'
 import { UsageBehaviourResourceService } from './usageBehaviourResource.service';
 export * from './pathAnalysisResource.service'
 import { PathAnalysisResourceService } from './pathAnalysisResource.service'
-
+export * from './digitalTwinResource.service'
+import { DigitalTwinResourceService } from './digitalTwinResource.service'
 
 
 
@@ -183,5 +184,6 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     GeofenceReportGeneratorControllerService,TripSessionControllerService,VehicleResourceService,KdmServerResourceService,
     BatteryRangeControllerService, BlobFileResourceService, ProjectDataResourceService, ProgramDataResourceService,
     PlanTripControllerService,FilterVehiclesResourceService,DtcMasterControllerService,FleetResourceService,
-    CertificateControllerService,UnitPreferencesResourceService,UsageBehaviourResourceService,PathAnalysisResourceService
+    CertificateControllerService,UnitPreferencesResourceService,UsageBehaviourResourceService,PathAnalysisResourceService,
+    DigitalTwinResourceService
 ];
