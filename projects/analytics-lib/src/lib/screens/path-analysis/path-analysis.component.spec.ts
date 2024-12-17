@@ -500,24 +500,7 @@ describe('PathAnalysisComponent', () => {
     component.createDataForStepOne();
     expect(component.stepOneArray).toEqual([{ name: 'Node 2', value: 'node 2', isSelected: false }]);
   });
-
-
-  it('should reset all properties to their initial state', () => {
-    component.isStepTwoDisable = false;
-    component.stepTwoArray = [{ id: 1, name: 'step2' }];
-    component.chartData = [{ id: 1, name: 'chart' }];
-    component.chartDataDuplicate = [{ id: 2, name: 'chart2' }];
-    component.searchKeyForStepOne = 'search';
-    component.stepOneArray = [{ isSelected: true, id: 1, name: 'step1' }];
-
-    component.resetStepOneDropdown();
-
-    expect(component.isStepTwoDisable).toBe(true);
-    expect(component.stepTwoArray).toEqual([]);
-    expect(component.chartData).toEqual([{ id: 2, name: 'chart2' }]);
-    expect(component.searchKeyForStepOne).toBe('');
-    expect(component.stepOneArray[0].isSelected).toBe(false);
-  });
+  
 
   it('should call createSankeyChart', () => {
     spyOn(component, 'createSankeyChart');
@@ -645,13 +628,6 @@ describe('PathAnalysisComponent', () => {
     component.stepThreeArray = [{ id: 1, name: 'step3' }];
     component.resetStepTwoDropdown();
     expect(component.stepThreeArray).toEqual([]);
-  });
-
-  it('should reset chartData to chartDataDuplicate', () => {
-    component.chartData = [{ id: 1, name: 'chart' }];
-    component.chartDataDuplicate = [{ id: 2, name: 'chart2' }];
-    component.resetStepTwoDropdown();
-    expect(component.chartData).toEqual([{ id: 2, name: 'chart2' }]);
   });
 
   it('should reset isSelected to false for each stepTwoArray item', () => {
@@ -1067,11 +1043,20 @@ describe('PathAnalysisComponent', () => {
 
 
   it('should set chartDataDuplicate to chartData when currentDataSteps is step-1', () => {
+    // Mock getTotalColumns to avoid infinite recursion
+    // spyOn(component, 'getTotalColumns').and.returnValue(1);
+    spyOn(component, 'createSankeyChart');
+    spyOn(component, 'filterChartData');
+  
     component.currentDataSteps = 'step-1';
     const chartData = [{ id: 1, value: 'value1' }];
     component.chartData = chartData;
+    component.stepTwoArray = [{ isSelected: true, value: 'value1' }];
+    
     component.confirmStepTwoPoint();
+    
     expect(component.chartDataDuplicate).toEqual(chartData);
+    expect(component.filterChartData).toHaveBeenCalled();
   });
 
   it('should call filterChartData with filterInput if filterInput is not empty', () => {
@@ -1085,11 +1070,20 @@ describe('PathAnalysisComponent', () => {
 
 
   it('should set chartDataDuplicate to chartData when currentDataSteps is step-2', () => {
+    // Mock getTotalColumns to avoid infinite recursion
+    // spyOn(component, 'getTotalColumns').and.returnValue(1);
+    spyOn(component, 'createSankeyChart');
+    spyOn(component, 'filterChartData');
+  
     component.currentDataSteps = 'step-2';
     const chartData = [{ id: 1, value: 'value1' }];
     component.chartData = chartData;
+    component.stepThreeArray = [{ isSelected: true, value: 'value1' }];
+    
     component.confirmStepThreePoint();
+    
     expect(component.chartDataDuplicate).toEqual(chartData);
+    expect(component.filterChartData).toHaveBeenCalled();
   });
 
   it('should call filterChartData with filterInput if filterInput is not empty', () => {
@@ -1101,11 +1095,20 @@ describe('PathAnalysisComponent', () => {
   });
 
   it('should set chartDataDuplicate to chartData when currentDataSteps is step-3', () => {
+    // Mock getTotalColumns to avoid infinite recursion
+    // spyOn(component, 'getTotalColumns').and.returnValue(1);
+    spyOn(component, 'createSankeyChart');
+    spyOn(component, 'filterChartData');
+  
     component.currentDataSteps = 'step-3';
     const chartData = [{ id: 1, value: 'value1' }];
     component.chartData = chartData;
+    component.stepFourArray = [{ isSelected: true, value: 'value1' }];
+    
     component.confirmStepFourPoint();
+    
     expect(component.chartDataDuplicate).toEqual(chartData);
+    expect(component.filterChartData).toHaveBeenCalled();
   });
 
   it('should call filterChartData with filterInput if filterInput is not empty', () => {

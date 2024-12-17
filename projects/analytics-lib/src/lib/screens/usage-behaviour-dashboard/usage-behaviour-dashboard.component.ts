@@ -378,7 +378,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           color: '#FFFFFF'
         },
         formatter: function () {
-          return `<div style="font-size: 13px;">${this.point.name}: ${this.y} </div>`;
+          return `<div style="font-size: 14.5px;">${this.point.name}: ${this.y} </div>`;
         }
       },
       series: seriesData,
@@ -521,7 +521,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           color: '#FFFFFF'
         },
         formatter: function () {
-          return `<div style="font-size: 13px;">${this.x}: ${this.y} mins</div>`;
+          return `<div style="font-size: 14.5px;">${this.x}: ${this.y} mins</div>`;
         }
       },
       series: [{
@@ -632,7 +632,8 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         borderColor: '#C1D82F',
         borderWidth: 1,
         style: {
-          color: '#FFFFFF'
+          color: '#FFFFFF',
+          fontSize: '14.5px' 
         },
         headerFormat: '',
         pointFormat: '<span style="color:{point.color};">&#11044;</span> {point.y}'
@@ -708,7 +709,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             color: '#FFFFFF'
           },
           formatter: function () {
-            return `<div style="color: #FFFFFF;">${this.x}: ${this.y} users</div>`;
+            return `<div style="color: #FFFFFF; font-size: 14.5px;" >${this.x}: ${this.y} users</div>`;
           }
         },
         plotOptions: {
