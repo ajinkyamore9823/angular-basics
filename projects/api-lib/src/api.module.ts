@@ -82,6 +82,7 @@ import { CertificateControllerService } from './api/certificateController.servic
 import { UnitPreferencesResourceService } from './api/unitPreferencesResource.service';
 import { UsageBehaviourResourceService } from './api/usageBehaviourResource.service';
 import { PathAnalysisResourceService } from './api/pathAnalysisResource.service';
+import { DigitalTwinResourceService } from './api/digitalTwinResource.service';
 
 
 /*
@@ -165,7 +166,8 @@ import { PathAnalysisResourceService } from './api/pathAnalysisResource.service'
     CertificateControllerService,
     UnitPreferencesResourceService,
     UsageBehaviourResourceService,
-    PathAnalysisResourceService
+    PathAnalysisResourceService,
+    DigitalTwinResourceService
  ]
 })
 /*

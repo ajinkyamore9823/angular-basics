@@ -1,13 +1,13 @@
 import { Component, ViewChild } from '@angular/core';
 import { IntercomService, UserAuthority } from 'common-lib';
-import { PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService } from 'api-lib';
+import { PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, DigitalTwinResourceService } from 'api-lib';
 import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { Subscription } from 'rxjs';
 
-declare let FullscreenControl;
 
 import { MatSelect } from '@angular/material/select';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'lib-digital-twin',
@@ -34,7 +34,7 @@ export class DigitalTwinComponent {
   @ViewChild("fuelTypeDrop") public fuelTypeDrop: MatSelect;
   @ViewChild("vehicleBrandDrop") public vehicleBrandDrop: MatSelect;
   chasis_no: any
-  selectedComponent: string | null = null;
+  selectedComponent: any = null;
   topicSubscription: Subscription;
   vehicleList = [];
   allVehicles = [];
@@ -60,108 +60,64 @@ export class DigitalTwinComponent {
   selectedCustomerId;
   fleetId;
   userPreDistance = '';
-
-
-  tireInfo = {
-    frontLeft: {
-      pressure: 'Pressure L 39.2',
-      rul: '7%',
-      miles: '9K Miles'
-    },
-    frontRight: {
-      pressure: 'Pressure L 39.0',
-      rul: '8%',
-      miles: '10K Miles'
-    },
-    rearLeft: {
-      pressure: 'Pressure R 39.3',
-      rul: '8%',
-      miles: '10K Miles'
-    },
-    rearRight: {
-      pressure: 'Pressure R 38.7',
-      rul: '8%',
-      miles: '10K Miles'
-    }
-  };
+  vehicleComponentResponse: any;
+  selectedComponentData;
 
   // DT variables
-  dtComponentList = [
-    { name: 'Tyre (+4)', health: 'Critical', isSelected: false },
-    { name: 'Inverter', health: 'Critical', isSelected: false },
-    { name: 'Air Filter', health: 'Bad', isSelected: false },
-    { name: 'Lithium Ion Battery', health: 'Bad', isSelected: false },
-    { name: 'Onboard Charger', health: 'Bad', isSelected: false },
-    { name: 'Power Inverter', health: 'Bad', isSelected: false },
-    { name: 'Electric Motor', health: 'Ok', isSelected: false },
-    { name: 'Thermal System', health: 'Ok', isSelected: false },
-    { name: 'Traction (EV) Batteries', health: 'Ok', isSelected: false },
-    { name: 'On Board Charger', health: 'Ok', isSelected: false },
-    { name: 'Clutch', health: 'Ok', isSelected: false },
-    { name: 'High Voltage Battery', health: 'Good', isSelected: false },
-    { name: 'Electric Power Steering', health: 'Good', isSelected: false },
-    { name: 'Window Lifter', health: 'Good', isSelected: false },
+  dtComponentList = [];
+  isAllComponentsGreen = true;
+  batteryPercentage;
+  range;
 
-    { name: 'Tyre (+4)', health: 'Critical', isSelected: false },
-    { name: 'Inverter', health: 'Critical', isSelected: false },
-    { name: 'Air Filter', health: 'Bad', isSelected: false },
-    { name: 'Lithium Ion Battery', health: 'Bad', isSelected: false },
-    { name: 'Onboard Charger', health: 'Bad', isSelected: false },
-    { name: 'Power Inverter', health: 'Bad', isSelected: false },
-    { name: 'Electric Motor', health: 'Ok', isSelected: false },
-    { name: 'Thermal System', health: 'Ok', isSelected: false },
-    { name: 'Traction (EV) Batteries', health: 'Ok', isSelected: false },
-    { name: 'On Board Charger', health: 'Ok', isSelected: false },
-    { name: 'Clutch', health: 'Ok', isSelected: false },
-    { name: 'High Voltage Battery', health: 'Good', isSelected: false },
-    { name: 'Electric Power Steering', health: 'Good', isSelected: false },
-    { name: 'Window Lifter', health: 'Good', isSelected: false },
-  ]
+  batteryEnum = 'BATTERY';
+  tireEnum = 'TIRE';
+  ABSEnum = 'BRAKE';
+
+
 
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
     public vehicleResourceService: VehicleResourceService,
+    public digitalTwinResourceService: DigitalTwinResourceService,
     public trackVehicleControllerService: TrackVehicleControllerService,
+    private ngxSpinnerService: NgxSpinnerService,
     private activatedRoute: ActivatedRoute,) {
   }
 
   ngOnInit(): void {
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-      const vin = params.get('vin');
-      if (vin?.length) {
-        this.SearchTextVin = vin;
-      }
+
       this.activeSlide = this.DIGITAL_TWIN;
       this.intercom.setSelectedModule('trip-mgmt');
-      const fleetId = params.get('fleetId');
-      if (fleetId?.length) {
-        this.fleetId = fleetId;
-      }
+
       this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
         if (data && data?.customerId) {
           this.selectedCustomerId = data.customerId;
           this.getFilterVehicles();
-          // this.getFiltersForSort();
         }
       });
     });
   }
 
   onComponentClick(componentName: string) {
-    // If clicking the same component, deselect it
-    if (this.selectedComponent === componentName) {
-      this.selectedComponent = null;
-    } else {
-      this.selectedComponent = componentName;
+    this.selectedComponent = componentName;
+
+    this.selectedComponentData = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.selectedComponent.value);
+
+  }
+
+  getCarImageLink() {
+    switch (this.selectedComponent?.value) {
+      case this.tireEnum:
+        let imageName = this.getTireImageName();
+        return `assets/img/digital_twin_img/${imageName}.png`;
+      case this.batteryEnum:
+        return 'assets/img/digital_twin_img/dt-li-ion-battery-car.png';
+      case this.ABSEnum:
+        return 'assets/img/digital_twin_img/dt-onboard-charger-car.svg';
+      default:
+        return 'assets/img/digital_twin_img/dt-car.png';
     }
-    // Update selection state in the list
-    this.dtComponentList = this.dtComponentList.map(item => {
-      if (item.name === componentName) {
-        return { ...item, isSelected: this.selectedComponent !== null }
-      } else {
-        return { ...item, isSelected: false };
-      }
-    });
   }
 
   getFilterVehicles() {
@@ -197,23 +153,8 @@ export class DigitalTwinComponent {
   }
 
   onSelectItem(event) {
-    this.chasis_no = event?.chassisNo;
-    if (event && event.vehicleId) {
-      this.vehicleResourceService.getVehicleUsingGET(event.vehicleId).subscribe(response => {
-        this.userPreDistance = this.selectedVehicle.userPrefUnitDistance || this.selectedVehicle.systemDefaultUnitDistance;
-        // if (this.topicSubscription != undefined) {
-        //   this.unSubscribeLiveLocation();
-        // }
-        this.selectedVehicle = response[0];
-        // this.subscribeToVehicleLocation();
-        this.trackVehicleControllerService.getVehicleAdtnlDetailsUsingGET(this.selectedVehicle.vin).subscribe(respd => {
-          this.selectedVehicle.friendlyName = respd.friendlyName;
-          this.selectedVehicle.licenceNo = respd.licenceNo
-
-        });
-      });
-      this.intercom.setPersist('selectedVehicle', event);
-    }
+    this.selectedVehicle = event;
+    this.getComponentDetails();
   }
 
   afterTabSelected(tab) {
@@ -417,6 +358,140 @@ export class DigitalTwinComponent {
       default:
         return 'red-card';
     }
+  }
+
+
+  getClassForDtText() {
+    switch (this.selectedComponent?.health) {
+      case 'Critical':
+        return 'red-text';
+      case 'Bad':
+        return 'orange-text';
+      case 'Ok':
+        return 'yellow-text';
+      case 'Good':
+        return 'green-text';
+      default:
+        return 'red-text';
+    }
+  }
+
+  getClassForDtTyreText(state) {
+    switch (state) {
+      case 'Critical':
+        return 'red-text';
+      case 'Bad':
+        return 'orange-text';
+      case 'Ok':
+        return 'yellow-text';
+      case 'Good':
+        return 'white-text';
+      default:
+        return 'white-text';
+    }
+  }
+
+  getComponentDetails() {
+    this.ngxSpinnerService.show();
+    this.digitalTwinResourceService.getVehicleDetailsUsingPOST(this.selectedVehicle.vin).subscribe(res => {
+      let manipulatedResponse:any = res;
+      let arr = [res.components.tyreDto, res.components.batteryDTO, res.components.brakeDTO]
+      manipulatedResponse.components = arr;
+
+
+      this.isAllComponentsGreen = true;
+      this.vehicleComponentResponse = manipulatedResponse;
+
+      this.vehicleComponentResponse.components.forEach(element => {
+        if(element.status !== 'Good'){
+          this.isAllComponentsGreen = false;
+        }
+      });
+  
+      this.batteryPercentage = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.batteryPercentage;
+      this.range = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.range;
+  
+  
+      this.createComponentArray();
+      this.ngxSpinnerService.hide();
+
+    },(error) => {
+      this.ngxSpinnerService.hide();
+    });
+    // this.isAllComponentsGreen = true;
+    // this.vehicleComponentResponse = {
+    //   "vehicleName": "K.Car Jupiter",
+    //   "vehicleRegistrationNumber": "MH 12 SQ 8890",
+    //   "lastUpdatedOn": "05 Apr 2024, 12:30:00",
+    //   "components": [
+    //     {
+    //       "componentName": "Tire",
+    //       "componentValue": "TIRE",
+    //       "status": "Critical",
+    //       "unit": "psi",
+    //       "frontRight": {
+    //         "pressure": 35,
+    //         "state": "Critical"
+    //       },
+    //       "frontLeft": {
+    //         "pressure": 38,
+    //         "state": "Good"
+    //       },
+    //       "rearRight": {
+    //         "pressure": 25,
+    //         "state": "Critical"
+    //       },
+    //       "rearLeft": {
+    //         "pressure": 40,
+    //         "state": "Good"
+    //       }
+    //     },
+    //     {
+    //       "componentName": "Lithium Ion Battery",
+    //       "componentValue": "LITHIUM_ION_BATTERY",
+    //       "status": "Critical",
+    //       "batteryPercentage": "87",
+    //       "range": "391 Km",
+    //       "isCharging": "Yes"
+    //     },
+    //     {
+    //       "componentName": "Anti-lock Braking System",
+    //       "componentValue": "ANTI_LOCK_BRAKING_SYSTEM",
+    //       "status": "Bad"
+    //     }
+    //   ]
+    // };
+
+    
+
+  }
+
+  createComponentArray() {
+    this.selectedComponent = undefined;
+    this.dtComponentList = [];
+    this.selectedComponentData = undefined;
+
+    this.vehicleComponentResponse.components.forEach((element: any) => {
+      let obj = {
+        name: element.componentName,
+        value: element.componentValue,
+        health: element.status
+      }
+      this.dtComponentList.push(obj);
+    });
+
+  }
+
+  getTireImageName() {
+    const states = {
+      Critical: 'RED',
+      Good: 'GREEN',
+    };
+    const tirePositions = ['frontLeft', 'frontRight', 'rearRight', 'rearLeft'];
+  
+    return tirePositions
+      .map(position => states[this.selectedComponentData[position].state])
+      .join('_');      
   }
 
 }

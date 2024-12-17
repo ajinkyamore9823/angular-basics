@@ -190,9 +190,9 @@ describe('DigitalTwinComponent', () => {
       latitude:18.74951
     };
     component.dtComponentList = [
-      { name: 'Component 1',  health: '',isSelected: false },
-      { name: 'Component 2', health: '', isSelected: false },
-      { name: 'Component 3', health: '', isSelected: false }
+      { name: 'Component 1',  health: '',value: 'Component 1' },
+      { name: 'Component 2', health: '', value: 'Component 2' },
+      { name: 'Component 3', health: '', value: 'Component 3' }
     ];
   });
 
@@ -201,30 +201,7 @@ describe('DigitalTwinComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should deselect the same component', () => {
-    component.selectedComponent = 'Component 1';
-    component.onComponentClick('Component 1');
-    expect(component.selectedComponent).toBeNull();
-    expect(component.dtComponentList[0].isSelected).toBe(false);
-  });
-
-  it('should select a different component', () => {
-    component.selectedComponent = 'Component 1';
-    component.onComponentClick('Component 2');
-    expect(component.selectedComponent).toBe('Component 2');
-    expect(component.dtComponentList[1].isSelected).toBe(true);
-    expect(component.dtComponentList[0].isSelected).toBe(false);
-    expect(component.dtComponentList[2].isSelected).toBe(false);
-  });
-
-  it('should select the component when initially no component is selected', () => {
-    component.selectedComponent = null;
-    component.onComponentClick('Component 1');
-    expect(component.selectedComponent).toBe('Component 1');
-    expect(component.dtComponentList[0].isSelected).toBe(true);
-    expect(component.dtComponentList[1].isSelected).toBe(false);
-    expect(component.dtComponentList[2].isSelected).toBe(false);
-  });
+  
 
   describe('getClassForDtComp function', () => {
     it('should return the correct class for Critical color', () => {
