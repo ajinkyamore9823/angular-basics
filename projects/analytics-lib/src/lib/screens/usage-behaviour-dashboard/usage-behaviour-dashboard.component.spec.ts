@@ -350,7 +350,7 @@ describe('UsageBehaviourDashboardComponent', () => {
     const context = { point: { name: 'Test', y: 100 } };
     const result = formatter.call(context);
     
-    expect(result).toBe('<div style="font-size: 13px;">Test: undefined </div>');
+    expect(result).toBe('<div style="font-size: 14.5px;">Test: undefined </div>');
   });
 
   it('should format total time tooltip correctly', () => {
@@ -364,7 +364,7 @@ describe('UsageBehaviourDashboardComponent', () => {
     const context = { x: 'App1', y: 120 };
     const result = formatter.call(context);
     
-    expect(result).toBe('<div style="font-size: 13px;">App1: 120 mins</div>');
+    expect(result).toBe('<div style="font-size: 14.5px;">App1: 120 mins</div>');
   });
 
   it('should format user engagement tooltip correctly', () => {
@@ -374,7 +374,7 @@ describe('UsageBehaviourDashboardComponent', () => {
     const context = { x: 'App1', y: 50 };
     const result = formatter.call(context);
     
-    expect(result).toBe('<div style="color: #FFFFFF;">App1: 50 users</div>');
+    expect(result).toBe('<div style="color: #FFFFFF; font-size: 14.5px;" >App1: 50 users</div>');
   });
   it('should get application highlights for specific app', () => {
     const mockResponse = new HttpResponse({
