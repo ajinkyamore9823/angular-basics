@@ -2920,6 +2920,7 @@
         "DATA_USAGE": "Data Usage",
         "AVG_DRIVE_DURATION": "Avg. Drive Duration",
         "TOTAL_TIME_SPENT_ON_EACH": "Total Time Spent On Each Application",
+        "APPLICATION_ENGAGEMENT": "Engagement des candidatures",
         "TOTAL_TIME_SPENT": "Total Time Spent On Application",
         "VISUAL_REPRESENTATION": "Visual representation to show the duration of usage for each application",
         "TOTAL_TIME": "Total Time",
