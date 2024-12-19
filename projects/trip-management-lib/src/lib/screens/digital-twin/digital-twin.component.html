@@ -124,8 +124,8 @@
                 <div class="dt-car-and-message" [ngClass]="isAllComponentsGreen ? 'no-component-list' : 'yes-component-list'">
 
                   <div *ngIf="!selectedComponent && !isAllComponentsGreen" class="status-msg">
-                    Click the component to see it's status
-                    <img src="assets/img/digital_twin_img/MsgArrow.svg" alt="" class="msg-display-arrow">
+                    <!-- Click the component to see it's status
+                    <img src="assets/img/digital_twin_img/MsgArrow.svg" alt="" class="msg-display-arrow"> -->
                   </div>
 
                   <div *ngIf="isAllComponentsGreen" class="selected-component-message dt-msg-width-60">
@@ -134,19 +134,17 @@
 
                   <div *ngIf="selectedComponent?.value" class="selected-component-message">
                     <div *ngIf="selectedComponent?.value === tireEnum">
-                      Tire Pressure Pounds per Square Inch (PSI):
+                      Tire Pressure Pounds per Square Inch (PSI)
                     </div>
 
                     <div *ngIf="selectedComponent?.value === batteryEnum">
                       <span [ngClass]="getClassForDtText()">Battery at {{selectedComponentData?.batteryPercentage}}% - </span>
-                      Estimated range: {{selectedComponentData?.range}}. Please plug in and charge your vehicle immediately to avoid disruptions. 
-                  
+                      Estimated range: {{selectedComponentData?.range}}
                     </div>
 
                     <div *ngIf="selectedComponent?.value === ABSEnum">
                       The Anti-lock Braking System (ABS) Status is 
-                     <span [ngClass]="getClassForDtText()">{{selectedComponentData?.status}}</span> 
-                      :The ABS is performing below standard. Diagnostics needed. 
+                     <span [ngClass]="getClassForDtText()">{{selectedComponentData?.status}}</span>
                     </div>
                   </div>
 
