@@ -627,7 +627,9 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         }
       },
       tooltip: {
-        useHTML: true,
+        shared: true,
+        // crosshairs: true
+      //   useHTML: true,
         backgroundColor: '#04304C',
         borderColor: '#C1D82F',
         borderWidth: 1,
@@ -635,8 +637,8 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           color: '#FFFFFF',
           fontSize: '14.5px' 
         },
-        headerFormat: '',
-        pointFormat: '<span style="color:{point.color};">&#11044;</span> {point.y}'
+        // headerFormat: '',
+      //   pointFormat: '<span style="color:{point.color};">&#11044;</span> {point.y}'
       },
       series: this.userByTime
     }
