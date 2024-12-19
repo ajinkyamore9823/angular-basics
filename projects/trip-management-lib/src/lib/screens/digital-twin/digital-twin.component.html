@@ -159,7 +159,7 @@
                         </div>
                         <div>
                           <div class="charging-percentage">
-                            <span class="charging-green"> {{batteryPercentage}}% </span> Charging
+                            <span class="charging-green"> {{batteryPercentage}}% </span> <span *ngIf="isCharging" class="dt-charging-border-left">Charging In Progress</span> 
                           </div>
                           <div class="charging-remaining-text">
                             {{range}} REMAINING
