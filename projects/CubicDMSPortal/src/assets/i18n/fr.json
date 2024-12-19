@@ -1821,6 +1821,7 @@
         "VEHICLE_MONITORING": "Surveillance des véhicules",
         "BREADCRUMB": "Gestion des véhicules > Surveillance des véhicules > Résumé > Liste des composants",
         "COMPONENTS_LIST": "Liste des composants",
+        "COMPONENTS_STATUS": "État des composants",
         "CONFIRM_DOWNLOAD": "Confirmer le téléchargement",
         "SORT_BY": "Trier par",
         "CRITICAL": "Critique",
@@ -1845,6 +1846,7 @@
         "VERSION": "Version",
         "REMAINING_USEFUL_LIFE": "Durée de vie utile restante",
         "HEALTH_STATUS": "État de santé",
+        "COMPONENT_HEALTH": "Santé des composants",
         "DOWNLOAD_AS": "Télécharger en tant que:",
         "DOWNLOAD_CONFIRM_MSG": "Vous êtes sur le point de télécharger la liste RUL des composants pour le VIN: {{vinId}} au format {{fileFormat}}.",
         "DOWNLOAD_SUCCESS_MSG": "La liste RUL des composants pour le VIN: {{vinId}}.{{fileFormat}} a été téléchargée avec succès"

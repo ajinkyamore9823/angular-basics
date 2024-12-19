@@ -1938,6 +1938,7 @@
         "VEHICLE_MONITORING": "Monitoreo de vehículos",
         "BREADCRUMB": "Gestión de vehículos > Monitoreo de vehículos > Resumen > Lista de componentes",
         "COMPONENTS_LIST": "Lista de componentes",
+        "COMPONENTS_STATUS": "Estado de los componentes",
         "CONFIRM_DOWNLOAD": "Confirmar descarga",
         "SORT_BY": "Ordenar por",
         "CRITICAL": "Crítica",
@@ -1962,6 +1963,7 @@
         "VERSION": "Versión",
         "REMAINING_USEFUL_LIFE": "Vida útil restante",
         "HEALTH_STATUS": "Estado de salud",
+        "COMPONENT_HEALTH": "Estado del componente",
         "DOWNLOAD_AS": "Descargar como:",
         "DOWNLOAD_CONFIRM_MSG": "Está a punto de descargar la lista RUL de componentes para VIN: {{vinId}} en formato {{fileFormat}}.",
         "DOWNLOAD_SUCCESS_MSG": "Lista RUL de componentes para VIN: {{vinId}}.{{fileFormat}} se ha descargado correctamente"

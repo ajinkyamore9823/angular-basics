@@ -34,7 +34,7 @@ export class VehicleComponentListComponent implements OnInit {
   ) { }
 
   mainContentOptions = {
-    tabs: ['ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.COMPONENTS_LIST'],
+    tabs: ['ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.COMPONENTS_STATUS'],
   };
   sortFilterArray = [this.RUL_LOW, this.RUL_HIGH, this.ALPHABETICAL_ORDER_A_TO_Z,this.ALPHABETICAL_ORDER_Z_TO_A];
   activeSortBy: string | null = null;
