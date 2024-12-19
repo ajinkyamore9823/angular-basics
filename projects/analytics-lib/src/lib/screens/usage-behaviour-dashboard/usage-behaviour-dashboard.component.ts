@@ -553,7 +553,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     }
     this.options = {
       chart: {
-        type: 'column',
+        type: 'line',
         zoomType: 'xy',
         backgroundColor: '#202C33'
       },
@@ -609,7 +609,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       },
       plotOptions: {
         column: {
-          stacking: 'normal',
+          // stacking: 'normal',
           borderWidth: 0,
           pointWidth: 20.5,
           borderRadius: 20,
