@@ -69,7 +69,7 @@ export class DigitalTwinComponent {
   batteryPercentage;
   isCharging = false;
   range;
-  showCritical=true;
+  showCritical = true;
 
   batteryEnum = 'BATTERY';
   tireEnum = 'TIRE';
@@ -103,11 +103,11 @@ export class DigitalTwinComponent {
     });
   }
 
-  onComponentClick(componentName: string) {
+  onComponentClick(componentName) {
     this.selectedComponent = componentName;
-
+    let remainingLifePercentage = this.vehicleRULResponse.find(ele => ele.componentName	 === componentName.name)?.remainingLifePercentage;
     this.selectedComponentData = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.selectedComponent.value);
-
+    this.selectedComponentData['remainingLifePercentage'] = remainingLifePercentage;
   }
 
   getCarImageLink() {
@@ -418,58 +418,13 @@ export class DigitalTwinComponent {
       this.isCharging = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.isCharging;
 
 
-    this.getRULDetails();
+      this.getRULDetails();
 
       this.ngxSpinnerService.hide();
 
     }, (error) => {
       this.ngxSpinnerService.hide();
     });
-    // this.isAllComponentsGreen = true;
-    // this.vehicleComponentResponse = {
-    //   "vehicleName": "K.Car Jupiter",
-    //   "vehicleRegistrationNumber": "MH 12 SQ 8890",
-    //   "lastUpdatedOn": "05 Apr 2024, 12:30:00",
-    //   "components": [
-    //     {
-    //       "componentName": "Tire",
-    //       "componentValue": "TIRE",
-    //       "status": "Critical",
-    //       "unit": "psi",
-    //       "frontRight": {
-    //         "pressure": 35,
-    //         "state": "Critical"
-    //       },
-    //       "frontLeft": {
-    //         "pressure": 38,
-    //         "state": "Good"
-    //       },
-    //       "rearRight": {
-    //         "pressure": 25,
-    //         "state": "Critical"
-    //       },
-    //       "rearLeft": {
-    //         "pressure": 40,
-    //         "state": "Good"
-    //       }
-    //     },
-    //     {
-    //       "componentName": "Lithium Ion Battery",
-    //       "componentValue": "LITHIUM_ION_BATTERY",
-    //       "status": "Critical",
-    //       "batteryPercentage": "87",
-    //       "range": "391 Km",
-    //       "isCharging": "Yes"
-    //     },
-    //     {
-    //       "componentName": "Anti-lock Braking System",
-    //       "componentValue": "ANTI_LOCK_BRAKING_SYSTEM",
-    //       "status": "Bad"
-    //     }
-    //   ]
-    // };
-
-
 
   }
 
@@ -484,9 +439,9 @@ export class DigitalTwinComponent {
 
       let RULObj = this.vehicleRULResponse.find(rul => rul.componentName == element.componentName);
       let status;
-      if(RULObj?.status == 'Critical' || element.status == 'Critical'){
+      if (RULObj?.status == 'Critical' || element.status == 'Critical') {
         status = 'Critical';
-      }else{
+      } else {
         status = 'Good';
       }
 
@@ -505,14 +460,14 @@ export class DigitalTwinComponent {
       }
     });
 
-    if(this.isAllComponentsGreen){
+    if (this.isAllComponentsGreen) {
       this.showCritical = false;
     }
 
     let ind = this.dtComponentList.findIndex(ele => ele.health == 'Critical');
-    if(ind === -1){
+    if (ind === -1) {
       this.onComponentClick(this.dtComponentList[0]);
-    }else{
+    } else {
       this.onComponentClick(this.dtComponentList[ind]);
 
     }
@@ -536,14 +491,14 @@ export class DigitalTwinComponent {
     this.faultArray = [];
     this.fleetResourceService.getActiveFaultsByVINUsingGET(this.selectedVehicle.vin).subscribe(res => {
       this.faultArray = res.activeFaultsDTO;
-      
+
     });
   }
 
-  getRULDetails(){
+  getRULDetails() {
     this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(
       this.selectedCustomerId,
-      this.selectedVehicle.vehicleId).subscribe((res:any) => {
+      this.selectedVehicle.vehicleId).subscribe((res: any) => {
         this.createComponentArray();
         this.vehicleRULResponse = res.componentDetailsDTO;
       });
@@ -559,11 +514,10 @@ export class DigitalTwinComponent {
     }
   }
 
-  onFilterToggleChange()
-  {
+  onFilterToggleChange() {
     this.showCritical = !this.showCritical;
     // console.log((this.showCritical && 'Good' == 'Critical') || !this.showCritical);
 
-    
+
   }
 }

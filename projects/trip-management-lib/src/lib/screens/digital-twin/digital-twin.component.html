@@ -157,11 +157,13 @@
                         Lithium Ion Battery 
                         <span [ngClass]="getClassForDtText()">- Battery at {{selectedComponentData?.batteryPercentage}}%</span> <br>
                         Estimated range: {{selectedComponentData?.range}}
+                        <br><span> RUL - {{selectedComponentData?.remainingLifePercentage}}% </span>
                       </div>
   
                       <div *ngIf="selectedComponent?.value === ABSEnum">
                         Anti-lock Braking System (ABS) <br>
                        <span [ngClass]="getClassForDtText()">Status is {{selectedComponentData?.status}}</span>
+                       <br><span> RUL - {{selectedComponentData?.remainingLifePercentage}}% </span>
                       </div>
                     </div>
                   </div>
@@ -205,7 +207,7 @@
                               {{selectedComponentData?.rearRight.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
                             </span>
                             <span class="tooltip-sub-heading">
-                              10% RUL
+                              {{selectedComponentData?.remainingLifePercentage}}% RUL
                             </span>
                             <span class="tooltip-sub-heading">
                               Rear Right
@@ -228,7 +230,7 @@
                               {{selectedComponentData?.rearLeft.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
                             </span>
                             <span class="tooltip-sub-heading">
-                              10% RUL
+                              {{selectedComponentData?.remainingLifePercentage}}% RUL
                             </span>
                             <span class="tooltip-sub-heading">
                               Rear left
@@ -250,7 +252,7 @@
                               {{selectedComponentData?.frontRight.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
                             </span>
                             <span class="tooltip-sub-heading">
-                              10% RUL
+                              {{selectedComponentData?.remainingLifePercentage}}% RUL
                             </span>
                             <span class="tooltip-sub-heading">
                               Front Right
@@ -273,7 +275,7 @@
                               {{selectedComponentData?.frontLeft.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
                             </span>
                             <span class="tooltip-sub-heading">
-                              10% RUL
+                              {{selectedComponentData?.remainingLifePercentage}}% RUL
                             </span>
                             <span class="tooltip-sub-heading">
                               Front left
