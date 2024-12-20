@@ -427,7 +427,7 @@
 .dt-car-display-and-list {
   display: flex;
   background-color: var(--application-background-color-layer-3);
-  height: 600px;
+  height: 700px;
 
   .dt-car-and-message {
     display: flex;
@@ -451,6 +451,49 @@
 
   .dt-fault-status-box {
     width: 50%;
+    padding: 28px 10px 0 30px;
+
+    .dt-fault-status-main-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dt-fault-header {
+      width: 100%;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #293746;
+      border-radius: 10px 10px 0 0;
+      font-size: 16px;
+    }
+
+    .opa-5{
+      opacity: 0.5;
+    }
+
+    .max-height-scroll{
+      max-height: 120px;
+      overflow: auto;
+    }
+
+    .dt-faults-top-div{
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(109,110,112,.4);
+    }
+
+    .dt-faults-heading{
+      font-size: 16px;
+      line-height: 20px;
+    }
+
+    .dt-faults-desc{
+      font-size: 14px;
+      line-height: 18px;
+      color: #fff;
+      opacity: .5;
+    }
   }
 
   .selected-component-message {

@@ -121,15 +121,32 @@
 
               <div class="dt-car-display-and-list">
 
-                <div class="dt-car-and-message" [ngClass]="isAllComponentsGreen ? 'no-component-list' : 'yes-component-list'">
+                <div class="dt-car-and-message" [ngClass]="false ? 'no-component-list' : 'yes-component-list'">
 
-                  <div *ngIf="isAllComponentsGreen" class="selected-component-message dt-msg-width-60">
+                  <!-- <div *ngIf="isAllComponentsGreen" class="selected-component-message dt-msg-width-60">
                     All components are in good condition and do not require any attention.
-                  </div>
+                  </div> -->
 
                   <div class="dt-top-row">
-                    <div class="dt-fault-status-box">
-
+                    <div class="dt-fault-status-box" *ngIf="faultArray?.length">
+                      <div class="dt-fault-status-main-box">
+                          <div class="dt-fault-header" [ngStyle]="{'border-bottom':getBorderColorForFault()}">
+                            <span class="opa-5"> Active Faults</span>
+                            <span>{{faultArray?.length}} </span>
+                          </div>
+                          
+                          <div class="max-height-scroll">
+                            <div class="dt-faults-top-div" *ngFor="let item of faultArray"> 
+                              <div class="dt-faults-heading">
+                                {{item.severity || 'HIGH'}} - {{item.reasonCode}}
+                              </div>
+                              <div class="dt-faults-desc">
+                                {{item.description}} 
+                              </div>
+                            </div>
+                          </div>
+                          
+                      </div>
                     </div>
                     <div *ngIf="selectedComponent?.value" class="selected-component-message">
                       <div *ngIf="selectedComponent?.value === tireEnum">

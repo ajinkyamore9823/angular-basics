@@ -538,4 +538,14 @@ export class DigitalTwinComponent {
       });
   }
 
+  getBorderColorForFault() {
+    if (this.selectedVehicle?.faultStatus?.toLowerCase() === 'Out of Service'.toLocaleLowerCase()) {
+      return '2px solid #F67570'
+    } else if (this.selectedVehicle?.faultStatus?.toLowerCase() === 'Degraded'.toLocaleLowerCase()) {
+      return '2px solid #ffa400'
+    } else {
+      return '2px solid #00B918'
+    }
+  }
+
 }
