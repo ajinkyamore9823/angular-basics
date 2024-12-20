@@ -481,6 +481,8 @@ export class DigitalTwinComponent {
       this.dtComponentList.push(obj);
     });
 
+    this.onComponentClick(this.dtComponentList[0]);
+
   }
 
   getTireImageName() {
