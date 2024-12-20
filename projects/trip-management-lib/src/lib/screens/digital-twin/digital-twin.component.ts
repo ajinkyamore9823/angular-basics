@@ -67,6 +67,7 @@ export class DigitalTwinComponent {
   dtComponentList = [];
   isAllComponentsGreen = true;
   batteryPercentage;
+  isCharging = false;
   range;
 
   batteryEnum = 'BATTERY';
@@ -410,7 +411,7 @@ export class DigitalTwinComponent {
   
       this.batteryPercentage = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.batteryPercentage;
       this.range = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.range;
-  
+      this.isCharging = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.isCharging;
   
       this.createComponentArray();
       this.ngxSpinnerService.hide();

@@ -469,7 +469,9 @@
     }
 
     .animate-height-div {
-      visibility: hidden;
+      animation: 2s fadeIn;
+      animation-fill-mode: forwards;
+      // visibility: visible;
     }
 
     //----------------- right back tire start ----------------- 
@@ -583,13 +585,13 @@
 
   }
 
-  .tire-hover-areas:hover {
-    .animate-height-div {
-      visibility: visible;
-      animation: 1.5s fadeIn;
-      animation-fill-mode: forwards;
-    }
-  }
+  // .tire-hover-areas:hover {
+  //   .animate-height-div {
+  //     visibility: visible;
+  //     animation: 1.5s fadeIn;
+  //     animation-fill-mode: forwards;
+  //   }
+  // }
 
   @keyframes fadeIn {
     0% {
@@ -634,6 +636,11 @@
       font-size: 11px;
       letter-spacing: 0.1px;
     }
+
+    .dt-charging-border-left{
+      border-left: 1px solid gray;
+      padding-left: 5px;
+    }
   }
 
 
@@ -644,6 +651,7 @@
     font-size: 22px;
     column-gap: 14px;
     padding: 28px 22px;
+    min-height: 100px;
   }
 
   .msg-display-arrow {
