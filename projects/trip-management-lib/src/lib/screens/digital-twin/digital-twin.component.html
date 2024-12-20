@@ -129,7 +129,7 @@
 
                   <div class="dt-top-row">
                     <div class="dt-fault-status-box">
-                      
+
                     </div>
                     <div *ngIf="selectedComponent?.value" class="selected-component-message">
                       <div *ngIf="selectedComponent?.value === tireEnum">
@@ -137,13 +137,14 @@
                       </div>
   
                       <div *ngIf="selectedComponent?.value === batteryEnum">
-                        <span [ngClass]="getClassForDtText()">Battery at {{selectedComponentData?.batteryPercentage}}% - </span>
+                        Lithium Ion Battery 
+                        <span [ngClass]="getClassForDtText()">- Battery at {{selectedComponentData?.batteryPercentage}}%</span> <br>
                         Estimated range: {{selectedComponentData?.range}}
                       </div>
   
                       <div *ngIf="selectedComponent?.value === ABSEnum">
-                        Anti-lock Braking System (ABS) 
-                       <!-- <span [ngClass]="getClassForDtText()">{{selectedComponentData?.status}}</span> -->
+                        Anti-lock Braking System (ABS) <br>
+                       <span [ngClass]="getClassForDtText()">Status is {{selectedComponentData?.status}}</span>
                       </div>
                     </div>
                   </div>
