@@ -202,14 +202,17 @@
                         <div class="animate-height-div">
                           <div class="right-back-tire">
                             <span class="tooltip-heading" [ngClass]="getClassForDtTyreText(selectedComponentData?.rearRight.state)">
-                              {{selectedComponentData?.rearRight.pressure}} {{selectedComponentData?.unit | uppercase}}
+                              {{selectedComponentData?.rearRight.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
+                            </span>
+                            <span class="tooltip-sub-heading">
+                              10% RUL
                             </span>
                             <span class="tooltip-sub-heading">
                               Rear Right
                             </span>
                           </div>
                           <div class="right-back-tire-tooltip-line">
-                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt="" class="tooltip-line">
+                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt="" class="rear-right-tooltip-line">
                           </div>
                         </div>
 
@@ -218,14 +221,17 @@
                         <div class="animate-height-div">
                           <div class="left-back-tire">
                             <span class="tooltip-heading" [ngClass]="getClassForDtTyreText(selectedComponentData?.rearLeft.state)">
-                              {{selectedComponentData?.rearLeft.pressure}} {{selectedComponentData?.unit | uppercase}}
+                              {{selectedComponentData?.rearLeft.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
+                            </span>
+                            <span class="tooltip-sub-heading">
+                              10% RUL
                             </span>
                             <span class="tooltip-sub-heading">
                               Rear left
                             </span>
                           </div>
                           <div class="left-back-tire-tooltip-line">
-                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt="" class="tooltip-line">
+                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line-2.svg" alt="" class="rear-left-tooltip-line">
                           </div>
                         </div>
 
@@ -234,14 +240,17 @@
                         <div class="animate-height-div">
                           <div class="right-front-tire">
                             <span class="tooltip-heading" [ngClass]="getClassForDtTyreText(selectedComponentData?.frontRight.state)">
-                              {{selectedComponentData?.frontRight.pressure}} {{selectedComponentData?.unit | uppercase}}
+                              {{selectedComponentData?.frontRight.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
+                            </span>
+                            <span class="tooltip-sub-heading">
+                              10% RUL
                             </span>
                             <span class="tooltip-sub-heading">
                               Front Right
                             </span>
                           </div>
                           <div class="right-front-tire-tooltip-line">
-                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt="" class="tooltip-line">
+                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt="" class="front-right-tooltip-line">
                           </div>
                         </div>
 
@@ -250,14 +259,17 @@
                         <div class="animate-height-div">
                           <div class="left-front-tire">
                             <span class="tooltip-heading" [ngClass]="getClassForDtTyreText(selectedComponentData?.frontLeft.state)">
-                              {{selectedComponentData?.frontLeft.pressure}} {{selectedComponentData?.unit | uppercase}}
+                              {{selectedComponentData?.frontLeft.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
+                            </span>
+                            <span class="tooltip-sub-heading">
+                              10% RUL
                             </span>
                             <span class="tooltip-sub-heading">
                               Front left
                             </span>
                           </div>
                           <div class="left-front-tire-tooltip-line">
-                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt="" class="tooltip-line">
+                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line-2.svg" alt="" class="front-left-tooltip-line">
                           </div>
                         </div>
 
@@ -284,6 +296,10 @@
                       {{item.name}}
                     </div>
                   </div>
+                  <label class="toggle-switch bar-line">
+                    <input type="checkbox" (change)="onFilterToggleChange()" [checked]="!showCritical">
+                    <span class="slider round">{{showCritical ? "Critical" : "All"}}</span>                                              
+                 </label>
                 </div>
 
               </div>

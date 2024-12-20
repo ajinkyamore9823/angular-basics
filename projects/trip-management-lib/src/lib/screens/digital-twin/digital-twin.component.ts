@@ -69,6 +69,7 @@ export class DigitalTwinComponent {
   batteryPercentage;
   isCharging = false;
   range;
+  showCritical=true;
 
   batteryEnum = 'BATTERY';
   tireEnum = 'TIRE';
@@ -548,4 +549,8 @@ export class DigitalTwinComponent {
     }
   }
 
+  onFilterToggleChange()
+  {
+    this.showCritical = !this.showCritical;
+  }
 }
