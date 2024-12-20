@@ -470,26 +470,26 @@
       font-size: 16px;
     }
 
-    .opa-5{
+    .opa-5 {
       opacity: 0.5;
     }
 
-    .max-height-scroll{
+    .max-height-scroll {
       max-height: 120px;
       overflow: auto;
     }
 
-    .dt-faults-top-div{
+    .dt-faults-top-div {
       padding: 10px 20px;
-      border-bottom: 1px solid rgba(109,110,112,.4);
+      border-bottom: 1px solid rgba(109, 110, 112, .4);
     }
 
-    .dt-faults-heading{
+    .dt-faults-heading {
       font-size: 16px;
       line-height: 20px;
     }
 
-    .dt-faults-desc{
+    .dt-faults-desc {
       font-size: 14px;
       line-height: 18px;
       color: #fff;
@@ -528,14 +528,19 @@
       // visibility: visible;
     }
 
+    .div-line {
+      width: 40px;
+      height: 1.2px;
+      background-color: #fff;
+    }
+
     //----------------- right back tire start ----------------- 
     .right-back-tire {
       height: auto;
       width: auto;
       position: absolute;
-      top: 158px;
-      right: 544px;
-      left: -166px;
+      top: 11px;
+      left: -171px;
       background: rgba(0, 0, 0, 0.30);
       padding: 10px;
       display: flex;
@@ -545,8 +550,16 @@
 
     .right-back-tire-tooltip-line {
       position: absolute;
-      top: 168px;
-      left: 20px;
+      top: 100px;
+      left: -4px;
+      transform: rotate(270deg);
+    }
+
+    .RB-sub-line {
+      position: absolute;
+      top: 106px;
+      left: -56px;
+      transform: rotate(45deg);
     }
 
     //----------------- right back tire end ----------------- 
@@ -557,8 +570,8 @@
       height: auto;
       width: auto;
       position: absolute;
-      top: -92px;
-      left: 172px;
+      top: -51px;
+      left: 306px;
       background: rgba(0, 0, 0, 0.30);
       padding: 10px;
       display: flex;
@@ -568,8 +581,17 @@
 
     .left-back-tire-tooltip-line {
       position: absolute;
-      top: -12px;
-      left: 200px;
+      top: 63px;
+      left: 244px;
+      transform: rotate(90deg);
+    }
+
+    .LB-sub-line {
+      position: absolute;
+      top: 57px;
+      left: 257px;
+      width: 74px;
+      transform: rotate(-45deg);
     }
 
     //----------------- left back tire end ----------------- 
@@ -580,9 +602,8 @@
       height: auto;
       width: auto;
       position: absolute;
-      bottom: -16px;
-      left: 43px;
-      right: 335px;
+      bottom: 30px;
+      left: -9px;
       background: rgba(0, 0, 0, 0.30);
       padding: 10px;
       display: flex;
@@ -592,8 +613,16 @@
 
     .right-front-tire-tooltip-line {
       position: absolute;
-      bottom: 12px;
-      left: 229px;
+      bottom: 17px;
+      left: 216px;
+      transform: rotate(270deg);
+    }
+
+    .FR-sub-line {
+      transform: rotate(45deg);
+      bottom: 52px;
+      position: absolute;
+      left: 164px;
     }
 
     //----------------- right front tire end ----------------- 
@@ -604,8 +633,8 @@
       height: auto;
       width: auto;
       position: absolute;
-      bottom: 302px;
-      right: -18px;
+      bottom: 236px;
+      right: -104px;
       background: rgba(0, 0, 0, 0.30);
       padding: 10px;
       display: flex;
@@ -615,8 +644,16 @@
 
     .left-front-tire-tooltip-line {
       position: absolute;
-      bottom: 216px;
-      right: 105px;
+      bottom: 189px;
+      right: 50px;
+      transform: rotate(90deg);
+    }
+
+    .LF-sub-line {
+      position: absolute;
+      right: -1px;
+      transform: rotate(-45deg);
+      bottom: 223px;
     }
 
     //----------------- left front tire end ----------------- 
@@ -628,25 +665,12 @@
       font-weight: 600;
     }
 
-    .dt-tire-expected{
+    .dt-tire-expected {
       font-size: 14px;
     }
 
     .tooltip-sub-heading {
       font-size: 16px;
-    }
-
-
-
-    .rear-left-tooltip-line, .front-left-tooltip-line {
-      height: 87px;
-      opacity: 0.6;
-    }
-
-    .rear-right-tooltip-line, .front-right-tooltip-line{
-      height: 40px;
-      transform: rotate(-90deg);
-      opacity: 0.6;
     }
 
 
@@ -777,7 +801,7 @@
     align-items: center;
   }
 
-  .dt-component-top-div{
+  .dt-component-top-div {
     display: flex;
     column-gap: 10px;
     align-items: center;
