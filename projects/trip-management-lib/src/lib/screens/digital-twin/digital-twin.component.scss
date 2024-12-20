@@ -427,7 +427,7 @@
 .dt-car-display-and-list {
   display: flex;
   background-color: var(--application-background-color-layer-3);
-  height: 700px;
+  min-height: 700px;
 
   .dt-car-and-message {
     display: flex;
@@ -452,6 +452,7 @@
   .dt-fault-status-box {
     width: 50%;
     padding: 28px 10px 0 30px;
+    min-height: 180px;
 
     .dt-fault-status-main-box {
       display: flex;
@@ -672,7 +673,7 @@
   }
 
   .dt-car-div {
-    padding: 150px 60px;
+    padding: 70px 60px;
     display: flex;
     justify-content: center;
     position: relative;
@@ -774,9 +775,15 @@
   .dt-component-list-with-color {
     display: flex;
     align-items: center;
+  }
+
+  .dt-component-top-div{
+    display: flex;
     column-gap: 10px;
+    align-items: center;
     margin: 5px;
     cursor: pointer;
+
   }
 
   .dt-round-dot {
@@ -784,8 +791,6 @@
     height: 10px;
     border-radius: 50%;
     margin-top: 3px;
-    position: relative;
-    bottom: 2px;
   }
 
   .dt-component-name {

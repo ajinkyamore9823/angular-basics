@@ -505,7 +505,17 @@ export class DigitalTwinComponent {
       }
     });
 
-    this.onComponentClick(this.dtComponentList[0]);
+    if(this.isAllComponentsGreen){
+      this.showCritical = false;
+    }
+
+    let ind = this.dtComponentList.findIndex(ele => ele.health == 'Critical');
+    if(ind === -1){
+      this.onComponentClick(this.dtComponentList[0]);
+    }else{
+      this.onComponentClick(this.dtComponentList[ind]);
+
+    }
 
   }
 
@@ -552,5 +562,8 @@ export class DigitalTwinComponent {
   onFilterToggleChange()
   {
     this.showCritical = !this.showCritical;
+    // console.log((this.showCritical && 'Good' == 'Critical') || !this.showCritical);
+
+    
   }
 }
