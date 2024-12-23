@@ -160,6 +160,7 @@ export class DigitalTwinComponent {
     this.selectedVehicle = event;
     this.resetAllData();
     this.getComponentDetails();
+    this.getRULDetails();
     this.getFaultDetails();
   }
 
@@ -449,7 +450,7 @@ export class DigitalTwinComponent {
     this.dtComponentList = [];
     this.selectedComponentData = undefined;
 
-    this.vehicleComponentResponse.components.forEach((element: any) => {
+    this.vehicleComponentResponse?.components.forEach((element: any) => {
 
       let RULObj = this.vehicleRULResponse.find(rul => rul.componentName == element.componentName);
       let status;
@@ -483,7 +484,6 @@ export class DigitalTwinComponent {
       this.onComponentClick(this.dtComponentList[0]);
     } else {
       this.onComponentClick(this.dtComponentList[ind]);
-
     }
 
   }
