@@ -158,8 +158,22 @@ export class DigitalTwinComponent {
 
   onSelectItem(event) {
     this.selectedVehicle = event;
+    this.resetAllData();
     this.getComponentDetails();
     this.getFaultDetails();
+  }
+
+  resetAllData() {
+    this.selectedComponent = undefined;
+    this.selectedComponentData = undefined;
+    this.dtComponentList = [];
+    this.isAllComponentsGreen = true;
+    this.batteryPercentage;
+    this.isCharging = false;
+    this.showCritical = true;
+    this.faultArray = [];
+    this.vehicleRULResponse = [];
+    this.vehicleComponentResponse = [];
   }
 
   afterTabSelected(tab) {
