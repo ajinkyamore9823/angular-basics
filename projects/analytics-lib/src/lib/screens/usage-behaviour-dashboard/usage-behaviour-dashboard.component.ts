@@ -223,7 +223,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     } else {
       applicationName = this.selectedApp
     }
-    this.usageBehaviourResourceService.getUsersByTimeUsingGET(applicationName).subscribe(resp => {
+    this.usageBehaviourResourceService.getApplicationUsageByTimeUsingGET(applicationName, this.startDate, this.endDate).subscribe(resp => {
       this.xAxisTimeDuration = resp.map(item => item.time);
       let colors;
       if (applicationName === 'all') {
@@ -236,7 +236,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         const color = colors[index % colors.length];
         const seriesItem = {
           name: application,
-          data: resp.map(item => item.applicationUsage.find(app => app.application === application).userCount),
+          data: resp.map(item => item.applicationUsage.find(app => app.application === application)?.usageCount ?? 0),
           color,
         };
         if (!this.userByTime.find((series) => series.name === application)) {
@@ -608,22 +608,14 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         gridLineWidth: 1,
       },
       plotOptions: {
-        column: {
-          // stacking: 'normal',
-          borderWidth: 0,
-          pointWidth: 20.5,
-          borderRadius: 20,
+        line: {
           dataLabels: {
             enabled: false
           },
-          states: {
-            hover: {
-              brightness: 0.2,
-            },
-            inactive: {
-              opacity: 1,
-            }
-          }
+          marker: {
+            enabled: false
+          },
+          enableMouseTracking: true
         }
       },
       tooltip: {
