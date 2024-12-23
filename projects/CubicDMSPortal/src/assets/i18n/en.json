@@ -1882,7 +1882,24 @@
         "FRONT_RIGHT_TIRE": "Front Right Tire",
         "BACK_RIGHT_TIRE": "Back Right Tire",
         "GENERAL_DEPTH_RANGE": "General Depth Range",
-        "ABOVE": "Above"
+        "ABOVE": "Above",
+        "ACTIVE_FAULTS": "Active Faults",
+        "TIRE_PRESSURE": "Tire Pressure",
+        "LI_ION_BATTERY":"Lithium Ion Battery",
+        "BATTERY_AT": "Battery at",
+        "ESTIMATED_RANGE": "Estimated range:",
+        "ANTI_LOCK": "Anti-lock Braking System (ABS)",
+        "STATUS_IS": "Status is",
+        "CHARGING_PROGRESS": "Charging In Progress",
+        "REMAINING": "REMAINING",
+        "EXPECTED": "Expected:",
+        "REAR_RIGHT": "Rear Right",
+        "REAR_LEFT": "Rear left",
+        "FRONT_RIGHT": "Front Right",
+        "FRONT_LEFT": "Front left",
+        "CRITICAL_LABEL": "Critical",
+        "ALL": "All",
+        "HIGH": "HIGH"
       }
     },
     "VEHICLE_GEOFENCE": {

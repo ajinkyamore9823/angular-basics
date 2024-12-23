@@ -1997,7 +1997,24 @@
         "FRONT_RIGHT_TIRE": "Llanta Frontal Derecha",
         "BACK_RIGHT_TIRE": "Llanta Trasera Derecha",
         "GENERAL_DEPTH_RANGE": "Rango de profundidad general",
-        "ABOVE": "Arriba"
+        "ABOVE": "Arriba",
+        "ACTIVE_FAULTS": "Fallas activas",
+        "TIRE_PRESSURE": "Presión de los neumáticos",
+        "LI_ION_BATTERY":"Batería de iones de litio",
+        "BATTERY_AT": "Batería en",
+        "ESTIMATED_RANGE": "Rango estimado:",
+        "ANTI_LOCK": "Sistema de frenos antibloqueo (ABS)",
+        "STATUS_IS": "El estado es",
+        "CHARGING_PROGRESS": "Carga en curso",
+        "REMAINING": "RESTANTE",
+        "EXPECTED": "Esperada:",
+        "REAR_RIGHT": "Trasero derecho",
+        "REAR_LEFT": "Trasero izquierdo",
+        "FRONT_RIGHT": "Delantero derecho",
+        "FRONT_LEFT": "Frente izquierdo",
+        "CRITICAL_LABEL": "Crítica",
+        "ALL": "Todo",
+        "HIGH": "ALTO"
       }
     },
     "VEHICLE_GEOFENCE": {
