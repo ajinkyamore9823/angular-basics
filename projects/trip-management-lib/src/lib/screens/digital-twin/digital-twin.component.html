@@ -121,32 +121,55 @@
 
               <div class="dt-car-display-and-list">
 
-                <div class="dt-car-and-message" [ngClass]="isAllComponentsGreen ? 'no-component-list' : 'yes-component-list'">
+                <div class="dt-car-and-message" [ngClass]="false ? 'no-component-list' : 'yes-component-list'">
 
-                  <div *ngIf="!selectedComponent && !isAllComponentsGreen" class="status-msg">
-                    <!-- Click the component to see it's status
-                    <img src="assets/img/digital_twin_img/MsgArrow.svg" alt="" class="msg-display-arrow"> -->
-                  </div>
-
-                  <div *ngIf="isAllComponentsGreen" class="selected-component-message dt-msg-width-60">
+                  <!-- <div *ngIf="isAllComponentsGreen" class="selected-component-message dt-msg-width-60">
                     All components are in good condition and do not require any attention.
+                  </div> -->
+
+                  <div class="dt-top-row">
+                    <div class="dt-fault-status-box" >
+                      <div class="dt-fault-status-main-box" *ngIf="faultArray?.length">
+                          <div class="dt-fault-header" [ngStyle]="{'border-bottom':getBorderColorForFault()}">
+                            <span class="opa-5"> Active Faults</span>
+                            <span>{{faultArray?.length}} </span>
+                          </div>
+                          
+                          <div class="max-height-scroll">
+                            <div class="dt-faults-top-div" *ngFor="let item of faultArray"> 
+                              <div class="dt-faults-heading">
+                                {{item.severity || 'HIGH'}} - {{item.reasonCode}}
+                              </div>
+                              <div class="dt-faults-desc">
+                                {{item.description}} 
+                              </div>
+                            </div>
+                          </div>
+                          
+                      </div>
+                    </div>
+                    <div *ngIf="selectedComponent?.value" class="selected-component-message">
+                      <div *ngIf="selectedComponent?.value === tireEnum">
+                        Tire Pressure (PSI)
+                      </div>
+  
+                      <div *ngIf="selectedComponent?.value === batteryEnum">
+                        Lithium Ion Battery 
+                        <span [ngClass]="getClassForDtText()">- Battery at {{selectedComponentData?.batteryPercentage}}%</span> <br>
+                        Estimated range: {{selectedComponentData?.range}}
+                        <br><span> RUL - {{selectedComponentData?.remainingLifePercentage}}% </span>
+                      </div>
+  
+                      <div *ngIf="selectedComponent?.value === ABSEnum">
+                        Anti-lock Braking System (ABS) <br>
+                       <span [ngClass]="getClassForDtText()">Status is {{selectedComponentData?.status}}</span>
+                       <br><span> RUL - {{selectedComponentData?.remainingLifePercentage}}% </span>
+                      </div>
+                    </div>
                   </div>
 
-                  <div *ngIf="selectedComponent?.value" class="selected-component-message">
-                    <div *ngIf="selectedComponent?.value === tireEnum">
-                      Tire Pressure Pounds per Square Inch (PSI)
-                    </div>
 
-                    <div *ngIf="selectedComponent?.value === batteryEnum">
-                      <span [ngClass]="getClassForDtText()">Battery at {{selectedComponentData?.batteryPercentage}}% - </span>
-                      Estimated range: {{selectedComponentData?.range}}
-                    </div>
-
-                    <div *ngIf="selectedComponent?.value === ABSEnum">
-                      The Anti-lock Braking System (ABS) Status is 
-                     <span [ngClass]="getClassForDtText()">{{selectedComponentData?.status}}</span>
-                    </div>
-                  </div>
+                  
 
                    
 
@@ -181,15 +204,22 @@
                         <div class="animate-height-div">
                           <div class="right-back-tire">
                             <span class="tooltip-heading" [ngClass]="getClassForDtTyreText(selectedComponentData?.rearRight.state)">
-                              {{selectedComponentData?.rearRight.pressure}} {{selectedComponentData?.unit | uppercase}}
+                              {{selectedComponentData?.rearRight.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
+                            </span>
+                            <span class="tooltip-sub-heading">
+                              {{selectedComponentData?.remainingLifePercentage}}% RUL
                             </span>
                             <span class="tooltip-sub-heading">
                               Rear Right
                             </span>
                           </div>
                           <div class="right-back-tire-tooltip-line">
-                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt="" class="tooltip-line">
+                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt="" class="rear-right-tooltip-line">
                           </div>
+
+                          <div class="div-line RB-sub-line" >
+                          </div>
+
                         </div>
 
 
@@ -197,14 +227,20 @@
                         <div class="animate-height-div">
                           <div class="left-back-tire">
                             <span class="tooltip-heading" [ngClass]="getClassForDtTyreText(selectedComponentData?.rearLeft.state)">
-                              {{selectedComponentData?.rearLeft.pressure}} {{selectedComponentData?.unit | uppercase}}
+                              {{selectedComponentData?.rearLeft.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
+                            </span>
+                            <span class="tooltip-sub-heading">
+                              {{selectedComponentData?.remainingLifePercentage}}% RUL
                             </span>
                             <span class="tooltip-sub-heading">
                               Rear left
                             </span>
                           </div>
                           <div class="left-back-tire-tooltip-line">
-                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt="" class="tooltip-line">
+                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt="" class="rear-left-tooltip-line">
+                          </div>
+
+                          <div class="div-line LB-sub-line">
                           </div>
                         </div>
 
@@ -213,15 +249,22 @@
                         <div class="animate-height-div">
                           <div class="right-front-tire">
                             <span class="tooltip-heading" [ngClass]="getClassForDtTyreText(selectedComponentData?.frontRight.state)">
-                              {{selectedComponentData?.frontRight.pressure}} {{selectedComponentData?.unit | uppercase}}
+                              {{selectedComponentData?.frontRight.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
+                            </span>
+                            <span class="tooltip-sub-heading">
+                              {{selectedComponentData?.remainingLifePercentage}}% RUL
                             </span>
                             <span class="tooltip-sub-heading">
                               Front Right
                             </span>
                           </div>
                           <div class="right-front-tire-tooltip-line">
-                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt="" class="tooltip-line">
+                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt="" class="front-right-tooltip-line">
                           </div>
+
+                          <div class="div-line FR-sub-line">
+                          </div>
+
                         </div>
 
 
@@ -229,15 +272,22 @@
                         <div class="animate-height-div">
                           <div class="left-front-tire">
                             <span class="tooltip-heading" [ngClass]="getClassForDtTyreText(selectedComponentData?.frontLeft.state)">
-                              {{selectedComponentData?.frontLeft.pressure}} {{selectedComponentData?.unit | uppercase}}
+                              {{selectedComponentData?.frontLeft.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
+                            </span>
+                            <span class="tooltip-sub-heading">
+                              {{selectedComponentData?.remainingLifePercentage}}% RUL
                             </span>
                             <span class="tooltip-sub-heading">
                               Front left
                             </span>
                           </div>
                           <div class="left-front-tire-tooltip-line">
-                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt="" class="tooltip-line">
+                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt="" class="front-left-tooltip-line">
                           </div>
+
+                          <div class="div-line LF-sub-line">
+                          </div>
+
                         </div>
 
 
@@ -252,17 +302,21 @@
                 </div>
 
 
-                <div class="dt-component-list" *ngIf="!isAllComponentsGreen">
-                  <div *ngFor="let item of dtComponentList" class="dt-component-list-with-color"
-                    (click)="onComponentClick(item)">
-                    <span class="dt-round-dot" *ngIf="item?.value !== selectedComponent?.value"
-                      [ngClass]="getClassForDtComp(item.health)"></span>
-                    <img *ngIf="item?.value == selectedComponent?.value" src="assets/img/x.svg" alt=""
-                      class="dt-cross-icon">
-                    <div class="dt-component-name">
-                      {{item.name}}
+                <div class="dt-component-list" *ngIf="true">
+                  <div *ngFor="let item of dtComponentList" class="dt-component-list-with-color" (click)="onComponentClick(item)">
+                    <div class="dt-component-top-div" *ngIf="(showCritical && item.health =='Critical') || !showCritical">
+                      <span class="dt-round-dot" *ngIf="item?.value !== selectedComponent?.value"
+                        [ngClass]="getClassForDtComp(item.health)"></span>
+                      <img *ngIf="item?.value == selectedComponent?.value" src="assets/img/x.svg" alt="" class="dt-cross-icon">
+                      <div class="dt-component-name">
+                        {{item.name}}
+                      </div>
                     </div>
                   </div>
+                  <label class="toggle-switch bar-line">
+                    <input type="checkbox" (change)="onFilterToggleChange()" [checked]="!showCritical">
+                    <span class="slider round">{{showCritical ? "Critical" : "All"}}</span>                                              
+                 </label>
                 </div>
 
               </div>
