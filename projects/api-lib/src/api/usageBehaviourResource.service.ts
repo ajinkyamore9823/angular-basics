@@ -31,6 +31,7 @@ import { UserActivityResponseDTO } from '../model/userActivityResponseDTO';
 
 import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
 import { Configuration } from '../configuration';
+import { UserActivityRespDTO } from '../model/userActivityRespDTO';
 
 
 @Injectable()
@@ -522,5 +523,65 @@ export class UsageBehaviourResourceService {
             }
         );
     }
+    /**
+     * getApplicationUsageByTime
+     * 
+     * @param application application
+     * @param fromDate fromDate
+     * @param toDate toDate
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getApplicationUsageByTimeUsingGET(application: string, fromDate: string, toDate: string, observe?: 'body', reportProgress?: boolean): Observable<Array<UserActivityRespDTO>>;
+    public getApplicationUsageByTimeUsingGET(application: string, fromDate: string, toDate: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<UserActivityRespDTO>>>;
+    public getApplicationUsageByTimeUsingGET(application: string, fromDate: string, toDate: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<UserActivityRespDTO>>>;
+    public getApplicationUsageByTimeUsingGET(application: string, fromDate: string, toDate: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (application === null || application === undefined) {
+            throw new Error('Required parameter application was null or undefined when calling getApplicationUsageByTimeUsingGET.');
+        }
+
+        if (fromDate === null || fromDate === undefined) {
+            throw new Error('Required parameter fromDate was null or undefined when calling getApplicationUsageByTimeUsingGET.');
+        }
+
+        if (toDate === null || toDate === undefined) {
+            throw new Error('Required parameter toDate was null or undefined when calling getApplicationUsageByTimeUsingGET.');
+        }
+
+        let queryParameters = new HttpParams({encoder: new CustomHttpUrlEncodingCodec()});
+        if (fromDate !== undefined && fromDate !== null) {
+            queryParameters = queryParameters.set('fromDate', <any>fromDate);
+        }
+        if (toDate !== undefined && toDate !== null) {
+            queryParameters = queryParameters.set('toDate', <any>toDate);
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+        ];
+
+        return this.httpClient.get<Array<UserActivityRespDTO>>(`${this.basePath}/api/app-usage-time/${encodeURIComponent(String(application))}`,
+            {
+                params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
 
 }
