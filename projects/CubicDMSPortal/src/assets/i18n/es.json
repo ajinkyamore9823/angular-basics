@@ -1936,7 +1936,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Monitoreo de vehículos",
-        "BREADCRUMB": "Gestión de vehículos > Monitoreo de vehículos > Resumen > Lista de componentes",
+        "BREADCRUMB": "Gestión de vehículos > Monitoreo de vehículos > Resumen > Estado de los componentes",
         "COMPONENTS_LIST": "Lista de componentes",
         "COMPONENTS_STATUS": "Estado de los componentes",
         "CONFIRM_DOWNLOAD": "Confirmar descarga",
@@ -1972,7 +1972,7 @@
         "DIGITAL_TWIN":"Gemelo digital",
         "BREADCRUMB": "Gestión de vehículos > Gemelo digital",
         "VEHICLE": "Vehículo",
-        "CRITICAL": "Crítica (por debajo del 10%)",
+        "CRITICAL": "Crítica",
         "BAD": "Mal",
         "OK": "OK",
         "GOOD": "Bueno",

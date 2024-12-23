@@ -1819,7 +1819,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Surveillance des véhicules",
-        "BREADCRUMB": "Gestion des véhicules > Surveillance des véhicules > Résumé > Liste des composants",
+        "BREADCRUMB": "Gestion des véhicules > Surveillance des véhicules > Résumé > État des composants",
         "COMPONENTS_LIST": "Liste des composants",
         "COMPONENTS_STATUS": "État des composants",
         "CONFIRM_DOWNLOAD": "Confirmer le téléchargement",
@@ -1855,7 +1855,7 @@
         "DIGITAL_TWIN":"Jumeau numérique",
         "BREADCRUMB": "Gestion des véhicules > Jumeau numérique",
         "VEHICLE": "Véhicule",
-        "CRITICAL": "Critique (inférieur à 10 %)",
+        "CRITICAL": "Critique",
         "BAD": "Mauvais",
         "OK": "D'ACCORD",
         "GOOD": "Bien",
