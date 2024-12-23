@@ -585,7 +585,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       yAxis: {
         min: 0,
         title: {
-          text: 'Total Users',
+          text: 'App Access Count',
           style: {
             color: '#B1B1B1',
             fontWeight: '400',

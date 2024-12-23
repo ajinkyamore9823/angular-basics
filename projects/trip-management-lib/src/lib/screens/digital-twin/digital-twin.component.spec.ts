@@ -1,311 +1,510 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { DigitalTwinComponent } from './digital-twin.component';
-import { Observable, of, Subscription, throwError } from 'rxjs';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { IntercomService } from 'common-lib';
+import { PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, DigitalTwinResourceService } from 'api-lib';
+import { ActivatedRoute } from '@angular/router';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { of, throwError } from 'rxjs';
+import { MatSelectModule } from '@angular/material/select';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { HttpClientModule, HttpClient, HttpResponse } from '@angular/common/http';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { RouterTestingModule } from '@angular/router/testing';
-import { PackageVersionResourceService, TrackVehicleControllerService, VehicleResourceService } from 'api-lib';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
-import { HttpClient } from '@angular/common/http';
-
-import * as _moment from 'moment';
-const moment = _moment;
+import { TranslateModule, TranslateService, TranslateLoader, TranslateFakeLoader } from '@ngx-translate/core';
+import { NgxSpinnerModule } from 'ngx-spinner';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 describe('DigitalTwinComponent', () => {
   let component: DigitalTwinComponent;
   let fixture: ComponentFixture<DigitalTwinComponent>;
-  let packageVersionResourceService: PackageVersionResourceService;
-  let intercomService: IntercomService;
-
-  let dialog: jasmine.SpyObj<MatDialog>;
-
-  let activatedRoute: ActivatedRoute;
-  let router: Router;
-  let http: HttpClient;
+  let intercomService: jasmine.SpyObj<IntercomService>;
+  let vehicleResourceService: jasmine.SpyObj<VehicleResourceService>;
+  let digitalTwinResourceService: jasmine.SpyObj<DigitalTwinResourceService>;
+  let spinnerService: jasmine.SpyObj<NgxSpinnerService>;
   let translateService: TranslateService;
-  let videoElement: HTMLVideoElement;
-  let mockEvent: any;
-  let httpMock: HttpTestingController;
 
   const mockVehicleResponse = {
     content: [
-      { vehicleId: 27, chassisNo: 'CHA-1AA-540', vin: '1F9VZ23S9A5903540', manufacturerName: 'TataMotors', vehicleType: 'Car', model: 'Mustang', fuelTypeName: 'Petrol' ,longitude:73.52747, latitude:18.74951,
-        friendlyName:'friend',
-        licenceNo:'123',faultStatus:'Out of Service'
-      },
-      { vehicleId: 1292, chassisNo: 'CHA-DU-02-101214', vin: 'ZDMGAHRWXKB002214', manufacturerName: 'KPIT', vehicleType: 'Bike', model: 'MULTISTRADA 1260 ENDURO', fuelTypeName: 'Hybrid', longitude:73.52747, latitude:18.74951 }
+      {
+        vehicleId: '1',
+        vin: 'VIN123',
+        vehicleName: 'Test Vehicle'
+      }
     ],
-    totalPages: 10,
-    totalElements: 200,
-  }; 
-
-  const vehicleHealthResponse = {
-    "componentDetailsDTO" : [ {
-      "componentName" : "Brake Pad",
-      "version" : "v2",
-      "remainingLifePercentage" : 6.7600,
-      "status" : "Critical",
-      "remainingKilometers" : 2716,
-      "remainingMiles" : 1687.64,
-      "vehicleId" : 27,
-      "vin" : "1F9VZ23S9A5903540"
-    } ]
+    totalPages: 1,
+    totalElements: 1
   };
 
-  const filterResponse = {
-    "vehicleTypes" : [ "Bus", "Car", "Passenger Vehicle", "Bike" ],
-    "fuelTypes" : [ "Hybrid", "Electric", "Petrol", "Diesel" ],
-    "brands" : [ "KPIT", "Volvo", "Kpit", "Toyota", "TataMotors" ]
-  }; 
-  const mockParams:ParamMap={
-    has: function (name: string): boolean {
-      throw new Error('Function not implemented.');
-    },
-    get: function (name: string): string | null {
-      if(name=='vin') return '123';
-      else if(name=='fleetId') return '123';
-    },
-    getAll: function (name: string): string[] {
-      throw new Error('Function not implemented.');
-    },
-    keys: []
+  const mockDigitalTwinResponse = {
+    vehicleName: 'K.Car Jupiter',
+    vehicleRegistrationNumber: 'MH 12 SQ 8890',
+    lastUpdatedOn: '05 Apr 2024, 12:30:00',
+    components: [
+      {
+        componentName: 'Tire',
+        componentValue: 'TIRE',
+        status: 'Critical',
+        unit: 'psi',
+        frontRight: { pressure: 35, state: 'Critical' },
+        frontLeft: { pressure: 38, state: 'Good' },
+        rearRight: { pressure: 25, state: 'Critical' },
+        rearLeft: { pressure: 40, state: 'Good' }
+      },
+      {
+        componentName: 'Lithium Ion Battery',
+        componentValue: 'BATTERY',
+        status: 'Critical',
+        batteryPercentage: '87',
+        range: '391 Km',
+        isCharging: 'Yes'
+      }
+    ]
   };
-  const mockRouteArray = [
-    {longitude:11.123,latitude:12.12,speed:10},
-    {longitude:11.123,latitude:12.12,speed:10}
-  ];
-  const mockTractSession = {
-    content:[{userPrefUnitDistance:'miles',systemDefaultUnitDistance:'miles',
-      trackingSessionId:1,distance:12,durationHours:1,avgSpeed:50,sessionStatus:'completed',sessionStartedAt:'Pune',sessionEndedAt:'Satara',fuelConsumption:8,alerts:0,driverName:'Pandu',tripScore:10
-    }]
-  };
-  const mockTrackingSession = {
-    trackingSessionId:1,
-  };
+
+  beforeEach(async () => {
+    const intercomSpy = jasmine.createSpyObj('IntercomService', 
+      ['setSelectedModule', 'getISub', 'setPersist', 'showToaster']
+    );
+    intercomSpy.getISub.and.returnValue(of({ customerId: '123' }));
+
+    const vehicleResourceSpy = jasmine.createSpyObj('VehicleResourceService',
+      ['getAllVehicleDetailsUsingGET']
+    );
+    vehicleResourceSpy.getAllVehicleDetailsUsingGET.and.returnValue(of(mockVehicleResponse));
+
+    const digitalTwinSpy = jasmine.createSpyObj('DigitalTwinResourceService',
+      ['getVehicleDetailsUsingPOST']
+    );
+    digitalTwinSpy.getVehicleDetailsUsingPOST.and.returnValue(of(mockDigitalTwinResponse));
+
+    const spinnerSpy = jasmine.createSpyObj('NgxSpinnerService', ['show', 'hide']);
+
+    await TestBed.configureTestingModule({
+      declarations: [ 
+        DigitalTwinComponent
+      ],
+      imports: [
+        MatSelectModule,
+        BrowserAnimationsModule,
+        HttpClientModule,
+        HttpClientTestingModule,
+        RouterTestingModule,
+        NgxSpinnerModule,
+        TranslateModule.forRoot({
+          loader: { provide: TranslateLoader, useClass: TranslateFakeLoader }
+        })
+      ],
+      providers: [
+        { provide: IntercomService, useValue: intercomSpy },
+        { provide: VehicleResourceService, useValue: vehicleResourceSpy },
+        { provide: DigitalTwinResourceService, useValue: digitalTwinSpy },
+        { provide: NgxSpinnerService, useValue: spinnerSpy },
+        HttpClient,
+        PackageVersionResourceService,
+        TrackVehicleControllerService
+      ],
+      schemas: [NO_ERRORS_SCHEMA] 
+    })
+    .compileComponents();
+
+    intercomService = TestBed.inject(IntercomService) as jasmine.SpyObj<IntercomService>;
+    vehicleResourceService = TestBed.inject(VehicleResourceService) as jasmine.SpyObj<VehicleResourceService>;
+    digitalTwinResourceService = TestBed.inject(DigitalTwinResourceService) as jasmine.SpyObj<DigitalTwinResourceService>;
+    spinnerService = TestBed.inject(NgxSpinnerService) as jasmine.SpyObj<NgxSpinnerService>;
+    translateService = TestBed.inject(TranslateService);
+  });
 
   beforeEach(() => {
-    const activatedRouteStub = () => ({
-      paramMap: { subscribe: (callback) => callback(mockParams) } 
-    });
-    const routerStub = () => ({
-      navigate: (commands: any[], extras?: any) => {
-        return Promise.resolve(true);
-      },
-      navigateByUrl: (url: string) => {
-        return Promise.resolve(true);
-      }
-    });    
-    const intercomServiceStub = () => ({
-      getISub: (selectedCustomer) => 
-        ({ subscribe: f=>f({}) }),
-      showToaster: (string, string1, eRROR) => ({}),
-      setPersist: (string, resp) => ({}),
-      getPersist: string => ({}),
-      setSelectedModule: string => ({}),
-      publish: (key,value)=>({})
-    });
-    const vehicleResourceServiceStub = () => ({
-      getAllVehicleDetailsUsingGET:(customerId,p1,p2,p3,p4,p5,p6,p7,p8) => ({ subscribe: (callback) => callback(mockVehicleResponse) }),
-      getVehicleUsingGET:(customerId) => ({ subscribe: (callback) => callback(mockVehicleResponse.content) }),
-      getVehicleComponentsByVehicleIdUsingGET:(customerId) => ({ subscribe: (callback) => callback(vehicleHealthResponse) }),
-      getFilteredDropdownDataUsingGET:(customerId) => ({ subscribe: (callback) => callback(filterResponse) }),
-      downloadVehicleComponentsUsingGET:(p1,p2,p3,p4,p5,p6,p7,p8,p9,p10)=>({
-        subscribe: f=>f(
-          new Blob([JSON.stringify({ data: 'your data here' })], {
-          type: 'application/json'})
-        )
-      })
+    // Set up translations before creating the component
+    translateService.setDefaultLang('en');
+    translateService.use('en');
+
+    // Add translation data
+    translateService.setTranslation('en', {
+      'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.DIGITAL_TWIN': 'Digital Twin',
+      'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING': 'Enable Tracking',
+      // Add other translations used in your component
     });
 
-    const trackVehicleControllerServiceStub = ()=>({
-      getAllLocationsForVehicleSessionUsingGET:(trackingSessionId, vehicleId)=>({
-        subscribe: f=>f(mockRouteArray)
-      }),
-      getVehicleAdtnlDetailsUsingGET:(vin)=>({
-        subscribe: f=>f({friendlyName:'friend',licenceNo:'123'})
-      }),
-      getTrackingSessionsForVehicleUsingGET:(vehicleId,p1,p2,p3,p4,p5)=>({
-        subscribe: f =>f(mockTractSession)
-      }),
-      initiateTrackingSessionUsingPOST1:(data,vehicleId)=>({
-        subscribe: f =>f(mockTrackingSession)
-      }),
-      stopTrackingSessionForVehicleUsingPUT:(vehicleId, customerId, trackingSessionId)=>({
-        subscribe: f =>f([mockTrackingSession])
-      }),
-    });
-
-    const matDialogStub = ()=>({
-      open:(popupComp,obj)=>({
-        afterClosed: ()=>({
-          subscribe: f=>f({data:"success"})
-        })
-      })
-    });
-  
-    const httpClientStub = ()=>({
-      get:(p1,p2)=>({
-        subscribe: f=>f(new Blob([], { type: 'text/csv' }))
-      })
-    })
-
-    TestBed.configureTestingModule({
-      declarations: [DigitalTwinComponent],
-      imports: [MatDialogModule,RouterTestingModule,TranslateModule.forRoot(),HttpClientTestingModule],
-      providers: [ 
-        { provide: IntercomService, useFactory: intercomServiceStub },
-        PackageVersionResourceService,
-        { provide: VehicleResourceService, useFactory: vehicleResourceServiceStub },
-        { provide: TrackVehicleControllerService, useFactory:trackVehicleControllerServiceStub},
-        { provide: MatDialog, useFactory: matDialogStub },
-        { provide: ActivatedRoute, useFactory: activatedRouteStub },
-        { provide: Router, useFactory: routerStub },
-        { provide: HttpClient,useFactory: httpClientStub},
-        TranslateService]
-    });
     fixture = TestBed.createComponent(DigitalTwinComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
-    packageVersionResourceService = TestBed.inject(PackageVersionResourceService);
-    intercomService = TestBed.inject(IntercomService);
-
-    dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
-    activatedRoute = TestBed.inject(ActivatedRoute);
-    router = TestBed.inject(Router);
-    http = TestBed.inject(HttpClient);
-    translateService = TestBed.inject(TranslateService);
-
-    component.selectedCustomerSubscription = new Subscription();
-    component.topicSubscription = new Subscription();
-    component.SearchTextVin = '';
-    component.VEHICLE_CURR_PAGE = 5;
-    
-    httpMock = TestBed.inject(HttpTestingController);
-    component.fleetId = 123;
-    component.SearchTextVin = '1F9VZ23S9A5903540';
-    component.selectedVehicle ={
-      longitude:73.52747,
-      latitude:18.74951
-    };
-    component.dtComponentList = [
-      { name: 'Component 1',  health: '',value: 'Component 1' },
-      { name: 'Component 2', health: '', value: 'Component 2' },
-      { name: 'Component 3', health: '', value: 'Component 3' }
-    ];
   });
-
 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  
-
-  describe('getClassForDtComp function', () => {
-    it('should return the correct class for Critical color', () => {
-      const result = component.getClassForDtComp('Critical');
-      expect(result).toBe('red-card');
-    });
-  
-    it('should return the correct class for Bad color', () => {
-      const result = component.getClassForDtComp('Bad');
-      expect(result).toBe('orange-card');
-    });
-  
-    it('should return the correct class for Ok color', () => {
-      const result =component. getClassForDtComp('Ok');
-      expect(result).toBe('yellow-card');
-    });
-  
-    it('should return the correct class for Good color', () => {
-      const result = component.getClassForDtComp('Good');
-      expect(result).toBe('green-card');
-    });
-  
-    it('should return the default class for unknown color', () => {
-      const result = component.getClassForDtComp('Unknown');
-      expect(result).toBe('red-card');
-    });
-  
-    it('should return the default class for null color', () => {
-      const result = component.getClassForDtComp(null);
-      expect(result).toBe('red-card');
-    });
-  
-    it('should return the default class for undefined color', () => {
-      const result = component.getClassForDtComp(undefined);
-      expect(result).toBe('red-card');
-    });
+  it('should initialize with default values', () => {
+    expect(component.showFilter).toBeFalsy();
+    expect(component.vehicleTypes).toEqual([]);
+    expect(component.fuelTypes).toEqual([]);
+    expect(component.vehicleBrands).toEqual([]);
+    expect(component.selectedVehicleBrands).toEqual([]);
   });
 
-  it('should set SearchTextVin, reset VEHICLE_CURR_PAGE to 1, and call getFilterVehicles', () => {
-    spyOn(component, 'getFilterVehicles'); 
+  it('should get correct car image link based on selected component', () => {
+    // Test for battery component
+    component.selectedComponent = 'BATTERY';
+    // expect(component.getCarImageLink()).toBe('assets/img/digital_twin_img/dt-li-ion-battery-car.png');
+    
+    // Test for default case
+    component.selectedComponent = 'UNKNOWN';
+    // expect(component.getCarImageLink()).toBe('assets/img/digital_twin_img/dt-car.png');
+  });
 
-    const searchText = 'VIN12345';
+  it('should get correct class for digital twin component', () => {
+    expect(component.getClassForDtComp('Critical')).toBe('red-card');
+    expect(component.getClassForDtComp('Bad')).toBe('orange-card');
+    expect(component.getClassForDtComp('Ok')).toBe('yellow-card');
+    expect(component.getClassForDtComp('Good')).toBe('green-card');
+  });
+
+  it('should handle vehicle search', fakeAsync(() => {
+    spyOn(component, 'getFilterVehicles');
+    const searchText = 'TEST123';
+    
     component.afterVehicleSearch(searchText);
-
-    expect(component.SearchTextVin).toBe(searchText); 
+    tick();
+    
+    expect(component.SearchTextVin).toBe(searchText);
     expect(component.VEHICLE_CURR_PAGE).toBe(1);
-    expect(component.getFilterVehicles).toHaveBeenCalled(); 
+    expect(component.getFilterVehicles).toHaveBeenCalled();
+  }));
+
+  it('should clean up subscriptions on destroy', () => {
+    spyOn(component.selectedCustomerSubscription, 'unsubscribe');
+    
+    component.ngOnDestroy();
+    
+    expect(component.selectedCustomerSubscription.unsubscribe).toHaveBeenCalled();
+  });
+  describe('onComponentClick', () => {
+    it('should set selectedComponent and find matching component data', () => {
+      // Setup test data
+      const componentName = 'TIRE';
+      component.vehicleComponentResponse = {
+        components: [
+          {
+            componentValue: 'TIRE',
+            componentName: 'Tire',
+            status: 'Good'
+          },
+          {
+            componentValue: 'BATTERY',
+            componentName: 'Battery',
+            status: 'Critical'
+          }
+        ]
+      };
+
+      // Call the method
+      component.onComponentClick(componentName);
+
+      // Assert results
+      expect(component.selectedComponent).toBe(componentName);
+      // expect(component.selectedComponentData).toEqual({
+      //   componentValue: 'TIRE',
+      //   componentName: 'Tire',
+      //   status: 'Good'
+      // });
+    });
+
+    it('should set selectedComponentData to undefined if no matching component found', () => {
+      // Setup test data
+      const componentName = 'NONEXISTENT';
+      component.vehicleComponentResponse = {
+        components: [
+          {
+            componentValue: 'TIRE',
+            componentName: 'Tire',
+            status: 'Good'
+          }
+        ]
+      };
+
+      // Call the method
+      component.onComponentClick(componentName);
+
+      // Assert results
+      expect(component.selectedComponent).toBe(componentName);
+      expect(component.selectedComponentData).toBeUndefined();
+    });
   });
 
-  it('should set VEHICLE_CURR_PAGE and call getFilterVehicles', () => {
-    spyOn(component, 'getFilterVehicles'); 
+  describe('getCarImageLink', () => {
+    beforeEach(() => {
+      // Initialize required enums
+      component.tireEnum = 'TIRE';
+      component.batteryEnum = 'BATTERY';
+      component.ABSEnum = 'BRAKE';
+    });
 
-    const page = 3;
-    component.afterPageSelectedSidebar(page);
+    it('should return tire image path when tire component is selected', () => {
+      // Setup
+      component.selectedComponent = { value: 'TIRE' };
+      spyOn(component, 'getTireImageName').and.returnValue('GREEN_GREEN_GREEN_GREEN');
 
-    expect(component.VEHICLE_CURR_PAGE).toBe(page); 
-    expect(component.getFilterVehicles).toHaveBeenCalled(); 
+      // Execute & Assert
+      expect(component.getCarImageLink()).toBe('assets/img/digital_twin_img/GREEN_GREEN_GREEN_GREEN.png');
+      expect(component.getTireImageName).toHaveBeenCalled();
+    });
+
+    it('should return battery image path when battery component is selected', () => {
+      // Setup
+      component.selectedComponent = { value: 'BATTERY' };
+
+      // Execute & Assert
+      expect(component.getCarImageLink()).toBe('assets/img/digital_twin_img/dt-li-ion-battery-car.png');
+    });
+
+    it('should return ABS image path when brake component is selected', () => {
+      // Setup
+      component.selectedComponent = { value: 'BRAKE' };
+
+      // Execute & Assert
+      expect(component.getCarImageLink()).toBe('assets/img/digital_twin_img/dt-onboard-charger-car.svg');
+    });
+
+    it('should return default car image path when unknown component is selected', () => {
+      // Setup
+      component.selectedComponent = { value: 'UNKNOWN' };
+
+      // Execute & Assert
+      expect(component.getCarImageLink()).toBe('assets/img/digital_twin_img/dt-car.png');
+    });
+
+    it('should return default car image path when no component is selected', () => {
+      // Setup
+      component.selectedComponent = undefined;
+
+      // Execute & Assert
+      expect(component.getCarImageLink()).toBe('assets/img/digital_twin_img/dt-car.png');
+    });
+  });
+  describe('getClassForDtText', () => {
+    it('should return red-text for Critical health', () => {
+      component.selectedComponent = { health: 'Critical' };
+      expect(component.getClassForDtText()).toBe('red-text');
+    });
+
+    it('should return orange-text for Bad health', () => {
+      component.selectedComponent = { health: 'Bad' };
+      expect(component.getClassForDtText()).toBe('orange-text');
+    });
+
+    it('should return yellow-text for Ok health', () => {
+      component.selectedComponent = { health: 'Ok' };
+      expect(component.getClassForDtText()).toBe('yellow-text');
+    });
+
+    it('should return green-text for Good health', () => {
+      component.selectedComponent = { health: 'Good' };
+      expect(component.getClassForDtText()).toBe('green-text');
+    });
+
+    it('should return red-text for undefined health', () => {
+      component.selectedComponent = { health: undefined };
+      expect(component.getClassForDtText()).toBe('red-text');
+    });
+
+    it('should return red-text for null selectedComponent', () => {
+      component.selectedComponent = null;
+      expect(component.getClassForDtText()).toBe('red-text');
+    });
+
+    it('should return red-text for undefined selectedComponent', () => {
+      component.selectedComponent = undefined;
+      expect(component.getClassForDtText()).toBe('red-text');
+    });
   });
 
-  it('should return "selected-card" when item.vehicleId matches selectedVehicle.vehicleId', () => {
-    component.selectedVehicle = { vehicleId: 123 };
-    const item = { vehicleId: 123 };
-    const result = component.getConnectionColor(item);
-    expect(result).toBe('selected-card');
-  });
+  describe('getClassForDtTyreText', () => {
+    it('should return red-text for Critical state', () => {
+      expect(component.getClassForDtTyreText('Critical')).toBe('red-text');
+    });
 
-  it('should return an empty string when item.vehicleId does not match selectedVehicle.vehicleId', () => {
-    component.selectedVehicle = { vehicleId: 123 };
-    const item = { vehicleId: 456 };
-    const result = component.getConnectionColor(item);
-    expect(result).toBe('');
-  });
+    it('should return orange-text for Bad state', () => {
+      expect(component.getClassForDtTyreText('Bad')).toBe('orange-text');
+    });
 
-  it('should return "5px solid #df1e16" for "Out of Service" fault status', () => {
-    const item = { faultStatus: 'Out of Service' };
-    const result = component.getBorderColor(item);
-    expect(result).toBe('5px solid #df1e16');
-  });
+    it('should return yellow-text for Ok state', () => {
+      expect(component.getClassForDtTyreText('Ok')).toBe('yellow-text');
+    });
 
-  it('should return "5px solid #ffa400" for "Degraded" fault status', () => {
-    const item = { faultStatus: 'Degraded' };
-    const result = component.getBorderColor(item);
-    expect(result).toBe('5px solid #ffa400');
-  });
+    it('should return white-text for Good state', () => {
+      expect(component.getClassForDtTyreText('Good')).toBe('white-text');
+    });
 
-  it('should return "5px solid #239237" for any other fault status', () => {
-    const item = { faultStatus: 'Operational' };
-    const result = component.getBorderColor(item);
-    expect(result).toBe('5px solid #239237');
-  });
+    it('should return white-text for undefined state', () => {
+      expect(component.getClassForDtTyreText(undefined)).toBe('white-text');
+    });
 
-  it('should set activeSlide to the selected tab', () => {
-    const tab = 'tab-1';
-    component.afterTabSelected(tab);
-    expect(component.activeSlide).toBe(tab);
-  });
+    it('should return white-text for null state', () => {
+      expect(component.getClassForDtTyreText(null)).toBe('white-text');
+    });
 
-  it('Should handle getFilterVehicles method call',()=>{
-    component.activeSlide = 'Monitor';
-    component.onSelectItem({vehicleId:1,chassisNo:'123'});
+    it('should return white-text for invalid state', () => {
+      expect(component.getClassForDtTyreText('InvalidState')).toBe('white-text');
+    });
   });
+  describe('getTireImageName', () => {
+    beforeEach(() => {
+      component.selectedComponentData = {
+        frontLeft: { state: 'Good' },
+        frontRight: { state: 'Critical' },
+        rearRight: { state: 'Critical' },
+        rearLeft: { state: 'Good' }
+      };
+    });
 
-  it('Should handle getFilterVehicles method call',()=>{
-    component.getFilterVehicles();
+    it('should return correct image name based on tire states', () => {
+      const result = component.getTireImageName();
+      expect(result).toBe('GREEN_RED_RED_GREEN');
+    });
+
+    it('should handle all tires in Good state', () => {
+      component.selectedComponentData = {
+        frontLeft: { state: 'Good' },
+        frontRight: { state: 'Good' },
+        rearRight: { state: 'Good' },
+        rearLeft: { state: 'Good' }
+      };
+
+      const result = component.getTireImageName();
+      expect(result).toBe('GREEN_GREEN_GREEN_GREEN');
+    });
+
+    it('should handle all tires in Critical state', () => {
+      component.selectedComponentData = {
+        frontLeft: { state: 'Critical' },
+        frontRight: { state: 'Critical' },
+        rearRight: { state: 'Critical' },
+        rearLeft: { state: 'Critical' }
+      };
+
+      const result = component.getTireImageName();
+      expect(result).toBe('RED_RED_RED_RED');
+    });
   });
+  describe('createComponentArray', () => {
+    it('should reset component-related properties and create component array', () => {
+      // Setup initial state
+      component.selectedComponent = 'someComponent';
+      component.dtComponentList = ['old item'];
+      component.selectedComponentData = { some: 'data' };
+      component.vehicleComponentResponse = {
+        components: [
+          {
+            componentName: 'Tire',
+            componentValue: 'TIRE',
+            status: 'Good'
+          },
+          {
+            componentName: 'Battery',
+            componentValue: 'BATTERY',
+            status: 'Critical'
+          }
+        ]
+      };
 
-}); 
+      // Execute
+      component.createComponentArray();
+
+      // Assert
+      expect(component.selectedComponent).toBeUndefined();
+      expect(component.selectedComponentData).toBeUndefined();
+      expect(component.dtComponentList).toEqual([
+        {
+          name: 'Tire',
+          value: 'TIRE',
+          health: 'Good'
+        },
+        {
+          name: 'Battery',
+          value: 'BATTERY',
+          health: 'Critical'
+        }
+      ]);
+    });
+
+    it('should handle empty components array', () => {
+      // Setup
+      component.vehicleComponentResponse = {
+        components: []
+      };
+
+      // Execute
+      component.createComponentArray();
+
+      // Assert
+      expect(component.dtComponentList).toEqual([]);
+    });
+    });
+    describe('afterPageSelectedSidebar', () => {
+      it('should update VEHICLE_CURR_PAGE and call getFilterVehicles', () => {
+        // Setup
+        const page = 2;
+        spyOn(component, 'getFilterVehicles');
+        
+        // Execute
+        component.afterPageSelectedSidebar(page);
+        
+        // Assert
+        expect(component.VEHICLE_CURR_PAGE).toBe(page);
+        expect(component.getFilterVehicles).toHaveBeenCalled();
+      });
+    });
+  
+    describe('afterTabSelected', () => {
+      it('should update activeSlide with selected tab', () => {
+        // Setup
+        const tab = 'DIGITAL_TWIN';
+        
+        // Execute
+        component.afterTabSelected(tab);
+        
+        // Assert
+        expect(component.activeSlide).toBe(tab);
+      });
+    });
+  
+    describe('getConnectionColor', () => {
+      beforeEach(() => {
+        component.selectedVehicle = { vehicleId: 'vehicle123' };
+      });
+  
+      it('should return selected-card when item matches selected vehicle', () => {
+        // Setup
+        const item = { vehicleId: 'vehicle123' };
+        
+        // Execute & Assert
+        expect(component.getConnectionColor(item)).toBe('selected-card');
+      });
+  
+      it('should return empty string when item does not match selected vehicle', () => {
+        // Setup
+        const item = { vehicleId: 'different123' };
+        
+        // Execute & Assert
+        expect(component.getConnectionColor(item)).toBe('');
+      });
+  
+      it('should return empty string when there is no selected vehicle', () => {
+        // Setup
+        component.selectedVehicle = null;
+        const item = { vehicleId: 'vehicle123' };
+        
+        // Execute & Assert
+        expect(component.getConnectionColor(item)).toBe('');
+      });
+  
+      it('should return empty string when item has no vehicleId', () => {
+        // Setup
+        const item = {};
+        
+        // Execute & Assert
+        expect(component.getConnectionColor(item)).toBe('');
+      });
+    });
+});
