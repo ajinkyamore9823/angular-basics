@@ -131,14 +131,14 @@
                     <div class="dt-fault-status-box" >
                       <div class="dt-fault-status-main-box" *ngIf="faultArray?.length">
                           <div class="dt-fault-header" [ngStyle]="{'border-bottom':getBorderColorForFault()}">
-                            <span class="opa-5"> Active Faults</span>
+                            <span class="opa-5"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.ACTIVE_FAULTS' | translate}}</span>
                             <span>{{faultArray?.length}} </span>
                           </div>
                           
                           <div class="max-height-scroll">
                             <div class="dt-faults-top-div" *ngFor="let item of faultArray"> 
                               <div class="dt-faults-heading">
-                                {{item.severity || 'HIGH'}} - {{item.reasonCode}}
+                                {{item.severity || ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.HIGH' | translate)}} - {{item.reasonCode}}
                               </div>
                               <div class="dt-faults-desc">
                                 {{item.description}} 
@@ -150,19 +150,19 @@
                     </div>
                     <div *ngIf="selectedComponent?.value" class="selected-component-message">
                       <div *ngIf="selectedComponent?.value === tireEnum">
-                        Tire Pressure (PSI)
+                        {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.TIRE_PRESSURE' | translate}} (PSI)
                       </div>
   
                       <div *ngIf="selectedComponent?.value === batteryEnum">
-                        Lithium Ion Battery 
-                        <span [ngClass]="getClassForDtText()">- Battery at {{selectedComponentData?.batteryPercentage}}%</span> <br>
-                        Estimated range: {{selectedComponentData?.range}}
+                        {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.LI_ION_BATTERY' | translate}}
+                        <span [ngClass]="getClassForDtText()">- {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.BATTERY_AT' | translate}} {{selectedComponentData?.batteryPercentage}}%</span> <br>
+                        {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.ESTIMATED_RANGE' | translate}} {{selectedComponentData?.range}}
                         <br><span> RUL - {{selectedComponentData?.remainingLifePercentage}}% </span>
                       </div>
   
                       <div *ngIf="selectedComponent?.value === ABSEnum">
-                        Anti-lock Braking System (ABS) <br>
-                       <span [ngClass]="getClassForDtText()">Status is {{selectedComponentData?.status}}</span>
+                        {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.ANTI_LOCK' | translate}} <br>
+                       <span [ngClass]="getClassForDtText()">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.STATUS_IS' | translate}} {{selectedComponentData?.status}}</span>
                        <br><span> RUL - {{selectedComponentData?.remainingLifePercentage}}% </span>
                       </div>
                     </div>
@@ -182,10 +182,10 @@
                         </div>
                         <div>
                           <div class="charging-percentage">
-                            <span class="charging-green"> {{batteryPercentage}}% </span> <span *ngIf="isCharging" class="dt-charging-border-left">Charging In Progress</span> 
+                            <span class="charging-green"> {{batteryPercentage}}% </span> <span *ngIf="isCharging" class="dt-charging-border-left">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.CHARGING_PROGRESS' | translate}}</span> 
                           </div>
                           <div class="charging-remaining-text">
-                            {{range}} REMAINING
+                            {{range}} {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.REMAINING' | translate}}
                           </div>
                         </div>
                       
@@ -204,13 +204,13 @@
                         <div class="animate-height-div">
                           <div class="right-back-tire">
                             <span class="tooltip-heading" [ngClass]="getClassForDtTyreText(selectedComponentData?.rearRight.state)">
-                              {{selectedComponentData?.rearRight.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
+                              {{selectedComponentData?.rearRight.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">({{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.EXPECTED' | translate}} 42)</span>
                             </span>
                             <span class="tooltip-sub-heading">
                               {{selectedComponentData?.remainingLifePercentage}}% RUL
                             </span>
                             <span class="tooltip-sub-heading">
-                              Rear Right
+                              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.REAR_RIGHT' | translate}}
                             </span>
                           </div>
                           <div class="right-back-tire-tooltip-line">
@@ -227,13 +227,13 @@
                         <div class="animate-height-div">
                           <div class="left-back-tire">
                             <span class="tooltip-heading" [ngClass]="getClassForDtTyreText(selectedComponentData?.rearLeft.state)">
-                              {{selectedComponentData?.rearLeft.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
+                              {{selectedComponentData?.rearLeft.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">({{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.EXPECTED' | translate}} 42)</span>
                             </span>
                             <span class="tooltip-sub-heading">
                               {{selectedComponentData?.remainingLifePercentage}}% RUL
                             </span>
                             <span class="tooltip-sub-heading">
-                              Rear left
+                              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.REAR_LEFT' | translate}}
                             </span>
                           </div>
                           <div class="left-back-tire-tooltip-line">
@@ -249,13 +249,13 @@
                         <div class="animate-height-div">
                           <div class="right-front-tire">
                             <span class="tooltip-heading" [ngClass]="getClassForDtTyreText(selectedComponentData?.frontRight.state)">
-                              {{selectedComponentData?.frontRight.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
+                              {{selectedComponentData?.frontRight.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">({{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.EXPECTED' | translate}} 42)</span>
                             </span>
                             <span class="tooltip-sub-heading">
                               {{selectedComponentData?.remainingLifePercentage}}% RUL
                             </span>
                             <span class="tooltip-sub-heading">
-                              Front Right
+                              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.FRONT_RIGHT' | translate}}
                             </span>
                           </div>
                           <div class="right-front-tire-tooltip-line">
@@ -272,13 +272,13 @@
                         <div class="animate-height-div">
                           <div class="left-front-tire">
                             <span class="tooltip-heading" [ngClass]="getClassForDtTyreText(selectedComponentData?.frontLeft.state)">
-                              {{selectedComponentData?.frontLeft.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">(Expected: 42)</span>
+                              {{selectedComponentData?.frontLeft.pressure}} {{selectedComponentData?.unit | uppercase}} <span class="dt-tire-expected">({{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.EXPECTED' | translate}} 42)</span>
                             </span>
                             <span class="tooltip-sub-heading">
                               {{selectedComponentData?.remainingLifePercentage}}% RUL
                             </span>
                             <span class="tooltip-sub-heading">
-                              Front left
+                              {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.FRONT_LEFT' | translate}}
                             </span>
                           </div>
                           <div class="left-front-tire-tooltip-line">
@@ -315,7 +315,7 @@
                   </div>
                   <label class="toggle-switch bar-line">
                     <input type="checkbox" (change)="onFilterToggleChange()" [checked]="!showCritical">
-                    <span class="slider round">{{showCritical ? "Critical" : "All"}}</span>                                              
+                    <span class="slider round">{{showCritical ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.CRITICAL' | translate) : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.ALL' | translate)}}</span>                                              
                  </label>
                 </div>
 

@@ -1819,7 +1819,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Surveillance des véhicules",
-        "BREADCRUMB": "Gestion des véhicules > Surveillance des véhicules > Résumé > Liste des composants",
+        "BREADCRUMB": "Gestion des véhicules > Surveillance des véhicules > Résumé > État des composants",
         "COMPONENTS_LIST": "Liste des composants",
         "COMPONENTS_STATUS": "État des composants",
         "CONFIRM_DOWNLOAD": "Confirmer le téléchargement",
@@ -1855,7 +1855,7 @@
         "DIGITAL_TWIN":"Jumeau numérique",
         "BREADCRUMB": "Gestion des véhicules > Jumeau numérique",
         "VEHICLE": "Véhicule",
-        "CRITICAL": "Critique (inférieur à 10 %)",
+        "CRITICAL": "Critique",
         "BAD": "Mauvais",
         "OK": "D'ACCORD",
         "GOOD": "Bien",
@@ -1880,7 +1880,24 @@
         "FRONT_RIGHT_TIRE": "Pneu avant droit",
         "BACK_RIGHT_TIRE": "Pneu arrière droit",
         "GENERAL_DEPTH_RANGE": "Plage de profondeur générale",
-        "ABOVE": "Au-dessus de"
+        "ABOVE": "Au-dessus de",
+        "ACTIVE_FAULTS": "Défauts actifs",
+        "TIRE_PRESSURE": "Pression des pneus",
+        "LI_ION_BATTERY":"Batterie au lithium-ion",
+        "BATTERY_AT": "Batterie à",
+        "ESTIMATED_RANGE": "Portée estimée:",
+        "ANTI_LOCK": "Système de freinage antiblocage (ABS)",
+        "STATUS_IS": "Le statut est",
+        "CHARGING_PROGRESS": "Chargement en cours",
+        "REMAINING": "RESTANT",
+        "EXPECTED": "Attendu:",
+        "REAR_RIGHT": "Arrière droit",
+        "REAR_LEFT": "Arrière gauche",
+        "FRONT_RIGHT": "Avant Droit",
+        "FRONT_LEFT": "Avant gauche",
+        "CRITICAL_LABEL": "Critique",
+        "ALL": "Tout",
+        "HIGH": "HAUT"
       }
     },
     "VEHICLE_GEOFENCE": {

@@ -1821,7 +1821,7 @@
       },
       "VEHICLE_COMPONENT_LIST": {
         "VEHICLE_MONITORING": "Vehicle Monitoring",
-        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring > Summary > Components List",
+        "BREADCRUMB": "Vehicle Management > Vehicle Monitoring > Summary > Components Status",
         "COMPONENTS_LIST": "Components List",
         "COMPONENTS_STATUS": "Components Status",
         "CONFIRM_DOWNLOAD": "Confirm Download",
@@ -1857,7 +1857,7 @@
         "DIGITAL_TWIN":"Digital Twin",
         "BREADCRUMB": "Vehicle Management > Digital Twin",
         "VEHICLE": "Vehicle",
-        "CRITICAL": "Critical (Below 10%)",
+        "CRITICAL": "Critical",
         "BAD": "Bad",
         "OK": "OK",
         "GOOD": "Good",
@@ -1882,7 +1882,24 @@
         "FRONT_RIGHT_TIRE": "Front Right Tire",
         "BACK_RIGHT_TIRE": "Back Right Tire",
         "GENERAL_DEPTH_RANGE": "General Depth Range",
-        "ABOVE": "Above"
+        "ABOVE": "Above",
+        "ACTIVE_FAULTS": "Active Faults",
+        "TIRE_PRESSURE": "Tire Pressure",
+        "LI_ION_BATTERY":"Lithium Ion Battery",
+        "BATTERY_AT": "Battery at",
+        "ESTIMATED_RANGE": "Estimated range:",
+        "ANTI_LOCK": "Anti-lock Braking System (ABS)",
+        "STATUS_IS": "Status is",
+        "CHARGING_PROGRESS": "Charging In Progress",
+        "REMAINING": "REMAINING",
+        "EXPECTED": "Expected:",
+        "REAR_RIGHT": "Rear Right",
+        "REAR_LEFT": "Rear left",
+        "FRONT_RIGHT": "Front Right",
+        "FRONT_LEFT": "Front left",
+        "CRITICAL_LABEL": "Critical",
+        "ALL": "All",
+        "HIGH": "HIGH"
       }
     },
     "VEHICLE_GEOFENCE": {
