@@ -2942,7 +2942,7 @@
         "VISUAL_REPRESENTATION": "Visual representation to show the duration of usage for each application",
         "TOTAL_TIME": "Total Time",
         "AVERAGE_TIME": "Average Time",
-        "USERS_BY_TIME": "Users By Time of the Day",
+        "APPLICATION_BY_TIME": "Application Usage by Time",
         "VISUAL_ILLUSTRATION": "Visual illustration for user activity at different times of the day",
         "USER_ENGAGEMENT": "User Engagement",
         "UNIQUE_USERS_BY_APPLICATON": "Unique Users By Application",

@@ -80,12 +80,20 @@ describe('UsageBehaviourDashboardComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should handle period change', () => {
+  it('should handle period change', fakeAsync(() => {
     component.startDate = '2024-01-01';
     component.endDate = '2024-01-07';
+    
+    spyOn(component, 'formatDates');
+    spyOn(component, 'loadAllGraphs');
+    
     component.onPeriodChange(component.timePeriodArr[0]);
+    tick();
+    
     expect(component.selectedPeriod).toBe(component.timePeriodArr[0]);
-  });
+    expect(component.formatDates).toHaveBeenCalled();
+    expect(component.loadAllGraphs).toHaveBeenCalled();
+  }));
 
   it('should update selected card', () => {
     component.startDate = '2024-01-01';
@@ -94,17 +102,114 @@ describe('UsageBehaviourDashboardComponent', () => {
     expect(component.selectedCard).toBe('drive');
   });
 
-  it('should format date range', () => {
+  it('should format date range', fakeAsync(() => {
     const startDate = new Date('2024-01-01');
     const endDate = new Date('2024-01-07');
+    
+    spyOn(component, 'loadAllGraphs');
+    
     component.formatDateRange(startDate, endDate);
+    tick();
+    
     expect(component.startDate).toBe('2024-01-01');
+    expect(component.endDate).toBe('2024-01-07');
+    expect(component.loadAllGraphs).toHaveBeenCalled();
+  }));
+  it('should handle getUserByTimeData with mocked getUsersByTimeUsingGET', () => {
+    // Create a spy object with both methods
+    const mockService = {
+      getUsersByTimeUsingGET: jasmine.createSpy('getUsersByTimeUsingGET').and.returnValue(of([{
+        time: '9AM',
+        applicationUsage: [{ application: 'App1', userCount: 50 }]
+      }])),
+      getApplicationUsageByTimeUsingGET: null
+    };
+  
+    // Assign the spy method to getApplicationUsageByTimeUsingGET
+    mockService.getApplicationUsageByTimeUsingGET = mockService.getUsersByTimeUsingGET;
+  
+    // Replace the service instance with our mock
+    component['usageBehaviourResourceService'] = mockService as any;
+  
+    component.selectedApp = component.appsArr[0];
+    component.startDate = '2024-01-01';
+    component.endDate = '2024-01-07';
+  
+    component.getUserByTimeData();
+  
+    expect(mockService.getUsersByTimeUsingGET).toHaveBeenCalled();
   });
+  it('should handle drilldown chart data correctly', fakeAsync(() => {
+    component.startDate = '2024-01-01';
+    component.endDate = '2024-01-07';
+    component.selectedApp = 'App1';
+    
+    const service = TestBed.inject(UsageBehaviourResourceService);
+    spyOn(service, 'getSummaryUsingGET').and.callThrough();
+    spyOn(component, 'drillDownGraph');
+    
+    component.getDrillDownChartData();
+    tick();
+    
+    expect(service.getSummaryUsingGET).toHaveBeenCalledWith('App1', component.selectedCard, '2024-01-01', '2024-01-07');
+    expect(component.drillDownGraph).toHaveBeenCalled();
+  }));
+  it('should create total time graph', (done) => {
+    const service = TestBed.inject(UsageBehaviourResourceService);
+    spyOn(component, 'totalTimeGraph');
+    
+    component.selectedApp = component.appsArr[0];
+    component.startDate = '2024-01-01';
+    component.endDate = '2024-01-07';
+    
+    component.setTotalTimeSpendData();
+
+    setTimeout(() => {
+      expect(component.totalTimeGraph).toHaveBeenCalled();
+      done();
+    });
+  });
+  it('should get application highlights using existing methods', fakeAsync(() => {
+    const service = TestBed.inject(UsageBehaviourResourceService);
+    spyOn(service, 'getAllApplicationHighlightsUsingGET').and.callThrough();
+    
+    component.selectedApp = component.appsArr[0];
+    component.startDate = '2024-01-01';
+    component.endDate = '2024-01-07';
+    
+    component.getAllApplicationHighlightsData();
+    tick();
+    
+    expect(service.getAllApplicationHighlightsUsingGET).toHaveBeenCalledWith('2024-01-01', '2024-01-07');
+    expect(component.tableDetails).toBeDefined();
+  }));
 
   it('should handle window resize', () => {
     spyOn(component, 'loadAllGraphs');
     component.onResized(new Event('resize'));
     expect(component.loadAllGraphs).toHaveBeenCalled();
+  });
+  describe('loadAllGraphs', () => {
+    it('should call all required graph methods', () => {
+      // Create simple spies for all methods
+      const methodSpies = {
+        selectAllCard: spyOn(component, 'selectAllCard'),
+        setTotalTimeSpendData: spyOn(component, 'setTotalTimeSpendData'),
+        getAllApplicationHighlightsData: spyOn(component, 'getAllApplicationHighlightsData'),
+        getUserByTimeData: spyOn(component, 'getUserByTimeData'),
+        userEngagementGraph: spyOn(component, 'userEngagementGraph')
+      };
+  
+      // Call the method
+      component.loadAllGraphs();
+  
+      // Verify all methods were called
+      expect(methodSpies.selectAllCard).toHaveBeenCalledWith(0);
+      expect(methodSpies.setTotalTimeSpendData).toHaveBeenCalled();
+      expect(methodSpies.getAllApplicationHighlightsData).toHaveBeenCalled();
+      expect(methodSpies.getUserByTimeData).toHaveBeenCalled();
+      expect(methodSpies.userEngagementGraph).toHaveBeenCalled();
+    });
   });
   describe('ngOnInit tests', () => {
     it('should initialize required methods on ngOnInit', () => {
