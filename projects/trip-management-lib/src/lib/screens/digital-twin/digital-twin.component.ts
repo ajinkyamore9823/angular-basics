@@ -1,6 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
 import { IntercomService, UserAuthority } from 'common-lib';
-import { PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, DigitalTwinResourceService } from 'api-lib';
+import { PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, DigitalTwinResourceService, FleetResourceService } from 'api-lib';
 import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -69,11 +69,13 @@ export class DigitalTwinComponent {
   batteryPercentage;
   isCharging = false;
   range;
+  showCritical = true;
 
   batteryEnum = 'BATTERY';
   tireEnum = 'TIRE';
   ABSEnum = 'BRAKE';
-
+  faultArray = [];
+  vehicleRULResponse = [];
 
 
   constructor(private intercom: IntercomService,
@@ -82,7 +84,8 @@ export class DigitalTwinComponent {
     public digitalTwinResourceService: DigitalTwinResourceService,
     public trackVehicleControllerService: TrackVehicleControllerService,
     private ngxSpinnerService: NgxSpinnerService,
-    private activatedRoute: ActivatedRoute,) {
+    private activatedRoute: ActivatedRoute,
+    private fleetResourceService: FleetResourceService) {
   }
 
   ngOnInit(): void {
@@ -100,11 +103,11 @@ export class DigitalTwinComponent {
     });
   }
 
-  onComponentClick(componentName: string) {
+  onComponentClick(componentName) {
     this.selectedComponent = componentName;
-
+    let remainingLifePercentage = this.vehicleRULResponse.find(ele => ele.componentName	 === componentName.name)?.remainingLifePercentage;
     this.selectedComponentData = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.selectedComponent.value);
-
+    this.selectedComponentData['remainingLifePercentage'] = remainingLifePercentage;
   }
 
   getCarImageLink() {
@@ -156,6 +159,7 @@ export class DigitalTwinComponent {
   onSelectItem(event) {
     this.selectedVehicle = event;
     this.getComponentDetails();
+    this.getFaultDetails();
   }
 
   afterTabSelected(tab) {
@@ -395,91 +399,78 @@ export class DigitalTwinComponent {
   getComponentDetails() {
     this.ngxSpinnerService.show();
     this.digitalTwinResourceService.getVehicleDetailsUsingPOST(this.selectedVehicle.vin).subscribe(res => {
-      let manipulatedResponse:any = res;
+      let manipulatedResponse: any = res;
       let arr = [res.components.tyreDto, res.components.batteryDTO, res.components.brakeDTO]
       manipulatedResponse.components = arr;
 
 
-      this.isAllComponentsGreen = true;
+      // this.isAllComponentsGreen = true;
       this.vehicleComponentResponse = manipulatedResponse;
 
       this.vehicleComponentResponse.components.forEach(element => {
-        if(element.status !== 'Good'){
+        if (element.status !== 'Good') {
           this.isAllComponentsGreen = false;
         }
       });
-  
+
       this.batteryPercentage = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.batteryPercentage;
       this.range = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.range;
       this.isCharging = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.isCharging;
-  
-      this.createComponentArray();
+
+
+      this.getRULDetails();
+
       this.ngxSpinnerService.hide();
 
-    },(error) => {
+    }, (error) => {
       this.ngxSpinnerService.hide();
     });
-    // this.isAllComponentsGreen = true;
-    // this.vehicleComponentResponse = {
-    //   "vehicleName": "K.Car Jupiter",
-    //   "vehicleRegistrationNumber": "MH 12 SQ 8890",
-    //   "lastUpdatedOn": "05 Apr 2024, 12:30:00",
-    //   "components": [
-    //     {
-    //       "componentName": "Tire",
-    //       "componentValue": "TIRE",
-    //       "status": "Critical",
-    //       "unit": "psi",
-    //       "frontRight": {
-    //         "pressure": 35,
-    //         "state": "Critical"
-    //       },
-    //       "frontLeft": {
-    //         "pressure": 38,
-    //         "state": "Good"
-    //       },
-    //       "rearRight": {
-    //         "pressure": 25,
-    //         "state": "Critical"
-    //       },
-    //       "rearLeft": {
-    //         "pressure": 40,
-    //         "state": "Good"
-    //       }
-    //     },
-    //     {
-    //       "componentName": "Lithium Ion Battery",
-    //       "componentValue": "LITHIUM_ION_BATTERY",
-    //       "status": "Critical",
-    //       "batteryPercentage": "87",
-    //       "range": "391 Km",
-    //       "isCharging": "Yes"
-    //     },
-    //     {
-    //       "componentName": "Anti-lock Braking System",
-    //       "componentValue": "ANTI_LOCK_BRAKING_SYSTEM",
-    //       "status": "Bad"
-    //     }
-    //   ]
-    // };
-
-    
 
   }
 
   createComponentArray() {
+    this.isAllComponentsGreen = true;
+
     this.selectedComponent = undefined;
     this.dtComponentList = [];
     this.selectedComponentData = undefined;
 
     this.vehicleComponentResponse.components.forEach((element: any) => {
+
+      let RULObj = this.vehicleRULResponse.find(rul => rul.componentName == element.componentName);
+      let status;
+      if (RULObj?.status == 'Critical' || element.status == 'Critical') {
+        status = 'Critical';
+      } else {
+        status = 'Good';
+      }
+
       let obj = {
         name: element.componentName,
         value: element.componentValue,
-        health: element.status
+        health: status
       }
       this.dtComponentList.push(obj);
     });
+
+
+    this.dtComponentList.forEach(element => {
+      if (element.health !== 'Good') {
+        this.isAllComponentsGreen = false;
+      }
+    });
+
+    if (this.isAllComponentsGreen) {
+      this.showCritical = false;
+    }
+
+    let ind = this.dtComponentList.findIndex(ele => ele.health == 'Critical');
+    if (ind === -1) {
+      this.onComponentClick(this.dtComponentList[0]);
+    } else {
+      this.onComponentClick(this.dtComponentList[ind]);
+
+    }
 
   }
 
@@ -489,10 +480,44 @@ export class DigitalTwinComponent {
       Good: 'GREEN',
     };
     const tirePositions = ['frontLeft', 'frontRight', 'rearRight', 'rearLeft'];
-  
+
     return tirePositions
       .map(position => states[this.selectedComponentData[position].state])
-      .join('_');      
+      .join('_');
   }
 
+
+  getFaultDetails() {
+    this.faultArray = [];
+    this.fleetResourceService.getActiveFaultsByVINUsingGET(this.selectedVehicle.vin).subscribe(res => {
+      this.faultArray = res.activeFaultsDTO;
+
+    });
+  }
+
+  getRULDetails() {
+    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(
+      this.selectedCustomerId,
+      this.selectedVehicle.vehicleId).subscribe((res: any) => {
+        this.createComponentArray();
+        this.vehicleRULResponse = res.componentDetailsDTO;
+      });
+  }
+
+  getBorderColorForFault() {
+    if (this.selectedVehicle?.faultStatus?.toLowerCase() === 'Out of Service'.toLocaleLowerCase()) {
+      return '2px solid #F67570'
+    } else if (this.selectedVehicle?.faultStatus?.toLowerCase() === 'Degraded'.toLocaleLowerCase()) {
+      return '2px solid #ffa400'
+    } else {
+      return '2px solid #00B918'
+    }
+  }
+
+  onFilterToggleChange() {
+    this.showCritical = !this.showCritical;
+    // console.log((this.showCritical && 'Good' == 'Critical') || !this.showCritical);
+
+
+  }
 }
