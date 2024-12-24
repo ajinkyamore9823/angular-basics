@@ -726,7 +726,7 @@ export class PathAnalysisComponent implements OnInit {
         dataLabels: {
           enabled: true,
           allowOverlap: true,
-          nodeFormat: `<div>{point.name}</div>: <div>{point.description}</div>`,
+          nodeFormat: `<div>{point.description}</div>: <div>{point.name}</div>`,
           style: {
             fontSize: '13px',
             color: '#FFF',
