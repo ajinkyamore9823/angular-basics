@@ -761,6 +761,12 @@
     row-gap: 5px;
     position: relative;
   }
+  .header-title {
+    color: white;
+    margin-bottom: 16px;
+    font-size: 18px;
+    font-weight: 700;
+  }
 
   .dt-car-image {
     width: 546px;
@@ -820,6 +826,7 @@
   .dt-component-name {
     font-size: 16px;
     font-family: var(--application-primary-font-medium);
+    color:#FFFFFF;
   }
 
   .dt-cross-icon {
@@ -1388,14 +1395,13 @@
     border-radius: 18px;
     border: 1px solid #dfdfdf;
     transition: 0.4s;
-    width: 65px;
-    height: 30px;
+    width: 70px;
   }
 
   .slider:before {
     position: absolute;
-    height: 25px;
-    width: 25px;
+    height: 18px;
+    width: 18px;
     left: 1;
     bottom: 0;
     background-color: #fff;
@@ -1404,7 +1410,7 @@
   }
 
   .switch input:checked+.slider {
-    background-color: #42A362;
+    background-color: green;
     padding-left: 5px;
     font-size: 11px;
   }
@@ -1413,12 +1419,10 @@
     transform: translateX(45px);
     background-color: #fff;
     box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.75);
-    width: 25px;
-    height: 25px;
   }
 
   .switch .slider {
-    // background-color: red;
+    background-color: red;
     padding-left: 24px;
   }
 
@@ -1426,8 +1430,6 @@
     transform: translateX(0px);
     background-color: #fff;
     box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.75);
-    width: 25px;
-    height: 25px;
   }
 
   .toggle-switch {
@@ -1446,12 +1448,12 @@
     height: 0;
   }
 
-  // .toggle-switch input[type="checkbox"]:not(:checked)+.slider {
-    // background-color: #df1e16;
-  // }
+  .toggle-switch input[type="checkbox"]:not(:checked)+.slider {
+    background-color: #df1e16;
+  }
 
   .toggle-switch input:checked+.slider {
-    background-color: #42A362;
+    background-color: green;
     padding-left: 9px;
   }
 
@@ -1467,8 +1469,5 @@
     transform: translateX(45px);
     background-color: #fff;
     box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.75);
-    width: 25px;
-    left: -8px;
-    height: 25px;
   }
 }

@@ -610,30 +610,32 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         },
         plotOptions: {
             column: {
-                stacking: undefined, // Remove stacking
+                stacking: undefined,
                 borderWidth: 0,
-                pointWidth: 15,     // Reduced width for individual bars
+                pointWidth: 15,
                 borderRadius: 10,
-                groupPadding: 0.2,  // Increased group padding
-                pointPadding: 0.1,  // Adjusted point padding
+                groupPadding: 0.2,
+                pointPadding: 0.1,
                 dataLabels: {
                     enabled: false
                 }
             }
         },
         tooltip: {
-            shared: false,  // Changed to false for individual tooltips
+            shared: false,
             backgroundColor: '#04304C',
             borderColor: '#C1D82F',
             borderWidth: 1,
             style: {
-                color: '#FFFFFF',
-                fontSize: '14.5px'
+                color: '#FFFFFF'
+            },
+            formatter: function() {
+                return `<div style="font-size: 14.5px;">${this.y}</div>`;
             }
         },
         series: this.userByTime.map(series => ({
             ...series,
-            color: series.color || '#C1D82F'  // Ensure each series has a color
+            color: series.color || '#C1D82F'
         }))
     }
     
