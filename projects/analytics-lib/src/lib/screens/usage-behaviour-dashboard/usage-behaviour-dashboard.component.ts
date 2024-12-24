@@ -537,105 +537,108 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   usersByTime() {
     let legend;
     if (this.selectedApp !== this.appsArr[0]) {
-      legend = { enabled: false };
+        legend = { enabled: false };
     } else {
-      legend = {
-        itemStyle: {
-          color: '#B1B1B1',
-          fontWeight: '700',
-          fontFamily: 'var(--application-primary-font-regular)',
-          fontSize: '12px'
-        },
-        itemHoverStyle: {
-          color: '#FFFFFF'
-        }
-      };
+        legend = {
+            itemStyle: {
+                color: '#B1B1B1',
+                fontWeight: '700',
+                fontFamily: 'var(--application-primary-font-regular)',
+                fontSize: '12px'
+            },
+            itemHoverStyle: {
+                color: '#FFFFFF'
+            }
+        };
     }
+    
     this.options = {
-      chart: {
-        type: 'line',
-        zoomType: 'xy',
-        backgroundColor: '#202C33'
-      },
-      credits: {
-        enabled: false
-      },
-      title: {
-        text: null
-      },
-      subtitle: {
-        text: null
-      },
-      legend: legend,
-      xAxis: {
-        categories: this.xAxisTimeDuration,
-        labels: {
-          overflow: 'justify',
-          style: {
-            color: '#B1B1B1',
-            fontWeight: '500',
-            fontFamily: 'var(--application-primary-font-regular)',
-            fontSize: '12px'
-          }
+        chart: {
+            type: 'column',
+            zoomType: 'xy',
+            backgroundColor: '#202C33'
         },
-        lineWidth: 1,
-        lineColor: '#3F4B5C',
-        gridLineWidth: 0,
-      },
-      yAxis: {
-        min: 0,
+        credits: {
+            enabled: false
+        },
         title: {
-          text: 'App Access Count',
-          style: {
-            color: '#B1B1B1',
-            fontWeight: '400',
-            fontFamily: 'var(--application-primary-font-regular)',
-            fontSize: '13.78px'
-          },
-          offset: 50
+            text: null
         },
-        labels: {
-          overflow: 'justify',
-          style: {
-            color: '#B1B1B1',
-            fontWeight: '700',
-            fontFamily: 'var(--application-primary-font-regular)',
-            fontSize: '12px'
-          }
+        subtitle: {
+            text: null
         },
-        gridLineColor: '#3F4B5C',
-        gridLineDashStyle: 'Dash',
-        gridLineWidth: 1,
-      },
-      plotOptions: {
-        line: {
-          dataLabels: {
-            enabled: false
-          },
-          marker: {
-            enabled: false
-          },
-          enableMouseTracking: true
-        }
-      },
-      tooltip: {
-        shared: true,
-        // crosshairs: true
-      //   useHTML: true,
-        backgroundColor: '#04304C',
-        borderColor: '#C1D82F',
-        borderWidth: 1,
-        style: {
-          color: '#FFFFFF',
-          fontSize: '14.5px' 
+        legend: legend,
+        xAxis: {
+            categories: this.xAxisTimeDuration,
+            labels: {
+                overflow: 'justify',
+                style: {
+                    color: '#B1B1B1',
+                    fontWeight: '500',
+                    fontFamily: 'var(--application-primary-font-regular)',
+                    fontSize: '12px'
+                }
+            },
+            lineWidth: 1,
+            lineColor: '#3F4B5C',
+            gridLineWidth: 0
         },
-        // headerFormat: '',
-      //   pointFormat: '<span style="color:{point.color};">&#11044;</span> {point.y}'
-      },
-      series: this.userByTime
+        yAxis: {
+            min: 0,
+            title: {
+                text: 'App Access Count',
+                style: {
+                    color: '#B1B1B1',
+                    fontWeight: '400',
+                    fontFamily: 'var(--application-primary-font-regular)',
+                    fontSize: '13.78px'
+                },
+                offset: 50
+            },
+            labels: {
+                overflow: 'justify',
+                style: {
+                    color: '#B1B1B1',
+                    fontWeight: '700',
+                    fontFamily: 'var(--application-primary-font-regular)',
+                    fontSize: '12px'
+                }
+            },
+            gridLineColor: '#3F4B5C',
+            gridLineDashStyle: 'Dash',
+            gridLineWidth: 1
+        },
+        plotOptions: {
+            column: {
+                stacking: undefined, // Remove stacking
+                borderWidth: 0,
+                pointWidth: 15,     // Reduced width for individual bars
+                borderRadius: 10,
+                groupPadding: 0.2,  // Increased group padding
+                pointPadding: 0.1,  // Adjusted point padding
+                dataLabels: {
+                    enabled: false
+                }
+            }
+        },
+        tooltip: {
+            shared: false,  // Changed to false for individual tooltips
+            backgroundColor: '#04304C',
+            borderColor: '#C1D82F',
+            borderWidth: 1,
+            style: {
+                color: '#FFFFFF',
+                fontSize: '14.5px'
+            }
+        },
+        series: this.userByTime.map(series => ({
+            ...series,
+            color: series.color || '#C1D82F'  // Ensure each series has a color
+        }))
     }
+    
     Highcharts.chart('Graph3', this.options);
-  }
+}
 
   userEngagementGraph() {
     this.usageBehaviourResourceService.userEngagementUsingGET('all', this.startDate, this.endDate).subscribe((userEngData) => {
