@@ -378,7 +378,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           color: '#FFFFFF'
         },
         formatter: function () {
-          return `<div style="font-size: 14.5px;">${this.point.name}: ${this.y} </div>`;
+          return `<div style="font-size: 14.5px;">${this.y} </div>`;
         }
       },
       series: seriesData,
@@ -521,7 +521,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           color: '#FFFFFF'
         },
         formatter: function () {
-          return `<div style="font-size: 14.5px;">${this.x}: ${this.y} mins</div>`;
+          return `<div style="font-size: 14.5px;">${this.y} mins</div>`;
         }
       },
       series: [{
@@ -641,13 +641,11 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.usageBehaviourResourceService.userEngagementUsingGET('all', this.startDate, this.endDate).subscribe((userEngData) => {
       this.options = {
         chart: {
-          type: 'line',
+          type: 'column',
+          zoomType: 'xy',
           backgroundColor: '#202C33'
         },
         credits: {
-          enabled: false
-        },
-        legend: {
           enabled: false
         },
         title: {
@@ -656,9 +654,13 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         subtitle: {
           text: null
         },
+        legend: {
+          enabled: false
+        },
         xAxis: {
           categories: userEngData.map(obj => obj.application),
           labels: {
+            overflow: 'justify',
             style: {
               color: '#B1B1B1',
               fontWeight: '500',
@@ -684,6 +686,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             offset: 50
           },
           labels: {
+            overflow: 'justify',
             style: {
               color: '#B1B1B1',
               fontWeight: '700',
@@ -695,7 +698,19 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           gridLineDashStyle: 'Dash',
           gridLineWidth: 1
         },
+        plotOptions: {
+          column: {
+            stacking: 'normal',
+            borderWidth: 0,
+            pointWidth: 20.5,
+            borderRadius: 20,
+            dataLabels: {
+              enabled: false
+            }
+          }
+        },
         tooltip: {
+          useHTML: true,
           backgroundColor: '#04304C',
           borderColor: '#C1D82F',
           borderWidth: 1,
@@ -703,18 +718,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             color: '#FFFFFF'
           },
           formatter: function () {
-            return `<div style="color: #FFFFFF; font-size: 14.5px;" >${this.x}: ${this.y} users</div>`;
-          }
-        },
-        plotOptions: {
-          line: {
-            dataLabels: {
-              enabled: false
-            },
-            marker: {
-              enabled: false
-            },
-            enableMouseTracking: true
+            return `<div style="font-size: 14.5px;">${this.y} users</div>`;
           }
         },
         series: [{
@@ -726,7 +730,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       Highcharts.chart('Graph4', this.options);
     },
       (err) => {
-
+        console.error('Error loading user engagement data:', err);
       }
     );
   }
