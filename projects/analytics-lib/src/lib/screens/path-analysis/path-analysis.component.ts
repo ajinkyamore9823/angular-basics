@@ -709,7 +709,7 @@ export class PathAnalysisComponent implements OnInit {
       tooltip: {
         headerFormat: null,
         pointFormat:
-          '{point.fromNode.name} \u2192 {point.toNode.name}: {point.weight} ',
+          '{point.weight} \u2192 {point.fromNode.name}: {point.toNode.name} ',
       },
       plotOptions: {
         sankey: {
