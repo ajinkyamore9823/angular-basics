@@ -303,11 +303,7 @@
 
 
                 <div class="dt-component-list" *ngIf="true">
-                  <label class="toggle-switch bar-line">
-                    <input type="checkbox" (change)="onFilterToggleChange()" [checked]="!showCritical">
-                    <span class="slider round">{{showCritical ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.CRITICAL' | translate) : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.ALL' | translate)}}</span>                                              
-                 </label>
-                 <div class="toggle-divider"></div>
+                  <h2 class="header-title">Components</h2>
                   <div *ngFor="let item of dtComponentList" class="dt-component-list-with-color" (click)="onComponentClick(item)">
                     <div class="dt-component-top-div" *ngIf="(showCritical && item.health =='Critical') || !showCritical">
                       <span class="dt-round-dot" *ngIf="item?.value !== selectedComponent?.value"
@@ -318,7 +314,12 @@
                       </div>
                     </div>
                   </div>
+                  <label class="toggle-switch bar-line">
+                    <input type="checkbox" (change)="onFilterToggleChange()" [checked]="!showCritical">
+                    <span class="slider round">{{showCritical ? ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.CRITICAL' | translate) : ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.ALL' | translate)}}</span>                                              
+                  </label>
                 </div>
+              <!-- </div> -->
 
               </div>
 
