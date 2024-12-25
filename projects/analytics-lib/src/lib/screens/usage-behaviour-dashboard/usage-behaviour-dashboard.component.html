@@ -153,7 +153,7 @@
             <div class="graph-2">
                 <div class="header-class">
                     <div class="heading">{{ 'ANALYTICS.USAGE_BEHAVIOUR.APPLICATION_ENGAGEMENT' | translate }}</div>
-                    <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.VISUAL_REPRESENTATION' | translate}}</div>
+                    <!-- <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.VISUAL_REPRESENTATION' | translate}}</div> -->
                     <div class="no-data"  *ngIf="!timeData?.totalTimes?.length">
                         {{'COMMON.NO_DATA_AVAILABLE' | translate}}
                     </div>
@@ -173,7 +173,7 @@
             <div class="graph-2">
                 <div class="header-class">
                     <div class="heading">{{'ANALYTICS.USAGE_BEHAVIOUR.APPLICATION_BY_TIME' | translate}}</div>
-                    <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.VISUAL_ILLUSTRATION' | translate}}</div>
+                    <!-- <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.VISUAL_ILLUSTRATION' | translate}}</div> -->
                     <div class="no-data"  *ngIf="!userByTime?.length">
                         {{'COMMON.NO_DATA_AVAILABLE' | translate}}
                       </div>
@@ -188,7 +188,7 @@
             <div [ngClass]="{'hide': selectedApp != appsArr[0]}" class="graph-2">
                 <div class="header-class">
                     <div class="heading">{{'ANALYTICS.USAGE_BEHAVIOUR.UNIQUE_USERS_BY_APPLICATON' | translate}}</div>
-                    <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.MEASURE_OF' | translate}}</div>
+                    <!-- <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.MEASURE_OF' | translate}}</div> -->
                     <div class="no-data" *ngIf="!drillDownChartData?.seriesData?.length">
                         {{'COMMON.NO_DATA_AVAILABLE' | translate}}
                     </div>
@@ -199,7 +199,7 @@
             <div class="graph-2">
                 <div class="header-class">
                     <div class="heading">{{'ANALYTICS.USAGE_BEHAVIOUR.APPLICATION_HIGHLIGHTS' | translate}}</div>
-                    <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.KEY_FEATURES' | translate}}</div>
+                    <!-- <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.KEY_FEATURES' | translate}}</div> -->
                 </div>
 
                 <div *ngIf="this.selectedApp == appsArr[0]" class="table-section">

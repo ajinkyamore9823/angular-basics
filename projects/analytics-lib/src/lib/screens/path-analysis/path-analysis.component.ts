@@ -728,7 +728,7 @@ export class PathAnalysisComponent implements OnInit {
       tooltip: {
         headerFormat: null,
         pointFormat:
-          '{point.fromNode.name} \u2192 {point.toNode.name}: {point.weight} ',
+          '{point.weight} \u2192 {point.fromNode.name}: {point.toNode.name} ',
       },
       plotOptions: {
         sankey: {
@@ -745,7 +745,7 @@ export class PathAnalysisComponent implements OnInit {
         dataLabels: {
           enabled: true,
           allowOverlap: true,
-          nodeFormat: `<div>{point.name}</div>: <div>{point.description}</div>`,
+          nodeFormat: `<div>{point.description}</div>: <div>{point.name}</div>`,
           style: {
             fontSize: '13px',
             color: '#FFF',

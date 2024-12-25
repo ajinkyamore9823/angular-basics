@@ -761,6 +761,12 @@
     row-gap: 5px;
     position: relative;
   }
+  .header-title {
+    color: white;
+    margin-bottom: 16px;
+    font-size: 18px;
+    font-weight: 700;
+  }
 
   .dt-car-image {
     width: 546px;
@@ -820,6 +826,7 @@
   .dt-component-name {
     font-size: 16px;
     font-family: var(--application-primary-font-medium);
+    color:#FFFFFF;
   }
 
   .dt-cross-icon {
@@ -1432,7 +1439,7 @@
 
   .toggle-switch {
     position: absolute;
-    left: 22px;
+    right: 22px;
     top: 6px;
     display: inline-block;
     width: 62px;
