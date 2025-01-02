@@ -814,11 +814,12 @@
     align-items: center;
     margin: 5px;
     cursor: pointer;
-    width: 400px;
-    height: 60px;
+    width: 100%;
+    height: inherit;
     border-radius: 10px;
     border: none;
     transition: background-color 0.3s ease;
+    padding: 15px 10px;
 }
 
 .dt-component-top-div.active {
