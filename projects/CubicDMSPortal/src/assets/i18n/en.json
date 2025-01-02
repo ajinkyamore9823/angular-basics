@@ -2948,12 +2948,15 @@
         "UNIQUE_USERS_BY_APPLICATON": "Unique Users By Application",
         "MEASURE_OF": "A measure of how actively users interact with an application",
         "APPLICATION_HIGHLIGHTS": "Application Highlights",
+        "APPLICATION_FEATURE_USAGE": "Application Feature Usage",
         "KEY_FEATURES": "Key features within an application that are widely utilized",
         "APP_NAME": "App Name",
         "FEATURE": "Feature",
         "USERS":"Users",
         "FEATURE_NAME": "Feature Name",
-        "AVG_TIME_SPENT": "Avg. Time Spent"
+        "AVG_TIME_SPENT": "Avg. Time Spent",
+        "USAGE_COUNT":"Usage Count",
+        "USAGE_PERCENTAGE":"Usage Percentage"
     },
     "PATH_ANALYSIS": {
       "PATH_ANALYSIS": "Path Analysis",

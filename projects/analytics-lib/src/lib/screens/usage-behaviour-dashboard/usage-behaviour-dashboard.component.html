@@ -198,7 +198,7 @@
         
             <div class="graph-2">
                 <div class="header-class">
-                    <div class="heading">{{'ANALYTICS.USAGE_BEHAVIOUR.APPLICATION_HIGHLIGHTS' | translate}}</div>
+                    <div class="heading">{{'ANALYTICS.USAGE_BEHAVIOUR.APPLICATION_FEATURE_USAGE' | translate}}</div>
                     <!-- <div class="description">{{'ANALYTICS.USAGE_BEHAVIOUR.KEY_FEATURES' | translate}}</div> -->
                 </div>
 
@@ -208,14 +208,16 @@
                             <tr>
                                 <th>{{'ANALYTICS.USAGE_BEHAVIOUR.APP_NAME' | translate}}</th>
                                 <th>{{'ANALYTICS.USAGE_BEHAVIOUR.FEATURE' | translate}}</th>
-                                <th>{{'ANALYTICS.USAGE_BEHAVIOUR.USERS' | translate}}</th>
+                                <th>{{'ANALYTICS.USAGE_BEHAVIOUR.USAGE_COUNT' | translate}}</th>
+                                <th>{{'ANALYTICS.USAGE_BEHAVIOUR.USAGE_PERCENTAGE' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr *ngFor="let row of tableDetails">
                                 <td>{{ row.appName }}</td>
                                 <td>{{ row.feature }}</td>
-                                <td>{{ row.users }}</td>
+                                <td>{{ row.usageCount }}</td>
+                                <td>{{ row.usagePercentage }}</td>
                             </tr>
                             <tr *ngIf="tableDetails.length == 0" class="no-data"> {{'COMMON.NO_DATA_AVAILABLE' | translate}} </tr>
                         </tbody>
@@ -227,14 +229,16 @@
                         <thead>
                             <tr>
                                 <th>{{'ANALYTICS.USAGE_BEHAVIOUR.FEATURE_NAME' | translate}}</th>
-                                <th class="app-table-head-2">{{'ANALYTICS.USAGE_BEHAVIOUR.USERS' | translate}}</th>
+                                <th class="app-table-head-2">{{'ANALYTICS.USAGE_BEHAVIOUR.USAGE_COUNT' | translate}}</th>
+                                <th class="app-table-head-2">{{'ANALYTICS.USAGE_BEHAVIOUR.USAGE_PERCENTAGE' | translate}}</th>
                                 <th class="app-table-head-3">{{'ANALYTICS.USAGE_BEHAVIOUR.AVG_TIME_SPENT' | translate}}</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr *ngFor="let row of applicationTableData">
                                 <td>{{ row.feature }}</td>
-                                <td>{{ row.users }}</td>
+                                <td>{{ row.usageCount }}</td>
+                                <td>{{ row.usagePercentage }}</td>
                                 <td>{{ row.avgTimeSpent }}</td>
                             </tr>
                             <tr *ngIf="applicationTableData.length == 0" class="no-data"> {{'COMMON.NO_DATA_AVAILABLE' | translate}} </tr>
