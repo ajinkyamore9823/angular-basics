@@ -766,6 +766,7 @@
     margin-bottom: 16px;
     font-size: 18px;
     font-weight: 700;
+    margin-left: 5px;
   }
 
   .dt-car-image {
@@ -813,18 +814,32 @@
     align-items: center;
     margin: 5px;
     cursor: pointer;
+    width: 400px;
+    height: 60px;
+    border-radius: 10px;
+    border: none;
+    transition: background-color 0.3s ease;
+}
 
-  }
+.dt-component-top-div.active {
+    background-color: #13496d ; /* Active state color */
+}
+
+.dt-component-top-div.inactive {
+    background-color: #293746; /* Inactive state color */
+}
+
 
   .dt-round-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    border-radius: 100%;
     margin-top: 3px;
+    margin-left: 5px;
   }
 
   .dt-component-name {
-    font-size: 16px;
+    font-size: 20px;
     font-family: var(--application-primary-font-medium);
     color:#FFFFFF;
   }
@@ -1434,7 +1449,7 @@
 
   .toggle-switch {
     position: absolute;
-    right: 22px;
+    right: 32px;
     top: 6px;
     display: inline-block;
     width: 62px;
