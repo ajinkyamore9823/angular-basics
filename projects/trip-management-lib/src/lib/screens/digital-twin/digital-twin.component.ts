@@ -450,23 +450,26 @@ export class DigitalTwinComponent {
     this.dtComponentList = [];
     this.selectedComponentData = undefined;
 
-    this.vehicleComponentResponse?.components.forEach((element: any) => {
+    if(this.vehicleComponentResponse !== undefined && this.vehicleComponentResponse?.components !== undefined) {
 
-      let RULObj = this.vehicleRULResponse.find(rul => rul.componentName == element.componentName);
-      let status;
-      if (RULObj?.status == 'Critical' || element.status == 'Critical') {
-        status = 'Critical';
-      } else {
-        status = 'Good';
-      }
+      this.vehicleComponentResponse?.components.forEach((element: any) => {
 
-      let obj = {
-        name: element.componentName,
-        value: element.componentValue,
-        health: status
-      }
-      this.dtComponentList.push(obj);
-    });
+        let RULObj = this.vehicleRULResponse.find(rul => rul.componentName == element.componentName);
+        let status;
+        if (RULObj?.status == 'Critical' || element.status == 'Critical') {
+          status = 'Critical';
+        } else {
+          status = 'Good';
+        }
+  
+        let obj = {
+          name: element.componentName,
+          value: element.componentValue,
+          health: status
+        }
+        this.dtComponentList.push(obj);
+      });
+    }
 
 
     this.dtComponentList.forEach(element => {

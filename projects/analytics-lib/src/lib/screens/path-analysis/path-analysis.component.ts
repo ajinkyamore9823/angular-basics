@@ -674,13 +674,32 @@ export class PathAnalysisComponent implements OnInit {
 
   }
 
+
+  calculateChartHeight(data): number {
+    const numberOfNodes = data.length;
+    const baseHeight = 400; // Minimum height
+    const extraHeightPerNode = 20; // Additional height per node
+  
+    return Math.max(baseHeight, numberOfNodes * extraHeightPerNode);
+  }
+  
+  stepOneCalculateChartHeight(data): number {
+    const numberOfNodes = data.length;
+    const baseHeight = 400; // Minimum height
+    const extraHeightPerNode = 50; // Additional height per node
+  
+    return Math.max(baseHeight, numberOfNodes * extraHeightPerNode);
+  }
+
   createSankeyChart() {
 
     let startPointSelectedArray = this.startPointArray.filter(item => item.isSelected).length;
     let stepOneArraySelectedArray = this.stepOneArray.filter(item => item.isSelected).length;
-
+    let SelectApplicationHeight = this.calculateChartHeight(this.chartResponse?.nodes);
+    let StepOneHeight = this.stepOneCalculateChartHeight(this.stepOneArray);
+    
     let highchartHeight = startPointSelectedArray > 1 ?
-      (stepOneArraySelectedArray <= 3 && stepOneArraySelectedArray > 0) ? 300 : 900 : 500;
+      (stepOneArraySelectedArray <= 3 && stepOneArraySelectedArray > 0) ? StepOneHeight : SelectApplicationHeight : 600;
 
 
     let nodeData = this.chartResponse?.nodes?.map((ele) => ({ id: ele.id, name: ele.name, description: ele.totalCount }));
