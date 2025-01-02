@@ -251,11 +251,11 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   getAllApplicationHighlightsData() {
     if (this.selectedApp == this.appsArr[0]) {
       this.usageBehaviourResourceService.getAllApplicationHighlightsUsingGET(this.startDate, this.endDate).subscribe(resp => {
-        this.tableDetails = resp;
+        this.tableDetails = resp.length ? resp.sort((a, b) => b.usagePercentage - a.usagePercentage) : [];
       });
     } else {
       this.usageBehaviourResourceService.getApplicationHighlightsUsingGET(this.selectedApp, this.startDate, this.endDate).subscribe(resp => {
-        this.applicationTableData = resp;
+        this.applicationTableData = resp.length ? resp.sort((a, b) => b.usagePercentage - a.usagePercentage) : [];;
       });
     }
   }

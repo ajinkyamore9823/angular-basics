@@ -15,4 +15,6 @@ export interface SelectedApplicationHighlightDTO {
     avgTimeSpent?: string;
     feature?: string;
     users?: number;
+    usageCount?: number;
+    usagePercentage?: number;
 }

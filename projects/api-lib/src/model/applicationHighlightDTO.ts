@@ -14,5 +14,6 @@
 export interface ApplicationHighlightDTO { 
     appName?: string;
     feature?: string;
-    users?: number;
+    usageCount?: number;
+    usagePercentage?: number;
 }
