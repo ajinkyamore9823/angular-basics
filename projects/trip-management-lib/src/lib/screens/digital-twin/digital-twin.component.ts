@@ -75,7 +75,7 @@ export class DigitalTwinComponent {
   tireEnum = 'TIRE';
   ABSEnum = 'BRAKE';
   faultArray = [];
-  vehicleRULResponse = [];
+  vehicleRULResponse:any = [];
 
 
   constructor(private intercom: IntercomService,
@@ -160,7 +160,7 @@ export class DigitalTwinComponent {
     this.selectedVehicle = event;
     this.resetAllData();
     this.getComponentDetails();
-    this.getRULDetails();
+    // this.getRULDetails();
     this.getFaultDetails();
   }
 
@@ -465,9 +465,26 @@ export class DigitalTwinComponent {
         let obj = {
           name: element.componentName,
           value: element.componentValue,
-          health: status
+          health: status,
+          clickable:true
         }
         this.dtComponentList.push(obj);
+      });
+    }
+
+    if(this.vehicleRULResponse?.length){
+      this.vehicleRULResponse?.forEach(rul => {
+        if(rul.componentName !== 'Tire' && rul.componentName !== 'Brake Pad' && rul.componentName !== 'Lithium Ion Battery'){
+          let obj = {
+            name: rul.componentName,
+            value: rul.componentName,
+            health: rul.status,
+            clickable:false
+          }
+
+          this.dtComponentList.push(obj);
+        }
+        
       });
     }
 
@@ -516,8 +533,9 @@ export class DigitalTwinComponent {
     this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(
       this.selectedCustomerId,
       this.selectedVehicle.vehicleId).subscribe((res: any) => {
-        this.createComponentArray();
         this.vehicleRULResponse = res.componentDetailsDTO;
+        this.createComponentArray();
+
       });
   }
 

@@ -427,7 +427,7 @@
 .dt-car-display-and-list {
   display: flex;
   background-color: var(--application-background-color-layer-3);
-  min-height: 700px;
+  height: 700px;
 
   .dt-car-and-message {
     display: flex;
@@ -761,6 +761,7 @@
     row-gap: 5px;
     position: relative;
   }
+
   .header-title {
     color: white;
     margin-bottom: 10px;
@@ -808,27 +809,38 @@
     align-items: center;
   }
 
+  .clickable-class{
+    cursor: pointer;
+  }
+
+  .non-clickable-class{
+    cursor: not-allowed;
+    opacity: .6;
+  }
+
   .dt-component-top-div {
     display: flex;
     column-gap: 10px;
     align-items: center;
     margin: 5px;
-    cursor: pointer;
+    // cursor: pointer;
     width: 100%;
     height: inherit;
     border-radius: 10px;
     border: none;
     transition: background-color 0.3s ease;
     padding: 15px 10px;
-}
+  }
 
-.dt-component-top-div.active {
-    background-color: #13496d ; /* Active state color */
-}
+  .dt-component-top-div.active {
+    background-color: #13496d;
+    /* Active state color */
+  }
 
-.dt-component-top-div.inactive {
-    background-color: #293746; /* Inactive state color */
-}
+  .dt-component-top-div.inactive {
+    background-color: #293746;
+    /* Inactive state color */
+  }
 
 
   .dt-round-dot {
@@ -842,7 +854,7 @@
   .dt-component-name {
     font-size: 18px;
     font-family: var(--application-primary-font-medium);
-    color:#FFFFFF;
+    color: #FFFFFF;
   }
 
   .dt-cross-icon {
