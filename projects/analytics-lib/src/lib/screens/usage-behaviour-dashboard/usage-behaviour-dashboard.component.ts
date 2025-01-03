@@ -364,7 +364,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           pointWidth: 30,
           borderRadius: 20,
           dataLabels: {
-            enabled: false,
+            enabled: true,
           },
           color: '#C1D82F',
         },
@@ -508,7 +508,10 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           pointWidth: 20.5,
           borderRadius: 20,
           dataLabels: {
-            enabled: false
+            enabled: true,
+            align: 'center',
+            verticalAlign: 'top',
+            inside: false,
           }
         }
       },
@@ -527,7 +530,21 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       series: [{
         name: 'Time',
         data: this.selectedTime == 'totalTime' ? this.timeData.totalTimes.map(app => app.timeDuration) : this.timeData.averageTime.map(app => app.timeDuration),
-        color: '#C1D82F'
+        color: '#C1D82F',
+        dataLabels: {
+          enabled: true,
+          align: 'center', // Aligns the label to the right of the bar
+          verticalAlign: 'middle', // Keeps the label vertically centered
+          inside: false, // Ensures the label is outside the bar
+          borderRadius: 3,
+          y: -10,
+          borderWidth: 1,
+          color: '#fff', // Text color
+          style: {
+            fontSize: '14px',
+            fontWeight: 'bold',
+          },
+        },
       }]
     }
     Highcharts.chart('Graph2', this.options);
@@ -608,19 +625,22 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             gridLineDashStyle: 'Dash',
             gridLineWidth: 1
         },
-        plotOptions: {
-            column: {
-                stacking: undefined,
-                borderWidth: 0,
-                pointWidth: 15,
-                borderRadius: 10,
-                groupPadding: 0.2,
-                pointPadding: 0.1,
-                dataLabels: {
-                    enabled: false
-                }
-            }
-        },
+      plotOptions: {
+        column: {
+          stacking: undefined,
+          borderWidth: 0,
+          pointWidth: 15,
+          borderRadius: 10,
+          groupPadding: 0.2,
+          pointPadding: 0.1,
+          dataLabels: {
+            enabled: true,
+            align: 'center',
+            verticalAlign: 'top',
+            inside: false,
+          }
+        }
+      },
         tooltip: {
             shared: false,
             backgroundColor: '#04304C',
@@ -635,7 +655,21 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         },
         series: this.userByTime.map(series => ({
             ...series,
-            color: series.color || '#C1D82F'
+            color: series.color || '#C1D82F',
+            dataLabels: {
+              enabled: true,
+              align: 'center', // Aligns the label to the right of the bar
+              verticalAlign: 'middle', // Keeps the label vertically centered
+              inside: false, // Ensures the label is outside the bar
+              borderRadius: 3,
+              y: -10,
+              borderWidth: 1,
+              color: '#fff', // Text color
+              style: {
+                fontSize: '14px',
+                fontWeight: 'bold',
+              },
+            },
         }))
     }
     
@@ -710,7 +744,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             pointWidth: 20.5,
             borderRadius: 20,
             dataLabels: {
-              enabled: false
+              enabled: true,
             }
           }
         },
@@ -729,7 +763,21 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         series: [{
           name: '',
           data: userEngData.map(obj => obj.timeDuration),
-          color: '#C1D82F'
+          color: '#C1D82F',
+          dataLabels: {
+            enabled: true,
+            align: 'center', // Aligns the label to the right of the bar
+            verticalAlign: 'middle', // Keeps the label vertically centered
+            inside: false, // Ensures the label is outside the bar
+            borderRadius: 3,
+            y: -10,
+            borderWidth: 1,
+            color: '#fff', // Text color
+            style: {
+              fontSize: '14px',
+              fontWeight: 'bold',
+            },
+          },
         }]
       }
       Highcharts.chart('Graph4', this.options);
