@@ -676,11 +676,13 @@ export class PathAnalysisComponent implements OnInit {
 
 
   calculateChartHeight(data): number {
-    const numberOfNodes = data.length;
-    const baseHeight = 400; // Minimum height
-    const extraHeightPerNode = 30; // Additional height per node
-  
-    return Math.max(baseHeight, numberOfNodes * extraHeightPerNode);
+    if (data) {
+      const numberOfNodes = data.length;
+      const baseHeight = 400; // Minimum height
+      const extraHeightPerNode = 30; // Additional height per node
+
+      return Math.max(baseHeight, numberOfNodes * extraHeightPerNode);
+    }
   }
   
   stepOneCalculateChartHeight(data): number {

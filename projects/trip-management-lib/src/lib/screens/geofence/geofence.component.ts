@@ -547,9 +547,9 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
       durationHours: new UntypedFormControl(null, [Validators.required])
     });
     // this.intercom.getPersist('selectedId');
-    setTimeout(() => {
-      this.loadAllGeofenceMap();
-    }, 500);
+    // setTimeout(() => {
+    //   this.loadAllGeofenceMap();
+    // }, 500);
     this.selectedCustomer = this.intercom.getPersist('selectedCustomer');
     this.intercom.setSelectedModule('geofence');
     this.intercom.setPersist('selectedGeofence', {});
@@ -1091,7 +1091,7 @@ export class GeofenceComponent implements OnInit, OnDestroy,AfterViewInit {
     }
   
     // Show loading spinner
-    this.ngxSpinnerService.show();
+    // this.ngxSpinnerService.show();
   
     // Wait for next frame to ensure container is ready
     window.requestAnimationFrame(() => {
