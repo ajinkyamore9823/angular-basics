@@ -365,11 +365,22 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           borderRadius: 20,
           dataLabels: {
             enabled: true,
+            color: '#FFFFFF', // Text color of the data labels
+            style: {
+              color: '#B1B1B1',
+              fontWeight: '500',
+              fontFamily: 'var(--application-primary-font-regular)',
+              fontSize: '13px'
+            },
+            verticalAlign: 'top', // Align data labels to the top of the bar
+            inside: false, // Ensures the label is rendered outside the bar
+            y: -23, // Adds a margin above the bar for spacing
           },
-          color: '#C1D82F',
+          color: '#C1D82F', // Color of the bar
         },
       },
       tooltip: {
+        enabled: false,
         useHTML: true,
         backgroundColor: '#04304C',
         borderColor: '#C1D82F',
@@ -388,7 +399,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           textDecoration: 'none',
         },
         activeDataLabelStyle: {
-          color: '#767676',
+          color: '#B1B1B1',
           textDecoration: 'none',
         },
         breadcrumbs: {
@@ -516,6 +527,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         }
       },
       tooltip: {
+        enabled: false,
         useHTML: true,
         backgroundColor: '#04304C',
         borderColor: '#C1D82F',
@@ -541,8 +553,10 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           borderWidth: 1,
           color: '#fff', // Text color
           style: {
-            fontSize: '14px',
-            fontWeight: 'bold',
+            color: '#B1B1B1',
+            fontWeight: '500',
+            fontFamily: 'var(--application-primary-font-regular)',
+            fontSize: '13px'
           },
         },
       }]
@@ -642,6 +656,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         }
       },
         tooltip: {
+          enabled: false,
             shared: false,
             backgroundColor: '#04304C',
             borderColor: '#C1D82F',
@@ -666,8 +681,10 @@ export class UsageBehaviourDashboardComponent implements OnInit {
               borderWidth: 1,
               color: '#fff', // Text color
               style: {
-                fontSize: '14px',
-                fontWeight: 'bold',
+                color: '#B1B1B1',
+                fontWeight: '500',
+                fontFamily: 'var(--application-primary-font-regular)',
+                fontSize: '13px'
               },
             },
         }))
@@ -749,6 +766,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           }
         },
         tooltip: {
+          enabled: false,
           useHTML: true,
           backgroundColor: '#04304C',
           borderColor: '#C1D82F',
@@ -774,8 +792,10 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             borderWidth: 1,
             color: '#fff', // Text color
             style: {
-              fontSize: '14px',
-              fontWeight: 'bold',
+              color: '#B1B1B1',
+              fontWeight: '500',
+              fontFamily: 'var(--application-primary-font-regular)',
+              fontSize: '13px'
             },
           },
         }]
