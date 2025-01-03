@@ -686,11 +686,13 @@ export class PathAnalysisComponent implements OnInit {
   }
   
   stepOneCalculateChartHeight(data): number {
-    const numberOfNodes = data.length;
-    const baseHeight = 400; // Minimum height
-    const extraHeightPerNode = 50; // Additional height per node
-  
-    return Math.max(baseHeight, numberOfNodes * extraHeightPerNode);
+    if (data) {
+      const numberOfNodes = data.length;
+      const baseHeight = 400; // Minimum height
+      const extraHeightPerNode = 50; // Additional height per node
+
+      return Math.max(baseHeight, numberOfNodes * extraHeightPerNode);
+    }
   }
 
   createSankeyChart() {
@@ -779,57 +781,68 @@ export class PathAnalysisComponent implements OnInit {
 
   // this function writtens total number of columns and based on that we are setting width steps wise
   getTotalColumns() {
-    let nodes = this.chartResponse?.nodes; // List of nodes
-    let links = this.chartData;  // List of links (source, target, count)
 
-    if (links?.length > 0) {
-      // Function to calculate number of columns
-      function calculateSankeyLevels(links: { source: string; target: string }[]) {
-        const levels: Map<string, number> = new Map(); // Map to store levels of nodes
-        let visited = new Set<string>();
 
-        // Recursive function to compute levels
-        function getLevel(node: string): number {
-          if (levels.has(node)) return levels.get(node)!; // Return if already calculated
+    let links = this.chartData; // List of links (source, target)
 
-          let maxParentLevel = -1;
-          for (let link of links) {
-            if (link.target === node) {
-              let parentLevel = getLevel(link.source); // Get level of parent
-              maxParentLevel = Math.max(maxParentLevel, parentLevel);
-            }
-          }
-
-          let nodeLevel = maxParentLevel + 1; // Current node level
-          levels.set(node, nodeLevel); // Store in the levels map
-          return nodeLevel;
-        }
-
-        // Start calculating levels for all nodes
-        for (let link of links) {
-          if (!visited.has(link.source)) {
-            getLevel(link.source);
-            visited.add(link.source);
-          }
-          if (!visited.has(link.target)) {
-            getLevel(link.target);
-            visited.add(link.target);
-          }
-        }
-
-        // Find maximum level (number of columns)
-        let maxColumn = Math.max(...Array.from(levels.values()));
-        return maxColumn; // Columns are 0-indexed
-      }
-
-      // Calculate the number of columns
-      this.numberOfColumns = calculateSankeyLevels(links);
-      // console.log('Total number of columns in the Sankey chart:', numberOfColumns);
-
-      return this.numberOfColumns;
+    if (!links || links.length === 0) {
+      return 0; // No links, no columns
     }
 
+    // Step 1: Initialize structures
+    const inDegree: Map<string, number> = new Map();
+    const adjacencyList: Map<string, string[]> = new Map();
+    const levels: Map<string, number> = new Map();
+    const queue: string[] = [];
+
+    // Step 2: Build adjacency list and calculate in-degree for each node
+    for (const link of links) {
+      const { source, target } = link;
+
+      // Initialize adjacency list
+      if (!adjacencyList.has(source)) {
+        adjacencyList.set(source, []);
+      }
+      adjacencyList.get(source)!.push(target);
+
+      // Update in-degree for nodes
+      inDegree.set(target, (inDegree.get(target) || 0) + 1);
+      inDegree.set(source, inDegree.get(source) || 0);
+    }
+
+    // Step 3: Enqueue nodes with zero in-degree (roots of the graph)
+    for (const [node, degree] of inDegree.entries()) {
+      if (degree === 0) {
+        queue.push(node);
+        levels.set(node, 0); // Root nodes are at level 0
+      }
+    }
+
+    // Step 4: Process the queue (topological sorting)
+    while (queue.length > 0) {
+      const node = queue.shift()!; // Dequeue a node
+      const currentLevel = levels.get(node) || 0;
+
+      // Process neighbors (children in the adjacency list)
+      for (const neighbor of adjacencyList.get(node) || []) {
+        // Update neighbor's level
+        levels.set(neighbor, Math.max(levels.get(neighbor) || 0, currentLevel + 1));
+
+        // Decrease in-degree and enqueue if in-degree becomes zero
+        inDegree.set(neighbor, (inDegree.get(neighbor) || 0) - 1);
+        if (inDegree.get(neighbor) === 0) {
+          queue.push(neighbor);
+        }
+      }
+    }
+
+    // Step 5: Calculate the maximum level (total columns)
+    this.numberOfColumns = Math.max(...Array.from(levels.values())); // +1 because levels are 0-indexed
+    return this.numberOfColumns;
+
   }
+
+
 
 
   filterChartData(filterInput) {
