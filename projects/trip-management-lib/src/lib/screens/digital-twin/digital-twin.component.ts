@@ -116,7 +116,11 @@ export class DigitalTwinComponent {
         let imageName = this.getTireImageName();
         return `assets/img/digital_twin_img/${imageName}.png`;
       case this.batteryEnum:
-        return 'assets/img/digital_twin_img/dt-li-ion-battery-car.png';
+        if (this.selectedComponent?.health == 'Critical') {
+          return 'assets/img/digital_twin_img/dt-li-ion-battery-car.png';
+        } else {
+          return 'assets/img/digital_twin_img/dt-li-ion-battery-car-green.png';
+        }
       case this.ABSEnum:
         return 'assets/img/digital_twin_img/dt-onboard-charger-car.svg';
       default:
@@ -412,35 +416,36 @@ export class DigitalTwinComponent {
   }
 
   getComponentDetails() {
-    this.ngxSpinnerService.show();
-    this.digitalTwinResourceService.getVehicleDetailsUsingPOST(this.selectedVehicle.vin).subscribe(res => {
-      let manipulatedResponse: any = res;
-      let arr = [res.components.tyreDto, res.components.batteryDTO, res.components.brakeDTO]
-      manipulatedResponse.components = arr;
+    if (this.selectedVehicle && this.selectedVehicle.vin) {
+      this.ngxSpinnerService.show();
+      this.digitalTwinResourceService.getVehicleDetailsUsingPOST(this.selectedVehicle.vin).subscribe(res => {
+        let manipulatedResponse: any = res;
+        let arr = [res.components.tyreDto, res.components.batteryDTO, res.components.brakeDTO]
+        manipulatedResponse.components = arr;
 
 
-      // this.isAllComponentsGreen = true;
-      this.vehicleComponentResponse = manipulatedResponse;
+        // this.isAllComponentsGreen = true;
+        this.vehicleComponentResponse = manipulatedResponse;
 
-      this.vehicleComponentResponse.components.forEach(element => {
-        if (element.status !== 'Good') {
-          this.isAllComponentsGreen = false;
-        }
+        this.vehicleComponentResponse.components.forEach(element => {
+          if (element.status !== 'Good') {
+            this.isAllComponentsGreen = false;
+          }
+        });
+
+        this.batteryPercentage = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.batteryPercentage;
+        this.range = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.range;
+        this.isCharging = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.isCharging;
+
+
+        this.getRULDetails();
+
+        this.ngxSpinnerService.hide();
+
+      }, (error) => {
+        this.ngxSpinnerService.hide();
       });
-
-      this.batteryPercentage = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.batteryPercentage;
-      this.range = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.range;
-      this.isCharging = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.isCharging;
-
-
-      this.getRULDetails();
-
-      this.ngxSpinnerService.hide();
-
-    }, (error) => {
-      this.ngxSpinnerService.hide();
-    });
-
+    }
   }
 
   createComponentArray() {
@@ -523,10 +528,11 @@ export class DigitalTwinComponent {
 
   getFaultDetails() {
     this.faultArray = [];
-    this.fleetResourceService.getActiveFaultsByVINUsingGET(this.selectedVehicle.vin).subscribe(res => {
-      this.faultArray = res.activeFaultsDTO;
-
-    });
+    if (this.selectedVehicle && this.selectedVehicle.vin) {
+      this.fleetResourceService.getActiveFaultsByVINUsingGET(this.selectedVehicle.vin).subscribe(res => {
+        this.faultArray = res.activeFaultsDTO;
+      });
+    }
   }
 
   getRULDetails() {
