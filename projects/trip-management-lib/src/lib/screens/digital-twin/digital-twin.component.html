@@ -348,6 +348,13 @@
 
 
                   </div>
+                  <div *ngIf="dtComponentList.length === 0 && showCritical">
+                    <span class="no-components">{{ 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.NO_CRITICAL_COMPONENTS_FOUND' | translate }}</span>
+                  </div>
+
+                  <div *ngIf="dtComponentList.length === 0 && !showCritical">
+                    <span class="no-components">No Components Found!</span>
+                  </div>
                   <label class="toggle-switch bar-line">
                     <input type="checkbox" (change)="onFilterToggleChange()" [checked]="!showCritical">
                     <span class="slider round">{{showCritical ?

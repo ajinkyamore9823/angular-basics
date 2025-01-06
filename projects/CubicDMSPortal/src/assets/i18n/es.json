@@ -2014,7 +2014,8 @@
         "FRONT_LEFT": "Frente izquierdo",
         "CRITICAL_LABEL": "Crítica",
         "ALL": "Todo",
-        "HIGH": "ALTO"
+        "HIGH": "ALTO",
+        "NO_CRITICAL_COMPONENTS_FOUND": "¡No se encontraron componentes críticos!"
       }
     },
     "VEHICLE_GEOFENCE": {

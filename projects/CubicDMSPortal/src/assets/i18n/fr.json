@@ -1897,7 +1897,8 @@
         "FRONT_LEFT": "Avant gauche",
         "CRITICAL_LABEL": "Critique",
         "ALL": "Tout",
-        "HIGH": "HAUT"
+        "HIGH": "HAUT",
+        "NO_CRITICAL_COMPONENTS_FOUND": "Aucun composant critique trouvé !"
       }
     },
     "VEHICLE_GEOFENCE": {
