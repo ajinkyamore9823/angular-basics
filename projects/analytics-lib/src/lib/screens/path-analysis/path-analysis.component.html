@@ -256,8 +256,7 @@
         <div *ngIf="showNoDataFound" class="no-data-found-div">
           {{'COMMON.NO_DATA_FOUND' | translate}}
         </div>
-        <div *ngIf="showChart" class="path-analysis-chart-div" 
-            [ngClass]="{'div-column1': numberOfColumns === 1, 'div-column2' : numberOfColumns === 2, 
+        <div *ngIf="showChart" class="path-analysis-chart-div" [ngClass]="{'div-column1': numberOfColumns === 1, 'div-column2' : numberOfColumns === 2, 
                         'div-column3' : numberOfColumns === 3,'div-column4' : numberOfColumns === 4, 
                         'div-column5' : numberOfColumns === 5 }">
           <div class="sankey-chart" id="sankey-chart-div"></div>
@@ -313,8 +312,9 @@
 
         <div class="select-dropdown-for-path">
           <div class="kamp-input-box analysis-search-wrapper">
-            <input class="kamp-input search-fake-dropdown" placeholder="{{'COMMON.SEARCH'|translate}}" type="text"
-              (keydown)="$event.stopPropagation()" (keyup)="searchStartPoint($event.target.value)">
+            <input class="kamp-input search-fake-dropdown" type="search" placeholder="{{'COMMON.SEARCH'|translate}}"
+              [(ngModel)]="searchKeyForStartPoint" (keydown)="$event.stopPropagation()"
+              (keyup)="searchStartPoint($event.target.value)" (search)="resetStartPointSearch()">
             <img class="dropdown-search-icon" src="assets/img/search-icon.svg" alt="">
           </div>
 
@@ -325,10 +325,12 @@
                 (change)="onStartPointCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
 
+            <div *ngIf="showNoResultsStartPoint" class="drop-option-checkbox">
+              {{'COMMON.NO_DATA_AVAILABLE' | translate}}
+            </div>
             <div *ngIf="!startPointArray?.length" class="drop-option-checkbox">
               {{'COMMON.NO_DATA_FOUND' | translate}}
             </div>
-
           </div>
 
           <div class="dropdown-reset-btn">
@@ -352,8 +354,9 @@
 
         <div class="select-dropdown-for-path">
           <div class="kamp-input-box analysis-search-wrapper">
-            <input class="kamp-input search-fake-dropdown" placeholder="{{'COMMON.SEARCH'|translate}}" type="text"
-              (keydown)="$event.stopPropagation()" (keyup)="searchStepOne($event.target.value)">
+            <input class="kamp-input search-fake-dropdown" type="search" placeholder="{{'COMMON.SEARCH'|translate}}"
+              [(ngModel)]="searchKeyForStepOne" (keydown)="$event.stopPropagation()"
+              (keyup)="searchStepOne($event.target.value)" (search)="resetStepOneSearch()">
             <img class="dropdown-search-icon" src="assets/img/search-icon.svg" alt="">
           </div>
 
@@ -364,6 +367,9 @@
                 (change)="onStepOneCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
 
+            <div *ngIf="showNoResultsStepOne" class="drop-option-checkbox">
+              {{'COMMON.NO_DATA_AVAILABLE' | translate}}
+            </div>
             <div *ngIf="!stepOneArray?.length" class="drop-option-checkbox">
               {{'COMMON.NO_DATA_FOUND' | translate}}
             </div>

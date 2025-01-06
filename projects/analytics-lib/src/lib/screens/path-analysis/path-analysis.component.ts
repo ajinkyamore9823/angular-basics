@@ -27,11 +27,11 @@ export class PathAnalysisComponent implements OnInit {
   LAST_1_MONTH = 'COMMON.LAST_1_MONTH';
   LAST_3_MONTH = 'COMMON.LAST_3_MONTH';
   LAST_6_MONTH = 'COMMON.LAST_6_MONTH';
-  timePeriodArr=[
-    {name:this.LAST_7_DAYS, value:'Last 7 Days'},
-    {name:this.LAST_1_MONTH, value:'Last 1 month'},
-    {name:this.LAST_3_MONTH, value:'Last 3 months'},
-    {name:this.LAST_6_MONTH, value:'Last 6 months'}
+  timePeriodArr = [
+    { name: this.LAST_7_DAYS, value: 'Last 7 Days' },
+    { name: this.LAST_1_MONTH, value: 'Last 1 month' },
+    { name: this.LAST_3_MONTH, value: 'Last 3 months' },
+    { name: this.LAST_6_MONTH, value: 'Last 6 months' }
   ];
   selectedPeriod = this.timePeriodArr[0];
   startDate = null;
@@ -61,6 +61,8 @@ export class PathAnalysisComponent implements OnInit {
   searchKeyForStepOne;
 
   chartData = [];
+  showNoResultsStartPoint = false;
+  showNoResultsStepOne = false;
   chartDataDuplicate = [];
   chartResponse;
 
@@ -158,8 +160,8 @@ export class PathAnalysisComponent implements OnInit {
     this.endDate = end.toLocaleDateString('en-ca', options2);
     this.formattedDate = start.toLocaleDateString('en-US', options) + " - " + end.toLocaleDateString('en-US', options);
     this.selectedPeriod = {
-      name:this.formattedDate,
-      value:this.formattedDate
+      name: this.formattedDate,
+      value: this.formattedDate
     }
     this.getDataForPathAnalysisScreen()
   }
@@ -263,8 +265,47 @@ export class PathAnalysisComponent implements OnInit {
     return arr.join(', ');
   }
 
+
+
   searchStartPoint(event) {
     this.searchKeyForStartPoint = event;
+    if (!this.searchKeyForStartPoint || this.searchKeyForStartPoint.trim() === '') {
+      this.showNoResultsStartPoint = false;
+      this.resetStartPointSearch();
+      return;
+    }
+
+    this.showNoResultsStartPoint = !this.startPointArray.some(item =>
+      item.name.toLowerCase().includes(this.searchKeyForStartPoint.toLowerCase())
+    );
+  }
+
+  searchStepOne(event) {
+    this.searchKeyForStepOne = event;
+    if (!this.searchKeyForStepOne || this.searchKeyForStepOne.trim() === '') {
+      this.showNoResultsStepOne = false;
+      this.resetStepOneSearch();
+      return;
+    }
+
+    this.showNoResultsStepOne = !this.stepOneArray.some(item =>
+      item.name.toLowerCase().includes(this.searchKeyForStepOne.toLowerCase())
+    );
+  }
+
+
+  resetStartPointSearch() {
+    this.searchKeyForStartPoint = '';
+    this.showNoResultsStartPoint = false;
+
+    this.changeDetectorRef.detectChanges();
+  }
+
+  resetStepOneSearch() {
+    this.searchKeyForStepOne = '';
+    this.showNoResultsStepOne = false;
+
+    this.changeDetectorRef.detectChanges();
   }
 
   isConfirmDisableForStartPoint() {
@@ -354,9 +395,11 @@ export class PathAnalysisComponent implements OnInit {
     return arr.join(', ');
   }
 
-  searchStepOne(event) {
-    this.searchKeyForStepOne = event;
-  }
+  // searchStepOne(event) {
+  //   this.searchKeyForStepOne = event;
+  //   this.noStepOneResults = this.searchKeyForStepOne &&
+  //     !this.stepOneArray.some(item => item.name.toLowerCase().includes(this.searchKeyForStepOne.toLowerCase()));
+  // }
 
   isConfirmDisableForStepOne() {
     let flag = true;
@@ -684,7 +727,7 @@ export class PathAnalysisComponent implements OnInit {
       return Math.max(baseHeight, numberOfNodes * extraHeightPerNode);
     }
   }
-  
+
   stepOneCalculateChartHeight(data): number {
     if (data) {
       const numberOfNodes = data.length;
@@ -701,7 +744,7 @@ export class PathAnalysisComponent implements OnInit {
     let stepOneArraySelectedArray = this.stepOneArray.filter(item => item.isSelected).length;
     let SelectApplicationHeight = this.calculateChartHeight(this.chartResponse?.nodes);
     let StepOneHeight = this.stepOneCalculateChartHeight(this.stepOneArray);
-    
+
     let highchartHeight = startPointSelectedArray > 1 ?
       (stepOneArraySelectedArray <= 3 && stepOneArraySelectedArray > 0) ? StepOneHeight : SelectApplicationHeight : 600;
 
@@ -775,7 +818,7 @@ export class PathAnalysisComponent implements OnInit {
     this.getTotalColumns();
     Highcharts.chart('sankey-chart-div', options);
     // console.log('getTotalColumns()',this.getTotalColumns());
-    
+
   }
 
 
