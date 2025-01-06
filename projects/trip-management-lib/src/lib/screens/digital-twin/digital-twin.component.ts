@@ -536,13 +536,15 @@ export class DigitalTwinComponent {
   }
 
   getRULDetails() {
-    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(
-      this.selectedCustomerId,
-      this.selectedVehicle.vehicleId).subscribe((res: any) => {
-        this.vehicleRULResponse = res.componentDetailsDTO;
-        this.createComponentArray();
+    if (this.selectedVehicle && this.selectedVehicle.vehicleId) {
+      this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(
+        this.selectedCustomerId,
+        this.selectedVehicle.vehicleId).subscribe((res: any) => {
+          this.vehicleRULResponse = res.componentDetailsDTO;
+          this.createComponentArray();
 
-      });
+        });
+    }
   }
 
   getBorderColorForFault() {

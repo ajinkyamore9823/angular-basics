@@ -1899,7 +1899,8 @@
         "FRONT_LEFT": "Front left",
         "CRITICAL_LABEL": "Critical",
         "ALL": "All",
-        "HIGH": "HIGH"
+        "HIGH": "HIGH",
+        "NO_CRITICAL_COMPONENTS_FOUND": "No Critical Components Found!"
       }
     },
     "VEHICLE_GEOFENCE": {
