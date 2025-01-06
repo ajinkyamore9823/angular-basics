@@ -117,12 +117,16 @@ export class DigitalTwinComponent {
         return `assets/img/digital_twin_img/${imageName}.png`;
       case this.batteryEnum:
         if (this.selectedComponent?.health == 'Critical') {
-          return 'assets/img/digital_twin_img/dt-li-ion-battery-car.png';
+          return 'assets/img/digital_twin_img/dt-li-ion-battery-car-critical.svg';
         } else {
-          return 'assets/img/digital_twin_img/dt-li-ion-battery-car-green.png';
+          return 'assets/img/digital_twin_img/dt-li-ion-battery-car-good.svg';
         }
       case this.ABSEnum:
-        return 'assets/img/digital_twin_img/dt-onboard-charger-car.svg';
+        if (this.selectedComponent?.health == 'Critical') {
+          return 'assets/img/digital_twin_img/dt-abs-critical.svg';
+        } else {
+          return 'assets/img/digital_twin_img/dt-abs-good.svg';
+        }
       default:
         return 'assets/img/digital_twin_img/dt-car.png';
     }
