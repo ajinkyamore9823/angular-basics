@@ -361,8 +361,8 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       plotOptions: {
         series: {
           borderWidth: 0,
-          pointWidth: 30,
-          borderRadius: 20,
+          // pointWidth: 30,
+          borderRadius: 0,
           dataLabels: {
             enabled: true,
             color: '#FFFFFF', // Text color of the data labels
@@ -517,7 +517,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           stacking: 'normal',
           borderWidth: 0,
           pointWidth: 20.5,
-          borderRadius: 20,
+          borderRadius: 0,
           dataLabels: {
             enabled: true,
             align: 'center',
@@ -644,7 +644,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           stacking: undefined,
           borderWidth: 0,
           pointWidth: 15,
-          borderRadius: 10,
+          borderRadius: 0,
           groupPadding: 0.2,
           pointPadding: 0.1,
           dataLabels: {
@@ -759,7 +759,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             stacking: 'normal',
             borderWidth: 0,
             pointWidth: 20.5,
-            borderRadius: 20,
+            borderRadius: 0,
             dataLabels: {
               enabled: true,
             }
