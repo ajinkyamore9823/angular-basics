@@ -132,7 +132,8 @@
                     <div class="vin-value-div">
                       {{item.vin || "NA"}}</div>
                   </div>
-                    <button class="info-btn" [ngbTooltip]="infoIcon" tooltipClass="vehicle-info-class" container="body">
+                  <button class="info-btn" [ngbTooltip]="infoIcon" tooltipClass="vehicle-info-class" container="body" triggers="manual"
+                  #t="ngbTooltip" (mouseenter)="t.open()" (mouseleave)="t.close()">
                       <mat-icon>info_outlined</mat-icon>
                     </button>
                 </div>

@@ -325,10 +325,10 @@
                 (change)="onStartPointCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
             </div>
 
-            <div *ngIf="showNoResultsStartPoint" class="drop-option-checkbox">
+            <div *ngIf="showNoResultsStartPoint && startPointArray?.length" class="drop-option-checkbox">
               {{'COMMON.NO_DATA_AVAILABLE' | translate}}
             </div>
-            <div *ngIf="!startPointArray?.length" class="drop-option-checkbox">
+            <div *ngIf="!startPointArray?.length && !showNoResultsStartPoint" class="drop-option-checkbox">
               {{'COMMON.NO_DATA_FOUND' | translate}}
             </div>
           </div>
