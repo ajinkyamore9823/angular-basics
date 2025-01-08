@@ -186,8 +186,8 @@
 
                     <div *ngIf="true" class="battery-percentage-top-div">
 
-                      <div>
-                        <img src="assets/img/digital_twin_img/battery_green.svg" alt="" height="36" width="36">
+                      <div *ngIf="batteryChargingImgName">
+                        <img src='{{ " assets/img/digital_twin_img/" + batteryChargingImgName }}' alt="" height="36" width="36">
                       </div>
                       <div>
                         <div class="charging-percentage">
