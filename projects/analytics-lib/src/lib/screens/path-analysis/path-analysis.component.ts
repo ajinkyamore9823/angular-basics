@@ -815,7 +815,7 @@ export class PathAnalysisComponent implements OnInit {
 
     }
 
-    this.getTotalColumns();
+    // this.getTotalColumns();
     Highcharts.chart('sankey-chart-div', options);
     // console.log('getTotalColumns()',this.getTotalColumns());
 
