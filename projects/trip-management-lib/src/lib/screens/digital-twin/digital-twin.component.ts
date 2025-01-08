@@ -462,8 +462,10 @@ export class DigitalTwinComponent {
       return 'battery-75-per-charging.svg'
     } else if (batteryPercentage < 50 && batteryPercentage > 25) {
       return 'battery-25-per-charging.svg'
+    } else if (batteryPercentage < 25 && batteryPercentage > 10) {
+      return 'battery-less-than-25-per-charging.svg'
     } else {
-      return 'battery-less-25-per-charging.svg'
+      return 'battery-less-10-per-charging.svg'
     }
   }
 
