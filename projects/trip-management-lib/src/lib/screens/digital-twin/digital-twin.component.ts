@@ -76,6 +76,7 @@ export class DigitalTwinComponent {
   ABSEnum = 'BRAKE';
   faultArray = [];
   vehicleRULResponse:any = [];
+  batteryChargingImgName = '';
 
 
   constructor(private intercom: IntercomService,
@@ -441,6 +442,8 @@ export class DigitalTwinComponent {
         this.range = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.range;
         this.isCharging = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.isCharging;
 
+        // this method check battery percentage and return specific bettery image
+        this.batteryChargingImgName = this.getChargingImageName(this.batteryPercentage);
 
         this.getRULDetails();
 
@@ -449,6 +452,18 @@ export class DigitalTwinComponent {
       }, (error) => {
         this.ngxSpinnerService.hide();
       });
+    }
+  }
+
+  getChargingImageName(batteryPercentage) {
+    if (batteryPercentage === 100) {
+      return 'battery-full-charged.svg'
+    } else if (batteryPercentage < 100 && batteryPercentage > 50) {
+      return 'battery-75-per-charging.svg'
+    } else if (batteryPercentage < 50 && batteryPercentage > 25) {
+      return 'battery-25-per-charging.svg'
+    } else {
+      return 'battery-less-25-per-charging.svg'
     }
   }
 
