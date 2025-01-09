@@ -191,7 +191,7 @@
                       </div>
                       <div>
                         <div class="charging-percentage">
-                          <span class="charging-green"> {{batteryPercentage}}% </span> <span *ngIf="isCharging"
+                          <span [ngClass]="{'charging-red': !chargingGreenBool, 'charging-green': chargingGreenBool}"> {{batteryPercentage}}% </span> <span *ngIf="isCharging"
                             class="dt-charging-border-left">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.CHARGING_PROGRESS'
                             | translate}}</span>
                         </div>
@@ -274,7 +274,7 @@
                               {{selectedComponentData?.frontRight.pressure}} {{selectedComponentData?.unit | uppercase}}
                               <span
                                 class="dt-tire-expected">({{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.EXPECTED'
-                                | translate}} 42)</span>
+                                | translate}} 39)</span>
                             </span>
                             <span class="tooltip-sub-heading">
                               {{selectedComponentData?.remainingLifePercentage}}% RUL
@@ -302,7 +302,7 @@
                               {{selectedComponentData?.frontLeft.pressure}} {{selectedComponentData?.unit | uppercase}}
                               <span
                                 class="dt-tire-expected">({{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.EXPECTED'
-                                | translate}} 42)</span>
+                                | translate}} 39)</span>
                             </span>
                             <span class="tooltip-sub-heading">
                               {{selectedComponentData?.remainingLifePercentage}}% RUL
