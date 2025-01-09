@@ -176,8 +176,41 @@ export class PathAnalysisComponent implements OnInit {
     this.usageBehaviourResourceService.getSummaryUsingGET('all', undefined, this.startDate, this.endDate).subscribe(res => {
       this.totalUsers = res.summary.totalUsers;
       this.totalDrives = res.summary.totalDrives;
-      this.totalAvgDriveDuration = res.summary.avgDriveDuration;
+      this.totalAvgDriveDuration = this.convertToHoursAndSeconds(res.summary.avgDriveDuration);
     });
+  }
+
+  convertToHoursAndSeconds(input: string): string {
+    // Split the input into minutes and seconds
+    const timeParts = input.split(' ');
+  
+    let minutes = 0;
+    let seconds = 0;
+  
+    // Extract minutes and seconds
+    for (const part of timeParts) {
+      if (part.endsWith('m')) {
+        minutes = parseInt(part.replace('m', ''), 10);
+      } else if (part.endsWith('s')) {
+        seconds = parseInt(part.replace('s', ''), 10);
+      }
+    }
+  
+    // Convert minutes to hours and remaining minutes
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+  
+    // Build the output string
+    let result = '';
+    if (hours > 0) {
+      result += `${hours}h `;
+    }
+    if (remainingMinutes > 0) {
+      result += `${remainingMinutes}m `;
+    }
+    result += `${seconds}s`;
+  
+    return result.trim();
   }
 
   getChartData() {

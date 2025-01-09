@@ -77,6 +77,7 @@ export class DigitalTwinComponent {
   faultArray = [];
   vehicleRULResponse:any = [];
   batteryChargingImgName = '';
+  chargingGreenBool = true;
 
 
   constructor(private intercom: IntercomService,
@@ -456,6 +457,7 @@ export class DigitalTwinComponent {
   }
 
   getChargingImageName(batteryPercentage) {
+    this.chargingGreenBool = true;
     if (batteryPercentage === 100) {
       return 'battery-full-charged.svg'
     } else if (batteryPercentage < 100 && batteryPercentage > 50) {
@@ -465,6 +467,7 @@ export class DigitalTwinComponent {
     } else if (batteryPercentage <= 25 && batteryPercentage > 10) {
       return 'battery-less-than-25-per-charging.svg'
     } else {
+      this.chargingGreenBool = false;
       return 'battery-less-10-per-charging.svg'
     }
   }

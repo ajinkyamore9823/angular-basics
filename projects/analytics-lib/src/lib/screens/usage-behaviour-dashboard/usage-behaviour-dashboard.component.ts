@@ -53,6 +53,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
   applicationTableData = [];
   userByTime = [];
   xAxisTimeDuration = [];
+  totalAvgDriveDuration;
 
   constructor(
     private usageBehaviourResourceService: UsageBehaviourResourceService,
@@ -270,6 +271,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     }
     this.usageBehaviourResourceService.getSummaryUsingGET(applicationName, this.selectedCard, this.startDate, this.endDate).subscribe(resp => {
       this.drillDownChartData = resp;
+      this.totalAvgDriveDuration = this.drillDownChartData?.summary ? this.convertToHoursAndSeconds(this.drillDownChartData?.summary.avgDriveDuration) : 0;
       // Modify the drilldownData here
       const daysSeries = this.drillDownChartData.drilldownData;
       // Iterate over the drilldownData and create a drilldownData object for each one
@@ -281,6 +283,39 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       this.drillDownChartData.drilldownData = data;
       this.drillDownGraph();
     });
+  }
+
+  convertToHoursAndSeconds(input: string): string {
+    // Split the input into minutes and seconds
+    const timeParts = input.split(' ');
+  
+    let minutes = 0;
+    let seconds = 0;
+  
+    // Extract minutes and seconds
+    for (const part of timeParts) {
+      if (part.endsWith('m')) {
+        minutes = parseInt(part.replace('m', ''), 10);
+      } else if (part.endsWith('s')) {
+        seconds = parseInt(part.replace('s', ''), 10);
+      }
+    }
+  
+    // Convert minutes to hours and remaining minutes
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+  
+    // Build the output string
+    let result = '';
+    if (hours > 0) {
+      result += `${hours}h `;
+    }
+    if (remainingMinutes > 0) {
+      result += `${remainingMinutes}m `;
+    }
+    result += `${seconds}s`;
+  
+    return result.trim();
   }
 
   drillDownGraph() {
