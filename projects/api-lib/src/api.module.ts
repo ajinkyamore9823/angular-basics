@@ -82,6 +82,7 @@ import { CertificateControllerService } from './api/certificateController.servic
 import { UnitPreferencesResourceService } from './api/unitPreferencesResource.service';
 import { UsageBehaviourResourceService } from './api/usageBehaviourResource.service';
 import { PathAnalysisResourceService } from './api/pathAnalysisResource.service';
+import { NearRealTimeDeviceLogsResourceService } from'./api/nearRealTimeDeviceLogsResource.service';
 import { DigitalTwinResourceService } from './api/digitalTwinResource.service';
 
 
@@ -167,6 +168,7 @@ import { DigitalTwinResourceService } from './api/digitalTwinResource.service';
     UnitPreferencesResourceService,
     UsageBehaviourResourceService,
     PathAnalysisResourceService,
+    NearRealTimeDeviceLogsResourceService,
     DigitalTwinResourceService
  ]
 })

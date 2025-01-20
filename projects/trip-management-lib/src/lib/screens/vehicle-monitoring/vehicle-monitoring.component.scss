@@ -25,7 +25,8 @@
 }
 
 .download-btn-container {
-  float: right;
+  margin-top: 10px;
+  text-align: right; 
 }
 
 .user-fab {
@@ -1312,6 +1313,11 @@ button>span {
     padding-right: 50px;
   }
 
+  .pd-l-15 {
+    padding-left: 15px;
+    border-radius: 8px;
+    background: var(--application-background-color-layer-3);
+  }
 }
 
 .display-none {
@@ -1739,6 +1745,10 @@ button>span {
 
 .padding-10 {
   padding: 10px;
+}
+
+pre {
+  overflow: unset;
 }
 
 .download-file-btn {
@@ -2392,3 +2402,111 @@ button>span {
   }
 }
 
+.data-logs-drop {
+  width: 35%;
+}
+
+.data-log-outer {
+  display: flex; 
+  gap:20px;
+  margin-top: 20px;
+}
+
+.files-list {
+  width: 35%; 
+  background-color: var(--application-background-color-layer-3); 
+  border-radius: 8px;
+}
+
+.log-search {
+  display: flex;
+  border: 1px solid var(--input-border);
+  border-radius: 5px;
+  padding: 10px 12px;
+  align-items: center;
+  height: 50px;
+  margin: 16px;
+
+  .search-icon {
+    height: 16px;
+    width: 16px;
+    margin-top: 7px;
+  }
+
+  .search-input {
+    background: var(--input-background);
+    outline: none;
+    border: none;
+    color: var(--input-text-color);
+    width: 100%;
+    font-size: 16px;
+  }
+}
+
+.file-list-inner {
+  overflow: auto;
+  height: 55vh;
+  padding: 0 15px;
+  border-top: 1px solid rgba(224,223,223,.29);
+}
+
+.log-files-css {
+  height: 50px;
+  background-color: #293746;
+  display: flex;
+  margin-top: 10px;
+  border-radius: 8px;
+  align-items: center;
+  overflow: hidden;
+  padding: 10px;
+}
+
+.list-file-css {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.img-icon-css {
+  width: 25px;
+  height: 25px;
+  background-color: #bebebe;
+  padding: 4px;
+  border-radius: 500px;
+}
+
+.preview-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 65%;
+}
+
+.preview-content {
+  display: flex; 
+  width: 100%; 
+  background-color: var(--application-background-color-layer-3); 
+  height: 60vh;
+  border-radius: 8px;
+  padding: 10px;
+  overflow: auto;
+}
+
+.selected-data-file {
+  background-color: #135686;
+}
+
+.img-wd {
+  width: 100%;
+  height: 100%;
+}
+
+::ng-deep .filter-drops {
+  font-size: 16px;
+
+  .mat-select-arrow {
+      border-left: 0 !important;
+      border-right: 0 !important;
+      border-top: 0 !important;
+  }
+}

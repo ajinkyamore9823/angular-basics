@@ -23,6 +23,8 @@ import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/s
 import { TranslateService } from '@ngx-translate/core';
 import { DownloadPopupComponent } from '../../components/download-popup/download-popup.component';
 import { MatSelect } from '@angular/material/select';
+import { NearRealTimeDeviceLogsResourceService } from 'api-lib';
+import { file } from 'jszip';
 
 @Component({
   selector: 'lib-vehicle-monitoring',
@@ -41,6 +43,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   IMAGES = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.IMAGES';
   VIDEOS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.VIDEOS';
   OTHERS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.OTHERS';
+  LOGS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.LOGS';
   INVALID_DATE = 'COMMON.INVALID_DATE';
   SELECT_FUTURE_DATE = 'COMMON.SELECT_FUTURE_DATE';
   DOWNLOAD_COMPLETE = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.TRIPS.DOWNLOAD_COMPLETE';
@@ -58,12 +61,20 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   MILES = 'DRIVER_MANAGEMENT.DRIVER_HISTORY.MILES';
   KM = 'DRIVER_MANAGEMENT.DRIVER_HISTORY.KM';
 
-  DIGITAL_TWIN = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.DIGITAL_TWIN'
+  DIGITAL_TWIN = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.DIGITAL_TWIN';
 
   vehicleHealthArray = [];
   vehicleHealthStatus;
   resolutionArray = [];
   faultArray = [];
+
+  //DataLog Variables
+  DATA_CURR_PAGE = 1;
+  DATA_PAGES = 1;
+  paginatedDataFiles = [];
+  selectedFile = null;
+  blobFilesOfVehicleFiltered = [];
+  SearchFileText;
 
   showFilter: boolean = false;
   vehicleTypes = [];
@@ -95,8 +106,10 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   filesFromDate: any;
   filesToDate: any;
   otherFileContents: string;
+  fileContent: string;
   selectedBlobFileName: any;
   blobFilesOfVehicle: any;
+  dataLogFiles = [];
   selectedBlobFile: any;
   selectedBlobFileUrl = null;
   selectedComponent: string | null = null;
@@ -104,7 +117,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   showContents = false;
   loading: boolean = false;
   isDownloading: boolean = false;
-  filesTypes = [this.ALL, this.IMAGES, this.VIDEOS, this.OTHERS];
+  filesTypes = [this.ALL, this.IMAGES, this.VIDEOS, this.LOGS, this.OTHERS];
   listOptionsForFiles = {
     sortKeys: ['extractedFileName'],
     sortLabels: ['ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.FILES'],
@@ -298,12 +311,16 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   paginatedTableData = [];
   tableData = [];
 
+  dataLogFileSetInterval;
+  selectedFileType = this.ALL;
+
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
     public vehicleResourceService: VehicleResourceService,
     public trackVehicleControllerService: TrackVehicleControllerService,
     private trackDeviceControllerService: TrackDeviceControllerService,
     private blobFileResourceService: BlobFileResourceService,
+    private nearRealTimeDeviceLogsResourceService: NearRealTimeDeviceLogsResourceService,
     private deviceUpdateResourceService: DeviceUpdateResourceService,
     private dialog: MatDialog,
     private rxStompService: RxStompService,
@@ -337,6 +354,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    // this.getBlobFilesOfDataLogs();
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
       const vin = params.get('vin');
       if(vin?.length){
@@ -947,6 +965,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   afterTabSelected(tab) {
+    if(this.activeSlide === tab){
+      return;
+    }
     this.refreshCal();
     this.activeSlide = tab;
     // if (tab === this.TRIPS) {
@@ -965,13 +986,48 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         this.loadVehicleLocationMap();
 
       }, 2000);
+      if(this.dataLogFileSetInterval){
+        clearInterval(this.dataLogFileSetInterval);
+      }
     }
     else if (tab === this.DATA) {
       this.getBlobFilesOfVehicle();
     }
     else if (tab === this.SERVICE_HISTORY) {
       this.serviceHistoryTableData();
+      if(this.dataLogFileSetInterval){
+        clearInterval(this.dataLogFileSetInterval);
+      }
     }
+  }
+
+  //new data logs
+  getSasTokenForDataLogFile(blob: any){
+    const blobDetailsReqDTO = {
+      blobName: blob.fileName,
+      blobUrl: blob.fileUrl
+    }
+    this.nearRealTimeDeviceLogsResourceService.generateDownloadURLForNearRealTimeLogsUsingPUT(blobDetailsReqDTO).subscribe((resp: any) => {
+      this.selectedBlobFileUrl = resp.blobUrl + '?' + resp.sastoken;
+      this.selectedBlobFileType = this.getFileType(blob.fileName);
+      this.selectedBlobFileName = blob.extractedFileName;
+      if(this.isLogFile(this.selectedBlobFileType)) { 
+        this.fetchLogFileData();
+      }
+      this.showContents = true;
+    });
+  }
+
+  fetchLogFileData() {
+    this.http.get(this.selectedBlobFileUrl, { responseType: 'text' }).subscribe(
+      data => {
+        this.fileContent = data;
+        this.loading = false;
+      },
+      error => {
+        this.loading = false; // Hide loader even in case of an error
+      }
+    );
   }
 
   getSasTokenForBlobFile(blob: any) {
@@ -993,6 +1049,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       if (this.isOtherFile(this.selectedBlobFileType)) {
         this.fetchOtherFileContents();
       }
+      if (this.isLogFile(this.selectedBlobFileType)) {
+        this.fetchLogFileData();
+      }
       this.showContents = true;
     }, (error: any) => {
     });
@@ -1000,47 +1059,81 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   onFileTypeFilter(event) {
     let files = [];
-    switch (event) {
+    if(this.dataLogFileSetInterval){
+      clearInterval(this.dataLogFileSetInterval);
+    }
+    switch (event.value) {
       case this.IMAGES: {
         files = this.blobFilesOfVehicle.filter((ele: any) => this.isImage(this.getFileType(ele.extractedFileName)));
-        this.listOptionsForFiles = {
-          ...this.listOptionsForFiles,
-          list: files
-        };
+        this.blobFilesOfVehicleFiltered = files;
+        this.dataLogPagination();
+        // this.listOptionsForFiles = {
+        //   ...this.listOptionsForFiles,
+        //   list: files
+        // };
         break;
       }
 
       case this.VIDEOS: {
         files = this.blobFilesOfVehicle.filter((ele: any) => this.isVideo(this.getFileType(ele.extractedFileName)));
-        this.listOptionsForFiles = {
-          ...this.listOptionsForFiles,
-          list: files
-        };
+        this.blobFilesOfVehicleFiltered = files;
+        this.dataLogPagination();
+        // this.listOptionsForFiles = {
+        //   ...this.listOptionsForFiles,
+        //   list: files
+        // };
         break;
       }
 
       case this.ALL: {
-        this.listOptionsForFiles = {
-          ...this.listOptionsForFiles,
-          list: this.blobFilesOfVehicle
-        };
+        this.blobFilesOfVehicleFiltered = this.blobFilesOfVehicle;
+        this.dataLogPagination();
+        this.getBlobFilesOfDataLogs();
+        // this.listOptionsForFiles = {
+        //   ...this.listOptionsForFiles,
+        //   list: this.blobFilesOfVehicle
+        // };
+        break;
+      }
+
+      case this.LOGS: {
+        files = this.blobFilesOfVehicle.filter((ele: any) => this.isLogFile(this.getFileType(ele.extractedFileName)));
+        this.blobFilesOfVehicleFiltered = files;
+        this.dataLogPagination();
+
+        // this.listOptionsForFiles = {
+        //   ...this.listOptionsForFiles,
+        //   list: files
+        // };
         break;
       }
 
       case this.OTHERS: {
         files = this.blobFilesOfVehicle.filter((ele: any) => this.isOtherFile(this.getFileType(ele.extractedFileName)));
-        this.listOptionsForFiles = {
-          ...this.listOptionsForFiles,
-          list: files
-        };
+        this.blobFilesOfVehicleFiltered = files;
+        this.dataLogPagination();
+        // this.listOptionsForFiles = {
+        //   ...this.listOptionsForFiles,
+        //   list: files
+        // };
         break;
       }
     }
   }
 
-  getBlobFilesOfVehicle() {
-    this.blobFileResourceService.getBlobFilesOfVehicleUsingGET().subscribe((resp: any) => {
-      this.blobFilesOfVehicle = resp.blobDetailDTOList;
+  //new data logs
+  getBlobFilesOfDataLogs() {
+
+    this.nearRealTimeDeviceLogsResourceService.getNearRealTimeDeviceLogsUsingGET().subscribe((resp: any) => {
+      this.dataLogFiles = resp.blobDetailDTOList;
+
+      resp.blobDetailDTOList.forEach(ele => {
+        let ind = this.blobFilesOfVehicle.findIndex(data => data.fileName === ele.fileName && data.fileUrl === ele.fileUrl);
+        if (ind === -1) {
+          this.blobFilesOfVehicle.push(ele);
+        }
+      });
+
       this.blobFilesOfVehicle = this.blobFilesOfVehicle.map(item => {
         const extractedFileName = item.fileName.split('/').pop(); // Get the last part of the string after the last "/"
 
@@ -1055,25 +1148,142 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         }
         return { ...item, extractedFileName, imageUrl };
       });
+      this.blobFilesOfVehicleFiltered = this.blobFilesOfVehicle;
+      if (!this.selectedFile) {
+        this.selectedFile = this.blobFilesOfVehicleFiltered[0];
+        this.onSelectFileItem(this.selectedFile);
+      }
+      this.dataLogPagination();
 
       this.listOptionsForFiles = {
         ...this.listOptionsForFiles,
         list: this.blobFilesOfVehicle
       };
+
+    });
+
+
+    this.dataLogFileSetInterval = setInterval(() => {
+      this.nearRealTimeDeviceLogsResourceService.getNearRealTimeDeviceLogsUsingGET().subscribe((resp: any) => {
+        this.dataLogFiles = resp.blobDetailDTOList;
+
+        resp.blobDetailDTOList.forEach(ele => {
+          let ind = this.blobFilesOfVehicle.findIndex(data => data.fileName === ele.fileName && data.fileUrl === ele.fileUrl);
+          if (ind === -1) {
+            this.blobFilesOfVehicle.push(ele);
+          }
+        });
+
+        this.blobFilesOfVehicle = this.blobFilesOfVehicle.map(item => {
+          const extractedFileName = item.fileName.split('/').pop(); // Get the last part of the string after the last "/"
+
+          const fileType = this.getFileType(extractedFileName);
+          let imageUrl;
+          if (this.isImage(fileType)) {
+            imageUrl = 'assets/img/image.svg';
+          } else if (this.isVideo(fileType)) {
+            imageUrl = 'assets/img/play-circle.svg';
+          } else {
+            imageUrl = 'assets/img/file-earmark-text.svg';
+          }
+          return { ...item, extractedFileName, imageUrl };
+        });
+        this.blobFilesOfVehicleFiltered = this.blobFilesOfVehicle;
+        if (!this.selectedFile) {
+          this.selectedFile = this.blobFilesOfVehicleFiltered[0];
+          this.onSelectFileItem(this.selectedFile);
+        }
+        this.dataLogPagination();
+
+        this.listOptionsForFiles = {
+          ...this.listOptionsForFiles,
+          list: this.blobFilesOfVehicle
+        };
+
+      });
+    }, 30000);
+
+  }
+
+  getBlobFilesOfVehicle() {
+    this.blobFilesOfVehicle = [];
+    this.blobFileResourceService.getBlobFilesOfVehicleUsingGET().subscribe((resp: any) => {
+      this.blobFilesOfVehicle = [...resp.blobDetailDTOList].filter((item, index, self) =>
+        index === self.findIndex((t) => (t.fileName === item.fileName && t.fileUrl === item.fileUrl)));
+      this.blobFilesOfVehicle = this.blobFilesOfVehicle.map(item => {
+        const extractedFileName = item.fileName.split('/').pop(); // Get the last part of the string after the last "/"
+
+        const fileType = this.getFileType(extractedFileName);
+        let imageUrl;
+        if (this.isImage(fileType)) {
+          imageUrl = 'assets/img/image.svg';
+        } else if (this.isVideo(fileType)) {
+          imageUrl = 'assets/img/play-circle.svg';
+        } else {
+          imageUrl = 'assets/img/file-earmark-text.svg';
+        }
+        return { ...item, extractedFileName, imageUrl };
+      });
+      this.blobFilesOfVehicleFiltered = this.blobFilesOfVehicle;
+      if (!this.selectedFile) {
+        this.selectedFile = this.blobFilesOfVehicleFiltered[0];
+        this.onSelectFileItem(this.selectedFile);
+      }
+      this.onSelectFileItem(this.selectedFile);
+      this.dataLogPagination();
+      this.listOptionsForFiles = {
+        ...this.listOptionsForFiles,
+        list: this.blobFilesOfVehicle
+      };
+
+      this.getBlobFilesOfDataLogs();
     }, (error: any) => {
     });
   }
 
+  
+  afterFileSearch(searchText: string) {
+    if (!searchText) {
+      this.getBlobFilesOfDataLogs()
+    } else {
+      if (this.dataLogFileSetInterval) {
+        clearInterval(this.dataLogFileSetInterval);
+      }
+      this.blobFilesOfVehicleFiltered = this.blobFilesOfVehicle.filter(file => file.extractedFileName.toLowerCase().includes(searchText.toLowerCase()));
+    }
+    this.DATA_CURR_PAGE = 1;
+    this.dataLogPagination();
+  }
+
+  dataTabAfterPageSelecting(page) {
+    this.DATA_CURR_PAGE = page;
+  }
+
+  dataLogPagination() {
+    this.paginatedDataFiles = PaginationComponent.processPages(this.blobFilesOfVehicleFiltered, this.DATA_PAGES, 10);
+    this.DATA_PAGES = this.paginatedDataFiles.length;
+  }
+
   onSelectFileItem(event) {
+    this.isDownloading = false;
     if (event && event.fileName && event.fileUrl) {
       this.loading = true; // Show loader
+      this.selectedFile = event;
       this.selectedBlobFile = event;
       // Pause the currently playing video
       const videoElement = document.querySelector('video') as HTMLVideoElement;
       if (videoElement) {
         videoElement.pause();
       }
-      this.getSasTokenForBlobFile(event);
+      const isNewLogFile = this.dataLogFiles.some(
+        (file: any) =>
+          file.fileName === event.fileName && file.fileUrl === event.fileUrl
+      );
+      if(isNewLogFile) {
+        this.getSasTokenForDataLogFile(event); // handle new log files 
+      } else {
+        this.getSasTokenForBlobFile(event); //handle old files 
+      }
     }
   }
 
@@ -1098,8 +1308,12 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     return videoFileTypes.some(type => lowerCaseFileType.includes(type));
   }
 
+  isLogFile(fileType: string): boolean {
+    return fileType.toLowerCase().includes('log');
+  }
+
   isOtherFile(fileType: string): boolean {
-    const otherFileTypes = ['json', 'log', 'xml', 'cfg', 'conf', 'config'];
+    const otherFileTypes = ['json', 'xml', 'cfg', 'conf', 'config'];
     const lowerCaseFileType = fileType.toLowerCase();
     return otherFileTypes.some(type => lowerCaseFileType.includes(type));
   }
@@ -1803,6 +2017,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
     this.unSubscribeLiveLocation();
     this.selectedCustomerSubscription.unsubscribe();
+    if(this.dataLogFileSetInterval){
+      clearInterval(this.dataLogFileSetInterval);
+    }
   }
 
   handleMsg(msg: any): void {
