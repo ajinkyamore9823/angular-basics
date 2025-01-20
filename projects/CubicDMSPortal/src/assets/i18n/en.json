@@ -1787,7 +1787,8 @@
         "ALL": "ALL",
         "IMAGES": "Images",
         "VIDEOS": "Videos",
-        "OTHERS": "Others"
+        "OTHERS": "Others",
+        "LOGS": "Logs"
       },
       "SERVICE_HISTORY": {
         "TOTAL_COUNT": "Total Count",

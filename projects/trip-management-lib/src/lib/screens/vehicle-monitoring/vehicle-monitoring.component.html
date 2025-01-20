@@ -865,7 +865,7 @@
         </mat-sidenav>
         <mat-sidenav-content class="full-div">
           <!-- overflow-x: hidden; removing the css from bellow to keep entire tab scrollable -->
-          <div class="py-3 padding-r-50">
+          <div class="py-3 pd-l-15">
             <div class="upper-container row to-table-container" *ngIf="showFaults">
               <div class="kamp-mat-table">
               <mat-table [dataSource]="faultDataSource">
@@ -992,13 +992,13 @@
 
     <ng-container *ngIf="activeSlide == DATA">
 
-      <div class="padding-left-10px">
+      <!-- <div class="padding-left-10px">
         <div class="row">
           <div class="col-md-4">
             <app-dropdown (afterSelected)="onFileTypeFilter($event)" [options]="filesTypes" value="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.ALL'|translate}}"></app-dropdown>
-          </div>
+          </div> -->
 
-          <div class="col-md-3">
+          <!-- ...calender code <div class="col-md-3">
             <div>
               <div class="input-group mb-2 cal-div" (click)="showFromCalendar()">
                 <div>
@@ -1012,9 +1012,9 @@
                 class="cal-block">
               </calender>
             </div>
-          </div>
+          </div> -->
 
-          <div class="col-md-3">
+          <!-- <div class="col-md-3">
             <div>
               <div class="input-group mb-2 cal-div" (click)="showToCalendar()">
                 <div>
@@ -1028,12 +1028,12 @@
                 class="cal-block">
               </calender>
             </div>
-          </div>
+          </div>     ...calender code -->
 
-        </div>
-      </div>
+        <!-- </div>
+      </div> -->
 
-      <div class="container" *ngIf="selectedVehicle!==undefined">
+      <!-- <div class="container mr-20" *ngIf="selectedVehicle!==undefined">
         <div class="row">
           <div class="col-md-4">
             <listing-sidebar [listOptions]="listOptionsForFiles">
@@ -1045,7 +1045,7 @@
                 <div *ngIf="loading" class="loader"></div>
 
                 <pre *ngIf="isOtherFile(selectedBlobFileType)" class="padding-10">{{ otherFileContents }}</pre>
-
+                <pre *ngIf="isLogFile(selectedBlobFileType)" class="padding-10">{{fileContent}}</pre>
                 <img *ngIf="isImage(selectedBlobFileType)" [src]="selectedBlobFileUrl" alt="Image" class="fit-content"
                   (load)="onImageOrVideoLoad()">
 
@@ -1059,7 +1059,6 @@
             </div>
             <div class="download-btn-container">
               <button class="btn btn-primary download-file-btn" type="button"
-                [disabled]="isDownloading || !filesToDate || !filesFromDate"
                 (click)="downloadFile(selectedBlobFileUrl,selectedBlobFileName)">
                 <span *ngIf="!isDownloading">
                   {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.DOWNLOAD'|translate}}
@@ -1072,7 +1071,93 @@
             </div>
           </div>
         </div>
+      </div> -->
+    
+      <div class="data-logs-drop">
+        <mat-form-field class="filter-dropdown-form-field filter-drops" [floatLabel]="'never'">
+          <mat-label class="select-placeholder">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SELECT'|translate}}</mat-label>
+          <mat-select [disableOptionCentering]="true" [(ngModel)]="selectedFileType" 
+            panelClass="dropdown-with-search below-dropdown-class-new-role" (selectionChange)="onFileTypeFilter($event)" #fileSelect>
+            <mat-option *ngIf="!filesTypes?.length" [disabled]="true">
+              {{'COMMON.NO_DATA_AVAILABLE' | translate}} </mat-option>
+              <mat-option *ngFor="let item of filesTypes" [value]="item">
+                <div class="option-name-class">
+                  <span *ngIf="item == selectedFileType" >
+                    <img class="wd" src="assets/img/trip_selected_driver.png" alt="">
+                  </span>
+                  {{ item | translate }}
+                </div>
+              </mat-option>
+          </mat-select>
+          <img  class="wd-16" *ngIf="!fileSelect.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+          <img  class="wd-16" *ngIf="fileSelect.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+        </mat-form-field>
       </div>
+
+
+<div class="data-log-outer">
+  <div class="col-md-3 files-list">
+    <div class="log-search">
+      <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search" [(ngModel)]="SearchFileText"
+        (ngModelChange)="afterFileSearch($event)">
+      <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+    </div>
+
+    <div class="file-list-inner">
+      <mat-card class="log-files-css" (click)="onSelectFileItem(item)"
+        [ngClass]="{'selected-data-file': selectedFile && selectedFile.extractedFileName === item.extractedFileName}"
+        *ngFor="let item of paginatedDataFiles[DATA_CURR_PAGE - 1]">
+        <div class="list-file-css">
+          <img class="img-icon-css" [src]="item.imageUrl" alt="file icon">
+          <span [title]="item.extractedFileName"> {{ item.extractedFileName }}</span>
+        </div>
+      </mat-card>
+      <div *ngIf="paginatedDataFiles.length == 0">
+        File Not Found.
+      </div>
+    </div>
+    <div *ngIf="paginatedDataFiles?.length !== 0" class="row-sb p-3 vcenter center-align">
+      <div class="px-3" *ngIf="DATA_PAGES > 1">
+        <pagination [pageCount]="DATA_PAGES" [currentPage]="DATA_CURR_PAGE" (afterPageSelected)="dataTabAfterPageSelecting($event)">
+        </pagination>
+      </div>
+    </div>
+  </div>
+  <div class="preview-container">
+    <div class="preview-content">
+      <div *ngIf="showContents">
+        <div *ngIf="loading" class="loader"></div>
+
+        <pre *ngIf="isOtherFile(selectedBlobFileType)" class="padding-10">{{ otherFileContents }}</pre>
+        <pre *ngIf="isLogFile(selectedBlobFileType)" class="padding-10">{{fileContent}}</pre>
+        <img *ngIf="isImage(selectedBlobFileType)" [src]="selectedBlobFileUrl" alt="Image" class="img-wd"
+          (load)="onImageOrVideoLoad()">
+
+        <video controls autoplay *ngIf="isVideo(selectedBlobFileType)" (loadedmetadata)="onImageOrVideoLoad()"
+          class="img-wd">
+          <source [src]="selectedBlobFileUrl" type="video/mp4">
+          <source [src]="selectedBlobFileUrl" type="video/mkv">
+          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.BROWSER_WARNING'|translate}}
+        </video>
+      </div>
+  </div>
+
+  <div class="download-btn-container">
+    <button class="btn btn-primary download-file-btn" type="button"
+      (click)="downloadFile(selectedBlobFileUrl,selectedBlobFileName)">
+      <span *ngIf="!isDownloading">
+        {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.DOWNLOAD'|translate}}
+      </span>
+      <span *ngIf="isDownloading">
+        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.DOWNLOADING'|translate}}
+      </span>
+    </button>
+  </div>
+</div>
+
+</div>
+    
     </ng-container>
 
     <ng-container *ngIf="activeSlide == SERVICE_HISTORY">

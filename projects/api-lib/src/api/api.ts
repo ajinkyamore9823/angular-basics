@@ -148,6 +148,8 @@ export * from './usageBehaviourResource.service'
 import { UsageBehaviourResourceService } from './usageBehaviourResource.service';
 export * from './pathAnalysisResource.service'
 import { PathAnalysisResourceService } from './pathAnalysisResource.service'
+export * from './nearRealTimeDeviceLogsResource.service'
+import { NearRealTimeDeviceLogsResourceService } from './nearRealTimeDeviceLogsResource.service'
 export * from './digitalTwinResource.service'
 import { DigitalTwinResourceService } from './digitalTwinResource.service'
 
@@ -185,5 +187,5 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     BatteryRangeControllerService, BlobFileResourceService, ProjectDataResourceService, ProgramDataResourceService,
     PlanTripControllerService,FilterVehiclesResourceService,DtcMasterControllerService,FleetResourceService,
     CertificateControllerService,UnitPreferencesResourceService,UsageBehaviourResourceService,PathAnalysisResourceService,
-    DigitalTwinResourceService
+    NearRealTimeDeviceLogsResourceService,DigitalTwinResourceService
 ];

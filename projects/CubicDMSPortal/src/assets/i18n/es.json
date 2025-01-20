@@ -1902,7 +1902,8 @@
         "ALL": "TODO",
         "IMAGES": "Imágenes",
         "VIDEOS": "Vídeos",
-        "OTHERS": "Otras"
+        "OTHERS": "Otras",
+        "LOGS": "Registros"
       },
       "SERVICE_HISTORY": {
         "TOTAL_COUNT": "Recuento total",

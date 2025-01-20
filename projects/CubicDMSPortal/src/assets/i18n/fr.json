@@ -1785,7 +1785,8 @@
         "ALL": "TOUT",
         "IMAGES": "Images",
         "VIDEOS": "Vidéos",
-        "OTHERS": "Autres"
+        "OTHERS": "Autres",
+        "LOGS": "Journaux"
       },
       "SERVICE_HISTORY": {
         "TOTAL_COUNT": "Nombre total",
