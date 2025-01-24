@@ -1355,6 +1355,10 @@ ngb-popover-window {
 
 
 // below css is for when we use search table header 
+.min-width-cell, 
+.min-width-header {
+  max-width: 85px !important;
+}
 
 .kamp-search-mat-table {
   .mat-header-cell, .mat-cell {

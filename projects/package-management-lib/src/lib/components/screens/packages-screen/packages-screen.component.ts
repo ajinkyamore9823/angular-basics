@@ -47,7 +47,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     private translateService: TranslateService
   ) {
     this.searchSubject
-      .pipe(debounceTime(300))
+      .pipe(debounceTime(1000))
       .subscribe(({ column, value }) => {
         this.performSearch(column, value);
       });
@@ -55,6 +55,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   displayedColumns: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
   defaultDisplayedColumn: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
   headersFilters = this.displayedColumns.map((x, i) => x+'_'+i);
+  headerFiltersDisplay = [];
   // displayedColumns1: string[] = ['Search Action', 'Search Name', 'Search Description', 'Search Target Device', 'Search Status', 'Search Effective Date', 'Search Upload Information'];
 
   packageVersion: any;
@@ -234,6 +235,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
       ...opt,
       selected: this.defaultDisplayedColumn.includes(opt.value)
     }));
+
+    // hide search input for specific columns
+    this.hideSpecificSearchInputField();
   }
   /*
     // jscpd:ignore-end
@@ -246,6 +250,31 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   afterPageSelected(page) {
     console.log(page);
     this.CURR_PAGE = page;
+  }
+
+  hideSpecificSearchInputField() {
+    this.headerFiltersDisplay = this.displayedColumns.map((item, i) => {
+      let tempObj = { displaySearch: false, columnName: item + '_' + i };
+      if (item !== ' ' && item !== 'Action') {
+        tempObj = { displaySearch: true, columnName: item + '_' + i }
+      }
+      return tempObj;
+    });
+  }
+
+
+  /*============================================================== 
+  Reset search header and display array
+  because when we use Data View - Columns are newly added and removed based on that 
+  we need to display search input header field, hence we are doing reset and calling 
+  hideSpecificSearchInputField() again
+  ================================================================*/
+
+  resetSearchHeaderAndDisplay() {
+    this.headersFilters = [];
+    this.headerFiltersDisplay = [];
+    this.headersFilters = this.displayedColumns.map((x, i) => x+'_'+i);
+    this.hideSpecificSearchInputField();
   }
 
   onAddToCampaignClicked() {
@@ -456,8 +485,11 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   afterSelectingDropdown(event) {
     if (event) {
       this.displayedColumns = [...event.split(',')];
+      // reset search header filter array and filter display array
+      this.resetSearchHeaderAndDisplay();
     } else {
       this.displayedColumns = [...this.defaultDisplayedColumn];
+      console.log("this.displayedColumns--- ELSE",this.displayedColumns);
     }
   }
 

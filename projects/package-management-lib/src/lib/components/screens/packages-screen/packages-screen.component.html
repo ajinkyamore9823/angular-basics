@@ -66,7 +66,7 @@
                   <mat-header-cell *matHeaderCellDef class="min-width-header">
                     {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION' | translate | uppercase }}&nbsp;
                   </mat-header-cell>
-                  <mat-cell *matCellDef="let element">
+                  <mat-cell *matCellDef="let element" class="min-width-cell">
                     <mat-checkbox [checked]="element.isSelected" (change)="toggleSelection(element)"
                       *ngIf="isCheckboxVisible(element.Status)"></mat-checkbox>
                     <div class="mat-table-data-div" title="{{element['Action']}}">
@@ -77,7 +77,7 @@
 
 
                 <ng-container [matColumnDef]="'Name'">
-                  <mat-header-cell *matHeaderCellDef class="min-width-header">
+                  <mat-header-cell *matHeaderCellDef >
                     <div class="table-title">
                       {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NAME' | translate | uppercase}} &nbsp;
                       <img (click)="sort('Name')" src="assets/img/sort.svg" />
@@ -92,7 +92,7 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Description'">
-                  <mat-header-cell *matHeaderCellDef class="min-width-header">
+                  <mat-header-cell *matHeaderCellDef >
                     <div class="table-title">
                       {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DESCRIPTION' | translate | uppercase}} &nbsp; <img (click)="sort('Description')"
                       src="assets/img/sort.svg" />
@@ -105,7 +105,7 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Target Device'">
-                  <mat-header-cell *matHeaderCellDef class="min-width-header">
+                  <mat-header-cell *matHeaderCellDef >
                     <div class="table-title">
                     {{  'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.TARGET_DEVICE' | translate  | uppercase}}&nbsp; <img (click)="sort('Target Device')"
                       src="assets/img/sort.svg" />
@@ -117,7 +117,7 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Status'">
-                  <mat-header-cell *matHeaderCellDef class="min-width-header">
+                  <mat-header-cell *matHeaderCellDef >
                     <div class="table-title">
                       {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.STATUS' | translate  | uppercase}}&nbsp; <img (click)="sort('Status')" src="assets/img/sort.svg" />
                     </div>
@@ -130,7 +130,7 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Effective Date'">
-                  <mat-header-cell *matHeaderCellDef class="min-width-header">
+                  <mat-header-cell *matHeaderCellDef >
                     <div class="table-title">
                       {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.EFFECTIVE_DATE' | translate | uppercase }}&nbsp;
                       <img (click)="sort('Effective Date')" src="assets/img/sort.svg" />
@@ -157,7 +157,7 @@
 
 
                 <ng-container [matColumnDef]="'Upload Information'">
-                  <mat-header-cell *matHeaderCellDef class="min-width-header">
+                  <mat-header-cell *matHeaderCellDef >
                     <div class="table-title">
                       {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.UPLOAD_INFORMATION' | translate  | uppercase}}&nbsp; <img (click)="sort('Upload Information')"
                         src="assets/img/sort.svg" />
@@ -176,9 +176,7 @@
                   <mat-header-cell *matHeaderCellDef class="min-width-header">
                     {{ ' ' | uppercase}} &nbsp;
                   </mat-header-cell>
-                  <mat-footer-cell *matFooterCellDef colspan="3">
-                  </mat-footer-cell>
-                  <mat-cell *matCellDef="let element" class="package-download-mat-cell">
+                  <mat-cell *matCellDef="let element" class="package-download-mat-cell min-width-cell">
                     <mat-icon class="package-download-mat-icon"
                       (click)="getDevicesWithPkgVersionId(element);">open_in_new</mat-icon>
                     <mat-icon class="cursor-class" (click)="downloadPackage(element);">download</mat-icon>
@@ -187,7 +185,7 @@
 
 
                 <ng-container [matColumnDef]="'Created By'">
-                  <mat-header-cell *matHeaderCellDef class="min-width-header">
+                  <mat-header-cell *matHeaderCellDef >
                     {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.CREATED_BY' | translate  | uppercase }}&nbsp; <img (click)="sort('Created By')" src="assets/img/sort.svg" />
                   </mat-header-cell>
                   
@@ -199,12 +197,10 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Action Taken By'">
-                  <mat-header-cell *matHeaderCellDef class="min-width-header">
+                  <mat-header-cell *matHeaderCellDef >
                     {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION_TAKEN_BY' | translate  | uppercase}}&nbsp; <img (click)="sort('Action Taken By')"
                       src="assets/img/sort.svg" />
                   </mat-header-cell>
-                  <mat-footer-cell *matFooterCellDef colspan="3">
-                  </mat-footer-cell>
                   <mat-cell *matCellDef="let element">
                     <div class="package-mat-action-taken-by" title="{{element[displayedColumns[5]]}}">
                       {{ element['Action Taken By'] }}
@@ -221,15 +217,15 @@
                 </mat-header-row>
 
 
-                <ng-container *ngFor="let headersFilter of headersFilters; let i=index" 
-                              [matColumnDef]="headersFilter">
-                  <mat-header-cell *matHeaderCellDef class="min-width-header">
-                    <mat-form-field *ngIf="i !== 0 && i!== 7"  class="search-field" 
+                <ng-container *ngFor="let headersFilter of headerFiltersDisplay; let i=index"
+                              [matColumnDef]="headersFilter?.columnName">
+                  <mat-header-cell *matHeaderCellDef [ngClass]="{'min-width-header': !(headersFilter?.displaySearch)}">
+                    <mat-form-field *ngIf="headersFilter?.displaySearch"  class="search-field" 
                                   appearance="outline" class="search-field">
                         <input 
                           matInput 
                           [placeholder]="'Search '" 
-                          (input)="onSearch($event, 'column')" />
+                          (input)="onSearch($event, headersFilter?.columnName)" />
                     </mat-form-field>
                   </mat-header-cell>
                 </ng-container>
