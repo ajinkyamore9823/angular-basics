@@ -3,11 +3,11 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageDataResourceService, AccountResourceService } from 'api-lib';
 import { COMPONENT_STATE, ErrorHandlingService, IntercomService, MenuService, PaginationComponent, PopupComponent, UserAuthority } from 'common-lib';
-import  moment from 'moment';
+import moment from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { HttpErrorResponse } from '@angular/common/http';
 import { LocalStorageService } from 'common-lib';
-import { forkJoin, Subscription } from 'rxjs';
+import { debounceTime, forkJoin, Subject, Subscription } from 'rxjs';
 import { PackageDataUpdateReqDTO } from 'api-lib/model/packageDataUpdateReqDTO';
 import { MatDialog } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
@@ -27,10 +27,11 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   PKG_DATE_FAILED = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PKG_DATE_FAILED';
   DATA_NOT_FOUND = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DATA_NOT_FOUND';
   NO_DATA = 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NO_DATA';
-  
+
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
+  searchSubject = new Subject<{ column: string; value: string }>();
 
   constructor(
     private router: Router,
@@ -40,22 +41,31 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     public deviceControllerService: DeviceControllerService, public fileUploadRequestService: FileUploadRequestResourceService,
     public packageDataService: PackageDataResourceService,
     private localStorageService: LocalStorageService,
-    private queueService:AccountResourceService,
+    private queueService: AccountResourceService,
     private dialog: MatDialog,
     public menuService: MenuService,
     private translateService: TranslateService
-  ) { }
+  ) {
+    this.searchSubject
+      .pipe(debounceTime(300))
+      .subscribe(({ column, value }) => {
+        this.performSearch(column, value);
+      });
+  }
   displayedColumns: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
   defaultDisplayedColumn: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
-  packageVersion : any; 
+  headersFilters = this.displayedColumns.map((x, i) => x+'_'+i);
+  // displayedColumns1: string[] = ['Search Action', 'Search Name', 'Search Description', 'Search Target Device', 'Search Status', 'Search Effective Date', 'Search Upload Information'];
+
+  packageVersion: any;
   // moment: any = moment_;
   dataSource = [];
   dataSource1 = [];
   selectedDevice;
   content;
-   /*
-    // jscpd:ignore-start
-  */
+  /*
+   // jscpd:ignore-start
+ */
   selectedPackageVersionId: number;
   CURR_PAGE = 1;
   PAGES = 1;
@@ -91,6 +101,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
       value: "25"
     }
   ];
+
+  headerRow1 = ['header1'];
+
   isHierarchyDisabled = false;
   packageOptions = [
     {
@@ -142,7 +155,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
       value: 'Action Taken By'
     }
   ];
-  selectedtableColumns : any;
+  selectedtableColumns: any;
   selectedTableColumn: any = "7 : Values Selected";
   selectedFacility: 1;
   showMtCheckbox = true;
@@ -160,12 +173,12 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   public loading = false;
   showMenuButtons = false;
   authorities: any;
-  showRadioButton=false;
-  showPackageButton=false;
-  showCreateButton=false;
-  showUploadButton=false;
-  createPermission:string = UserAuthority.PACKAGES.CREATE_PACKAGES;
-  uploadPermission:string = UserAuthority.PACKAGES.UPLOAD_CONTENT;
+  showRadioButton = false;
+  showPackageButton = false;
+  showCreateButton = false;
+  showUploadButton = false;
+  createPermission: string = UserAuthority.PACKAGES.CREATE_PACKAGES;
+  uploadPermission: string = UserAuthority.PACKAGES.UPLOAD_CONTENT;
 
   onUploadFileClicked() {
     this.router.navigateByUrl('/screens/remote-software-managements/new');
@@ -201,13 +214,13 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     console.log("ngoninit called")
     this.queueService.getAccountDetailsUsingGET().subscribe((userDetails: any) => {
       // Extract the queue name from the API response
-       this.userAuthorities = userDetails.authorities;
+      this.userAuthorities = userDetails.authorities;
       console.log('Authorities:', this.userAuthorities);
- 
+
       // Set the queue name in the QueueService for global access
-    
+
       // Subscribe to the WebSocket channel using the obtained queue name
-      
+
     });
     if (this.localStorageService.getItem('authTokens') !== null && this.localStorageService.getItem('userData') !== null) {
       this.loggedUser = JSON.parse(this.localStorageService.getItem('userData'));
@@ -227,9 +240,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   */
 
 
-    /*
-    // jscpd:ignore-start
-  */
+  /*
+  // jscpd:ignore-start
+*/
   afterPageSelected(page) {
     console.log(page);
     this.CURR_PAGE = page;
@@ -239,7 +252,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     const updated_thank_you = this.translateService.instant(this.THANK_YOU);
 
     this.intercom
-      .showToaster( ' ', updated_thank_you,TOASTER_TYPES.ERROR);
+      .showToaster(' ', updated_thank_you, TOASTER_TYPES.ERROR);
   }
 
   onExternalLinkClicked(element) {
@@ -282,7 +295,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   */
   getPackagesData() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, this.selectedCustomerId, null, null , 0, 1000).subscribe((data: any) => {
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, this.selectedCustomerId, null, null, 0, 1000).subscribe((data: any) => {
       this.content = this.content = this.mapPackageDetails(data.content);
 
       this.content.sort((a, b) => b.data.updatedOn.localeCompare(a.data.updatedOn));
@@ -295,7 +308,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   /*
       // jscpd:ignore-end
   */
-  
+
   /*
       // jscpd:ignore-start
   */
@@ -332,14 +345,14 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
       // jscpd:ignore-end
   */
 
-/*
-    // jscpd:ignore-start
-  */
+  /*
+      // jscpd:ignore-start
+    */
   afterDateSelected(event: any) {
     const updated_package_version_updated = this.translateService.instant(this.PACKAGE_VERSION_UPDATED);
     const updated_pkg_date_updated = this.translateService.instant(this.PKG_DATE_UPDATED);
     const updated_pkg_version_update = this.translateService.instant(this.PKG_VERSION_UPDATE);
-    const updated_pkg_date_failed= this.translateService.instant(this.PKG_DATE_FAILED);
+    const updated_pkg_date_failed = this.translateService.instant(this.PKG_DATE_FAILED);
 
     console.log(event);
     console.log(this.selectedRow);
@@ -377,8 +390,8 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   }
 
   downloadPackage(file) {
-    const updated_data_not_found= this.translateService.instant(this.DATA_NOT_FOUND);
-    const updated_no_data= this.translateService.instant(this.NO_DATA);
+    const updated_data_not_found = this.translateService.instant(this.DATA_NOT_FOUND);
+    const updated_no_data = this.translateService.instant(this.NO_DATA);
 
     this.fileUploadRequestService.downloadPackageUsingGET(file.data.packageVersionId).subscribe(resp => {
       const link = this.renderer.createElement('a');
@@ -431,9 +444,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     this.CURR_PAGE = 1; // Reset to first page when search query changes
     this.dataSource = PaginationComponent.processPages(this.content, this.CURR_PAGE, this.PER_PAGE);
   }
-   /*
-    // jscpd:ignore-end
-  */
+  /*
+   // jscpd:ignore-end
+ */
 
   afterSelectingPageSize(event) {
     this.selectedPageSize = event.value;
@@ -472,7 +485,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   */
   onMypkgclicked() {
     const params = { filter_criteria: '{"content_type":"SOFTWARE"}' };
-    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any,this.selectedCustomerId, null, null, 0, 1000).subscribe((data: any) => {
+    this.packageService.getPackageVersionBySearchCriteriaUsingPOST(params as any, this.selectedCustomerId, null, null, 0, 1000).subscribe((data: any) => {
       console.log("packagedata", data.content);
       this.content = data.content
         .filter(x => x.createdBy === this.loggedUser.login) // Filter by "Created By"
@@ -488,7 +501,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
             "Action Taken By": x.actionTakenBy,
             Id: x.packageVersionId,
             data: x,
-            packageDataId : x.packageDataId
+            packageDataId: x.packageDataId
           };
         });
 
@@ -503,131 +516,131 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     // jscpd:ignore-end
   */
 
-    
+
   approveButtonClick() {
     this.onApproveClicked(this.selectedItems);
-}
+  }
 
-rejectButtonClick() {
+  rejectButtonClick() {
     this.onRejectClicked(this.selectedItems);
-}
+  }
 
-onApproveClicked(selectedItems: any[]) {
-  const dialogRefProcessing = this.dialog.open(PopupComponent, {
-    data: {
-      title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_APPROVE',
-      description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PROCESSING',
-      fileName: '',
-      showLoading: true,
-      type:TOASTER_TYPES.LOADING
-    },
-  });
+  onApproveClicked(selectedItems: any[]) {
+    const dialogRefProcessing = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_APPROVE',
+        description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PROCESSING',
+        fileName: '',
+        showLoading: true,
+        type: TOASTER_TYPES.LOADING
+      },
+    });
 
-  const requests = selectedItems.map(item => {
-    console.log("mapping", item.packageDataId);
-    const packageIds = [item.packageDataId];
-    const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
-      packageDataIds: packageIds,
-      packageStatus: 'approved',
-    };
-    return this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body');
-  });
+    const requests = selectedItems.map(item => {
+      console.log("mapping", item.packageDataId);
+      const packageIds = [item.packageDataId];
+      const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
+        packageDataIds: packageIds,
+        packageStatus: 'approved',
+      };
+      return this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body');
+    });
 
-  forkJoin(requests).subscribe(
-    (responses: any[]) => {
-      console.log('Package approved:', responses);
-      dialogRefProcessing.close();
-      const dialogRefSuccess = this.dialog.open(PopupComponent, {
-        data: {
-          title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SUCCESS',
-          description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PKG_APPROVED_SUCCESS',
-          fileName: '',
-          showLoading: false,
-          type:TOASTER_TYPES.SUCCESS
-        },
-      });
-      this.selectedItems = [];
-      this.isSelected = false;
-      setTimeout(() => {
-        dialogRefSuccess.close();
-      }, 3000); 
+    forkJoin(requests).subscribe(
+      (responses: any[]) => {
+        console.log('Package approved:', responses);
+        dialogRefProcessing.close();
+        const dialogRefSuccess = this.dialog.open(PopupComponent, {
+          data: {
+            title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SUCCESS',
+            description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PKG_APPROVED_SUCCESS',
+            fileName: '',
+            showLoading: false,
+            type: TOASTER_TYPES.SUCCESS
+          },
+        });
+        this.selectedItems = [];
+        this.isSelected = false;
+        setTimeout(() => {
+          dialogRefSuccess.close();
+        }, 3000);
 
-      this.onRadioPackageclick();
-    },
-    (error) => {
-      console.error('Error occurred while approving package versions:', error);
-      dialogRefProcessing.close();
-      const dialogRefError = this.dialog.open(PopupComponent, {
-        data: {
-          title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR',
-          description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR_APPROVE_PKG',
-          showLoading: false,
-          type:TOASTER_TYPES.ERROR
-        },
-      });
-      setTimeout(() => {
-        dialogRefError.close();
-      }, 2000); 
-    }
-  );
-}
+        this.onRadioPackageclick();
+      },
+      (error) => {
+        console.error('Error occurred while approving package versions:', error);
+        dialogRefProcessing.close();
+        const dialogRefError = this.dialog.open(PopupComponent, {
+          data: {
+            title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR',
+            description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR_APPROVE_PKG',
+            showLoading: false,
+            type: TOASTER_TYPES.ERROR
+          },
+        });
+        setTimeout(() => {
+          dialogRefError.close();
+        }, 2000);
+      }
+    );
+  }
 
-onRejectClicked(selectedItems: any[]) {
-  const dialogRefProcessing = this.dialog.open(PopupComponent, {
-    data: {
-      title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_REJECT',
-      description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PROCESSING',
-      showLoading: true,
-      type:TOASTER_TYPES.LOADING
-    },
-  });
+  onRejectClicked(selectedItems: any[]) {
+    const dialogRefProcessing = this.dialog.open(PopupComponent, {
+      data: {
+        title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.WAIT_WHILE_PKG_REJECT',
+        description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PROCESSING',
+        showLoading: true,
+        type: TOASTER_TYPES.LOADING
+      },
+    });
 
-  const requests = selectedItems.map(item => {
-    const packageIds = [item.packageDataId];
-    const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
-      packageDataIds: packageIds,
-      packageStatus: 'rejected'
-    };
-    return this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body');
-  });
+    const requests = selectedItems.map(item => {
+      const packageIds = [item.packageDataId];
+      const pkgDataUpdateReqDTO: PackageDataUpdateReqDTO = {
+        packageDataIds: packageIds,
+        packageStatus: 'rejected'
+      };
+      return this.packageDataService.updateStatusForMultiplePackageDataUsingPUT(pkgDataUpdateReqDTO, 'body');
+    });
 
-  forkJoin(requests).subscribe(
-    (responses: any[]) => {
-      console.log('Package rejected:', responses);
-      dialogRefProcessing.close();
-      const dialogRefSuccess = this.dialog.open(PopupComponent, {
-        data: {
-          title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SUCCESS',
-          description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PKG_REJECTED_SUCCESS',
-          showLoading: false,
-          type:TOASTER_TYPES.SUCCESS
-        },
-      });
-      this.selectedItems = [];
-      this.isSelected = false;
-      setTimeout(() => {
-        dialogRefSuccess.close();
-      }, 4000); 
+    forkJoin(requests).subscribe(
+      (responses: any[]) => {
+        console.log('Package rejected:', responses);
+        dialogRefProcessing.close();
+        const dialogRefSuccess = this.dialog.open(PopupComponent, {
+          data: {
+            title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SUCCESS',
+            description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PKG_REJECTED_SUCCESS',
+            showLoading: false,
+            type: TOASTER_TYPES.SUCCESS
+          },
+        });
+        this.selectedItems = [];
+        this.isSelected = false;
+        setTimeout(() => {
+          dialogRefSuccess.close();
+        }, 4000);
 
-      this.onRadioPackageclick();
-    },
-    (error) => {
-      console.error('Error occurred while rejecting package versions:', error);
-      dialogRefProcessing.close();
-      const dialogRefError = this.dialog.open(PopupComponent, {
-        data: {
-          title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR',
-          description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR_REJECT_PKG',
-          showLoading: false,
-          type:TOASTER_TYPES.ERROR
-        },
-      });
-      setTimeout(() => {
-        dialogRefError.close();
-      }, 2000); 
-    }
-  );
-}
+        this.onRadioPackageclick();
+      },
+      (error) => {
+        console.error('Error occurred while rejecting package versions:', error);
+        dialogRefProcessing.close();
+        const dialogRefError = this.dialog.open(PopupComponent, {
+          data: {
+            title: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR',
+            description: 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ERROR_REJECT_PKG',
+            showLoading: false,
+            type: TOASTER_TYPES.ERROR
+          },
+        });
+        setTimeout(() => {
+          dialogRefError.close();
+        }, 2000);
+      }
+    );
+  }
 
 
   toggleSelection(element: any) {
@@ -640,38 +653,48 @@ onRejectClicked(selectedItems: any[]) {
         this.selectedItems.splice(index, 1);
       }
     }
-    
+
   }
 
   anyCheckboxSelected() {
     return this.selectedItems.length > 0;
-}
+  }
 
-isCheckboxVisible(status: string): boolean {
-  const isPending = status.toLowerCase() === 'pending';
-  // const hasApprovePackageAuthority = this.hasPackageApproveAuthority(); // Call your function to check authority
+  isCheckboxVisible(status: string): boolean {
+    const isPending = status.toLowerCase() === 'pending';
+    // const hasApprovePackageAuthority = this.hasPackageApproveAuthority(); // Call your function to check authority
 
-  return isPending ;
-}
+    return isPending;
+  }
 
 
-// hasPackageApproveAuthority(): boolean {
-//   // Check if 'package-approve-pkg' authority is present in the user's authorities
-//   return this.userAuthorities && this.userAuthorities.includes('packages:approve-package');
-// }
+  // hasPackageApproveAuthority(): boolean {
+  //   // Check if 'package-approve-pkg' authority is present in the user's authorities
+  //   return this.userAuthorities && this.userAuthorities.includes('packages:approve-package');
+  // }
 
-ngAfterViewInit(): void {
-  this.checkAuthorities();
-}
+  ngAfterViewInit(): void {
+    this.checkAuthorities();
+  }
 
-checkAuthorities() {
-  this.authorities = this.menuService.getClickedMenuItemAuthorities();
-  console.log("Authorities",this.authorities);
-  this.showRadioButton = this.authorities.includes('packages:view-all-packages');
-  this.showPackageButton = this.authorities.includes('packages:view-packages');
-  this.showCreateButton = this.authorities.includes('packages:create-package');
-  this.showUploadButton = this.authorities.includes('packages:upload-content');
-  this.showMenuButtons = this.authorities.includes('packages:approve-package');
-}
+  checkAuthorities() {
+    this.authorities = this.menuService.getClickedMenuItemAuthorities();
+    console.log("Authorities", this.authorities);
+    this.showRadioButton = this.authorities.includes('packages:view-all-packages');
+    this.showPackageButton = this.authorities.includes('packages:view-packages');
+    this.showCreateButton = this.authorities.includes('packages:create-package');
+    this.showUploadButton = this.authorities.includes('packages:upload-content');
+    this.showMenuButtons = this.authorities.includes('packages:approve-package');
+  }
+
+  onSearch(event: Event, column: string): void {
+    const inputValue = (event.target as HTMLInputElement).value;
+    this.searchSubject.next({ column, value: inputValue });
+  }
+
+  performSearch(column: string, value: string): void {
+    // Fetch filtered data from the backend here
+    console.log(`Performing search on column: ${column} with value: ${value}`);
+  }
 
 }

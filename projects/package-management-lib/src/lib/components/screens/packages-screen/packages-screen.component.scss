@@ -46,11 +46,12 @@ mat-column-firstColumn {
 }
 
 .package-screen-comp {
-  width: 93vw;
+  // width: 93vw;
   padding-top: 0px !important;
 
   .kamp-tab-outer-area{
     border-bottom: 1px solid #7b7b7b;
+    margin: 0 15px;
   }
 
   .relative-div {
@@ -270,3 +271,10 @@ mat-column-firstColumn {
     width: 100px;
   }
 }
+
+
+.kamp-mat-table {
+  padding: 5px 15px;
+}
+
+
