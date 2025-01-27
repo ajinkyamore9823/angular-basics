@@ -60,7 +60,7 @@
             
             <div class="kamp-mat-table kamp-search-mat-table">
 
-              <mat-table [dataSource]="dataSource[CURR_PAGE - 1]">
+              <mat-table [dataSource]="dataSource[CURR_PAGE - 1]" matSort (matSortChange)="sortData($event)">
 
                 <ng-container [matColumnDef]="'Action'">
                   <mat-header-cell *matHeaderCellDef class="min-width-header">
@@ -77,10 +77,9 @@
 
 
                 <ng-container [matColumnDef]="'Name'">
-                  <mat-header-cell *matHeaderCellDef >
+                  <mat-header-cell *matHeaderCellDef mat-sort-header="'Name'">
                     <div class="table-title">
                       {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.NAME' | translate | uppercase}} &nbsp;
-                      <img (click)="sort('Name')" src="assets/img/sort.svg" />
                     </div>
                   </mat-header-cell>
 
@@ -92,10 +91,9 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Description'">
-                  <mat-header-cell *matHeaderCellDef >
+                  <mat-header-cell *matHeaderCellDef mat-sort-header="'Description'">
                     <div class="table-title">
-                      {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DESCRIPTION' | translate | uppercase}} &nbsp; <img (click)="sort('Description')"
-                      src="assets/img/sort.svg" />
+                      {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.DESCRIPTION' | translate | uppercase}} &nbsp; 
                     </div>
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -105,10 +103,9 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Target Device'">
-                  <mat-header-cell *matHeaderCellDef >
+                  <mat-header-cell *matHeaderCellDef mat-sort-header="'Target Device'">
                     <div class="table-title">
-                    {{  'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.TARGET_DEVICE' | translate  | uppercase}}&nbsp; <img (click)="sort('Target Device')"
-                      src="assets/img/sort.svg" />
+                    {{  'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.TARGET_DEVICE' | translate  | uppercase}}&nbsp; 
                     </div>
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
@@ -117,9 +114,9 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Status'">
-                  <mat-header-cell *matHeaderCellDef >
+                  <mat-header-cell *matHeaderCellDef mat-sort-header="'Status'">
                     <div class="table-title">
-                      {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.STATUS' | translate  | uppercase}}&nbsp; <img (click)="sort('Status')" src="assets/img/sort.svg" />
+                      {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.STATUS' | translate  | uppercase}}&nbsp; 
                     </div>
                   </mat-header-cell>
                   
@@ -130,10 +127,9 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Effective Date'">
-                  <mat-header-cell *matHeaderCellDef >
+                  <mat-header-cell *matHeaderCellDef mat-sort-header="'Effective Date'">
                     <div class="table-title">
                       {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.EFFECTIVE_DATE' | translate | uppercase }}&nbsp;
-                      <img (click)="sort('Effective Date')" src="assets/img/sort.svg" />
                     </div>
                   </mat-header-cell>
                   
@@ -157,10 +153,9 @@
 
 
                 <ng-container [matColumnDef]="'Upload Information'">
-                  <mat-header-cell *matHeaderCellDef >
+                  <mat-header-cell *matHeaderCellDef mat-sort-header="'Upload Information'" >
                     <div class="table-title">
-                      {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.UPLOAD_INFORMATION' | translate  | uppercase}}&nbsp; <img (click)="sort('Upload Information')"
-                        src="assets/img/sort.svg" />
+                      {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.UPLOAD_INFORMATION' | translate  | uppercase}}&nbsp; 
                     </div>
                   </mat-header-cell>
                   
@@ -185,8 +180,8 @@
 
 
                 <ng-container [matColumnDef]="'Created By'">
-                  <mat-header-cell *matHeaderCellDef >
-                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.CREATED_BY' | translate  | uppercase }}&nbsp; <img (click)="sort('Created By')" src="assets/img/sort.svg" />
+                  <mat-header-cell *matHeaderCellDef mat-sort-header="'Created By'">
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.CREATED_BY' | translate  | uppercase }}&nbsp; 
                   </mat-header-cell>
                   
                   <mat-cell *matCellDef="let element">
@@ -197,9 +192,8 @@
                 </ng-container>
 
                 <ng-container [matColumnDef]="'Action Taken By'">
-                  <mat-header-cell *matHeaderCellDef >
-                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION_TAKEN_BY' | translate  | uppercase}}&nbsp; <img (click)="sort('Action Taken By')"
-                      src="assets/img/sort.svg" />
+                  <mat-header-cell *matHeaderCellDef mat-sort-header="'Action Taken By'">
+                    {{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.ACTION_TAKEN_BY' | translate  | uppercase}}&nbsp; 
                   </mat-header-cell>
                   <mat-cell *matCellDef="let element">
                     <div class="package-mat-action-taken-by" title="{{element[displayedColumns[5]]}}">

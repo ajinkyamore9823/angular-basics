@@ -729,4 +729,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     console.log(`Performing search on column: ${column} with value: ${value}`);
   }
 
+  sortData(event) {
+    console.log('event',event);
+    
+  }
+
 }
