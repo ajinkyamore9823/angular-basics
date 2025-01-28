@@ -52,6 +52,10 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   @Output() selectionChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Input() isButtonDisabled: boolean;
   @Input() showSelection: boolean = false;
+  @Input() searchHeader: boolean = false;
+  @Input() headersFilters = [];
+  @Input() headerFiltersDisplay = []
+ 
   selectedPackageVersion: number;
   showFirstChildTable: boolean = false ;
   showSecondChildTable: boolean = true;
@@ -77,7 +81,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   authorities: any;
   showCancelBtn=false;
   showPlayBtn = false;
- 
+
   constructor(private router: Router,
     private changeDetectorRef: ChangeDetectorRef,private dialog: MatDialog, public intercom: IntercomService,
     public menuService: MenuService,
@@ -94,6 +98,10 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
       }
      
     }
+  }
+
+  onSearch(event, title) {
+
   }
 
   checkAuthorities() {
@@ -175,7 +183,6 @@ onResumeClicked(element: any): void {
           console.log('BatchRowClicked event emitted:', { element, index });
         }
         index++;
-        console.log("111", data);
       });
     }
   }
@@ -237,11 +244,11 @@ onResumeClicked(element: any): void {
     // jscpd:ignore-start
   */
   process(data) {
-    console.log("Data Process",data);
     if (!data || !data?.length) {
       console.error('Data is empty or undefined');
       return;
     }
+    
     const labels = Object.keys(data[0]);
     if (labels.indexOf('data') > -1) {
       labels.splice(labels.indexOf('data'), 1);

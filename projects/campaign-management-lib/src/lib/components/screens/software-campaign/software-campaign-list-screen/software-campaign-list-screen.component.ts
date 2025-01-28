@@ -104,6 +104,9 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   showApproveButton = false;
   authorities: any;
 
+  headersFilters = [];
+  headerFiltersDisplay = [];
+
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
   }
@@ -166,7 +169,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       {
         filterCriteria: `{\"$and\":[{\"customer_id\":${customerId}},{\"\content_type":\"SOFTWARE\"}]}`
       } as any, 0, 2000).subscribe((x: any) => {
-
+        
         x.content.sort((a: any, b: any) => b.createdOn.localeCompare(a.createdOn));
         this.clickedCampaignId = x.content[0].campaignId;
 
@@ -183,6 +186,11 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
             "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE": new Date(x.createdOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" })
           }
         });
+
+        // here - Creating search headers
+        this.headersFilters = ['select', 'title', 'description', 'targetType', 'deviceCount', 'status', 'createdBy', 'createdOn'];
+        this.hideSpecificSearchInputField(this.headersFilters);
+
         this.campaignDetails = this.campaignDataSource.data;
         this.campaignDataSource.data = PaginationComponent.processPages(this.campaignDataSource.data, this.PAGES, this.PER_PAGE)
         this.campaignDataSource.data = [...this.campaignDataSource.data]
@@ -200,6 +208,17 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       );
   }
 
+  hideSpecificSearchInputField(tempHeaders) {
+    this.headersFilters = this.headersFilters.map((x, i) => x + '_' + i);
+    this.headerFiltersDisplay = tempHeaders.map((item, i) => {
+      let tempObj = { displaySearch: false, columnName: item + '_' + i };
+      if (item !== 'select') {
+        tempObj = { displaySearch: true, columnName: item + '_' + i }
+      }
+      return tempObj;
+    });
+  }
+
   afterSelectingPageSize(event) {
     this.selectedPageSize = event.value;
     this.campaignDataSource.data = PaginationComponent.processPages(this.campaignDetails, this.PAGES, this.selectedPageSize)
@@ -210,7 +229,6 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   */
   getAllPackages() {
     this.packageVersionResourceService.getPackageVersionBySearchCriteriaUsingPOST({ filter_criteria: "{\"content_type\":\"SOFTWARE\"}" } as any,this.selectedCustomerId,null, 'APPROVED', 0, 1000).subscribe((x: any) => {
-      console.log("package data", x);
       x.content.sort((a, b) => b.updatedOn.localeCompare(a.updatedOn));
       this.packageDetails = x.content;
       this.packageDataSource.data = this.packageDetails.map((x: any) => {

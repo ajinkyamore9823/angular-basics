@@ -52,12 +52,15 @@
                   </div>
                 </div>
                 <div class="kamp-theme-pd-r-pd-l">
-                <lib-config-table (rowClicked)="campaignRowClicked($event)" *ngIf="filteredCampaignDataSource?.length || campaignDataSource.data[CURR_PAGE - 1]?.length"
-                  (selectionChanged)="onSelectionChanged($event)" (onCheckClicked)="onCheckClicked($event)"
-                  [dataSource]="filteredCampaignDataSource || campaignDataSource.data[CURR_PAGE - 1]"
-                  [forSoftware]='false'>
-
-
+                <lib-config-table *ngIf="filteredCampaignDataSource?.length || campaignDataSource.data[CURR_PAGE - 1]?.length"
+                                  [dataSource]="filteredCampaignDataSource || campaignDataSource.data[CURR_PAGE - 1]"
+                                  [forSoftware]='false'
+                                  [searchHeader]="true"
+                                  [headersFilters]="headersFilters"
+                                  [headerFiltersDisplay]="headerFiltersDisplay"
+                                  (rowClicked)="campaignRowClicked($event)"
+                                  (selectionChanged)="onSelectionChanged($event)" 
+                                  (onCheckClicked)="onCheckClicked($event)">
                 </lib-config-table>
               </div>
 

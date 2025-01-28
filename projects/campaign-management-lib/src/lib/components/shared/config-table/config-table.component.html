@@ -1,4 +1,4 @@
-<div class="kamp-mat-table">
+<div class="kamp-mat-table kamp-search-mat-table">
 <mat-table #table id="parentTable" [ngClass]="!forNewCampaign ? 'notForCampaign' : ''" [dataSource]="dataSource" multiTemplateDataRows>
 
   <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
@@ -232,8 +232,28 @@
       </div>
     </mat-cell>
   </ng-container>
-  <mat-header-row
-    *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-header-row *matHeaderRowDef="displayedColumns">
+  </mat-header-row>
+
+  <!-- new header for search  -->
+  <mat-header-row *matHeaderRowDef="headersFilters" class="mat-filter-row">
+  </mat-header-row>
+
+
+  <ng-container *ngFor="let headersFilter of headerFiltersDisplay; let i=index"
+                [matColumnDef]="headersFilter?.columnName">
+    <mat-header-cell *matHeaderCellDef [ngClass]="{'min-width-header': !(headersFilter?.displaySearch)}">
+      <mat-form-field *ngIf="headersFilter?.displaySearch"  class="search-field" 
+                    appearance="outline" class="search-field">
+          <input 
+            matInput 
+            [placeholder]="'Search '" 
+            (input)="onSearch($event, headersFilter?.columnName)" />
+      </mat-form-field>
+    </mat-header-cell>
+  </ng-container>
+
+    <!-- new header for search ends  -->
 
   <mat-row [ngClass]="forNewCampaign ? 'row-details' : ''"
     *matRowDef="let element; columns: displayedColumns;let i = dataIndex" (mouseenter)="mouseEnter(element)"
