@@ -725,11 +725,15 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   }
 
   performSearch(column: string, value: string): void {
-    // Fetch filtered data from the backend here
-    const selectedColumn = column.slice(0, column.lastIndexOf('_'));;
-    // extract column name to send the data 
-    console.log('seleted columns + its value',selectedColumn + ' ' + value);
-    
+    if (value !== '') {
+      value = value.replace(/^\s+/, '');
+      if (value.length >= 4) {
+        const selectedColumn = column.slice(0, column.lastIndexOf('_'));
+        console.log('seleted columns + its value', selectedColumn + ' ' + value);
+      }
+    } else if (value === '') {
+      console.log('seleted columns + its value', column + ' ' + value);
+    }
   }
 
   sortData(event) {
