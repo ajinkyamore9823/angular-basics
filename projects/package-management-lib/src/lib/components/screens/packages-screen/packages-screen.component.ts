@@ -47,7 +47,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     private translateService: TranslateService
   ) {
     this.searchSubject
-      .pipe(debounceTime(1000))
+      .pipe(debounceTime(500))
       .subscribe(({ column, value }) => {
         this.performSearch(column, value);
       });
@@ -726,7 +726,10 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
 
   performSearch(column: string, value: string): void {
     // Fetch filtered data from the backend here
-    console.log(`Performing search on column: ${column} with value: ${value}`);
+    const selectedColumn = column.slice(0, column.lastIndexOf('_'));;
+    // extract column name to send the data 
+    console.log('seleted columns + its value',selectedColumn + ' ' + value);
+    
   }
 
   sortData(event) {
