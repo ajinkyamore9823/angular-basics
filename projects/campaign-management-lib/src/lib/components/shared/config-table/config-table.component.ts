@@ -13,9 +13,9 @@ import { TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'lib-config-table',
   templateUrl: './config-table.component.html',
-   /*
-    // jscpd:ignore-start
-  */
+  /*
+   // jscpd:ignore-start
+ */
   styleUrls: ['./config-table.component.scss'],
   animations: [
     trigger('detailExpand', [
@@ -30,12 +30,12 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   MULTIPLE_SELECT_NOT_AVAILABLE = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.MULTIPLE_SELECT_NOT_AVAILABLE';
   FEATURE_COMING_SOON = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.FEATURE_COMING_SOON';
 
-   /*
-    // jscpd:ignore-end
-  */
+  /*
+   // jscpd:ignore-end
+ */
   @ViewChildren('innerTables') innerTables: any;
   @Input() downloadPackage: any;
- 
+
   @Input() dataSource: any;
   @Input() forSoftware = true;
   @Input() forDetails = true;
@@ -55,9 +55,9 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   @Input() searchHeader: boolean = false;
   @Input() headersFilters = [];
   @Input() headerFiltersDisplay = []
- 
+
   selectedPackageVersion: number;
-  showFirstChildTable: boolean = false ;
+  showFirstChildTable: boolean = false;
   showSecondChildTable: boolean = true;
   currentExpandedElement: any = null;
   isExpanded: boolean = false;
@@ -79,15 +79,15 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   selectedItems: any[] = [];
   isSelected: boolean = false;
   authorities: any;
-  showCancelBtn=false;
+  showCancelBtn = false;
   showPlayBtn = false;
 
   constructor(private router: Router,
-    private changeDetectorRef: ChangeDetectorRef,private dialog: MatDialog, public intercom: IntercomService,
+    private changeDetectorRef: ChangeDetectorRef, private dialog: MatDialog, public intercom: IntercomService,
     public menuService: MenuService,
     private translateService: TranslateService
-    ) { }
-   
+  ) { }
+
   ngAfterViewInit(): void {
     this.checkAuthorities();
     if (localStorage.getItem('selectedPackageVersionId') !== undefined) {
@@ -96,7 +96,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
         this.selectedPackageVersion = JSON.parse(storedData)['data']['packageVersionId'];
         this.packageSelected(JSON.parse(storedData));
       }
-     
+
     }
   }
 
@@ -111,8 +111,8 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   }
 
   ngOnInit(): void {
- console.log(this.forSoftware);
- 
+    console.log(this.forSoftware);
+
     this.process(this.dataSource);
     if (typeof this.openedElement === 'number') {
       this.expandedElement = -1; // this.openedElement; // parseInt(this.openedElement, 0);
@@ -122,60 +122,60 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
     this.expandedElement = -1;
   }
 
-//   onPlayClicked(element){
-// console.log("play button clicked",element)
+  //   onPlayClicked(element){
+  // console.log("play button clicked",element)
 
-//   }
+  //   }
 
-onPauseClicked(element: any): void {
-  let status = '';
-  if (element['CAMPAIGN STATUS'] === 'IN_PROGRESS') {
-    
-    status = 'PAUSED';
-  } else if (element['CAMPAIGN STATUS'] === 'PAUSED') {
-    
-    status = 'IN_PROGRESS';
+  onPauseClicked(element: any): void {
+    let status = '';
+    if (element['CAMPAIGN STATUS'] === 'IN_PROGRESS') {
+
+      status = 'PAUSED';
+    } else if (element['CAMPAIGN STATUS'] === 'PAUSED') {
+
+      status = 'IN_PROGRESS';
+    }
+
+    this.pauseButtonClicked.emit(element);
+    console.log("status", element)
   }
-  
-  this.pauseButtonClicked.emit(element);
-  console.log("status",element)
-}
-onStopClicked(element:any): void{
-  this.stopButtonClicked.emit(element);
-}
+  onStopClicked(element: any): void {
+    this.stopButtonClicked.emit(element);
+  }
 
-onCheckboxClicked(element:any): void {
-  this.onCheckClicked.emit(element);
-}
+  onCheckboxClicked(element: any): void {
+    this.onCheckClicked.emit(element);
+  }
 
 
-onResumeClicked(element: any): void {
-  let status = '';
-  if (element['CAMPAIGN STATUS'] === 'IN_PROGRESS') {
-   
-    status = 'PAUSED';
-  } else if (element['CAMPAIGN STATUS'] === 'PAUSED') {
-    
-    status = 'IN_PROGRESS';
+  onResumeClicked(element: any): void {
+    let status = '';
+    if (element['CAMPAIGN STATUS'] === 'IN_PROGRESS') {
+
+      status = 'PAUSED';
+    } else if (element['CAMPAIGN STATUS'] === 'PAUSED') {
+
+      status = 'IN_PROGRESS';
+    }
+
+    this.resumeButtonClicked.emit(element);
+    console.log("status", element)
   }
-  
-  this.resumeButtonClicked.emit(element);
-  console.log("status",element)
-}
-  onEventClicked(event){
-    event.stopPropagation(); 
+  onEventClicked(event) {
+    event.stopPropagation();
   }
-  parentRowClick(){
-    console.log("parent row click",this.dataSource[0].children)
+  parentRowClick() {
+    console.log("parent row click", this.dataSource[0].children)
   }
-  
+
   handleButtonClick(element: any, event: any) {
     console.log("inprogresssssss", element);
     event.stopPropagation();
-    
-    if (this.dataSource[0]['ORCHESTRATION TYPE'] === 'MANUAL' && 
-    element['BATCH STATUS'] !== 'in-progress' && 
-    element['BATCH STATUS'] !== 'successful' && element['ACTION'] !== false) {
+
+    if (this.dataSource[0]['ORCHESTRATION TYPE'] === 'MANUAL' &&
+      element['BATCH STATUS'] !== 'in-progress' &&
+      element['BATCH STATUS'] !== 'successful' && element['ACTION'] !== false) {
       let index = 0;
       this.dataSource[0].children2.forEach(data => {
         if (data.NAME === element.NAME) {
@@ -186,9 +186,9 @@ onResumeClicked(element: any): void {
       });
     }
   }
-  
+
   toggleRow(element: any, index: number) {
-   
+
     if (this.forSoftware) {
       element.submanifest && (element.submanifest as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
     }
@@ -206,10 +206,10 @@ onResumeClicked(element: any): void {
       } else {
         this.expandedElement = index;
       }
-    }   
+    }
     // element.children && (element.children as any).length ? (this.expandedElement = this.expandedElement === element ? null : element) : null;
   }
- 
+
   toggleSecondChildTable(element: any) {
     element.isExpanded = !element.isExpanded;
     if (element.isExpanded) {
@@ -221,7 +221,7 @@ onResumeClicked(element: any): void {
     this.dataSource[0].children2.forEach(data => {
       data.isExpanded = (this.currentExpandedElement !== null) && (data.NAME === this.currentExpandedElement.NAME);
     });
-  
+
     const index = this.dataSource[0].children2.indexOf(element);
     if (element.isExpanded) {
       this.batchRowClicked.emit({ element, index });
@@ -230,7 +230,7 @@ onResumeClicked(element: any): void {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-   
+
     console.log("datasource changed", this.dataSource)
     //if (this.forNewCampaign) {
     this.process(this.dataSource);
@@ -248,7 +248,7 @@ onResumeClicked(element: any): void {
       console.error('Data is empty or undefined');
       return;
     }
-    
+
     const labels = Object.keys(data[0]);
     if (labels.indexOf('data') > -1) {
       labels.splice(labels.indexOf('data'), 1);
@@ -270,7 +270,7 @@ onResumeClicked(element: any): void {
       } else {
         this.displayedColumns = [...labels, '#'];
       }
-     
+
       // if (data[0]?.children2?.length > 0) {
       //   this.innerDisplayedColumns2 = Object.keys(data[0]?.children2[0]);
       // }
@@ -281,15 +281,15 @@ onResumeClicked(element: any): void {
       }
 
       if (data[0]?.children?.length > 0) {
-       
+
         this.innerDisplayedColumns = Object.keys(data[0]?.children[0]);
-       
+
         this.changeDetectorRef.detectChanges()
       }
-     
+
     } else {
       this.displayedColumns = labels;
-     
+
     }
     return data;
   }
@@ -339,7 +339,7 @@ onResumeClicked(element: any): void {
     // jscpd:ignore-start
   */
   sort(property) {
-    this.isDesc = !this.isDesc; 
+    this.isDesc = !this.isDesc;
     // this.column = property;
     let direction = this.isDesc ? 1 : -1;
     this.dataSource.sort(function (a, b) {
@@ -372,9 +372,9 @@ onResumeClicked(element: any): void {
     //console.log("show checkbox",this.showCheckbox)
   }
 
-/*
-    // jscpd:ignore-start
-*/
+  /*
+      // jscpd:ignore-start
+  */
   selectAllToggle() {
     const updated_multiple_select_not_available = this.translateService.instant(this.MULTIPLE_SELECT_NOT_AVAILABLE);
     const updated_feature_coming_soon = this.translateService.instant(this.FEATURE_COMING_SOON);
@@ -396,7 +396,7 @@ onResumeClicked(element: any): void {
     this.isSelected = this.selectedItems.length > 0;
     this.selectionChanged.emit(this.isSelected); // Emit the selection state
   }
-  
+
   toggleSelection(element: any) {
     element.isSelected = !element.isSelected;
     if (element.isSelected) {
@@ -413,7 +413,13 @@ onResumeClicked(element: any): void {
   /*
     // jscpd:ignore-end
 */
-  
+
+  isSortable(column) {
+    return column === 'SELECT' ? false : true;
+    // console.log('res', res);
+    // return res;
+  }
+
 }
 
 
