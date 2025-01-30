@@ -727,7 +727,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   performSearch(column: string, value: string): void {
     if (value !== '') {
       value = value.replace(/^\s+/, '');
-      if (value.length >= 4) {
+      if (value.length >= 3) {
         const selectedColumn = column.slice(0, column.lastIndexOf('_'));
         console.log('seleted columns + its value', selectedColumn + ' ' + value);
       }

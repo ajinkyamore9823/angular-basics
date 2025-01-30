@@ -55,7 +55,7 @@
                 <lib-config-table *ngIf="filteredCampaignDataSource?.length || campaignDataSource.data[CURR_PAGE - 1]?.length"
                                   [dataSource]="filteredCampaignDataSource || campaignDataSource.data[CURR_PAGE - 1]"
                                   [forSoftware]='false'
-                                  [searchHeader]="true"
+                                  [searchHeader]="false"
                                   [headersFilters]="headersFilters"
                                   [headerFiltersDisplay]="headerFiltersDisplay"
                                   (rowClicked)="campaignRowClicked($event)"
