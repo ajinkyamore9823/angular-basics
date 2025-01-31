@@ -49,11 +49,13 @@
             {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.TOTAL' | translate}} {{totalPackage}} {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.PACKAGES' | translate}}
             </div>
 
-            <div class="search-wrapper mt-3">
-              <input class="search-input" placeholder="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SEARCH' | translate}}" type="search" [(ngModel)]="searchQuery"
+            <!-- <div class="search-wrapper mt-3"> -->
+              <!-- <input class="search-input" placeholder="{{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SEARCH' | translate}}" type="search" [(ngModel)]="searchQuery"
                 (ngModelChange)="applySearch()">
-              <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
-            </div>
+              <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon"> -->
+            <!-- </div> -->
+            <button class="kamp-secondary-button-with-border" (click)="clearAllSearchHeader()">Clear Search</button>
+              
           </div>
 
           
@@ -217,9 +219,12 @@
                     <mat-form-field *ngIf="headersFilter?.displaySearch"  class="search-field" 
                                   appearance="outline" class="search-field">
                         <input 
+                          type="search"
                           matInput 
-                          [placeholder]="'Search '" 
+                          [(ngModel)]="searchText[headersFilter?.columnName]" 
                           (input)="onSearch($event, headersFilter?.columnName)" />
+                        <mat-icon class="search-clear" *ngIf="searchText[headersFilter?.columnName]" 
+                        (click)="clearSearch(headersFilter?.columnName)">clear</mat-icon>
                     </mat-form-field>
                   </mat-header-cell>
                 </ng-container>

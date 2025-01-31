@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
@@ -8,6 +8,7 @@ import { ControlStyle } from 'azure-maps-control';
 import { COMPONENT_STATE, IntercomService, MenuService, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 import { forkJoin, Subscription } from 'rxjs';
+import { ConfigTableComponent } from '../../../shared/config-table/config-table.component';
 declare var bigInt;
 
 @Component({
@@ -61,7 +62,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   ]
 
   breadcrumb = "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.SOFTWARE_CAMPAIGN_MANAGEMENT > CAMPAIGN"
-
+  @ViewChild(ConfigTableComponent) configTable!: ConfigTableComponent;
   /*
     // jscpd:ignore-start
   */
@@ -211,9 +212,11 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   hideSpecificSearchInputField(tempHeaders) {
     this.headersFilters = this.headersFilters.map((x, i) => x + '_' + i);
     this.headerFiltersDisplay = tempHeaders.map((item, i) => {
-      let tempObj = { displaySearch: false, columnName: item + '_' + i };
-      if (item !== 'select') {
-        tempObj = { displaySearch: true, columnName: item + '_' + i }
+      let tempObj = { displaySearch: false, columnName: item + '_' + i, searchWidthMedium: false };
+      if (item === 'deviceCount') {
+        tempObj = { displaySearch: false, columnName: item + '_' + i, searchWidthMedium: true }
+      } else if (item !== 'select') {
+        tempObj = { displaySearch: true, columnName: item + '_' + i, searchWidthMedium: false }
       }
       return tempObj;
     });
@@ -429,6 +432,19 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   checkAuthorities() {
     this.authorities = this.menuService.getClickedMenuItemAuthorities();
     this.showApproveButton = this.authorities.includes('campaigns:approve-campaign');
+  }
+
+  onSearch(event) {
+    console.log('event',event);
+  }
+
+  clearSearch(columnName) {
+    console.log('columnName',columnName);
+  }
+
+  // here we are calling child component method to clear all search fields
+  clearAll() {
+    this.configTable.clearAllSearchHeader();
   }
   
 }

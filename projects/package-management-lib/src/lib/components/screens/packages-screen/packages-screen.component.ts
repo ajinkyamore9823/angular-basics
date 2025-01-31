@@ -56,6 +56,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   defaultDisplayedColumn: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
   headersFilters = this.displayedColumns.map((x, i) => x+'_'+i);
   headerFiltersDisplay = [];
+  searchText: { [key: string]: string } = {};
   // displayedColumns1: string[] = ['Search Action', 'Search Name', 'Search Description', 'Search Target Device', 'Search Status', 'Search Effective Date', 'Search Upload Information'];
 
   packageVersion: any;
@@ -719,6 +720,8 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     this.showMenuButtons = this.authorities.includes('packages:approve-package');
   }
 
+
+  // when user search anything from input field
   onSearch(event: Event, column: string): void {
     const inputValue = (event.target as HTMLInputElement).value;
     this.searchSubject.next({ column, value: inputValue });
@@ -736,9 +739,20 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     }
   }
 
+  // when user sort data
   sortData(event) {
-    console.log('event',event);
-    
+    console.log('event', event);
+  }
+
+  // when user clicks on clear button
+  clearSearch(columnName: string) {
+    this.searchText[columnName] = '';
+    this.performSearch(columnName, '');
+  }
+
+  // when user clicks on clear all search field
+  clearAllSearchHeader() {
+    Object.keys(this.searchText).forEach(key => this.searchText[key] = '');
   }
 
 }

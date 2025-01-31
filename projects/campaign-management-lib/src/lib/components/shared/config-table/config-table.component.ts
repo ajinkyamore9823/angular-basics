@@ -10,6 +10,7 @@ import { MatSort } from '@angular/material/sort';
 import { Address } from 'cluster';
 import { event } from 'jquery';
 import { TranslateService } from '@ngx-translate/core';
+import { Subject, debounceTime } from 'rxjs';
 @Component({
   selector: 'lib-config-table',
   templateUrl: './config-table.component.html',
@@ -49,6 +50,8 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   @Output() onCheckClicked: EventEmitter<any> = new EventEmitter<any>();
   @Output() batchRowClicked = new EventEmitter<any>();
   @Output() packageSelectedEvent = new EventEmitter<any>();
+  @Output() clearSearchInput = new EventEmitter<any>();
+  @Output() searchColumn = new EventEmitter<any>();
   @Output() selectionChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Input() isButtonDisabled: boolean;
   @Input() showSelection: boolean = false;
@@ -56,6 +59,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   @Input() headersFilters = [];
   @Input() headerFiltersDisplay = []
 
+  searchText: { [key: string]: string } = {};
   selectedPackageVersion: number;
   showFirstChildTable: boolean = false;
   showSecondChildTable: boolean = true;
@@ -81,12 +85,20 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   authorities: any;
   showCancelBtn = false;
   showPlayBtn = false;
+  searchSubject = new Subject<{ column: string; value: string }>();
+  deviceCount = 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_COUNT';
 
   constructor(private router: Router,
     private changeDetectorRef: ChangeDetectorRef, private dialog: MatDialog, public intercom: IntercomService,
     public menuService: MenuService,
     private translateService: TranslateService
-  ) { }
+  ) {
+    this.searchSubject
+      .pipe(debounceTime(500))
+      .subscribe(({ column, value }) => {
+        this.performSearch(column, value);
+      });
+  }
 
   ngAfterViewInit(): void {
     this.checkAuthorities();
@@ -100,9 +112,6 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
     }
   }
 
-  onSearch(event, title) {
-
-  }
 
   checkAuthorities() {
     this.authorities = this.menuService.getClickedMenuItemAuthorities();
@@ -416,8 +425,34 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
 
   isSortable(column) {
     return column === 'SELECT' ? false : true;
-    // console.log('res', res);
-    // return res;
+  }
+
+  // when user search anything from input field
+  onSearch(event: Event, column: string): void {
+    const inputValue = (event.target as HTMLInputElement).value;
+    this.searchSubject.next({ column, value: inputValue });
+  }
+
+  performSearch(column: string, value: string): void {
+    const selectedColumn = column.slice(0, column.lastIndexOf('_'));
+    if (value !== '') {
+      value = value.replace(/^\s+/, '');
+      if (value.length >= 3) {
+        this.searchColumn.emit({ column: selectedColumn, searchString: value });
+      }
+    } else if (value === '') {
+      this.searchColumn.emit({ column: selectedColumn, searchString: '' });
+    }
+  }
+
+  // when user clicks on clear button
+  clearSearch(columnName: string) {
+    this.clearSearchInput.emit(columnName);
+    this.searchText[columnName] = '';
+  }
+
+  clearAllSearchHeader() {
+    Object.keys(this.searchText).forEach(key => this.searchText[key] = '');
   }
 
 }
