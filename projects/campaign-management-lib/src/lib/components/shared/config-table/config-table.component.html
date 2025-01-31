@@ -32,7 +32,7 @@
 
         <mat-cell *matCellDef="let element;let i = dataIndex;" 
                   title="{{ element[column] }}"
-                  [ngClass]="{'medium-width-cell': column === deviceCount}">
+                  [ngClass]="{'medium-width-cell': column === deviceCount, 'align-center':column === deviceCount}">
 
           <mat-radio-group [(ngModel)]="selectedPackageVersion" (change)="packageSelected(element)"
             *ngIf="showSelection">

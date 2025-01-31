@@ -266,6 +266,21 @@ mat-column-firstColumn {
   }
 }
 
+.clear-button {
+  border-radius: 5px;
+  border: 1px solid #8F9193;
+  text-transform: none;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  padding: 7px 12px;
+  font-size: 16px;
+  .cross-image {
+    position: relative;
+    top: -1.5px;
+  }
+}
+
 
 .kamp-mat-table {
   padding: 5px 15px;

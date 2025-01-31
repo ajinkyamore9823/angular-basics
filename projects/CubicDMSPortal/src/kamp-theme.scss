@@ -1365,10 +1365,6 @@ ngb-popover-window {
   max-width: 140px;
 }
 
-.align-center {
-  justify-content: center;
-}
-
 .kamp-search-mat-table {
   .mat-header-cell, .mat-cell {
     flex: 1; /* Flex column widths */
@@ -1407,5 +1403,13 @@ ngb-popover-window {
     top: 5px;
     font-size: 20px;
     cursor: pointer;
+  }
+}
+
+.align-center {
+  justify-content: center;
+  .cut-text-class {
+    position: relative;
+    right: 15px;
   }
 }

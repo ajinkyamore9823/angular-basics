@@ -191,6 +191,10 @@ lib-config-table > #parentTable > mat-footer-row > mat-footer-cell:last-child {
   align-items: center;
   padding: 7px 12px;
   font-size: 16px;
+  .cross-image {
+    position: relative;
+    top: -1.5px;
+  }
 }
 
 
