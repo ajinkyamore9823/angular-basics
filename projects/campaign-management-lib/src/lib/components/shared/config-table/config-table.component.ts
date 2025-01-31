@@ -35,6 +35,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
    // jscpd:ignore-end
  */
   @ViewChildren('innerTables') innerTables: any;
+  @ViewChild(MatSort) sortVar!: MatSort;
   @Input() downloadPackage: any;
 
   @Input() dataSource: any;
@@ -452,6 +453,12 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   }
 
   clearAllSearchHeader() {
+    // clear sort
+    this.sortVar.active = '';
+    this.sortVar.direction = '';
+    this.sortVar.sortChange.emit();
+
+    // clear search
     Object.keys(this.searchText).forEach(key => this.searchText[key] = '');
   }
 

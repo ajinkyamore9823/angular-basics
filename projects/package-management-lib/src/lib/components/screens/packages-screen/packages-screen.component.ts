@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { Component, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageDataResourceService, AccountResourceService } from 'api-lib';
@@ -11,6 +11,7 @@ import { debounceTime, forkJoin, Subject, Subscription } from 'rxjs';
 import { PackageDataUpdateReqDTO } from 'api-lib/model/packageDataUpdateReqDTO';
 import { MatDialog } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
+import { MatSort } from '@angular/material/sort';
 
 
 @Component({
@@ -32,6 +33,7 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
   searchSubject = new Subject<{ column: string; value: string }>();
+  @ViewChild(MatSort) sortVar!: MatSort;
 
   constructor(
     private router: Router,
@@ -752,6 +754,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
 
   // when user clicks on clear all search field
   clearAllSearchHeader() {
+    this.sortVar.active = '';
+    this.sortVar.direction = '';
+    this.sortVar.sortChange.emit();
     Object.keys(this.searchText).forEach(key => this.searchText[key] = '');
   }
 
