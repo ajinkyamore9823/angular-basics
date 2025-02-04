@@ -1,6 +1,6 @@
 <div class="kamp-mat-table" [ngClass]="{'kamp-search-mat-table': searchHeader}">
   <mat-table #table [ngClass]="!forNewCampaign ? 'notForCampaign' : ''" 
-             [dataSource]="dataSource" multiTemplateDataRows matSort >
+             [dataSource]="dataSource" multiTemplateDataRows matSort (matSortChange)="onMatSortChange($event)">
 
     <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
       <div *ngIf="column != '#';else showE">

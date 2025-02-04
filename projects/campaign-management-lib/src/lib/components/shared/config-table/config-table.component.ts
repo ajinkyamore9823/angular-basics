@@ -6,7 +6,7 @@ import { MultipleSelectionPopupComponent } from '../multiple-selection-popup/mul
 import { Router } from '@angular/router';
 import { element } from 'protractor';
 import { MatTable, MatTableDataSource } from '@angular/material/table';
-import { MatSort } from '@angular/material/sort';
+import { MatSort, Sort } from '@angular/material/sort';
 import { Address } from 'cluster';
 import { event } from 'jquery';
 import { TranslateService } from '@ngx-translate/core';
@@ -460,6 +460,41 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
 
     // clear search
     Object.keys(this.searchText).forEach(key => this.searchText[key] = '');
+  }
+
+  // when user sort data
+  sortData(event, data) {
+    console.log('event', event, data);
+  }
+
+  onMatSortChange(event: Sort) {
+    if (event && event.active) {
+      const columnName = this.getColumnName(event?.active);
+      const sortDirection = event?.direction;
+      console.log('columnName:', columnName);
+      console.log('sortDirection:', sortDirection);
+    }
+  }
+
+  getColumnName(value: string): string {
+    switch (value) {
+      case 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME':
+        return 'title';
+      case 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION':
+        return 'description';
+      case 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPE':
+        return 'targetType';
+      case 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_COUNT':
+        return 'deviceCount';
+      case 'CAMPAIGN STATUS':
+        return 'status';
+      case 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY':
+        return 'createdBy';
+      case 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE':
+        return 'createdOn';
+      default:
+        return 'unknown';
+    }
   }
 
 }

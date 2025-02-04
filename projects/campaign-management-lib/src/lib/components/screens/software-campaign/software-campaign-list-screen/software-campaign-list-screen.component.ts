@@ -107,6 +107,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
 
   headersFilters = [];
   headerFiltersDisplay = [];
+  filterMap: { [key: string]: { field: string; value: string } } = {};
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -207,19 +208,6 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
           this.isFetchingData = false;
         }
       );
-  }
-
-  hideSpecificSearchInputField(tempHeaders) {
-    this.headersFilters = this.headersFilters.map((x, i) => x + '_' + i);
-    this.headerFiltersDisplay = tempHeaders.map((item, i) => {
-      let tempObj = { displaySearch: false, columnName: item + '_' + i, searchWidthMedium: false };
-      if (item === 'deviceCount') {
-        tempObj = { displaySearch: false, columnName: item + '_' + i, searchWidthMedium: true }
-      } else if (item !== 'select') {
-        tempObj = { displaySearch: true, columnName: item + '_' + i, searchWidthMedium: false }
-      }
-      return tempObj;
-    });
   }
 
   afterSelectingPageSize(event) {
@@ -434,8 +422,22 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     this.showApproveButton = this.authorities.includes('campaigns:approve-campaign');
   }
 
-  onSearch(event) {
-    console.log('event',event);
+  hideSpecificSearchInputField(tempHeaders) {
+    this.headersFilters = this.headersFilters.map((x, i) => x + '_' + i);
+    this.headerFiltersDisplay = tempHeaders.map((item, i) => {
+      let tempObj = { displaySearch: false, columnName: item + '_' + i, searchWidthMedium: false };
+      if (item === 'deviceCount') {
+        tempObj = { displaySearch: false, columnName: item + '_' + i, searchWidthMedium: true }
+      } else if (item !== 'select') {
+        tempObj = { displaySearch: true, columnName: item + '_' + i, searchWidthMedium: false }
+      }
+      return tempObj;
+    });
+  }
+
+  onSearch(response) {
+    this.createSearchPayload(response);
+    console.log('Updated filterMap:', this.filterMap);
   }
 
   clearSearch(columnName) {
@@ -445,6 +447,15 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   // here we are calling child component method to clear all search fields
   clearAll() {
     this.configTable.clearAllSearchHeader();
+  }
+
+  createSearchPayload(response: { column: string; searchString: string }) {
+    if (response?.column) {
+      this.filterMap[response.column] = {
+        field: response.column,
+        value: response.searchString,
+      };
+    }
   }
   
 }
