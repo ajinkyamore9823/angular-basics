@@ -53,6 +53,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   @Output() packageSelectedEvent = new EventEmitter<any>();
   @Output() clearSearchInput = new EventEmitter<any>();
   @Output() searchColumn = new EventEmitter<any>();
+  @Output() sortHeader = new EventEmitter<any>();
   @Output() selectionChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
   @Input() isButtonDisabled: boolean;
   @Input() showSelection: boolean = false;
@@ -470,9 +471,8 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   onMatSortChange(event: Sort) {
     if (event && event.active) {
       const columnName = this.getColumnName(event?.active);
-      const sortDirection = event?.direction;
-      console.log('columnName:', columnName);
-      console.log('sortDirection:', sortDirection);
+      const sortDirection = event?.direction || '';
+      this.sortHeader.emit({ direction: sortDirection, field: columnName });
     }
   }
 

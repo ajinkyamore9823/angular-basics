@@ -108,6 +108,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   headersFilters = [];
   headerFiltersDisplay = [];
   filterMap: { [key: string]: { field: string; value: string } } = {};
+  sortList = [];
 
   ngOnDestroy(): void {
     this.selectedCustomerSubscription.unsubscribe();
@@ -437,25 +438,40 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
 
   onSearch(response) {
     this.createSearchPayload(response);
-    console.log('Updated filterMap:', this.filterMap);
   }
 
   clearSearch(columnName) {
-    console.log('columnName',columnName);
+    const updatedColumn = columnName.substring(0, columnName.lastIndexOf('_'));
+    this.createSearchPayload({ column: updatedColumn, searchString: '' })
   }
 
   // here we are calling child component method to clear all search fields
   clearAll() {
     this.configTable.clearAllSearchHeader();
+    this.filterMap = {};
   }
 
   createSearchPayload(response: { column: string; searchString: string }) {
     if (response?.column) {
-      this.filterMap[response.column] = {
-        field: response.column,
-        value: response.searchString,
-      };
+      if (response.searchString !== '') {
+        this.filterMap[response.column] = {
+          field: response.column,
+          value: response.searchString,
+        };
+      } else {
+        delete this.filterMap[response.column]; // Remove the object if value is an empty string
+      }
     }
+    console.log('filterMap',this.filterMap);
+  }
+
+  sortData(event) {
+    if (event?.direction != '') {
+      this.sortList = [{ ...event }];
+    } else {
+      this.sortList = []
+    }
+    console.log('Sort Data', this.sortList);
   }
   
 }

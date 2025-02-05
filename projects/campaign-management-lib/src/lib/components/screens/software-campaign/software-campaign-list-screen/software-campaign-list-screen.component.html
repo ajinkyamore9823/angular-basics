@@ -63,6 +63,7 @@
                                   [headersFilters]="headersFilters"
                                   [headerFiltersDisplay]="headerFiltersDisplay"
                                   (searchColumn)="onSearch($event)"
+                                  (sortHeader)="sortData($event)"
                                   (clearSearchInput)="clearSearch($event)"
                                   (rowClicked)="campaignRowClicked($event)"
                                   (selectionChanged)="onSelectionChanged($event)" 
