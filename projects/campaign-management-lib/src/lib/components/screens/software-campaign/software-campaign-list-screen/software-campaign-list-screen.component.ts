@@ -76,29 +76,23 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   };
   selectedCustomer: any;
   activeSlide: any;
+  packageSearchModel: string;
+  campaignSearchModel: string;
+
+  // pagination settings
   PAGES = 1;
   PER_PAGE = 10;
   CURR_PAGE = 1;
-  packageSearchModel: string;
-  campaignSearchModel: string;
   selectedPageSize: number = 10;
   pageSizeOptions = [
-    {
-      value: "5"
-    },
-    {
-      value: "10"
-    },
-    {
-      value: "15"
-    },
-    {
-      value: "20"
-    },
-    {
-      value: "25"
-    }
+    { value: "5" },
+    { value: "10" },
+    { value: "15" },
+    { value: "20" },
+    { value: "25" }
   ];
+
+  
    /*
     // jscpd:ignore-end
   */
@@ -172,7 +166,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       {
         filterCriteria: `{\"$and\":[{\"customer_id\":${customerId}},{\"\content_type":\"SOFTWARE\"}]}`
       } as any, 0, 2000).subscribe((x: any) => {
-        
+
         x.content.sort((a: any, b: any) => b.createdOn.localeCompare(a.createdOn));
         this.clickedCampaignId = x.content[0].campaignId;
 
@@ -210,6 +204,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         }
       );
   }
+
+
 
   afterSelectingPageSize(event) {
     this.selectedPageSize = event.value;
@@ -423,6 +419,26 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     this.showApproveButton = this.authorities.includes('campaigns:approve-campaign');
   }
 
+  /*================================================
+   new search and sort, Pagination functionality 
+  ==================================================*/
+
+  getCampaignDatawithFilter() {
+    const customerId = this.selectedCustomerId;
+    const reqPayload = {
+      "contentType": "software",
+      "customerId": customerId,
+      "filterMap": this.filterMap,
+      "page": {
+        "page": 0,
+        "size": 10
+      },
+      "sortList": this.sortList
+    }
+
+    console.log('payload', reqPayload);
+  }
+
   hideSpecificSearchInputField(tempHeaders) {
     this.headersFilters = this.headersFilters.map((x, i) => x + '_' + i);
     this.headerFiltersDisplay = tempHeaders.map((item, i) => {
@@ -459,19 +475,21 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
           value: response.searchString,
         };
       } else {
-        delete this.filterMap[response.column]; // Remove the object if value is an empty string
+        delete this.filterMap[response.column];
       }
     }
-    console.log('filterMap',this.filterMap);
+    console.log('filterMap', this.filterMap);
+    this.getCampaignDatawithFilter();
   }
 
-  sortData(event) {
+  createSortPayload(event) {
     if (event?.direction != '') {
       this.sortList = [{ ...event }];
     } else {
       this.sortList = []
     }
     console.log('Sort Data', this.sortList);
+    this.getCampaignDatawithFilter();
   }
-  
+
 }

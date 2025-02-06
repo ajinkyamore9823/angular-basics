@@ -425,6 +425,11 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
     // jscpd:ignore-end
 */
 
+
+  /*================================================
+   new search and sort, Pagination functionality 
+  ==================================================*/
+
   isSortable(column) {
     return column === 'SELECT' ? false : true;
   }
