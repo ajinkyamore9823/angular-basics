@@ -106,7 +106,7 @@
                   </div>
 
                   <div class="px-3" *ngIf="FILTER_PAGES > 1">
-                    <pagination [pageCount]="FILTER_PAGES" [visiblePages]="FILTER_PER_PAGE"
+                    <pagination [pageCount]="FILTER_PAGES" [visiblePages]="FILTER_PER_PAGE" [currentPage]="FILTER_CURR_PAGE"
                       (afterPageSelected)="afterFilterPageSelected($event)">
                     </pagination>
                   </div>

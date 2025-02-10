@@ -1389,12 +1389,13 @@ ngb-popover-window {
   .header-row, .mat-filter-row {
     display: flex !important;
     align-items: center !important;
-    padding: 0 20px !important; /* Reset padding */
+    // padding: 0 20px !important; /* Reset padding */
   }
   
   .mat-filter-row .mat-header-cell {
     padding: 4px !important; /* Optional: Adjust padding for filters */
-    opacity: 0.6;
+    // opacity: 1;
+    font-family: var(--application-primary-font-regular);
   }
 
   .search-clear {
@@ -1412,4 +1413,33 @@ ngb-popover-window {
     position: relative;
     right: 15px;
   }
+}
+
+
+.kamp-search-div {
+
+  width: 100%;
+  display: flex;
+  border: 1px solid var(--input-border);
+  border-radius: 5px;
+  padding: 10px 12px;
+  align-items: center;
+
+  .kamp-search-input {
+    background: var(--input-background);
+    outline: none;
+    border: none;
+    color: var(--input-text-color);
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .kamp-search-clear-icon {
+    height: 20px;
+    width: 20px;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+
 }

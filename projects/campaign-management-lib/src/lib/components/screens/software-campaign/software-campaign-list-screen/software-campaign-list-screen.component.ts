@@ -497,6 +497,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   }
 
   onSearch(response) {
+    this.FILTER_CURR_PAGE = 1;
     this.createSearchPayload(response);
   }
 
