@@ -16,6 +16,12 @@
   /* Adjust the spacing between radio group and button container */
 }
 
+mat-cell:first-of-type, 
+mat-header-cell:first-of-type, 
+mat-footer-cell:first-of-type{
+  max-width: 85px;
+}
+
 .menu-option-wrapper {
   max-height: none !important;
 }
@@ -40,12 +46,11 @@ mat-column-firstColumn {
 }
 
 .package-screen-comp {
-  // width: 93vw;
+  width: 93vw;
   padding-top: 0px !important;
 
   .kamp-tab-outer-area{
     border-bottom: 1px solid #7b7b7b;
-    margin: 0 15px;
   }
 
   .relative-div {
@@ -265,25 +270,3 @@ mat-column-firstColumn {
     width: 100px;
   }
 }
-
-.clear-button {
-  border-radius: 5px;
-  border: 1px solid #8F9193;
-  text-transform: none;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  padding: 7px 12px;
-  font-size: 16px;
-  .cross-image {
-    position: relative;
-    top: -1.5px;
-  }
-}
-
-
-.kamp-mat-table {
-  padding: 5px 15px;
-}
-
-

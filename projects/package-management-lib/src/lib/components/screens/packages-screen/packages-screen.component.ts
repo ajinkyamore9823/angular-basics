@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { PackageVersionResourceService, DeviceControllerService, MessageDataReqDTO, FileUploadRequestResourceService, PackageDataResourceService, AccountResourceService } from 'api-lib';
@@ -7,11 +7,10 @@ import moment from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { HttpErrorResponse } from '@angular/common/http';
 import { LocalStorageService } from 'common-lib';
-import { debounceTime, forkJoin, Subject, Subscription } from 'rxjs';
+import { forkJoin, Subscription } from 'rxjs';
 import { PackageDataUpdateReqDTO } from 'api-lib/model/packageDataUpdateReqDTO';
 import { MatDialog } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
-import { MatSort } from '@angular/material/sort';
 
 
 @Component({
@@ -32,8 +31,6 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
-  searchSubject = new Subject<{ column: string; value: string }>();
-  @ViewChild(MatSort) sortVar!: MatSort;
 
   constructor(
     private router: Router,
@@ -47,20 +44,9 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     private dialog: MatDialog,
     public menuService: MenuService,
     private translateService: TranslateService
-  ) {
-    this.searchSubject
-      .pipe(debounceTime(500))
-      .subscribe(({ column, value }) => {
-        this.performSearch(column, value);
-      });
-  }
+  ) { }
   displayedColumns: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
   defaultDisplayedColumn: string[] = ['Action', 'Name', 'Description', 'Target Device', 'Status', 'Effective Date', 'Upload Information', ' '];
-  headersFilters = this.displayedColumns.map((x, i) => x+'_'+i);
-  headerFiltersDisplay = [];
-  searchText: { [key: string]: string } = {};
-  // displayedColumns1: string[] = ['Search Action', 'Search Name', 'Search Description', 'Search Target Device', 'Search Status', 'Search Effective Date', 'Search Upload Information'];
-
   packageVersion: any;
   // moment: any = moment_;
   dataSource = [];
@@ -105,9 +91,6 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
       value: "25"
     }
   ];
-
-  headerRow1 = ['header1'];
-
   isHierarchyDisabled = false;
   packageOptions = [
     {
@@ -238,9 +221,6 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
       ...opt,
       selected: this.defaultDisplayedColumn.includes(opt.value)
     }));
-
-    // hide search input for specific columns
-    this.hideSpecificSearchInputField();
   }
   /*
     // jscpd:ignore-end
@@ -253,31 +233,6 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   afterPageSelected(page) {
     console.log(page);
     this.CURR_PAGE = page;
-  }
-
-  hideSpecificSearchInputField() {
-    this.headerFiltersDisplay = this.displayedColumns.map((item, i) => {
-      let tempObj = { displaySearch: false, columnName: item + '_' + i };
-      if (item !== ' ' && item !== 'Action') {
-        tempObj = { displaySearch: true, columnName: item + '_' + i }
-      }
-      return tempObj;
-    });
-  }
-
-
-  /*============================================================== 
-  Reset search header and display array
-  because when we use Data View - Columns are newly added and removed based on that 
-  we need to display search input header field, hence we are doing reset and calling 
-  hideSpecificSearchInputField() again
-  ================================================================*/
-
-  resetSearchHeaderAndDisplay() {
-    this.headersFilters = [];
-    this.headerFiltersDisplay = [];
-    this.headersFilters = this.displayedColumns.map((x, i) => x+'_'+i);
-    this.hideSpecificSearchInputField();
   }
 
   onAddToCampaignClicked() {
@@ -488,11 +443,8 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
   afterSelectingDropdown(event) {
     if (event) {
       this.displayedColumns = [...event.split(',')];
-      // reset search header filter array and filter display array
-      this.resetSearchHeaderAndDisplay();
     } else {
       this.displayedColumns = [...this.defaultDisplayedColumn];
-      console.log("this.displayedColumns--- ELSE",this.displayedColumns);
     }
   }
 
@@ -720,44 +672,6 @@ export class PackagesScreenComponent implements OnInit, OnDestroy {
     this.showCreateButton = this.authorities.includes('packages:create-package');
     this.showUploadButton = this.authorities.includes('packages:upload-content');
     this.showMenuButtons = this.authorities.includes('packages:approve-package');
-  }
-
-
-  // when user search anything from input field
-  onSearch(event: Event, column: string): void {
-    const inputValue = (event.target as HTMLInputElement).value;
-    this.searchSubject.next({ column, value: inputValue });
-  }
-
-  performSearch(column: string, value: string): void {
-    if (value !== '') {
-      value = value.replace(/^\s+/, '');
-      if (value.length >= 3) {
-        const selectedColumn = column.slice(0, column.lastIndexOf('_'));
-        console.log('seleted columns + its value', selectedColumn + ' ' + value);
-      }
-    } else if (value === '') {
-      console.log('seleted columns + its value', column + ' ' + value);
-    }
-  }
-
-  // when user sort data
-  sortData(event) {
-    console.log('event', event);
-  }
-
-  // when user clicks on clear button
-  clearSearch(columnName: string) {
-    this.searchText[columnName] = '';
-    this.performSearch(columnName, '');
-  }
-
-  // when user clicks on clear all search field
-  clearAllSearchHeader() {
-    this.sortVar.active = '';
-    this.sortVar.direction = '';
-    this.sortVar.sortChange.emit();
-    Object.keys(this.searchText).forEach(key => this.searchText[key] = '');
   }
 
 }
