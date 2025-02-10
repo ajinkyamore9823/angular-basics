@@ -1413,3 +1413,31 @@ ngb-popover-window {
     right: 15px;
   }
 }
+
+
+.kamp-search-div {
+
+  width: 100%;
+  display: flex;
+  border: 1px solid var(--input-border);
+  border-radius: 5px;
+  padding: 10px 12px;
+  align-items: center;
+
+  .kamp-search-input {
+    background: var(--input-background);
+    outline: none;
+    border: none;
+    color: var(--input-text-color);
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .kamp-search-icon-clear {
+    height: 20px;
+    width: 20px;
+    font-size: 20px;
+  }
+
+
+}

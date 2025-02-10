@@ -1,20 +1,19 @@
 <div class="kamp-mat-table" [ngClass]="{'kamp-search-mat-table': searchHeader}">
-  <mat-table #table [ngClass]="!forNewCampaign ? 'notForCampaign' : ''" 
-             [dataSource]="dataSource" multiTemplateDataRows matSort (matSortChange)="onMatSortChange($event)">
+  <mat-table #table [ngClass]="!forNewCampaign ? 'notForCampaign' : ''" [dataSource]="dataSource" multiTemplateDataRows
+    matSort (matSortChange)="onMatSortChange($event)">
 
     <ng-container matColumnDef="{{column}}" *ngFor="let column of displayedColumns">
       <div *ngIf="column != '#';else showE">
         <mat-header-cell *matHeaderCellDef [ngClass]="{'medium-width-header': column === deviceCount}">
-        <!-- search header present -->
+          <!-- search header present -->
           <ng-container *ngIf="searchHeader">
-            <div *ngIf="isSortable(column); else noSort" mat-sort-header 
-                  (mouseenter)="showCheckboxEvent(true)" (mouseleave)="showCheckboxEvent(false)"
-                  [ngClass]="column === 'NAME' ? 'first-header' : ''">
+            <div *ngIf="isSortable(column); else noSort" mat-sort-header (mouseenter)="showCheckboxEvent(true)"
+              (mouseleave)="showCheckboxEvent(false)" [ngClass]="column === 'NAME' ? 'first-header' : ''">
               {{ column | translate | uppercase }}
             </div>
             <ng-template #noSort>
               <div (mouseenter)="showCheckboxEvent(true)" (mouseleave)="showCheckboxEvent(false)"
-                    [ngClass]="column === 'NAME' ? 'first-header' : ''">
+                [ngClass]="column === 'NAME' ? 'first-header' : ''">
                 {{ column | translate | uppercase }}
               </div>
             </ng-template>
@@ -23,16 +22,15 @@
           <!-- if no search header present -->
           <ng-container *ngIf="!searchHeader">
             <div (mouseenter)="showCheckboxEvent(true)" (mouseleave)="showCheckboxEvent(false)"
-                  [ngClass]="column === 'NAME' ? 'first-header' : ''">
+              [ngClass]="column === 'NAME' ? 'first-header' : ''">
               {{ column | translate | uppercase }}
             </div>
-            <img class="pl-10"  (click)="sort(column)" src="assets/img/sort.svg" />
+            <img class="pl-10" (click)="sort(column)" src="assets/img/sort.svg" />
           </ng-container>
         </mat-header-cell>
 
-        <mat-cell *matCellDef="let element;let i = dataIndex;" 
-                  title="{{ element[column] }}"
-                  [ngClass]="{'medium-width-cell': column === deviceCount, 'align-center':column === deviceCount}">
+        <mat-cell *matCellDef="let element;let i = dataIndex;" title="{{ element[column] }}"
+          [ngClass]="{'medium-width-cell': column === deviceCount, 'align-center':column === deviceCount}">
 
           <mat-radio-group [(ngModel)]="selectedPackageVersion" (change)="packageSelected(element)"
             *ngIf="showSelection">
@@ -252,16 +250,16 @@
 
       <ng-container *ngFor="let headersFilter of headerFiltersDisplay; let i=index"
         [matColumnDef]="headersFilter?.columnName">
-        <mat-header-cell *matHeaderCellDef 
-            [ngClass]="{'min-width-header': !(headersFilter?.displaySearch) && !(headersFilter?.searchWidthMedium),
+        <mat-header-cell *matHeaderCellDef [ngClass]="{'min-width-header': !(headersFilter?.displaySearch) && !(headersFilter?.searchWidthMedium),
                         'medium-width-header': (headersFilter?.searchWidthMedium)}">
-          <mat-form-field *ngIf="headersFilter?.displaySearch" class="search-field" appearance="outline"
-            class="search-field">
-            <input matInput [(ngModel)]="searchText[headersFilter?.columnName]"
-                            (input)="onSearch($event, headersFilter?.columnName)" />
-            <mat-icon class="search-clear" *ngIf="searchText[headersFilter?.columnName]" 
-                        (click)="clearSearch(headersFilter?.columnName)">clear</mat-icon>
-          </mat-form-field>
+
+          <div *ngIf="headersFilter?.displaySearch" class="kamp-search-div ct-search-out-div">
+            <input matInput [(ngModel)]="searchText[headersFilter?.columnName]" placeholder="Search"
+              (input)="onSearch($event, headersFilter?.columnName)" class="kamp-search-input" />
+            <mat-icon class="kamp-search-clear-icon" *ngIf="searchText[headersFilter?.columnName]"
+              (click)="clearSearch(headersFilter?.columnName)">clear</mat-icon>
+          </div>
+
         </mat-header-cell>
       </ng-container>
     </ng-container>
