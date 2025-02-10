@@ -182,6 +182,21 @@ lib-config-table > #parentTable > mat-footer-row > mat-footer-cell:last-child {
   width: 100px;
 }
 
+.clear-button {
+  border-radius: 5px;
+  border: 1px solid #8F9193;
+  text-transform: none;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  padding: 7px 12px;
+  font-size: 16px;
+  .cross-image {
+    position: relative;
+    top: -1.5px;
+  }
+}
+
 
 
 

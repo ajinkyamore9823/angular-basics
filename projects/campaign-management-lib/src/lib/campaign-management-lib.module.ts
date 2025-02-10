@@ -48,6 +48,9 @@ import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { CampaignChangeConfirmationPopupComponent } from './components/popups/campaign-change-confirmation-popup/campaign-change-confirmation-popup.component';
 import { CampaignConfirmationPopupComponent } from './components/popups/campaign-confirmation-popup/campaign-confirmation-popup.component';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSortModule } from '@angular/material/sort';
 
 @NgModule({
   declarations: [
@@ -101,8 +104,10 @@ import { CampaignConfirmationPopupComponent } from './components/popups/campaign
     NgxDatatableModule,
     NgbModule,
     NgbTooltipModule,
-    MatDialogModule
-
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSortModule
   ],
   exports: [
     CampaignManagementLibComponent,

@@ -16,6 +16,12 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
+import { MatSelectModule } from '@angular/material/select';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatDialogModule } from '@angular/material/dialog';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { MatSortModule } from '@angular/material/sort';
 /*
     // jscpd:ignore-start
   */
@@ -52,7 +58,14 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatListModule,
     MatPaginatorModule,
     MatRadioModule,
-    MatCheckboxModule
+    MatCheckboxModule,
+    MatSelectModule,
+    MatFormFieldModule,
+    MatInputModule,
+    NgbModule,
+    MatIconModule,
+    MatDialogModule,
+    MatSortModule
   ],
   exports: [
     PackageManagementLibComponent

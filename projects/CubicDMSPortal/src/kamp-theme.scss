@@ -1073,7 +1073,7 @@ ngb-popover-window {
     letter-spacing: .42px;
     line-height: 15px;
     text-transform: uppercase;
-    opacity: 0.5;
+    opacity: 0.7;
     font-family: var(--application-primary-font-medium);
   }
 
@@ -1351,4 +1351,65 @@ ngb-popover-window {
 .kamp-theme-pd-r-pd-l{
   padding-left: 15px;
   padding-right: 15px;
+}
+
+
+// below css is for when we use search table header 
+.min-width-cell, 
+.min-width-header {
+  max-width: 85px !important;
+}
+
+.medium-width-header,
+.medium-width-cell {
+  max-width: 140px;
+}
+
+.kamp-search-mat-table {
+  .mat-header-cell, .mat-cell {
+    flex: 1; /* Flex column widths */
+    text-align: center;
+    padding: 8px !important; /* Optional padding */
+  }  
+
+  .mat-filter-row {
+    background-color: transparent !important;
+    border-radius: 0px;
+    border-bottom: 1px solid rgba(109, 110, 112, 0.4);
+  
+    .mat-form-field-wrapper {
+      padding-bottom: 3px;
+    }
+  
+    .mat-form-field-appearance-outline .mat-form-field-infix {
+        padding: 0.6em 1.5em 0.8em 0px;
+    }
+  }
+
+  .header-row, .mat-filter-row {
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 20px !important; /* Reset padding */
+  }
+  
+  .mat-filter-row .mat-header-cell {
+    padding: 4px !important; /* Optional: Adjust padding for filters */
+    opacity: 0.6;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: -2px;
+    top: 5px;
+    font-size: 20px;
+    cursor: pointer;
+  }
+}
+
+.align-center {
+  justify-content: center;
+  .cut-text-class {
+    position: relative;
+    right: 15px;
+  }
 }
