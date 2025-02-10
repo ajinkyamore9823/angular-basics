@@ -59,7 +59,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   @Input() showSelection: boolean = false;
   @Input() searchHeader: boolean = false;
   @Input() headersFilters = [];
-  @Input() headerFiltersDisplay = []
+  @Input() headerFiltersDisplay = [];
 
   searchText: { [key: string]: string } = {};
   selectedPackageVersion: number;
@@ -260,7 +260,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
       return;
     }
 
-    const labels = Object.keys(data[0]);
+    const labels = Object.keys(data[0]);;
     if (labels.indexOf('data') > -1) {
       labels.splice(labels.indexOf('data'), 1);
     }
@@ -300,7 +300,6 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
 
     } else {
       this.displayedColumns = labels;
-
     }
     return data;
   }

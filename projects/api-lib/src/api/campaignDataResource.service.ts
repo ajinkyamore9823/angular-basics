@@ -31,6 +31,7 @@ import { CampaignSummaryDTO } from '../model/campaignSummaryDTO';
 import { CampaignApprovalReqDTO } from '../model/campaignApprovalReqDTO';
 import { ActiveCampaignRespDTO } from '../model/activeCampaignRespDTO';
 import { AlertsCampaignRespDTO } from '../model/alertsCampaignRespDTO';
+import { FilterSortRequestDTO } from '../model/filterSortRequestDTO';
 
 
 @Injectable()
@@ -542,6 +543,53 @@ export class CampaignDataResourceService {
         return this.httpClient.get<Array<AlertsCampaignRespDTO>>(`${this.basePath}/api/campaign/alerts`,
             {
                 params: queryParameters,
+                withCredentials: this.configuration.withCredentials,
+                headers: headers,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Get all campaign details by customer id and contentType
+     * This api get all campaign details by a filter criteria (customer id and contentType).  This api takes all the details from campaign_data and batch_detail tables and create a response DTO from it.  Device count is the total devices in a campaign and which are taken from batch details of campaign.
+     * @param filterSortRequestDTO filterSortRequestDTO
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public getAllCampaignDataByFilterCriteriaNewUsingPOST(filterSortRequestDTO: FilterSortRequestDTO, observe?: 'body', reportProgress?: boolean): Observable<PageOfCampaignResponseDTO>;
+    public getAllCampaignDataByFilterCriteriaNewUsingPOST(filterSortRequestDTO: FilterSortRequestDTO, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<PageOfCampaignResponseDTO>>;
+    public getAllCampaignDataByFilterCriteriaNewUsingPOST(filterSortRequestDTO: FilterSortRequestDTO, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<PageOfCampaignResponseDTO>>;
+    public getAllCampaignDataByFilterCriteriaNewUsingPOST(filterSortRequestDTO: FilterSortRequestDTO, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+
+        if (filterSortRequestDTO === null || filterSortRequestDTO === undefined) {
+            throw new Error('Required parameter filterSortRequestDTO was null or undefined when calling getAllCampaignDataByFilterCriteriaNewUsingPOST.');
+        }
+
+        let headers = this.defaultHeaders;
+
+        // to determine the Accept header
+        let httpHeaderAccepts: string[] = [
+            '*/*'
+        ];
+        const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        if (httpHeaderAcceptSelected != undefined) {
+            headers = headers.set('Accept', httpHeaderAcceptSelected);
+        }
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected != undefined) {
+            headers = headers.set('Content-Type', httpContentTypeSelected);
+        }
+
+        return this.httpClient.post<PageOfCampaignResponseDTO>(`${this.basePath}/api/campaign-data/filter-new`,
+            filterSortRequestDTO,
+            {
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,

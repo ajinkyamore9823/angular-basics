@@ -56,8 +56,8 @@
                   </button>
                 </div>
                 <div class="kamp-theme-pd-r-pd-l">
-                <lib-config-table *ngIf="filteredCampaignDataSource?.length || campaignDataSource.data[CURR_PAGE - 1]?.length"
-                                  [dataSource]="filteredCampaignDataSource || campaignDataSource.data[CURR_PAGE - 1]"
+                  <lib-config-table 
+                                  [dataSource]="filteredCampaignDataSource || campaignDataSource.data"
                                   [forSoftware]='false'
                                   [searchHeader]="true"
                                   [headersFilters]="headersFilters"
@@ -68,8 +68,8 @@
                                   (rowClicked)="campaignRowClicked($event)"
                                   (selectionChanged)="onSelectionChanged($event)" 
                                   (onCheckClicked)="onCheckClicked($event)">
-                </lib-config-table>
-              </div>
+                  </lib-config-table>
+                </div>
 
                 <h3 *ngIf="isFetchingData" class="p-1 px-5 no-records-found">
                   {{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.PLEASE_WAIT_CURRENTLY_FETCHING_SOFTWARE_CAMPAIGN' | translate}}
@@ -87,8 +87,8 @@
                   <div class="page-size-container">
                     <span class="page-size-title">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ROW_PER_PAGE'| translate}}</span>
                     <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="rows-per-page-dropdown"
-                      [options]="pageSizeOptions" [key]="'value'" (afterSelected)="afterSelectingPageSize($event)"
-                      [value]="selectedPageSize">
+                      [options]="filter_pageSizeOptions" [key]="'value'" (afterSelected)="afterSelectingFilterPageSize($event)"
+                      [value]="filter_selectedPageSize">
                     </app-dropdown>
                   </div>
                   <!-- </div> -->
@@ -105,9 +105,9 @@
                     </button>
                   </div>
 
-                  <div class="px-3" *ngIf="PAGES > 1">
-                    <pagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
-                      (afterPageSelected)="afterPageSelected($event)">
+                  <div class="px-3" *ngIf="FILTER_PAGES > 1">
+                    <pagination [pageCount]="FILTER_PAGES" [visiblePages]="FILTER_PER_PAGE"
+                      (afterPageSelected)="afterFilterPageSelected($event)">
                     </pagination>
                   </div>
                 </div>

@@ -72,14 +72,13 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     //onEditClicked: this.onEditClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
-    permissions:[UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN],
+    permissions: [UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN],
   };
   selectedCustomer: any;
   activeSlide: any;
   packageSearchModel: string;
   campaignSearchModel: string;
 
-  // pagination settings
   PAGES = 1;
   PER_PAGE = 10;
   CURR_PAGE = 1;
@@ -92,10 +91,21 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     { value: "25" }
   ];
 
-  
-   /*
-    // jscpd:ignore-end
-  */
+  // pagination settings
+  FILTER_PAGES = 1;
+  FILTER_PER_PAGE = 10;
+  FILTER_CURR_PAGE = 1;
+  filter_selectedPageSize: number = 10;
+  filter_pageSizeOptions = [
+    { value: "5" },
+    { value: "10" },
+    { value: "15" },
+    { value: "20" },
+    { value: "25" }
+  ];
+  /*
+   // jscpd:ignore-end
+ */
   showApproveButton = false;
   authorities: any;
 
@@ -113,6 +123,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data?.customerId
       this.getAllCampaigns();
+      this.getCampaignDatawithFilter();
     });
     this.intercom.setSelectedModule("software-mgmt")
 
@@ -170,31 +181,31 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         x.content.sort((a: any, b: any) => b.createdOn.localeCompare(a.createdOn));
         this.clickedCampaignId = x.content[0].campaignId;
 
-        this.campaignDataSource.data = x.content.map(x => {
-          return {
-            data: { id: x.campaignId },
-            "SELECT": '',
-            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME": x.title,
-            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION": (x.description === null || x.description === undefined) ? 'NA' : x.description,
-            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPE": x.targetType,
-            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_COUNT": x.deviceCount,
-            "CAMPAIGN STATUS": x.status,
-            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY": x.createdBy,
-            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE": new Date(x.createdOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" })
-          }
-        });
+        // this.campaignDataSource.data = x.content.map(x => {
+        //   return {
+        //     data: { id: x.campaignId },
+        //     "SELECT": '',
+        //     "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME": x.title,
+        //     "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION": (x.description === null || x.description === undefined) ? 'NA' : x.description,
+        //     "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPE": x.targetType,
+        //     "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_COUNT": x.deviceCount,
+        //     "CAMPAIGN STATUS": x.status,
+        //     "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY": x.createdBy,
+        //     "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE": new Date(x.createdOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" })
+        //   }
+        // });
 
-        // here - Creating search headers
-        this.headersFilters = ['select', 'title', 'description', 'targetType', 'deviceCount', 'status', 'createdBy', 'createdOn'];
-        this.hideSpecificSearchInputField(this.headersFilters);
+        // // here - Creating search headers
+        // this.headersFilters = ['select', 'title', 'description', 'targetType', 'deviceCount', 'status', 'createdBy', 'createdOn'];
+        // this.hideSpecificSearchInputField(this.headersFilters);
 
-        this.campaignDetails = this.campaignDataSource.data;
-        this.campaignDataSource.data = PaginationComponent.processPages(this.campaignDataSource.data, this.PAGES, this.PER_PAGE)
-        this.campaignDataSource.data = [...this.campaignDataSource.data]
-        this.PAGES = this.campaignDataSource.data.length;
-        this.totalPackage = this.campaignDetails.length;
-        this.anyCheckboxSelected();
-        this.onCheckClicked(this.clickedCampaignId);
+        // this.campaignDetails = this.campaignDataSource.data;
+        // this.campaignDataSource.data = PaginationComponent.processPages(this.campaignDataSource.data, this.PAGES, this.PER_PAGE)
+        // this.campaignDataSource.data = [...this.campaignDataSource.data]
+        // this.PAGES = this.campaignDataSource.data.length;
+        // this.totalPackage = this.campaignDetails.length;
+        // this.anyCheckboxSelected();
+        // this.onCheckClicked(this.clickedCampaignId);
       },
         (error) => {
           console.error("Error fetching campaign data:", error);
@@ -430,13 +441,46 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
       "customerId": customerId,
       "filterMap": this.filterMap,
       "page": {
-        "page": 0,
-        "size": 10
+        "page": (this.FILTER_CURR_PAGE - 1),
+        "size": this.filter_selectedPageSize
       },
       "sortList": this.sortList
     }
 
-    console.log('payload', reqPayload);
+    this.campaignResourceService.getAllCampaignDataByFilterCriteriaNewUsingPOST(reqPayload).subscribe(
+      (response) => {
+        this.campaignDataSource.data = [];
+        this.clickedCampaignId = response.content[0].campaignId;
+        this.campaignDataSource.data = response.content.map(x => {
+          return {
+            data: { id: x.campaignId },
+            "SELECT": '',
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME": x.title,
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION": (x.description === null || x.description === undefined) ? 'NA' : x.description,
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPE": x.targetType,
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_COUNT": x.deviceCount,
+            "CAMPAIGN STATUS": x.status,
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY": x.createdBy,
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE": new Date(x.createdOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" })
+          }
+        });
+
+        // here - Creating search headers
+        this.headersFilters = ['select', 'title', 'description', 'targetType', 'deviceCount', 'status', 'createdBy', 'createdOn'];
+        this.hideSpecificSearchInputField(this.headersFilters);
+
+        this.campaignDetails = this.campaignDataSource.data;
+        this.campaignDataSource.data = [...this.campaignDataSource.data];
+        this.FILTER_PAGES = response?.totalPages;
+        this.totalPackage = response?.totalElements;
+        this.anyCheckboxSelected();
+        this.onCheckClicked(this.clickedCampaignId);
+
+      },
+      (error) => {
+        console.error("Error fetching campaign data:", error);
+      }
+    );
   }
 
   hideSpecificSearchInputField(tempHeaders) {
@@ -465,6 +509,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   clearAll() {
     this.configTable.clearAllSearchHeader();
     this.filterMap = {};
+    this.sortList = [];
+    this.getCampaignDatawithFilter();
   }
 
   createSearchPayload(response: { column: string; searchString: string }) {
@@ -478,7 +524,6 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         delete this.filterMap[response.column];
       }
     }
-    console.log('filterMap', this.filterMap);
     this.getCampaignDatawithFilter();
   }
 
@@ -488,7 +533,16 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     } else {
       this.sortList = []
     }
-    console.log('Sort Data', this.sortList);
+    this.getCampaignDatawithFilter();
+  }
+
+  afterFilterPageSelected(page: any) {
+    this.FILTER_CURR_PAGE = page;
+    this.getCampaignDatawithFilter();
+  }
+
+  afterSelectingFilterPageSize(event) {
+    this.filter_selectedPageSize = event.value;
     this.getCampaignDatawithFilter();
   }
 
