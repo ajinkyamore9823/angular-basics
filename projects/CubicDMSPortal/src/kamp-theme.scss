@@ -1389,12 +1389,12 @@ ngb-popover-window {
   .header-row, .mat-filter-row {
     display: flex !important;
     align-items: center !important;
-    padding: 0 20px !important; /* Reset padding */
+    // padding: 0 20px !important; /* Reset padding */
   }
   
   .mat-filter-row .mat-header-cell {
     padding: 4px !important; /* Optional: Adjust padding for filters */
-    opacity: 0.6;
+    // opacity: 0.6;
   }
 
   .search-clear {
