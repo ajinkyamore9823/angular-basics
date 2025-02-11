@@ -9,6 +9,7 @@ import { COMPONENT_STATE, IntercomService, MenuService, PopupComponent, TOASTER_
 import { PaginationComponent } from 'common-lib';
 import { forkJoin, Subscription } from 'rxjs';
 import { ConfigTableComponent } from '../../../shared/config-table/config-table.component';
+import moment from 'moment';
 declare var bigInt;
 
 @Component({
@@ -461,7 +462,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
             "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_COUNT": x.deviceCount,
             "CAMPAIGN STATUS": x.status,
             "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY": x.createdBy,
-            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE": new Date(x.createdOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" })
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE": moment.parseZone(x.createdOn).format('MMM D YYYY hh:mm:ss A')
           }
         });
 
