@@ -1127,7 +1127,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.nearRealTimeDeviceLogsResourceService.getNearRealTimeDeviceLogsUsingGET().subscribe((resp: any) => {
       this.dataLogFiles = resp.blobDetailDTOList;
 
-      resp.blobDetailDTOList.forEach(ele => {
+      resp.blobDetailDTOList?.forEach(ele => {
         let ind = this.blobFilesOfVehicle.findIndex(data => data.fileName === ele.fileName && data.fileUrl === ele.fileUrl);
         if (ind === -1) {
           this.blobFilesOfVehicle.push(ele);
