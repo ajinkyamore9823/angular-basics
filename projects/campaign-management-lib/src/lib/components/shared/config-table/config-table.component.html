@@ -254,7 +254,7 @@
                         'medium-width-header': (headersFilter?.searchWidthMedium)}">
 
           <div *ngIf="headersFilter?.displaySearch" class="kamp-search-div ct-search-out-div">
-            <input matInput [(ngModel)]="searchText[headersFilter?.columnName]" placeholder="Search"
+            <input matInput [(ngModel)]="searchText[headersFilter?.columnName]"
               (input)="onSearch($event, headersFilter?.columnName)" class="kamp-search-input" />
             <mat-icon class="kamp-search-clear-icon" *ngIf="searchText[headersFilter?.columnName]"
               (click)="clearSearch(headersFilter?.columnName)">clear</mat-icon>

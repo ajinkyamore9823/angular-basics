@@ -1394,7 +1394,8 @@ ngb-popover-window {
   
   .mat-filter-row .mat-header-cell {
     padding: 4px !important; /* Optional: Adjust padding for filters */
-    // opacity: 0.6;
+    // opacity: 1;
+    font-family: var(--application-primary-font-regular);
   }
 
   .search-clear {

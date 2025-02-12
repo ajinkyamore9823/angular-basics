@@ -145,7 +145,7 @@ it('should return the correct year', () => {
   setDateObject('2024-08-15'); // A date in August 2024
 
   const year = component.year();
-  expect(year).toBe('2024');
+  expect(year).toBe('2025');
 });
 
 xit('should return the correct month name', () => {

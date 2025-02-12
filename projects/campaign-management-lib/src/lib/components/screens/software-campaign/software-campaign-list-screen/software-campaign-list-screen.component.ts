@@ -9,6 +9,7 @@ import { COMPONENT_STATE, IntercomService, MenuService, PopupComponent, TOASTER_
 import { PaginationComponent } from 'common-lib';
 import { forkJoin, Subscription } from 'rxjs';
 import { ConfigTableComponent } from '../../../shared/config-table/config-table.component';
+import moment from 'moment';
 declare var bigInt;
 
 @Component({
@@ -115,14 +116,13 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   sortList = [];
 
   ngOnDestroy(): void {
-    this.selectedCustomerSubscription.unsubscribe();
+    this.selectedCustomerSubscription?.unsubscribe();
   }
 
   ngOnInit(): void {
     this.intercom.setComponentState('lib-customer-selection-dropdown', COMPONENT_STATE.SHOW);
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data?.customerId
-      this.getAllCampaigns();
       this.getCampaignDatawithFilter();
     });
     this.intercom.setSelectedModule("software-mgmt")
@@ -142,7 +142,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   afterTabSelected(label) {
     this.activeSlide = label;
     if (this.activeSlide === "Campaign") {
-      this.getAllCampaigns();
+      this.getCampaignDatawithFilter()
       // this.breadcrumb = "Configuration Tables Campaign Management > Campaign"
     } else {
       //this.breadcrumb = "Configuration Tables Campaign Management > Packages"
@@ -163,60 +163,6 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     this.router.navigateByUrl(`/screens/remote-software-management/software-details/${event.element.data.id}`);
 
   }
-
-  getAllCampaigns() {
-    this.campaignDetails = [];
-    this.campaignDataSource.data = [];
-    this.PAGES = 0;
-    this.totalPackage = 0;
-    this.isFetchingData = true;
-
-    let customerId;
-    customerId = this.selectedCustomerId;
-    this.campaignResourceService.getAllCampaignDataByFilterCriteriaUsingPOST(
-      {
-        filterCriteria: `{\"$and\":[{\"customer_id\":${customerId}},{\"\content_type":\"SOFTWARE\"}]}`
-      } as any, 0, 2000).subscribe((x: any) => {
-
-        x.content.sort((a: any, b: any) => b.createdOn.localeCompare(a.createdOn));
-        this.clickedCampaignId = x.content[0].campaignId;
-
-        // this.campaignDataSource.data = x.content.map(x => {
-        //   return {
-        //     data: { id: x.campaignId },
-        //     "SELECT": '',
-        //     "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.NAME": x.title,
-        //     "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DESCRIPTION": (x.description === null || x.description === undefined) ? 'NA' : x.description,
-        //     "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.TARGET_DEVICE_TYPE": x.targetType,
-        //     "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_COUNT": x.deviceCount,
-        //     "CAMPAIGN STATUS": x.status,
-        //     "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY": x.createdBy,
-        //     "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE": new Date(x.createdOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" })
-        //   }
-        // });
-
-        // // here - Creating search headers
-        // this.headersFilters = ['select', 'title', 'description', 'targetType', 'deviceCount', 'status', 'createdBy', 'createdOn'];
-        // this.hideSpecificSearchInputField(this.headersFilters);
-
-        // this.campaignDetails = this.campaignDataSource.data;
-        // this.campaignDataSource.data = PaginationComponent.processPages(this.campaignDataSource.data, this.PAGES, this.PER_PAGE)
-        // this.campaignDataSource.data = [...this.campaignDataSource.data]
-        // this.PAGES = this.campaignDataSource.data.length;
-        // this.totalPackage = this.campaignDetails.length;
-        // this.anyCheckboxSelected();
-        // this.onCheckClicked(this.clickedCampaignId);
-      },
-        (error) => {
-          console.error("Error fetching campaign data:", error);
-        },
-        () => {
-          this.isFetchingData = false;
-        }
-      );
-  }
-
-
 
   afterSelectingPageSize(event) {
     this.selectedPageSize = event.value;
@@ -279,7 +225,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
 
   onCheckClicked(event) {
     console.log("this.onCheckClicked(clickedCampaignId)", event);
-    const clickedCampaignId = event.data?.id;
+    const clickedCampaignId = event?.data?.id;
     const isSelected = this.selectedItems.some(item => item.data.id === clickedCampaignId);
 
     if (!isSelected) {
@@ -337,7 +283,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         setTimeout(() => {
           dialogRefSuccess.close();
         }, 3000);
-        this.getAllCampaigns();
+        this.getCampaignDatawithFilter();
       },
       (error) => {
         console.error('Error occurred while approving campaigns:', error);
@@ -359,7 +305,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     setTimeout(() => {
       dialogRefError.close();
     }, 2000);
-    this.getAllCampaigns();
+    this.getCampaignDatawithFilter();
   }
 
   /*
@@ -398,7 +344,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         setTimeout(() => {
           dialogRefSuccess.close();
         }, 3000);
-        this.getAllCampaigns();
+        this.getCampaignDatawithFilter();
       },
       (error) => {
         console.error('Error occurred while rejecting campaigns:', error);
@@ -450,7 +396,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     this.campaignResourceService.getAllCampaignDataByFilterCriteriaNewUsingPOST(reqPayload).subscribe(
       (response) => {
         this.campaignDataSource.data = [];
-        this.clickedCampaignId = response.content[0].campaignId;
+        this.clickedCampaignId = response.content[0]?.campaignId;
         this.campaignDataSource.data = response.content.map(x => {
           return {
             data: { id: x.campaignId },
@@ -461,7 +407,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
             "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DEVICE_COUNT": x.deviceCount,
             "CAMPAIGN STATUS": x.status,
             "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.CREATED_BY": x.createdBy,
-            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE": new Date(x.createdOn).toLocaleTimeString('en-US', { year: "numeric", month: "short", day: "numeric" })
+            "SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.NEW_CAMPAIGN.DATE": moment.parseZone(x.createdOn).format('MMM D YYYY hh:mm:ss A')
           }
         });
 
