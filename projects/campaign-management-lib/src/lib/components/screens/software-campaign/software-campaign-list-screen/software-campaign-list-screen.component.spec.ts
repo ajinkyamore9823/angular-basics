@@ -637,5 +637,72 @@ describe('SoftwareCampaignListScreenComponent', () => {
         expect(dates[0]).toBeGreaterThan(dates[1]);
       });
     });
+
+    it('should call createSearchPayload and reset FILTER_CURR_PAGE on onSearch', () => {
+      const response = {};
+      spyOn(component, 'createSearchPayload');
+      component.onSearch(response);
+      expect(component.createSearchPayload).toHaveBeenCalledTimes(1);
+      expect(component.createSearchPayload).toHaveBeenCalledWith(response);
+      expect(component.FILTER_CURR_PAGE).toBe(1);
+    });
+
+    it('should call createSearchPayload with updated column and empty search string on clearSearch', () => {
+      const columnName = 'column_name_test';
+      const updatedColumn = columnName.substring(0, columnName.lastIndexOf('_'));
+      spyOn(component, 'createSearchPayload');
+      component.clearSearch(columnName);
+      expect(component.createSearchPayload).toHaveBeenCalledTimes(1);
+      expect(component.createSearchPayload).toHaveBeenCalledWith({ column: updatedColumn, searchString: '' });
+    });
+
+    it('should call clearAll method', () => {
+      spyOn(component, 'getCampaignDatawithFilter');
+      component.clearAll();
+      expect(component.getCampaignDatawithFilter).toHaveBeenCalled();
+    });
+
+    it('should call createSearchPayload method when column is present and searchString is not blank', () => {
+      spyOn(component, 'getCampaignDatawithFilter');
+      const response = { column: 'title', searchString: 'package' };
+      component.createSearchPayload(response);
+      expect(component.getCampaignDatawithFilter).toHaveBeenCalled();
+    });
+
+    it('should call createSearchPayload method when column is present and searchString contains blank value ', () => {
+      spyOn(component, 'getCampaignDatawithFilter');
+      const response = { column: 'title', searchString: '' };
+      component.createSearchPayload(response);
+      expect(component.getCampaignDatawithFilter).toHaveBeenCalled();
+    });
+
+    it('should call createSortPayload method when direction is either Asc or Desc ', () => {
+      spyOn(component, 'getCampaignDatawithFilter');
+      const event = { direction: 'desc' };
+      component.createSortPayload(event);
+      expect(component.getCampaignDatawithFilter).toHaveBeenCalled();
+    });
+
+    it('should call createSortPayload method when direction field contains blank value ', () => {
+      spyOn(component, 'getCampaignDatawithFilter');
+      const event = { direction: '' };
+      component.createSortPayload(event);
+      expect(component.getCampaignDatawithFilter).toHaveBeenCalled();
+    });
+
+    it('should update FILTER_CURR_PAGE and call getCampaignDatawithFilter on afterFilterPageSelected', () => {
+      spyOn(component, 'getCampaignDatawithFilter');
+      const page = 0;
+      component.afterFilterPageSelected(page);
+      expect(component.FILTER_CURR_PAGE).toBe(page);
+      expect(component.getCampaignDatawithFilter).toHaveBeenCalled();
+    });
+
+    it('should update filter_selectedPageSize and call getCampaignDatawithFilter on afterSelectingFilterPageSize', () => {
+      spyOn(component, 'getCampaignDatawithFilter');
+      const event = { value: 0 };
+      component.afterSelectingFilterPageSize(event);
+      expect(component.getCampaignDatawithFilter).toHaveBeenCalled();
+    });
 });
 
