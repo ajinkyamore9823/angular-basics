@@ -467,10 +467,6 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
     Object.keys(this.searchText).forEach(key => this.searchText[key] = '');
   }
 
-  // when user sort data
-  sortData(event, data) {
-    console.log('event', event, data);
-  }
 
   onMatSortChange(event: Sort) {
     if (event && event.active) {

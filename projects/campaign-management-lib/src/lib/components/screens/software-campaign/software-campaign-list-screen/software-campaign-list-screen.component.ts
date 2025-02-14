@@ -456,7 +456,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
 
   // here we are calling child component method to clear all search fields
   clearAll() {
-    this.configTable.clearAllSearchHeader();
+    this.configTable?.clearAllSearchHeader();
     this.filterMap = {};
     this.sortList = [];
     this.getCampaignDatawithFilter();
