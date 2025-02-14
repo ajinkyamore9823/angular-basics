@@ -84,7 +84,7 @@
                   <!-- <div class="container"> -->
 
 
-                  <div class="page-size-container" *ngIf="this.campaignDataSource?.data?.length">
+                  <div class="page-size-container">
                     <span class="page-size-title">{{'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.ROW_PER_PAGE'| translate}}</span>
                     <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="rows-per-page-dropdown"
                       [options]="filter_pageSizeOptions" [key]="'value'" (afterSelected)="afterSelectingFilterPageSize($event)"
