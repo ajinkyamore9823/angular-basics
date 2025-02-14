@@ -395,9 +395,10 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
 
     this.campaignResourceService.getAllCampaignDataByFilterCriteriaNewUsingPOST(reqPayload).subscribe(
       (response) => {
+        this.isFetchingData = false;
         this.campaignDataSource.data = [];
         this.clickedCampaignId = response.content[0]?.campaignId;
-        this.campaignDataSource.data = response.content.map(x => {
+        this.campaignDataSource.data = response.content?.map(x => {
           return {
             data: { id: x.campaignId },
             "SELECT": '',
@@ -424,6 +425,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
 
       },
       (error) => {
+        this.isFetchingData = false;
         console.error("Error fetching campaign data:", error);
       }
     );
