@@ -60,7 +60,7 @@ import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
 import { MatMenuModule } from '@angular/material/menu';
-import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { VehicleComponentListComponent } from './screens/vehicle-component-list/vehicle-component-list.component';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { DownloadPopupComponent } from './components/download-popup/download-popup.component';
@@ -146,6 +146,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatMenuModule,
     NgbModule,
     MatProgressBarModule,
+    NgbTooltipModule,
     NgxDatatableModule.forRoot({
       messages: {
         emptyMessage: '', // Message to show when array is presented, but contains no values

@@ -120,3 +120,4 @@ export * from './lib/kpit-component/guards/roleAuthority.guard';
 export * from './lib/popups/success-popup/success-popup.component';
 export * from './lib/popups/error-popup/error-popup.component';
 export * from './lib/atoms/calender-range-picker/calender-range-picker.component';
+export * from './lib/kpit-component/custom-directives/restrict-start-space-for-input.directive';
