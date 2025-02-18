@@ -1,14 +1,12 @@
 import { ComponentFixture, discardPeriodicTasks, fakeAsync, TestBed, tick } from '@angular/core/testing';
-import { ChangeDetectorRef, NO_ERRORS_SCHEMA } from '@angular/core';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 import { SoftwareCampaignListScreenComponent } from './software-campaign-list-screen.component';
 import { PackageVersionResourceService, CampaignDataResourceService } from 'api-lib';
 import { COMPONENT_STATE, IntercomService, MenuService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
-import { MatTableDataSource } from '@angular/material/table';
-import { HttpResponse } from '@angular/common/http';
 import { ConfigTableComponent } from '../../../shared/config-table/config-table.component';
 
 describe('SoftwareCampaignListScreenComponent', () => {

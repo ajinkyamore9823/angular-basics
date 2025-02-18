@@ -421,9 +421,6 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
       this.selectedCampaignsId.splice(ind,1);
     }
 
-    console.log("Selected items in table:", this.selectedCampaignsId);
-
-
 
     element.isSelected = !element.isSelected;
     if (element.isSelected) {
