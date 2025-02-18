@@ -271,7 +271,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
           },
         });
         this.selectedItems = [];
-        this.configTable.clearSelectedCampaigns();
+        this.configTable?.clearSelectedCampaigns();
         setTimeout(() => {
           dialogRefSuccess.close();
         }, 3000);
@@ -330,7 +330,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
           },
         });
         this.selectedItems = [];
-        this.configTable.clearSelectedCampaigns();
+        this.configTable?.clearSelectedCampaigns();
         setTimeout(() => {
           dialogRefSuccess.close();
         }, 3000);
