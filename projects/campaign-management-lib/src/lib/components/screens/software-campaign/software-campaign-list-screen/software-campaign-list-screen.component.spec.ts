@@ -211,33 +211,7 @@ describe('SoftwareCampaignListScreenComponent', () => {
     });
   });
    
-    describe('onSelectionChanged', () => {
-      it('should update isSelected value', () => {
-        component.onSelectionChanged(true);
-        expect(component.isSelected).toBe(true);
    
-        component.onSelectionChanged(false);
-        expect(component.isSelected).toBe(false);
-      });
-    });
-   
-    describe('areCampaignsApprovedOrRejected', () => {
-      it('should return true when all campaigns are approved or rejected', () => {
-        component.selectedItems = [
-          {data: {status: 'APPROVED'}},
-          {data: {status: 'REJECTED'}}
-        ];
-        expect(component.areCampaignsApprovedOrRejected()).toBe(true);
-      });
-   
-      it('should return false when any campaign is not approved or rejected', () => {
-        component.selectedItems = [
-          {data: {status: 'APPROVED'}},
-          {data: {status: 'PENDING'}}
-        ];
-        expect(component.areCampaignsApprovedOrRejected()).toBe(false);
-      });
-    });
    
     describe('checkAuthorities', () => {
       it('should enable approve button when user has required authority', () => {
@@ -386,7 +360,6 @@ describe('SoftwareCampaignListScreenComponent', () => {
     
         tick(3000);
         expect(component.selectedItems.length).toBe(0);
-        expect(component.isSelected).toBe(false);
         expect(component.getCampaignDatawithFilter).toHaveBeenCalled();
         
         discardPeriodicTasks();
@@ -464,7 +437,6 @@ describe('SoftwareCampaignListScreenComponent', () => {
     
         tick(3000);
         expect(component.selectedItems).toEqual([]);
-        expect(component.isSelected).toBe(false);
         expect(component.getCampaignDatawithFilter).toHaveBeenCalled();
         
         discardPeriodicTasks();

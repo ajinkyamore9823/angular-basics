@@ -4,13 +4,11 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { CampaignDataResourceService, PackageVersionResourceService } from 'api-lib';
 import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
-import { ControlStyle } from 'azure-maps-control';
 import { COMPONENT_STATE, IntercomService, MenuService, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
-import { forkJoin, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { ConfigTableComponent } from '../../../shared/config-table/config-table.component';
 import moment from 'moment';
-declare var bigInt;
 
 @Component({
   selector: 'lib-soft-campaign-list-screen',
@@ -36,8 +34,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   packageDetails = [];
   loadingData: boolean = true;
   totalPackage = 0;
-  selectedItems: any[] = [];
-  isSelected: boolean = false;
+  selectedItems: any = [];
   campaignId: any;
   isFetchingData: boolean = true;
   campaignDevices = [
@@ -224,16 +221,14 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   */
 
   onCheckClicked(event) {
-    console.log("this.onCheckClicked(clickedCampaignId)", event);
     const clickedCampaignId = event?.data?.id;
-    const isSelected = this.selectedItems.some(item => item.data.id === clickedCampaignId);
-
-    if (!isSelected) {
-      this.selectedItems.push({ data: { id: clickedCampaignId } });
+    let ind = this.selectedItems.findIndex(ele => ele === clickedCampaignId);
+    if (ind === -1) {
+      this.selectedItems.push(clickedCampaignId);
     } else {
-      this.selectedItems = this.selectedItems.filter(item => item.data.id !== clickedCampaignId);
+      this.selectedItems.splice(ind,1);
     }
-    console.log("Selected items:", this.selectedItems);
+
   }
 
 
@@ -249,9 +244,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     this.onRejectClick(this.selectedItems);
   }
 
-  onApproveClick(selectedItems: any[]) {
-    this.selectedItems = [];
-    console.log('onApproveClick called', selectedItems);
+  onApproveClick(selectedItems) {
     const dialogRefProcessing = this.dialog.open(PopupComponent, {
       data: {
         title: 'SOFTWARE_MANAGEMENT.SOFTWARE_CAMPAIGN_MANAGEMENT.DASHBOARD.WAIT_WHILE_CAMPAIGN_APPROVE',
@@ -261,9 +254,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         type:TOASTER_TYPES.LOADING
       },
     });
-    const campaignIds = selectedItems.filter(item => item.data.id !== undefined).map(item => (item.data.id));
     const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
-      campaignIds: campaignIds,
+      campaignIds: selectedItems,
     };
     this.campaignResourceService.approvePendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body').subscribe(
       (response) => {
@@ -279,7 +271,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
           },
         });
         this.selectedItems = [];
-        this.isSelected = false;
+        this.configTable.clearSelectedCampaigns();
         setTimeout(() => {
           dialogRefSuccess.close();
         }, 3000);
@@ -312,7 +304,6 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
     // jscpd:ignore-start
  */
   onRejectClick(selectedItems: any[]) {
-    this.selectedItems = [];
     console.log('onRejectClick called', selectedItems);
     const dialogRefProcessing = this.dialog.open(PopupComponent, {
       data: {
@@ -323,9 +314,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         type:TOASTER_TYPES.LOADING
       },
     });
-    const campaignIds = selectedItems.filter(item => item.data.id !== undefined).map(item => (item.data.id));
     const campaignApprovalReqDTO: CampaignApprovalReqDTO = {
-      campaignIds: campaignIds,
+      campaignIds: selectedItems,
     };
     this.campaignResourceService.rejectPendingCampaignsUsingPOST(campaignApprovalReqDTO, 'body').subscribe(
       (response) => {
@@ -340,7 +330,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
           },
         });
         this.selectedItems = [];
-        this.isSelected = false;
+        this.configTable.clearSelectedCampaigns();
         setTimeout(() => {
           dialogRefSuccess.close();
         }, 3000);
@@ -356,16 +346,6 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
   /*
     // jscpd:ignore-end
   */
-
-  onSelectionChanged(isSelected: boolean) {
-    this.isSelected = isSelected;
-  }
-
-  areCampaignsApprovedOrRejected(): boolean {
-    return this.selectedItems.every(item => {
-      return item.data.status === 'APPROVED' || item.data.status === 'REJECTED';
-    });
-  }
 
   ngAfterViewInit(): void {
     this.checkAuthorities();
@@ -395,6 +375,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
 
     this.campaignResourceService.getAllCampaignDataByFilterCriteriaNewUsingPOST(reqPayload).subscribe(
       (response) => {
+        
         this.isFetchingData = false;
         this.campaignDataSource.data = [];
         this.clickedCampaignId = response.content[0]?.campaignId;
@@ -421,7 +402,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit, OnDestroy {
         this.FILTER_PAGES = response?.totalPages;
         this.totalPackage = response?.totalElements;
         this.anyCheckboxSelected();
-        this.onCheckClicked(this.clickedCampaignId);
+        // this.onCheckClicked(this.clickedCampaignId);
 
       },
       (error) => {

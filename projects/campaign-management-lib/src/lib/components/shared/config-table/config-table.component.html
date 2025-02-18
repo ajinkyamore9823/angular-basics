@@ -61,7 +61,7 @@
 
           <ng-container *ngIf="column == 'SELECT'">
             <div (click)="onEventClicked($event)">
-              <mat-checkbox [checked]="element.isSelected" (click)="onCheckboxClicked(element)"
+              <mat-checkbox [checked]="this.selectedCampaignsId.includes(element.data.id)" (click)="onCheckboxClicked(element)"
                 (change)="toggleSelection(element)" *ngIf="element['CAMPAIGN STATUS'] === 'CREATED'"></mat-checkbox>
             </div>
           </ng-container>
