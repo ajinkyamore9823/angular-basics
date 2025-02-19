@@ -60,6 +60,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   @Input() searchHeader: boolean = false;
   @Input() headersFilters = [];
   @Input() headerFiltersDisplay = [];
+  @Input() selectedCampaignsId = [];
 
   searchText: { [key: string]: string } = {};
   selectedPackageVersion: number;
@@ -242,6 +243,9 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
 
   ngOnChanges(changes: SimpleChanges) {
 
+    console.log('in table component selectedCampaignsId array -> ',this.selectedCampaignsId);
+    
+
     console.log("datasource changed", this.dataSource)
     //if (this.forNewCampaign) {
     this.process(this.dataSource);
@@ -408,6 +412,16 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   }
 
   toggleSelection(element: any) {
+
+    const clickedCampaignId = element?.data?.id;
+    let ind = this.selectedCampaignsId.findIndex(ele => ele === clickedCampaignId);
+    if (ind === -1) {
+      this.selectedCampaignsId.push(clickedCampaignId);
+    } else {
+      this.selectedCampaignsId.splice(ind,1);
+    }
+
+
     element.isSelected = !element.isSelected;
     if (element.isSelected) {
       this.selectedItems.push(element);
@@ -495,6 +509,10 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
       default:
         return 'unknown';
     }
+  }
+
+  clearSelectedCampaigns(){
+    this.selectedCampaignsId = [];
   }
 
 }

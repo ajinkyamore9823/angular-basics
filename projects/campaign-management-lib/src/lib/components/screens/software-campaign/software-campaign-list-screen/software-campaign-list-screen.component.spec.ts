@@ -7,8 +7,7 @@ import { of, throwError } from 'rxjs';
 import { SoftwareCampaignListScreenComponent } from './software-campaign-list-screen.component';
 import { PackageVersionResourceService, CampaignDataResourceService } from 'api-lib';
 import { COMPONENT_STATE, IntercomService, MenuService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
-import { MatTableDataSource } from '@angular/material/table';
-import { HttpResponse } from '@angular/common/http';
+import { ConfigTableComponent } from '../../../shared/config-table/config-table.component';
 
 describe('SoftwareCampaignListScreenComponent', () => {
   let component: SoftwareCampaignListScreenComponent;
@@ -22,7 +21,7 @@ describe('SoftwareCampaignListScreenComponent', () => {
     };
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
-      declarations: [SoftwareCampaignListScreenComponent],
+      declarations: [SoftwareCampaignListScreenComponent,ConfigTableComponent],
       imports: [
         TranslateModule.forRoot(),
         RouterModule.forRoot([]),
@@ -211,33 +210,7 @@ describe('SoftwareCampaignListScreenComponent', () => {
     });
   });
    
-    describe('onSelectionChanged', () => {
-      it('should update isSelected value', () => {
-        component.onSelectionChanged(true);
-        expect(component.isSelected).toBe(true);
    
-        component.onSelectionChanged(false);
-        expect(component.isSelected).toBe(false);
-      });
-    });
-   
-    describe('areCampaignsApprovedOrRejected', () => {
-      it('should return true when all campaigns are approved or rejected', () => {
-        component.selectedItems = [
-          {data: {status: 'APPROVED'}},
-          {data: {status: 'REJECTED'}}
-        ];
-        expect(component.areCampaignsApprovedOrRejected()).toBe(true);
-      });
-   
-      it('should return false when any campaign is not approved or rejected', () => {
-        component.selectedItems = [
-          {data: {status: 'APPROVED'}},
-          {data: {status: 'PENDING'}}
-        ];
-        expect(component.areCampaignsApprovedOrRejected()).toBe(false);
-      });
-    });
    
     describe('checkAuthorities', () => {
       it('should enable approve button when user has required authority', () => {
@@ -278,12 +251,12 @@ describe('SoftwareCampaignListScreenComponent', () => {
           component.selectedItems = [];
           component.onCheckClicked(event);
           expect(component.selectedItems.length).toBe(1);
-          expect(component.selectedItems[0].data.id).toBe('123');
+          expect(component.selectedItems[0]).toBe('123');
         });
     
         it('should remove item from selectedItems when already selected', () => {
           const event = { data: { id: '123' } };
-          component.selectedItems = [{ data: { id: '123' } }];
+          component.selectedItems = ['123'];
           component.onCheckClicked(event);
           expect(component.selectedItems.length).toBe(0);
         });
@@ -291,7 +264,7 @@ describe('SoftwareCampaignListScreenComponent', () => {
     
       describe('anyCheckboxSelected', () => {
         it('should return true when items are selected', () => {
-          component.selectedItems = [{ data: { id: '123' } }];
+          component.selectedItems = ['123'];
           expect(component.anyCheckboxSelected()).toBe(true);
         });
     
@@ -304,14 +277,14 @@ describe('SoftwareCampaignListScreenComponent', () => {
       describe('approveButtonClick and rejectButtonClick', () => {
         it('should call onApproveClick with selectedItems', () => {
           spyOn(component, 'onApproveClick');
-          component.selectedItems = [{ data: { id: '123' } }];
+          component.selectedItems = ['123'];
           component.approveButtonClick();
           expect(component.onApproveClick).toHaveBeenCalledWith(component.selectedItems);
         });
     
         it('should call onRejectClick with selectedItems', () => {
           spyOn(component, 'onRejectClick');
-          component.selectedItems = [{ data: { id: '123' } }];
+          component.selectedItems = ['123'];
           component.rejectButtonClick();
           expect(component.onRejectClick).toHaveBeenCalledWith(component.selectedItems);
         });
@@ -386,7 +359,6 @@ describe('SoftwareCampaignListScreenComponent', () => {
     
         tick(3000);
         expect(component.selectedItems.length).toBe(0);
-        expect(component.isSelected).toBe(false);
         expect(component.getCampaignDatawithFilter).toHaveBeenCalled();
         
         discardPeriodicTasks();
@@ -464,7 +436,6 @@ describe('SoftwareCampaignListScreenComponent', () => {
     
         tick(3000);
         expect(component.selectedItems).toEqual([]);
-        expect(component.isSelected).toBe(false);
         expect(component.getCampaignDatawithFilter).toHaveBeenCalled();
         
         discardPeriodicTasks();
