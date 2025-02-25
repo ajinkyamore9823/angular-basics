@@ -2261,4 +2261,10 @@ export class GeofenceCreateComponent implements OnInit, OnDestroy {
 
   }
 
+  onEnter(event: KeyboardEvent) {
+    // Prevent form submission or other default actions when Enter is pressed
+    event.preventDefault();
+    // You can add any logic you'd like here (like logging or other actions).
+  }
+
 }
