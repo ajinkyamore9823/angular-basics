@@ -151,7 +151,7 @@
                           >{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.ADD_EFFECTIVE_DATE' | translate}}</span
                         >
                       </div>
-                      <span *ngIf="toDate" class="clear" (click)="resetToDate(); $event.stopPropagation()">&times;</span>
+                      <!-- <span *ngIf="toDate" class="clear" (click)="resetToDate(); $event.stopPropagation()">&times;</span> -->
                       <img src="assets/img/calender.svg" alt="" />
                     </div>
 
@@ -175,6 +175,7 @@
                       autocomplete="off"
                       formControlName="location"
                       (change)="checkMultipleSpace($event.target)"
+                      (keydown.enter)="onEnter($event)"
                       disabled
                     />
                   </div>
