@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { IntercomService, UserAuthority } from 'common-lib';
 import { PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, DigitalTwinResourceService, FleetResourceService } from 'api-lib';
 import { ColumnMode, SelectionType } from '@swimlane/ngx-datatable';
@@ -9,6 +9,14 @@ import { Subscription } from 'rxjs';
 import { MatSelect } from '@angular/material/select';
 import { NgxSpinnerService } from 'ngx-spinner';
 
+interface selectedComponentObjectForImage {
+  frontRightTyre: string,
+  frontLeftTyre: string,
+  rearRightTyre: string,
+  rearLeftTyre: string,
+  batteryStatus: string,
+  AbsStatus: string
+}
 @Component({
   selector: 'lib-digital-twin',
   templateUrl: './digital-twin.component.html',
@@ -34,7 +42,6 @@ export class DigitalTwinComponent {
   @ViewChild("fuelTypeDrop") public fuelTypeDrop: MatSelect;
   @ViewChild("vehicleBrandDrop") public vehicleBrandDrop: MatSelect;
   chasis_no: any
-  selectedComponent: any = null;
   topicSubscription: Subscription;
   vehicleList = [];
   allVehicles = [];
@@ -61,24 +68,34 @@ export class DigitalTwinComponent {
   fleetId;
   userPreDistance = '';
   vehicleComponentResponse: any;
-  selectedComponentData;
+  vehicleComponentResponseOriginal: any;
 
   // DT variables
   dtComponentList = [];
-  isAllComponentsGreen = true;
   batteryPercentage;
   isCharging = false;
   range;
-  showCritical = true;
 
   batteryEnum = 'BATTERY';
   tireEnum = 'TIRE';
   ABSEnum = 'BRAKE';
   faultArray = [];
-  vehicleRULResponse:any = [];
+  vehicleRULResponse: any = [];
   batteryChargingImgName = '';
   chargingGreenBool = true;
+  selectedComponentsObj = [];
 
+
+  selectedComponentsObject: selectedComponentObjectForImage = {
+    frontRightTyre: 'NA',
+    frontLeftTyre: 'NA',
+    rearRightTyre: 'NA',
+    rearLeftTyre: 'NA',
+    batteryStatus: 'NA',
+    AbsStatus: 'NA'
+  }
+  toggledComponentNames = [];
+  tireRulData;
 
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
@@ -87,12 +104,11 @@ export class DigitalTwinComponent {
     public trackVehicleControllerService: TrackVehicleControllerService,
     private ngxSpinnerService: NgxSpinnerService,
     private activatedRoute: ActivatedRoute,
-    private fleetResourceService: FleetResourceService) {
+    private fleetResourceService: FleetResourceService,
+    private changeDetectorRef: ChangeDetectorRef) {
   }
 
   ngOnInit(): void {
-    this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
-
       this.activeSlide = this.DIGITAL_TWIN;
       this.intercom.setSelectedModule('trip-mgmt');
 
@@ -102,37 +118,8 @@ export class DigitalTwinComponent {
           this.getFilterVehicles();
         }
       });
-    });
   }
 
-  onComponentClick(componentName) {
-    this.selectedComponent = componentName;
-    let remainingLifePercentage = this.vehicleRULResponse.find(ele => ele.componentName	 === componentName.name)?.remainingLifePercentage;
-    this.selectedComponentData = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.selectedComponent.value);
-    this.selectedComponentData['remainingLifePercentage'] = remainingLifePercentage;
-  }
-
-  getCarImageLink() {
-    switch (this.selectedComponent?.value) {
-      case this.tireEnum:
-        let imageName = this.getTireImageName();
-        return `assets/img/digital_twin_img/${imageName}.png`;
-      case this.batteryEnum:
-        if (this.selectedComponent?.health == 'Critical') {
-          return 'assets/img/digital_twin_img/dt-li-ion-battery-car-critical.svg';
-        } else {
-          return 'assets/img/digital_twin_img/dt-li-ion-battery-car-good.svg';
-        }
-      case this.ABSEnum:
-        if (this.selectedComponent?.health == 'Critical') {
-          return 'assets/img/digital_twin_img/dt-abs-critical.svg';
-        } else {
-          return 'assets/img/digital_twin_img/dt-abs-good.svg';
-        }
-      default:
-        return 'assets/img/digital_twin_img/dt-car.png';
-    }
-  }
 
   getFilterVehicles() {
     this.vehicleResourceService.getAllVehicleDetailsUsingGET(
@@ -151,7 +138,6 @@ export class DigitalTwinComponent {
         this.selectedVehicle = this.allVehicles[0];
         this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
         this.onSelectItem(this.selectedVehicle);
-        // this.subscribeToVehicleLocation()
       });
   }
 
@@ -175,16 +161,22 @@ export class DigitalTwinComponent {
   }
 
   resetAllData() {
-    this.selectedComponent = undefined;
-    this.selectedComponentData = undefined;
     this.dtComponentList = [];
-    this.isAllComponentsGreen = true;
     this.batteryPercentage;
     this.isCharging = false;
-    this.showCritical = true;
     this.faultArray = [];
     this.vehicleRULResponse = [];
     this.vehicleComponentResponse = [];
+    this.selectedComponentsObj = [];
+    this.selectedComponentsObject = {
+      frontRightTyre: 'NA',
+      frontLeftTyre: 'NA',
+      rearRightTyre: 'NA',
+      rearLeftTyre: 'NA',
+      batteryStatus: 'NA',
+      AbsStatus: 'NA'
+    }
+    this.toggledComponentNames = [];
   }
 
   afterTabSelected(tab) {
@@ -192,7 +184,6 @@ export class DigitalTwinComponent {
   }
 
   ngOnDestroy(): void {
-    // this.unSubscribeLiveLocation();
     this.selectedCustomerSubscription.unsubscribe();
   }
 
@@ -214,167 +205,6 @@ export class DigitalTwinComponent {
     }
   }
 
-  //filter &  download in sidebar 
-
-  // getFiltersForSort() {
-  //   const brands = this.selectedVehicleBrands.length ? this.selectedVehicleBrands.join(',') : undefined;
-  //   const fuelType = this.selectedFuelType ? this.selectedFuelType : undefined;
-  //   const vehicleType = this.selectedVehicleType ? this.selectedVehicleType : undefined;
-  //   this.vehicleResourceService.getFilteredDropdownDataUsingGET(this.selectedCustomerId, brands,fuelType,vehicleType).subscribe((resp: any) => {
-  //     this.vehicleTypes = resp.vehicleTypes;
-  //     this.vehicleBrands = resp.brands;
-  //     this.fuelTypes = resp.fuelTypes;
-  //   });
-  // }
-
-  // toggleFilter() {
-  //   this.showFilter = !this.showFilter;
-  // }
-
-  // closeFilter() {
-  //   this.showFilter = !this.showFilter;
-  //   this.resetLatestFilter();
-  //   this.getFiltersForSort();
-  // }
-
-  // afterSelectingVehicleType(e) {
-  //   this.selectedVehicleType = e.value;
-  //   this.fuelTypes = [];
-  //   this.vehicleBrands = [];
-  //   this.selectedFuelType = '';
-  //   this.selectedVehicleBrands = [];
-  //   this.getFiltersForSort();
-  // }
-
-  // afterSelectingFuelType(e) {
-  //   this.selectedFuelType = e.value
-  //   this.vehicleBrands = [];
-  //   this.selectedVehicleBrands = [];
-  //   this.getFiltersForSort();
-  // }
-
-  // afterSelectingVehicleBrand(e) {
-  //   this.selectedVehicleBrands = e.value
-  // }
-
-  // resetLatestFilter() {
-  //   if (this.appliedFilterValues.vehicleType !== this.selectedVehicleType ||
-  //     this.appliedFilterValues.fuelType !== this.selectedFuelType ||
-  //     this.appliedFilterValues.vehicleBrands.toString() !== this.selectedVehicleBrands.toString()) {
-  //     this.selectedVehicleType = this.appliedFilterValues.vehicleType;
-  //     this.selectedFuelType = this.appliedFilterValues.fuelType;
-  //     this.selectedVehicleBrands = this.appliedFilterValues.vehicleBrands;
-  //     this.vehicleTypeDrop.value = this.appliedFilterValues.vehicleType;
-  //     this.fuelTypeDrop.value = this.appliedFilterValues.fuelType;
-  //     this.vehicleBrandDrop.value = this.appliedFilterValues.vehicleBrands;
-  //   } else {
-  //     this.selectedVehicleType = '';
-  //     this.selectedFuelType = '';
-  //     this.selectedVehicleBrands = [];
-  //     this.vehicleTypeDrop.value = null;
-  //     this.fuelTypeDrop.value = null;
-  //     this.vehicleBrandDrop.value = [];
-  //   }
-  // }
-
-  // onCloseVehicleBrand(){
-  //   this.getFiltersForSort();
-  // }
-
-  // resetFilters() {
-  //   this.appliedFilterValues = {
-  //     vehicleType: '',
-  //     fuelType: '',
-  //     vehicleBrands: []
-  //   };
-  //   this.selectedVehicleType = '';
-  //   this.selectedFuelType = '';
-  //   this.selectedVehicleBrands = [];
-  //   this.vehicleTypeDrop.value = null;
-  //   this.fuelTypeDrop.value = null;
-  //   this.vehicleBrandDrop.value = []; 
-  //   this.getFilterVehicles();
-  //   this.getFiltersForSort();
-  // }
-
-  // onApplyClick() {
-  //   this.appliedFilterValues.vehicleType = this.selectedVehicleType;
-  //   this.appliedFilterValues.fuelType = this.selectedFuelType;
-  //   this.appliedFilterValues.vehicleBrands = this.selectedVehicleBrands;
-  //   this.getFilterVehicles();
-  //   this.showFilter = !this.showFilter;
-  // }
-
-  // onDownloadClick(format: string,event:any) {
-  //   const vehicleCount = this.totalVehicles;
-  //   const fileFormat = format;
-  //   const translatedDescription = this.translateService.instant(
-  //     'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLES_DOWNLOAD_MSG',
-  //     { vehicleCount, fileFormat }, 
-  //   );
-  //   event.target.blur();
-  //   const dialogRef = this.dialog.open(DownloadPopupComponent, {
-  //     data: {
-  //       msg: translatedDescription,
-  //       vehicleCount: this.totalVehicles,
-  //       format: format  
-  //     },
-  //     backdropClass: "blur-background"
-  //   });
-  //   dialogRef.afterClosed().subscribe(result => {
-  //     if (result) {
-  //       this.vehicleResourceService.downloadVehicleComponentsUsingGET(
-  //         this.selectedCustomerId,
-  //         this.selectedVehicleBrands.length ? this.selectedVehicleBrands : undefined,
-  //         this.fleetId?.length ? parseInt(this.fleetId) : undefined,
-  //         format, 
-  //         this.selectedFuelType ? this.selectedFuelType : undefined,
-  //         this.SearchTextVin?.length ? this.SearchTextVin : undefined,
-  //         undefined,  //sort
-  //         undefined,  //Status Filter
-  //         undefined,  // passing vehicleId as undefined for main screen as we need to download data for all vehicles 
-  //         this.selectedVehicleType ? this.selectedVehicleType : undefined
-  //       ).subscribe((resp: any) => {
-  //         if (resp) {
-  //           let fileformat = this.getExtension(format)
-  //           const downloadLink = document.createElement('a');
-  //           downloadLink.href = URL.createObjectURL(resp);
-  //           downloadLink.download = `Total-Vehicle-${this.totalVehicles}.${fileformat}`;
-  //           downloadLink.click();
-  //           this.intercom.showToaster(
-  //             this.translateService.instant('COMMON.SUCCESS'),
-  //             this.translateService.instant('ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_SUCCESS_MSG',{ vehicleCount, fileFormat: fileFormat.toLowerCase() }),
-  //             TOASTER_TYPES.SUCCESS
-  //           );
-  //         }
-  //       }, (err: any) => {
-  //         if (err.status === 404 && err.error instanceof Blob) {
-  //           // Convert the Blob to text and then parse it as JSON
-  //           err.error.text().then((text: string) => {
-  //             const errorJson = JSON.parse(text);
-  //             const errorDetail = errorJson?.detail || 'undefined';
-  //             const title = this.translateService.instant('COMMON.ERROR_TITLE');
-  //             const desc = this.translateService.instant(errorDetail);
-  //             this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
-  //           });
-  //         }
-  //       });
-  //     }
-  //   });
-  // }
-
-  // getExtension(format) {
-  //   if (format === 'XLS') {
-  //     return 'xlsx'
-  //   }
-  //   else if (format === 'CSV') {
-  //     return 'csv'
-  //   }
-  //   else {
-  //     return 'pdf'
-  //   }
-  // }
-
   getClassForDtComp(color) {
     switch (color) {
       case 'Critical':
@@ -390,21 +220,6 @@ export class DigitalTwinComponent {
     }
   }
 
-
-  getClassForDtText() {
-    switch (this.selectedComponent?.health) {
-      case 'Critical':
-        return 'red-text';
-      case 'Bad':
-        return 'orange-text';
-      case 'Ok':
-        return 'yellow-text';
-      case 'Good':
-        return 'green-text';
-      default:
-        return 'red-text';
-    }
-  }
 
   getClassForDtTyreText(state) {
     switch (state) {
@@ -426,18 +241,12 @@ export class DigitalTwinComponent {
       this.ngxSpinnerService.show();
       this.digitalTwinResourceService.getVehicleDetailsUsingPOST(this.selectedVehicle.vin).subscribe(res => {
         let manipulatedResponse: any = res;
+        this.vehicleComponentResponseOriginal = { ...res };
+
         let arr = [res.components.tyreDto, res.components.batteryDTO, res.components.brakeDTO]
         manipulatedResponse.components = arr;
 
-
-        // this.isAllComponentsGreen = true;
         this.vehicleComponentResponse = manipulatedResponse;
-
-        this.vehicleComponentResponse.components.forEach(element => {
-          if (element.status !== 'Good') {
-            this.isAllComponentsGreen = false;
-          }
-        });
 
         this.batteryPercentage = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.batteryPercentage;
         this.range = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.range;
@@ -473,13 +282,10 @@ export class DigitalTwinComponent {
   }
 
   createComponentArray() {
-    this.isAllComponentsGreen = true;
 
-    this.selectedComponent = undefined;
     this.dtComponentList = [];
-    this.selectedComponentData = undefined;
 
-    if(this.vehicleComponentResponse !== undefined && this.vehicleComponentResponse?.components !== undefined) {
+    if (this.vehicleComponentResponse !== undefined && this.vehicleComponentResponse?.components !== undefined) {
 
       this.vehicleComponentResponse?.components.forEach((element: any) => {
 
@@ -490,64 +296,50 @@ export class DigitalTwinComponent {
         } else {
           status = 'Good';
         }
-  
+
         let obj = {
           name: element.componentName,
           value: element.componentValue,
           health: status,
-          clickable:true
+          clickable: true
         }
         this.dtComponentList.push(obj);
       });
     }
 
-    if(this.vehicleRULResponse?.length){
+    if (this.vehicleRULResponse?.length) {
       this.vehicleRULResponse?.forEach(rul => {
-        if(rul.componentName !== 'Tire' && rul.componentName !== 'Brake Pad' && rul.componentName !== 'Lithium Ion Battery'){
+        if (rul.componentName !== 'Tire' && rul.componentName !== 'Brake Pad' && rul.componentName !== 'Lithium Ion Battery') {
           let obj = {
             name: rul.componentName,
             value: rul.componentName,
             health: rul.status,
-            clickable:false
+            clickable: false
           }
 
           this.dtComponentList.push(obj);
         }
-        
+
       });
     }
 
-
-    this.dtComponentList.forEach(element => {
-      if (element.health !== 'Good') {
-        this.isAllComponentsGreen = false;
-      }
-    });
-
-    if (this.isAllComponentsGreen) {
-      this.showCritical = false;
-    }
-
-    let ind = this.dtComponentList.findIndex(ele => ele.health == 'Critical');
-    if (ind === -1) {
-      this.onComponentClick(this.dtComponentList[0]);
-    } else {
-      this.onComponentClick(this.dtComponentList[ind]);
-    }
+    console.log('component list -------------------------');
+    console.log(this.dtComponentList);
+    
+    
 
   }
 
-  getTireImageName() {
-    const states = {
-      Critical: 'RED',
-      Good: 'GREEN',
-    };
-    const tirePositions = ['frontLeft', 'frontRight', 'rearRight', 'rearLeft'];
-
-    return tirePositions
-      .map(position => states[this.selectedComponentData[position].state])
-      .join('_');
-  }
+  // getTireImageName() {
+  //   const states = {
+  //     Critical: 'RED',
+  //     Good: 'GREEN',
+  //   };
+  //   const tirePositions = ['frontLeft', 'frontRight', 'rearRight', 'rearLeft'];
+  //   return tirePositions
+  //     .map(position => states[this.selectedComponentData[position].state])
+  //     .join('_');
+  // }
 
 
   getFaultDetails() {
@@ -566,25 +358,72 @@ export class DigitalTwinComponent {
         this.selectedVehicle.vehicleId).subscribe((res: any) => {
           this.vehicleRULResponse = res.componentDetailsDTO;
           this.createComponentArray();
+          this.tireRulData = this.vehicleRULResponse.find(ele => ele.componentName=== 'Tire');
 
         });
     }
   }
 
-  getBorderColorForFault() {
-    if (this.selectedVehicle?.faultStatus?.toLowerCase() === 'Out of Service'.toLocaleLowerCase()) {
-      return '2px solid #F67570'
-    } else if (this.selectedVehicle?.faultStatus?.toLowerCase() === 'Degraded'.toLocaleLowerCase()) {
-      return '2px solid #ffa400'
+
+  onComponentToggle(event, item) {
+
+    let ind = this.toggledComponentNames.findIndex(ele => ele === item.value);
+    if (event.target.checked) {
+      if (ind === -1) {
+        this.toggledComponentNames.push(item.value);
+      }
     } else {
-      return '2px solid #00B918'
+      if (ind !== -1) {
+        this.toggledComponentNames.splice(ind, 1);
+      }
+    }
+    
+    switch (item.value) {
+      case this.tireEnum:
+        if (event.target.checked) {
+          this.selectedComponentsObject['frontRightTyre'] = this.vehicleComponentResponseOriginal.components.tyreDto.frontRight.state;
+          this.selectedComponentsObject['frontLeftTyre'] = this.vehicleComponentResponseOriginal.components.tyreDto.frontLeft.state;
+          this.selectedComponentsObject['rearRightTyre'] = this.vehicleComponentResponseOriginal.components.tyreDto.rearRight.state;
+          this.selectedComponentsObject['rearLeftTyre'] = this.vehicleComponentResponseOriginal.components.tyreDto.rearLeft.state;
+        } else {
+          this.selectedComponentsObject['frontRightTyre'] = 'NA';
+          this.selectedComponentsObject['frontLeftTyre'] = 'NA';
+          this.selectedComponentsObject['rearRightTyre'] = 'NA';
+          this.selectedComponentsObject['rearLeftTyre'] = 'NA';
+        }
+        break;
+
+      case this.batteryEnum:
+        if (event.target.checked) {
+          this.selectedComponentsObject['batteryStatus'] = item.health;
+        } else {
+          this.selectedComponentsObject['batteryStatus'] = 'NA';
+        }
+        break;
+
+      case this.ABSEnum:
+        if (event.target.checked) {
+          this.selectedComponentsObject['AbsStatus'] = item.health;
+        } else {
+          this.selectedComponentsObject['AbsStatus'] = 'NA';
+        }
+    }
+
+    this.selectedComponentsObject = {...this.selectedComponentsObject};
+
+  }
+
+  onClearButtonClick(){
+    this.toggledComponentNames = [];
+    this.selectedComponentsObject = {
+      frontRightTyre: 'NA',
+      frontLeftTyre: 'NA',
+      rearRightTyre: 'NA',
+      rearLeftTyre: 'NA',
+      batteryStatus: 'NA',
+      AbsStatus: 'NA'
     }
   }
 
-  onFilterToggleChange() {
-    this.showCritical = !this.showCritical;
-    // console.log((this.showCritical && 'Good' == 'Critical') || !this.showCritical);
 
-
-  }
 }

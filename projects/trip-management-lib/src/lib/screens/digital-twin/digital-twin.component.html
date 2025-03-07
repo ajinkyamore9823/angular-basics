@@ -3,7 +3,7 @@
 
   <div class="container-fluid">
     <div class="row">
-      <div class="col-md-3 p-0 bg-color">
+      <div class="col-md-3 p-0 bg-color dt-sidebar-top-div">
         <div class="listing-sidebar-wrapper">
           <div class="vehicle-search">
             <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search"
@@ -20,7 +20,7 @@
           </div>
 
           <div *ngIf="!showFilter">
-            <div class="card-container">
+            <div class="dt-card-container">
               <mat-card class="vehicle-card" *ngFor="let item of allVehicles"
                 (click)="item.vehicleId !== selectedVehicle?.vehicleId ? onSelectItem(item) : '' "
                 [ngClass]="[getConnectionColor(item)]" [ngStyle]="{'border-left':getBorderColor(item)}">
@@ -38,8 +38,8 @@
                       <div class="vin-value-div">
                         {{item.vin || "NA"}}</div>
                     </div>
-                    <button class="info-btn" [ngbTooltip]="infoIcon" tooltipClass="vehicle-info-class" container="body" triggers="manual"
-                      #t="ngbTooltip" (mouseenter)="t.open()" (mouseleave)="t.close()">
+                    <button class="info-btn" [ngbTooltip]="infoIcon" tooltipClass="vehicle-info-class" container="body"
+                      triggers="manual" #t="ngbTooltip" (mouseenter)="t.open()" (mouseleave)="t.close()">
                       <mat-icon>info_outlined</mat-icon>
                     </button>
                   </div>
@@ -87,7 +87,7 @@
       </div>
 
 
-      <div class="col-md-9 pd-24">
+      <div class="col-md-9 pd-24 dt-right-div-overflow">
         <div class="sticky-container">
 
           <div class="page-with-tab-and-btns">
@@ -125,116 +125,47 @@
 
                 <div class="dt-car-and-message" [ngClass]="false ? 'no-component-list' : 'yes-component-list'">
 
-                  <!-- <div *ngIf="isAllComponentsGreen" class="selected-component-message dt-msg-width-60">
-                    All components are in good condition and do not require any attention.
-                  </div> -->
-
-                  <div class="dt-top-row">
-                    <div class="dt-fault-status-box">
-                      <div class="dt-fault-status-main-box" *ngIf="faultArray?.length">
-                        <div class="dt-fault-header" [ngStyle]="{'border-bottom':getBorderColorForFault()}">
-                          <span class="opa-5"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.ACTIVE_FAULTS' |
-                            translate}}</span>
-                          <span>{{faultArray?.length}} </span>
-                        </div>
-
-                        <div class="max-height-scroll">
-                          <div class="dt-faults-top-div" *ngFor="let item of faultArray">
-                            <div class="dt-faults-heading">
-                              {{item.severity || ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.HIGH' | translate)}}
-                              - {{item.reasonCode}}
-                            </div>
-                            <div class="dt-faults-desc">
-                              {{item.description}}
-                            </div>
-                          </div>
-                        </div>
-
-                      </div>
-                    </div>
-                    <div *ngIf="selectedComponent?.value" class="selected-component-message">
-                      <div *ngIf="selectedComponent?.value === tireEnum">
-                        {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.TIRE_PRESSURE' | translate}} (PSI)
-                      </div>
-
-                      <div *ngIf="selectedComponent?.value === batteryEnum">
-                        {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.LI_ION_BATTERY' | translate}}
-                        <span [ngClass]="getClassForDtText()">-
-                          {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.BATTERY_AT' | translate}}
-                          {{selectedComponentData?.batteryPercentage}}%</span> <br>
-                        {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.ESTIMATED_RANGE' | translate}}
-                        {{selectedComponentData?.range}}
-                        <br><span> RUL - {{selectedComponentData?.remainingLifePercentage}}% </span>
-                      </div>
-
-                      <div *ngIf="selectedComponent?.value === ABSEnum">
-                        {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.ANTI_LOCK' | translate}} <br>
-                        <span
-                          [ngClass]="getClassForDtText()">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.STATUS_IS'
-                          | translate}} {{selectedComponentData?.status}}</span>
-                        <br><span> RUL - {{selectedComponentData?.remainingLifePercentage}}% </span>
-                      </div>
-                    </div>
-                  </div>
-
-
-
-
-
 
                   <div class="dt-car-div">
 
-                    <div *ngIf="true" class="battery-percentage-top-div">
-
-                      <div *ngIf="batteryChargingImgName">
-                        <img src='{{ " assets/img/digital_twin_img/" + batteryChargingImgName }}' alt="" height="36" width="36">
-                      </div>
-                      <div>
-                        <div class="charging-percentage">
-                          <span [ngClass]="{'charging-red': !chargingGreenBool, 'charging-green': chargingGreenBool}"> {{batteryPercentage}}% </span> <span *ngIf="isCharging"
-                            class="dt-charging-border-left">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.CHARGING_PROGRESS'
-                            | translate}}</span>
-                        </div>
-                        <div class="charging-remaining-text">
-                          {{range}} {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.REMAINING' | translate}}
-                        </div>
-                      </div>
-
+                    <div *ngIf="false">
+                      <!-- <img src="assets/img/digital_twin_img/dt-car-ice.svg" alt="" class="dt-car-image" /> -->
+                      <lib-car-image-component [selectedComponent]="selectedComponentsObject">
+                      </lib-car-image-component>
                     </div>
 
-                    <div *ngIf="!selectedComponent">
-                      <img src="assets/img/digital_twin_img/dt-car.png" alt="" class="dt-car-image" />
-                    </div>
+                    <div *ngIf="true" class="dt-car-image-div-with-tooltip">
+                      <!-- <img [src]="getCarImageLink()" alt="" class="dt-car-image"> -->
+                      <lib-car-image-component [selectedComponent]="selectedComponentsObject" class="lib-car-image-class">
+                      </lib-car-image-component>
 
-                    <div *ngIf="selectedComponent?.value" class="dt-car-image-div-with-tooltip">
-                      <img [src]="getCarImageLink()" alt="" class="dt-car-image">
-
-                      <div *ngIf="selectedComponent?.value === tireEnum" class="tire-hover-areas">
+                      <div *ngIf="toggledComponentNames.length === 1 && toggledComponentNames[0]=== tireEnum" class="tire-hover-areas">
 
                         <!-- right back  -->
                         <div class="animate-height-div">
                           <div class="right-back-tire">
                             <span class="tooltip-heading"
-                              [ngClass]="getClassForDtTyreText(selectedComponentData?.rearRight.state)">
-                              {{selectedComponentData?.rearRight.pressure}} {{selectedComponentData?.unit | uppercase}}
-                              <span
-                                class="dt-tire-expected">({{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.EXPECTED'
-                                | translate}} 42)</span>
+                              [ngClass]="getClassForDtTyreText(vehicleComponentResponseOriginal?.components.tyreDto.rearRight.state)">
+                              {{vehicleComponentResponseOriginal?.components.tyreDto.unit | uppercase}}:
+                              {{vehicleComponentResponseOriginal?.components.tyreDto.rearRight.pressure}}
+                              <span class="dt-tire-expected">
+                                (RR-{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.EXPECTED' | translate}} 42)
+                              </span>
                             </span>
                             <span class="tooltip-sub-heading">
-                              {{selectedComponentData?.remainingLifePercentage}}% RUL
+                              RUL: {{tireRulData?.remainingLifePercentage}}%/{{tireRulData?.remainingMiles}} 
                             </span>
-                            <span class="tooltip-sub-heading">
+                            <!-- <span class="tooltip-sub-heading">
                               {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.REAR_RIGHT' | translate}}
-                            </span>
+                            </span> -->
                           </div>
                           <div class="right-back-tire-tooltip-line">
-                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt=""
+                            <img src="assets/img/digital_twin_img/DT-RR-tooltip-line.svg" alt=""
                               class="rear-right-tooltip-line">
                           </div>
 
-                          <div class="div-line RB-sub-line">
-                          </div>
+                          <!-- <div class="div-line RB-sub-line">
+                          </div> -->
 
                         </div>
 
@@ -243,26 +174,27 @@
                         <div class="animate-height-div">
                           <div class="left-back-tire">
                             <span class="tooltip-heading"
-                              [ngClass]="getClassForDtTyreText(selectedComponentData?.rearLeft.state)">
-                              {{selectedComponentData?.rearLeft.pressure}} {{selectedComponentData?.unit | uppercase}}
-                              <span
-                                class="dt-tire-expected">({{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.EXPECTED'
-                                | translate}} 42)</span>
+                              [ngClass]="getClassForDtTyreText(vehicleComponentResponseOriginal?.components.tyreDto.rearLeft.state)">
+                              {{vehicleComponentResponseOriginal?.components.tyreDto?.unit | uppercase}}:
+                              {{vehicleComponentResponseOriginal?.components.tyreDto.rearLeft.pressure}}
+                              <span class="dt-tire-expected">
+                                (LR-{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.EXPECTED' | translate}} 42)
+                              </span>
                             </span>
                             <span class="tooltip-sub-heading">
-                              {{selectedComponentData?.remainingLifePercentage}}% RUL
+                              RUL: {{tireRulData?.remainingLifePercentage}}%/{{tireRulData?.remainingMiles}}
                             </span>
-                            <span class="tooltip-sub-heading">
+                            <!-- <span class="tooltip-sub-heading">
                               {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.REAR_LEFT' | translate}}
-                            </span>
+                            </span> -->
                           </div>
                           <div class="left-back-tire-tooltip-line">
-                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt=""
+                            <img src="assets/img/digital_twin_img/DT-RL-tooltip-line.svg" alt=""
                               class="rear-left-tooltip-line">
                           </div>
 
-                          <div class="div-line LB-sub-line">
-                          </div>
+                          <!-- <div class="div-line LB-sub-line">
+                          </div> -->
                         </div>
 
 
@@ -270,26 +202,27 @@
                         <div class="animate-height-div">
                           <div class="right-front-tire">
                             <span class="tooltip-heading"
-                              [ngClass]="getClassForDtTyreText(selectedComponentData?.frontRight.state)">
-                              {{selectedComponentData?.frontRight.pressure}} {{selectedComponentData?.unit | uppercase}}
-                              <span
-                                class="dt-tire-expected">({{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.EXPECTED'
-                                | translate}} 39)</span>
+                              [ngClass]="getClassForDtTyreText(vehicleComponentResponseOriginal?.components.tyreDto.frontRight.state)">
+                              {{vehicleComponentResponseOriginal?.components.tyreDto.unit | uppercase}}:
+                              {{vehicleComponentResponseOriginal?.components.tyreDto.frontRight.pressure}}
+                              <span class="dt-tire-expected">
+                                (RF-{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.EXPECTED' | translate}} 39)
+                              </span>
                             </span>
                             <span class="tooltip-sub-heading">
-                              {{selectedComponentData?.remainingLifePercentage}}% RUL
+                              RUL: {{tireRulData?.remainingLifePercentage}}%/{{tireRulData?.remainingMiles}}
                             </span>
-                            <span class="tooltip-sub-heading">
+                            <!-- <span class="tooltip-sub-heading">
                               {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.FRONT_RIGHT' | translate}}
-                            </span>
+                            </span> -->
                           </div>
                           <div class="right-front-tire-tooltip-line">
-                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt=""
+                            <img src="assets/img/digital_twin_img/DT-FR-tooltip-line.svg" alt=""
                               class="front-right-tooltip-line">
                           </div>
 
-                          <div class="div-line FR-sub-line">
-                          </div>
+                          <!-- <div class="div-line FR-sub-line">
+                          </div> -->
 
                         </div>
 
@@ -298,31 +231,63 @@
                         <div class="animate-height-div">
                           <div class="left-front-tire">
                             <span class="tooltip-heading"
-                              [ngClass]="getClassForDtTyreText(selectedComponentData?.frontLeft.state)">
-                              {{selectedComponentData?.frontLeft.pressure}} {{selectedComponentData?.unit | uppercase}}
-                              <span
-                                class="dt-tire-expected">({{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.EXPECTED'
-                                | translate}} 39)</span>
+                              [ngClass]="getClassForDtTyreText(vehicleComponentResponseOriginal?.components.tyreDto.frontLeft.state)">
+                              {{vehicleComponentResponseOriginal?.components.tyreDto.unit | uppercase}}:
+                              {{vehicleComponentResponseOriginal?.components.tyreDto.frontLeft.pressure}}
+                              <span class="dt-tire-expected">
+                                (LF-{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.EXPECTED' | translate}} 39)
+                              </span>
                             </span>
                             <span class="tooltip-sub-heading">
-                              {{selectedComponentData?.remainingLifePercentage}}% RUL
+                              RUL: {{tireRulData?.remainingLifePercentage}}%/{{tireRulData?.remainingMiles}}
                             </span>
-                            <span class="tooltip-sub-heading">
+                            <!-- <span class="tooltip-sub-heading">
                               {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.FRONT_LEFT' | translate}}
-                            </span>
+                            </span> -->
                           </div>
                           <div class="left-front-tire-tooltip-line">
-                            <img src="assets/img/digital_twin_img/dt-tire-tooltip-line.svg" alt=""
+                            <img src="assets/img/digital_twin_img/DT-FL-tooltip-line.svg" alt=""
                               class="front-left-tooltip-line">
                           </div>
 
-                          <div class="div-line LF-sub-line">
-                          </div>
+                          <!-- <div class="div-line LF-sub-line">
+                          </div> -->
 
                         </div>
 
 
 
+                      </div>
+
+                    </div>
+
+                    <div class="charging-info-main-div">
+
+                      <div class="first-charging-info">
+                        <div>
+                          <img src='{{ " assets/img/digital_twin_img/" + batteryChargingImgName }}' alt="" height="36"
+                            width="36">
+                        </div>
+
+                        <div class="charging-status-info-div">
+                          <div class="charging-status-div">
+                            <span [ngClass]="{'charging-red': !chargingGreenBool, 'charging-green': chargingGreenBool}">
+                              {{batteryPercentage}}% </span> <span *ngIf="isCharging" class=""> Charging </span>
+                          </div>
+                          <div class="charge-remaining-text">
+                            49Min Charge Remaining
+                          </div>
+                        </div>
+
+                      </div>
+
+                      <div class="charging-range-div">
+                        <div class="charging-status-div">
+                          {{range}}
+                        </div>
+                        <div class="charge-remaining-text">
+                          Current Driving Range
+                        </div>
                       </div>
 
                     </div>
@@ -334,33 +299,75 @@
 
 
                 <div class="dt-component-list" *ngIf="true">
-                  <h2 class="header-title">Components</h2>
-                  <div *ngFor="let item of dtComponentList" class="dt-component-list-with-color">
-                    <div (click)="item.clickable ? onComponentClick(item) : ''" class="dt-component-top-div" [class]="item.clickable ? 'clickable-class' : 'non-clickable-class'"
-                      [ngClass]="{'active': item?.value === selectedComponent?.value, 'inactive': item?.value !== selectedComponent?.value}"
-                      *ngIf="(showCritical && item.health == 'Critical') || !showCritical">
-                      <span class="dt-round-dot" [ngClass]="getClassForDtComp(item.health)">
-                      </span>
-                      <div class="dt-component-name">
-                        {{item.name}}
+                  <div class="component-box-top">
+                    <div class="component-box-header-title">
+                      <div>
+                        Components ({{dtComponentList?.length}})
+                      </div>
+                      <div class="clear-button-for-component" (click)="onClearButtonClick()">
+                        Clear
+                      </div>
+                    </div>
+                    <div class="scroll-box-for-components">
+                      <div *ngFor="let item of dtComponentList" class="dt-component-list-with-color">
+                        <div (click)="item.clickable ? '' : ''" class="dt-component-top-div"
+                          [class]="item.clickable ? '' : 'non-clickable-class'">
+                          <span class="dt-round-dot" [ngClass]="getClassForDtComp(item.health)">
+                          </span>
+                          <div class="dt-component-name">
+                            {{item.name}}
+                            <span>
+                              <ng-toggle [value]="toggledComponentNames.includes(item.value)" [width]="48" [height]="24"
+                                [disabled]="!item.clickable" (change)="onComponentToggle($event,item)">
+                              </ng-toggle>
+                              <!-- https://github.com/vicmans/ng-toggle-button (documentation link for ng-toggle) -->
+                            </span>
+                          </div>
+                        </div>
+
+
                       </div>
                     </div>
 
+                    <div *ngIf="dtComponentList.length === 0">
+                      <span class="no-components">No Components Found!</span>
+                    </div>
 
                   </div>
-                  <div *ngIf="dtComponentList.length === 0 && showCritical">
-                    <span class="no-components">{{ 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.NO_CRITICAL_COMPONENTS_FOUND' | translate }}</span>
+
+                  <div class="blank-div-above-fault">
+
                   </div>
 
-                  <div *ngIf="dtComponentList.length === 0 && !showCritical">
-                    <span class="no-components">No Components Found!</span>
+                  <div class="active-faults-div-below-components">
+                    <div class="active-faults-heading-below-components">
+                      Active Faults ({{faultArray.length}})
+                    </div>
+                    <div *ngIf="!faultArray.length" class="no-fault-div">
+                      No Faults
+                    </div>
+                    <div class="scroll-box-for-faults" *ngIf="faultArray.length">
+                      <div *ngFor="let item of faultArray" class="fault-box-container">
+                        <div class="fault-box-desc-container-top">
+                          <div class="fault-heading-div">
+                            {{item.severity || ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.HIGH' | translate)}}
+                            - {{item.reasonCode}}
+                          </div>
+                          <div class="fault-desc-div">
+                            {{item.description}}
+                          </div>
+                        </div>
+                        <div>
+                          <img src="assets/img/digital_twin_img/DT-Right-Arrow.svg" alt="">
+                        </div>
+                      </div>
+                    </div>
+
                   </div>
-                  <label class="toggle-switch bar-line">
-                    <input type="checkbox" (change)="onFilterToggleChange()" [checked]="!showCritical">
-                    <span class="slider round">{{showCritical ?
-                      ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.CRITICAL' | translate) :
-                      ('ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.ALL' | translate)}}</span>
-                  </label>
+
+
+
+
                 </div>
                 <!-- </div> -->
 

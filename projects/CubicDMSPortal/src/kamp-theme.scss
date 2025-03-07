@@ -1144,6 +1144,11 @@ ngb-popover-window {
 
 
 
+ng-toggle[ng-reflect-disabled="true"] * {
+  cursor: not-allowed !important;
+}
+
+
 // Kamp radio button
 .mat-radio-container {
   display: flex !important;
