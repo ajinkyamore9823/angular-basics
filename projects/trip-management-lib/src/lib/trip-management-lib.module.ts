@@ -66,6 +66,8 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { DownloadPopupComponent } from './components/download-popup/download-popup.component';
 import { VehicleComponentGraphComponent } from './screens/vehicle-component-graph/vehicle-component-graph.component';
 import { DigitalTwinComponent } from './screens/digital-twin/digital-twin.component';
+import { CarImageComponentComponent } from './screens/digital-twin/car-image-component/car-image-component.component';
+import { NgToggleModule } from 'ng-toggle-button';
 
 /*
     // jscpd:ignore-start
@@ -110,7 +112,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     VehicleComponentListComponent,
     DownloadPopupComponent,
     VehicleComponentGraphComponent,
-    DigitalTwinComponent
+    DigitalTwinComponent,
+    CarImageComponentComponent
   ],
   imports: [
     TranslateModule.forRoot({
@@ -146,7 +149,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatMenuModule,
     NgbModule,
     MatProgressBarModule,
-    NgbTooltipModule,
+    NgToggleModule,
     NgxDatatableModule.forRoot({
       messages: {
         emptyMessage: '', // Message to show when array is presented, but contains no values

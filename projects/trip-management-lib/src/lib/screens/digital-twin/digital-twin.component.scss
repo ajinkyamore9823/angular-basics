@@ -13,9 +13,16 @@
   justify-content: flex-end;
 }
 
-.bg-color {
+
+
+.dt-sidebar-top-div{
   background-color: #202B37;
-  max-height: 85vh;
+  height: calc(100vh - 145px);
+}
+
+.dt-right-div-overflow{
+  height: calc(100vh - 145px);
+  overflow: auto;
 }
 
 .listing-sidebar-wrapper {
@@ -280,11 +287,11 @@
   display: none;
 }
 
-.card-container {
+.dt-card-container {
   display: flex;
   flex-direction: column;
   padding: 0px 16px;
-  max-height: 65vh;
+  height: calc(100vh - 320px);
   overflow-x: auto;
 }
 
@@ -427,7 +434,7 @@
 .dt-car-display-and-list {
   display: flex;
   background-color: var(--application-background-color-layer-3);
-  height: 700px;
+  height: 600px;
 
   .dt-car-and-message {
     display: flex;
@@ -445,66 +452,7 @@
     width: 70%;
   }
 
-  .dt-top-row {
-    display: flex;
-  }
 
-  .dt-fault-status-box {
-    width: 50%;
-    padding: 28px 10px 0 30px;
-    min-height: 180px;
-
-    .dt-fault-status-main-box {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .dt-fault-header {
-      width: 100%;
-      padding: 10px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background-color: #293746;
-      border-radius: 10px 10px 0 0;
-      font-size: 16px;
-    }
-
-    .opa-5 {
-      opacity: 0.5;
-    }
-
-    .max-height-scroll {
-      max-height: 120px;
-      overflow: auto;
-    }
-
-    .dt-faults-top-div {
-      padding: 10px 20px;
-      border-bottom: 1px solid rgba(109, 110, 112, .4);
-    }
-
-    .dt-faults-heading {
-      font-size: 16px;
-      line-height: 20px;
-    }
-
-    .dt-faults-desc {
-      font-size: 14px;
-      line-height: 18px;
-      color: #fff;
-      opacity: .5;
-    }
-  }
-
-  .selected-component-message {
-    padding: 28px 20px 0 10px;
-    font-size: 20px;
-    min-height: 100px;
-    line-height: 30px;
-    width: 50%;
-    text-align: right;
-  }
 
   .dt-msg-width-60 {
     width: 60%;
@@ -512,6 +460,23 @@
 
   .dt-car-image-div-with-tooltip {
     position: relative;
+
+    .lib-car-image-class{
+      display: block;
+      animation: rotate-car 1s 1;
+      position: inherit;
+      }
+
+    @keyframes rotate-car {
+      0% {
+        transform: rotate(-5deg);
+        left: 30px;
+      }
+      100% {
+        transform: rotate(0deg);
+        left: 0px;
+      }
+    }
 
     .tire-hover-areas {
       position: absolute;
@@ -539,9 +504,9 @@
       height: auto;
       width: auto;
       position: absolute;
-      top: 11px;
-      left: -171px;
-      background: rgba(0, 0, 0, 0.30);
+      top: 310px;
+      left: -60px;
+      // background: rgba(0, 0, 0, 0.30);
       padding: 10px;
       display: flex;
       flex-direction: column;
@@ -550,9 +515,9 @@
 
     .right-back-tire-tooltip-line {
       position: absolute;
-      top: 100px;
-      left: -4px;
-      transform: rotate(270deg);
+      top: 265px;
+      left: 45px;
+      // transform: rotate(270deg);
     }
 
     .RB-sub-line {
@@ -570,9 +535,9 @@
       height: auto;
       width: auto;
       position: absolute;
-      top: -51px;
-      left: 306px;
-      background: rgba(0, 0, 0, 0.30);
+      top: -27px;
+      right: -45px;
+      // background: rgba(0, 0, 0, 0.30);
       padding: 10px;
       display: flex;
       flex-direction: column;
@@ -581,9 +546,9 @@
 
     .left-back-tire-tooltip-line {
       position: absolute;
-      top: 63px;
-      left: 244px;
-      transform: rotate(90deg);
+      top: 3px;
+      left: 238px;
+      // transform: rotate(90deg);
     }
 
     .LB-sub-line {
@@ -602,9 +567,9 @@
       height: auto;
       width: auto;
       position: absolute;
-      bottom: 30px;
-      left: -9px;
-      background: rgba(0, 0, 0, 0.30);
+      bottom: -2px;
+      left: -60px;
+      // background: rgba(0, 0, 0, 0.30);
       padding: 10px;
       display: flex;
       flex-direction: column;
@@ -613,9 +578,9 @@
 
     .right-front-tire-tooltip-line {
       position: absolute;
-      bottom: 17px;
-      left: 216px;
-      transform: rotate(270deg);
+      bottom: 26px;
+      left: 170px;
+      // transform: rotate(270deg);
     }
 
     .FR-sub-line {
@@ -633,9 +598,9 @@
       height: auto;
       width: auto;
       position: absolute;
-      bottom: 236px;
-      right: -104px;
-      background: rgba(0, 0, 0, 0.30);
+      bottom: 355px;
+      right: -45px;
+      // background: rgba(0, 0, 0, 0.30);
       padding: 10px;
       display: flex;
       flex-direction: column;
@@ -644,9 +609,9 @@
 
     .left-front-tire-tooltip-line {
       position: absolute;
-      bottom: 189px;
-      right: 50px;
-      transform: rotate(90deg);
+      bottom: 262px;
+      right: 105px;
+      // transform: rotate(90deg);
     }
 
     .LF-sub-line {
@@ -667,6 +632,7 @@
 
     .dt-tire-expected {
       font-size: 14px;
+      color: #FFF;
     }
 
     .tooltip-sub-heading {
@@ -697,46 +663,62 @@
   }
 
   .dt-car-div {
-    padding: 70px 60px;
+    padding: 55px 20px 15px 15px;
     display: flex;
-    justify-content: center;
-    position: relative;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
   }
 
-  .battery-percentage-top-div {
-    position: absolute;
-    left: 30px;
-    bottom: 30px;
-    padding: 10px 20px 10px 0;
+  .charging-info-main-div {
+    align-self: flex-start;
     display: flex;
-    align-items: center;
-    column-gap: 4px;
+    column-gap: 14px;
 
-    .charging-percentage {
+    .first-charging-info {
+      display: flex;
+      column-gap: 5px;
+      align-items: center;
+      margin: 10px 0px;
+    }
+
+    .charging-status-div {
       font-size: 13px;
-      font-weight: bold;
+      font-family: var(--application-primary-font-bold);
       line-height: 18px;
       letter-spacing: 0.1px;
     }
 
-    .charging-green {
-      color: #00F444;
+    .charging-status-info-div {
+      display: flex;
+      flex-direction: column;
+      row-gap: 2px;
+    }
+
+    .charge-remaining-text {
+      color: #A4ADBF;
+      font-size: 13px;
+      letter-spacing: 0.1px;
     }
 
     .charging-red {
       color: #DF1E16;
     }
 
-    .charging-remaining-text {
-      color: #A4ADBF;
-      font-size: 11px;
-      letter-spacing: 0.1px;
+    .charging-green {
+      color: #00F444;
     }
 
-    .dt-charging-border-left {
-      border-left: 1px solid gray;
-      padding-left: 5px;
+    .charging-range-div {
+      display: flex;
+      flex-direction: column;
+      row-gap: 2px;
+      padding: 0px 10px;
+      border-left: 1px solid #B0C4DE;
+      margin: 10px 0;
     }
+
   }
 
 
@@ -757,21 +739,88 @@
 
   .dt-component-list {
     width: 30%;
-    padding: 0 20px;
-    margin: 20px 0;
-    overflow: auto;
     display: flex;
     flex-direction: column;
-    row-gap: 5px;
-    position: relative;
+
+    .component-box-top {
+      height: 55%;
+    }
+
+    .blank-div-above-fault {
+      background-color: var(--application-background-color-layer-2);
+      height: 20px;
+    }
+
+    .active-faults-div-below-components {
+      height: calc(45% - 20px);
+
+      .scroll-box-for-faults {
+        overflow: auto;
+        height: calc(100% - 30px);
+      }
+
+      .no-fault-div {
+        font-size: 16px;
+        line-height: 24px;
+        padding: 7px 10px;
+      }
+
+      .active-faults-heading-below-components {
+        background-color: #293746;
+        padding: 15px 10px;
+        font-size: 16px;
+        font-family: var(--application-primary-font-medium);
+      }
+
+      .fault-box-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        column-gap: 10px;
+        padding: 7px 10px;
+        border-bottom: 1px solid #344754;
+        min-height: 80px;
+      }
+
+      .fault-box-desc-container-top {
+        display: flex;
+        flex-direction: column;
+        row-gap: 2px;
+
+      }
+
+      .fault-heading-div {
+        font-size: 16px;
+        line-height: 24px;
+      }
+
+      .fault-desc-div {
+        color: #BEBEBE;
+        font-size: 14px;
+        font-weight: 400;
+      }
+    }
   }
 
-  .header-title {
-    color: white;
-    margin-bottom: 10px;
-    font-size: 18px;
-    font-weight: 700;
-    margin-left: 5px;
+  .component-box-header-title {
+    border-bottom: 1px solid var(--Header-Grey-Band, #344754);
+    font-family: var(--application-primary-font-medium);
+    font-size: 16px;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .clear-button-for-component {
+      font-size: 13px;
+      color: #2695DF;
+      cursor: pointer;
+    }
+  }
+
+  .scroll-box-for-components {
+    overflow: auto;
+    height: calc(100% - 42px);
   }
 
   .dt-car-image {
@@ -813,11 +862,11 @@
     align-items: center;
   }
 
-  .clickable-class{
+  .clickable-class {
     cursor: pointer;
   }
 
-  .non-clickable-class{
+  .non-clickable-class {
     cursor: not-allowed;
     opacity: .6;
   }
@@ -826,7 +875,7 @@
     display: flex;
     column-gap: 10px;
     align-items: center;
-    margin: 5px;
+    margin: 5px 10px;
     // cursor: pointer;
     width: 100%;
     height: inherit;
@@ -834,22 +883,14 @@
     border: none;
     transition: background-color 0.3s ease;
     padding: 15px 10px;
-  }
-
-  .dt-component-top-div.active {
-    background-color: #13496d;
-    /* Active state color */
-  }
-
-  .dt-component-top-div.inactive {
     background-color: #293746;
-    /* Inactive state color */
+
   }
 
 
   .dt-round-dot {
-    width: 20px;
-    height: 20px;
+    width: 10px;
+    height: 10px;
     border-radius: 100%;
     margin-top: 3px;
     margin-left: 5px;
@@ -859,6 +900,11 @@
     font-size: 18px;
     font-family: var(--application-primary-font-medium);
     color: #FFFFFF;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 20px;
   }
 
   .dt-cross-icon {
@@ -1401,115 +1447,5 @@
   .no-components {
     display: inline-block;
     padding-left: 5px;
-  }
-
-  .switch {
-    position: relative;
-    display: inline-block;
-    width: 62px;
-    height: 18px;
-    border-color: #202c33;
-  }
-
-  .switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
-
-  .slider {
-    font-size: 10px;
-    padding: 1px 0px 0px 2px;
-    color: #000;
-    position: absolute;
-    cursor: pointer;
-    top: -6px;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    margin: 0;
-    background-color: #ccc;
-    border-radius: 18px;
-    border: 1px solid #dfdfdf;
-    transition: 0.4s;
-    width: 70px;
-  }
-
-  .slider:before {
-    position: absolute;
-    height: 18px;
-    width: 18px;
-    left: 1;
-    bottom: 0;
-    background-color: #fff;
-    border-radius: 50%;
-    transition: 0.4s;
-  }
-
-  .switch input:checked+.slider {
-    background-color: green;
-    padding-left: 5px;
-    font-size: 11px;
-  }
-
-  .switch input:checked+.slider:before {
-    transform: translateX(45px);
-    background-color: #fff;
-    box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.75);
-  }
-
-  .switch .slider {
-    background-color: red;
-    padding-left: 24px;
-  }
-
-  .switch input:not(:checked)+.slider:before {
-    transform: translateX(0px);
-    background-color: #fff;
-    box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.75);
-  }
-
-  .toggle-divider {
-    display: inline-block;
-    margin-top: 30px;
-  }
-
-  .toggle-switch {
-    position: absolute;
-    right: 32px;
-    top: 6px;
-    display: inline-block;
-    width: 62px;
-    height: 18px;
-    border-color: #202c33;
-  }
-
-  .toggle-switch input[type="checkbox"] {
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
-
-  .toggle-switch input[type="checkbox"]:not(:checked)+.slider {
-    background-color: #df1e16;
-  }
-
-  .toggle-switch input:checked+.slider {
-    background-color: green;
-    padding-left: 9px;
-  }
-
-  .toggle-switch .slider {
-    padding-left: 24px;
-  }
-
-  .toggle-switch input:focus+.slider {
-    box-shadow: 0 0 1px green;
-  }
-
-  .toggle-switch input:checked+.slider:before {
-    transform: translateX(45px);
-    background-color: #fff;
-    box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.75);
   }
 }
