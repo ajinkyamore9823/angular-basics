@@ -72,9 +72,10 @@ export class CustomerSelectionDropdownComponent implements OnInit {
  */
 
 
-  toggle() {   
-      this.dropdownToggle = !this.dropdownToggle;
-      this.filteredContents = null;
+  toggle() {
+    console.log('toggle');
+    this.dropdownToggle = !this.dropdownToggle;
+    this.filteredContents = null;
   }
 
   updateSearchModel($event) {
