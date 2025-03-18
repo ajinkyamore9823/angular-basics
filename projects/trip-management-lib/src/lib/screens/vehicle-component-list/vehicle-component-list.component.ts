@@ -6,7 +6,7 @@ import { VehicleResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
 import { IntercomService, PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { TranslateService } from '@ngx-translate/core';
-import { ColumnMode } from '@swimlane/ngx-datatable';
+import { ColumnMode,SelectionType } from '@swimlane/ngx-datatable';
 
 
 @Component({
@@ -23,7 +23,8 @@ export class VehicleComponentListComponent implements OnInit {
   RUL_HIGH = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.RUL_HIGH';
   VERSION_LOW = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.VERSION_LOW';
   VERSION_HIGH = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.VERSION_HIGH';
-
+  SelectionType = SelectionType;
+  
   constructor(
     private dialog: MatDialog,
     private router: Router,
@@ -247,5 +248,19 @@ export class VehicleComponentListComponent implements OnInit {
     } else {
       this.router.navigate(['screens/vehicle-mgmt/vehicle-monitoring']);
     }
+  }
+
+  onComponentClick(component) {
+    let selectedRulComponent = component.selected[0];
+    console.log(component);
+    this.router.navigate([`/screens/vehicle-mgmt/vehicle-monitoring-data/comp-list/rul-graph-data`],{
+    queryParams: {
+      vehicleId: this.selectedVehicleId,
+      model: this.modelName,
+      fleetId: this.fleetId,
+      searchVin: this.searchTextVin,
+      selectedRulComponent: selectedRulComponent.componentName,
+    }
+  });
   }
 }

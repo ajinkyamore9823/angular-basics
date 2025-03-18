@@ -15,14 +15,15 @@ import { LiIonBatteryComponent } from './screens/li-ion-battery/li-ion-battery.c
 import { ElectricPowerSteeringComponent } from './screens/electric-power-steering/electric-power-steering.component';
 import { EpsUploadDataComponent } from './screens/eps-upload-data/eps-upload-data.component';
 import { VehicleComponentListComponent } from './screens/vehicle-component-list/vehicle-component-list.component';
-import { VehicleComponentGraphComponent } from './screens/vehicle-component-graph/vehicle-component-graph.component';
 import { DigitalTwinComponent } from './screens/digital-twin/digital-twin.component';
+import { VehicleComponentMainPageComponent } from './screens/vehicle-component-list-graphs-component/vehicle-component-main-page/vehicle-component-main-page.component';
 
 const routes: Routes = [
   { path: 'vehicle-monitoring/fleet/:fleetId', component: VehicleMonitoringComponent },
   { path: 'vehicle-monitoring/:vin/:fleetId', component: VehicleMonitoringComponent },
   { path: 'vehicle-monitoring', component: VehicleMonitoringComponent },
   { path: 'vehicle-monitoring/comp-list', component: VehicleComponentListComponent },
+  { path: 'vehicle-monitoring-data/comp-list/rul-graph-data', component: VehicleComponentMainPageComponent },
   { path: 'vehicle-geofence', component: GeofenceComponent },
   { path: 'edit-schedule/:id', component: EditScheduleComponent },
   { path: 'geofence-create', component: GeofenceCreateComponent},
@@ -41,7 +42,6 @@ const routes: Routes = [
   { path: 'electric-power-steering', component:ElectricPowerSteeringComponent},
   { path: 'electric-power-steering/:tab', component:ElectricPowerSteeringComponent},
   { path: 'eps-upload-data',component:EpsUploadDataComponent},
-  { path: 'vehicle-monitoring/comp-graph',component:VehicleComponentGraphComponent},
   { path: 'digital-twin' ,component:DigitalTwinComponent}
 ];
 
