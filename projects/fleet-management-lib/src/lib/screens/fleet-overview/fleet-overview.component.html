@@ -304,7 +304,7 @@
         <div *ngFor="let item of faultDataList">
           
             <div class="card-border">
-              <div class="row" [routerLink]="['/screens/vehicle-mgmt/vehicle-monitoring',item.vin, selectedFleet?.fleetId]"
+              <div class="row pointer-div" [routerLink]="['/screens/vehicle-mgmt/vehicle-monitoring',item.vin, selectedFleet?.fleetId]"
                 [ngClass]="item.severity === 'MEDIUM' || item.severity === 'LOW' ? 'border-yellow': 'border-red' ">
                 <div class="col-md-11">
                   <div class="resolution-class">

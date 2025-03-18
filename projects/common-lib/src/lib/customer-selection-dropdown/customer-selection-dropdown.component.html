@@ -11,8 +11,8 @@
         </div>
       </div>
       <div class="center-flex-div">
-        <mat-icon *ngIf="!dropdownToggle" class="mx-1 expand-more-drop">expand_more</mat-icon>
-        <mat-icon *ngIf="dropdownToggle" class="mx-1 expand-more-drop">expand_less</mat-icon>
+        <mat-icon [ngClass]="dropdownToggle ? 'hidden-icon' : '' " class="mx-1 expand-more-drop">expand_more</mat-icon>
+        <mat-icon [ngClass]="!dropdownToggle ? 'hidden-icon' : '' " class="mx-1 expand-more-drop">expand_less</mat-icon>
       </div>
     </div>
 
