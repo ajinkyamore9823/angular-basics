@@ -12,10 +12,11 @@ export class VehicleTireRulComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
-    this.createGraph();
+    this.createGraphPredictionVsActualRUL();
+    this.createGraphTemperatureTireRUL();
   }
 
-  createGraph() {
+  createGraphPredictionVsActualRUL() {
     let options: Highcharts.Options = {
       chart: {
         type: 'line',
@@ -141,7 +142,6 @@ export class VehicleTireRulComponent implements OnInit {
           max: 10,
         }
       ],
-
       series: [
         {
           type: 'line',
@@ -150,6 +150,8 @@ export class VehicleTireRulComponent implements OnInit {
             symbol: 'circle',
             radius: 7,
             fillColor: 'rgba(255, 255, 255, 0.80)',
+            lineColor: '#8FBCFF',
+            lineWidth: 1,
           },
           data: [
             [1000, 91],
@@ -218,6 +220,168 @@ export class VehicleTireRulComponent implements OnInit {
 
   }
 
-}
+  createGraphTemperatureTireRUL() {
+    let options: Highcharts.Options = {
+      chart: {
+        type: 'line',
+        backgroundColor: '#212C38',
+        height: 600,
+        spacingRight: 16,
+        spacingTop: 30
+      },
+      credits: {
+        enabled: false
+      },
+      title: {
+        text: '',
+      },
+      subtitle: {
+        text: '',
+      },
+      legend: {
+        itemStyle: {
+          color: '#FFF',
+          fontSize: '12px'
+        },
+        itemHoverStyle: {
+          color: 'white'
+        }
+      },
+      xAxis: {
+        lineColor: '#3C3F42',
+        lineWidth: 2,
+        title: {
+          text: 'Distance [Kilometres]',
+          margin: 20,
+          style: {
+            color: '#FFF',
+            fontSize: '16px'
+          }
+        },
+        labels: {
+          style: {
+            color: '#FFF',
+            fontSize: '14px'
+          }
+        },
+        gridLineDashStyle: 'Dash',
+        gridLineColor: 'rgba(176, 176, 176, 0.15)',
+        gridLineWidth: .6,
+      },
+      yAxis: [
+        {
+          lineColor: '#3C3F42',
+          lineWidth: 2,
+          tickInterval: 10,
+          min: 0,
+          max: 100,
+          endOnTick: false,
+          startOnTick: true,
+          gridLineDashStyle: 'Dash',
+          gridLineColor: '#FFF',
+          gridLineWidth: .6,
+          plotLines: [{
+            color: '#212C38', 
+            width: 1,
+            value: 100, 
+            zIndex: 5
+          }],
+          title: {
+            text: 'Tire RUL %',
+            style: {
+              color: '#FFF',
+              fontSize: '16px'
+            }
+          },
+          labels: {
+            style: {
+              color: '#FFF',
+              fontSize: '14px'
+            }
+          },
+        },
+        {
+          title: {
+            text: 'Tire Temperature (°C)',
+            rotation: 270,
+            margin: 30,
+            style: {
+              color: '#FFF',
+              fontSize: '16px'
+            }
+          },
+          labels: {
+            // y: 26,
+            style: {
+              color: '#FFF',
+              fontSize: '13px'
+            }
+          },
+          // tickPixelInterval: 60,
+          tickInterval: 10,
+          gridLineWidth: 0,
+          opposite: true,
+          categories: ['30', '40', '50', '60', '70', '80', '90', '100', '110', '120', '130'],
+          min: 30,
+          max: 130,
+          endOnTick: false,
+          startOnTick: true
+        }
+      ],
 
+      series: [
+        {
+          type: 'line',
+          name: 'Actual RUL%',
+          data: [
+            [0, 98],
+            [10000, 65],
+            [20000, 47],
+            [30000, 38],
+            [40000, 25],
+            [50000, 15],
+            [55000, 8],
+          ],
+          marker: {
+            enabled: false
+          },
+          enableMouseTracking: false,
+          color: '#0676ED',
+          yAxis: 0,
+          animation: {
+            duration: 800,
+            defer: 1200
+          },
+        },
+
+        {
+          type: 'line',
+          name: 'Tire Temperature',
+          data: [
+            [0, 38],
+            [15000, 58],
+            [27000, 72],
+            [35000, 85],
+            [50000, 109],
+            [55000, 120],
+          ],
+          color: '#FFF',
+          marker: {
+            enabled: false
+          },
+          enableMouseTracking: false,
+          yAxis: 1,
+          animation: {
+            duration: 800,
+            defer: 600
+          },
+        }
+      ]
+    }
+
+
+    Highcharts.chart('tire-rul-graph-2', options);
+
+  }
+}
 

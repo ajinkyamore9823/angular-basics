@@ -1,6 +1,7 @@
 .vehicle-tire-rul-chart-top-div {
-    padding: 20px;
+    padding: 20px 20px 0 20px;
     background-color: var(--application-background-color-layer-3);
+    border-radius: 10px;
 
     .pre-vs-act-rul-chart-label-container {
         display: flex;
@@ -58,4 +59,17 @@
     }
 
 
+}
+
+.vehicle-second-chart-top-div{
+    padding: 20px 20px 0 20px;
+    background-color: var(--application-background-color-layer-3);
+    margin-top: 20px;
+    border-radius: 10px;
+
+    .second-chart-label{
+        font-family: var(--application-primary-font-bold);
+        font-size: 24px;
+        text-align: center;
+    }
 }
