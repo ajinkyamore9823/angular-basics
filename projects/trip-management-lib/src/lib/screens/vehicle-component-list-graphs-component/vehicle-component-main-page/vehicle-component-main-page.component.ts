@@ -15,6 +15,7 @@ export class VehicleComponentMainPageComponent implements OnInit {
     tabs: ['Tire']
   };
   tireComponentEnum = 'Tire';
+  liionBatteryComponentEnum = 'High Voltage Battery';
   selectedVehicleComponent;
 
   selectedVehicleId: any;

@@ -252,6 +252,9 @@ export class VehicleComponentListComponent implements OnInit {
 
   onComponentClick(component) {
     let selectedRulComponent = component.selected[0];
+
+    console.log('selectedRulComponent',selectedRulComponent);
+    
     console.log(component);
     this.router.navigate([`/screens/vehicle-mgmt/vehicle-monitoring-data/comp-list/rul-graph-data`],{
     queryParams: {
