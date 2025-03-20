@@ -1,3 +1,80 @@
+.tire-rul-heading-div {
+    border-radius: 8px 8px 0px 0px;
+    background: #164661;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 21px 22px 35px;
+    margin-bottom: 40px;
+
+    .tire-rul-heading {
+        display: flex;
+        flex-direction: column;
+        row-gap: 6px;
+
+        .tire-label-span-heading {
+            font-size: 24px;
+            font-style: normal;
+            line-height: 34px;
+        }
+
+        .tire-label-value-span {
+            color: #8AA2B0;
+            font-size: 16px;
+            line-height: 18px;
+        }
+    }
+
+    .tire-rul-second-div {
+        display: flex;
+        column-gap: 70px;
+
+        .rul-life {
+            display: flex;
+            flex-direction: column;
+            row-gap: 7px;
+        }
+
+        .rul-life-label-span {
+            color: #8AA2B0;
+            font-size: 13px;
+            line-height: 18px;
+        }
+
+        .rul-life-value-span {
+            font-size: 16px;
+            line-height: 24px;
+        }
+
+
+
+        .tire-rul-progress {
+            width: 250px;
+            height: 8px;
+            background-color: rgba(97, 151, 187, 0.5);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .tire-rul-progress-bar {
+            height: 8px;
+            border-radius: 5px;
+            background-color: #6FD207;
+        }
+    }
+
+
+}
+
+.rul-progress-status-div {
+    display: flex;
+    align-items: center;
+    column-gap: 7px;
+}
+
+
+
+
 .vehicle-tire-rul-chart-top-div {
     padding: 20px 20px 0 20px;
     background-color: var(--application-background-color-layer-3);
@@ -61,13 +138,13 @@
 
 }
 
-.vehicle-second-chart-top-div{
+.vehicle-second-chart-top-div {
     padding: 20px 20px 0 20px;
     background-color: var(--application-background-color-layer-3);
     margin-top: 20px;
     border-radius: 10px;
 
-    .second-chart-label{
+    .second-chart-label {
         font-family: var(--application-primary-font-bold);
         font-size: 24px;
         text-align: center;
