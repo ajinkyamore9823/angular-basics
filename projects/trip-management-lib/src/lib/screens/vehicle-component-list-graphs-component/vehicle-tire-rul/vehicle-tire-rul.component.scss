@@ -1,152 +1,79 @@
-.tire-rul-heading-div {
-    border-radius: 8px 8px 0px 0px;
-    background: #164661;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 21px 22px 35px;
-    margin-bottom: 40px;
-
-    .tire-rul-heading {
-        display: flex;
-        flex-direction: column;
-        row-gap: 6px;
-
-        .tire-label-span-heading {
-            font-size: 24px;
-            font-style: normal;
-            line-height: 34px;
-        }
-
-        .tire-label-value-span {
-            color: #8AA2B0;
-            font-size: 16px;
-            line-height: 18px;
-        }
-    }
-
-    .tire-rul-second-div {
-        display: flex;
-        column-gap: 70px;
-
-        .rul-life {
-            display: flex;
-            flex-direction: column;
-            row-gap: 7px;
-        }
-
-        .rul-life-label-span {
-            color: #8AA2B0;
-            font-size: 13px;
-            line-height: 18px;
-        }
-
-        .rul-life-value-span {
-            font-size: 16px;
-            line-height: 24px;
-        }
-
-
-
-        .tire-rul-progress {
-            width: 250px;
-            height: 8px;
-            background-color: rgba(97, 151, 187, 0.5);
-            border-radius: 5px;
-            overflow: hidden;
-        }
-
-        .tire-rul-progress-bar {
-            height: 8px;
-            border-radius: 5px;
-            background-color: #6FD207;
-        }
-    }
-
-
-}
-
-.rul-progress-status-div {
-    display: flex;
-    align-items: center;
-    column-gap: 7px;
-}
-
+@import '../RUL-heading-and-dropdown.scss';
 
 
 
 .vehicle-tire-rul-chart-top-div {
-    padding: 20px 20px 0 20px;
-    background-color: var(--application-background-color-layer-3);
-    border-radius: 10px;
+  padding: 20px 20px 0 20px;
+  background-color: var(--application-background-color-layer-3);
+  border-radius: 10px;
 
-    .pre-vs-act-rul-chart-label-container {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        position: relative;
-        height: 135px;
-    }
+  .pre-vs-act-rul-chart-label-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 135px;
+  }
 
-    .chart-label {
-        font-family: var(--application-primary-font-bold);
-        font-size: 24px;
-    }
+  .chart-label {
+    font-family: var(--application-primary-font-bold);
+    font-size: 24px;
+  }
 
-    .colour-info-div {
-        background-color: #223947;
-        position: absolute;
-        right: 0;
-        padding: 10px;
-        display: flex;
-        flex-direction: column;
-        row-gap: 10px;
-    }
+  .colour-info-div {
+    background-color: #223947;
+    position: absolute;
+    right: 0;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px;
+  }
 
-    .legend-top-div {
-        display: flex;
-        align-items: center;
-        column-gap: 17px;
-    }
+  .legend-top-div {
+    display: flex;
+    align-items: center;
+    column-gap: 17px;
+  }
 
-    .vt-legend-text {
-        font-size: 10px;
-    }
+  .vt-legend-text {
+    font-size: 10px;
+  }
 
-    .legend-like-div {
-        width: 28px;
-        height: 8px;
-        border-radius: 15px;
-    }
+  .legend-like-div {
+    width: 28px;
+    height: 8px;
+    border-radius: 15px;
+  }
 
-    .red-color-div {
-        background-color: #DF1E16;
-    }
+  .red-color-div {
+    background-color: #DF1E16;
+  }
 
-    .orange-color-div {
-        background-color: #F77C00;
-    }
+  .orange-color-div {
+    background-color: #F77C00;
+  }
 
-    .yellow-color-div {
-        background-color: #FFD600;
-    }
+  .yellow-color-div {
+    background-color: #FFD600;
+  }
 
-    .green-color-div {
-        background-color: #6FD207;
-    }
+  .green-color-div {
+    background-color: #6FD207;
+  }
 
 
 }
 
 .vehicle-second-chart-top-div {
-    padding: 20px 20px 0 20px;
-    background-color: var(--application-background-color-layer-3);
-    margin-top: 20px;
-    border-radius: 10px;
+  padding: 20px 20px 0 20px;
+  background-color: var(--application-background-color-layer-3);
+  margin-top: 20px;
+  border-radius: 10px;
 
-    .second-chart-label {
-        font-family: var(--application-primary-font-bold);
-        font-size: 24px;
-        text-align: center;
-    }
+  .second-chart-label {
+    font-family: var(--application-primary-font-bold);
+    font-size: 24px;
+    text-align: center;
+  }
 }

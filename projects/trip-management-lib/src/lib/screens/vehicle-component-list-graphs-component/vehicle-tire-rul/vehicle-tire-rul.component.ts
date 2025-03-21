@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import * as Highcharts from 'highcharts';
-import { min } from 'moment';
 
 @Component({
   selector: 'lib-vehicle-tire-rul',
@@ -9,11 +9,23 @@ import { min } from 'moment';
 })
 export class VehicleTireRulComponent implements OnInit {
 
-  constructor() { }
+  cycleArray = ['Cycle 1', 'Cycle 2', 'Cycle 3', 'Cycle 4'];
+  tireArray = ['Tire 1', 'Tire 2', 'Tire 3', 'Tire 4'];
+  rulForm: FormGroup;
+
+  constructor(private formBuilder: FormBuilder) { }
 
   ngOnInit(): void {
+    this.createForm();
     this.createGraphPredictionVsActualRUL();
     this.createGraphTemperatureTireRUL();
+  }
+
+  createForm() {
+    this.rulForm = this.formBuilder.group({
+      selectedCycle: [''],
+      selectedTire: ['',],
+    });
   }
 
   createGraphPredictionVsActualRUL() {
@@ -281,9 +293,9 @@ export class VehicleTireRulComponent implements OnInit {
           gridLineColor: '#FFF',
           gridLineWidth: .6,
           plotLines: [{
-            color: '#212C38', 
+            color: '#212C38',
             width: 1,
-            value: 100, 
+            value: 100,
             zIndex: 5
           }],
           title: {
