@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { IntercomService } from 'common-lib';
 import { Subscription } from 'rxjs';
 
@@ -27,6 +27,7 @@ export class VehicleComponentMainPageComponent implements OnInit {
 
   constructor(private activatedRoute: ActivatedRoute,
     private intercom: IntercomService,
+    private router: Router
   ) { }
 
   ngOnInit() {
@@ -50,7 +51,18 @@ export class VehicleComponentMainPageComponent implements OnInit {
       });
     });
 
+  }
 
+
+  onBackBtnClick() {
+    this.router.navigate(['/screens/vehicle-mgmt/vehicle-monitoring/comp-list'], {
+      queryParams: {
+        vehicleId: this.selectedVehicleId,
+        model: this.modelName,
+        fleetId: this.fleetId,
+        searchVin: this.searchTextVin
+      }
+    });
   }
 
 
