@@ -17,6 +17,10 @@ export class VehicleTireRulComponent implements OnInit {
 
   ngOnInit(): void {
     this.createForm();
+    this.getChartData();
+  }
+
+  getChartData(){
     this.createGraphPredictionVsActualRUL();
     this.createGraphTemperatureTireRUL();
   }
@@ -26,6 +30,18 @@ export class VehicleTireRulComponent implements OnInit {
       selectedCycle: [''],
       selectedTire: ['',],
     });
+  }
+
+  onCycleChange(){
+    console.log('selectedCycle -> ',this.rulForm.value.selectedCycle);
+    this.getChartData();
+
+  }
+
+  onTireChange(){
+    console.log('selectedTire -> ',this.rulForm.value.selectedTire);
+    this.getChartData();
+
   }
 
   createGraphPredictionVsActualRUL() {
@@ -241,6 +257,7 @@ export class VehicleTireRulComponent implements OnInit {
         spacingRight: 16,
         spacingTop: 30
       },
+   
       credits: {
         enabled: false
       },

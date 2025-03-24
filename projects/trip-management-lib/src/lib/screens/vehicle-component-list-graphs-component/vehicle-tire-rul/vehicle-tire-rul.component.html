@@ -36,7 +36,7 @@
           </mat-label>
 
           <mat-select [disableOptionCentering]="true" panelClass="dropdown-with-search below-dropdown-class-new-role"
-            formControlName="selectedCycle" #selectedCycleDropDown>
+            formControlName="selectedCycle" #selectedCycleDropDown (selectionChange)="onCycleChange()">
 
             <mat-option *ngIf="!cycleArray.length" [disabled]="true">
               {{'COMMON.NO_DATA_FOUND' | translate}}
@@ -71,7 +71,7 @@
           </mat-label>
 
           <mat-select [disableOptionCentering]="true" panelClass="dropdown-with-search below-dropdown-class-new-role"
-            formControlName="selectedTire" #selectedTireDropDown>
+            formControlName="selectedTire" #selectedTireDropDown (selectionChange)="onTireChange()">
 
             <mat-option *ngIf="!tireArray.length" [disabled]="true">
               {{'COMMON.NO_DATA_FOUND' | translate}}
