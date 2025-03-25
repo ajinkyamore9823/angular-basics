@@ -1,35 +1,38 @@
 <base-layout [pageTitle]="pageTitle" [breadcrumb]="breadcrumb">
-    <div class="vehicle-component-main-page-graphs">
+  <div class="vehicle-component-main-page-graphs">
+
+    <div>
+      <!-- this div is for back button and tab name -->
+      <div class="page-with-tab-and-btns">
 
         <div>
-            <!-- this div is for back button and tab name -->
-            <div class="page-with-tab-and-btns">
-
-                <div>
-                    <button class="page-tab-back-btn" (click)="onBackBtnClick()">
-                        <img class="" src="assets/img/back.svg" alt="back" height="40">
-                    </button>
-                </div>
-
-
-                <div class="tab-and-back-btn">
-                    <div class="kamp-tabs-no-side-buttons">
-                        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions">
-                        </tabs>
-                    </div>
-                </div>
-            </div>
+          <button class="page-tab-back-btn" (click)="onBackBtnClick()">
+            <img class="" src="assets/img/back.svg" alt="back" height="40">
+          </button>
         </div>
 
-        <div class="vehicle-component-main-page-graphs-content">
 
-            <div *ngIf="selectedVehicleComponent === tireComponentEnum">
-                <lib-vehicle-tire-rul></lib-vehicle-tire-rul>
-            </div>
-            <div *ngIf="selectedVehicleComponent === liionBatteryComponentEnum">
-                <lib-vehicle-liion-battery-rul></lib-vehicle-liion-battery-rul>
-            </div>
+        <div class="tab-and-back-btn">
+          <div class="kamp-tabs-no-side-buttons">
+            <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions">
+            </tabs>
+          </div>
         </div>
-
+      </div>
     </div>
+
+    <div class="vehicle-component-main-page-graphs-content">
+
+      <div *ngIf="selectedVehicleComponent === tireComponentEnum">
+        <lib-vehicle-tire-rul></lib-vehicle-tire-rul>
+      </div>
+      <div *ngIf="selectedVehicleComponent === liionBatteryComponentEnum">
+        <lib-vehicle-liion-battery-rul></lib-vehicle-liion-battery-rul>
+      </div>
+      <div *ngIf="selectedVehicleComponent === engineOilDieselComponentEnum">
+        <lib-vehicle-engine-oil-diesel-rul></lib-vehicle-engine-oil-diesel-rul>
+      </div>
+    </div>
+
+  </div>
 </base-layout>

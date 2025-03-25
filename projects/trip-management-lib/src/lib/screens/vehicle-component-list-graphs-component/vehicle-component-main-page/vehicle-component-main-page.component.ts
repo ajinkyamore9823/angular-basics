@@ -16,6 +16,7 @@ export class VehicleComponentMainPageComponent implements OnInit {
   };
   tireComponentEnum = 'Tire';
   liionBatteryComponentEnum = 'High Voltage Battery';
+  engineOilDieselComponentEnum = 'Engine Oil';
   selectedVehicleComponent;
 
   selectedVehicleId: any;
@@ -38,6 +39,8 @@ export class VehicleComponentMainPageComponent implements OnInit {
       this.fleetId = params.get('fleetId');
       this.searchTextVin = params.get('searchVin');
       this.selectedVehicleComponent = params.get('selectedRulComponent');
+      console.log('this.selectedVehicleComponent',this.selectedVehicleComponent);
+      
 
       this.mainContentOptions = {
         tabs: [this.selectedVehicleComponent]

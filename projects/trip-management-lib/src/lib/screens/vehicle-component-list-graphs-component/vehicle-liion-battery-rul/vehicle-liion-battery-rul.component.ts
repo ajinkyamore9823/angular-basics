@@ -389,9 +389,13 @@ export class VehicleLiionBatteryRulComponent {
     const population_avg = this.translateService.instant (this.POPULATION_AVG);
     const range = this.translateService.instant (this.RANGE);
 
+    // const margin = { top: 20, right: 30, bottom: 40, left: 90 };
+    // const width = 1350 - margin.left - margin.right;
+    // const height = 400 - margin.top - margin.bottom;
+
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
-    const height = 400 - margin.top - margin.bottom;
+    const height = 450 - margin.top - margin.bottom;
 
     this.options = {
       chart: {

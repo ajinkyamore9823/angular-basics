@@ -70,6 +70,7 @@ import { NgToggleModule } from 'ng-toggle-button';
 import { VehicleTireRulComponent } from './screens/vehicle-component-list-graphs-component/vehicle-tire-rul/vehicle-tire-rul.component';
 import { VehicleComponentMainPageComponent } from './screens/vehicle-component-list-graphs-component/vehicle-component-main-page/vehicle-component-main-page.component';
 import { VehicleLiionBatteryRulComponent } from './screens/vehicle-component-list-graphs-component/vehicle-liion-battery-rul/vehicle-liion-battery-rul.component';
+import { VehicleEngineOilDieselRulComponent } from './screens/vehicle-component-list-graphs-component/vehicle-engine-oil-diesel-rul/vehicle-engine-oil-diesel-rul.component';
 
 /*
     // jscpd:ignore-start
@@ -117,7 +118,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     CarImageComponentComponent,
     VehicleTireRulComponent,
     VehicleComponentMainPageComponent,
-    VehicleLiionBatteryRulComponent
+    VehicleLiionBatteryRulComponent,
+    VehicleEngineOilDieselRulComponent
   ],
   imports: [
     TranslateModule.forRoot({
