@@ -26,9 +26,15 @@
             <div *ngIf="selectedVehicleComponent === tireComponentEnum">
                 <lib-vehicle-tire-rul></lib-vehicle-tire-rul>
             </div>
+            
             <div *ngIf="selectedVehicleComponent === liionBatteryComponentEnum">
                 <lib-vehicle-liion-battery-rul></lib-vehicle-liion-battery-rul>
             </div>
+
+            <div *ngIf="selectedVehicleComponent === engineOilGasolineComponentEnum">
+                <lib-vehicle-engine-oil-gasoline-rul></lib-vehicle-engine-oil-gasoline-rul>
+            </div>
+
         </div>
 
     </div>
