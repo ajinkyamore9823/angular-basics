@@ -5,8 +5,8 @@
             <!-- this div is for back button and tab name -->
             <div class="page-with-tab-and-btns">
 
-                <div> <!-- comment this div in your component if back btn not required -->
-                    <button class="page-tab-back-btn">
+                <div>
+                    <button class="page-tab-back-btn" (click)="onBackBtnClick()">
                         <img class="" src="assets/img/back.svg" alt="back" height="40">
                     </button>
                 </div>
@@ -27,8 +27,8 @@
                 <lib-vehicle-tire-rul></lib-vehicle-tire-rul>
             </div>
             <div *ngIf="selectedVehicleComponent === liionBatteryComponentEnum">
-              <lib-vehicle-liion-battery-rul></lib-vehicle-liion-battery-rul>
-          </div>
+                <lib-vehicle-liion-battery-rul></lib-vehicle-liion-battery-rul>
+            </div>
         </div>
 
     </div>
