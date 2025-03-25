@@ -1,13 +1,33 @@
+<div class="rul-heading-div">
+  <div class="rul-heading">
+    <span class="label-span-heading">High Voltage Battery</span>
+    <span class="label-value-span">VIN: 1N4AL11D96C260042</span>
+  </div>
+  <div class="rul-second-div">
+    <div class="rul-life">
+      <span class="rul-life-label-span">REMAINING USEFUL LIFE</span>
+      <span class="rul-life-value-span">50 Kilometres</span>
+    </div>
+
+    <div class="rul-life">
+      <div class="rul-life-label-span">
+        HEALTH STATUS
+      </div>
+      <div class="rul-progress-status-div">
+        <span class="rul-life-value-span">70%</span>
+        <div class="rul-progress">
+          <div class="rul-progress-bar" [style.width.%]="70"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
 <div #graphDiv [ngClass]="{'hideChart' : rulActualResult.length === 0}">
   <div class="background-card">
     <div class="graphcontainer">
       <div id="graph1"></div>
-    </div>
-  </div>
-
-  <!-- <div class="background-card">
-    <div class="graphcontainer">
-      <div id="graph3"></div>
     </div>
   </div>
 
@@ -19,7 +39,19 @@
 
   <div class="background-card">
     <div class="graphcontainer">
+      <div id="graph3"></div>
+    </div>
+  </div>
+
+  <div class="background-card">
+    <div class="graphcontainer">
       <div id="graph4"></div>
     </div>
-  </div> -->
+  </div>
+
+  <div class="background-card">
+    <div class="graphcontainer">
+      <div id="graph5"></div>
+    </div>
+  </div>
 </div>
