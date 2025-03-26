@@ -63,3 +63,33 @@
   
   
   }
+
+  .vehicle-engine-second-chart-top-div{
+    padding: 40px 20px;
+    background-color: var(--application-background-color-layer-3);
+    border-radius: 10px;
+    margin-top: 30px;
+
+    .engine-second-chart-label{
+      text-align: center;
+      font-family: var(--application-primary-font-bold);
+      font-size: 24px;
+
+    }
+
+    .engine-second-chart-sublabel{
+      text-align: center;
+      font-size: 20px;
+      color: #979797;
+      margin-top: 10px;
+      margin-bottom: 25px;
+    }
+
+    .engine-graph-2-description{
+      margin-top: 24px;
+      font-size: 16px;
+      text-align: center;
+      color: #DADDE0;
+    }
+
+  }

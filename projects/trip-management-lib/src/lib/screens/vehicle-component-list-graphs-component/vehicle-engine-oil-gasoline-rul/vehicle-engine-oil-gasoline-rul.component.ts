@@ -21,7 +21,9 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
 
   getChartData() {
     this.createGraphPredictionVsActualRUL();
-    this.createGraphTemperatureTireRUL();
+    this.createGraphOilPressureRUL();
+    this.createGraphOilTemperatureRUL();
+
   }
 
   createForm() {
@@ -240,7 +242,9 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
 
   }
 
-  createGraphTemperatureTireRUL() {
+  createGraphOilPressureRUL() {
+
+    let yAxisData = [[0, 73.0], [50, 72.6], [100, 73.2], [150, 73.8], [200, 73.3], [250, 74.1], [300, 73.6], [350, 74.4], [400, 74.0], [450, 73.5], [500, 74.2], [550, 73.9], [600, 74.6], [650, 74.1], [700, 73.7], [750, 73.2], [800, 74.0], [850, 73.5], [900, 74.3], [950, 73.9], [1000, 73.4], [1050, 74.2], [1100, 73.7], [1150, 74.5], [1200, 74.0], [1250, 73.5], [1300, 74.1], [1350, 73.6], [1400, 74.4], [1450, 73.9], [1500, 73.4], [1550, 74.3], [1600, 73.7], [1650, 74.2], [1700, 73.5], [1750, 74.0], [1800, 73.6], [1850, 74.5], [1900, 73.9], [1950, 73.4], [2000, 74.2], [2050, 73.7], [2100, 74.1], [2150, 73.5], [2200, 74.4], [2250, 73.8], [2300, 74.3], [2350, 73.6], [2400, 74.0], [2450, 73.5], [2500, 74.2], [2550, 73.7], [2600, 74.5], [2650, 73.9], [2700, 73.4], [2750, 74.1], [2800, 73.6], [2850, 74.4], [2900, 73.8], [2950, 74.2], [3000, 73.5], [3050, 74.3], [3100, 73.7], [3150, 74.0], [3200, 73.6], [3250, 74.5], [3300, 73.9], [3350, 73.4], [3400, 74.2], [3450, 73.7], [3500, 74.1], [3550, 73.5], [3600, 74.4], [3650, 73.8], [3700, 74.3], [3750, 73.6], [3800, 74.0], [3850, 73.5], [3900, 74.2], [3950, 73.7], [4000, 74.5], [4050, 73.9], [4100, 73.4], [4150, 74.1], [4200, 73.6], [4250, 74.4], [4300, 73.8], [4350, 74.2], [4400, 73.5], [4450, 74.3], [4500, 73.7], [4550, 74.0], [4600, 73.6], [4650, 74.5], [4700, 73.9], [4750, 73.4], [4800, 74.2], [4850, 73.7], [4900, 74.1], [4950, 73.5], [5000, 74.4]];
     let options: Highcharts.Options = {
       chart: {
         type: 'line',
@@ -293,11 +297,11 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
         {
           lineColor: '#3C3F42',
           lineWidth: 2,
-          tickInterval: 10,
-          min: 0,
-          max: 100,
-          endOnTick: false,
-          startOnTick: true,
+          // tickInterval: 10,
+          // min: 0,
+          // max: 100,
+          // endOnTick: false,
+          // startOnTick: true,
           gridLineDashStyle: 'Dash',
           gridLineColor: '#FFF',
           gridLineWidth: .6,
@@ -308,7 +312,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             zIndex: 5
           }],
           title: {
-            text: 'Tire RUL %',
+            text: 'Oil Pressure in %',
             style: {
               color: '#FFF',
               fontSize: '16px'
@@ -321,87 +325,233 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             }
           },
         },
-        {
-          title: {
-            text: 'Tire Temperature (°C)',
-            rotation: 270,
-            margin: 30,
-            style: {
-              color: '#FFF',
-              fontSize: '16px'
-            }
-          },
-          labels: {
-            // y: 26,
-            style: {
-              color: '#FFF',
-              fontSize: '13px'
-            }
-          },
-          // tickPixelInterval: 60,
-          tickInterval: 10,
-          gridLineWidth: 0,
-          opposite: true,
-          categories: ['30', '40', '50', '60', '70', '80', '90', '100', '110', '120', '130'],
-          min: 30,
-          max: 130,
-          endOnTick: false,
-          startOnTick: true
-        }
+        // {
+        //   title: {
+        //     text: 'Tire Temperature (°C)',
+        //     rotation: 270,
+        //     margin: 30,
+        //     style: {
+        //       color: '#FFF',
+        //       fontSize: '16px'
+        //     }
+        //   },
+        //   labels: {
+        //     // y: 26,
+        //     style: {
+        //       color: '#FFF',
+        //       fontSize: '13px'
+        //     }
+        //   },
+        //   // tickPixelInterval: 60,
+        //   tickInterval: 10,
+        //   gridLineWidth: 0,
+        //   opposite: true,
+        //   categories: ['30', '40', '50', '60', '70', '80', '90', '100', '110', '120', '130'],
+        //   min: 30,
+        //   max: 130,
+        //   endOnTick: false,
+        //   startOnTick: true
+        // }
       ],
 
       series: [
+        
         {
           type: 'line',
-          name: 'Actual RUL%',
+          name: 'Oil Pressure',
+          data: yAxisData,
+          color: '#FFF',
+          marker: {
+            enabled: true
+          },
+          enableMouseTracking: true,
+          stickyTracking: false,
+          yAxis: 0,
+          animation: {
+            duration: 800,
+            defer: 600
+          },
+        },
+        {
+          type: 'line',
+          name: 'Trend-line',
           data: [
-            [0, 98],
-            [10000, 65],
-            [20000, 47],
-            [30000, 38],
-            [40000, 25],
-            [50000, 15],
-            [55000, 8],
+            [10, 73.5],
+            [5000, 74.7],
           ],
           marker: {
             enabled: false
           },
           enableMouseTracking: false,
-          color: '#0676ED',
+          color: '#FFF',
+          dashStyle: 'Dash',
           yAxis: 0,
           animation: {
             duration: 800,
             defer: 1200
           },
         },
-
-        {
-          type: 'line',
-          name: 'Tire Temperature',
-          data: [
-            [0, 38],
-            [15000, 58],
-            [27000, 72],
-            [35000, 85],
-            [50000, 109],
-            [55000, 120],
-          ],
-          color: '#FFF',
-          marker: {
-            enabled: false
-          },
-          enableMouseTracking: false,
-          yAxis: 1,
-          animation: {
-            duration: 800,
-            defer: 600
-          },
-        }
       ]
     }
 
 
-    Highcharts.chart('tire-rul-graph-2', options);
+    Highcharts.chart('engine-gasoline-rul-graph-2', options);
+
+  }
+
+  createGraphOilTemperatureRUL(){
+    let yAxisData = [[0, 73.0], [50, 72.6], [100, 73.2], [150, 73.8], [200, 73.3], [250, 74.1], [300, 73.6], [350, 74.4], [400, 74.0], [450, 73.5], [500, 74.2], [550, 73.9], [600, 74.6], [650, 74.1], [700, 73.7], [750, 73.2], [800, 74.0], [850, 73.5], [900, 74.3], [950, 73.9], [1000, 73.4], [1050, 74.2], [1100, 73.7], [1150, 74.5], [1200, 74.0], [1250, 73.5], [1300, 74.1], [1350, 73.6], [1400, 74.4], [1450, 73.9], [1500, 73.4], [1550, 74.3], [1600, 73.7], [1650, 74.2], [1700, 73.5], [1750, 74.0], [1800, 73.6], [1850, 74.5], [1900, 73.9], [1950, 73.4], [2000, 74.2], [2050, 73.7], [2100, 74.1], [2150, 73.5], [2200, 74.4], [2250, 73.8], [2300, 74.3], [2350, 73.6], [2400, 74.0], [2450, 73.5], [2500, 74.2], [2550, 73.7], [2600, 74.5], [2650, 73.9], [2700, 73.4], [2750, 74.1], [2800, 73.6], [2850, 74.4], [2900, 73.8], [2950, 74.2], [3000, 73.5], [3050, 74.3], [3100, 73.7], [3150, 74.0], [3200, 73.6], [3250, 74.5], [3300, 73.9], [3350, 73.4], [3400, 74.2], [3450, 73.7], [3500, 74.1], [3550, 73.5], [3600, 74.4], [3650, 73.8], [3700, 74.3], [3750, 73.6], [3800, 74.0], [3850, 73.5], [3900, 74.2], [3950, 73.7], [4000, 74.5], [4050, 73.9], [4100, 73.4], [4150, 74.1], [4200, 73.6], [4250, 74.4], [4300, 73.8], [4350, 74.2], [4400, 73.5], [4450, 74.3], [4500, 73.7], [4550, 74.0], [4600, 73.6], [4650, 74.5], [4700, 73.9], [4750, 73.4], [4800, 74.2], [4850, 73.7], [4900, 74.1], [4950, 73.5], [5000, 74.4]];
+    let options: Highcharts.Options = {
+      chart: {
+        type: 'line',
+        backgroundColor: '#212C38',
+        height: 600,
+        spacingRight: 16,
+        spacingTop: 30
+      },
+
+      credits: {
+        enabled: false
+      },
+      title: {
+        text: '',
+      },
+      subtitle: {
+        text: '',
+      },
+      legend: {
+        itemStyle: {
+          color: '#FFF',
+          fontSize: '12px'
+        },
+        itemHoverStyle: {
+          color: 'white'
+        }
+      },
+      xAxis: {
+        lineColor: '#3C3F42',
+        lineWidth: 2,
+        title: {
+          text: 'Distance [Kilometres]',
+          margin: 20,
+          style: {
+            color: '#FFF',
+            fontSize: '16px'
+          }
+        },
+        labels: {
+          style: {
+            color: '#FFF',
+            fontSize: '14px'
+          }
+        },
+        gridLineDashStyle: 'Dash',
+        gridLineColor: 'rgba(176, 176, 176, 0.15)',
+        gridLineWidth: .6,
+      },
+      yAxis: [
+        {
+          lineColor: '#3C3F42',
+          lineWidth: 2,
+          // tickInterval: 10,
+          // min: 0,
+          // max: 100,
+          // endOnTick: false,
+          // startOnTick: true,
+          gridLineDashStyle: 'Dash',
+          gridLineColor: '#FFF',
+          gridLineWidth: .6,
+          plotLines: [{
+            color: '#212C38',
+            width: 1,
+            value: 100,
+            zIndex: 5
+          }],
+          title: {
+            text: 'Oil Temperature in °C',
+            style: {
+              color: '#FFF',
+              fontSize: '16px'
+            }
+          },
+          labels: {
+            style: {
+              color: '#FFF',
+              fontSize: '14px'
+            }
+          },
+        },
+        // {
+        //   title: {
+        //     text: 'Tire Temperature (°C)',
+        //     rotation: 270,
+        //     margin: 30,
+        //     style: {
+        //       color: '#FFF',
+        //       fontSize: '16px'
+        //     }
+        //   },
+        //   labels: {
+        //     // y: 26,
+        //     style: {
+        //       color: '#FFF',
+        //       fontSize: '13px'
+        //     }
+        //   },
+        //   // tickPixelInterval: 60,
+        //   tickInterval: 10,
+        //   gridLineWidth: 0,
+        //   opposite: true,
+        //   categories: ['30', '40', '50', '60', '70', '80', '90', '100', '110', '120', '130'],
+        //   min: 30,
+        //   max: 130,
+        //   endOnTick: false,
+        //   startOnTick: true
+        // }
+      ],
+
+      series: [
+        
+        {
+          type: 'line',
+          name: 'Oil Pressure',
+          data: yAxisData,
+          color: '#FFF',
+          marker: {
+            enabled: true
+          },
+          enableMouseTracking: true,
+          stickyTracking: false,
+          yAxis: 0,
+          animation: {
+            duration: 800,
+            defer: 600
+          },
+        },
+        {
+          type: 'line',
+          name: 'Trend-line',
+          data: [
+            [10, 73.5],
+            [5000, 74.7],
+          ],
+          marker: {
+            enabled: false
+          },
+          enableMouseTracking: false,
+          color: '#FFF',
+          dashStyle: 'Dash',
+          yAxis: 0,
+          animation: {
+            duration: 800,
+            defer: 1200
+          },
+        },
+      ]
+    }
+
+
+    Highcharts.chart('engine-gasoline-rul-graph-3', options);
 
   }
 }
