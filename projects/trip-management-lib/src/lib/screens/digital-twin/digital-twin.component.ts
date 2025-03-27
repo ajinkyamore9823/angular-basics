@@ -250,6 +250,8 @@ export class DigitalTwinComponent {
 
         this.batteryPercentage = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.batteryPercentage;
         this.range = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.range;
+        let distance = this.extractNumber(this.range); 
+        this.range = this.convertMeters(distance);
         this.isCharging = this.vehicleComponentResponse.components.find(ele => ele.componentValue === this.batteryEnum)?.isCharging;
 
         // this method check battery percentage and return specific bettery image
@@ -264,6 +266,25 @@ export class DigitalTwinComponent {
       });
     }
   }
+
+  extractNumber(input) {
+    return parseInt(input.replace(/[^0-9]/g, ''));
+  }
+
+  convertMeters(inputMeters) {
+    // 1 kilometer = 1000 meters
+    let kilometers = inputMeters / 1000;
+
+    // 1 mile = 1609.34 meters
+    let miles = inputMeters / 1609.34;
+
+    if (this.userPreDistance === 'miles') {
+      return miles +  'miles';
+    } else {
+      return kilometers + ' km';
+    }
+  }
+
 
   getChargingImageName(batteryPercentage) {
     this.chargingGreenBool = true;
@@ -356,6 +377,7 @@ export class DigitalTwinComponent {
       this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(
         this.selectedCustomerId,
         this.selectedVehicle.vehicleId).subscribe((res: any) => {
+          this.userPreDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
           this.vehicleRULResponse = res.componentDetailsDTO;
           this.createComponentArray();
           this.tireRulData = this.vehicleRULResponse.find(ele => ele.componentName=== 'Tire');
