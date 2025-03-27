@@ -11,7 +11,6 @@
           </button>
         </div>
 
-
         <div class="tab-and-back-btn">
           <div class="kamp-tabs-no-side-buttons">
             <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions">
@@ -19,19 +18,29 @@
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="vehicle-component-main-page-graphs-content">
 
-      <div *ngIf="selectedVehicleComponent === tireComponentEnum">
-        <lib-vehicle-tire-rul></lib-vehicle-tire-rul>
+      <div class="vehicle-component-main-page-graphs-content">
+
+        <div *ngIf="selectedVehicleComponent === tireComponentEnum">
+          <lib-vehicle-tire-rul></lib-vehicle-tire-rul>
+        </div>
+
+        <div *ngIf="selectedVehicleComponent === liionBatteryComponentEnum">
+          <lib-vehicle-liion-battery-rul></lib-vehicle-liion-battery-rul>
+        </div>
+
+        <div *ngIf="selectedVehicleComponent === engineOilGasolineComponentEnum">
+          <lib-vehicle-engine-oil-gasoline-rul></lib-vehicle-engine-oil-gasoline-rul>
+        </div>
+
+        <div *ngIf="selectedVehicleComponent === engineOilDieselComponentEnum">
+          <lib-vehicle-engine-oil-diesel-rul></lib-vehicle-engine-oil-diesel-rul>
+        </div>
+
       </div>
-      <div *ngIf="selectedVehicleComponent === liionBatteryComponentEnum">
-        <lib-vehicle-liion-battery-rul></lib-vehicle-liion-battery-rul>
-      </div>
-      <div *ngIf="selectedVehicleComponent === engineOilDieselComponentEnum">
-        <lib-vehicle-engine-oil-diesel-rul></lib-vehicle-engine-oil-diesel-rul>
-      </div>
+
+
     </div>
 
   </div>

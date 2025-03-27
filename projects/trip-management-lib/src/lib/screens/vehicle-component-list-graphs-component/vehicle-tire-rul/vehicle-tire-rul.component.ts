@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import * as Highcharts from 'highcharts';
 
 @Component({
@@ -7,6 +7,7 @@ import * as Highcharts from 'highcharts';
   templateUrl: './vehicle-tire-rul.component.html',
   styleUrls: ['./vehicle-tire-rul.component.scss']
 })
+
 export class VehicleTireRulComponent implements OnInit {
 
   cycleArray = ['Cycle 1', 'Cycle 2', 'Cycle 3', 'Cycle 4'];
