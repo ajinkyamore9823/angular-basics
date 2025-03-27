@@ -356,6 +356,7 @@ export class DigitalTwinComponent {
       this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(
         this.selectedCustomerId,
         this.selectedVehicle.vehicleId).subscribe((res: any) => {
+          this.userPreDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
           this.vehicleRULResponse = res.componentDetailsDTO;
           this.createComponentArray();
           this.tireRulData = this.vehicleRULResponse.find(ele => ele.componentName=== 'Tire');
