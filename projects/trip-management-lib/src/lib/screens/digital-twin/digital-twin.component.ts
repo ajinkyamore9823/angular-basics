@@ -265,10 +265,6 @@ export class DigitalTwinComponent {
     }
   }
 
-  extractNumber(input) {
-    return parseInt(input.replace(/[^0-9]/g, ''));
-  }
-
   getChargingImageName(batteryPercentage) {
     this.chargingGreenBool = true;
     if (batteryPercentage === 100) {
