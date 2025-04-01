@@ -317,8 +317,13 @@
                           <div class="dt-component-name">
                             {{item.name}}
                             <span>
-                              <ng-toggle [value]="toggledComponentNames.includes(item.value)" [width]="48" [height]="24"
-                                [disabled]="!item.clickable" (change)="onComponentToggle($event,item)">
+                              <ng-toggle [value]="toggledComponentNames.includes(item.value)" 
+                              [color]=" {
+                                checked: '#00B3FF',
+                                unchecked: '#546271',
+                              }"
+                              [width]="48" [height]="24"
+                              [disabled]="!item.clickable" (change)="onComponentToggle($event,item)">
                               </ng-toggle>
                               <!-- https://github.com/vicmans/ng-toggle-button (documentation link for ng-toggle) -->
                             </span>
@@ -358,7 +363,7 @@
                           </div>
                         </div>
                         <div>
-                          <img src="assets/img/digital_twin_img/DT-Right-Arrow.svg" alt="">
+                          <!-- <img src="assets/img/digital_twin_img/DT-Right-Arrow.svg" alt=""> -->
                         </div>
                       </div>
                     </div>
