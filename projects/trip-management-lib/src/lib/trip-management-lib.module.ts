@@ -64,10 +64,14 @@ import { NgbModule, NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { VehicleComponentListComponent } from './screens/vehicle-component-list/vehicle-component-list.component';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { DownloadPopupComponent } from './components/download-popup/download-popup.component';
-import { VehicleComponentGraphComponent } from './screens/vehicle-component-graph/vehicle-component-graph.component';
 import { DigitalTwinComponent } from './screens/digital-twin/digital-twin.component';
 import { CarImageComponentComponent } from './screens/digital-twin/car-image-component/car-image-component.component';
 import { NgToggleModule } from 'ng-toggle-button';
+import { VehicleTireRulComponent } from './screens/vehicle-component-list-graphs-component/vehicle-tire-rul/vehicle-tire-rul.component';
+import { VehicleComponentMainPageComponent } from './screens/vehicle-component-list-graphs-component/vehicle-component-main-page/vehicle-component-main-page.component';
+import { VehicleLiionBatteryRulComponent } from './screens/vehicle-component-list-graphs-component/vehicle-liion-battery-rul/vehicle-liion-battery-rul.component';
+import { VehicleEngineOilGasolineRulComponent } from './screens/vehicle-component-list-graphs-component/vehicle-engine-oil-gasoline-rul/vehicle-engine-oil-gasoline-rul.component';
+import { VehicleEngineOilDieselRulComponent } from './screens/vehicle-component-list-graphs-component/vehicle-engine-oil-diesel-rul/vehicle-engine-oil-diesel-rul.component';
 
 /*
     // jscpd:ignore-start
@@ -111,9 +115,13 @@ export function HttpLoaderFactory(http: HttpClient) {
     HideExtensionPipe,
     VehicleComponentListComponent,
     DownloadPopupComponent,
-    VehicleComponentGraphComponent,
     DigitalTwinComponent,
-    CarImageComponentComponent
+    CarImageComponentComponent,
+    VehicleTireRulComponent,
+    VehicleComponentMainPageComponent,
+    VehicleLiionBatteryRulComponent,
+    VehicleEngineOilGasolineRulComponent,
+    VehicleEngineOilDieselRulComponent
   ],
   imports: [
     TranslateModule.forRoot({
