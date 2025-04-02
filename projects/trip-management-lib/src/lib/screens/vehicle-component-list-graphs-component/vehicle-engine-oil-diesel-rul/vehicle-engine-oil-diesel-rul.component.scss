@@ -1,0 +1,75 @@
+@import '../RUL-heading-and-dropdown.scss';
+
+.vehicle-engine-oil-rul-chart-top-div {
+  padding: 20px 20px 0 20px;
+  background-color: var(--application-background-color-layer-3);
+  border-radius: 10px;
+
+  .pre-vs-act-rul-chart-label-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    height: 135px;
+  }
+
+  .chart-label {
+    font-family: var(--application-primary-font-bold);
+    font-size: 24px;
+  }
+
+  .colour-info-div {
+    background-color: #223947;
+    position: absolute;
+    right: 0;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px;
+  }
+
+  .legend-top-div {
+    display: flex;
+    align-items: center;
+    column-gap: 17px;
+  }
+
+  .vt-legend-text {
+    font-size: 10px;
+  }
+
+  .legend-like-div {
+    width: 28px;
+    height: 8px;
+    border-radius: 15px;
+  }
+
+  .red-color-div {
+    background-color: #DF1E16;
+  }
+
+  .orange-color-div {
+    background-color: #F77C00;
+  }
+
+  .yellow-color-div {
+    background-color: #FFD600;
+  }
+
+  .green-color-div {
+    background-color: #6FD207;
+  }
+}
+
+.engine-oil-second-chart-top-div {
+  padding: 20px 20px 0 20px;
+  background-color: var(--application-background-color-layer-3);
+  margin-top: 20px;
+  border-radius: 10px;
+
+  .second-chart-label {
+    font-family: var(--application-primary-font-bold);
+    font-size: 24px;
+    text-align: center;
+  }
+}

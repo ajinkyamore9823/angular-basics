@@ -1,0 +1,131 @@
+<div class="rul-heading-div">
+  <div class="rul-heading">
+    <span class="label-span-heading">Engine Oil Gasoline</span>
+    <span class="label-value-span">VIN: 1N4AL11D96C260042</span>
+  </div>
+  <div class="rul-second-div">
+    <div class="rul-life">
+      <span class="rul-life-label-span">REMAINING USEFUL LIFE</span>
+      <span class="rul-life-value-span">48 Kilometres</span>
+    </div>
+
+    <div class="rul-life">
+      <div class="rul-life-label-span">
+        HEALTH STATUS
+      </div>
+      <div class="rul-progress-status-div">
+        <span class="rul-life-value-span">70%</span>
+        <div class="rul-progress">
+          <div class="rul-progress-bar" [style.width.%]="70"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<form [formGroup]="rulForm">
+  <div class="rul-dropdown-top-div">
+    <div class="rul-dropdown-first">
+      <div class="dropdown-label">Cycle</div>
+      <div class="kamp-input-box">
+        <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
+
+          <mat-label class="material-select-placeholder">
+            Select Cycle
+          </mat-label>
+
+          <mat-select [disableOptionCentering]="true" panelClass="dropdown-with-search below-dropdown-class-new-role"
+            formControlName="selectedCycle" #selectedCycleDropDown (selectionChange)="onCycleChange()">
+
+            <mat-option *ngIf="!cycleArray.length" [disabled]="true">
+              {{'COMMON.NO_DATA_FOUND' | translate}}
+            </mat-option>
+
+            <mat-option *ngFor="let item of cycleArray" [value]="item">
+              <div class="option-name-class">
+                <span *ngIf="item == rulForm.get('selectedCycle').value">
+                  <img src="assets/img/trip_selected_driver.png" alt="">
+                </span>
+                {{item}}
+              </div>
+            </mat-option>
+
+          </mat-select>
+
+          <img *ngIf="!selectedCycleDropDown.panelOpen" src="assets/img/icon/Down Arrow.svg" alt="">
+          <img *ngIf="selectedCycleDropDown.panelOpen" src="assets/img/icon/Up Arrow.svg" alt="">
+
+        </mat-form-field>
+
+      </div>
+    </div>
+
+  </div>
+</form>
+
+
+<div class="vehicle-engine-rul-chart-top-div">
+  <div class="pre-vs-act-rul-chart-label-container">
+    <div class="chart-label">
+      Prediction vs Actual Remaining useful life
+    </div>
+
+    <div class="colour-info-div">
+      <div class="legend-top-div">
+        <div class="legend-like-div red-color-div"> </div>
+        <div class="vt-legend-text"> Below 10% Critical </div>
+      </div>
+
+      <div class="legend-top-div">
+        <div class="legend-like-div orange-color-div"> </div>
+        <div class="vt-legend-text"> 10% - 20% Bad </div>
+      </div>
+
+      <div class="legend-top-div">
+        <div class="legend-like-div yellow-color-div"> </div>
+        <div class="vt-legend-text"> 21% - 50% Ok </div>
+      </div>
+
+      <div class="legend-top-div">
+        <div class="legend-like-div green-color-div"> </div>
+        <div class="vt-legend-text"> Above 50% Good </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="engine-gasoline-rul-graph-1"></div>
+</div>
+
+
+<div class="vehicle-engine-second-chart-top-div">
+  <div class="engine-second-chart-label">
+    Effects of Temperature on Tire RUL
+  </div>
+
+  <div class="engine-second-chart-sublabel">
+    Moving Average Data
+  </div>
+
+  <div id="engine-gasoline-rul-graph-2"></div>
+
+  <div class="engine-graph-2-description">
+    Changes in oil pressure, often due to engine load, oil levels, or system wear, can impact lubrication and engine protection.
+  </div>
+</div>
+
+<div class="vehicle-engine-second-chart-top-div">
+  <div class="engine-second-chart-label">
+    Change in Oil Temperature
+  </div>
+
+  <div class="engine-second-chart-sublabel">
+    Moving Average Data
+  </div>
+
+  <div id="engine-gasoline-rul-graph-3"></div>
+
+  <div class="engine-graph-2-description">
+    Higher oil temperatures from heavy engine load or poor cooling can thin the oil, reducing its protective effectiveness.
+  </div>
+</div>
