@@ -1,0 +1,110 @@
+// this is common file to maintain css for RUL heading and dropdown
+// do not add any css here
+
+// heading div css
+.rul-heading-div {
+  border-radius: 8px 8px 0px 0px;
+  background: #164661;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 21px 22px 35px;
+  margin-bottom: 30px;
+
+  .rul-heading {
+    display: flex;
+    flex-direction: column;
+    row-gap: 6px;
+
+    .label-span-heading {
+      font-size: 24px;
+      font-style: normal;
+      line-height: 34px;
+    }
+
+    .label-value-span {
+      color: #8AA2B0;
+      font-size: 16px;
+      line-height: 18px;
+    }
+  }
+
+  .rul-second-div {
+    display: flex;
+    column-gap: 70px;
+
+    .rul-life {
+      display: flex;
+      flex-direction: column;
+      row-gap: 7px;
+    }
+
+    .rul-progress-status-div {
+      display: flex;
+      align-items: center;
+      column-gap: 7px;
+    }
+
+    .rul-life-label-span {
+      color: #8AA2B0;
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .rul-life-value-span {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .rul-progress {
+      width: 250px;
+      height: 8px;
+      background-color: rgba(97, 151, 187, 0.5);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .rul-progress-bar {
+      height: 8px;
+      border-radius: 5px;
+      background-color: #6FD207;
+    }
+  }
+
+
+}
+
+
+// dropdown div css
+.rul-dropdown-top-div {
+  display: flex;
+  column-gap: 23px;
+  margin-bottom: 23px;
+
+  .rul-dropdown-first,
+  .rul-dropdown-second {
+    width: 20%;
+  }
+
+  .dropdown-label {
+    font-size: 16px;
+    color: #8AA2B0;
+    margin-bottom: 2px;
+    margin-left: 3px;
+  }
+
+
+  .mat-option.mat-selected:not(.mat-option-multiple):not(.mat-option-disabled) {
+    padding: 0px 40px 0px 10px;
+  }
+
+  ::ng-deep .root-dropdown {
+    font-size: 16px;
+
+    .mat-select-arrow {
+      border-left: 0 !important;
+      border-right: 0 !important;
+      border-top: 0 !important;
+    }
+  }
+}

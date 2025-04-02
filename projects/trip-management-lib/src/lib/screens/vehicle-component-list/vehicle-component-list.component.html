@@ -112,19 +112,21 @@
       </div>
       <div class="components-list comp-list-table">
         <div class="download-content">
-          <div class="mr-16">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.DOWNLOAD_AS' | translate}}</div>
+          <div class="mr-16">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.DOWNLOAD_AS' | translate}}
+          </div>
           <div class="btn-container">
-          <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
-            (click)="onDownloadClick('XLS')">XLS</button>
-          <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
-            (click)="onDownloadClick('CSV')">CSV</button>
-          <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
-            (click)="onDownloadClick('PDF')">PDF</button>
+            <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+              (click)="onDownloadClick('XLS')">XLS</button>
+            <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+              (click)="onDownloadClick('CSV')">CSV</button>
+            <button class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
+              (click)="onDownloadClick('PDF')">PDF</button>
           </div>
 
           <button [ngClass]="{'disabled-button': filteredComponents.length === 0}"
             class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
-            [matMenuTriggerFor]="filterMenu"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SORT_BY' | translate}}
+            [matMenuTriggerFor]="filterMenu"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SORT_BY' |
+            translate}}
             <img class="img-size" src="assets/img/sort-filter.png" alt="Filter">
           </button>
 
@@ -145,8 +147,8 @@
         </div>
         <div *ngIf="paginatedComponents.length > 0" class="vehicle-component-table">
           <ngx-datatable class="bootstrap" [rows]="paginatedComponents[CURR_PAGE - 1]" [limit]="selectedPageSize"
-            [columnMode]="ColumnMode.force" [headerHeight]="44" rowHeight="50"
-            [messages]="{emptyMessage:('COMMON.NO_DATA_FOUND'| translate)}">
+            [columnMode]="ColumnMode.force" [headerHeight]="44" rowHeight="50" [selectionType]="SelectionType.single"
+            [messages]="{emptyMessage:('COMMON.NO_DATA_FOUND'| translate)}" (select)="onComponentClick($event)">
 
             <ngx-datatable-column
               name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.COMPONENT_NAME'|translate}}"
@@ -171,9 +173,9 @@
                 {{userPreDistance === 'miles' ? row.remainingMiles : row.remainingKilometers}}
               </ng-template>
             </ngx-datatable-column>
-            
-            <ngx-datatable-column headerClass="percentage-class" cellClass="percentage-class" 
-              name="" prop="remainingLifePercentage" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="1">
+
+            <ngx-datatable-column headerClass="percentage-class" cellClass="percentage-class" name=""
+              prop="remainingLifePercentage" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="1">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}%
               </ng-template>
@@ -196,7 +198,8 @@
 
           <div class="row-sb p-3 vcenter page-container-top br-none remove-right-left-padding">
             <div *ngIf="filteredComponents?.length > 5" class="page-size-container">
-              <span class="page-size-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROW_PER_PAGE'|translate}}</span>
+              <span
+                class="page-size-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROW_PER_PAGE'|translate}}</span>
               <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
                 [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
               </app-dropdown>
