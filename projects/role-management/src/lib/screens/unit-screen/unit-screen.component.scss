@@ -45,7 +45,7 @@
 .outermost-container {
   margin-left: 46px;
   margin-right: 30px;
-  margin-bottom: 200px;
+  margin-bottom: 46px;
 
   .buttons-container {
     position: sticky;
@@ -77,7 +77,7 @@
   display: flex;
   align-items: center;
   column-gap: 16px;
-  padding: 30px;
+  padding: 20px 30px;
 }
 
 .user-initial-circle {
@@ -142,7 +142,7 @@
 }
 
 .address-input-div {
-  margin-top: 51px;
+  margin-top: 20px;
   display: flex;
   align-items: flex-start;
   column-gap: 36px;
@@ -162,7 +162,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 30px;
+  padding: 20px 30px;
 }
 
 .col-gap-phone{
