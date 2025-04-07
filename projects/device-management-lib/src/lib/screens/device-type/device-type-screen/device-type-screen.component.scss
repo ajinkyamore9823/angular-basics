@@ -348,6 +348,10 @@
   height: 64px;
 }
 
+.md-col.view-btn-div {
+  border-right: none;
+}
+
 .md-span {
   flex: 1 1 auto;
   font-family: var(--application-primary-font-regular);
