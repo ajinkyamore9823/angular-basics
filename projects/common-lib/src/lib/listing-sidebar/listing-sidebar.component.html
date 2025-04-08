@@ -302,8 +302,8 @@
         </div>
       </div>
 
-      <div *ngIf="content?.length === 0">
-        {{'COMMON.NO_DEVICE_FOUND' | translate}} <br /> <b>{{ searchModel }}</b>
+      <div *ngIf="content?.length === 0" class="no-record-text-div">
+        {{'COMMON.NO_RECORD_FOUND' | translate}}
       </div>
     </div>
     <div class="px-4 py-2 pagination-div-bg" *ngIf="listOptions.paginationEnabled && PAGES>1">

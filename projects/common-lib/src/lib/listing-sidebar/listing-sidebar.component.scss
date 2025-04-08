@@ -9,7 +9,7 @@
   .list-wrapper {
     padding: 1em;
     overflow: auto;
-    height: 100vh;
+    height: calc(100vh - 305px);
 
     &::-webkit-scrollbar {
       width: 8px;
@@ -554,4 +554,10 @@ option {
 
 .pagination-div-bg {
   background: #293746;
+}
+
+.no-record-text-div {
+  text-align: center;
+  font-size: 16px;
+  margin-top: 5px;
 }

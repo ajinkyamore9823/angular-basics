@@ -28,26 +28,26 @@
             <!-- 2nd cell -->
             <div class="cell-dir-col">
               <div class="cell-wrapper">
-                <div class="flex-row">
-                  <div class="cell-icon">
+                <div class="flex-row align-box-center-div">
+                  <div class="">
                     <img class="img-src" src="../../../assets/img/tenant-icon.svg" alt="">
                   </div>
 
                   <div>
-                    <label>{{ 'USER_MANAGEMENT.DASHBOARD.USER_NAME' | translate}}:</label>
-                    <h4 class="customer-css">{{ selectedUser?.customers?.join(', ') }}</h4>
+                    <label>{{ 'USER_MANAGEMENT.DASHBOARD.CUSTOMERS' | translate}}</label>
+                    <h4 class="scroll-data customer-css">{{ selectedUser?.customers?.join(', ') }}</h4>
                   </div>
 
                 </div>
 
               </div>
               <div class="cell-wrapper">
-                <div class="flex-row">
-                  <div class="cell-icon">
+                <div class="flex-row align-box-center-div">
+                  <div class="">
                     <img class="img-src" src="../../../assets/img/role-icon.svg" alt="">
                   </div>
                   <div>
-                    <label>{{ 'USER_MANAGEMENT.DASHBOARD.ROLE' | translate}}:</label>
+                    <label>{{ 'USER_MANAGEMENT.DASHBOARD.ROLE' | translate}}</label>
                     <h4 class="customer-css">{{selectedUser?.roles?.join(', ')}}</h4>
                   </div>
                 </div>
@@ -62,26 +62,26 @@
           <div class="flex-row">
 
             <div class="cell-wrapper">
-              <div class="flex-row">
-                <div class="cell-icon">
+              <div class="flex-row align-box-center-div">
+                <div class="">
                   <img class="img-src" src="../../../assets/img/email-icon.svg" alt="">
                 </div>
                 <div>
-                  <label> {{ 'USER_MANAGEMENT.DASHBOARD.EMAIL' | translate}}:</label>
-                  <h4 class="textBind">{{selectedUser?.email || "NA"}}</h4>
+                  <label> {{ 'USER_MANAGEMENT.DASHBOARD.EMAIL' | translate}}</label>
+                  <h4 class="customer-css">{{selectedUser?.email || "NA"}}</h4>
                 </div>
 
               </div>
 
             </div>
             <div class="cell-wrapper">
-              <div class="flex-row">
-                <div class=" cell-icon">
+              <div class="flex-row align-box-center-div">
+                <div class=" ">
                   <img class="img-src" src="../../../assets/img/phone-icon.svg" alt="">
                 </div>
                 <div class="div">
-                  <label>{{ 'USER_MANAGEMENT.DASHBOARD.PHONE' | translate}}:</label>
-                  <h4 class="textBind">{{selectedUser?.dialCode}} {{selectedUser?.phoneNo || "NA"}}</h4>
+                  <label>{{ 'USER_MANAGEMENT.DASHBOARD.PHONE' | translate}}</label>
+                  <h4 class="customer-css">{{selectedUser?.dialCode}} {{selectedUser?.phoneNo || "NA"}}</h4>
                 </div>
               </div>
 
@@ -94,25 +94,25 @@
           <div class="flex-row">
 
             <div class="cell-wrapper border-none">
-              <div class="flex-row">
-                <div class="cell-icon">
+              <div class="flex-row align-box-center-div">
+                <div class="">
                   <img class="img-src" src="../../../assets/img/setting-icon.svg" alt="">
                 </div>
                 <div>
-                  <label>{{ 'USER_MANAGEMENT.DASHBOARD.ACCOUNT_STATUS' | translate}}:</label>
+                  <label>{{ 'USER_MANAGEMENT.DASHBOARD.ACCOUNT_STATUS' | translate}}</label>
                   <h4 class="customer-css">{{selectedUser?.active ? 'Activated' : 'Not Active'}}</h4>
                 </div>
               </div>
             </div>
 
             <div class="cell-wrapper border-none">
-              <div class="flex-row">
-                <div class=" cell-icon">
+              <div class="flex-row align-box-center-div">
+                <div class=" ">
                   <img class="img-src" src="../../../assets/img/date-of-creation-icon.svg" alt="">
                 </div>
                 <div class="div">
-                  <label>{{ 'USER_MANAGEMENT.DASHBOARD.DATE_OF_CREATION' | translate}}:</label>
-                  <h4 class="customer-css">{{selectedUser?.createdOn | date : 'MMM d, y, h:mm:ss a' || "NA"}}</h4>
+                  <label>{{ 'USER_MANAGEMENT.DASHBOARD.DATE_OF_CREATION' | translate}}</label>
+                  <h4 class="customer-css">{{(selectedUser?.createdOn | date : 'MMM d, y, h:mm:ss a') || "NA"}}</h4>
                 </div>
               </div>
 

@@ -81,7 +81,7 @@
 
 
         <div class="form-group form-flat">
-          <img src="assets/img/role-icon.svg" alt="user-icon" class="user-img">
+          <img src="assets/img/role-icon.svg" alt="user-icon" class="user-img user-m-b-10">
           <div class="p-2"></div>
           <div class="w-100">
             <label for="first_name">{{ 'USER_MANAGEMENT.EDIT_USER.ROLE' | translate}} <span class="astriks-color">*</span></label>
@@ -93,18 +93,18 @@
                   <mat-icon class="eye-grey">menu</mat-icon>
                 </button>
               </div>
-              &nbsp;<small class="form-text text-danger font-12"
+            </div>
+            &nbsp;<small class="form-text text-danger font-12"
                 *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('roles')).hasError">
                 {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('roles')).getErrorMsg | translate}}
               </small>
-            </div>
           </div>
         </div>
         <div class="form-group form-flat">
-          <img src="assets/img/customer-icon.svg" alt="user-icon" class="user-img">
+          <img src="assets/img/customer-icon.svg" alt="user-icon" class="user-img user-m-b-10">
           <div class="p-2"></div>
           <div class="w-100">
-            <label for="customers">{{ 'USER_MANAGEMENT.EDIT_USER.CUSTOMERS' | translate}}<span class="astriks-color">*</span></label>
+            <label for="customers">{{ 'USER_MANAGEMENT.EDIT_USER.CUSTOMERS' | translate}} <span class="astriks-color">*</span></label>
             <div class="input-group mb-2" (click)="onCustomerClicked()">
               <input disabled="true" id="customers" formControlName="customers"
                 class="form-control border-none" type="text" placeholder="{{'USER_MANAGEMENT.NEW_USER.SELECT_CUSTOMERS'|translate}}" autocomplete="off">

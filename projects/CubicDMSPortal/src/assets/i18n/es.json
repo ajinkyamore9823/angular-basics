@@ -3153,6 +3153,7 @@
     "RESTORE_BUTTON": "Restaurar valores predeterminados",
     "CONTINUE": "Continuar",
     "NO_DEVICE_FOUND": "No se encontraron Dispositivos con el Filtro Seleccionado ",
+    "NO_RECORD_FOUND": "No se encontró ningún registro con el filtro seleccionado ",
     "OPERATIONAL_STATUS_LABEL": " Estado Operativo:",
     "FAULT_CODE_LABEL": "Código de Falla:",
     "PENDING": "Pendiente",
