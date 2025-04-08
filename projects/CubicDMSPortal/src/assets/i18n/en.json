@@ -60,6 +60,7 @@
   "USER_MANAGEMENT": {
     "DASHBOARD": {
       "USER_NAME": "User Name",
+      "CUSTOMERS": "Customers",
       "ROLE": "Role",
       "EMAIL": "Email",
       "PHONE": "Phone",
@@ -3038,6 +3039,7 @@
     "RESTORE_BUTTON": "Restore defaults",
     "CONTINUE": "Continue",
     "NO_DEVICE_FOUND": "No Devices Found with Selected Filter ",
+    "NO_RECORD_FOUND": "No Record Found with Selected Filter ",
     "OPERATIONAL_STATUS_LABEL": " Operational Status:",
     "FAULT_CODE_LABEL": "Fault Code:",
     "PENDING": "Pending",

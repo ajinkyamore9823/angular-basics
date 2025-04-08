@@ -15,8 +15,9 @@
   }
 }
 
-::ng-deep .list-wrapper{
-  height: 100vh !important;
+.scroll-data{
+  max-height: 100px;
+  overflow-y: auto;
 }
 
 .user-fab {
@@ -110,6 +111,7 @@ label{
   font-family: var(--application-primary-font-regular);
   font-size: 16px;
   line-height: 19px;
+  margin-bottom: 0px;
 }
 
 .border-none {
@@ -125,5 +127,13 @@ label{
 }
 .img-src{
   vertical-align: middle;
-  margin-top: -10px;
+  // margin-top: -10px;
+  height: 25px;
+  width: 25px;
+}
+
+.align-box-center-div{
+  display: flex;
+  align-items: center;
+  column-gap: 1rem;
 }

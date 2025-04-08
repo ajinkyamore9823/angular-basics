@@ -154,7 +154,7 @@ export class UserDetailsScreenComponent implements OnInit,OnDestroy {
   }
 
   getProfileLetters(firstName = ' ', lastName = ' ') {
-    return (firstName[0] + lastName[0]).trim().toUpperCase();
+    return (firstName[0] + lastName[0])?.trim()?.toUpperCase();
   }
   selectSidebarItem(user) {
     if (user.userId) {
