@@ -3036,6 +3036,7 @@
     "RESTORE_BUTTON": "Rétablir les valeurs par défaut",
     "CONTINUE": "Continuer",
     "NO_DEVICE_FOUND": "Aucun appareil trouvé avec le filtre sélectionné ",
+    "NO_RECORD_FOUND": "Aucun enregistrement trouvé avec le filtre sélectionné ",
     "OPERATIONAL_STATUS_LABEL": " Statut opérationnel :",
     "FAULT_CODE_LABEL": "Code de défaut :",
     "PENDING": "En attente",
