@@ -10,9 +10,9 @@
         </div>
 
         <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
-          <app-button *ngIf="showNewDeviceButton" (click)="onCreateClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NEW_DEVICE_TYPE' | translate }}
+          <app-button *ngIf="showEditDeviceButton" [color]="'secondary'" (click)="onEditClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.EDIT_DEVICE_TYPE' | translate }}
           </app-button>
-          <app-button *ngIf="showEditDeviceButton" (click)="onEditClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.EDIT_DEVICE_TYPE' | translate }}
+          <app-button *ngIf="showNewDeviceButton" (click)="onCreateClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NEW_DEVICE_TYPE' | translate }}
           </app-button>
         </div>
 
