@@ -1,8 +1,10 @@
 .outer-container-div {
-    padding-right: 24px !important;
+    padding-right: 20px !important;
+    padding-left: 20px !important;
 
     .upload-form {
         background-color: var( --application-background-color-layer-3);
+        margin: 3px;
 
         .upload-header-div {
             border-radius: 8px 8px 0 0;
