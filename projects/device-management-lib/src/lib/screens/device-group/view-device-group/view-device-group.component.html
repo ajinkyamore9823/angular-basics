@@ -4,15 +4,14 @@
   <div class="kamp-tab-outer-area"  [ngStyle]="">
     <!-- <div class="ex-container-1"> -->
       <div class="kamp-tab-inner-area">
-
+        <ng-container *hasPermission="editPermission">
+          <app-button *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && showEditGroup"
+            (click)="onEditClicked()" [isDisabled]="!isEdit" [color]="'secondary'">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.EDIT_GROUP' | translate}}
+          </app-button>
+        </ng-container>&nbsp;&nbsp;
         <ng-container *hasPermission="createPermission">
           <app-button *ngIf="showNewGroup" class="app-btn-1" [ngStyle]=""  (click)="onCreateClicked()">
             {{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.NEW_GROUP' | translate}}
-          </app-button>
-        </ng-container>
-        <ng-container *hasPermission="editPermission">
-          <app-button *ngIf="selectedDeviceGroup != undefined && selectedDeviceGroup != null && showEditGroup"
-            (click)="onEditClicked()" [isDisabled]="!isEdit">{{'DEVICE_MANAEMENT.DEVICE_GROUP_MANAGEMENT.DASHBOARD.EDIT_GROUP' | translate}}
           </app-button>
         </ng-container>
       </div>

@@ -10,9 +10,9 @@
         </div>
 
         <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
-          <app-button *ngIf="showNewDeviceButton" (click)="onCreateClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NEW_DEVICE_TYPE' | translate }}
+          <app-button *ngIf="showEditDeviceButton" [color]="'secondary'" (click)="onEditClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.EDIT_DEVICE_TYPE' | translate }}
           </app-button>
-          <app-button *ngIf="showEditDeviceButton" (click)="onEditClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.EDIT_DEVICE_TYPE' | translate }}
+          <app-button *ngIf="showNewDeviceButton" (click)="onCreateClicked()">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NEW_DEVICE_TYPE' | translate }}
           </app-button>
         </div>
 
@@ -83,7 +83,7 @@
                   </button>                   
                 </div>
                 <mat-divider></mat-divider>
-                <div class="row-sm">
+                <div class="row-sm padding-left-right-10">
                   <div class="search-wrapper search-wrp">
                     <input class="search-input" placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.SEARCH_DEVICE_PLACEHOLDER' | translate }}" type="search" [ngModel]="searchDevice" 
                     (ngModelChange)="updateSelectedSearchModelForDevice($event)" #searchInput/>

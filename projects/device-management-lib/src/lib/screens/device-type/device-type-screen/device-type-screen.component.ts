@@ -57,7 +57,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
     sortLabels: ['DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_TYPE_NAME', 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.DEVICE_TYPE'],
     list: [{}],
     onSelectItem: this.onSelectItem.bind(this),
-    paginationEnabled: false
+    paginationEnabled: true
   };
 
   //'Hardware Components'
