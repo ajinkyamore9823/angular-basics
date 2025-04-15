@@ -17,9 +17,9 @@
   text-align: center;
 }
 
-::ng-deep .list-wrapper {
-  height: 100vh !important;
-}
+// ::ng-deep .list-wrapper {
+//   height: 100vh !important;
+// }
 
 .fab-lg {
   height: 120px;
@@ -506,8 +506,6 @@ h3 {
 
 .list-container {
   background: var(--application-background-color-layer-3);
-  max-height: 650px;
-  overflow-y: auto;
   overflow-x: hidden;
 
   &::-webkit-scrollbar {

@@ -8,7 +8,7 @@
   .list-wrapper {
     padding: 1em;
     overflow: auto;
-    height: 100vh;
+    height: calc(100vh - 290px);
 
     &::-webkit-scrollbar {
       width: 8px;
@@ -56,7 +56,7 @@
 
 .sort-wrapper {
   padding: 0 2em;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--application-primary-font-regular);
   margin-top: 0.5em;
   padding-bottom: 5px;
@@ -70,7 +70,7 @@
   align-items: center;
   justify-content: left;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--application-primary-font-regular);
 }
 /*
@@ -296,15 +296,7 @@ $border-color: #7B7B7B;
   // }
 }
 
-p,
-div,
-small,
-input,
-select,
-option {
-  font-family: var(--application-primary-font-regular);
-  font-size: 12px;
-}
+
 
 ::ng-deep .search-wrapper {
   padding: 0.5em !important;

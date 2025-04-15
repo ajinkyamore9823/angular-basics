@@ -311,8 +311,10 @@
   grid-area: device-group-lower-card;
   background-color: var( --application-background-color-layer-3);
   border-radius: 5px;
-  max-height: 90%;
-  margin: 1em 0;
+  // max-height: 90%;
+  margin-top: 1em;
+  padding-bottom: 5px;
+
 }
 
 .search-bar-container {
@@ -414,7 +416,7 @@
 
 .list-container {
   // grid-area: list-container;
-  height: calc(100% - 100px);
+  height: 100%;
   overflow: auto;
 }
 
@@ -871,7 +873,7 @@
 .map-container-ota-group {
   padding: 20px 24px 24px;
   width: 100%;
-  height: 90%;
+  height: 100%;
 }
 
 #geoFenceMap {
@@ -933,10 +935,6 @@
   letter-spacing: 0;
   line-height: 19px;
 }
-
-// ::ng-deep .list-wrapper {
-//   height: 100vh !important;
-// }
 
 ::ng-deep .positve-legend {
   display: none !important;
@@ -1449,5 +1447,7 @@
 
 .no-record {
   font-family: var(--application-primary-font-regular);
-  margin-left: 10px;
+  margin-left: 15px;
+  font-size: 15px;
+  margin-top: 10px;
 }
