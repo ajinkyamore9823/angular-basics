@@ -6,9 +6,8 @@ import { COMPONENT_STATE } from 'common-lib';
 import { Subject, Subscription } from 'rxjs';
 import { MatDialog } from "@angular/material/dialog";
 import { PopupComponent } from 'common-lib';
-import { MatTableDataSource } from '@angular/material/table';
-import { DataSource } from '@angular/cdk/collections';
 import { DatePipe } from '@angular/common';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'lib-device-type-screen',
@@ -47,8 +46,8 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
     public deviceControllerService: DeviceControllerService,
     public referencedatatypecontrollerservice: ReferenceDataFilesControllerService,
     private renderer: Renderer2,
-    public menuService: MenuService
-
+    public menuService: MenuService,
+    private ngxSpinnerService: NgxSpinnerService
 
   ) { }
 
@@ -421,7 +420,10 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
         this.CURR_PAGE = parseInt(localStorage.getItem('currentPage'))
         this.totalItems = d?.totalElements;
         this.data = this.HWprocess(d);
-        this.fitleredRefData = [...this.data]
+        this.fitleredRefData = [...this.data];
+        this.ngxSpinnerService.hide();
+      },(error) => {
+        this.ngxSpinnerService.hide();
       });
   }
 
@@ -436,6 +438,9 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
         this.data = this.process(d);
         this.fitleredRefData = [...this.data]
         console.log(this.data, d);
+        this.ngxSpinnerService.hide()
+      },(error) => {
+        this.ngxSpinnerService.hide();
       });
   }
 
@@ -454,6 +459,9 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
         this.data = this.DSCprocess(d);
         this.fitleredRefData = [...this.data]
         console.log(this.data, d,);
+        this.ngxSpinnerService.hide();
+      },(error) => {
+        this.ngxSpinnerService.hide();
       });
   }
 
@@ -471,6 +479,9 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
         this.data = this.EPprocess(d);
         this.fitleredRefData = [...this.data]
         console.log(this.data, d);
+        this.ngxSpinnerService.hide();
+      },(error) => {
+        this.ngxSpinnerService.hide();
       });
   }
   setUpSoftwareComponents() {
@@ -492,7 +503,12 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
           this.data = [packageData];
           this.fitleredRefData = [...this.data]
           console.log(this.data, d);
-        })
+          this.ngxSpinnerService.hide();
+        },(error) => {
+          this.ngxSpinnerService.hide();
+        });
+      },(error) => {
+        this.ngxSpinnerService.hide();
       })
     }
   }
@@ -501,6 +517,7 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
   */
 
   public updateComponents(name) {
+    this.ngxSpinnerService.show();
     this.data = [];
     this.fitleredRefData = [];
     this.componentSelected = name;
