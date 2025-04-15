@@ -114,8 +114,6 @@
   */
   .list-container {
     background: var(--application-background-color-layer-3);
-    max-height: 650px;
-    overflow-y: auto;
     overflow-x: hidden;
   
     &::-webkit-scrollbar {

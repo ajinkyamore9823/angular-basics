@@ -293,7 +293,12 @@ h3{
 .nd-show-default{
   background-color: var(--application-background-color-layer-3);
   border-radius: 8px;
-  margin: 2em 0; padding: 0;
+  margin: 2em 0 0 0;
+  padding: 0;
+}
+
+.vdm-pt-1{
+  padding-top: 1rem;
 }
 
 .nd-row-centre{

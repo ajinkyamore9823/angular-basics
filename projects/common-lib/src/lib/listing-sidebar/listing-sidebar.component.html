@@ -6,22 +6,26 @@
     </searchbar>
   </div>
 
-  <div *ngIf="forDeviceMonitoring">
-
+  <div *ngIf="forDeviceMonitoring" class="flexbox-for-search-2">
+  
     <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
       (afterSearch)="afterSearch($event)" class="search-class-2">
     </searchbar>
-
-    <button [ngClass]="showFilter ? 'active-filter-btn' : ''" (click)="onFilterClicked()"
-      class="sort-button mx-1 filter-btn-class" mat-button>
-      <img *ngIf="!showFilter" height="20" src="assets/img/sort-icon.png">
-      <img height="38" *ngIf="showFilter" src="assets/img/filter-icon.svg">
-    </button>
-
-    <button [ngClass]="showMap ? 'active-map-btn' : '' ?'btn-disabled':'btn-#7B7B7B'"
-      [disabled]="isdisabled==!showFilter" (click)="onMapClicked()" class="sort-button mx-1 map-btn" mat-button>
-      <img *ngIf="!showMap" height="20" src="assets/img/map_inactive.svg">
-      <img *ngIf="showMap" height="20" src="assets/img/globe.svg"></button>
+    <div>
+      <button [ngClass]="showFilter ? 'active-filter-btn' : ''" (click)="onFilterClicked()"
+        class="sort-button mx-1 filter-btn-class" mat-button>
+        <img *ngIf="!showFilter" height="20" src="assets/img/sort-icon.png">
+        <img height="38" *ngIf="showFilter" src="assets/img/filter-icon.svg">
+      </button>
+  
+      <button [ngClass]="showMap ? 'active-map-btn' : '' ?'btn-disabled':'btn-#7B7B7B'"
+        [disabled]="isdisabled==!showFilter" (click)="onMapClicked()" class="sort-button mx-1 map-btn" mat-button>
+        <img *ngIf="!showMap" height="20" src="assets/img/map_inactive.svg">
+        <img *ngIf="showMap" height="20" src="assets/img/globe.svg">
+      </button>
+  
+    </div>
+  
   </div>
 
   <div class="filter" *ngIf="showFilter">

@@ -9,7 +9,7 @@
   .list-wrapper {
     padding: 1em;
     overflow: auto;
-    height: calc(100vh - 305px);
+    height: calc(100vh - 297px);
 
     &::-webkit-scrollbar {
       width: 8px;
@@ -57,7 +57,7 @@
 
 .sort-wrapper {
   padding: 0 2em;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--application-primary-font-regular);
   margin-top: 0.5em;
   padding-bottom: 5px;
@@ -71,7 +71,7 @@
   align-items: center;
   justify-content: left;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--application-primary-font-regular);
 }
 
@@ -279,15 +279,6 @@
 /*
     // jscpd:ignore-start
   */
-p,
-div,
-small,
-input,
-select,
-option {
-  font-family: var(--application-primary-font-regular);
-  font-size: 12px;
-}
 
 ::ng-deep .search-wrapper {
   padding: 0.6em !important;
@@ -329,7 +320,7 @@ option {
 
 .search-class-1 {
   display: inline-block;
-  padding: 5% 5% 12px;
+  padding: 12px 5% 12px;
   width: 100%;
   font-family: var(--application-primary-font-regular);
   font-size: 16px;
@@ -337,13 +328,16 @@ option {
 /*
     // jscpd:ignore-end
   */
+.flexbox-for-search-2{
+  padding: 12px 2% 12px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
 .search-class-2 {
-  padding: 0.6em !important;
   display: inline-block;
-  padding: 5%;
-  padding-bottom: 30px;
-  width: 78%;
+  width: 70%;
   font-family: var(--application-primary-font-regular);
   font-size: 16px;
 }
