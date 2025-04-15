@@ -163,9 +163,10 @@
           </div>
           <div *ngIf="data.length == 0;else onData">
             <div class="my-4">
-              <p class="pt-3 toggleText">
+              <!-- <p class="pt-3 toggleText">
                 {{ fileUploadMessage | translate}}
-              </p>
+              </p> -->
+              <span>{{ fileUploadMessage | translate}}</span>
             </div>
             <div>
               <div class="text-center drag-area text-item" (click)="onUploadClicked()"
