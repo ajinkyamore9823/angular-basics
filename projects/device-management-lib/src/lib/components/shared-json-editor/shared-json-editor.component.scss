@@ -204,7 +204,8 @@ LI {
   .header-div{
     margin: 0; background: transparent; border-bottom: 1px solid #636465; z-index: 1000;
     .header{
-      width: 78%;font-style: normal;
+      // width: 78%;
+      font-style: normal;
       font-weight: 400;
       font-size: 18px;
       font-family: var(--application-primary-font-regular);
@@ -214,7 +215,8 @@ LI {
       color: #FFFFFF;
     }
     .update-btn-div{
-      width: 18%;
+      // width: 18%;
+      text-align: right;
     }
   }
   .example-tree{
@@ -285,6 +287,10 @@ LI {
     }
   }
   .add-property-div{
-    border-top: 1px solid gray;display: flex;width: 100%;padding: 15px;
+    border-top: 1px solid gray;
+    display: flex;
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
   }
 }
