@@ -14,7 +14,7 @@
     <div class="dc-div-2">
         <div class="dc-data-view-div" *ngIf="checkToShow('operationalStatus')">
             <div class="dc-data-label-1">
-                {{'COMMON.OPERATIONAL_STATUS_LABEL'| translate}}: </div>
+                {{'COMMON.OPERATIONAL_STATUS_LABEL'| translate}} </div>
             <div class="dc-data-value-div-1">
                 {{one.operationalStatus || "NA"}}</div>
         </div>
@@ -65,7 +65,7 @@
 
         <div class="dc-data-view-div" *ngIf="checkToShow('stationName')">
             <div class="dc-data-label-2">
-                {{'COMMON.STATION_LABEL'| translate}}: </div>
+                {{'COMMON.STATION_LABEL'| translate}} </div>
             <div class="dc-data-value-div-2" title="{{one.hierarchy.stationName || 'NA'}}">
                 {{one.hierarchy.stationName || "NA"}}</div>
         </div>
