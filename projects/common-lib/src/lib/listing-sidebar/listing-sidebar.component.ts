@@ -1384,4 +1384,8 @@ export class ListingSidebarComponent implements OnInit, OnChanges, OnDestroy {
   emitGetAllDevice(){
     this.getAllDevices.emit();
   }
+
+  checkType(value: any): string {
+    return typeof value;
+  }
 }
