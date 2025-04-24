@@ -268,8 +268,26 @@
             <span class="list-wrap-span-2" [ngClass]="selectedItem === item ? 'active-txt' : 'other-txt'"
               title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[0]] }}</span>
           </span>
-          <span *ngIf="item[listOptions.sortKeys[1]]" class="list-wrap-span-3"
-            title="{{ item[listOptions.sortKeys[1]] }}">{{ item[listOptions.sortKeys[1]] }}</span>
+          <span *ngIf="item[listOptions.sortKeys[1]]" class="list-wrap-span-3">
+          
+            <!-- check item[listOptions.sortKeys[1]] is typeof number then  -->
+            <span *ngIf="checkType(item[listOptions.sortKeys[1]]) === 'number'">
+              {{ item[listOptions.sortKeys[1]] }}
+            </span>
+
+            <!-- check item[listOptions.sortKeys[1]] is typeof string then  -->
+            <span *ngIf="checkType(item[listOptions.sortKeys[1]]) === 'string'">
+              {{ item[listOptions.sortKeys[1]]?.split(',')[0] }}
+
+              <ng-container *ngIf="item[listOptions.sortKeys[1]]?.split(',')?.length > 1">
+                <span>, </span>
+                <span class="more-items" #tooltip="matTooltip" matTooltip="{{ item[listOptions.sortKeys[1]] }}" matTooltipHideDelay="200" >
+                  {{  '+' + (item[listOptions.sortKeys[1]]?.split(',')?.length - 1) + ' More' }}
+                </span>
+              </ng-container>
+            </span>
+            
+          </span>
           <span *ngIf="item.showPending" class="list-wrap-span-4">{{'COMMON.PENDING' | translate}}</span>
           <span class="hide list-wrap-span-5" *ngIf="listOptions.showDelete"
             (click)="deleteSidebarItem(item)">{{'COMMON.DELETE' | translate}}</span>
