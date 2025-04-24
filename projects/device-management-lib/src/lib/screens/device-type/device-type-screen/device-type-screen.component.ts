@@ -489,28 +489,33 @@ export class DeviceTypeScreenComponent implements OnInit, OnDestroy {
     this.componentFileUploadMessage = 'Upload Software Components list';
     this.fileUploadMessage = 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.SOFTWARE_COMPONENTS.FILE_UPLOAD_MESSAGE';
     this.fileUploadLink = '/screens/device-mgmt/software-component-list';
-    if (this.selectedDevice != null && this.selectedDevice.packageVersionId != null) {
-      let packageData = {};
-      this.packageVersionResourceService.getPackageVersionByIdUsingGET(this.selectedDevice.packageVersionId).subscribe(data => {
-        packageData = {
-          'COLLECTION NAME': data?.title,
-          'DEVICE TYPE': this.selectedDevice.deviceTypeId,
-          'VERSION NUMBER': data.version,
-          'SOFTWARE MANIFEST FILE': data.filename
-        }
-        this.contentDataMappingResourceService.getAllContentVersionByPackageVersionIdUsingGET(this.selectedDevice.packageVersionId).subscribe(d => {
-          packageData["children"] = this.SWprocess(d?.content);
-          this.data = [packageData];
-          this.fitleredRefData = [...this.data]
-          console.log(this.data, d);
-          this.ngxSpinnerService.hide();
-        },(error) => {
-          this.ngxSpinnerService.hide();
-        });
-      },(error) => {
-        this.ngxSpinnerService.hide();
-      })
+
+    if (!this.selectedDevice?.packageVersionId) {
+      this.ngxSpinnerService.hide();
+      return;
     }
+
+    let packageData = {};
+    this.packageVersionResourceService.getPackageVersionByIdUsingGET(this.selectedDevice.packageVersionId).subscribe(data => {
+      packageData = {
+        'COLLECTION NAME': data?.title,
+        'DEVICE TYPE': this.selectedDevice.deviceTypeId,
+        'VERSION NUMBER': data.version,
+        'SOFTWARE MANIFEST FILE': data.filename
+      }
+      this.contentDataMappingResourceService.getAllContentVersionByPackageVersionIdUsingGET(this.selectedDevice.packageVersionId).subscribe(d => {
+        packageData["children"] = this.SWprocess(d?.content);
+        this.data = [packageData];
+        this.fitleredRefData = [...this.data]
+        console.log(this.data, d);
+        this.ngxSpinnerService.hide();
+      }, (error) => {
+        this.ngxSpinnerService.hide();
+      });
+    }, (error) => {
+      this.ngxSpinnerService.hide();
+    })
+
   }
   /*
     // jscpd:ignore-end
