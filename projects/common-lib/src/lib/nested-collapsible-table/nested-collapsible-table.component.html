@@ -103,11 +103,10 @@
           </div>
         </div>
         <ng-template #showElse>
-        <div
-          class="p-1 xm-1"
-       [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
-       {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DETAILS.NO_RECORDS_FOUND' | translate}}
-      </div></ng-template>
+          <div class="p-1 xm-1" [@detailExpand]="expandedElement >= 0 ? 'expanded' : 'collapsed'">
+            {{'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DETAILS.NO_RECORDS_FOUND' | translate}}
+          </div>
+        </ng-template>
       </mat-cell>
     
     </ng-container>

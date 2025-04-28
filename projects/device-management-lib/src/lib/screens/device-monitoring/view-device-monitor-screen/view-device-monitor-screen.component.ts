@@ -704,6 +704,10 @@ export class ViewDeviceMonitorScreenComponent implements OnInit, OnDestroy {
         this.softwareManifestDataSource.data[row.index] = { ...this.softwareManifestDataSource.data[row.index], children: dataContent };
         this.softwareManifestDataSource.data = [...this.softwareManifestDataSource.data];
       }
+    },(error) => {
+      const dataContent = [{ "COMPONENT FILE NAME": "DATA UNAVAILABLE", "VERSION NUMBER": "DATA UNAVAILABLE" }]
+      this.softwareManifestDataSource.data[row.index] = { ...this.softwareManifestDataSource.data[row.index], children: dataContent };
+      this.softwareManifestDataSource.data = [...this.softwareManifestDataSource.data];
     });
 
   }
