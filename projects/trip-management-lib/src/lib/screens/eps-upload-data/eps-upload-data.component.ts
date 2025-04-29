@@ -80,6 +80,7 @@ export class EpsUploadDataComponent implements OnInit {
         this.vehicleId = this.epsData.vehicle_id;
         this.uploadForm.controls['vehicleId'].setValue(this.epsData.vehicle_id);
         this.uploadForm.controls['title'].setValue(this.epsData.title);
+        this.uploadForm.controls['vehicleId'].disable();
         this.mainContentOptions = {
           tabs: ['DATA_SCIENCE.ELECTRIC_POWER_STEERING.EDIT_DATA']
         };

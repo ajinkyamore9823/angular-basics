@@ -3237,6 +3237,7 @@
     "CONFIRM_MSG": "Voulez-vous continuer ? Cliquez sur « Oui » pour continuer.",
     "SETTINGS": "Paramètres",
     "VALID_MOBILE_NUMBER_VALIDATION": "Veuillez saisir un numéro de téléphone mobile valide",
+    "VALID_VIN_NUMBER_VALIDATION": "Doit contenir des caractères alphanumériques, - ou _",
     "PAGE_LEAVE_TITLE": "Modifications non enregistrées",
     "PAGE_LEAVE_DESCRIPTION": "Vous avez des modifications non enregistrées. Veuillez soumettre vos modifications ou annuler la session avant de poursuivre ailleurs.",
     "PAGE_LEAVE_CONFIRMATION": "Êtes-vous sûr de vouloir poursuivre ?",

@@ -350,7 +350,7 @@
 
                     <!-- Search Bar -->
                     <div class="search-wrapper">
-                      <input class="search-input" placeholder="Search" type="search" [ngModel]="searchModel"
+                      <input class="search-input search-with-no-focus" placeholder="Search" type="search" [ngModel]="searchModel"
                         (ngModelChange)="updateSearchModel($event)">
                       <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                     </div>
@@ -462,7 +462,7 @@
                               <mat-divider></mat-divider>
                               <div class="search-wrapper-outer">
                                 <div class="search-wrapper search-wrapper-inner">
-                                  <input class="search-input" placeholder="Search" type="search"
+                                  <input class="search-input search-with-no-focus" placeholder="Search" type="search"
                                     [ngModel]="searchSelectedModel" (ngModelChange)="updateSelectedSearchModel($event)">
                                   <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                                 </div>

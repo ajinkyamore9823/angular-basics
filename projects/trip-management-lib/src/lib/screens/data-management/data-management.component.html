@@ -3,7 +3,7 @@
             <div class="col"><b>{{'DATA_SCIENCE.LI_ION_BATTERY.TOTAL' | translate}} {{rows1.length}} {{'DATA_SCIENCE.LI_ION_BATTERY.SAMPLES' | translate}}</b></div>
 
             <div class="col search-wrapper">
-                <input class="search-input" placeholder="{{'DATA_SCIENCE.LI_ION_BATTERY.SEARCH' | translate}}" type="search" [ngModel]="searchSelectedModel"
+                <input class="search-input search-with-no-focus" placeholder="{{'DATA_SCIENCE.LI_ION_BATTERY.SEARCH' | translate}}" type="search" [ngModel]="searchSelectedModel"
                     (ngModelChange)="updateSearchModel($event)">
                 <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>

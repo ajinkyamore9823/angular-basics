@@ -76,7 +76,7 @@
                 <mat-divider></mat-divider>
                 <div class="nd-search">
                   <div class="search-wrapper nd-search-wrapper">
-                    <input class="search-input" placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SEARCH_DEVICE_PLACEHOLDER' | translate }}" type="search" [ngModel]="searchDevice"
+                    <input class="search-input search-with-no-focus" placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SEARCH_DEVICE_PLACEHOLDER' | translate }}" type="search" [ngModel]="searchDevice"
                       (ngModelChange)="
                         updateSelectedSearchModelForDevice($event)
                       "#searchInput />

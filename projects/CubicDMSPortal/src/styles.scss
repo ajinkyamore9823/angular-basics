@@ -321,7 +321,27 @@ body {
 // below css is for when we use search table header 
 
 
+.form-control:focus{
+  box-shadow: var(--input-border-focus-color) !important;
+}
 
+input:focus{
+  box-shadow: var(--input-border-focus-color) !important;
+}
+
+.search-with-no-focus:focus{
+  box-shadow: none !important;
+}
+
+//This is for material dropdown
+// .mat-form-field.mat-focused{
+//   box-shadow: var(--input-border-focus-color) !important;
+// }
+
+//This is for custom dropdown - add this class 
+// .menu-box-shadow{
+//   box-shadow: var(--input-border-focus-color) !important;
+// }
 
 
 

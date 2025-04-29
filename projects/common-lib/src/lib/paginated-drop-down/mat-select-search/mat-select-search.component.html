@@ -1,7 +1,7 @@
-<input matInput class="mat-select-search-input mat-select-search-hidden" autocomplete="off" />
+<input matInput class="mat-select-search-input search-with-no-focus mat-select-search-hidden" autocomplete="off" />
 
 <div class="mat-select-search-inner" [ngStyle]="{'width': trueVar ? customWidth : '110%'}">
-  <input matInput class="mat-select-search-input" autocomplete="off" #searchSelectInput
+  <input matInput class="mat-select-search-input search-with-no-focus" autocomplete="off" #searchSelectInput
     (keydown)="_handleKeydown($event)" (input)="onInputChange($any($event.target).value)"
     (blur)="onBlur($any($event.target).value)" [placeholder]="placeholderLabel" />
   <button mat-button *ngIf="value && !isLoadingData" mat-icon-button aria-label="Clear" (click)="_reset(true)"

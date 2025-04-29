@@ -643,7 +643,7 @@
                         class="search-wrapper search-inner-div"
                       >
                         <input
-                          class="search-input"
+                          class="search-input search-with-no-focus"
                           [placeholder]="(selectedAssetTypeOption == VEHICLE ? 'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.NEW_GEOFENCE.SEARCH_VIN' : 'COMMON.SEARCH') |translate"
                           type="search"
                           [(ngModel)]="searchModel"
@@ -1038,7 +1038,7 @@
                             >
                               <input
                                 *ngIf="selectedAssetTypeOption == DEVICE"
-                                class="search-input"
+                                class="search-input search-with-no-focus"
                                 placeholder="{{'COMMON.SEARCH'|translate}}"
                                 type="search"
                                 [(ngModel)]="searchSelectedDeviceModel"
@@ -1048,7 +1048,7 @@
                               />
                               <input
                                 *ngIf="selectedAssetTypeOption == VEHICLE"
-                                class="search-input"
+                                class="search-input search-with-no-focus"
                                 placeholder="{{'COMMON.SEARCH'|translate}}"
                                 type="search"
                                 [(ngModel)]="searchSelectedVehicleModel"

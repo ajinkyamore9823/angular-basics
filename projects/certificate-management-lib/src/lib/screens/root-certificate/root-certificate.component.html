@@ -62,7 +62,7 @@
             panelClass="dropdown-with-search below-dropdown-class-new-role" formControlName="countryName" #singleSelect
             [value]="selectedCountryName" (closed)="onClose()">
             <div class="col search-wrapper">
-              <input class="search-input" [placeholder]="'COMMON.SEARCH' | translate" type="search" [(ngModel)]="countrySearchText"
+              <input class="search-input search-with-no-focus" [placeholder]="'COMMON.SEARCH' | translate" type="search" [(ngModel)]="countrySearchText"
                 [ngModelOptions]="{standalone: true}" (keyup)="filterAllCountries($event.target.value)"
                 (keydown)="$event.stopPropagation()">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
@@ -91,7 +91,7 @@
             panelClass="dropdown-with-search below-dropdown-class-new-role" formControlName="stateName"
             #singleSelectState [value]="selectedStateName" (closed)="onClose()">
             <div class="col search-wrapper">
-              <input class="search-input" [placeholder]="'COMMON.SEARCH' | translate" type="search" [(ngModel)]="stateSearchText"
+              <input class="search-input search-with-no-focus" [placeholder]="'COMMON.SEARCH' | translate" type="search" [(ngModel)]="stateSearchText"
                 [ngModelOptions]="{standalone: true}" (keyup)="filterAllStates($event.target.value)"
                 (keydown)="$event.stopPropagation()">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
@@ -120,7 +120,7 @@
             panelClass="dropdown-with-search below-dropdown-class-new-role" formControlName="cityName"
             #singleSelectLocality [value]="selectedCityName" (closed)="onClose()">
             <div class="col search-wrapper">
-              <input class="search-input" [placeholder]="'COMMON.SEARCH' | translate" type="search" [(ngModel)]="citySearchText"
+              <input class="search-input search-with-no-focus" [placeholder]="'COMMON.SEARCH' | translate" type="search" [(ngModel)]="citySearchText"
                 [ngModelOptions]="{standalone: true}" (keyup)="filterAllCities($event.target.value)"
                 (keydown)="$event.stopPropagation()">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">

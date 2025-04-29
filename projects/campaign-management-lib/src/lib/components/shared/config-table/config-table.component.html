@@ -255,7 +255,7 @@
 
           <div *ngIf="headersFilter?.displaySearch" class="kamp-search-div ct-search-out-div">
             <input matInput [(ngModel)]="searchText[headersFilter?.columnName]"
-              (input)="onSearch($event, headersFilter?.columnName)" class="kamp-search-input" />
+              (input)="onSearch($event, headersFilter?.columnName)" class="kamp-search-input search-with-no-focus" />
             <mat-icon class="kamp-search-clear-icon" *ngIf="searchText[headersFilter?.columnName]"
               (click)="clearSearch(headersFilter?.columnName)">clear</mat-icon>
           </div>

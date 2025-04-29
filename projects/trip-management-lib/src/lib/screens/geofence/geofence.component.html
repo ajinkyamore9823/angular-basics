@@ -8,7 +8,7 @@
     <div class="vehicle-geofence-list-sidebar col-3">
     
         <div class="vehicle-geofence-search-div kamp-input-box">
-            <input type="text" class="kamp-input geofence-search-input-box" [(ngModel)]="geofenceSearchText"
+            <input type="text" class="kamp-input search-with-no-focus geofence-search-input-box" [(ngModel)]="geofenceSearchText"
                 (input)="onGeofenceSearch($event)" [placeholder]="'COMMON.SEARCH' | translate" >
             <img class="geofence-search-icon" src="assets/img/search-icon.svg" height="16" width="16">
         </div>
@@ -281,7 +281,7 @@
             </div>
             <div class="search-bar-width">
                 <div class="search-wrapper ht-wd-mr">
-                    <input class="search-input" placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SEARCH_FILE' | translate}}" type="search" [(ngModel)]="searchResult"
+                    <input class="search-input search-with-no-focus" placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SEARCH_FILE' | translate}}" type="search" [(ngModel)]="searchResult"
                         (ngModelChange)="updateCommandList($event)" />
                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
                 </div>
@@ -307,7 +307,7 @@
                 </div>
                 <div class="search-container">
                   <div *ngIf="activeScheduleSlide !== ADD_NEW_SCHEDULE" class="search-wrapper ht-wd-mt">
-                    <input class="search-input" placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SEARCH_FILE' | translate}}" type="search" [(ngModel)]="searchFile"
+                    <input class="search-input search-with-no-focus" placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SEARCH_FILE' | translate}}" type="search" [(ngModel)]="searchFile"
                       (ngModelChange)="updateSelectedSearchModel($event)" />
                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" />
                   </div>
@@ -541,16 +541,16 @@
             </div>
                 <div class="search-sort-content">
                   <div class="search-wrapper search-small">
-                    <input *ngIf="selectedGeofence?.assetType == 'DEVICE'" class="search-input" placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SEARCH_DEVICE'|translate}}" type="search" [ngModel]="searchDevice"
+                    <input *ngIf="selectedGeofence?.assetType == 'DEVICE'" class="search-input search-with-no-focus" placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SEARCH_DEVICE'|translate}}" type="search" [ngModel]="searchDevice"
                       (ngModelChange)="
                         updateSelectedSearchModelForDevice($event)
                       " />
 
-                    <input *ngIf="activeTab === MAPPED_VEHICLES" class="search-input"
+                    <input *ngIf="activeTab === MAPPED_VEHICLES" class="search-input search-with-no-focus"
                         placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SEARCH_DEVICE' | translate}}" [(ngModel)]="searchVehicleForMapped"
                         (ngModelChange)="handleSearchForVehicle($event)" />
                     
-                    <input *ngIf="activeTab === MAP_MORE_VEHICLES" class="search-input"
+                    <input *ngIf="activeTab === MAP_MORE_VEHICLES" class="search-input search-with-no-focus"
                         placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SEARCH_DEVICE' | translate}}" [(ngModel)]="searchVehicleForUnMapped"
                         (ngModelChange)="handleSearchForVehicle($event)" />
 
@@ -681,7 +681,7 @@
                         </div>
                         <div class="main-div">
                             <div class="search-wrapper user-search">
-                              <input class="search-input input-color" placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SEARCH_USER_EMAIL' | translate}}" type="search" [(ngModel)]="searchQuery"
+                              <input class="search-input search-with-no-focus input-color" placeholder="{{'ROUTE_MANAGEMENT.VEHICLE_GEOFENCE.DASHBOARD.SEARCH_USER_EMAIL' | translate}}" type="search" [(ngModel)]="searchQuery"
                               (ngModelChange)="onSearch($event)"(mouseenter)="showDropdownList()"(click)="showDropdownList()" />
                               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon" (click)="showDropdownList()"/>
                             </div>

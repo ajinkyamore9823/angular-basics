@@ -8,7 +8,7 @@
       <div class="col-md-3 p-0 bg-color">
         <div class="listing-sidebar-wrapper">
           <div class="vehicle-search">
-            <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search" [(ngModel)]="SearchTextVin"
+            <input class="search-input search-with-no-focus" placeholder="{{'COMMON.SEARCH'|translate}}" type="search" [(ngModel)]="SearchTextVin"
             (ngModelChange)="afterVehicleSearch($event)">
             <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
           </div>
@@ -177,7 +177,7 @@
       </div>
 
 
-  <div class="col-md-9 pd-24">
+  <div class="col-md-9 pd-24 scroll-div-for-VM" >
   <div class="sticky-container">
 <!-- 
     <div class="sticky-inner-container">
@@ -1098,7 +1098,7 @@
 <div class="data-log-outer">
   <div class="col-md-3 files-list">
     <div class="log-search">
-      <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search" [(ngModel)]="SearchFileText"
+      <input class="search-input search-with-no-focus" placeholder="{{'COMMON.SEARCH'|translate}}" type="search" [(ngModel)]="SearchFileText"
         (ngModelChange)="afterFileSearch($event)">
       <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
     </div>

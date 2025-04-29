@@ -245,7 +245,7 @@
                   </div>
                   <div class="filter-search">
                     <img src="assets/img/search-icon.svg" alt="search-icon" class="search-icon">
-                    <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SEARCH'|translate}}" type="search" class="search-input">
+                    <input placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SEARCH'|translate}}" type="search" class="search-input search-with-no-focus">
                   </div>
                 </div>
                 <div class="filter-select">
@@ -329,7 +329,7 @@
                 <div class="option-container">
 
                   <div class="col search-wrapper">
-                    <input class="search-input" placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SEARCH_PACEHOLDER'|translate}}" type="search"
+                    <input class="search-input search-with-no-focus" placeholder="{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SEARCH_PACEHOLDER'|translate}}" type="search"
                       (keydown.enter)="searchBtnClick()" (ngModelChange)="onInputChange($event)"
                       [(ngModel)]="searchText">
                     <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
@@ -407,7 +407,7 @@
                             <mat-select-trigger>{{getLabelForDriver(row)}}</mat-select-trigger>
 
                             <div class="col search-wrapper">
-                              <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search"
+                              <input class="search-input search-with-no-focus" placeholder="{{'COMMON.SEARCH'|translate}}" type="search"
                                 [(ngModel)]="driverSearchText" (keyup)="filterDriver($event.target.value)"
                                 (keydown)="$event.stopPropagation()">
                               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
