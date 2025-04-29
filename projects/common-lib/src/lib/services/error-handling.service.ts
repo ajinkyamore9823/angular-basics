@@ -78,6 +78,7 @@ export class ErrorHandlingService {
     const emailPattern = /^(?:(?:[\w`~!#$%^&*\-=+;:{}'|,?\/]+(?:(?:\.(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)*"|[\w`~!#$%^&*\-=+;:{}'|,?\/]+))*\.[\w`~!#$%^&*\-=+;:{}'|,?\/]+)?)|(?:"(?:\\?[\w`~!#$%^&*\-=+;:{}'|,?\/\.()<>\[\] @]|\\"|\\\\)+"))@(?:[a-zA-Z\d\-]+(?:\.\w[a-zA-Z\d\-]+)*|\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\])$/gm
     const alphaNumericHyphen = '/^[a-zA-Z0-9-]+$/';
     const alphaNumericHyphenDot = '/^[a-zA-Z0-9-.]+$/';
+    const vinPattern = '/^[A-Za-z0-9_-]+$/'
     const returnValue = {
       hasError: false,
       getErrorMsg: ''
@@ -168,6 +169,8 @@ export class ErrorHandlingService {
         returnValue.getErrorMsg = this.translateService.instant('COMMON.ALPHANUMERIC_DASH_DOT_VALIDATION');
       } else if (pattern.requiredPattern === mobilePhonePattern) {
         returnValue.getErrorMsg = this.translateService.instant('COMMON.VALID_MOBILE_NUMBER_VALIDATION');
+      } else if (pattern.requiredPattern === vinPattern) {
+        returnValue.getErrorMsg = this.translateService.instant('COMMON.VALID_VIN_NUMBER_VALIDATION');
       }
     } else {
       returnValue.getErrorMsg = '';

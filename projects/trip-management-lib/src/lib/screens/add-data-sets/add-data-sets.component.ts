@@ -248,7 +248,7 @@ export class AddDataSetsComponent implements OnInit, OnDestroy {
     this.dataUploadForm = new UntypedFormGroup({
       algorithm: new UntypedFormControl(this.selectedAlgorithm, [Validators.required]),
       dataSetTitle: new UntypedFormControl(title, [Validators.required, Validators.maxLength(99)]),
-      vin: new UntypedFormControl(this.vin, [Validators.required, Validators.maxLength(17), Validators.minLength(3),
+      vin: new UntypedFormControl({value: this.vin, disabled: this.editMode}, [Validators.required, Validators.maxLength(17), Validators.minLength(3),
       Validators.pattern(/^[A-Za-z0-9_-]+$/)])
     });
   }

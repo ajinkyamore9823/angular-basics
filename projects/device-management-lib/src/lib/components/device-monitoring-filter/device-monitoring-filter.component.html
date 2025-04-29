@@ -10,7 +10,7 @@
                         <!-- Search Bar -->
 
                         <div class="search-wrapper search-input-div">
-                            <input class="search-input" placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SEARCH' | translate}}" type="search" [ngModel]="searchModel"
+                            <input class="search-input search-with-no-focus" placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SEARCH' | translate}}" type="search" [ngModel]="searchModel"
                                 (ngModelChange)="updateSearchModel($event)">
                             <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                         </div>
@@ -82,7 +82,7 @@
                                   <mat-divider></mat-divider>
                                   <div class="sidenav-header-div">
                                     <div class="search-wrapper sidenav-search-div">
-                                      <input class="search-input" placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SEARCH' | translate}}" type="search" [ngModel]="searchSelectedModel"
+                                      <input class="search-input search-with-no-focus" placeholder="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.DASHBOARD.SEARCH' | translate}}" type="search" [ngModel]="searchSelectedModel"
                                         (ngModelChange)="updateSelectedSearchModel($event)">
                                       <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                                     </div>

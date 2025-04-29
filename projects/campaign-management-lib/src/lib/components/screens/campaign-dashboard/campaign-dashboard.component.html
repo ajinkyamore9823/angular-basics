@@ -11,7 +11,7 @@
             <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('active')"> {{'CAMPAIGN_MANAGER_DASHBOARD.VIEW_ALL' | translate}}   
             </div>
             <div *ngIf="!viewAllbtn" class="search-wrapper">
-              <input class="search-input" [placeholder]="'COMMON.SEARCH' | translate" [(ngModel)]="searchTerm" (input)="onSearchInput('active')">
+              <input class="search-input search-with-no-focus" [placeholder]="'COMMON.SEARCH' | translate" [(ngModel)]="searchTerm" (input)="onSearchInput('active')">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
             <div>
@@ -178,7 +178,7 @@
           <div class="right-section">
             <div class="view-all-btn" *ngIf="viewAllbtn" (click)="viewAllTable('paused')"> {{'CAMPAIGN_MANAGER_DASHBOARD.VIEW_ALL' | translate}}</div>
             <div *ngIf="!viewAllbtn" class="search-wrapper">
-              <input class="search-input" [placeholder]="'COMMON.SEARCH' | translate" [(ngModel)]="searchTerm" (input)="onSearchInput('paused')">
+              <input class="search-input search-with-no-focus" [placeholder]="'COMMON.SEARCH' | translate" [(ngModel)]="searchTerm" (input)="onSearchInput('paused')">
               <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
             </div>
             <button class="progress-filter-button" [matMenuTriggerFor]="pausedFilterMenu">

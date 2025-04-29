@@ -104,7 +104,7 @@
                     <mat-select-trigger>{{getLabelForDriver(row)}}</mat-select-trigger>
 
                     <div class="col search-wrapper">
-                      <input class="search-input" placeholder="{{'COMMON.SEARCH'|translate}}" type="search"
+                      <input class="search-input search-with-no-focus" placeholder="{{'COMMON.SEARCH'|translate}}" type="search"
                         [(ngModel)]="driverSearchText" (keyup)="filterDriver($event.target.value)"
                         (keydown)="$event.stopPropagation()">
                       <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">

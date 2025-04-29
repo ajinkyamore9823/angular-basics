@@ -822,34 +822,6 @@ button>span {
   text-transform: uppercase;
 }
 
-@media only screen and (min-height:650px) {
-  ::ng-deep .list-wrapper {
-    max-height: 60vh !important;
-    overflow-y: scroll !important;
-    overflow-x: hidden !important;
-  }
-
-  .tab-container {
-    max-height: 67vh !important;
-    overflow-y: scroll !important;
-    overflow-x: hidden !important;
-  }
-}
-
-@media only screen and (min-height: 900px) {
-  ::ng-deep .list-wrapper {
-    max-height: 71vh !important;
-    overflow-y: scroll !important;
-    overflow-x: hidden !important;
-  }
-
-  .tab-container {
-    max-height: 77vh !important;
-    overflow-y: scroll !important;
-    overflow-x: hidden !important;
-  }
-}
-
 .main-section {
   position: sticky;
   top: 0px;

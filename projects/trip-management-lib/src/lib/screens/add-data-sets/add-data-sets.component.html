@@ -1,54 +1,57 @@
-<base-layout [pageTitle]="pageTitle | translate"
-    [breadcrumb]="breadCrumb | translate">
+<base-layout [pageTitle]="pageTitle | translate" [breadcrumb]="breadCrumb | translate">
     <div class="sticky-container">
         <div class="buttons-container">
-            <button class="cancel-button" (click)="onCancelClick()"> {{'DATA_SCIENCE.LI_ION_BATTERY.CANCEL' | translate}} </button>
-            <button class="upload-button" (click)="submitCall()">{{'DATA_SCIENCE.LI_ION_BATTERY.SAVE' | translate}}</button>
+            <button class="cancel-button" (click)="onCancelClick()"> {{'DATA_SCIENCE.LI_ION_BATTERY.CANCEL' |
+                translate}} </button>
+            <button class="upload-button" (click)="submitCall()">{{'DATA_SCIENCE.LI_ION_BATTERY.SAVE' |
+                translate}}</button>
         </div>
         <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
             (afterTabSelected)="afterTabSelected($event)">
         </tabs>
     </div>
 
-        <div class="header-row-last">
-            <form [formGroup]="dataUploadForm" id="dataUploadForm" class="upload-form" (ngSubmit)="dataUpload()">
+    <div class="header-row-last">
+        <form [formGroup]="dataUploadForm" id="dataUploadForm" class="upload-form" (ngSubmit)="dataUpload()">
 
+            <div class="kamp-input-box">
+                <label class="kamp-input-label" for="dataSetTitle">
+                    {{'DATA_SCIENCE.LI_ION_BATTERY.TITLE' | translate}}
+                    <span class="astriks-color">*</span>
+                </label>
+                <input placeholder="{{'DATA_SCIENCE.LI_ION_BATTERY.ENTER_THE_TITLE' | translate}}" id="dataSetTitle"
+                    formControlName="dataSetTitle" class="form-control shadow-none kamp-input" type="text"
+                    autocomplete="off"
+                    [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).hasError">
+                <small class="input-error-msg"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).hasError">
+                    {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).getErrorMsg}}
+                </small>
+            </div>
 
-                <label class="forLabel">{{'DATA_SCIENCE.LI_ION_BATTERY.TITLE' | translate}} <span class="astriks-color">*</span></label>
-                <mat-form-field appearance="outline">
-                    <input matInput type="text" formControlName="dataSetTitle" placeholder="{{'DATA_SCIENCE.LI_ION_BATTERY.ENTER_THE_TITLE' | translate}}"
-                        autocomplete="off" name="dataSetTitle" [errorStateMatcher]="matcher">
-                    <mat-icon [inline]="true"
-                    *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).hasError"
-                    matSuffix color="warn">error_outline</mat-icon>
-                     <mat-error
-                    *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).hasError"
-                    color="warn" class="position">
-                    {{ errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('dataSetTitle')).getErrorMsg | translate }}
-                </mat-error>
-                </mat-form-field>
+            <div class="kamp-input-box">
+                <label class="kamp-input-label" for="vin">
+                    {{'DATA_SCIENCE.LI_ION_BATTERY.VEHICLE_ID' | translate}}
+                    <span class="astriks-color">*</span>
+                </label>
+                <input placeholder="{{'DATA_SCIENCE.LI_ION_BATTERY.ENTER_VEHICLE_ID' | translate}}" id="vin"
+                    formControlName="vin" class="form-control shadow-none kamp-input" type="text"
+                    autocomplete="off"
+                    [class.invalid-input]="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).hasError">
+                <small class="input-error-msg"
+                    *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).hasError">
+                    {{errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).getErrorMsg}}
+                </small>
+            </div>
 
-
-                <label class="forLabel">{{'DATA_SCIENCE.LI_ION_BATTERY.VEHICLE_ID' | translate}} <span class="astriks-color">*</span></label>
-                <mat-form-field appearance="outline">
-                    <input matInput type="text" placeholder="{{'DATA_SCIENCE.LI_ION_BATTERY.ENTER_VEHICLE_ID' | translate}}" formControlName="vin"
-                        autocomplete="off" name="vin" [readonly]="editMode" [errorStateMatcher]="matcher">
-                    <mat-icon [inline]="true"
-           *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).hasError" matSuffix
-           color="warn">error_outline</mat-icon> 
-                    <mat-error *ngIf="errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).hasError"
-           color="warn" class="position">
-           {{dataUploadForm.get('vin').errors?.pattern ? ('COMMON.MUST_CONTAIN_ALPHANUMBERIC_CHARACTERS_LIKE' | translate) : errorHandlingService.getErrorMsgsForFields(dataUploadForm.get('vin')).getErrorMsg | translate}}
-       </mat-error>              
-                </mat-form-field>
-
-                <div *ngIf="!editMode" class="upload-box">
-                    <label class="for-label-upload">{{'DATA_SCIENCE.LI_ION_BATTERY.UPLOAD_FILE' | translate}}</label>
-                    <lib-upload-file [apiUrl]="apiUrlList" [fileType]="docType" [selectedAlgorithm]="selectedAlgorithm" (submitSuccessEvent)="fileSubmittedSuccessfully($event)"
+            <div *ngIf="!editMode" class="upload-box">
+                <label class="for-label-upload">{{'DATA_SCIENCE.LI_ION_BATTERY.UPLOAD_FILE' | translate}}</label>
+                <lib-upload-file [apiUrl]="apiUrlList" [fileType]="docType" [selectedAlgorithm]="selectedAlgorithm"
+                    (submitSuccessEvent)="fileSubmittedSuccessfully($event)"
                     (submitErrorEvent)="fileSubmittedFailed($event)"
                     (filesAdded)="filesChanged($event)">></lib-upload-file>
-                </div>
+            </div>
 
-            </form>
-        </div>
+        </form>
+    </div>
 </base-layout>

@@ -542,7 +542,8 @@ table {
 }
 
 .container-3 {
-  display: inline-flex;
+  display: flex;
+  justify-content: space-between;
   width: 100%;
   padding: 20px 22px;
 }
@@ -550,20 +551,12 @@ table {
 .search-wrap-1 {
   height: 39px;
   width: 394px;
-  margin-top: 10px;
+  // margin-top: 10px;
 }
 
 .app-dropdown-2 {
-  display: block;
-  float: right;
-  margin-right: 10px;
-  width: 25%;
-  margin-top: 10px;
-  font-size: 16px;
-  font-family: var(--application-primary-font-regular);
-  margin-left: 47%;
-  height: 32px;
   width: 120px;
+  margin-right: 10px;
 }
 
 .container-4 {
