@@ -54,12 +54,17 @@
   border: 1px solid var(--application-primary-color);
   box-shadow: 0 0 30px 0 #c1d82F33;
   border-radius: 8px;
-  width: 300px;
+  // width: 300px;
+  width: fit-content;
   position: absolute;
-  top: 30%;
-  left: 40%;
+  // top: 30%;
+  // left: 40%;
   background-color: #202E38;
   z-index: 1000;
+  left: 50%;
+  top: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
 
   .roles-select-header {
     display: flex;
