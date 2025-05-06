@@ -653,7 +653,7 @@ textarea::placeholder {
 
   .kamp-input:disabled,
   .kamp-input[disabled] {
-    background-color: rgba(49, 64, 80, 0.50);
+    background-color: var(--input-disabled-background-color) !important;
     cursor: not-allowed;
   }
 

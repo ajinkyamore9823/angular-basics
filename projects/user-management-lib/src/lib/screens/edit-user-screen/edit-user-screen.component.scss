@@ -72,7 +72,7 @@
 }
 
 ::ng-deep input:disabled{
-  background-color: rgba(49, 64, 80, 0.50) !important;
+  background-color: var(--input-disabled-background-color) !important;
 }
 
 // ::ng-deep .mat-tab-label .mat-tab-label-content {
