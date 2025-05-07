@@ -4,7 +4,9 @@
       <form [formGroup]="updateUserForm" (ngSubmit)="updateUser()" class="form-css">
 
         <div class="form-group form-flat">
-          <img src="assets/img/user-icon.svg" alt="user-icon" class="user-img">
+          <div class="image-icon-wrapper">
+            <img src="assets/img/user-icon.svg" alt="user-icon" class="user-img">
+          </div>
           <div class="p-2"></div>
           <div class="w-100">
             <label for="first_name">{{ 'USER_MANAGEMENT.EDIT_USER.FIRST_NAME' | translate}} <span class="astriks-color">*</span></label>
@@ -28,7 +30,9 @@
         </div>
 
         <div class="form-group form-flat">
-          <img src="assets/img/email-icon.svg" alt="user-icon" class="user-img">
+          <div class="image-icon-wrapper">
+            <img src="assets/img/email-icon.svg" alt="user-icon" class="user-img">
+          </div>
           <div class="p-2"></div>
           <div class="w-100">
             <label for="email">{{ 'USER_MANAGEMENT.EDIT_USER.EMAIL_ID' | translate}} <span class="astriks-color">*</span></label>
@@ -42,7 +46,9 @@
         </div>
 
         <div class="form-group form-flat">
-          <img src="assets/img/phone-icon.svg" alt="user-icon" class="user-img">
+          <div class="image-icon-wrapper">
+            <img src="assets/img/phone-icon.svg" alt="user-icon" class="user-img">
+          </div>
           <div class="p-2"></div>
           <div class="w-100">
             <label for="phone">{{ 'USER_MANAGEMENT.EDIT_USER.PHONE' | translate}}</label>
@@ -65,23 +71,11 @@
           </div>
         </div>
 
-        <div *ngIf="false" class="form-group form-flat">
-          <img src="assets/img/phone-icon.svg" alt="user-icon" >
-          <div class="p-2"></div>
-          <div class="w-100">
-            <label for="userDetails">{{ 'USER_MANAGEMENT.EDIT_USER.USER_DETAILS' | translate}} <span class="astriks-color">*</span></label>
-            <input placeholder="+1 7877229900" formControlName="userDetails" id="userDetails" class="form-control"
-              type="text">
-            &nbsp;<small class="form-text text-danger font-12"
-              *ngIf="errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userDetails')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(updateUserForm.get('userDetails')).getErrorMsg | translate}}
-            </small>
-          </div>
-        </div>
-
 
         <div class="form-group form-flat">
-          <img src="assets/img/role-icon.svg" alt="user-icon" class="user-img user-m-b-10">
+          <div class="image-icon-wrapper user-m-b-7">
+            <img src="assets/img/role-icon.svg" alt="user-icon" class="user-img">
+          </div>
           <div class="p-2"></div>
           <div class="w-100">
             <label for="first_name">{{ 'USER_MANAGEMENT.EDIT_USER.ROLE' | translate}} <span class="astriks-color">*</span></label>
@@ -101,7 +95,9 @@
           </div>
         </div>
         <div class="form-group form-flat">
-          <img src="assets/img/customer-icon.svg" alt="user-icon" class="user-img user-m-b-10">
+          <div class="image-icon-wrapper user-m-b-7">
+            <img src="assets/img/customer-icon.svg" alt="user-icon" class="user-img">
+          </div>
           <div class="p-2"></div>
           <div class="w-100">
             <label for="customers">{{ 'USER_MANAGEMENT.EDIT_USER.CUSTOMERS' | translate}} <span class="astriks-color">*</span></label>
@@ -127,7 +123,9 @@
       <div>
         <div class="acc-status">
           <div class="form-group form-flat">
-            <img src="assets/img/setting-icon.svg" alt="user-icon" class="user-img">
+            <div class="image-icon-wrapper">
+              <img src="assets/img/setting-icon.svg" alt="user-icon" class="user-img">
+            </div>
             <div class="p-2"></div>
             <div class="w-100">
               <label for="phone">{{ 'USER_MANAGEMENT.EDIT_USER.ACCOUNT_STATUS' | translate}}:</label>
@@ -140,12 +138,13 @@
         </div>
         <div class="acc-status">
           <div class="form-group form-flat">
-            <img src="assets/img/date-of-creation-icon.svg" alt="user-icon" class="user-img">
+            <div class="image-icon-wrapper">
+              <img src="assets/img/date-of-creation-icon.svg" alt="user-icon" class="user-img">
+            </div>
             <div class="p-2"></div>
             <div class="w-100">
               <label for="phone">{{ 'USER_MANAGEMENT.EDIT_USER.DATE_OF_CREATION' | translate}}:</label>
-              <div class="label-font-16">{{userModel?.createdOn | date : 'MMM d, y, h:mm:ss a' ||
-                "NA"}}
+              <div class="label-font-16">{{userModel?.createdOn | date : 'MMM d, y, h:mm:ss a'}}
               </div>
             </div>
           </div>
