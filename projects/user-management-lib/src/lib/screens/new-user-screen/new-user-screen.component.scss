@@ -86,6 +86,22 @@
   font-size: 20px;
 }
 
-.new-user-m-b-10{
-  margin-bottom: 10px;
+.new-user-m-b-7{
+  margin-bottom: 7px;
+}
+
+.image-icon-wrapper{
+  border: 1px solid #BBBDC0;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+.user-img{
+  height: 17px;
+  width: 17px;
 }

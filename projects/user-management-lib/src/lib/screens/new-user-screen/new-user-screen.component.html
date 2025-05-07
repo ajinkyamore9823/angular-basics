@@ -4,7 +4,9 @@
       <form [formGroup]="newUserForm" (ngSubmit)="saveUser()" class="form-css">
 
         <div class="form-group form-flat">
-          <img src="assets/img/user-icon.svg" alt="user-icon" class="user-img">
+          <div class="image-icon-wrapper">
+            <img src="assets/img/user-icon.svg" alt="user-icon" class="user-img">
+          </div>
           <div class="p-2"></div>
           <div class="w-100">
             <label for="first_name">{{ 'USER_MANAGEMENT.NEW_USER.FIRST_NAME' | translate}}<span class="astriks-color custom-label">*</span></label>
@@ -29,7 +31,9 @@
         </div>
 
         <div class="form-group form-flat">
-          <img src="assets/img/email-icon.svg" alt="user-icon" class="user-img">
+          <div class="image-icon-wrapper">
+            <img src="assets/img/email-icon.svg" alt="user-icon" class="user-img">
+          </div>
           <div class="p-2"></div>
           <div class="w-100">
             <label for="email">{{ 'USER_MANAGEMENT.NEW_USER.EMAIL_ID' | translate}}<span class="astriks-color custom-label">*</span></label>
@@ -44,7 +48,9 @@
         </div>
 
         <div class="form-group form-flat">
-          <img src="assets/img/phone-icon.svg" alt="user-icon" class="user-img">
+          <div class="image-icon-wrapper">
+            <img src="assets/img/phone-icon.svg" alt="user-icon" class="user-img">
+          </div>
           <div class="p-2"></div>
           <div class="w-100">
             <label for="phone">{{ 'USER_MANAGEMENT.NEW_USER.PHONE' | translate}}</label>
@@ -66,23 +72,11 @@
           </div>
         </div>
 
-        <div *ngIf="false" class="form-group form-flat">
-          <img src="assets/img/phone-icon.svg" alt="user-icon" class="user-img">
-          <div class="p-2"></div>
-          <div class="w-100">
-            <label for="userDetails">{{ 'USER_MANAGEMENT.NEW_USER.USER_DETAILS' | translate}}:</label>
-            <input placeholder="+1 7877229900" formControlName="userDetails" id="userDetails" class="form-control"
-              type="text" autocomplete="off">
-            &nbsp;<small class="form-text text-danger font-12"
-              *ngIf="errorHandlingService.getErrorMsgsForFields(newUserForm.get('userDetails')).hasError">
-              {{ errorHandlingService.getErrorMsgsForFields(newUserForm.get('userDetails')).getErrorMsg }}
-            </small>
-          </div>
-        </div>
-
 
         <div class="form-group form-flat">
-          <img src="assets/img/role-icon.svg" alt="user-icon" class="user-img new-user-m-b-10">
+          <div class="image-icon-wrapper new-user-m-b-7">
+            <img src="assets/img/role-icon.svg" alt="user-icon" class="user-img">
+          </div>
           <div class="p-2"></div>
           <div class="w-100">
             <label for="first_name">{{ 'USER_MANAGEMENT.NEW_USER.ROLE' | translate}}<span class="astriks-color custom-label">*</span></label>
@@ -102,7 +96,9 @@
           </div>
         </div>
         <div class="form-group form-flat">
-          <img src="assets/img/customer-icon.svg" alt="user-icon" class="user-img new-user-m-b-10">
+          <div class="image-icon-wrapper new-user-m-b-7">
+            <img src="assets/img/customer-icon.svg" alt="user-icon" class="user-img">
+          </div>
           <div class="p-2"></div>
           <div class="w-100">
             <label for="selectedCustomers">{{ 'USER_MANAGEMENT.NEW_USER.CUSTOMERS' | translate}}<span class="astriks-color custom-label">*</span></label>
