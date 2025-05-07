@@ -176,9 +176,9 @@
   .filter{
     display: flex; 
     height: 36px; 
-    width: 98%; 
+    width: 100%; 
     align-items: stretch;
-    margin-left: 1em; 
+    margin-left: 0em; 
     padding-left: 2em; 
     flex-wrap: nowrap; 
     background-color: #004373; 
@@ -220,7 +220,7 @@
   }
   .container{
     margin: 2em 0; 
-    padding: 1.2em; 
+    padding: 1.2em 0; 
     height: 370px;
   }
   .nd-label{
@@ -250,8 +250,8 @@
   .nd-calender {
     display: block;
     position: absolute;
-    left: 30vw;
-    top: 30vh;
+    left: 0vw;
+    top: 75px;
     z-index: 10000;
   }
   .first-name{
@@ -291,8 +291,9 @@
     margin-left: 4px;
   }
   .div-container{
-    width: 50%;
-    padding: 1em
+    width: 100%;
+    padding: 1em;
+    text-align: center;
   }
   .nd-div-container {
     height: 280px;
@@ -316,3 +317,38 @@
   .nd-div-container2{
     padding-left: 16px; word-wrap: break-word; float: left;
   }
+
+
+  .title-area {
+    display: flex;
+    align-items:center;
+    .act-btn {
+      border-radius: 6px;
+      border: 1px solid #fff;
+      height: 32px;
+      width: 32px;
+      display: flex;
+      align-items: center;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+  
+    .nd-mat-icon {
+      color: #fff;
+      margin: auto;
+    }
+  }
+
+  .form-device-message {
+    margin-top: 2em;
+    .input-outer {
+      position: relative;
+    }
+  }
+
+  .fetch-btn {
+    margin-top: 25px;
+    text-align: right;
+  }
+  
+  

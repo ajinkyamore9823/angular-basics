@@ -1003,10 +1003,16 @@ input[type=checkbox]:checked {
 // end mat checkbox css
 //*******************************************************
 
-
-
 .menu-container {
   height: 35px !important;
+}
+
+.app-dropdown-height {
+  position: relative;
+  top: 2px;
+  .menu-container {
+    height: 42px !important;
+  } 
 }
 
 .popover {
