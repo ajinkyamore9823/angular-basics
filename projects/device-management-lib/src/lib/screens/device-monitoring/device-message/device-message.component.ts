@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Renderer2, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, Renderer2, ViewChild } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { DeviceResourcesService, MessageDataReqDTO } from 'api-lib';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
@@ -57,6 +57,7 @@ export class DeviceMessageComponent implements OnInit {
   @Input() description;
   currentDay: any = null;
   @Input() viewOnly = false;
+  @Output() preClick = new EventEmitter<any>();
   @ViewChild('toDateTime') toDateTimeEl: any;
   isCompValid : boolean = false;
   fromDate:any;
@@ -258,5 +259,9 @@ export class DeviceMessageComponent implements OnInit {
 
   setMessageType(event:any){
     this.selectedMessageType = event.value
+  }
+
+  preClickFn() {
+    this.preClick.emit();
   }
 }

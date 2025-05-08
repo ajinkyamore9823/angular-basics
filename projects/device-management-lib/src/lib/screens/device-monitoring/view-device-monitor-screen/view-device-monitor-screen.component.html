@@ -191,12 +191,12 @@
             </div>
           </div>
           <div *ngIf="showDeviceMessage">
-            <lib-device-message></lib-device-message>
+            <lib-device-message (preClick)="onPrevClick()"></lib-device-message>
             <div class="row-sb p-3 vcenter nd-vcenter">
               <div>
-                <div class="page-item act-btn" (click)="onPrevClick()">
+                <!-- <div class="page-item act-btn" (click)="onPrevClick()">
                   <mat-icon class="nd-mat-icon">chevron_left</mat-icon>
-                </div>
+                </div> -->
               </div>
             </div>
           </div>

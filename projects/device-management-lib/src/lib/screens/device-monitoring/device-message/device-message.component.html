@@ -1,5 +1,10 @@
 <div class="device-msg">
-  <span class="device-message">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DEVICE_MESSAGE' | translate}}</span>
+  <div class="title-area">
+    <div class="page-item act-btn" (click)="preClickFn()">
+      <mat-icon class="nd-mat-icon">chevron_left</mat-icon>
+    </div>
+    <span class="device-message">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DEVICE_MESSAGE' | translate}}</span>
+  </div>
 </div>
 <div class="filter">
   <div class="filter-class">
@@ -14,115 +19,74 @@
 </div>
 <ng-container>
   <div>
-    <div fxLayout="row" fxLayoutAlign="space-between none" class="container">
-      <div class="row-content">
-        <!-- <div class="calendar-inner-wrapper">
-          <div class="calendar-title">
-            <div class="d">
-              <div st="margin: 0 .5em;">
-                {{ month() }}
-              </div>
+    <div class="form-device-message">
+      <div class="row">
+        <div class="col-3">
+          <div class="w-100 input-outer">
+            <label for="first_name" class="nd-label">
+              {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.FROM_DATE' | translate}}
+            </label>
+            <div class="input-group mb-2 nd-input-class" (click)="showCalender()">
               <div>
-                {{ year() }}
+                <span *ngIf="fromDate" class="form-data">{{
+                  fromDate | date : 'MMM d, y, h:mm:ss a'}}</span>
+                <span  class="nd-span-form" *ngIf="!fromDate">
+                  {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.ADD_EFFECTIVE_DATE' | translate}}  
+                </span>
               </div>
+              <img src="assets/img/calender.svg" alt="">
             </div>
-            <div>
-              <button class="calendar-btn" (click)="onPrev()">
-                < </button> <button class="calendar-btn" (click)="onNext()">
-                  >
-              </button>
-            </div>
+            <!-- &nbsp;<small st="font-size: 12px;" class="form-text text-danger"
+            *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).hasError">
+            {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).getErrorMsg }}
+          </small> -->
+  
+            <calender [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)" [isCompValid] = "isCompValid" class="nd-calender"
+              description="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DATE_DESCRIPTION' | translate}}"
+            >
+            </calender>
           </div>
-      
-          <div class="calendar-row">
-            <span class="calendar-week-cell" *ngFor="let weekday of weekdayshort">
-              {{ weekday }}
-            </span>
-          </div>
-      
-          <div>
-            <div class="calendar-row" *ngFor="let row of rows; let i = index;">
-      
-              <ng-container *ngFor="let cell of row;let j = index;">
-                <div class="calendar-cell" (click)="onDaySelect(cell)" *ngIf="!cell.prev"
-                  [class.active]="cell.diff(currentDay) == 0 || cell.diff(selectedDay) == 0 ">
-                  {{ cell.date() }}
-                </div>
-      
-                <ng-container *ngIf="cell.prev">
-                  <div class="calendar-cell disabled">
-                    {{ cell.date }}
-                  </div>
-                </ng-container>
-      
-              </ng-container>
-      
-              <ng-container *ngIf="row.length < 7">
-                <div class="calendar-cell disabled" *ngFor="let item of lastBlanks(row)">
-      
-                </div>
-              </ng-container>
-      
-      
-            </div>
-          </div>
-        </div>         -->
-        <div class="w-100">
-          <label for="first_name" class="nd-label">
-            {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.FROM_DATE' | translate}}
-          </label>
-          <div class="input-group mb-2 nd-input-class" (click)="showCalender()">
-            <div>
-              <span *ngIf="fromDate" class="form-data">{{
-                fromDate | date : 'MMM d, y, h:mm:ss a'}}</span>
-              <span  class="nd-span-form" *ngIf="!fromDate">
-                {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.ADD_EFFECTIVE_DATE' | translate}}  
-              </span>
-            </div>
-            <img src="assets/img/calender.svg" alt="">
-          </div>
-          <!-- &nbsp;<small st="font-size: 12px;" class="form-text text-danger"
-          *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).hasError">
-          {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).getErrorMsg }}
-        </small> -->
-
-          <calender [(show)]="showCal" (afterDateSelected)="afterDateSelected($event)" [isCompValid] = "isCompValid" class="nd-calender"
-            description="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.DATE_DESCRIPTION' | translate}}"
-          >
-          </calender>
         </div>
-        <div class="w-100">
-          <label for="first_name"  class="first-name">
-            {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.TO_DATE' | translate}}
-          </label>
-          <div class="input-group mb-2 nd-input-group" (click)="showCalender2()">
-            <div>
-              <span *ngIf="toDate" class="to-date">{{
-                toDate | date : 'MMM d, y, h:mm:ss a'}}</span>
-              <span  class="add-effective-date" *ngIf="!toDate">
-                {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.ADD_EFFECTIVE_DATE' | translate}}  
-              </span>
+        <div class="col-3">
+          <div class="w-100  input-outer">
+            <label for="first_name"  class="first-name">
+              {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.TO_DATE' | translate}}
+            </label>
+            <div class="input-group mb-2 nd-input-group" (click)="showCalender2()">
+              <div>
+                <span *ngIf="toDate" class="to-date">{{
+                  toDate | date : 'MMM d, y, h:mm:ss a'}}</span>
+                <span  class="add-effective-date" *ngIf="!toDate">
+                  {{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.ADD_EFFECTIVE_DATE' | translate}}  
+                </span>
+              </div>
+              <img src="assets/img/calender.svg" alt="">
             </div>
-            <img src="assets/img/calender.svg" alt="">
+            <!-- &nbsp;<small st="font-size: 12px;" class="form-text text-danger"
+            *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).hasError">
+            {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).getErrorMsg }}
+          </small> -->
+  
+            <calender #toDateTime [(show)]="showCal2" (afterDateSelected)="afterDateSelected2($event)"
+              description="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.ADD_EFFECTIVE_DATE' | translate}}" class="nd-calender">
+            </calender>
           </div>
-          <!-- &nbsp;<small st="font-size: 12px;" class="form-text text-danger"
-          *ngIf="errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).hasError">
-          {{ errorHandlingService.getErrorMsgsForFields(newSWPkgForm.get('fromDate')).getErrorMsg }}
-        </small> -->
-
-          <calender #toDateTime [(show)]="showCal2" (afterDateSelected)="afterDateSelected2($event)"
-            description="{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.ADD_EFFECTIVE_DATE' | translate}}" class="nd-calender">
-          </calender>
         </div>
-        <div class="nd-div">
-          <div class="message-type nd-message-type" >{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.MESSAGE_TYPE' | translate}}</div>
-          <app-dropdown   class="nd-message-dropdown" [options]="messageTypeOptions" [key]="'messageType'"
-            [value]="defaultMessageType" (afterSelected)="setMessageType($event)"></app-dropdown>
+        <div class="col-3">
+          <div class="nd-div">
+            <div class="message-type nd-message-type" >{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.MESSAGE_TYPE' | translate}}</div>
+            <app-dropdown  class="nd-message-dropdown app-dropdown-height" [options]="messageTypeOptions" [key]="'messageType'"
+              [value]="defaultMessageType" (afterSelected)="setMessageType($event)"></app-dropdown>
+          </div>
         </div>
-        <div>
-          <app-button class="nd-button"(click)="afterSelectingMessageType({'value' : defaultMessageType})">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.FETCH' | translate}}</app-button>
+        <div class="col-3">
+          <div class="fetch-btn">
+            <app-button class="nd-button"(click)="afterSelectingMessageType({'value' : defaultMessageType})">{{ 'DEVICE_MANAEMENT.DEVICE_MONITORING.STATUS.FETCH' | translate}}</app-button>
+          </div>
         </div>
       </div>
+    </div>
+    <div fxLayout="row" fxLayoutAlign="space-between none" class="container">
       <div class="div-container">
         <div class="nd-div-container" >
           <div *ngFor="let file of fileDetails">
