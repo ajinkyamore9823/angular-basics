@@ -492,3 +492,13 @@
   color: var(--application-primary-color);
   cursor: pointer;
 }
+
+.mat-device-type-snav{
+  width: 55%;
+}
+
+@media screen and (max-width: 1550px) {
+  .mat-device-type-snav{
+    width: 80%;
+  }
+}
