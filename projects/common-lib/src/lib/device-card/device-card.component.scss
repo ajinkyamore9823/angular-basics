@@ -27,7 +27,7 @@
 }
 
 .dc-div-2 {
-  padding-left: 10px;
+  padding: 8px 5px 8px 10px;
   display: flex;
   align-items: center;
   text-align: start;
@@ -41,29 +41,29 @@
 }
 
 .dc-data-label-1 {
-  font-family: 'var(--application-primary-font-regular) Light';
-  font-size: 10px;
+  font-family: var(--application-primary-font-regular);
+  font-size: 12px;
   letter-spacing: 0;
   line-height: 24px;
 }
 
 .dc-data-label-2 {
   font-family: var(--application-primary-font-regular);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0;
   line-height: 24px;
 }
 
 .dc-data-value-div-1 {
   font-family: var(--application-primary-font-regular);
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0;
   line-height: 24px;
 }
 
 .dc-data-value-div-2 {
   font-family: var(--application-primary-font-regular);
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0;
   line-height: 24px;
   width: 95%;
