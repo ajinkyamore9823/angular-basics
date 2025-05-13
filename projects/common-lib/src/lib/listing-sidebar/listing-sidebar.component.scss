@@ -501,7 +501,7 @@
   .mat-card-header-for-DM {
     padding: 10px;
     font-family: var(--application-primary-font-regular);
-    font-size: 14px;
+    font-size: 16px;
     letter-spacing: 0;
     line-height: 30px;
     white-space: nowrap;
@@ -527,17 +527,19 @@
 
   .mat-card-div-2-for-DM {
     font-family: var(--work-sans-light);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0;
     line-height: 24px;
     font-weight: 500;
+    margin-top: 5px;
   }
 
   .mat-card-div-3-for-DM {
     font-family: var(--application-primary-font-regular);
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: 0;
     line-height: 24px;
+    margin-bottom: 5px;
   }
 
   .mat-card-div-4-for-DM {
