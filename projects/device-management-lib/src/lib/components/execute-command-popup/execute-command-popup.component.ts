@@ -4,7 +4,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 @Component({
   selector: 'lib-execute-command-popup',
   templateUrl: './execute-command-popup.component.html',
-  styleUrls: ['./execute-command-popup.component.css']
+  styleUrls: ['./execute-command-popup.component.scss']
 })
 export class ExecuteCommandPopupComponent implements OnInit, OnChanges {
 
