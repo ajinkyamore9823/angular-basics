@@ -67,7 +67,7 @@
       <div class="col-md-12">
         <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
           <mat-sidenav #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0"
-            position="end" class="row">
+            position="end" class="row mat-device-type-snav">
             <mat-nav-list>
               <div id="test1">
                 <div class="devices-count" >
@@ -92,7 +92,7 @@
                 </div>
                 <div class="row row-test" id="test2">
                   <div *ngFor="let one of selectedDevicesView" 
-                   class="col-md-3 mt-2 mb-2 mb-0 custom-device-card">
+                   class="col-md-4 mt-2 mb-2 mb-0 custom-device-card">
                     <device-card [one]="one"  [dataViewOptions]="dataview" [allowSelection]="false" [isDrawerOpen]="true"></device-card>
                   </div>
                   <span *ngIf="deviceCount == 0 || selectedDevicesView.length === 0"class="no-record">{{ 'DEVICE_MANAEMENT.DEVICE_TYPE_MANAGEMENT.DASHBOARD.NO_DATA_AVAILABLE' | translate }}</span>
