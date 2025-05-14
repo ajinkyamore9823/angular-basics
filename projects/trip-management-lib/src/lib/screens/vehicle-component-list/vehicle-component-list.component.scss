@@ -28,7 +28,7 @@
   .components-list-container {
     display: flex;
     flex-direction: column;
-    padding: 40px 0px 0px 78px;
+    padding: 40px 0px 0px 0px;
   }
 
   .row-container {
@@ -176,7 +176,6 @@
     align-items: center;
     gap: 10px;
     position: relative;
-    flex: 1;
   }
 
   .clear-text {
@@ -218,6 +217,153 @@
     width: 24px;
   }
 
+  .container {
+    font-size: 16px;
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .search-wrapper {
+    display: flex;
+    width: 560px;
+    border: 1px solid #546271;
+    border-radius: 8px;
+  }
+
+  .select-wrapper {
+    position: relative;
+    top: 10px;
+    left: 10px;
+  }
+  
+  .search-guide {
+    margin-top: 10px;
+    font-size: 10px;
+    font-weight: 400;
+  }
+
+  .search-wrapper-1 {
+    height: 40px;
+    padding-left: 10px;
+  }
+
+  .search-input {
+    background: transparent;
+    height: 40px;
+    border: none;
+    outline: none;
+    box-shadow: none !important;
+    border-radius: 0;
+    color: white;
+  }
+
+  .search-input:focus {
+    outline: none;
+    box-shadow: none;
+    border: none;
+  }
+
+  .filter-dropdown-form-field {
+    max-width: 152px;
+    border: none;
+    border-right: 1px solid #546271;
+    border-radius: 0px;
+  }
+
+  .material-select-placeholder {
+    position: relative;
+    top: 10px;
+  }
+
+  ::ng-deep .mat-select-empty .mat-select-arrow-wrapper {
+    height: 22px;
+    display: inline-block;
+  }
+
+  ::ng-deep .mat-select-arrow-wrapper {
+    position: relative;
+    left: 35px;
+  }
+
+  .search-icon {
+    margin-left: 100px;
+  }
+
+  .filter-dropdown-form-field ::ng-deep .mat-form-field-infix {
+    bottom: 10px !important;
+  }
+
+  .custom-header {
+    display: flex;
+    background-color: #004373;
+    padding: 10px;
+    border-radius: 8px 8px 0px 0px;
+    border-bottom: 1px solid black;
+    color: #fff;
+    line-height: 50px;
+  }
+
+  .header-item {
+    text-transform: uppercase;
+    text-align: left;
+    width: 340px;
+    opacity: 0.5;
+  }
+
+  ::ng-deep .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label{
+    opacity: 1 !important;
+  }
+
+  ::ng-deep .ngx-datatable.bootstrap .datatable-header {
+    border-radius: 0px !important;
+  }
+
+  .progress {
+    width: 236px;
+    height: 34px;
+    background-color: rgba(97, 151, 187, 0.5);
+    border-radius: 17px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .progress-bar {
+    position: absolute;
+    height: 100%;
+    top: 0;
+    transition: width 0.3s ease-in-out, left 0.3s ease-in-out;
+  }
+  
+  .progress-middle {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #1c78ac;
+    font-size: 20px;
+    width: 20px;
+    height: 100%;
+    text-align: center;
+    color: white;
+  }
+  
+  .progress-p {
+    position: absolute;
+    background-color: #1c78ac;
+    font-size: 20px;
+    width: 20px;
+    height: 35px;
+    text-align: center;
+    line-height: 35px;
+    transform: translateY(-50%);
+    top: 50%;
+    transition: left 0.3s ease-in-out;
+    border-radius: 11px;
+    color: white;
+  }
+
 }
 
 .disp-none {
@@ -257,7 +403,9 @@
 
   .percentage-class {
     display: flex;
-    justify-content: center;
+    justify-content: right;
+    position: relative;
+    left: 110px;
 
     .datatable-body-cell-label {
       display: flex;
@@ -278,6 +426,50 @@
       display: flex;
       justify-content: right;
     }
+  }
+
+  .percentage-class-1 {
+    display: flex;
+    justify-content: center;
+
+    .datatable-body-cell-label {
+      display: flex;
+      justify-content: left;
+    }
+  }
+
+  .miles-class {
+    display: flex;
+    justify-content: right;
+    position: relative;
+    left: 180px;
+    .datatable-body-cell-label {
+      display: flex;
+      justify-content: center;
+    }
+
+    .datatable-header-cell-template-wrap {
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  .days-class {
+    display: flex;
+    position: relative;
+    left: 180px;
+  }
+
+  .miles-days-class {
+    display: flex;
+    position: relative;
+    left: 50px;
+  }
+
+  .version-class {
+    display: flex;
+    position: relative;
+    left: 100px;
   }
 
 }

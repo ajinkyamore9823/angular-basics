@@ -1853,7 +1853,11 @@
         "COMPONENT_HEALTH": "Component Health",
         "DOWNLOAD_AS": "Download as:",
         "DOWNLOAD_CONFIRM_MSG": "You are about to download Component RUL list for VIN: {{vinId}} in {{fileFormat}} Format.",
-        "DOWNLOAD_SUCCESS_MSG": "Component RUL list for VIN: {{vinId}}.{{fileFormat}} has been downloaded successfully"
+        "DOWNLOAD_SUCCESS_MSG": "Component RUL list for VIN: {{vinId}}.{{fileFormat}} has been downloaded successfully",
+        "SERVICE_MANUAL_RANGE": "Service Manual Range",
+        "SERVICE_VS_USAGE_BASED_RUL": "Service VS Usage based RUL",
+        "SERVICE_VS_USAGE_BASED_PREDICTION": "Service VS Usage Based Prediction",
+        "SELECT": "Select"
       },
       "DIGITAL_TWIN":{
         "DIGITAL_TWIN":"Digital Twin",

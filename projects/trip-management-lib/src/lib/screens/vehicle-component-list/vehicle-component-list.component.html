@@ -53,7 +53,7 @@
             </mat-menu>
           </div> -->
         </div>
-        <div class="progress-container">
+        <!-- <div class="progress-container">
           <div class="progress-item">
             <div class="label-top" (click)="filterByStatus('critical')">
               <ng-container *ngIf="activeFilterStatus !== 'critical'; else clearFilterTemplate">
@@ -108,6 +108,14 @@
             <span class="clear-text">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.CLEAR_FILTER' |
               translate}} <img class="cross" src="assets/img/Cross.svg" alt="cross"></span>
           </ng-template>
+        </div> -->
+        <div class="container">
+          <div class="odometer-reading">
+            <p>Odometer Reading: 8000 miles</p>
+          </div>
+          <div class="last-service">
+            <p>Last Service 18/06/2025</p>
+          </div>
         </div>
       </div>
       <div class="components-list comp-list-table">
@@ -123,14 +131,14 @@
               (click)="onDownloadClick('PDF')">PDF</button>
           </div>
 
-          <button [ngClass]="{'disabled-button': filteredComponents.length === 0}"
+          <!-- <button [ngClass]="{'disabled-button': filteredComponents.length === 0}"
             class="kamp-secondary-button-with-border option-btn" [disabled]="filteredComponents.length === 0"
             [matMenuTriggerFor]="filterMenu"> {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SORT_BY' |
             translate}}
             <img class="img-size" src="assets/img/sort-filter.png" alt="Filter">
-          </button>
+          </button> -->
 
-          <mat-menu class="trip-filter-box-menu" #filterMenu="matMenu">
+          <!-- <mat-menu class="trip-filter-box-menu" #filterMenu="matMenu">
             <div *ngFor="let item of sortFilterArray">
               <div mat-menu-item (click)="filterClickHandle(item)" class="filter-menu-item"
                 [class.selected-row]="activeSortBy == item">
@@ -143,54 +151,156 @@
                 </span>
               </div>
             </div>
-          </mat-menu>
+          </mat-menu> -->
+
+          <div class="search-wrapper-container">
+            <div class="search-wrapper">
+              <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
+                <div class="select-wrapper">
+                  <mat-label *ngIf="!selectedFilterType" class="material-select-placeholder">
+                    {{ 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SELECT' | translate }}
+                  </mat-label>
+            
+                  <mat-select [(ngModel)]="selectedFilterType" (selectionChange)="onFilterChange($event.value)">
+                    <mat-option *ngIf="!dropdown.length" [disabled]="true">
+                      {{ 'COMMON.NO_DATA_FOUND' | translate }}
+                    </mat-option>
+            
+                    <mat-option *ngFor="let item of dropdown" [value]="item">
+                      <div class="option-name-class">
+                        <span *ngIf="item === selectedFilterType">
+                          <img src="assets/img/trip_selected_driver.png" alt="">
+                        </span>
+                        {{ item }}
+                      </div>
+                    </mat-option>
+                  </mat-select>
+                </div>
+                
+              </mat-form-field>
+              <div class="search-wrapper-1">
+                <input class="search-input" placeholder="{{ 'SOFTWARE_MANAGEMENT.PACKAGE_MANAGEMENT.DASHBOARD.SEARCH' | translate }}"
+                type="search" [(ngModel)]="searchQuery" (ngModelChange)="applySearch()" [disabled]="!selectedFilterType">
+          
+                <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+              </div>
+              
+            </div>
+          
+            <!-- Ensure this block comes after the search-wrapper -->
+            <div class="search-guide">
+              <p>Enter a numeric value: The system will display all values that are equal to or less than the entered search value.</p>
+            </div>
+          </div>
         </div>
         <div *ngIf="paginatedComponents.length > 0" class="vehicle-component-table">
+          <div class="custom-header">
+            <div class="header-item">
+              {{ 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.COMPONENT_NAME' | translate }}
+            </div>
+            <div class="header-item">
+              {{ 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SERVICE_MANUAL_RANGE' | translate }}
+            </div>
+            <div class="header-item">
+              {{ 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.VERSION' | translate }}
+            </div>
+            <div class="header-item">
+              {{ 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SERVICE_VS_USAGE_BASED_RUL' | translate }}
+            </div>
+            <div class="header-item">
+              {{ 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SERVICE_VS_USAGE_BASED_PREDICTION' | translate }}
+            </div>
+          </div>
           <ngx-datatable class="bootstrap" [rows]="paginatedComponents[CURR_PAGE - 1]" [limit]="selectedPageSize"
             [columnMode]="ColumnMode.force" [headerHeight]="44" rowHeight="50" [selectionType]="SelectionType.single"
             [messages]="{emptyMessage:('COMMON.NO_DATA_FOUND'| translate)}" (select)="onComponentClick($event)">
 
             <ngx-datatable-column
-              name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.COMPONENT_NAME'|translate}}"
+              name=""
               prop="componentName" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="250">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column
-              name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.VERSION'|translate}}" prop="version"
+            <ngx-datatable-column headerClass="miles-days-class" cellClass="miles-days-class" name="Miles/Days" prop="serviceManualRange" [draggable]="false" [resizeable]="false" [sortable]="false">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                {{value}}
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column headerClass="version-class" cellClass="version-class"
+              name="" prop="version"
               [draggable]="false" [resizeable]="false" [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column
-              name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.REMAINING_USEFUL_LIFE'|translate}}"
-              prop="remainingMiles" [draggable]="false" [resizeable]="false" [sortable]="false">
-              <ng-template let-row="row" ngx-datatable-cell-template>
-                {{userPreDistance === 'miles' ? row.remainingMiles : row.remainingKilometers}}
+            <ngx-datatable-column headerClass="miles-class" cellClass="miles-class"
+              name="Miles"
+              prop="miles" [draggable]="false" [resizeable]="false" [sortable]="true">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                {{value}}
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column headerClass="days-class" cellClass="days-class"
+              name="Days"
+              prop="days" [draggable]="false" [resizeable]="false" [sortable]="true">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                {{value}}
               </ng-template>
             </ngx-datatable-column>
 
             <ngx-datatable-column headerClass="percentage-class" cellClass="percentage-class" name=""
-              prop="remainingLifePercentage" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="1">
+              prop="progressBarData" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="1">
               <ng-template let-value="value" ngx-datatable-cell-template>
-                {{value}}%
+                <ng-container *ngIf="value?.remainingLifePercentage < 0">
+                  {{value.remainingLifePercentage}}%
+                </ng-container>
               </ng-template>
             </ngx-datatable-column>
 
             <ngx-datatable-column headerClass="status-class" cellClass="status-class"
-              name="{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.COMPONENT_HEALTH'|translate}}"
+              name=""
               prop="progressBarData" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="300">
               <ng-template let-value="value" ngx-datatable-cell-template>
-                <div class="component-progress">
+                <!-- <div class="component-progress">
                   <div class="progress">
                     <div class="progress-bar" [ngClass]="value.status.toLowerCase()"
                       [style.width.%]="value.remainingLifePercentage"></div>
                   </div>
+                </div> -->
+                <div class="component-progress">
+                  <div class="progress">
+                    <!-- Progress bar (Red for negative, Green for positive) -->
+                    <div class="progress-bar" [ngStyle]="{
+                        'left': getBarLeft(value.remainingLifePercentage) + 'px',
+                        'width': getBarWidth(value.remainingLifePercentage) + 'px',
+                        'background-color': getBarColor(value.remainingLifePercentage)
+                      }">
+                    </div>
+                    <!-- Static "S" in the center -->
+                    <span class="progress-middle">S</span>
+              
+                    <!-- Moving "P" -->
+                    <span 
+                      class="progress-p" 
+                      [ngStyle]="{'left': calculatePosition(value.remainingLifePercentage) + 'px'}">
+                      P
+                    </span>
+                  </div>
                 </div>
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column headerClass="percentage-class-1" cellClass="percentage-class-1" name=""
+              prop="progressBarData" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="1">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <ng-container *ngIf="value?.remainingLifePercentage >= 0">
+                  {{value.remainingLifePercentage}}%
+                </ng-container>
               </ng-template>
             </ngx-datatable-column>
 

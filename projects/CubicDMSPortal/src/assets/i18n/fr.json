@@ -1850,7 +1850,11 @@
         "COMPONENT_HEALTH": "Santé des composants",
         "DOWNLOAD_AS": "Télécharger en tant que:",
         "DOWNLOAD_CONFIRM_MSG": "Vous êtes sur le point de télécharger la liste RUL des composants pour le VIN: {{vinId}} au format {{fileFormat}}.",
-        "DOWNLOAD_SUCCESS_MSG": "La liste RUL des composants pour le VIN: {{vinId}}.{{fileFormat}} a été téléchargée avec succès"
+        "DOWNLOAD_SUCCESS_MSG": "La liste RUL des composants pour le VIN: {{vinId}}.{{fileFormat}} a été téléchargée avec succès",
+        "SERVICE_MANUAL_RANGE": "Gamme de manuels d'entretien",
+        "SERVICE_VS_USAGE_BASED_RUL": "RUL basé sur le service ou l'utilisation",
+        "SERVICE_VS_USAGE_BASED_PREDICTION": "Prédiction basée sur le service ou l'utilisation",
+        "SELECT": "Sélectionner"
       },
       "DIGITAL_TWIN":{
         "DIGITAL_TWIN":"Jumeau numérique",
