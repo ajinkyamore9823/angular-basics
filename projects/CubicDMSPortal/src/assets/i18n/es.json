@@ -1967,7 +1967,11 @@
         "COMPONENT_HEALTH": "Estado del componente",
         "DOWNLOAD_AS": "Descargar como:",
         "DOWNLOAD_CONFIRM_MSG": "Está a punto de descargar la lista RUL de componentes para VIN: {{vinId}} en formato {{fileFormat}}.",
-        "DOWNLOAD_SUCCESS_MSG": "Lista RUL de componentes para VIN: {{vinId}}.{{fileFormat}} se ha descargado correctamente"
+        "DOWNLOAD_SUCCESS_MSG": "Lista RUL de componentes para VIN: {{vinId}}.{{fileFormat}} se ha descargado correctamente",
+        "SERVICE_MANUAL_RANGE": "Gama de manuales de servicio",
+        "SERVICE_VS_USAGE_BASED_RUL": "RUL basada en servicio vs. uso",
+        "SERVICE_VS_USAGE_BASED_PREDICTION": "Predicción basada en servicio vs. uso",
+        "SELECT": "Seleccionar"
       },
       "DIGITAL_TWIN":{
         "DIGITAL_TWIN":"Gemelo digital",

@@ -45,6 +45,7 @@ export class VehicleComponentListComponent implements OnInit {
   components = [];
 
   filteredComponents = [];
+  content = [];
   activeFilterStatus: string | null = null;
 
   selectedCustomerSubscription: Subscription;
@@ -57,6 +58,14 @@ export class VehicleComponentListComponent implements OnInit {
   badComponentsCount;
   okComponentsCount;
   initCounts = false;
+  dropdown: string[] = ['Miles', 'Days'];
+  selectedFilterType: string | null = null;
+  searchQuery: string = '';
+  serviceManualRange: any = ['15K', '50K', '15K', '50K', '50K', '300D', '127K'];
+  miles: any = ['7k/9.2k', '7k/10k', '120K/80k', '50K', '50K', '120k', '127K'];
+  days: any = ['14/18', '13/20', '64/50', '44', '14', '132', '200'];
+  remaingLifePercentage: any = [40, -60, 30, -40, -80, 70, 45];
+  totalData = 0;
    // pagination
    CURR_PAGE = 1;
    PAGES = 0;
@@ -104,9 +113,12 @@ export class VehicleComponentListComponent implements OnInit {
       this.filteredComponents = resp.componentDetailsDTO.map(component => ({
         ...component,
         progressBarData: {
-          remainingLifePercentage: component.remainingLifePercentage,
+          remainingLifePercentage: this.getRandomRemainingLifepercentage(),
           status: component.status
-        }
+        },
+        serviceManualRange: this.getRandomServiceManualRange(),
+        miles: this.getRandomServiceMiles(),
+        days: this.getRandomServiceDays()
       }));
       this.createPagination();
       this.vin = this.filteredComponents[0].vin;
@@ -118,6 +130,26 @@ export class VehicleComponentListComponent implements OnInit {
         this.initCounts = true;
       }
     });
+  }
+
+  getRandomServiceManualRange(): string {
+    const randomIndex = Math.floor(Math.random() * this.serviceManualRange.length);
+    return this.serviceManualRange[randomIndex];
+  }
+
+  getRandomRemainingLifepercentage(): string {
+    const randomIndex = Math.floor(Math.random() * this.remaingLifePercentage.length);
+    return this.remaingLifePercentage[randomIndex];
+  }
+
+  getRandomServiceMiles(): string {
+    const randomIndex = Math.floor(Math.random() * this.miles.length);
+    return this.miles[randomIndex];
+  }
+
+  getRandomServiceDays(): string {
+    const randomIndex = Math.floor(Math.random() * this.days.length);
+    return this.days[randomIndex];
   }
 
   createPagination() {
@@ -265,5 +297,77 @@ export class VehicleComponentListComponent implements OnInit {
       selectedRulComponent: selectedRulComponent.componentName,
     }
   });
+  }
+
+  onFilterChange(selectedValue: string) {
+    this.selectedFilterType = selectedValue;
+    this.searchQuery = '';
+    this.totalData = this.filteredComponents.length;
+    this.PAGES = Math.ceil(this.filteredComponents.length / this.selectedPageSize);
+    this.CURR_PAGE = 1;
+    this.paginatedComponents = PaginationComponent.processPages(this.filteredComponents, this.CURR_PAGE, this.selectedPageSize);
+  }
+
+  applySearch() {
+    if (this.searchQuery.trim() === '') {
+      this.content = this.filteredComponents;
+    } else {
+      const searchTerm = this.searchQuery.toLowerCase();
+      if(this.selectedFilterType === 'Miles') {
+        this.content = this.filteredComponents.filter(item =>
+          item.miles.toLowerCase().includes(searchTerm)
+        );
+      } else {
+        this.content = this.filteredComponents.filter(item =>
+          item.days.toLowerCase().includes(searchTerm)
+        );
+      }
+
+    }
+    this.totalData = this.content.length;
+    this.PAGES = Math.ceil(this.content.length / this.selectedPageSize);
+    this.CURR_PAGE = 1;
+    this.paginatedComponents = PaginationComponent.processPages(this.content, this.CURR_PAGE, this.selectedPageSize);
+  }
+
+  getBarWidth(value: number): number {
+    const middlePosition = 236 / 2;
+    const newPosition = middlePosition + (value / 100) * (236 / 2);
+
+    if (value > 0) {
+        return Math.abs(newPosition - middlePosition) + 10;
+    }
+    else {
+        return Math.abs(newPosition - middlePosition) - 10;
+    }
+}
+
+  getBarLeft(value: number): number {
+    const middlePosition = 236 / 2;
+    return value < 0 ? middlePosition + (value / 100) * (236 / 2) : middlePosition;
+}
+
+  getBarColor(value: number): string {
+    const percentage = Math.abs(value) / 100;
+
+    if (value < 0) {
+      return `hsl(0, 100%, ${80 - percentage * 50}%)`;
+    } else {
+      return `hsl(120, 100%, ${80 - percentage * 50}%)`;
+    }
+  }
+
+  calculatePosition(value: number): number {
+    const containerWidth = 236;
+    const middlePosition = containerWidth / 2;
+    const maxMovement = containerWidth / 2 - 10;
+
+    let newPosition = middlePosition + (value / 100) * maxMovement;
+
+    if(value < 0) {
+      return Math.max(0, Math.min(containerWidth - 20, newPosition - 10));
+    } else {
+      return Math.max(0, Math.min(containerWidth - 20, newPosition));
+    }
   }
 }
