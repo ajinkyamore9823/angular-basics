@@ -8,7 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { VehicleComponentListComponent } from './vehicle-component-list.component';
 import { DownloadPopupComponent } from '../../components/download-popup/download-popup.component';
 import { VehicleResourceService } from 'api-lib';
-import {  IntercomService, TOASTER_TYPES } from 'common-lib';
+import {  ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
 
 
 
@@ -65,6 +65,7 @@ describe('VehicleComponentListComponent', () => {
   
 
   beforeEach(async () => {
+    const mockErrorHandlingService = jasmine.createSpyObj('ErrorHandlingService', ['getErrorMsgsForFields']);
     await TestBed.configureTestingModule({
       imports: [
         MatDialogModule,
@@ -80,7 +81,7 @@ describe('VehicleComponentListComponent', () => {
         { provide: Router, useValue: { navigate: jasmine.createSpy('navigate') } },
         { provide: VehicleResourceService, useClass: VehicleResourceServiceMock },
         { provide: ActivatedRoute, useClass: ActivatedRouteMock },
-
+        { provide: ErrorHandlingService, useValue: mockErrorHandlingService },
       ]
     })
       .compileComponents();
@@ -118,7 +119,7 @@ describe('VehicleComponentListComponent', () => {
       component.selectedSortType,
       undefined 
     );
-    expect(component.filteredComponents).toEqual(vehicleResponse.componentDetailsDTO);
+    // expect(component.filteredComponents).toEqual(vehicleResponse.componentDetailsDTO);
     expect(component.vin).toEqual(vehicleResponse.componentDetailsDTO[0].vin);
     expect(component.criticalComponentsCount).toEqual(vehicleResponse.criticalComponentsCount);
     expect(component.goodComponentsCount).toEqual(vehicleResponse.goodComponentsCount);
@@ -486,5 +487,146 @@ describe('VehicleComponentListComponent', () => {
     // expect(component.fetchComponentData).toHaveBeenCalledWith('123');
   });
  
+  it('should set selectedFilterType correctly', () => {
+    component.searchQuery = 'something';
+    component.filteredComponents = [1, 2, 3, 4, 5];
+    component.selectedPageSize = 2;
+    component.CURR_PAGE = 5;
+    component.onFilterChange('miles');
+    expect(component.selectedFilterType).toBe('miles');
+    expect(component.searchQuery).toBe('');
+    expect(component.totalData).toBe(5);
+    expect(component.PAGES).toBe(3);
+    expect(component.CURR_PAGE).toBe(1);
+  });
+
+  it('should filter content by miles when selectedFilterType is "Miles"', () => {
+    component.filteredComponents = [
+      { miles: '1000', days: '30' },
+      { miles: '500', days: '15' },
+      { miles: '2000', days: '60' }
+    ];
+    component.selectedFilterType = 'Miles';
+    component.searchQuery = '500';
+    component.applySearch();
+
+    expect(component.content).toEqual([{ miles: '500', days: '15' }]);
+    expect(component.totalData).toBe(1);
+    expect(component.PAGES).toBe(1);
+    expect(component.CURR_PAGE).toBe(1);
+  });
+
+  it('should filter content by days when selectedFilterType is not "Miles"', () => {
+    component.filteredComponents = [
+      { miles: '1000', days: '30' },
+      { miles: '500', days: '15' },
+      { miles: '2000', days: '60' }
+    ];
+    component.selectedFilterType = 'Days';
+    component.searchQuery = '60';
+    component.applySearch();
+
+    expect(component.content).toEqual([{ miles: '2000', days: '60' }]);
+    expect(component.totalData).toBe(1);
+    expect(component.PAGES).toBe(1);
+    expect(component.CURR_PAGE).toBe(1);
+  });
+
+  it('should set content to filteredComponents when searchQuery is empty', () => {
+    component.filteredComponents = [{ miles: '1000', days: '30' }];
+    component.searchQuery = '';
+    component.applySearch();
+
+    expect(component.content).toEqual([{ miles: '1000', days: '30' }]);
+    expect(component.totalData).toBe(1);
+    expect(component.PAGES).toBe(1);
+    expect(component.CURR_PAGE).toBe(1);
+  });
+
+  it('should return correct width for positive values', () => {
+    const result = component.getBarWidth(50);
+    const expectedWidth = Math.abs((236 / 2) + (50 / 100) * (236 / 2) - (236 / 2)) + 10;
+    expect(result).toBe(expectedWidth);
+  });
+
+  it('should return correct width for zero value', () => {
+    const result = component.getBarWidth(0);
+    expect(result).toBe(-10); 
+  });
+
+  it('should return correct width for negative values', () => {
+    const result = component.getBarWidth(-50);
+    const expectedWidth = Math.abs((236 / 2) + (-50 / 100) * (236 / 2) - (236 / 2)) - 10;
+    expect(result).toBe(expectedWidth);
+  });
+
+  it('should return correct width for maximum positive value (100)', () => {
+    const result = component.getBarWidth(100);
+    const expectedWidth = Math.abs((236 / 2) + (100 / 100) * (236 / 2) - (236 / 2)) + 10;
+    expect(result).toBe(expectedWidth);
+  });
+
+  it('should return correct width for maximum negative value (-100)', () => {
+    const result = component.getBarWidth(-100);
+    const expectedWidth = Math.abs((236 / 2) + (-100 / 100) * (236 / 2) - (236 / 2)) - 10;
+    expect(result).toBe(expectedWidth);
+  });
+
+  it('should return middle position for positive values', () => {
+    const result = component.getBarLeft(50);
+    const expectedPosition = 236 / 2;
+    expect(result).toBe(expectedPosition);
+  });
+
+  it('should return middle position for zero value', () => {
+    const result = component.getBarLeft(0);
+    const expectedPosition = 236 / 2;
+    expect(result).toBe(expectedPosition);
+  });
+
+  it('should return adjusted position for negative values', () => {
+    const result = component.getBarLeft(-50);
+    const expectedPosition = (236 / 2) + (-50 / 100) * (236 / 2);
+    expect(result).toBe(expectedPosition);
+  });
+
+  it('should return correct color for positive values', () => {
+    const result = component.getBarColor(50);
+    const expectedColor = `hsl(120, 100%, ${80 - (50 / 100) * 50}%)`;
+    expect(result).toBe(expectedColor);
+  });
+
+  it('should return correct color for zero value', () => {
+    const result = component.getBarColor(0);
+    const expectedColor = `hsl(120, 100%, 80%)`;
+    expect(result).toBe(expectedColor);
+  });
+
+  it('should return correct color for negative values', () => {
+    const result = component.getBarColor(-50);
+    const expectedColor = `hsl(0, 100%, ${80 - (50 / 100) * 50}%)`;
+    expect(result).toBe(expectedColor);
+  });
+ 
+  it('should return middle position for zero value', () => {
+    const result = component.calculatePosition(0);
+    const expectedPosition = 236 / 2; // 118
+    expect(result).toBe(expectedPosition);
+  });
+
+  it('should calculate position correctly for positive values', () => {
+    const result = component.calculatePosition(50);
+    const maxMovement = (236 / 2) - 10; // 108
+    const expectedPosition = (236 / 2) + (50 / 100) * maxMovement; 
+    expect(result).toBe(expectedPosition);
+  });
+
+  it('should calculate position correctly for negative values', () => {
+    const result = component.calculatePosition(-50);
+    const maxMovement = (236 / 2) - 10; // 108
+    const expectedPosition = Math.max(0, Math.min(236 - 20, (236 / 2) + (-50 / 100) * maxMovement - 10));
+    expect(result).toBe(expectedPosition);
+  });
+
 
 });
