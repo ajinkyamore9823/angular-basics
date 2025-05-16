@@ -4,7 +4,7 @@
   .tab-and-btns-container {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 10px;
 
 
     .tab-back-btn {
@@ -31,22 +31,12 @@
     padding: 40px 0px 0px 0px;
   }
 
-  .row-container {
-    position: sticky;
-    top: 0px;
-    right: 0px;
-    background-color: var(--application-background-color-layer-2);
-    z-index: 10000;
-  }
-
   .vin-wrapper {
-    height: 106px;
     background-color: #164661;
-    padding: 10px 20px 10px 30px;
+    padding: 18px 30px;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
     display: flex;
-    gap: 44px;
     align-items: center;
     justify-content: space-between;
   }
@@ -57,9 +47,10 @@
 
   .model-name {
     margin-top: 10px;
+
     p {
       font-weight: 600;
-      font-size: 20px;  
+      font-size: 20px;
     }
   }
 
@@ -188,10 +179,10 @@
     display: flex;
     font-weight: 500;
     font-size: 16px;
-    margin-bottom: 24px;
+    // margin-bottom: 24px;
     align-items: center;
 
-    ::ng-deep .mat-menu-panel  {
+    ::ng-deep .mat-menu-panel {
       max-width: fit-content !important;
     }
   }
@@ -212,89 +203,138 @@
     flex: 1;
   }
 
-  .img-size {
-    height: 24px;
-    width: 24px;
-  }
-
-  .container {
+  ::ng-deep .root-dropdown {
     font-size: 16px;
-    font-weight: 500;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    text-align: right;
+
+    .mat-select-arrow {
+      border-left: 0 !important;
+      border-right: 0 !important;
+      border-top: 0 !important;
+    }
   }
 
-  .search-wrapper {
-    display: flex;
-    width: 560px;
-    border: 1px solid #546271;
-    border-radius: 8px;
+  .dropdown-component-dashboard {
+    border-right: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    width: 140px;
   }
 
-  .select-wrapper {
+  .vehicle-component-search-ip {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    padding-right: 35px;
+
+    &:focus {
+      outline: none !important;
+      box-shadow: none !important;
+    }
+  }
+
+  .search-container-for-component-dashboard {
+    display: flex;
+    width: 35%;
+  }
+
+  .search-com-ip-box-container {
+    width: 100%;
     position: relative;
-    top: 10px;
-    left: 10px;
   }
-  
+
+  .v-component-search-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+  }
+
   .search-guide {
-    margin-top: 10px;
+    margin-top: 2px;
     font-size: 10px;
     font-weight: 400;
+    text-align: right;
+    line-height: 24px;
+    margin-bottom: 24px;
   }
 
-  .search-wrapper-1 {
-    height: 40px;
-    padding-left: 10px;
-  }
+  // .img-size {
+  //   height: 24px;
+  //   width: 24px;
+  // }
 
-  .search-input {
-    background: transparent;
-    height: 40px;
-    border: none;
-    outline: none;
-    box-shadow: none !important;
-    border-radius: 0;
-    color: white;
-  }
+  // .container {
+  //   font-size: 16px;
+  //   font-weight: 500;
+  //   display: flex;
+  //   flex-direction: column;
+  //   align-items: flex-end;
+  //   text-align: right;
+  // }
 
-  .search-input:focus {
-    outline: none;
-    box-shadow: none;
-    border: none;
-  }
+  // .search-wrapper {
+  //   display: flex;
+  //   width: 560px;
+  //   border: 1px solid #546271;
+  //   border-radius: 8px;
+  // }
 
-  .filter-dropdown-form-field {
-    max-width: 152px;
-    border: none;
-    border-right: 1px solid #546271;
-    border-radius: 0px;
-  }
+  // .select-wrapper {
+  //   position: relative;
+  //   top: 10px;
+  //   left: 10px;
+  // }
 
-  .material-select-placeholder {
-    position: relative;
-    top: 10px;
-  }
 
-  ::ng-deep .mat-select-empty .mat-select-arrow-wrapper {
-    height: 22px;
-    display: inline-block;
-  }
 
-  ::ng-deep .mat-select-arrow-wrapper {
-    position: relative;
-    left: 35px;
-  }
+  // .search-wrapper-1 {
+  //   height: 40px;
+  //   padding-left: 10px;
+  // }
 
-  .search-icon {
-    margin-left: 100px;
-  }
+  // .search-input {
+  //   background: transparent;
+  //   height: 40px;
+  //   border: none;
+  //   outline: none;
+  //   box-shadow: none !important;
+  //   border-radius: 0;
+  //   color: white;
+  // }
 
-  .filter-dropdown-form-field ::ng-deep .mat-form-field-infix {
-    bottom: 10px !important;
-  }
+  // .search-input:focus {
+  //   outline: none;
+  //   box-shadow: none;
+  //   border: none;
+  // }
+
+  // .filter-dropdown-form-field {
+  //   max-width: 152px;
+  //   border: none;
+  //   border-right: 1px solid #546271;
+  //   border-radius: 0px;
+  // }
+
+  // .material-select-placeholder {
+  //   position: relative;
+  //   top: 10px;
+  // }
+
+  // ::ng-deep .mat-select-empty .mat-select-arrow-wrapper {
+  //   height: 22px;
+  //   display: inline-block;
+  // }
+
+  // ::ng-deep .mat-select-arrow-wrapper {
+  //   position: relative;
+  //   left: 35px;
+  // }
+
+  // .search-icon {
+  //   margin-left: 100px;
+  // }
+
+  // .filter-dropdown-form-field ::ng-deep .mat-form-field-infix {
+  //   bottom: 10px !important;
+  // }
 
   .custom-header {
     display: flex;
@@ -313,7 +353,7 @@
     opacity: 0.5;
   }
 
-  ::ng-deep .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label{
+  ::ng-deep .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
     opacity: 1 !important;
   }
 
@@ -329,14 +369,14 @@
     position: relative;
     overflow: hidden;
   }
-  
+
   .progress-bar {
     position: absolute;
     height: 100%;
     top: 0;
     transition: width 0.3s ease-in-out, left 0.3s ease-in-out;
   }
-  
+
   .progress-middle {
     position: absolute;
     left: 50%;
@@ -348,7 +388,7 @@
     text-align: center;
     color: white;
   }
-  
+
   .progress-p {
     position: absolute;
     background-color: #1c78ac;
@@ -393,7 +433,7 @@
 }
 
 ::ng-deep .vehicle-component-table {
-   .ngx-datatable .datatable-body {
+  .ngx-datatable .datatable-body {
     max-height: inherit !important;
     overflow: inherit;
   }
@@ -412,7 +452,7 @@
       justify-content: right;
     }
   }
-  
+
   .status-class {
     display: flex;
     justify-content: center;
@@ -443,6 +483,7 @@
     justify-content: right;
     position: relative;
     left: 180px;
+
     .datatable-body-cell-label {
       display: flex;
       justify-content: center;
@@ -451,6 +492,7 @@
     .datatable-header-cell-template-wrap {
       display: flex;
       justify-content: center;
+      align-items: center;
     }
   }
 

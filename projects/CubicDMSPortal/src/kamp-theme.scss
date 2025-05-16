@@ -20,7 +20,7 @@
   border: 1px solid var(--primary-disabled-button-border-color);
   background-color: var(--primary-disabled-button-background);
   color: var(--primary-disabled-button-text-color);
-  cursor:not-allowed;
+  cursor: not-allowed;
 }
 
 
@@ -83,14 +83,14 @@
   }
 }
 
-.driver-dropdown-for-route{
+.driver-dropdown-for-route {
   min-width: 100% !important;
 }
 
 //driver dropdown with search
 .dropdown-with-search {
   background: #202B37;
-  padding: 0 ;
+  padding: 0;
   border: 1px solid var(--application-primary-color) !important;
   border-radius: 8px;
   // min-width: 100% !important;
@@ -140,7 +140,7 @@
     word-break: break-all !important;
   }
 
-  .no-entries-div-for-search{
+  .no-entries-div-for-search {
     min-width: 297px;
     padding: 15px 25px 20px 25px;
     opacity: 0.5;
@@ -228,7 +228,7 @@
   width: 100%;
 
 
-  .mat-form-field-label-wrapper{
+  .mat-form-field-label-wrapper {
     top: -1.1em;
   }
 
@@ -398,7 +398,7 @@ textarea::placeholder {
   padding: 5px 0 0 0 !important;
 }
 
- .mat-horizontal-stepper-header-container {
+.mat-horizontal-stepper-header-container {
   // margin-top: 10px !important;
   color: var(--application-stepper-line-color);
 }
@@ -465,7 +465,8 @@ textarea::placeholder {
       border-bottom: 1px solid #7b7b7b;
     }
 
-    .kamp-tabs, .kamp-tabs-no-side-buttons {
+    .kamp-tabs,
+    .kamp-tabs-no-side-buttons {
       tabs {
         margin-left: 0px;
       }
@@ -607,7 +608,7 @@ textarea::placeholder {
   width: 40px;
 }
 
-.material-select-placeholder{
+.material-select-placeholder {
   color: var(--input-placeholder-color) !important;
   font-size: 16px;
 }
@@ -632,7 +633,7 @@ textarea::placeholder {
     opacity: 0.5;
   }
 
-  .no-initial-height{
+  .no-initial-height {
     height: unset !important;
   }
 
@@ -754,8 +755,8 @@ textarea::placeholder {
   overflow: auto;
   padding: 0;
 
-  .mat-option:last-child{
-    border-bottom:0;
+  .mat-option:last-child {
+    border-bottom: 0;
   }
 
   .mat-option {
@@ -843,6 +844,7 @@ textarea::placeholder {
   padding-top: 4px;
   padding-bottom: 4px;
   background-color: transparent !important;
+  align-items: center;
 }
 
 .datatable-row-wrapper {
@@ -941,13 +943,14 @@ datatable-body-cell:not(:first-child)>.datatable-body-cell-label {
   font-family: var(--application-primary-font-regular) !important;
 }
 
-.customer-select-wrapper, .roles-select-wrapper {
+.customer-select-wrapper,
+.roles-select-wrapper {
 
   .mat-checkbox-label {
     max-width: 250px;
     white-space: normal !important;
-    word-break: break-word;  
-  } 
+    word-break: break-word;
+  }
 
   .mat-checkbox-inner-container {
     margin-top: 0.5em;
@@ -1010,9 +1013,10 @@ input[type=checkbox]:checked {
 .app-dropdown-height {
   position: relative;
   top: 2px;
+
   .menu-container {
     height: 42px !important;
-  } 
+  }
 }
 
 .popover {
@@ -1063,7 +1067,7 @@ ngb-popover-window {
 // kapm mat table starts here
 .kamp-mat-table {
   // padding: 1em 1em;
-  
+
 
   table {
     width: 100%;
@@ -1147,19 +1151,20 @@ ngb-popover-window {
     }
   }
 
-  .having-child, .example-detail-row{
+  .having-child,
+  .example-detail-row {
     padding-top: 5px;
     height: auto !important;
 
-    .mat-column-expandedDetail{
+    .mat-column-expandedDetail {
       background-color: rgba(41, 61, 74, 0.46);
     }
 
-    .mat-row{
+    .mat-row {
       height: auto !important;
     }
 
-    .mat-header-row{
+    .mat-header-row {
       background-color: rgba(156, 211, 250, 0.3) !important;
     }
   }
@@ -1209,7 +1214,7 @@ ng-toggle[ng-reflect-disabled="true"] * {
 
 
 //mat flat button css
-.mat-flat-button{
+.mat-flat-button {
   min-width: fit-content !important;
 }
 
@@ -1222,7 +1227,7 @@ ng-toggle[ng-reflect-disabled="true"] * {
   backdrop-filter: blur(2px);
 }
 
-.ng-trigger-detailExpand{
+.ng-trigger-detailExpand {
   width: 100%;
 }
 
@@ -1252,20 +1257,21 @@ ng-toggle[ng-reflect-disabled="true"] * {
 //---- Mat Date Picker Calender Styling --------
 
 .mat-datepicker-toggle {
-  color: #FFFFFF; /* Icon color */
+  color: #FFFFFF;
+  /* Icon color */
 }
 
 .mat-calendar {
   border: var(--application-primary-color) 1px solid;
-    border-radius: 8px;
-    background-color: #1c2e39;
-    width: 325px !important;
-    box-shadow: 0px 0px 30px 0px rgba(193, 216, 47, 0.20);
-    padding: 18px;
+  border-radius: 8px;
+  background-color: #1c2e39;
+  width: 325px !important;
+  box-shadow: 0px 0px 30px 0px rgba(193, 216, 47, 0.20);
+  padding: 18px;
 
-    .mat-calendar-content{
-      padding: 0 !important;
-    }
+  .mat-calendar-content {
+    padding: 0 !important;
+  }
 }
 
 .mat-calendar-header {
@@ -1275,7 +1281,7 @@ ng-toggle[ng-reflect-disabled="true"] * {
   color: #FFFFFF;
   padding: 0 !important;
 
-  .mat-calendar-arrow{
+  .mat-calendar-arrow {
     display: none;
   }
 }
@@ -1283,7 +1289,8 @@ ng-toggle[ng-reflect-disabled="true"] * {
 .mat-calendar-previous-button {
   order: 1;
   font-size: 1.5rem;
-  margin-right: auto; /* Pushes other elements to the right */
+  margin-right: auto;
+  /* Pushes other elements to the right */
 }
 
 .mat-calendar-period-button {
@@ -1299,7 +1306,7 @@ ng-toggle[ng-reflect-disabled="true"] * {
   margin-left: auto;
 }
 
-.mat-calendar-controls{
+.mat-calendar-controls {
   width: 100%;
   justify-content: space-between;
 }
@@ -1336,14 +1343,17 @@ ng-toggle[ng-reflect-disabled="true"] * {
         border-width: 0px;
       }
     }
-    .mat-calendar-body-in-range{
-        background-color: #3E4D57;
+
+    .mat-calendar-body-in-range {
+      background-color: #3E4D57;
     }
-    .mat-calendar-body-range-start{
+
+    .mat-calendar-body-range-start {
       border-top-left-radius: 999px;
       border-bottom-left-radius: 999px;
     }
-    .mat-calendar-body-range-end{
+
+    .mat-calendar-body-range-end {
       border-top-right-radius: 999px;
       border-bottom-right-radius: 999px;
     }
@@ -1353,11 +1363,11 @@ ng-toggle[ng-reflect-disabled="true"] * {
     display: none !important;
   }
 
-  .mat-calendar-body-today{
+  .mat-calendar-body-today {
     border: 1px solid #6197BB80 !important;
   }
 
-  .mat-calendar-body-label{
+  .mat-calendar-body-label {
     visibility: hidden;
   }
 
@@ -1366,12 +1376,14 @@ ng-toggle[ng-reflect-disabled="true"] * {
   }
 }
 
-.outerr-container{
+.outerr-container {
   margin-left: 20px;
   margin-right: 20px;
 }
 
-.col-md-3.custom-device-card, .col-md-4.custom-device-card, .col-4.custom-device-card{
+.col-md-3.custom-device-card,
+.col-md-4.custom-device-card,
+.col-4.custom-device-card {
   margin-bottom: 20px !important;
   padding-right: 10px !important;
   padding-left: 10px !important;
@@ -1379,14 +1391,14 @@ ng-toggle[ng-reflect-disabled="true"] * {
   min-width: 300px !important
 }
 
-.kamp-theme-pd-r-pd-l{
+.kamp-theme-pd-r-pd-l {
   padding-left: 15px;
   padding-right: 15px;
 }
 
 
 // below css is for when we use search table header 
-.min-width-cell, 
+.min-width-cell,
 .min-width-header {
   max-width: 85px !important;
 }
@@ -1397,34 +1409,40 @@ ng-toggle[ng-reflect-disabled="true"] * {
 }
 
 .kamp-search-mat-table {
-  .mat-header-cell, .mat-cell {
-    flex: 1; /* Flex column widths */
+
+  .mat-header-cell,
+  .mat-cell {
+    flex: 1;
+    /* Flex column widths */
     text-align: center;
-    padding: 8px !important; /* Optional padding */
-  }  
+    padding: 8px !important;
+    /* Optional padding */
+  }
 
   .mat-filter-row {
     background-color: transparent !important;
     border-radius: 0px;
     border-bottom: 1px solid rgba(109, 110, 112, 0.4);
-  
+
     .mat-form-field-wrapper {
       padding-bottom: 3px;
     }
-  
+
     .mat-form-field-appearance-outline .mat-form-field-infix {
-        padding: 0.6em 1.5em 0.8em 0px;
+      padding: 0.6em 1.5em 0.8em 0px;
     }
   }
 
-  .header-row, .mat-filter-row {
+  .header-row,
+  .mat-filter-row {
     display: flex !important;
     align-items: center !important;
     // padding: 0 20px !important; /* Reset padding */
   }
-  
+
   .mat-filter-row .mat-header-cell {
-    padding: 4px !important; /* Optional: Adjust padding for filters */
+    padding: 4px !important;
+    /* Optional: Adjust padding for filters */
     // opacity: 1;
     font-family: var(--application-primary-font-regular);
   }
@@ -1440,6 +1458,7 @@ ng-toggle[ng-reflect-disabled="true"] * {
 
 .align-center {
   justify-content: center;
+
   .cut-text-class {
     position: relative;
     right: 15px;
@@ -1482,4 +1501,21 @@ input[type="search"]::-webkit-search-cancel-button {
   // margin-right: -0.1em;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23777'><path d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/></svg>");
   cursor: pointer;
+}
+
+
+.kamp-new-input-box {
+  background: var(--input-background);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  height: 45px;
+  width: 100%;
+  color: var(--input-text-color);
+  padding: 12px;
+  text-overflow: ellipsis;
+  font-size: 16px;
+}
+
+.kamp-new-input-box:focus {
+  outline: none;
 }

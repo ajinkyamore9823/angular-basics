@@ -4,7 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { VehicleResourceService } from 'api-lib';
 import { Subscription } from 'rxjs';
-import { IntercomService, PaginationComponent, TOASTER_TYPES } from 'common-lib';
+import { ErrorHandlingService, IntercomService, PaginationComponent, TOASTER_TYPES } from 'common-lib';
 import { TranslateService } from '@ngx-translate/core';
 import { ColumnMode,SelectionType } from '@swimlane/ngx-datatable';
 
@@ -31,7 +31,8 @@ export class VehicleComponentListComponent implements OnInit {
     public vehicleResourceService: VehicleResourceService,
     private intercom: IntercomService,
     private activatedRoute: ActivatedRoute,
-    private translateService: TranslateService
+    private translateService: TranslateService,
+    public errorHandlingService: ErrorHandlingService
   ) { }
 
   mainContentOptions = {
