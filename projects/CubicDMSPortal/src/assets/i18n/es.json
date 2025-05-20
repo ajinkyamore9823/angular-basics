@@ -3378,6 +3378,34 @@
     "SELECT_TIMELINE":"Seleccione Línea de Tiempo"
 
   },
+  "VEHICLE_MANAGEMENT": {
+    "ENGINE_OIL_DIESEL": {
+      "ENGINE_OIL_DIESEL": "Aceite del motor diésel",
+      "VIN": "Número de identificación del vehículo",
+      "REMAINING_USEFUL_LIFE": "Vida útil restante",
+      "HEALTH_STATUS": "Estado de salud",
+      "CYCLE": "Ciclo",
+      "SELECT_CYCLE": "Seleccionar ciclo",
+      "ALL_CYCLES": "Todos los ciclos",
+      "PREDICTION_VS_ACTUAL_REMAINING_USEFUL_LIFE": "Predicción vs vida útil restante real",
+      "BELOW_10_PERCENT_CRITICAL": "Por debajo del 10% crítico",
+      "10_PERCENT_-20_PERCENT_BAD": "10% - 20% malo",
+      "21_PERCENT_-50_PERCENT_OK": "21% - 50% aceptable",
+      "ABOVE_50_PERCENT_GOOD": "Por encima del 50% bueno",
+      "EFFECTS_OF_TEMPERATURE_ON_VISCOSITY": "Efectos de la temperatura en la viscosidad",
+      "ODOMETER_READING_KILOMETERS": "Lectura del odómetro en kilómetros",
+      "ENGINE_OIL_LIFE_IN_PERCENT": "Vida del aceite del motor en %",
+      "ACTUAL": "Actual",
+      "ODOMETER_READING": "Lectura del odómetro",
+      "ENGINE_OIL_LIFE": "Vida del aceite del motor",
+      "PREDICTION": "Predicción",
+      "STANDARD": "Estándar",
+      "REGENERATION_DURATION_SEC": "Duración de regeneración en segundos",
+      "AMBIENT_TEMPERATURE_IN_C": "Temperatura ambiente en °C",
+      "AMBIENT_TEMPERATURE": "Temperatura ambiente",
+      "SERVICE_MANUAL": "Manual de servicio"
+    }
+  },
   "COLLECTION NAME": "Nombre de la colección",
   "DEVICE TYPE": "Tipo de dispositivo",
   "VERSION NUMBER": "Número de versión",
