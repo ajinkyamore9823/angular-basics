@@ -1,27 +1,106 @@
-import { Component } from '@angular/core';
+import { AfterContentChecked, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import * as Highcharts from 'highcharts';
+import { DieselModelControllerService } from 'api-lib';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { TranslateService } from '@ngx-translate/core';
+import { skip, Subscription } from 'rxjs';
+import { IntercomService } from 'common-lib';
 
 @Component({
   selector: 'lib-vehicle-engine-oil-diesel-rul',
   templateUrl: './vehicle-engine-oil-diesel-rul.component.html',
   styleUrls: ['./vehicle-engine-oil-diesel-rul.component.scss']
 })
-export class VehicleEngineOilDieselRulComponent {
-  cycleArray = ['Cycle 1', 'Cycle 2', 'Cycle 3', 'Cycle 4'];
-  tireArray = ['Tire 1', 'Tire 2', 'Tire 3', 'Tire 4'];
+export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentChecked, OnDestroy {
+  actualEnum = 'ACTUAL';
+  predictionEnum = 'PREDICTION';
+  ambientEnum = 'Ambient_Temperature';
+  engineOilEnum = 'Engine_Oil_Life';
+  regenerationEnum = 'Regeneration_Duration';
+
+  cycleArray = [];
   rulForm: FormGroup;
+  selectedVehicleVin: any;
+  componentRUL;
+  remainingLifePercentage;
 
-  constructor(private formBuilder: FormBuilder) { }
+  chartOneActualData = [];
+  chartOnePredictionData = [];
+  chartOneStandardData = [];
+  chartTwoEngineOilData = [];
+  chartTwoAmbientTemperatureData = [];
+  chartTwoRegenerationData = [];
 
-  ngOnInit(): void {
+  ALL_CYCLES: any;
+  ODOMETER_READING_KILOMETERS: any;
+  ENGINE_OIL_LIFE_IN_PERCENT: any;
+  ACTUAL: any;
+  ODOMETER_READING: any;
+  ENGINE_OIL_LIFE: any;
+  PREDICTION: any;
+  STANDARD: any;
+  REGENERATION_DURATION_SEC: any;
+  AMBIENT_TEMPERATURE_IN_C: any;
+  AMBIENT_TEMPERATURE: any;
+  SERVICE_MANUAL: any;
+  selectedCustomerSubscription: Subscription;
+  routeSubscription: Subscription;
+  isFirstSubscribe = true;
+
+  constructor(private formBuilder: FormBuilder,
+    private dieselModelControllerService: DieselModelControllerService,
+    private ngxSpinnerService: NgxSpinnerService,
+    private translateService: TranslateService,
+    private activatedRoute: ActivatedRoute,
+    private changeDetectorRef: ChangeDetectorRef,
+    private intercom: IntercomService,
+    private router: Router) {
     this.createForm();
-    this.getChartData();
   }
 
-  getChartData() {
-    this.createGraphPredictionVsActualRUL();
-    this.createGraphTemperatureViscosity();
+  ngOnDestroy(): void {
+    this.routeSubscription.unsubscribe();
+    this.selectedCustomerSubscription.unsubscribe();
+  }
+
+  ngAfterContentChecked(): void {
+    this.ALL_CYCLES = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.ALL_CYCLES');
+    this.ODOMETER_READING_KILOMETERS = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.ODOMETER_READING_KILOMETERS');
+    this.ENGINE_OIL_LIFE_IN_PERCENT = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.ENGINE_OIL_LIFE_IN_PERCENT');
+    this.ACTUAL = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.ACTUAL');
+    this.ODOMETER_READING = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.ODOMETER_READING');
+    this.ENGINE_OIL_LIFE = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.ENGINE_OIL_LIFE');
+    this.PREDICTION = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.PREDICTION');
+    this.STANDARD = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.STANDARD');
+    this.REGENERATION_DURATION_SEC = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.REGENERATION_DURATION_SEC');
+    this.AMBIENT_TEMPERATURE_IN_C = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.AMBIENT_TEMPERATURE_IN_C');
+    this.AMBIENT_TEMPERATURE = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.AMBIENT_TEMPERATURE');
+    this.SERVICE_MANUAL = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.SERVICE_MANUAL');
+  }
+
+  ngOnInit(): void {
+
+    this.routeSubscription = this.activatedRoute.queryParamMap.subscribe((params: any) => {
+      this.selectedVehicleVin = params.get('vin');
+      this.componentRUL = params.get('RUL');
+      this.remainingLifePercentage = params.get('remainingLifePercentage');
+
+      this.getCycleData(this.selectedVehicleVin);
+    });
+
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if (data && data?.customerId) {
+        if (this.isFirstSubscribe) {
+          this.isFirstSubscribe = false;
+        } else {
+          this.router.navigateByUrl('/screens/vehicle-mgmt/vehicle-monitoring');
+        }
+      }
+
+    });
+
   }
 
   createForm() {
@@ -30,11 +109,196 @@ export class VehicleEngineOilDieselRulComponent {
     });
   }
 
-  onCycleChange() {
-    console.log('selectedCycle -> ', this.rulForm.value.selectedCycle);
+  getChartData(cycle, vin) {
+    this.getPredictionVsActualRULData(cycle, vin);
+    this.getTemperatureViscosityData(cycle, vin);
   }
 
-  createGraphPredictionVsActualRUL() {
+  getCycleData(vin) {
+    this.dieselModelControllerService.getCyclesUsingGET(vin).subscribe((response: any) => {
+      // this.cycleArray = response;
+      response.forEach(element => {
+        let obj = {
+          value: element,
+          label: element
+        }
+        this.cycleArray.push(obj);
+      });
+
+
+      this.rulForm.patchValue({
+        selectedCycle: this.cycleArray[0]
+      });
+
+      this.getChartData(this.rulForm.value.selectedCycle.value, this.selectedVehicleVin);
+
+      this.cycleArray.unshift({
+        value: 'all',
+        label: this.ALL_CYCLES
+      });
+    }, (error) => {
+      this.ngxSpinnerService.hide();
+    });
+  }
+
+  onCycleChange() {
+    this.chartOneActualData = [];
+    this.chartOnePredictionData = [];
+    this.chartOneStandardData = [];
+    this.chartTwoEngineOilData = [];
+    this.chartTwoAmbientTemperatureData = [];
+    this.chartTwoRegenerationData = [];
+
+    this.getChartData(this.rulForm.value.selectedCycle.value, this.selectedVehicleVin);
+  }
+
+
+  getPredictionVsActualRULData(cycle, vin) {
+    this.dieselModelControllerService.getPredictionResultUsingGET(cycle, vin).subscribe((response: any) => {
+
+      if (this.rulForm.value.selectedCycle.value !== 'all') {
+        this.createPredictionGraphData(response, cycle);
+      } else {
+        this.createPredictionGraphDataForMultipleCycle(response);
+      }
+
+      this.ngxSpinnerService.hide();
+
+
+
+    }, (error) => {
+      this.ngxSpinnerService.hide();
+    });
+  }
+
+  getTemperatureViscosityData(cycle, vin) {
+    this.ngxSpinnerService.show();
+    this.dieselModelControllerService.getEDAResultUsingGET(cycle, vin).subscribe((response: any) => {
+
+      if (this.rulForm.value.selectedCycle.value !== 'all') {
+        this.createDataForTemperature(response, cycle);
+      } else {
+        this.createDataForTemperatureForMultipleCycle(response);
+      }
+      this.ngxSpinnerService.hide();
+
+
+
+    }, (error) => {
+      this.ngxSpinnerService.hide();
+    });
+  }
+
+
+  createPredictionGraphData(response, cycle) {
+    let chartOneActualDataObj = response.filter(ele => ele.label_value === this.actualEnum)[0]?.data;
+    this.chartOneActualData = chartOneActualDataObj[cycle];
+
+    let chartOnePredictionDataObj = response.filter(ele => ele.label_value === this.predictionEnum)[0]?.data;
+    this.chartOnePredictionData = chartOnePredictionDataObj[cycle];
+
+
+    let xData = this.chartOnePredictionData.map(ele => ele[0]);
+    let maxOdometer = Math.max(...xData);
+    let minOdometer = Math.min(...xData);
+    this.chartOneStandardData = [[minOdometer, 99], [maxOdometer, 1]];
+
+    this.createGraphPredictionVsActualRUL(this.chartOnePredictionData, this.chartOneActualData, this.chartOneStandardData);
+  }
+
+  createPredictionGraphDataForMultipleCycle(response) {
+    let chartOneActualDataObj = response.filter(ele => ele.label_value === this.actualEnum)[0]?.data;
+    let chartOnePredictionDataObj = response.filter(ele => ele.label_value === this.predictionEnum)[0]?.data;
+
+    let cycleKeys = [...this.cycleArray.map(ele => ele.value)];
+    cycleKeys.splice(0, 1);
+
+    cycleKeys.forEach(element => {
+
+      chartOneActualDataObj[element].forEach(ele => {
+        this.chartOneActualData.push(ele);
+      });
+      this.chartOneActualData.push([null, null]);
+
+      chartOnePredictionDataObj[element].forEach(ele => {
+        this.chartOnePredictionData.push(ele);
+      });
+      this.chartOnePredictionData.push([null, null]);
+
+
+      let xData = chartOnePredictionDataObj[element].map(ele => ele[0]);
+      let maxOdometer = Math.max(...xData);
+      let minOdometer = Math.min(...xData);
+      this.chartOneStandardData.push([minOdometer, 99]);
+      this.chartOneStandardData.push([maxOdometer, 1]);
+      this.chartOneStandardData.push([null, null]);
+
+    });
+
+    this.chartOneActualData.length = this.chartOneActualData.length - 1;
+    this.chartOnePredictionData.length = this.chartOnePredictionData.length - 1;
+    this.chartOneStandardData.length = this.chartOneStandardData.length - 1;
+
+
+    this.createGraphPredictionVsActualRUL(this.chartOnePredictionData, this.chartOneActualData, this.chartOneStandardData);
+
+  }
+
+
+
+
+  createDataForTemperature(response, cycle) {
+    let ambientObj = response.filter(ele => ele.label_value === this.ambientEnum)[0]?.data;
+    this.chartTwoAmbientTemperatureData = ambientObj[cycle];
+
+    let engineOilObj = response.filter(ele => ele.label_value === this.engineOilEnum)[0]?.data;
+    this.chartTwoEngineOilData = engineOilObj[cycle];
+
+    let regenerationObj = response.filter(ele => ele.label_value === this.regenerationEnum)[0]?.data;
+    this.chartTwoRegenerationData = regenerationObj[cycle];
+
+    this.createGraphTemperatureViscosity(this.chartTwoRegenerationData, this.chartTwoAmbientTemperatureData, this.chartTwoEngineOilData);
+  }
+
+  createDataForTemperatureForMultipleCycle(response) {
+
+    let ambientObj = response.filter(ele => ele.label_value === this.ambientEnum)[0]?.data;
+    let engineOilObj = response.filter(ele => ele.label_value === this.engineOilEnum)[0]?.data;
+    let regenerationObj = response.filter(ele => ele.label_value === this.regenerationEnum)[0]?.data;
+
+    let cycleKeys = [...this.cycleArray.map(ele => ele.value)];
+    cycleKeys.splice(0, 1);
+
+    cycleKeys.forEach(element => {
+
+      ambientObj[element].forEach(ele => {
+        this.chartTwoAmbientTemperatureData.push(ele);
+      });
+      this.chartTwoAmbientTemperatureData.push([null, null]);
+
+      engineOilObj[element].forEach(ele => {
+        this.chartTwoEngineOilData.push(ele);
+      });
+      this.chartTwoEngineOilData.push([null, null]);
+
+      regenerationObj[element].forEach(ele => {
+        this.chartTwoRegenerationData.push(ele);
+      });
+    });
+
+    this.chartTwoAmbientTemperatureData.length = this.chartTwoAmbientTemperatureData.length - 1;
+    this.chartTwoEngineOilData.length = this.chartTwoEngineOilData.length - 1;
+
+
+    this.createGraphTemperatureViscosity(this.chartTwoRegenerationData, this.chartTwoAmbientTemperatureData, this.chartTwoEngineOilData);
+
+  }
+
+
+
+
+  createGraphPredictionVsActualRUL(predictedData, actualData, chartOneStandardData) {
+    this.changeDetectorRef.detectChanges();
     let options: Highcharts.Options = {
       chart: {
         type: 'line',
@@ -65,7 +329,7 @@ export class VehicleEngineOilDieselRulComponent {
         lineColor: '#3C3F42',
         lineWidth: 2,
         title: {
-          text: 'Odometer Reading [Kilometers]',
+          text: this.ODOMETER_READING_KILOMETERS,
           margin: 20,
           style: {
             color: '#FFF',
@@ -73,6 +337,9 @@ export class VehicleEngineOilDieselRulComponent {
           }
         },
         labels: {
+          formatter: function () {
+            return this.value.toString();
+          },
           style: {
             color: '#FFF',
             fontSize: '14px'
@@ -100,7 +367,7 @@ export class VehicleEngineOilDieselRulComponent {
             zIndex: 5 // Ensure the line is above the grid lines
           }],
           title: {
-            text: 'Engine Oil life in %',
+            text: this.ENGINE_OIL_LIFE_IN_PERCENT,
             style: {
               color: '#FFF',
               fontSize: '16px'
@@ -139,20 +406,16 @@ export class VehicleEngineOilDieselRulComponent {
       series: [
         {
           type: 'line',
-          name: 'Actual',
+          name: this.ACTUAL,
           marker: {
+            // enabled: true,
             symbol: 'circle',
             radius: 7,
             fillColor: 'rgba(255, 255, 255, 0.80)',
             lineColor: '#8FBCFF',
             lineWidth: 1,
           },
-          data: [
-            [1000, 91],
-            [7000, 75],
-            [14000, 62],
-            [24000, 51],
-          ],
+          data: actualData,
           color: '#8FBCFF',
           findNearestPointBy: 'xy',
           stickyTracking: false,
@@ -161,19 +424,16 @@ export class VehicleEngineOilDieselRulComponent {
             duration: 800,
             defer: 0
           },
-        },
+          custom: {
+            xAxisLabelForTooltip: this.ODOMETER_READING,
+            yAxisLabelForTooltip: this.ENGINE_OIL_LIFE,
+          },
 
+        },
         {
           type: 'line',
-          name: 'Prediction',
-          data: [
-            [1000, 88],
-            [7000, 70],
-            [14000, 60],
-            [24000, 45],
-            [30000, 30],
-            [45000, 9],
-          ],
+          name: this.PREDICTION,
+          data: predictedData,
           color: '#E76C6C',
           marker: {
             enabled: false
@@ -185,14 +445,10 @@ export class VehicleEngineOilDieselRulComponent {
             defer: 600
           },
         },
-
         {
           type: 'line',
-          name: 'Standard',
-          data: [
-            [0, 95],
-            [51000, 6],
-          ],
+          name: this.STANDARD,
+          data: chartOneStandardData,
           marker: {
             enabled: false
           },
@@ -206,7 +462,16 @@ export class VehicleEngineOilDieselRulComponent {
           },
         },
 
-      ]
+      ],
+      tooltip: {
+        headerFormat: '',
+        formatter: function () {
+          return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+            `<span style="font-size: 14px;">${this.series.options.custom.yAxisLabelForTooltip}: <b>${Highcharts.numberFormat(this.y, 2)} %</b></span><br>` +
+            `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${this.x} Km </b></span>`;
+        }
+      }
     }
 
 
@@ -214,16 +479,24 @@ export class VehicleEngineOilDieselRulComponent {
 
   }
 
-  createGraphTemperatureViscosity() {
-    let options: Highcharts.Options = {
+  createGraphTemperatureViscosity(regenerationData, ambientTempData, engineOilData) {
+    this.changeDetectorRef.detectChanges();
+
+    let xMin = regenerationData.map(ele => ele[0]);
+    let min = Math.min(...xMin);
+    if (min > 200) {
+      min = min - 100;
+    }
+
+    let options: any = {
       chart: {
         type: 'line',
         backgroundColor: '#212C38',
         height: 600,
         spacingRight: 16,
-        spacingTop: 30
+        spacingTop: 30,
+        zoomType: 'xy',
       },
-
       credits: {
         enabled: false
       },
@@ -243,10 +516,11 @@ export class VehicleEngineOilDieselRulComponent {
         }
       },
       xAxis: {
+        min: min,
         lineColor: '#3C3F42',
         lineWidth: 2,
         title: {
-          text: 'Odometer [Kilometres]',
+          text: this.ODOMETER_READING_KILOMETERS,
           margin: 20,
           style: {
             color: '#FFF',
@@ -254,6 +528,9 @@ export class VehicleEngineOilDieselRulComponent {
           }
         },
         labels: {
+          formatter: function () {
+            return this.value.toString();
+          },
           style: {
             color: '#FFF',
             fontSize: '14px'
@@ -282,7 +559,7 @@ export class VehicleEngineOilDieselRulComponent {
             zIndex: 5
           }],
           title: {
-            text: 'Regeneration Duration(sec)',
+            text: this.REGENERATION_DURATION_SEC,
             style: {
               color: '#FFF',
               fontSize: '16px'
@@ -296,52 +573,64 @@ export class VehicleEngineOilDieselRulComponent {
           },
         },
         {
+          gridLineDashStyle: 'Dash',
+          gridLineColor: '#FFF',
+          gridLineWidth: .6,
+
           title: {
-            text: 'Engine Oil Life in %',
+            text: this.ENGINE_OIL_LIFE_IN_PERCENT,
             rotation: 270,
-            margin: 30,
+            margin: 20,
             style: {
-              color: '#FFF',
+              color: '#A1BB7D',
               fontSize: '16px'
             }
           },
           labels: {
             // y: 26,
             style: {
-              color: '#FFF',
+              color: '#A1BB7D',
               fontSize: '13px'
             }
           },
-          // tickPixelInterval: 60,
-          // tickInterval: 10,
-          gridLineWidth: 0,
           opposite: true,
-          // categories: ['30', '40', '50', '60', '70', '80', '90', '100', '110', '120', '130'],
-          // min: 30,
-          // max: 130,
-          // endOnTick: false,
-          // startOnTick: true
-        }
-      ],
+        },
+        {
+          gridLineDashStyle: 'Dash',
+          gridLineColor: '#FFF',
+          gridLineWidth: .6,
 
+          title: {
+            text: this.AMBIENT_TEMPERATURE_IN_C,
+            rotation: 270,
+            margin: 25,
+            style: {
+              color: '#FF8C3F',
+              fontSize: '16px'
+            }
+          },
+          labels: {
+            style: {
+              color: '#FF8C3F',
+              fontSize: '13px'
+            }
+          },
+          opposite: true,
+        }
+
+      ],
       series: [
         {
           type: 'line',
-          name: 'Ambient Temperature',
-          data: [
-            [45500, 50],
-            [46500, 60],
-            [47500, 65],
-            [48500, 66],
-            [49500, 76],
-            [50500, 55]
-          ],
+          name: this.AMBIENT_TEMPERATURE,
+          data: ambientTempData,
           marker: {
             enabled: false
           },
           enableMouseTracking: false,
           color: '#FF8C3F',
-          yAxis: 1,
+          yAxis: 2,
+          lineWidth: 2,
           animation: {
             duration: 800,
             defer: 1200
@@ -350,32 +639,36 @@ export class VehicleEngineOilDieselRulComponent {
 
         {
           type: 'line',
-          name: 'Engine Oil Life',
-          data: [
-            [45500, 1700],
-            [46500, 1700],
-            [46500, 1200],
-            [47500, 1200],
-            [47500, 700],
-            [48000, 700],
-            [48500, 400],
-            [49000, 400],
-            [49000, 300],
-            [49500, 300],
-            [49500, 200],
-            [50500, 200],
-            [50500, 0],
-            [50800, 20]
-          ],
-          color: '#FFF',
+          name: this.ENGINE_OIL_LIFE,
+          data: engineOilData,
+          color: '#A1BB7D',
           marker: {
             enabled: false
           },
           enableMouseTracking: false,
-          yAxis: 0,
+          lineWidth: 2,
+          yAxis: 1,
           animation: {
             duration: 800,
             defer: 600
+          },
+        },
+        {
+          type: 'line',
+          name: this.SERVICE_MANUAL,
+          data: this.createPlotLineData(regenerationData),
+          // data: [[75500, 0], [75500, 40]],
+          marker: {
+            enabled: false
+          },
+          enableMouseTracking: false,
+          color: '#008CFF',
+          dashStyle: 'Dash',
+          lineWidth: 2,
+          yAxis: 0,
+          animation: {
+            duration: 800,
+            defer: 1200
           },
         }
       ]
@@ -384,6 +677,18 @@ export class VehicleEngineOilDieselRulComponent {
 
     Highcharts.chart('tire-rul-graph-2', options);
 
+  }
+
+  createPlotLineData(plotArray) {
+
+    let chartTwoPlotData = [];
+
+    plotArray.forEach(element => {
+      chartTwoPlotData.push([element[0], 0]);
+      chartTwoPlotData.push([element[0], element[1]]);
+      chartTwoPlotData.push([null, null]);
+    });
+    return chartTwoPlotData;
   }
 
 }

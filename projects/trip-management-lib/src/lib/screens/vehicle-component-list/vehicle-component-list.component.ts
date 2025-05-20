@@ -296,6 +296,9 @@ export class VehicleComponentListComponent implements OnInit {
       fleetId: this.fleetId,
       searchVin: this.searchTextVin,
       selectedRulComponent: selectedRulComponent.componentName,
+      vin: this.vin,
+      RUL: selectedRulComponent.remainingKilometers,
+      remainingLifePercentage : selectedRulComponent.remainingLifePercentage
     }
   });
   }
