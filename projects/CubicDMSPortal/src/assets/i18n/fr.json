@@ -3261,6 +3261,34 @@
     "SELECT_TIMELINE":"Sélectionnez la Chronologie"
 
   },
+  "VEHICLE_MANAGEMENT": {
+    "ENGINE_OIL_DIESEL": {
+      "ENGINE_OIL_DIESEL": "Huile de moteur diesel",
+      "VIN": "Numéro d'identification du véhicule",
+      "REMAINING_USEFUL_LIFE": "Durée de vie utile restante",
+      "HEALTH_STATUS": "État de santé",
+      "CYCLE": "Cycle",
+      "SELECT_CYCLE": "Sélectionner un cycle",
+      "ALL_CYCLES": "Tous les cycles",
+      "PREDICTION_VS_ACTUAL_REMAINING_USEFUL_LIFE": "Prédiction vs durée de vie utile restante réelle",
+      "BELOW_10_PERCENT_CRITICAL": "En dessous de 10% critique",
+      "10_PERCENT_-20_PERCENT_BAD": "10% - 20% mauvais",
+      "21_PERCENT_-50_PERCENT_OK": "21% - 50% acceptable",
+      "ABOVE_50_PERCENT_GOOD": "Au-dessus de 50% bon",
+      "EFFECTS_OF_TEMPERATURE_ON_VISCOSITY": "Effets de la température sur la viscosité",
+      "ODOMETER_READING_KILOMETERS": "Lecture du compteur kilométrique",
+      "ENGINE_OIL_LIFE_IN_PERCENT": "Durée de vie de l'huile de moteur en %",
+      "ACTUAL": "Actuel",
+      "ODOMETER_READING": "Lecture du compteur",
+      "ENGINE_OIL_LIFE": "Durée de vie de l'huile de moteur",
+      "PREDICTION": "Prédiction",
+      "STANDARD": "Norme",
+      "REGENERATION_DURATION_SEC": "Durée de régénération en secondes",
+      "AMBIENT_TEMPERATURE_IN_C": "Température ambiante en °C",
+      "AMBIENT_TEMPERATURE": "Température ambiante",
+      "SERVICE_MANUAL": "Manuel de service"
+    }
+  },
   "COLLECTION NAME": "Nom de la collection",
   "DEVICE TYPE": "Type d'appareil",
   "VERSION NUMBER": "Numéro de version",

@@ -1,22 +1,22 @@
 <div class="rul-heading-div">
   <div class="rul-heading">
-    <span class="label-span-heading">Engine Oil Diesel</span>
-    <span class="label-value-span">VIN: 1N4AL11D96C260042</span>
+    <span class="label-span-heading">{{'VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.ENGINE_OIL_DIESEL' | translate}}</span>
+    <span class="label-value-span">{{'VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.VIN' | translate}}: {{selectedVehicleVin}}</span>
   </div>
   <div class="rul-second-div">
     <div class="rul-life">
-      <span class="rul-life-label-span">REMAINING USEFUL LIFE</span>
-      <span class="rul-life-value-span">3K Kilometres/64 Days</span>
+      <span class="rul-life-label-span">{{'VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.REMAINING_USEFUL_LIFE' | translate}}</span>
+      <span class="rul-life-value-span">{{componentRUL}}</span>
     </div>
 
     <div class="rul-life">
       <div class="rul-life-label-span">
-        HEALTH STATUS
+        {{'VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.HEALTH_STATUS' | translate}}
       </div>
       <div class="rul-progress-status-div">
-        <span class="rul-life-value-span">19%</span>
+        <span class="rul-life-value-span">{{remainingLifePercentage}}%</span>
         <div class="rul-progress">
-          <div class="rul-progress-bar" [style.width.%]="19"></div>
+          <div class="rul-progress-bar" [style.width.%]="remainingLifePercentage"></div>
         </div>
       </div>
 
@@ -27,12 +27,12 @@
 <form [formGroup]="rulForm">
   <div class="rul-dropdown-top-div">
     <div class="rul-dropdown-first">
-      <div class="dropdown-label">Cycle</div>
+      <div class="dropdown-label">{{'VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.CYCLE' | translate}}</div>
       <div class="kamp-input-box">
         <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
 
           <mat-label class="material-select-placeholder">
-            Select Cycle
+            {{'VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.SELECT_CYCLE' | translate}}
           </mat-label>
 
           <mat-select [disableOptionCentering]="true" panelClass="dropdown-with-search below-dropdown-class-new-role"
@@ -44,10 +44,10 @@
 
             <mat-option *ngFor="let item of cycleArray" [value]="item">
               <div class="option-name-class">
-                <span *ngIf="item == rulForm.get('selectedCycle').value">
+                <span *ngIf="item.value == rulForm.get('selectedCycle').value.value">
                   <img src="assets/img/trip_selected_driver.png" alt="">
                 </span>
-                {{item}}
+                {{item.label}}
               </div>
             </mat-option>
 
@@ -67,39 +67,48 @@
 <div class="vehicle-engine-oil-rul-chart-top-div">
   <div class="pre-vs-act-rul-chart-label-container">
     <div class="chart-label">
-      Prediction vs Actual Remaining useful life
+      {{'VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.PREDICTION_VS_ACTUAL_REMAINING_USEFUL_LIFE' | translate}}
     </div>
 
-    <div class="colour-info-div">
+    <div class="colour-info-div" *ngIf="chartOnePredictionData?.length">
       <div class="legend-top-div">
         <div class="legend-like-div red-color-div"> </div>
-        <div class="vt-legend-text"> Below 10% Critical </div>
+        <div class="vt-legend-text"> {{'VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.BELOW_10_PERCENT_CRITICAL' | translate}} </div>
       </div>
 
       <div class="legend-top-div">
         <div class="legend-like-div orange-color-div"> </div>
-        <div class="vt-legend-text"> 10% - 20% Bad </div>
+        <div class="vt-legend-text"> {{'VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.10_PERCENT_-20_PERCENT_BAD' | translate}} </div>
       </div>
 
       <div class="legend-top-div">
         <div class="legend-like-div yellow-color-div"> </div>
-        <div class="vt-legend-text"> 21% - 50% Ok </div>
+        <div class="vt-legend-text"> {{'VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.21_PERCENT_-50_PERCENT_OK' | translate}} </div>
       </div>
 
       <div class="legend-top-div">
         <div class="legend-like-div green-color-div"> </div>
-        <div class="vt-legend-text"> Above 50% Good </div>
+        <div class="vt-legend-text"> {{'VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.ABOVE_50_PERCENT_GOOD' | translate}} </div>
       </div>
     </div>
   </div>
 
-  <div id="engine-oil-diesel-rul-graph-1"></div>
+  <div *ngIf="chartOnePredictionData?.length" id="engine-oil-diesel-rul-graph-1"></div>
+
+  <div *ngIf="!chartOnePredictionData?.length" class="no-data-rul">
+    {{'COMMON.NO_DATA_FOUND' | translate }}
+  </div>
 </div>
 
 <div class="engine-oil-second-chart-top-div">
   <div class="second-chart-label">
-    Effects of Temperature on Viscosity
+    {{'VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.EFFECTS_OF_TEMPERATURE_ON_VISCOSITY' | translate}}
   </div>
 
-  <div id="tire-rul-graph-2"></div>
+  <div *ngIf="chartTwoAmbientTemperatureData?.length" id="tire-rul-graph-2"></div>
+
+  <div *ngIf="!chartTwoAmbientTemperatureData?.length" class="no-data-rul rul-p-t-40">
+    {{'COMMON.NO_DATA_FOUND' | translate }}
+  </div>
+
 </div>

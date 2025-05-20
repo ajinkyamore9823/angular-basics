@@ -84,6 +84,7 @@ import { UsageBehaviourResourceService } from './api/usageBehaviourResource.serv
 import { PathAnalysisResourceService } from './api/pathAnalysisResource.service';
 import { NearRealTimeDeviceLogsResourceService } from'./api/nearRealTimeDeviceLogsResource.service';
 import { DigitalTwinResourceService } from './api/digitalTwinResource.service';
+import { DieselModelControllerService } from './api/dieselModelController.service';
 
 
 /*
@@ -169,7 +170,8 @@ import { DigitalTwinResourceService } from './api/digitalTwinResource.service';
     UsageBehaviourResourceService,
     PathAnalysisResourceService,
     NearRealTimeDeviceLogsResourceService,
-    DigitalTwinResourceService
+    DigitalTwinResourceService,
+    DieselModelControllerService
  ]
 })
 /*
