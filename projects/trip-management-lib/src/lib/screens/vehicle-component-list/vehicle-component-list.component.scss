@@ -349,8 +349,9 @@
   .header-item {
     text-transform: uppercase;
     text-align: left;
-    width: 340px;
+    // width: 340px;
     opacity: 0.5;
+    padding: 0 5px;
   }
 
   ::ng-deep .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
@@ -445,7 +446,7 @@
     display: flex;
     justify-content: right;
     position: relative;
-    left: 110px;
+    // left: 110px;
 
     .datatable-body-cell-label {
       display: flex;
@@ -455,7 +456,7 @@
 
   .status-class {
     display: flex;
-    justify-content: center;
+    justify-content: space-around;
 
     .datatable-header-cell-template-wrap {
       display: flex;
@@ -465,53 +466,57 @@
     .datatable-body-cell-label {
       display: flex;
       justify-content: right;
+      gap: 15px;
     }
   }
 
-  .percentage-class-1 {
+  .service-usage-class, .status-class {
+    width: 30% !important;
+    max-width: 30%;
+    min-width: 30%;
+  }
+
+  .service-usage-class {
     display: flex;
-    justify-content: center;
-
-    .datatable-body-cell-label {
-      display: flex;
-      justify-content: left;
-    }
+    justify-content:right;
+    padding-right: 50px !important;
   }
+
 
   .miles-class {
-    display: flex;
-    justify-content: right;
-    position: relative;
-    left: 180px;
+    width: 9% !important;
+    max-width: 9%;
+    min-width: 9%;
+  }
 
-    .datatable-body-cell-label {
-      display: flex;
-      justify-content: center;
-    }
-
-    .datatable-header-cell-template-wrap {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+  .miles-days-single-class {
+    width: 20% !important;
+    max-width: 20;
+    min-width: 20;
   }
 
   .days-class {
-    display: flex;
-    position: relative;
-    left: 180px;
+    width: 9% !important;
+    max-width: 9%;
+    min-width: 9%;
+  }
+
+  .component-name-class {
+    width: 20% !important;
+    max-width: 20%;
+    min-width: 20%;
   }
 
   .miles-days-class {
-    display: flex;
-    position: relative;
-    left: 50px;
+    width: 15% !important;
+    max-width: 15%;
+    min-width: 15%;
   }
 
   .version-class {
-    display: flex;
-    position: relative;
-    left: 100px;
+    width: 15% !important;
+    max-width: 15%;
+    min-width: 15%;
   }
 
 }
