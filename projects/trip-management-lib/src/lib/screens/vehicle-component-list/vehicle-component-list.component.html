@@ -127,7 +127,7 @@
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column headerClass="miles-days-class" cellClass="miles-days-class" name="Miles/Days"
+            <ngx-datatable-column headerClass="miles-days-class" cellClass="miles-days-class" name="Distance(Miles) / Time(Days)"
               prop="serviceManualRange" [draggable]="false" [resizeable]="false" [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
@@ -141,14 +141,14 @@
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column headerClass="miles-class" cellClass="miles-class" name="Miles" prop="miles"
+            <ngx-datatable-column headerClass="miles-class" cellClass="miles-class" name="Distance(Miles)" prop="miles"
               [draggable]="false" [resizeable]="false" [sortable]="true">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column headerClass="days-class" cellClass="days-class" name="Days" prop="days"
+            <ngx-datatable-column headerClass="days-class" cellClass="days-class" name="Time(Days)" prop="days"
               [draggable]="false" [resizeable]="false" [sortable]="true">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
