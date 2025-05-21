@@ -355,9 +355,11 @@ export class VehicleComponentListComponent implements OnInit {
     const percentage = Math.abs(value) / 100;
 
     if (value < 0) {
-      return `hsl(0, 100%, ${80 - percentage * 50}%)`;
+      return 'hsl(0 100% 50%)';
+      // return `hsl(0, 100%, ${80 - percentage * 50}%)`;
     } else {
-      return `hsl(120, 100%, ${80 - percentage * 50}%)`;
+      // return `hsl(120, 100%, ${80 - percentage * 50}%)`;
+      return `hsl(68, 68%, 52%)`;
     }
   }
 

@@ -123,7 +123,7 @@
             <ngx-datatable-column headerClass="component-name-class" cellClass="component-name-class" name="" prop="componentName" [draggable]="false" [resizeable]="false"
               [sortable]="false" [width]="250">
               <ng-template let-value="value" ngx-datatable-cell-template>
-                {{value}}
+                <span [title]="value">{{ (value.length > 35) ? (value | slice:0:35)+'...' : (value) }}</span>
               </ng-template>
             </ngx-datatable-column>
 
@@ -160,9 +160,9 @@
               
 
               <ng-template let-value="value" ngx-datatable-cell-template>
-                <ng-container>
+                <div class="per-class">
                   {{value.remainingLifePercentage}}%
-                </ng-container>
+                </div>
                 <div class="component-progress">
                   <div class="progress">
                     <div class="progress-bar" [ngStyle]="{
@@ -181,9 +181,9 @@
                     </span>
                   </div>
                 </div>
-                <ng-container>
+                <div class="per-class per-class-left">
                   {{value.remainingLifePercentage}}%
-                </ng-container>
+                </div>
               </ng-template>
 
 
