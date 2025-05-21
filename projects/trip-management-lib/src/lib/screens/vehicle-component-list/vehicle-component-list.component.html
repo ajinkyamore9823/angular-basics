@@ -97,19 +97,19 @@
 
         <div *ngIf="paginatedComponents.length > 0" class="vehicle-component-table">
           <div class="custom-header">
-            <div class="header-item">
+            <div class="header-item component-name-class">
               {{ 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.COMPONENT_NAME' | translate }}
             </div>
-            <div class="header-item">
+            <div class="header-item miles-days-class">
               {{ 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SERVICE_MANUAL_RANGE' | translate }}
             </div>
-            <div class="header-item">
+            <div class="header-item version-class">
               {{ 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.VERSION' | translate }}
             </div>
-            <div class="header-item">
+            <div class="header-item miles-days-single-class">
               {{ 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SERVICE_VS_USAGE_BASED_RUL' | translate }}
             </div>
-            <div class="header-item">
+            <div class="header-item service-usage-class">
               {{ 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.VEHICLE_COMPONENT_LIST.SERVICE_VS_USAGE_BASED_PREDICTION' |
               translate }}
             </div>
@@ -120,14 +120,14 @@
             [columnMode]="ColumnMode.force" [headerHeight]="44" rowHeight="52" [selectionType]="SelectionType.single"
             [messages]="{emptyMessage:('COMMON.NO_DATA_FOUND'| translate)}" (select)="onComponentClick($event)">
 
-            <ngx-datatable-column name="" prop="componentName" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column headerClass="component-name-class" cellClass="component-name-class" name="" prop="componentName" [draggable]="false" [resizeable]="false"
               [sortable]="false" [width]="250">
               <ng-template let-value="value" ngx-datatable-cell-template>
-                {{value}}
+                <span [title]="value">{{ (value.length > 35) ? (value | slice:0:35)+'...' : (value) }}</span>
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column headerClass="miles-days-class" cellClass="miles-days-class" name="Miles/Days"
+            <ngx-datatable-column headerClass="miles-days-class" cellClass="miles-days-class" name="Distance(Miles) / Time(Days)"
               prop="serviceManualRange" [draggable]="false" [resizeable]="false" [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
@@ -141,32 +141,28 @@
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column headerClass="miles-class" cellClass="miles-class" name="Miles" prop="miles"
+            <ngx-datatable-column headerClass="miles-class" cellClass="miles-class" name="Distance(Miles)" prop="miles"
               [draggable]="false" [resizeable]="false" [sortable]="true">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column headerClass="days-class" cellClass="days-class" name="Days" prop="days"
+            <ngx-datatable-column headerClass="days-class" cellClass="days-class" name="Time(Days)" prop="days"
               [draggable]="false" [resizeable]="false" [sortable]="true">
               <ng-template let-value="value" ngx-datatable-cell-template>
                 {{value}}
-              </ng-template>
-            </ngx-datatable-column>
-
-            <ngx-datatable-column headerClass="percentage-class" cellClass="percentage-class" name=""
-              prop="progressBarData" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="1">
-              <ng-template let-value="value" ngx-datatable-cell-template>
-                <ng-container *ngIf="value?.remainingLifePercentage < 0">
-                  {{value.remainingLifePercentage}}%
-                </ng-container>
               </ng-template>
             </ngx-datatable-column>
 
             <ngx-datatable-column headerClass="status-class" cellClass="status-class" name="" prop="progressBarData"
               [draggable]="false" [resizeable]="false" [sortable]="false" [width]="300">
+              
+
               <ng-template let-value="value" ngx-datatable-cell-template>
+                <div class="per-class">
+                  {{value.remainingLifePercentage}}%
+                </div>
                 <div class="component-progress">
                   <div class="progress">
                     <div class="progress-bar" [ngStyle]="{
@@ -185,16 +181,12 @@
                     </span>
                   </div>
                 </div>
-              </ng-template>
-            </ngx-datatable-column>
-
-            <ngx-datatable-column headerClass="percentage-class-1" cellClass="percentage-class-1" name=""
-              prop="progressBarData" [draggable]="false" [resizeable]="false" [sortable]="false" [width]="1">
-              <ng-template let-value="value" ngx-datatable-cell-template>
-                <ng-container *ngIf="value?.remainingLifePercentage >= 0">
+                <div class="per-class per-class-left">
                   {{value.remainingLifePercentage}}%
-                </ng-container>
+                </div>
               </ng-template>
+
+
             </ngx-datatable-column>
 
           </ngx-datatable>
