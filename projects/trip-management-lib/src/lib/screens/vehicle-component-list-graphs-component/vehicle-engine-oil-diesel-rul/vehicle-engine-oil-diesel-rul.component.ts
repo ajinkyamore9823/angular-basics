@@ -61,8 +61,12 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
   }
 
   ngOnDestroy(): void {
-    this.routeSubscription.unsubscribe();
-    this.selectedCustomerSubscription.unsubscribe();
+    if (this.routeSubscription) {
+      this.routeSubscription.unsubscribe();
+    }
+    if (this.selectedCustomerSubscription) {
+      this.selectedCustomerSubscription.unsubscribe();
+    }
   }
 
   ngAfterContentChecked(): void {
