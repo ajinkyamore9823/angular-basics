@@ -20,7 +20,7 @@ class MockMatDialog {
 describe('UnitScreenComponent', () => {
   let component: UnitScreenComponent;
   let fixture: ComponentFixture<UnitScreenComponent>;
-
+ 
   let formBuilder: FormBuilder;
   let intercomService: jasmine.SpyObj<IntercomService>;
   let routerEventsService: jasmine.SpyObj<RouterEventsService>;
