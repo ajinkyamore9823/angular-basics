@@ -89,7 +89,7 @@ export class GasolineModelControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.request<any>('get',`${this.basePath}/api/v1/gesoline-oil-diesel/cycles`,
+        return this.httpClient.request<any>('get',`${this.basePath}/api/v1/engine-oil-gasoline/cycles`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
