@@ -1,7 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import * as Highcharts from 'highcharts';
 import { ChartDataManipulationService } from '../../../service/chart-data-manipulation.service';
+import { GasolineModelControllerService } from 'api-lib';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { TranslateService } from '@ngx-translate/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { IntercomService } from 'common-lib';
 
 @Component({
   selector: 'lib-vehicle-engine-oil-gasoline-rul',
@@ -10,23 +15,88 @@ import { ChartDataManipulationService } from '../../../service/chart-data-manipu
 })
 export class VehicleEngineOilGasolineRulComponent implements OnInit {
 
-  cycleArray = ['Cycle 1', 'Cycle 2', 'Cycle 3', 'Cycle 4'];
+  cycleArray = [];
   rulForm: FormGroup;
+  selectedVehicleVin: any;
+  componentRUL;
+  remainingLifePercentage;
+
 
   graphOneActualDataArray = [];
   graphOnePredictionDataArray = [];
   graphOneStandardDataArray = [];
   graphOnePlotLineDataArray = [];
   graphOneServiceManualDataArray = [];
+  routeSubscription: any;
+  selectedCustomerSubscription: any;
+  ALL_CYCLES: any;
+  isFirstSubscribe: boolean = true;
 
 
   constructor(private formBuilder: FormBuilder,
+    private gasolineModelControllerService: GasolineModelControllerService,
+    private ngxSpinnerService: NgxSpinnerService,
+    private translateService: TranslateService,
+    private activatedRoute: ActivatedRoute,
+    private changeDetectorRef: ChangeDetectorRef,
+    private intercom: IntercomService,
+    private router: Router,
     private chartDataManipulationService: ChartDataManipulationService
-  ) { }
+  ) {
+    this.createForm();
+  }
 
   ngOnInit(): void {
-    this.createForm();
-    this.getChartData();
+    this.routeSubscription = this.activatedRoute.queryParamMap.subscribe((params: any) => {
+      this.selectedVehicleVin = params.get('vin');
+      this.componentRUL = params.get('RUL');
+      this.remainingLifePercentage = params.get('remainingLifePercentage');
+
+      this.getCycleData(this.selectedVehicleVin);
+    });
+
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if (data && data?.customerId) {
+        if (this.isFirstSubscribe) {
+          this.isFirstSubscribe = false;
+        } else {
+          this.router.navigateByUrl('/screens/vehicle-mgmt/vehicle-monitoring');
+        }
+      }
+
+    });
+
+  }
+
+  ngAfterContentChecked(): void {
+    this.ALL_CYCLES = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.ALL_CYCLES');
+  }
+
+  getCycleData(vin) {
+    this.gasolineModelControllerService.getCyclesUsingGET(vin).subscribe((response: any) => {
+      // this.cycleArray = response;
+      response.forEach(element => {
+        let obj = {
+          value: element,
+          label: element
+        }
+        this.cycleArray.push(obj);
+      });
+
+
+      this.rulForm.patchValue({
+        selectedCycle: this.cycleArray[0]
+      });
+
+      this.getChartData();
+
+      this.cycleArray.unshift({
+        value: 'all',
+        label: this.ALL_CYCLES
+      });
+    }, (error) => {
+      this.ngxSpinnerService.hide();
+    });
   }
 
   getChartData() {
