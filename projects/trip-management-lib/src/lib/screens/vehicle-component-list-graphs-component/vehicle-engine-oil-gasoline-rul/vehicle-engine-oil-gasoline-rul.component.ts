@@ -480,6 +480,10 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             duration: 800,
             defer: 600
           },
+          custom: {
+            xAxisLabelForTooltip: 'Odometer reading',
+            yAxisLabelForTooltip: 'Oil Pressure',
+          }
         },
         {
           type: 'line',
@@ -497,7 +501,16 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             defer: 1200
           },
         }
-      ]
+      ],
+      tooltip: {
+        headerFormat: '',
+        formatter: function () {
+          return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+            `<span style="font-size: 14px;">${this.series.options.custom.yAxisLabelForTooltip}: <b>${Highcharts.numberFormat(this.y, 2)} %</b></span><br>` +
+            `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${this.x} Km </b></span>`;
+        }
+      }
     }
 
 
@@ -601,6 +614,10 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             duration: 800,
             defer: 600
           },
+          custom: {
+            xAxisLabelForTooltip: 'Odometer reading',
+            yAxisLabelForTooltip: 'Oil Temperature',
+          }
         },
         {
           type: 'line',
@@ -618,7 +635,16 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             defer: 1200
           },
         },
-      ]
+      ],
+      tooltip: {
+        headerFormat: '',
+        formatter: function () {
+          return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+            `<span style="font-size: 14px;">${this.series.options.custom.yAxisLabelForTooltip}: <b>${Highcharts.numberFormat(this.y, 2)} %</b></span><br>` +
+            `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${this.x} Km </b></span>`;
+        }
+      }
     }
 
 
