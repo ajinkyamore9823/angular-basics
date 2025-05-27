@@ -195,10 +195,10 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
 
 
   createPredictionGraphData(response, cycle) {
-    let chartOneActualDataObj = response.filter(ele => ele.label_value === this.actualEnum)[0]?.data;
+    let chartOneActualDataObj = response.filter(ele => ele.labelValue	 === this.actualEnum)[0]?.data;
     this.chartOneActualData = chartOneActualDataObj[cycle];
 
-    let chartOnePredictionDataObj = response.filter(ele => ele.label_value === this.predictionEnum)[0]?.data;
+    let chartOnePredictionDataObj = response.filter(ele => ele.labelValue	 === this.predictionEnum)[0]?.data;
     this.chartOnePredictionData = chartOnePredictionDataObj[cycle];
 
 
@@ -211,8 +211,8 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
   }
 
   createPredictionGraphDataForMultipleCycle(response) {
-    let chartOneActualDataObj = response.filter(ele => ele.label_value === this.actualEnum)[0]?.data;
-    let chartOnePredictionDataObj = response.filter(ele => ele.label_value === this.predictionEnum)[0]?.data;
+    let chartOneActualDataObj = response.filter(ele => ele.labelValue	 === this.actualEnum)[0]?.data;
+    let chartOnePredictionDataObj = response.filter(ele => ele.labelValue	 === this.predictionEnum)[0]?.data;
 
     let cycleKeys = [...this.cycleArray.map(ele => ele.value)];
     cycleKeys.splice(0, 1);
@@ -252,13 +252,13 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
 
 
   createDataForTemperature(response, cycle) {
-    let ambientObj = response.filter(ele => ele.label_value === this.ambientEnum)[0]?.data;
+    let ambientObj = response.filter(ele => ele.labelValue	 === this.ambientEnum)[0]?.data;
     this.chartTwoAmbientTemperatureData = ambientObj[cycle];
 
-    let engineOilObj = response.filter(ele => ele.label_value === this.engineOilEnum)[0]?.data;
+    let engineOilObj = response.filter(ele => ele.labelValue	 === this.engineOilEnum)[0]?.data;
     this.chartTwoEngineOilData = engineOilObj[cycle];
 
-    let regenerationObj = response.filter(ele => ele.label_value === this.regenerationEnum)[0]?.data;
+    let regenerationObj = response.filter(ele => ele.labelValue	 === this.regenerationEnum)[0]?.data;
     this.chartTwoRegenerationData = regenerationObj[cycle];
 
     this.createGraphTemperatureViscosity(this.chartTwoRegenerationData, this.chartTwoAmbientTemperatureData, this.chartTwoEngineOilData);
@@ -266,9 +266,9 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
 
   createDataForTemperatureForMultipleCycle(response) {
 
-    let ambientObj = response.filter(ele => ele.label_value === this.ambientEnum)[0]?.data;
-    let engineOilObj = response.filter(ele => ele.label_value === this.engineOilEnum)[0]?.data;
-    let regenerationObj = response.filter(ele => ele.label_value === this.regenerationEnum)[0]?.data;
+    let ambientObj = response.filter(ele => ele.labelValue	 === this.ambientEnum)[0]?.data;
+    let engineOilObj = response.filter(ele => ele.labelValue	 === this.engineOilEnum)[0]?.data;
+    let regenerationObj = response.filter(ele => ele.labelValue	 === this.regenerationEnum)[0]?.data;
 
     let cycleKeys = [...this.cycleArray.map(ele => ele.value)];
     cycleKeys.splice(0, 1);
