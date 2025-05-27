@@ -143,7 +143,7 @@ export class GasolineModelControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.request<any>('get',`${this.basePath}/api/v1/engine-oil-diesel/eda`,
+        return this.httpClient.request<any>('get',`${this.basePath}/api/v1/engine-oil-gasoline/eda`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
@@ -197,7 +197,7 @@ export class GasolineModelControllerService {
         const consumes: string[] = [
         ];
 
-        return this.httpClient.request<any>('get',`${this.basePath}/api/v1/engine-oil-diesel/prediction`,
+        return this.httpClient.request<any>('get',`${this.basePath}/api/v1/engine-oil-gasoline/prediction`,
             {
                 params: queryParameters,
                 withCredentials: this.configuration.withCredentials,
