@@ -116,9 +116,9 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   }
 
   onCycleChange() {
-    console.log('selectedCycle -> ', this.rulForm.value.selectedCycle);
+    this.chartTwoOilPresureData = [];
+    this.chartThirdOilTemperatureData = [];
     this.getChartData(this.rulForm.value.selectedCycle.value, this.selectedVehicleVin);
-
   }
 
   getDataForPredictionVsActualRUL() {
@@ -628,9 +628,6 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   getTemperatureRULData(cycle, vin) {
     this.ngxSpinnerService.show();
     this.gasolineModelControllerService.getEDAResultUsingGET(cycle, vin).subscribe((response: any) => {
-
-      console.log('response',response);
-      
       if (this.rulForm.value.selectedCycle.value !== 'all') {
         this.createDataForTemperatureOnTireRUL(response, cycle);
         this.createDataForChangeInTemperature(response, cycle);
