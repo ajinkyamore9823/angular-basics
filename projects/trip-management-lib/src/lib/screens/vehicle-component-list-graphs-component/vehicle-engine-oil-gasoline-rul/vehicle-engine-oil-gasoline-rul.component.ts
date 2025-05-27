@@ -14,6 +14,8 @@ import { IntercomService } from 'common-lib';
   styleUrls: ['./vehicle-engine-oil-gasoline-rul.component.scss']
 })
 export class VehicleEngineOilGasolineRulComponent implements OnInit {
+  actualEnum = 'ACTUAL';
+  predictionEnum = 'PREDICTION';
 
   oilPresureEnum = 'Change_in_oil_pressure';
   oilTemperatureEnum = 'Change_in_oil_temperature';
@@ -28,7 +30,6 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   graphOneActualDataArray = [];
   graphOnePredictionDataArray = [];
   graphOneStandardDataArray = [];
-  graphOnePlotLineDataArray = [];
   graphOneServiceManualDataArray = [];
   chartTwoOilPresureData = [];
   chartThirdOilTemperatureData = [];
@@ -105,7 +106,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   }
 
   getChartData(cycle, vin) {
-    this.getDataForPredictionVsActualRUL();
+    this.getDataForPredictionVsActualRUL(cycle, vin);
     this.getTemperatureRULData(cycle, vin);
   }
 
@@ -116,50 +117,88 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   }
 
   onCycleChange() {
+    this.graphOneActualDataArray = [];
+    this.graphOnePredictionDataArray = [];
+    this.graphOneStandardDataArray = [];
     this.chartTwoOilPresureData = [];
     this.chartThirdOilTemperatureData = [];
+
     this.getChartData(this.rulForm.value.selectedCycle.value, this.selectedVehicleVin);
   }
 
-  getDataForPredictionVsActualRUL() {
-    this.graphOneActualDataArray = [
-      [1000, 91],
-      [7000, 75],
-      [14000, 62],
-      [24000, 51],
-      [null, null],
-      [25000, 91],
-      [31000, 75],
-      [37000, 62],
-      [45000, 51]
-    ];
-    this.graphOnePredictionDataArray = [
-      [1000, 88],
-      [7000, 70],
-      [14000, 60],
-      [24000, 45],
-      [30000, 30],
-      [45000, 9]
-    ];
-    this.graphOneStandardDataArray = [
-      [0, 95],
-      [51000, 6]
-    ];
-    this.graphOnePlotLineDataArray = [17000, 30000, 45000];
-    this.createPlotLineData();
+  getDataForPredictionVsActualRUL(cycle, vin) {
 
-    this.createGraphPredictionVsActualRUL();
-  }
+    this.gasolineModelControllerService.getPredictionResultUsingGET(cycle, vin).subscribe(res => {
+      console.log(res);
 
-  createPlotLineData() {
-    this.graphOnePlotLineDataArray.forEach(element => {
-      this.graphOneServiceManualDataArray.push([element, 0]);
-      this.graphOneServiceManualDataArray.push([element, 100]);
-      this.graphOneServiceManualDataArray.push([null, null]);
+      if (this.rulForm.value.selectedCycle.value !== 'all') {
+        this.createDataForChartOne(res, cycle);
+      } else {
+        this.createPredictionGraphDataForMultipleCycle(res);
+      }
+
     });
   }
 
-  createGraphPredictionVsActualRUL() {
+  createDataForChartOne(response, cycle) {
+    this.graphOneActualDataArray =
+      this.graphOnePredictionDataArray
+    this.graphOneStandardDataArray
+
+    let chartOneActualDataObj = response.filter(ele => ele.labelValue === this.actualEnum)[0]?.data;
+    this.graphOneActualDataArray = chartOneActualDataObj[cycle];
+
+    let chartOnePredictionDataObj = response.filter(ele => ele.labelValue === this.predictionEnum)[0]?.data;
+    this.graphOnePredictionDataArray = chartOnePredictionDataObj[cycle];
+
+
+    let xData = this.graphOnePredictionDataArray.map(ele => ele[0]);
+    let maxOdometer = Math.max(...xData);
+    let minOdometer = Math.min(...xData);
+    this.graphOneStandardDataArray = [[minOdometer, 99], [maxOdometer, 1]];
+    this.createGraphPredictionVsActualRUL(this.graphOneActualDataArray, this.graphOnePredictionDataArray, this.graphOneStandardDataArray);
+
+  }
+
+  createPredictionGraphDataForMultipleCycle(response) {
+    let chartOneActualDataObj = response.filter(ele => ele.labelValue === this.actualEnum)[0]?.data;
+    let chartOnePredictionDataObj = response.filter(ele => ele.labelValue === this.predictionEnum)[0]?.data;
+
+    let cycleKeys = [...this.cycleArray.map(ele => ele.value)];
+    cycleKeys.splice(0, 1);
+
+    cycleKeys.forEach(element => {
+
+      chartOneActualDataObj[element].forEach(ele => {
+        this.graphOneActualDataArray.push(ele);
+      });
+      this.graphOneActualDataArray.push([null, null]);
+
+      chartOnePredictionDataObj[element].forEach(ele => {
+        this.graphOnePredictionDataArray.push(ele);
+      });
+      this.graphOnePredictionDataArray.push([null, null]);
+
+
+      let xData = chartOnePredictionDataObj[element].map(ele => ele[0]);
+      let maxOdometer = Math.max(...xData);
+      let minOdometer = Math.min(...xData);
+      this.graphOneStandardDataArray.push([minOdometer, 99]);
+      this.graphOneStandardDataArray.push([maxOdometer, 1]);
+      this.graphOneStandardDataArray.push([null, null]);
+
+    });
+
+    this.graphOneActualDataArray.length = this.graphOneActualDataArray.length - 1;
+    this.graphOnePredictionDataArray.length = this.graphOnePredictionDataArray.length - 1;
+    this.graphOneStandardDataArray.length = this.graphOneStandardDataArray.length - 1;
+
+
+    this.createGraphPredictionVsActualRUL(this.graphOneActualDataArray, this.graphOnePredictionDataArray, this.graphOneStandardDataArray);
+
+  }
+
+  createGraphPredictionVsActualRUL(actualData, predictedData, chartOneStandardData) {
     let options: Highcharts.Options = {
       chart: {
         type: 'line',
@@ -184,7 +223,8 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
         },
         itemHoverStyle: {
           color: 'white'
-        }
+        },
+        itemDistance:60
       },
       xAxis: {
         lineColor: '#3C3F42',
@@ -198,6 +238,9 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
           }
         },
         labels: {
+          formatter: function () {
+            return this.value.toString();
+          },
           style: {
             color: '#FFF',
             fontSize: '14px'
@@ -225,7 +268,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             zIndex: 5 // Ensure the line is above the grid lines
           }],
           title: {
-            text: 'Tire RUL %',
+            text: 'Engine Oil life in %',
             style: {
               color: '#FFF',
               fontSize: '16px'
@@ -272,7 +315,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             lineColor: '#8FBCFF',
             lineWidth: 1,
           },
-          data: this.graphOneActualDataArray,
+          data: actualData,
           color: '#8FBCFF',
           findNearestPointBy: 'xy',
           stickyTracking: false,
@@ -281,12 +324,16 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             duration: 800,
             defer: 0
           },
+          custom: {
+            xAxisLabelForTooltip: 'Odometer reading',
+            yAxisLabelForTooltip: 'Engine Oil life',
+          }
         },
 
         {
           type: 'line',
           name: 'Prediction',
-          data: this.graphOnePredictionDataArray,
+          data: predictedData,
           color: '#E76C6C',
           marker: {
             enabled: false
@@ -302,7 +349,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
         {
           type: 'line',
           name: 'Standard',
-          data: this.graphOneStandardDataArray,
+          data: chartOneStandardData,
           marker: {
             enabled: false
           },
@@ -315,25 +362,16 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             defer: 1200
           },
         },
-        {
-          type: 'line',
-          name: 'Service Manual',
-          data: this.graphOneServiceManualDataArray,
-          marker: {
-            enabled: false
-          },
-          enableMouseTracking: false,
-          color: '#B90700',
-          dashStyle: 'Dash',
-          lineWidth: 1,
-          yAxis: 0,
-          animation: {
-            duration: 800,
-            defer: 1200
-          },
+      ],
+      tooltip: {
+        headerFormat: '',
+        formatter: function () {
+          return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+            `<span style="font-size: 14px;">${this.series.options.custom.yAxisLabelForTooltip}: <b>${Highcharts.numberFormat(this.y, 2)} %</b></span><br>` +
+            `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${this.x} Km </b></span>`;
         }
-
-      ]
+      }
     }
 
 
@@ -372,7 +410,8 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
         },
         itemHoverStyle: {
           color: 'white'
-        }
+        },
+        itemDistance:60
       },
       xAxis: {
         lineColor: '#3C3F42',
@@ -494,7 +533,8 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
         },
         itemHoverStyle: {
           color: 'white'
-        }
+        },
+        itemDistance:60
       },
       xAxis: {
         lineColor: '#3C3F42',
