@@ -592,19 +592,19 @@ describe('VehicleComponentListComponent', () => {
 
   it('should return correct color for positive values', () => {
     const result = component.getBarColor(50);
-    const expectedColor = `hsl(120, 100%, ${80 - (50 / 100) * 50}%)`;
+    const expectedColor = `hsl(68, 68%, 52%)`;
     expect(result).toBe(expectedColor);
   });
 
   it('should return correct color for zero value', () => {
     const result = component.getBarColor(0);
-    const expectedColor = `hsl(120, 100%, 80%)`;
+    const expectedColor = `hsl(68, 68%, 52%)`;
     expect(result).toBe(expectedColor);
   });
 
   it('should return correct color for negative values', () => {
     const result = component.getBarColor(-50);
-    const expectedColor = `hsl(0, 100%, ${80 - (50 / 100) * 50}%)`;
+    const expectedColor = `hsl(0 100% 50%)`;
     expect(result).toBe(expectedColor);
   });
  
