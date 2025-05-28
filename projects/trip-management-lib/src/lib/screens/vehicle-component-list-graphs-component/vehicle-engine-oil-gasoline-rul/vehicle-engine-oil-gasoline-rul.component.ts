@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import * as Highcharts from 'highcharts';
 import { ChartDataManipulationService } from '../../../service/chart-data-manipulation.service';
-import { GasolineModelControllerService } from 'api-lib';
+import { GasolineModelControllerService, VehicleResourceService } from 'api-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -20,11 +20,23 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   oilPresureEnum = 'Change_in_oil_pressure';
   oilTemperatureEnum = 'Change_in_oil_temperature';
 
+  kmEnum = 'kilometres';
+  milesEnum = 'miles';
+
+  chartDistanceLabel;
+  kmLabel = 'Distance [Kilometres]';
+  milesLabel = 'Distance [Miles]';
+
+
   cycleArray = [];
   rulForm: FormGroup;
   selectedVehicleVin: any;
   componentRUL;
   remainingLifePercentage;
+  vehicleId;
+  componentName;
+  componentData: any;
+  userPrefUnitDistance;
 
 
   graphOneActualDataArray = [];
@@ -47,7 +59,8 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
     private changeDetectorRef: ChangeDetectorRef,
     private intercom: IntercomService,
     private router: Router,
-    private chartDataManipulationService: ChartDataManipulationService
+    private chartDataManipulationService: ChartDataManipulationService,
+    private vehicleResourceService: VehicleResourceService
   ) {
     this.createForm();
   }
@@ -57,12 +70,17 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
       this.selectedVehicleVin = params.get('vin');
       this.componentRUL = params.get('RUL');
       this.remainingLifePercentage = params.get('remainingLifePercentage');
+      this.vehicleId = params.get('vehicleId');
+      this.componentName = params.get('selectedRulComponent');
+
 
       this.getCycleData(this.selectedVehicleVin);
     });
 
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       if (data && data?.customerId) {
+
+        this.getComponentRULData(data.customerId);
         if (this.isFirstSubscribe) {
           this.isFirstSubscribe = false;
         } else {
@@ -76,6 +94,15 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
 
   ngAfterContentChecked(): void {
     this.ALL_CYCLES = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.ALL_CYCLES');
+  }
+
+  getComponentRULData(customerId) {
+    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(customerId, this.vehicleId, 1, undefined, undefined, this.componentName).subscribe(res => {
+      console.log(res);
+      this.componentData = res.componentDetailsDTO[0];
+      this.userPrefUnitDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
+      this.chartDistanceLabel = this.userPrefUnitDistance == this.kmEnum ? this.kmLabel : this.milesLabel; 
+    })
   }
 
   getCycleData(vin) {
@@ -224,13 +251,13 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
         itemHoverStyle: {
           color: 'white'
         },
-        itemDistance:60
+        itemDistance: 60
       },
       xAxis: {
         lineColor: '#3C3F42',
         lineWidth: 2,
         title: {
-          text: 'Distance [Kilometres]',
+          text: this.chartDistanceLabel,
           margin: 20,
           style: {
             color: '#FFF',
@@ -411,13 +438,13 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
         itemHoverStyle: {
           color: 'white'
         },
-        itemDistance:60
+        itemDistance: 60
       },
       xAxis: {
         lineColor: '#3C3F42',
         lineWidth: 2,
         title: {
-          text: 'Distance [Kilometres]',
+          text: this.chartDistanceLabel,
           margin: 20,
           style: {
             color: '#FFF',
@@ -547,13 +574,13 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
         itemHoverStyle: {
           color: 'white'
         },
-        itemDistance:60
+        itemDistance: 60
       },
       xAxis: {
         lineColor: '#3C3F42',
         lineWidth: 2,
         title: {
-          text: 'Distance [Kilometres]',
+          text: this.chartDistanceLabel,
           margin: 20,
           style: {
             color: '#FFF',
@@ -654,21 +681,21 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
 
 
   createDataForTemperatureOnTireRUL(response, cycle) {
-    let oilPresureObj = response.filter(ele => ele.labelValue	 === this.oilPresureEnum)[0]?.data;
+    let oilPresureObj = response.filter(ele => ele.labelValue === this.oilPresureEnum)[0]?.data;
     this.chartTwoOilPresureData = oilPresureObj[cycle];
     this.createGraphForTemperatureOnTireRUL(this.chartTwoOilPresureData);
   }
 
   createDataForChangeInTemperature(response, cycle) {
-    let oilTemperatureObj = response.filter(ele => ele.labelValue	 === this.oilTemperatureEnum)[0]?.data;
+    let oilTemperatureObj = response.filter(ele => ele.labelValue === this.oilTemperatureEnum)[0]?.data;
     this.chartThirdOilTemperatureData = oilTemperatureObj[cycle];
     this.createGraphForChangeInOilTemperature(this.chartThirdOilTemperatureData);
   }
 
   createDataForTemperatureForMultipleCycle(response) {
 
-    let oilPresureObj = response.filter(ele => ele.labelValue	 === this.oilPresureEnum)[0]?.data;
-    let oilTemperatureObj = response.filter(ele => ele.labelValue	 === this.oilTemperatureEnum)[0]?.data;
+    let oilPresureObj = response.filter(ele => ele.labelValue === this.oilPresureEnum)[0]?.data;
+    let oilTemperatureObj = response.filter(ele => ele.labelValue === this.oilTemperatureEnum)[0]?.data;
 
     let cycleKeys = [...this.cycleArray.map(ele => ele.value)];
     cycleKeys.splice(0, 1);

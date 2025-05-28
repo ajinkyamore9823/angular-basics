@@ -1,12 +1,12 @@
 <div class="rul-heading-div">
   <div class="rul-heading">
     <span class="label-span-heading">Engine Oil Gasoline</span>
-    <span class="label-value-span">VIN: 1N4AL11D96C260042</span>
+    <span class="label-value-span">VIN: {{selectedVehicleVin}}</span>
   </div>
   <div class="rul-second-div">
     <div class="rul-life">
       <span class="rul-life-label-span">REMAINING USEFUL LIFE</span>
-      <span class="rul-life-value-span">48 Kilometres</span>
+      <span class="rul-life-value-span">{{userPrefUnitDistance == kmEnum ? componentData?.remainingKilometers : componentData?.remainingMiles}}</span>
     </div>
 
     <div class="rul-life">
@@ -14,9 +14,9 @@
         HEALTH STATUS
       </div>
       <div class="rul-progress-status-div">
-        <span class="rul-life-value-span">70%</span>
+        <span class="rul-life-value-span">{{componentData?.remainingLifePercentage}}%</span>
         <div class="rul-progress">
-          <div class="rul-progress-bar" [style.width.%]="70"></div>
+          <div class="rul-progress-bar" [style.width.%]="componentData?.remainingLifePercentage"></div>
         </div>
       </div>
 
