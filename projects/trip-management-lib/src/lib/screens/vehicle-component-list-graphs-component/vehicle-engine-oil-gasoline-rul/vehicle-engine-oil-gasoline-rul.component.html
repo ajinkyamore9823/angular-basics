@@ -94,7 +94,10 @@
     </div>
   </div>
 
-  <div id="engine-gasoline-rul-graph-1"></div>
+  <div *ngIf="graphOnePredictionDataArray?.length"  id="engine-gasoline-rul-graph-1"></div>
+  <div *ngIf="!graphOnePredictionDataArray?.length" class="no-data-rul">
+    {{'COMMON.NO_DATA_FOUND' | translate }}
+  </div>
 </div>
 
 
@@ -107,7 +110,11 @@
     Moving Average Data
   </div>
 
-  <div id="engine-gasoline-rul-graph-2"></div>
+  <div *ngIf="chartTwoOilPresureData?.length" id="engine-gasoline-rul-graph-2"></div>
+
+  <div *ngIf="!chartTwoOilPresureData?.length" class="no-data-rul">
+    {{'COMMON.NO_DATA_FOUND' | translate }}
+  </div>
 
   <div class="engine-graph-2-description">
     Changes in oil pressure, often due to engine load, oil levels, or system wear, can impact lubrication and engine protection.
@@ -123,7 +130,11 @@
     Moving Average Data
   </div>
 
-  <div id="engine-gasoline-rul-graph-3"></div>
+  <div *ngIf="chartThirdOilTemperatureData?.length" id="engine-gasoline-rul-graph-3"></div>
+
+  <div *ngIf="!chartThirdOilTemperatureData?.length" class="no-data-rul">
+    {{'COMMON.NO_DATA_FOUND' | translate }}
+  </div>
 
   <div class="engine-graph-2-description">
     Higher oil temperatures from heavy engine load or poor cooling can thin the oil, reducing its protective effectiveness.

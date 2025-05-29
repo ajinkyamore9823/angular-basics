@@ -173,9 +173,6 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   }
 
   createDataForChartOne(response, cycle) {
-    this.graphOneActualDataArray =
-      this.graphOnePredictionDataArray
-    this.graphOneStandardDataArray
 
     let chartOneActualDataObj = response.filter(ele => ele.labelValue === this.actualEnum)[0]?.data;
     this.graphOneActualDataArray = chartOneActualDataObj[cycle];
@@ -231,6 +228,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   }
 
   createGraphPredictionVsActualRUL(actualData, predictedData, chartOneStandardData) {
+    this.changeDetectorRef.detectChanges();
     let options: Highcharts.Options = {
       chart: {
         type: 'line',
@@ -554,6 +552,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
 
   // third graph Change in Oil Temperature
   createGraphForChangeInOilTemperature(oilTemperaturedata) {
+    this.changeDetectorRef.detectChanges();
     let yAxisData = oilTemperaturedata;
     let options: Highcharts.Options = {
       chart: {
