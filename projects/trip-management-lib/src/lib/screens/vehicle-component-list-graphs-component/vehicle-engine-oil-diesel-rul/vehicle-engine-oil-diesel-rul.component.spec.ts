@@ -94,14 +94,14 @@ describe('VehicleEngineOilDieselRulComponent', () => {
     let predictionRes = [
       {
         label: "Prediction",
-        label_value: "PREDICTION",
+        labelValue: "PREDICTION",
         data: {
           "Cycle 1": [[30.0, 99.10985565], [210.0, 99.26636505]]
         }
       },
       {
         label: "Actual",
-        label_value: "ACTUAL",
+        labelValue: "ACTUAL",
         data: {
           "Cycle 1": [[30.0, 99.10985565], [210.0, 99.26636505]]
         }
@@ -111,21 +111,21 @@ describe('VehicleEngineOilDieselRulComponent', () => {
     let edaRes = [
       {
         label: "Regeneration Duration",
-        label_value: "Regeneration_Duration",
+        labelValue: "Regeneration_Duration",
         data: {
           "Cycle 1": [[75721.5625, 1896.0], [76474.765625, 2176.0]]
         }
       },
       {
         label: "Ambient Temperature",
-        label_value: "Ambient_Temperature",
+        labelValue: "Ambient_Temperature",
         data: {
           "Cycle 1": [[74658.421875, 26.5], [74658.828125, 27.0]]
         }
       },
       {
         label: "Engine Oil Life",
-        label_value: "Engine_Oil_Life",
+        labelValue: "Engine_Oil_Life",
         data: {
           "Cycle 1": [[74658.421875, 99.9938960748], [74658.828125, 99.9938960748]]
         }

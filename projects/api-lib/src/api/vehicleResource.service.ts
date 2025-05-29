@@ -1321,10 +1321,10 @@ export class VehicleResourceService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, observe?: 'body', reportProgress?: boolean): Observable<VehicleComponentStatusDTO>;
-    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<VehicleComponentStatusDTO>>;
-    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<VehicleComponentStatusDTO>>;
-    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, componentFilter?:string, observe?: 'body', reportProgress?: boolean): Observable<VehicleComponentStatusDTO>;
+    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, componentFilter?:string, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<VehicleComponentStatusDTO>>;
+    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, componentFilter?:string, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<VehicleComponentStatusDTO>>;
+    public getVehicleComponentsByVehicleIdUsingGET(customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, componentFilter?:string, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (customerId === null || customerId === undefined) {
             throw new Error('Required parameter customerId was null or undefined when calling getVehicleComponentsByVehicleIdUsingGET.');
@@ -1346,6 +1346,9 @@ export class VehicleResourceService {
         }
         if (statusFilter !== undefined && statusFilter !== null) {
             queryParameters = queryParameters.set('statusFilter', <any>statusFilter);
+        }
+        if (componentFilter !== undefined && componentFilter !== null) {
+            queryParameters = queryParameters.set('componentFilter', <any>componentFilter);
         }
 
         let headers = this.defaultHeaders;
