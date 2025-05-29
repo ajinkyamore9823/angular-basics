@@ -231,6 +231,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   }
 
   createGraphPredictionVsActualRUL(actualData, predictedData, chartOneStandardData) {
+    this.changeDetectorRef.detectChanges();
     let options: Highcharts.Options = {
       chart: {
         type: 'line',
@@ -554,6 +555,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
 
   // third graph Change in Oil Temperature
   createGraphForChangeInOilTemperature(oilTemperaturedata) {
+    this.changeDetectorRef.detectChanges();
     let yAxisData = oilTemperaturedata;
     let options: Highcharts.Options = {
       chart: {
