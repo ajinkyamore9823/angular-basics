@@ -16,7 +16,7 @@
       <div class="rul-progress-status-div">
         <span class="rul-life-value-span">{{componentData?.remainingLifePercentage}}%</span>
         <div class="rul-progress">
-          <div class="rul-progress-bar" [style.width.%]="componentData?.remainingLifePercentage"></div>
+          <div class="rul-progress-bar" [ngClass]="checkRulProgressColor(remainingLifePercentage)"  [style.width.%]="componentData?.remainingLifePercentage"></div>
         </div>
       </div>
 
