@@ -27,6 +27,10 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   kmLabel = 'Distance [Kilometres]';
   milesLabel = 'Distance [Miles]';
 
+  kmLabelSmall = 'Km';
+  milesLabelSmall = 'Miles';
+  chartDistanceLabelSmall;
+
 
   cycleArray = [];
   rulForm: FormGroup;
@@ -101,7 +105,8 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
       console.log(res);
       this.componentData = res.componentDetailsDTO[0];
       this.userPrefUnitDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
-      this.chartDistanceLabel = this.userPrefUnitDistance == this.kmEnum ? this.kmLabel : this.milesLabel; 
+      this.chartDistanceLabel = this.userPrefUnitDistance == this.kmEnum ? this.kmLabel : this.milesLabel;
+      this.chartDistanceLabelSmall = this.userPrefUnitDistance == this.kmEnum ? this.kmLabelSmall : this.milesLabelSmall;
     })
   }
 
@@ -354,6 +359,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
           custom: {
             xAxisLabelForTooltip: 'Odometer reading',
             yAxisLabelForTooltip: 'Engine Oil life',
+            chartDistanceLabelSmall: this.chartDistanceLabelSmall
           }
         },
 
@@ -396,7 +402,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
           return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
             `<span style="font-size: 14px;">${this.series.options.custom.yAxisLabelForTooltip}: <b>${Highcharts.numberFormat(this.y, 2)} %</b></span><br>` +
             `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
-            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${this.x} Km </b></span>`;
+            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0,undefined,',')} ${this.series.options.custom.chartDistanceLabelSmall} </b></span>`;
         }
       }
     }
@@ -510,6 +516,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
           custom: {
             xAxisLabelForTooltip: 'Odometer reading',
             yAxisLabelForTooltip: 'Oil Pressure',
+            chartDistanceLabelSmall: this.chartDistanceLabelSmall
           }
         },
         {
@@ -535,7 +542,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
           return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
             `<span style="font-size: 14px;">${this.series.options.custom.yAxisLabelForTooltip}: <b>${Highcharts.numberFormat(this.y, 2)} %</b></span><br>` +
             `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
-            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${this.x} Km </b></span>`;
+            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0,undefined,',')} ${this.series.options.custom.chartDistanceLabelSmall} </b></span>`;
         }
       }
     }
@@ -644,6 +651,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
           custom: {
             xAxisLabelForTooltip: 'Odometer reading',
             yAxisLabelForTooltip: 'Oil Temperature',
+            chartDistanceLabelSmall: this.chartDistanceLabelSmall
           }
         },
         {
@@ -667,9 +675,9 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
         headerFormat: '',
         formatter: function () {
           return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
-            `<span style="font-size: 14px;">${this.series.options.custom.yAxisLabelForTooltip}: <b>${Highcharts.numberFormat(this.y, 2)} %</b></span><br>` +
+            `<span style="font-size: 14px;">${this.series.options.custom.yAxisLabelForTooltip}: <b>${Highcharts.numberFormat(this.y, 2)} °C</b></span><br>` +
             `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
-            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${this.x} Km </b></span>`;
+            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0,undefined,',')} ${this.series.options.custom.chartDistanceLabelSmall} </b></span>`;
         }
       }
     }
