@@ -173,9 +173,6 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   }
 
   createDataForChartOne(response, cycle) {
-    this.graphOneActualDataArray =
-      this.graphOnePredictionDataArray
-    this.graphOneStandardDataArray
 
     let chartOneActualDataObj = response.filter(ele => ele.labelValue === this.actualEnum)[0]?.data;
     this.graphOneActualDataArray = chartOneActualDataObj[cycle];
