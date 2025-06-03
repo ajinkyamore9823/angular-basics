@@ -140,8 +140,8 @@ export class VehicleLiionBatteryRulComponent {
     this.options = {
       chart: {
         zoomType: 'xy',
-        width: headElement.scrollWidth - 80 - 90 - 30,
-        height: height + margin.top + margin.bottom,
+        // width: headElement.scrollWidth - 80 - 90 - 30,
+        height: 500,
         backgroundColor: '#202B37',
       },
       credits: {
@@ -204,7 +204,7 @@ export class VehicleLiionBatteryRulComponent {
       },
 
       legend: {
-        align: 'middle',
+        // align: 'middle',
         itemStyle: {
           color: 'white',
           lineHeight: "20px",
@@ -253,7 +253,7 @@ export class VehicleLiionBatteryRulComponent {
 
   createChartForRUL() {
     const headElement = this.graphDiv.nativeElement as HTMLElement
-    const margin = { top: 20, right: 30, bottom: 40, left: 90 };
+    const margin = { top: 20, right: 0, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
     const height = 450 - margin.top - margin.bottom;
 
@@ -271,8 +271,8 @@ export class VehicleLiionBatteryRulComponent {
     this.options = {
       chart: {
         zoomType: 'xy',
-        width: headElement.scrollWidth - 80 - 90 - 30,
-        height: height + margin.top + margin.bottom,
+        // width: headElement.scrollWidth - 80 - 90 - 30,
+        height: 500,
         backgroundColor: '#202B37',
       },
 
@@ -336,7 +336,7 @@ export class VehicleLiionBatteryRulComponent {
       },
 
       legend: {
-        align: 'middle',
+        // align: 'middle',
         itemStyle: {
           color: 'white',
           lineHeight: "20px",
@@ -400,8 +400,8 @@ export class VehicleLiionBatteryRulComponent {
     this.options = {
       chart: {
         zoomType: 'xy',
-        width: width + margin.left + margin.right,
-        height: height + margin.top + margin.bottom,
+        // width: width + margin.left + margin.right,
+        height: 500,
         backgroundColor: '#202B37',
       },
       credits: {
@@ -533,8 +533,8 @@ export class VehicleLiionBatteryRulComponent {
     this.options = {
       chart: {
         zoomType: 'xy',
-        width: width + margin.left + margin.right,
-        height: height + margin.top + margin.bottom,
+        // width: width + margin.left + margin.right,
+        height: 500,
         backgroundColor: '#202B37',
       },
       credits: {
@@ -667,8 +667,8 @@ export class VehicleLiionBatteryRulComponent {
     this.options = {
       chart: {
         zoomType: 'xy',
-        width: width + margin.left + margin.right,
-        height: height + margin.top + margin.bottom,
+        // width: width + margin.left + margin.right,
+        height: 500,
         backgroundColor: '#202B37',
       },
       credits: {
