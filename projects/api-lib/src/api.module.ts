@@ -86,6 +86,7 @@ import { NearRealTimeDeviceLogsResourceService } from'./api/nearRealTimeDeviceLo
 import { DigitalTwinResourceService } from './api/digitalTwinResource.service';
 import { DieselModelControllerService } from './api/dieselModelController.service';
 import { GasolineModelControllerService } from './api/gasolineModelController.service';
+import { LithiumBatteryControllerService } from './api/lithiumBatteryController.service';
 
 
 /*
@@ -173,7 +174,8 @@ import { GasolineModelControllerService } from './api/gasolineModelController.se
     NearRealTimeDeviceLogsResourceService,
     DigitalTwinResourceService,
     DieselModelControllerService,
-    GasolineModelControllerService
+    GasolineModelControllerService,
+    LithiumBatteryControllerService
  ]
 })
 /*

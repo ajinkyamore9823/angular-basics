@@ -1,7 +1,10 @@
-import { Component, ElementRef, HostListener, Input, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostListener, Input, ViewChild } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { BatteryRangeControllerService } from 'api-lib';
+import { BatteryRangeControllerService, LithiumBatteryControllerService } from 'api-lib';
 import * as Highcharts from 'highcharts';
+import { Subscription } from 'rxjs';
+import { IntercomService } from 'common-lib';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'lib-vehicle-liion-battery-rul',
@@ -9,6 +12,9 @@ import * as Highcharts from 'highcharts';
   styleUrls: ['./vehicle-liion-battery-rul.component.scss']
 })
 export class VehicleLiionBatteryRulComponent {
+
+  SOHResultEnum = 'SOH_RESULT';
+  RULResultEnum = 'RUL_RESULT';
 
   SOH_TEST_RESULT = 'DATA_SCIENCE.LI_ION_BATTERY.SOH_TEST_RESULT';
   CELL_CAPACITY_ESTIMATE = 'DATA_SCIENCE.LI_ION_BATTERY.CELL_CAPACITY_ESTIMATE';
@@ -42,6 +48,9 @@ export class VehicleLiionBatteryRulComponent {
   CC_DEGRADATION = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CC_DEGRADATION';
   CC_SEC = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CC_SEC';
 
+  selectedVehicleVin: any;
+  componentRUL;
+  remainingLifePercentage;
   rulActualResult: any = []
   rulPredictedResult: any = []
   sohActualResult: any = []
@@ -52,6 +61,9 @@ export class VehicleLiionBatteryRulComponent {
   vehicleId: any;
   chartDataTemperature: any
   userPrefUnitTemperature: any;
+  selectedCustomerSubscription: Subscription;
+    routeSubscription: Subscription;
+    isFirstSubscribe = true;
 
   @ViewChild('graphDiv') graphDiv: ElementRef;
   @Input() datasetId: any;
@@ -59,26 +71,84 @@ export class VehicleLiionBatteryRulComponent {
   @Input() dataSetList: any = [];
   @Input() selectedBatteryTitle: any;
 
-  constructor(private batteryRangeControllerService: BatteryRangeControllerService,
-    private translateService: TranslateService) { }
+  constructor(
+    private batteryRangeControllerService: BatteryRangeControllerService,
+    private translateService: TranslateService, 
+    private intercom: IntercomService,
+    private router: Router, 
+    private activatedRoute: ActivatedRoute,
+    private changeDetectorRef: ChangeDetectorRef,
+    private lithiumBatteryControllerService: LithiumBatteryControllerService
+    ) { }
+
+  ngOnDestroy(): void {
+    if (this.routeSubscription) {
+      this.routeSubscription.unsubscribe();
+    }
+    if (this.selectedCustomerSubscription) {
+      this.selectedCustomerSubscription.unsubscribe();
+    }
+  }
 
   ngOnInit() {
-    this.getGraphData();
+
+    this.routeSubscription = this.activatedRoute.queryParamMap.subscribe((params: any) => {
+      this.selectedVehicleVin = params.get('vin');
+      this.componentRUL = params.get('RUL');
+      this.remainingLifePercentage = params.get('remainingLifePercentage');
+
+      this.getGraphData(this.selectedVehicleVin);
+    });
+
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if (data && data?.customerId) {
+        if (this.isFirstSubscribe) {
+          this.isFirstSubscribe = false;
+        } else {
+          this.router.navigateByUrl('/screens/vehicle-mgmt/vehicle-monitoring');
+        }
+      }
+
+    });
   }
 
   @HostListener('window:resize', ['$event'])
   onResized(event: Event) {
     if (this.sohActualResult.length) {
-      this.createChartForSOH();
+      // this.createChartForSOH();
       this.createChartForRUL();
       this.createChartForSOHGraph();
     }
   }
 
-  getGraphData() {
+  // create Data for chart one
+  createDataForChartOne(response) {
+    let sohResult = response.filter(ele => ele.labelValue === this.SOHResultEnum)[0]?.data;
+    this.sohActualResult = sohResult['ACTUAL'];
+
+    let rulResult = response.filter(ele => ele.labelValue === this.RULResultEnum)[0]?.data;
+    this.sohPredictedResult = rulResult['PREDICTION'];
+
+    console.log('this.sohActualResult',this.sohActualResult);
+    console.log('this.sohPredictedResult',this.sohPredictedResult);
+
+    this.createChartForSOH(this.sohActualResult, this.sohPredictedResult);
+    
+    // this.chartTwoOilPresureData = sohResult['ACTUAL'];
+    // this.createGraphForTemperatureOnTireRUL(this.chartTwoOilPresureData);
+  }
+
+  getGraphData(vin) {
     this.datasetId = 'ffffe9de-601a-4bce-a22e-1929d8667ba6';
     this.selectedAlgorithm = 'LI_ION_BATTERY';
     const modelId = 'df9a8039-fc97-47ec-a443-325867c7890e';
+
+    const vin1 = "1F9VZ23S9A5903540"; 
+    this.lithiumBatteryControllerService.getPredectionUsingGET(vin1).subscribe((response: any) => {
+      console.log('response',response);
+
+      this.createDataForChartOne(response);
+    });
 
     this.batteryRangeControllerService.getTrainingResultsUsingGET(this.datasetId, this.selectedAlgorithm, modelId).subscribe((res) => {
       const trainingResult = JSON.parse(res.trainingResult);
@@ -87,9 +157,9 @@ export class VehicleLiionBatteryRulComponent {
       if (trainingResult && trainingResult.rul_data) {
         this.rulActualResult = trainingResult.rul_data.Actual_RUL;
         this.rulPredictedResult = trainingResult.rul_data.Predicted_RUL;
-        this.sohActualResult = trainingResult.soh_data.Actual_Capacity;
-        this.sohPredictedResult = trainingResult.soh_data.Predicted_Capacity;
-        this.createChartForSOH();
+        // this.sohActualResult = trainingResult.soh_data.Actual_Capacity;
+        // this.sohPredictedResult = trainingResult.soh_data.Predicted_Capacity;
+        // this.createChartForSOH();
         this.createChartForRUL();
       }
     });
@@ -103,7 +173,7 @@ export class VehicleLiionBatteryRulComponent {
         this.chartDataSOH = response;
         this.createChartForSOHGraph();
       }
-    );
+      );
 
     this.batteryRangeControllerService.getDetailsOfTemperatureUsingGET(this.vehicleId)
       .subscribe((response) => {
@@ -111,18 +181,20 @@ export class VehicleLiionBatteryRulComponent {
         this.userPrefUnitTemperature = response['userPrefUnitTemperature'];
         this.createChartForTemperature()
       }
-    );   
-   
+      );
+
     this.batteryRangeControllerService.getAllTimeDegradationUsingGET(this.vehicleId)
       .subscribe((response) => {
         this.chartDataCCTime = response['timeDegradationDTO'];
         this.userPrefUnitTemperature = response['userPrefUnitTemperature'];
         this.createChartForCCTime()
       }
-    );
+      );
   }
 
-  createChartForSOH() {
+  createChartForSOH(sohActualResult, sohPredictedResult) {
+    this.changeDetectorRef.detectChanges();
+
     const soh_test_result = this.translateService.instant(this.SOH_TEST_RESULT);
     const cell_capacity_estimate = this.translateService.instant(this.CELL_CAPACITY_ESTIMATE);
     const cell_capacity_ = this.translateService.instant(this.CELL_CAPACITY);
@@ -165,8 +237,8 @@ export class VehicleLiionBatteryRulComponent {
 
       yAxis: {
         tickInterval: .05,
-        min: Math.min(Math.min.apply(Math, this.sohActualResult), Math.min.apply(Math, this.sohPredictedResult)),
-        max: Math.max(Math.max.apply(Math, this.sohActualResult), Math.max.apply(Math, this.sohPredictedResult)),
+        min: Math.min(Math.min.apply(Math, sohActualResult), Math.min.apply(Math, sohPredictedResult)),
+        max: Math.max(Math.max.apply(Math, sohActualResult), Math.max.apply(Math, sohPredictedResult)),
         title: {
           text: cell_capacity_,
           margin: 15,
@@ -216,14 +288,14 @@ export class VehicleLiionBatteryRulComponent {
 
       series: [{
         name: actual,
-        data: this.sohActualResult,
+        data: sohActualResult,
         marker: {
           enabled: false
         }
       }, {
         color: 'white',
         name: prediction,
-        data: this.sohPredictedResult,
+        data: sohPredictedResult,
         marker: {
           enabled: false,
           symbol: 'circle'
@@ -384,10 +456,10 @@ export class VehicleLiionBatteryRulComponent {
 
   createChartForSOHGraph() {
 
-    const state_of_health = this.translateService.instant (this.STATE_OF_HEALTH);
-    const cycle = this.translateService.instant (this.CYCLE);
-    const population_avg = this.translateService.instant (this.POPULATION_AVG);
-    const range = this.translateService.instant (this.RANGE);
+    const state_of_health = this.translateService.instant(this.STATE_OF_HEALTH);
+    const cycle = this.translateService.instant(this.CYCLE);
+    const population_avg = this.translateService.instant(this.POPULATION_AVG);
+    const range = this.translateService.instant(this.RANGE);
 
     // const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     // const width = 1350 - margin.left - margin.right;
@@ -520,11 +592,11 @@ export class VehicleLiionBatteryRulComponent {
       temperatureTitle = this.translateService.instant(this.TEMPERATURE_CELCIUS);
     } else {
       temperatureTitle = this.translateService.instant(this.TEMPERATURE_FAHRENHEIT);
-    } 
-    const temp_variation = this.translateService.instant (this.TEMP_VARIATION);
-    const cycle = this.translateService.instant (this.CYCLE);
-    const range = this.translateService.instant (this.RANGE);
-    const population_avg = this.translateService.instant (this.POPULATION_AVG);
+    }
+    const temp_variation = this.translateService.instant(this.TEMP_VARIATION);
+    const cycle = this.translateService.instant(this.CYCLE);
+    const range = this.translateService.instant(this.RANGE);
+    const population_avg = this.translateService.instant(this.POPULATION_AVG);
 
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
@@ -652,12 +724,12 @@ export class VehicleLiionBatteryRulComponent {
       temperatureTitle = this.translateService.instant(this.TEMPERATURE_CELCIUS);
     } else {
       temperatureTitle = this.translateService.instant(this.TEMPERATURE_FAHRENHEIT);
-    } 
-    const cc_degradation = this.translateService.instant (this.CC_DEGRADATION);
-    const cycle = this.translateService.instant (this.CYCLE);
-    const cc_sec = this.translateService.instant (this.CC_SEC);
-    const range = this.translateService.instant (this.RANGE);
-    const population_avg = this.translateService.instant (this.POPULATION_AVG);
+    }
+    const cc_degradation = this.translateService.instant(this.CC_DEGRADATION);
+    const cycle = this.translateService.instant(this.CYCLE);
+    const cc_sec = this.translateService.instant(this.CC_SEC);
+    const range = this.translateService.instant(this.RANGE);
+    const population_avg = this.translateService.instant(this.POPULATION_AVG);
     // const temperature = this.translateService.instant (this.TEMPERATURE_CELCIUS);
 
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
@@ -782,10 +854,8 @@ export class VehicleLiionBatteryRulComponent {
   refreshArray() {
     this.rulActualResult = []
     this.rulPredictedResult = []
-
     this.sohActualResult = []
     this.sohPredictedResult = [];
-
     this.chartDataSOH = [];
   }
 
