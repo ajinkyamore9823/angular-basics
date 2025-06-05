@@ -15,6 +15,8 @@ export class VehicleLiionBatteryRulComponent {
 
   SOHResultEnum = 'SOH_RESULT';
   RULResultEnum = 'RUL_RESULT';
+  StateOfHealthEnum = 'state_of_health';
+  TemperatureVariationEnum = 'temperature_variation';
 
   SOH_TEST_RESULT = 'DATA_SCIENCE.LI_ION_BATTERY.SOH_TEST_RESULT';
   CELL_CAPACITY_ESTIMATE = 'DATA_SCIENCE.LI_ION_BATTERY.CELL_CAPACITY_ESTIMATE';
@@ -112,86 +114,59 @@ export class VehicleLiionBatteryRulComponent {
     });
   }
 
-  @HostListener('window:resize', ['$event'])
-  onResized(event: Event) {
-    if (this.sohActualResult.length) {
-      // this.createChartForSOH();
-      this.createChartForRUL();
-      this.createChartForSOHGraph();
-    }
-  }
-
   // create Data for chart one
-  createDataForChartOne(response) {
+  createDataForChartOneAndTwo(response) {
+    // graph one response
     let sohResult = response.filter(ele => ele.labelValue === this.SOHResultEnum)[0]?.data;
     this.sohActualResult = sohResult['ACTUAL'];
+    this.sohPredictedResult = sohResult['PREDICTION'];
 
+    // graph two response
     let rulResult = response.filter(ele => ele.labelValue === this.RULResultEnum)[0]?.data;
-    this.sohPredictedResult = rulResult['PREDICTION'];
-
-    console.log('this.sohActualResult',this.sohActualResult);
-    console.log('this.sohPredictedResult',this.sohPredictedResult);
+    this.rulActualResult = rulResult['ACTUAL'];
+    this.rulPredictedResult = rulResult['PREDICTION'];
 
     this.createChartForSOH(this.sohActualResult, this.sohPredictedResult);
+    this.createChartForRUL(this.rulActualResult, this.rulPredictedResult);
+  }
+
+  createDataForChartthirdAndFouth(response) {
+    // graph one response
     
-    // this.chartTwoOilPresureData = sohResult['ACTUAL'];
-    // this.createGraphForTemperatureOnTireRUL(this.chartTwoOilPresureData);
+    let sohResult = response.filter(ele => ele.labelValue === this.StateOfHealthEnum)[0]?.data;
+    this.chartDataSOH = sohResult['soh'];
+
+    let temperatureResult = response.filter(ele => ele.labelValue === this.TemperatureVariationEnum)[0]?.data;
+    this.chartDataTemperature = temperatureResult['temperature'];
+    
+    this.createChartForSOHGraph();
+    this.createChartForTemperature();
   }
 
   getGraphData(vin) {
     this.datasetId = 'ffffe9de-601a-4bce-a22e-1929d8667ba6';
     this.selectedAlgorithm = 'LI_ION_BATTERY';
     const modelId = 'df9a8039-fc97-47ec-a443-325867c7890e';
+    const vin1 = "1F9VZ23S9A5903540";
 
-    const vin1 = "1F9VZ23S9A5903540"; 
+    this.refreshArray();
+    // one api call
     this.lithiumBatteryControllerService.getPredectionUsingGET(vin1).subscribe((response: any) => {
-      console.log('response',response);
-
-      this.createDataForChartOne(response);
-    });
-
-    this.batteryRangeControllerService.getTrainingResultsUsingGET(this.datasetId, this.selectedAlgorithm, modelId).subscribe((res) => {
-      const trainingResult = JSON.parse(res.trainingResult);
-      // this.parameterImportance = JSON.parse(res.parameterImportance);
-      this.refreshArray();
-      if (trainingResult && trainingResult.rul_data) {
-        this.rulActualResult = trainingResult.rul_data.Actual_RUL;
-        this.rulPredictedResult = trainingResult.rul_data.Predicted_RUL;
-        // this.sohActualResult = trainingResult.soh_data.Actual_Capacity;
-        // this.sohPredictedResult = trainingResult.soh_data.Predicted_Capacity;
-        // this.createChartForSOH();
-        this.createChartForRUL();
+      console.log('response', response);
+      if (response) {
+        this.createDataForChartOneAndTwo(response);
       }
     });
 
-    // new page
-    // To-Do Remove this hardcoded value later
-
-    this.vehicleId = 'DY1SL65848Z411254';
-    this.batteryRangeControllerService.getDetailsOfSohUsingGET(this.vehicleId)
-      .subscribe((response) => {
-        this.chartDataSOH = response;
-        this.createChartForSOHGraph();
+    // second api call
+    this.lithiumBatteryControllerService.getEDAUsingGET(vin).subscribe((response: any) => {
+      if (response) {
+        this.createDataForChartthirdAndFouth(response);
       }
-      );
-
-    this.batteryRangeControllerService.getDetailsOfTemperatureUsingGET(this.vehicleId)
-      .subscribe((response) => {
-        this.chartDataTemperature = response['temperatureDetailsList'];
-        this.userPrefUnitTemperature = response['userPrefUnitTemperature'];
-        this.createChartForTemperature()
-      }
-      );
-
-    this.batteryRangeControllerService.getAllTimeDegradationUsingGET(this.vehicleId)
-      .subscribe((response) => {
-        this.chartDataCCTime = response['timeDegradationDTO'];
-        this.userPrefUnitTemperature = response['userPrefUnitTemperature'];
-        this.createChartForCCTime()
-      }
-      );
+    });
   }
 
+  // graph one 
   createChartForSOH(sohActualResult, sohPredictedResult) {
     this.changeDetectorRef.detectChanges();
 
@@ -236,9 +211,6 @@ export class VehicleLiionBatteryRulComponent {
       },
 
       yAxis: {
-        tickInterval: .05,
-        min: Math.min(Math.min.apply(Math, sohActualResult), Math.min.apply(Math, sohPredictedResult)),
-        max: Math.max(Math.max.apply(Math, sohActualResult), Math.max.apply(Math, sohPredictedResult)),
         title: {
           text: cell_capacity_,
           margin: 15,
@@ -257,7 +229,7 @@ export class VehicleLiionBatteryRulComponent {
       },
 
       xAxis: {
-        max: this.rulActualResult.length + 10,
+        // max: this.rulActualResult.length + 10,
         title: {
           text: change_cycle_number,
           margin: 15,
@@ -323,7 +295,10 @@ export class VehicleLiionBatteryRulComponent {
     Highcharts.chart('graph1', this.options);
   }
 
-  createChartForRUL() {
+  // graph two
+  createChartForRUL(rulActualResult, rulPredictedResult) {
+    this.changeDetectorRef.detectChanges();
+
     const headElement = this.graphDiv.nativeElement as HTMLElement
     const margin = { top: 20, right: 0, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
@@ -343,7 +318,6 @@ export class VehicleLiionBatteryRulComponent {
     this.options = {
       chart: {
         zoomType: 'xy',
-        // width: headElement.scrollWidth - 80 - 90 - 30,
         height: 500,
         backgroundColor: '#202B37',
       },
@@ -369,8 +343,6 @@ export class VehicleLiionBatteryRulComponent {
       },
 
       yAxis: {
-        max: Math.max(Math.max.apply(Math, this.rulActualResult), Math.max.apply(Math, this.rulPredictedResult)),
-        tickInterval: 20,
         title: {
           text: rul,
           margin: 15,
@@ -389,7 +361,6 @@ export class VehicleLiionBatteryRulComponent {
       },
 
       xAxis: {
-        max: this.rulActualResult.length + 10,
         title: {
           text: charge_cycle_no,
           margin: 15,
@@ -408,7 +379,6 @@ export class VehicleLiionBatteryRulComponent {
       },
 
       legend: {
-        // align: 'middle',
         itemStyle: {
           color: 'white',
           lineHeight: "20px",
@@ -420,14 +390,14 @@ export class VehicleLiionBatteryRulComponent {
 
       series: [{
         name: actual,
-        data: this.rulActualResult,
+        data: rulActualResult,
         marker: {
           enabled: false
         }
       }, {
         color: 'white',
         name: prediction,
-        data: this.rulPredictedResult,
+        data: rulPredictedResult,
         marker: {
           enabled: false,
           symbol: 'circle'
@@ -454,16 +424,13 @@ export class VehicleLiionBatteryRulComponent {
     Highcharts.chart('graph2', this.options);
   }
 
+  // graph third
   createChartForSOHGraph() {
-
+    this.changeDetectorRef.detectChanges();
     const state_of_health = this.translateService.instant(this.STATE_OF_HEALTH);
     const cycle = this.translateService.instant(this.CYCLE);
     const population_avg = this.translateService.instant(this.POPULATION_AVG);
     const range = this.translateService.instant(this.RANGE);
-
-    // const margin = { top: 20, right: 30, bottom: 40, left: 90 };
-    // const width = 1350 - margin.left - margin.right;
-    // const height = 400 - margin.top - margin.bottom;
 
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
@@ -472,7 +439,6 @@ export class VehicleLiionBatteryRulComponent {
     this.options = {
       chart: {
         zoomType: 'xy',
-        // width: width + margin.left + margin.right,
         height: 500,
         backgroundColor: '#202B37',
       },
@@ -496,8 +462,7 @@ export class VehicleLiionBatteryRulComponent {
         },
       },
       xAxis: {
-        max: this.chartDataSOH.length + 20,
-
+        // max: this.chartDataSOH.length + 15,
         title: {
           text: cycle,
           margin: 15,
@@ -585,6 +550,7 @@ export class VehicleLiionBatteryRulComponent {
     Highcharts.chart('graph3', this.options);
   }
 
+  // graph fourth
   createChartForTemperature() {
     let temperatureTitle = '';
 
@@ -629,7 +595,7 @@ export class VehicleLiionBatteryRulComponent {
         },
       },
       xAxis: {
-        max: this.chartDataTemperature.length + 20,
+        // max: this.chartDataTemperature.length + 50,
         title: {
           text: cycle,
           margin: 15,
@@ -650,6 +616,7 @@ export class VehicleLiionBatteryRulComponent {
 
 
       yAxis: {
+        // max: this.chartDataTemperature.length + 15,
         title: {
           text: temperatureTitle,
           margin: 15,
@@ -717,139 +684,139 @@ export class VehicleLiionBatteryRulComponent {
     Highcharts.chart('graph4', this.options);
   }
 
-  createChartForCCTime() {
-    let temperatureTitle = '';
+  // createChartForCCTime() {
+  //   let temperatureTitle = '';
 
-    if (this.userPrefUnitTemperature === 'celsius') {
-      temperatureTitle = this.translateService.instant(this.TEMPERATURE_CELCIUS);
-    } else {
-      temperatureTitle = this.translateService.instant(this.TEMPERATURE_FAHRENHEIT);
-    }
-    const cc_degradation = this.translateService.instant(this.CC_DEGRADATION);
-    const cycle = this.translateService.instant(this.CYCLE);
-    const cc_sec = this.translateService.instant(this.CC_SEC);
-    const range = this.translateService.instant(this.RANGE);
-    const population_avg = this.translateService.instant(this.POPULATION_AVG);
-    // const temperature = this.translateService.instant (this.TEMPERATURE_CELCIUS);
+  //   if (this.userPrefUnitTemperature === 'celsius') {
+  //     temperatureTitle = this.translateService.instant(this.TEMPERATURE_CELCIUS);
+  //   } else {
+  //     temperatureTitle = this.translateService.instant(this.TEMPERATURE_FAHRENHEIT);
+  //   }
+  //   const cc_degradation = this.translateService.instant(this.CC_DEGRADATION);
+  //   const cycle = this.translateService.instant(this.CYCLE);
+  //   const cc_sec = this.translateService.instant(this.CC_SEC);
+  //   const range = this.translateService.instant(this.RANGE);
+  //   const population_avg = this.translateService.instant(this.POPULATION_AVG);
+  //   // const temperature = this.translateService.instant (this.TEMPERATURE_CELCIUS);
 
-    const margin = { top: 20, right: 30, bottom: 40, left: 90 };
-    const width = 1350 - margin.left - margin.right;
-    const height = 400 - margin.top - margin.bottom;
+  //   const margin = { top: 20, right: 30, bottom: 40, left: 90 };
+  //   const width = 1350 - margin.left - margin.right;
+  //   const height = 400 - margin.top - margin.bottom;
 
-    this.options = {
-      chart: {
-        zoomType: 'xy',
-        // width: width + margin.left + margin.right,
-        height: 500,
-        backgroundColor: '#202B37',
-      },
-      credits: {
-        enabled: false
-      },
-      title: {
-        text: cc_degradation,
-        align: 'center',
-        style: {
-          color: 'white'
-        }
-      },
-      legend: {
-        itemStyle: {
-          color: 'white',
-          lineHeight: "20px"
-        },
-        itemHoverStyle: {
-          color: 'white'
-        },
-      },
-      xAxis: {
-        max: this.chartDataCCTime.length + 20,
-        title: {
-          text: cycle,
-          margin: 15,
-          style: {
-            color: 'white',
-            fontSize: '1.3em',
-          }
-        },
-        text: '',
-        lineColor: 'a9adb2',
-        labels: {
-          overflow: 'justify',
-          style: {
-            color: '#a9adb2'
-          }
-        },
-      },
+  //   this.options = {
+  //     chart: {
+  //       zoomType: 'xy',
+  //       // width: width + margin.left + margin.right,
+  //       height: 500,
+  //       backgroundColor: '#202B37',
+  //     },
+  //     credits: {
+  //       enabled: false
+  //     },
+  //     title: {
+  //       text: cc_degradation,
+  //       align: 'center',
+  //       style: {
+  //         color: 'white'
+  //       }
+  //     },
+  //     legend: {
+  //       itemStyle: {
+  //         color: 'white',
+  //         lineHeight: "20px"
+  //       },
+  //       itemHoverStyle: {
+  //         color: 'white'
+  //       },
+  //     },
+  //     xAxis: {
+  //       max: this.chartDataCCTime.length + 20,
+  //       title: {
+  //         text: cycle,
+  //         margin: 15,
+  //         style: {
+  //           color: 'white',
+  //           fontSize: '1.3em',
+  //         }
+  //       },
+  //       text: '',
+  //       lineColor: 'a9adb2',
+  //       labels: {
+  //         overflow: 'justify',
+  //         style: {
+  //           color: '#a9adb2'
+  //         }
+  //       },
+  //     },
 
 
-      yAxis: {
-        title: {
-          text: cc_sec,
-          margin: 15,
-          style: {
-            color: 'white',
-            fontSize: '1.3em',
-          }
-        },
-        lineColor: 'a9adb2',
-        labels: {
-          overflow: 'justify',
-          style: {
-            color: '#a9adb2'
-          }
-        },
-      },
+  //     yAxis: {
+  //       title: {
+  //         text: cc_sec,
+  //         margin: 15,
+  //         style: {
+  //           color: 'white',
+  //           fontSize: '1.3em',
+  //         }
+  //       },
+  //       lineColor: 'a9adb2',
+  //       labels: {
+  //         overflow: 'justify',
+  //         style: {
+  //           color: '#a9adb2'
+  //         }
+  //       },
+  //     },
 
-      tooltip: {
-      },
+  //     tooltip: {
+  //     },
 
-      plotOptions: {
-        series: {
-        }
-      },
+  //     plotOptions: {
+  //       series: {
+  //       }
+  //     },
 
-      series: [{
-        name: population_avg,
-        data: this.getCCMean(),
-        zIndex: 1,
-        dashStyle: 'dash',
-        color: 'rgb(193, 216, 47)',
-        marker: {
-          enabled: false
-        }
-      }, {
-        name: range,
-        data: this.getRangeForCCTime(this.chartDataCCTime),
-        type: 'arearange',
-        lineWidth: 0,
-        linkedTo: ':previous',
-        color: 'steelblue',
-        fillOpacity: 0.3,
-        zIndex: 0,
-        marker: {
-          enabled: false
-        },
-      },
-      {
-        type: 'line',
-        name: temperatureTitle,
-        data: this.getCCPredMean(),
-        marker: {
-          symbol: 'circle',
-          radius: 3,
-          fillColor: 'black',
-          lineColor: 'white',
-          lineWidth: 1
+  //     series: [{
+  //       name: population_avg,
+  //       data: this.getCCMean(),
+  //       zIndex: 1,
+  //       dashStyle: 'dash',
+  //       color: 'rgb(193, 216, 47)',
+  //       marker: {
+  //         enabled: false
+  //       }
+  //     }, {
+  //       name: range,
+  //       data: this.getRangeForCCTime(this.chartDataCCTime),
+  //       type: 'arearange',
+  //       lineWidth: 0,
+  //       linkedTo: ':previous',
+  //       color: 'steelblue',
+  //       fillOpacity: 0.3,
+  //       zIndex: 0,
+  //       marker: {
+  //         enabled: false
+  //       },
+  //     },
+  //     {
+  //       type: 'line',
+  //       name: temperatureTitle,
+  //       data: this.getCCPredMean(),
+  //       marker: {
+  //         symbol: 'circle',
+  //         radius: 3,
+  //         fillColor: 'black',
+  //         lineColor: 'white',
+  //         lineWidth: 1
 
-        },
-        lineColor: 'white',
-        lineWidth: 1
-      }]
-    }
+  //       },
+  //       lineColor: 'white',
+  //       lineWidth: 1
+  //     }]
+  //   }
 
-    Highcharts.chart('graph5', this.options);
-  }
+  //   Highcharts.chart('graph5', this.options);
+  // }
 
   refreshArray() {
     this.rulActualResult = []
@@ -863,7 +830,7 @@ export class VehicleLiionBatteryRulComponent {
   getRangeForCCTime(chartData) {
     const arr = []
     chartData.forEach(element => {
-      arr[element.cycle_index] = [element.cc_minstd, element.cc_maxstd]
+      arr[element.cycle_number] = [element.cc_minstd, element.cc_maxstd]
     });
 
     for (let i = 0; i < arr.length; i++) {
@@ -879,7 +846,7 @@ export class VehicleLiionBatteryRulComponent {
   getSohMean() {
     const arr = []
     this.chartDataSOH.forEach(element => {
-      arr[element.cycle_index] = element.soh_mean
+      arr[element.cycle_number] = element.soh_mean
     });
     for (let i = 0; i < arr.length; i++) {
       if (!(i in arr)) {
@@ -893,7 +860,7 @@ export class VehicleLiionBatteryRulComponent {
   getSohPredMean() {
     const arr = []
     this.chartDataSOH.forEach(element => {
-      arr[element.cycle_index] = element.soh_pred_smooth
+      arr[element.cycle_number] = element.soh
     });
 
     for (let i = 0; i < arr.length; i++) {
@@ -901,6 +868,7 @@ export class VehicleLiionBatteryRulComponent {
         arr[i] = null
       }
     }
+    
     return arr;
   }
 
@@ -908,7 +876,7 @@ export class VehicleLiionBatteryRulComponent {
   getTempMean() {
     const arr = []
     this.chartDataTemperature.forEach(element => {
-      arr[element.cycle_index] = parseFloat(element.temperature_mean)
+      arr[element.cycle_number] = parseFloat(element.temperature_mean)
     });
     for (let i = 0; i < arr.length; i++) {
       if (!(i in arr)) {
@@ -922,7 +890,7 @@ export class VehicleLiionBatteryRulComponent {
   getTempPredMean() {
     const arr = []
     this.chartDataTemperature.forEach(element => {
-      arr[element.cycle_index] = element.temperature
+      arr[element.cycle_number] = element.temperature
     });
 
     for (let i = 0; i < arr.length; i++) {
@@ -937,7 +905,7 @@ export class VehicleLiionBatteryRulComponent {
   getCCMean() {
     const arr = []
     this.chartDataCCTime.forEach(element => {
-      arr[element.cycle_index] = parseFloat(element.cc_mean)
+      arr[element.cycle_number] = parseFloat(element.cc_mean)
     });
     for (let i = 0; i < arr.length; i++) {
       if (!(i in arr)) {
@@ -951,7 +919,7 @@ export class VehicleLiionBatteryRulComponent {
   getCCPredMean() {
     const arr = []
     this.chartDataCCTime.forEach(element => {
-      arr[element.cycle_index] = element.cc_smooth
+      arr[element.cycle_number] = element.cc_smooth
     });
 
     for (let i = 0; i < arr.length; i++) {
@@ -966,7 +934,7 @@ export class VehicleLiionBatteryRulComponent {
   getRange(chartData) {
     const arr = []
     chartData.forEach(element => {
-      arr[element.cycle_index] = [element.soh_minstd, element.soh_maxstd]
+      arr[element.cycle_number] = [element.soh_minstd, element.soh_maxstd]
     });
 
     for (let i = 0; i < arr.length; i++) {
@@ -974,7 +942,6 @@ export class VehicleLiionBatteryRulComponent {
         arr[i] = null
       }
     }
-
     return arr;
   }
 
@@ -982,7 +949,7 @@ export class VehicleLiionBatteryRulComponent {
   getRangeForTemperature(chartData) {
     const arr = []
     chartData.forEach(element => {
-      arr[element.cycle_index] = [element.temperature_minstd, element.temperature_maxstd]
+      arr[element.cycle_number] = [element.temperature_minstd, element.temperature_maxstd]
     });
 
     for (let i = 0; i < arr.length; i++) {
@@ -990,6 +957,7 @@ export class VehicleLiionBatteryRulComponent {
         arr[i] = null
       }
     }
+
 
     return arr;
   }
