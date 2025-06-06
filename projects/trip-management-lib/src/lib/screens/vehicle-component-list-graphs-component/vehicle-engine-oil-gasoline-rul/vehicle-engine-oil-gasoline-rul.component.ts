@@ -24,13 +24,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   milesEnum = 'miles';
 
   chartDistanceLabel;
-  kmLabel = 'Distance [Kilometres]';
-  milesLabel = 'Distance [Miles]';
-
-  kmLabelSmall = 'Km';
-  milesLabelSmall = 'Miles';
   chartDistanceLabelSmall;
-
 
   cycleArray = [];
   rulForm: FormGroup;
@@ -51,8 +45,24 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   chartThirdOilTemperatureData = [];
   routeSubscription: any;
   selectedCustomerSubscription: any;
-  ALL_CYCLES: any;
   isFirstSubscribe: boolean = true;
+
+  ALL_CYCLES: any;
+  ODOMETER_READING_KILOMETERS: any;
+  ENGINE_OIL_LIFE_IN_PERCENT: any;
+  ACTUAL: any;
+  ODOMETER_READING: any;
+  ENGINE_OIL_LIFE: any;
+  PREDICTION: any;
+  STANDARD: any;
+  ODOMETER_READING_MILES: any;
+  KM_SMALL_LABEL: any;
+  MILES_SMALL_LABEL: any;
+  OIL_PRESSURE_IN_PERCENTAGE: any;
+  OIL_PRESSURE: any;
+  TREND_LINE: any;
+  OIL_TEMPERATURE_IN_C: any;
+  OIL_TEMPERATURE: any;
 
 
   constructor(private formBuilder: FormBuilder,
@@ -97,7 +107,24 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   }
 
   ngAfterContentChecked(): void {
-    this.ALL_CYCLES = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.ALL_CYCLES');
+    this.ALL_CYCLES = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ALL_CYCLES');
+    this.ODOMETER_READING_MILES = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ODOMETER_READING_MILES');
+    this.ODOMETER_READING_KILOMETERS = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ODOMETER_READING_KILOMETERS');
+    this.KM_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.KM_SMALL_LABEL');
+    this.MILES_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.MILES_SMALL_LABEL');
+    this.ENGINE_OIL_LIFE_IN_PERCENT = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ENGINE_OIL_LIFE_IN_PERCENT');
+    this.ACTUAL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ACTUAL');
+    this.ODOMETER_READING = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ODOMETER_READING');
+    this.ENGINE_OIL_LIFE = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ENGINE_OIL_LIFE');
+    this.PREDICTION = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.PREDICTION');
+    this.STANDARD = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.STANDARD');
+
+    this.OIL_PRESSURE_IN_PERCENTAGE = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.OIL_PRESSURE_IN_PERCENTAGE');
+    this.OIL_PRESSURE = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.OIL_PRESSURE');
+    this.TREND_LINE = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.TREND_LINE');
+    this.OIL_TEMPERATURE_IN_C = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.OIL_TEMPERATURE_IN_C');
+    this.OIL_TEMPERATURE = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.OIL_TEMPERATURE');
+
   }
 
   getComponentRULData(customerId) {
@@ -105,8 +132,8 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
       console.log(res);
       this.componentData = res.componentDetailsDTO[0];
       this.userPrefUnitDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
-      this.chartDistanceLabel = this.userPrefUnitDistance == this.kmEnum ? this.kmLabel : this.milesLabel;
-      this.chartDistanceLabelSmall = this.userPrefUnitDistance == this.kmEnum ? this.kmLabelSmall : this.milesLabelSmall;
+      this.chartDistanceLabel = this.userPrefUnitDistance == this.kmEnum ? this.ODOMETER_READING_KILOMETERS : this.ODOMETER_READING_MILES;
+      this.chartDistanceLabelSmall = this.userPrefUnitDistance == this.kmEnum ? this.KM_SMALL_LABEL : this.MILES_SMALL_LABEL;
     })
   }
 
@@ -298,7 +325,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             zIndex: 5 // Ensure the line is above the grid lines
           }],
           title: {
-            text: 'Engine Oil life in %',
+            text: this.ENGINE_OIL_LIFE_IN_PERCENT,
             style: {
               color: '#FFF',
               fontSize: '16px'
@@ -337,7 +364,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
       series: [
         {
           type: 'line',
-          name: 'Actual',
+          name: this.ACTUAL,
           marker: {
             symbol: 'circle',
             radius: 7,
@@ -355,15 +382,15 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             defer: 0
           },
           custom: {
-            xAxisLabelForTooltip: 'Odometer reading',
-            yAxisLabelForTooltip: 'Engine Oil life',
+            xAxisLabelForTooltip: this.ODOMETER_READING,
+            yAxisLabelForTooltip: this.ENGINE_OIL_LIFE,
             chartDistanceLabelSmall: this.chartDistanceLabelSmall
           }
         },
 
         {
           type: 'line',
-          name: 'Prediction',
+          name: this.PREDICTION,
           data: predictedData,
           color: '#E76C6C',
           marker: {
@@ -379,7 +406,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
 
         {
           type: 'line',
-          name: 'Standard',
+          name: this.STANDARD,
           data: chartOneStandardData,
           marker: {
             enabled: false
@@ -479,7 +506,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             zIndex: 5
           }],
           title: {
-            text: 'Oil Pressure in %',
+            text: this.OIL_PRESSURE_IN_PERCENTAGE,
             style: {
               color: '#FFF',
               fontSize: '16px'
@@ -498,7 +525,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
         {
           id: 'Oil',
           type: 'line',
-          name: 'Oil Pressure',
+          name: this.OIL_PRESSURE,
           data: yAxisData,
           color: '#FFF',
           marker: {
@@ -512,14 +539,14 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             defer: 600
           },
           custom: {
-            xAxisLabelForTooltip: 'Odometer reading',
-            yAxisLabelForTooltip: 'Oil Pressure',
+            xAxisLabelForTooltip: this.ODOMETER_READING,
+            yAxisLabelForTooltip: this.OIL_PRESSURE,
             chartDistanceLabelSmall: this.chartDistanceLabelSmall
           }
         },
         {
           type: 'line',
-          name: 'Trend-line',
+          name: this.TREND_LINE,
           data: this.chartDataManipulationService.getLinearRegressionData(yAxisData, 2, 0),
           marker: {
             enabled: false
@@ -617,7 +644,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             zIndex: 5
           }],
           title: {
-            text: 'Oil Temperature in °C',
+            text: this.OIL_TEMPERATURE_IN_C,
             style: {
               color: '#FFF',
               fontSize: '16px'
@@ -634,7 +661,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
       series: [
         {
           type: 'line',
-          name: 'Oil Pressure',
+          name: this.OIL_TEMPERATURE,
           data: yAxisData,
           color: '#FFF',
           marker: {
@@ -648,14 +675,14 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             defer: 600
           },
           custom: {
-            xAxisLabelForTooltip: 'Odometer reading',
-            yAxisLabelForTooltip: 'Oil Temperature',
+            xAxisLabelForTooltip: this.ODOMETER_READING,
+            yAxisLabelForTooltip: this.OIL_TEMPERATURE,
             chartDistanceLabelSmall: this.chartDistanceLabelSmall
           }
         },
         {
           type: 'line',
-          name: 'Trend-line',
+          name: this.TREND_LINE,
           data: this.chartDataManipulationService.getLinearRegressionData(yAxisData, 2, 0),
           marker: {
             enabled: false
