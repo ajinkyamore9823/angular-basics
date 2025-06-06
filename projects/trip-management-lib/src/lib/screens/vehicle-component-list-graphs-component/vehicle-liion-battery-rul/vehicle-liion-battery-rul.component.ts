@@ -144,14 +144,10 @@ export class VehicleLiionBatteryRulComponent {
   }
 
   getGraphData(vin) {
-    this.datasetId = 'ffffe9de-601a-4bce-a22e-1929d8667ba6';
-    this.selectedAlgorithm = 'LI_ION_BATTERY';
-    const modelId = 'df9a8039-fc97-47ec-a443-325867c7890e';
-    const vin1 = "1F9VZ23S9A5903540";
 
     this.refreshArray();
     // one api call
-    this.lithiumBatteryControllerService.getPredectionUsingGET(vin1).subscribe((response: any) => {
+    this.lithiumBatteryControllerService.getPredectionUsingGET(vin).subscribe((response: any) => {
       console.log('response', response);
       if (response) {
         this.createDataForChartOneAndTwo(response);
@@ -539,6 +535,7 @@ export class VehicleLiionBatteryRulComponent {
 
   // graph fourth
   createChartForTemperature() {
+    this.changeDetectorRef.detectChanges();
     let temperatureTitle = '';
 
     if (this.userPrefUnitTemperature === 'celsius') {
@@ -667,139 +664,6 @@ export class VehicleLiionBatteryRulComponent {
     Highcharts.chart('graph4', this.options);
   }
 
-  // createChartForCCTime() {
-  //   let temperatureTitle = '';
-
-  //   if (this.userPrefUnitTemperature === 'celsius') {
-  //     temperatureTitle = this.translateService.instant(this.TEMPERATURE_CELCIUS);
-  //   } else {
-  //     temperatureTitle = this.translateService.instant(this.TEMPERATURE_FAHRENHEIT);
-  //   }
-  //   const cc_degradation = this.translateService.instant(this.CC_DEGRADATION);
-  //   const cycle = this.translateService.instant(this.CYCLE);
-  //   const cc_sec = this.translateService.instant(this.CC_SEC);
-  //   const range = this.translateService.instant(this.RANGE);
-  //   const population_avg = this.translateService.instant(this.POPULATION_AVG);
-  //   // const temperature = this.translateService.instant (this.TEMPERATURE_CELCIUS);
-
-  //   const margin = { top: 20, right: 30, bottom: 40, left: 90 };
-  //   const width = 1350 - margin.left - margin.right;
-  //   const height = 400 - margin.top - margin.bottom;
-
-  //   this.options = {
-  //     chart: {
-  //       zoomType: 'xy',
-  //       // width: width + margin.left + margin.right,
-  //       height: 500,
-  //       backgroundColor: '#202B37',
-  //     },
-  //     credits: {
-  //       enabled: false
-  //     },
-  //     title: {
-  //       text: cc_degradation,
-  //       align: 'center',
-  //       style: {
-  //         color: 'white'
-  //       }
-  //     },
-  //     legend: {
-  //       itemStyle: {
-  //         color: 'white',
-  //         lineHeight: "20px"
-  //       },
-  //       itemHoverStyle: {
-  //         color: 'white'
-  //       },
-  //     },
-  //     xAxis: {
-  //       max: this.chartDataCCTime.length + 20,
-  //       title: {
-  //         text: cycle,
-  //         margin: 15,
-  //         style: {
-  //           color: 'white',
-  //           fontSize: '1.3em',
-  //         }
-  //       },
-  //       text: '',
-  //       lineColor: 'a9adb2',
-  //       labels: {
-  //         overflow: 'justify',
-  //         style: {
-  //           color: '#a9adb2'
-  //         }
-  //       },
-  //     },
-
-
-  //     yAxis: {
-  //       title: {
-  //         text: cc_sec,
-  //         margin: 15,
-  //         style: {
-  //           color: 'white',
-  //           fontSize: '1.3em',
-  //         }
-  //       },
-  //       lineColor: 'a9adb2',
-  //       labels: {
-  //         overflow: 'justify',
-  //         style: {
-  //           color: '#a9adb2'
-  //         }
-  //       },
-  //     },
-
-  //     tooltip: {
-  //     },
-
-  //     plotOptions: {
-  //       series: {
-  //       }
-  //     },
-
-  //     series: [{
-  //       name: population_avg,
-  //       data: this.getCCMean(),
-  //       zIndex: 1,
-  //       dashStyle: 'dash',
-  //       color: 'rgb(193, 216, 47)',
-  //       marker: {
-  //         enabled: false
-  //       }
-  //     }, {
-  //       name: range,
-  //       data: this.getRangeForCCTime(this.chartDataCCTime),
-  //       type: 'arearange',
-  //       lineWidth: 0,
-  //       linkedTo: ':previous',
-  //       color: 'steelblue',
-  //       fillOpacity: 0.3,
-  //       zIndex: 0,
-  //       marker: {
-  //         enabled: false
-  //       },
-  //     },
-  //     {
-  //       type: 'line',
-  //       name: temperatureTitle,
-  //       data: this.getCCPredMean(),
-  //       marker: {
-  //         symbol: 'circle',
-  //         radius: 3,
-  //         fillColor: 'black',
-  //         lineColor: 'white',
-  //         lineWidth: 1
-
-  //       },
-  //       lineColor: 'white',
-  //       lineWidth: 1
-  //     }]
-  //   }
-
-  //   Highcharts.chart('graph5', this.options);
-  // }
 
   refreshArray() {
     this.rulActualResult = []
