@@ -187,75 +187,63 @@ export class VehicleLiionBatteryRulComponent {
     this.options = {
       chart: {
         zoomType: 'xy',
-        // width: headElement.scrollWidth - 80 - 90 - 30,
         height: 500,
-        backgroundColor: '#202B37',
+        backgroundColor: '#212C38',
       },
       credits: {
         enabled: false
       },
       title: {
-        text: soh_test_result,
-        align: 'center',
-        style: {
-          color: 'white'
-        }
+        text: '',
       },
-
       subtitle: {
-        text: cell_capacity_estimate,
-        align: 'center',
-        style: {
-          color: 'white'
-        }
+        text: '',
       },
-
       yAxis: {
         title: {
           text: cell_capacity_,
-          margin: 15,
+          margin: 20,
           style: {
-            color: 'white',
-            fontSize: '1.3em',
+            color: '#FFF',
+            fontSize: '16px'
           }
         },
         labels: {
-          overflow: 'justify',
           style: {
-            color: '#a9adb2'
+            color: '#FFF',
+            fontSize: '14px'
           }
         },
         gridLineColor: 'grey'
       },
 
       xAxis: {
-        // max: this.rulActualResult.length + 10,
         title: {
           text: change_cycle_number,
-          margin: 15,
+          margin: 20,
           style: {
-            color: 'white',
-            fontSize: '1.3em',
+            color: '#FFF',
+            fontSize: '16px'
           }
         },
         labels: {
-          overflow: 'justify',
           style: {
-            color: '#a9adb2'
+            color: '#FFF',
+            fontSize: '14px'
           }
         },
         lineColor: 'a9adb2',
       },
 
       legend: {
-        // align: 'middle',
         itemStyle: {
-          color: 'white',
-          lineHeight: "20px",
+          color: '#FFF',
+          fontSize: '12px'
         },
         itemHoverStyle: {
           color: 'white'
         },
+        itemDistance: 60
       },
 
       series: [{
@@ -265,28 +253,37 @@ export class VehicleLiionBatteryRulComponent {
           enabled: false
         }
       }, {
-        color: 'white',
+        color: '#fff',
         name: prediction,
         data: sohPredictedResult,
         marker: {
           enabled: false,
           symbol: 'circle'
-        }
+        },
+        enableMouseTracking: true,
+          stickyTracking: false,
+          yAxis: 0,
+          animation: {
+            duration: 800,
+            defer: 600
+          },
       }],
 
       tooltip: {
         formatter: function () {
           if (this.series.userOptions.name == 'Actual') {
-            return `${actual_cell_capacity} : ${this.y} <br/>${charge_cycle_number} : ${this.x}`;
+            return `${actual_cell_capacity} : <b>${this.y}</b> <br/>${charge_cycle_number} : <b>${this.x}</b>`;
           }
           else {
-            return `${predicted_cell_capacity} : ${this.y} <br/>${charge_cycle_number} : ${this.x}`;
+            return `${predicted_cell_capacity} : <b>${this.y}</b> <br/>${charge_cycle_number} : <b>${this.x}</b>`;
 
           }
         },
-        backgroundColor: 'rgba(0, 0, 0, 0.85)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
+        fontSize: '14px',
         style: {
-          color: 'white'
+          color: '#000',
+          fontSize: '14px'
         }
       },
 
@@ -327,34 +324,26 @@ export class VehicleLiionBatteryRulComponent {
       },
 
       title: {
-        text: rul_result,
-        align: 'center',
-        style: {
-          color: 'white'
-        }
+        text: '',
       },
 
       subtitle: {
-        text: charge_estimation,
-        align: 'center',
-        style: {
-          color: 'white'
-        }
+        text: '',
       },
 
       yAxis: {
         title: {
           text: rul,
-          margin: 15,
+          margin: 20,
           style: {
-            color: 'white',
-            fontSize: '1.3em',
+            color: '#FFF',
+            fontSize: '16px'
           }
         },
         labels: {
-          overflow: 'justify',
           style: {
-            color: '#a9adb2'
+            color: '#FFF',
+            fontSize: '14px'
           }
         },
         gridLineColor: 'grey'
@@ -363,16 +352,16 @@ export class VehicleLiionBatteryRulComponent {
       xAxis: {
         title: {
           text: charge_cycle_no,
-          margin: 15,
+          margin: 20,
           style: {
-            color: 'white',
-            fontSize: '1.3em',
+            color: '#FFF',
+            fontSize: '16px'
           }
         },
         labels: {
-          overflow: 'justify',
           style: {
-            color: '#a9adb2'
+            color: '#FFF',
+            fontSize: '14px'
           }
         },
         lineColor: 'a9adb2',
@@ -380,12 +369,13 @@ export class VehicleLiionBatteryRulComponent {
 
       legend: {
         itemStyle: {
-          color: 'white',
-          lineHeight: "20px",
+          color: '#FFF',
+          fontSize: '12px'
         },
         itemHoverStyle: {
           color: 'white'
         },
+        itemDistance: 60
       },
 
       series: [{
@@ -407,15 +397,15 @@ export class VehicleLiionBatteryRulComponent {
       tooltip: {
         formatter: function () {
           if (this.series.userOptions.name == 'Actual') {
-            return `${actual_rul} : ${this.y} <br/>${charge_cycle_number} : ${this.x}`;
+            return `${actual_rul} : <b>${this.y}</b> <br/>${charge_cycle_number} : <b>${this.x}</b>`;
           }
           else {
-            return `${predicted_rul} : ${this.y} <br/>${charge_cycle_number} : ${this.x}`;
+            return `${predicted_rul} : <b>${this.y}</b> <br/>${charge_cycle_number} : <b>${this.x}</b>`;
           }
         },
-        backgroundColor: 'rgba(0, 0, 0, 0.85)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
         style: {
-          color: 'white'
+          color: '#000'
         }
       },
 
@@ -446,58 +436,55 @@ export class VehicleLiionBatteryRulComponent {
         enabled: false
       },
       title: {
-        text: state_of_health,
-        align: 'center',
-        style: {
-          color: 'white'
-        }
+        text: '',
       },
       legend: {
         itemStyle: {
-          color: 'white',
-          lineHeight: "20px"
+          color: '#FFF',
+          fontSize: '12px'
         },
         itemHoverStyle: {
           color: 'white'
         },
+        itemDistance: 60
       },
       xAxis: {
         // max: this.chartDataSOH.length + 15,
         title: {
           text: cycle,
-          margin: 15,
+          margin: 20,
           style: {
-            color: 'white',
-            fontSize: '1.3em',
+            color: '#FFF',
+            fontSize: '16px'
+          }
+        },
+        labels: {
+          style: {
+            color: '#FFF',
+            fontSize: '14px'
           }
         },
         text: '',
         lineColor: 'a9adb2',
-        labels: {
-          overflow: 'justify',
-          style: {
-            color: '#a9adb2'
-          }
-        },
       },
 
 
       yAxis: {
         title: {
           text: 'SOH (%)',
-          margin: 15,
+          margin: 20,
           style: {
-            color: 'white',
-            fontSize: '1.3em',
+            color: '#FFF',
+            fontSize: '16px'
+          }
+        },
+        labels: {
+          style: {
+            color: '#FFF',
+            fontSize: '14px'
           }
         },
         lineColor: 'a9adb2',
-        labels: {
-          overflow: 'justify',
-          style: {
-            color: '#a9adb2'
-          }
-        },
       },
 
       tooltip: {
@@ -571,7 +558,6 @@ export class VehicleLiionBatteryRulComponent {
     this.options = {
       chart: {
         zoomType: 'xy',
-        // width: width + margin.left + margin.right,
         height: 500,
         backgroundColor: '#202B37',
       },
@@ -579,39 +565,36 @@ export class VehicleLiionBatteryRulComponent {
         enabled: false
       },
       title: {
-        text: temp_variation,
-        align: 'center',
-        style: {
-          color: 'white'
-        }
+        text: '',
       },
       legend: {
         itemStyle: {
-          color: 'white',
-          lineHeight: "20px"
+          color: '#FFF',
+          fontSize: '12px'
         },
         itemHoverStyle: {
           color: 'white'
         },
+        itemDistance: 60
       },
       xAxis: {
         // max: this.chartDataTemperature.length + 50,
         title: {
           text: cycle,
-          margin: 15,
+          margin: 20,
           style: {
-            color: 'white',
-            fontSize: '1.3em',
+            color: '#FFF',
+            fontSize: '16px'
+          }
+        },
+        labels: {
+          style: {
+            color: '#FFF',
+            fontSize: '14px'
           }
         },
         text: '',
         lineColor: 'a9adb2',
-        labels: {
-          overflow: 'justify',
-          style: {
-            color: '#a9adb2'
-          }
-        },
       },
 
 
@@ -619,19 +602,19 @@ export class VehicleLiionBatteryRulComponent {
         // max: this.chartDataTemperature.length + 15,
         title: {
           text: temperatureTitle,
-          margin: 15,
+          margin: 20,
           style: {
-            color: 'white',
-            fontSize: '1.3em',
+            color: '#FFF',
+            fontSize: '16px'
+          }
+        },
+        labels: {
+          style: {
+            color: '#FFF',
+            fontSize: '14px'
           }
         },
         lineColor: 'a9adb2',
-        labels: {
-          overflow: 'justify',
-          style: {
-            color: '#a9adb2'
-          }
-        },
       },
 
       tooltip: {
