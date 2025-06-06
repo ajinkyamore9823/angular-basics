@@ -3264,8 +3264,7 @@
     "SELECT_TIMELINE":"Select Timeline"
   },
   "VEHICLE_MANAGEMENT": {
-    "ENGINE_OIL_DIESEL": {
-      "ENGINE_OIL_DIESEL": "Engine Oil Diesel",
+    "COMMON_RUL": {
       "VIN": "VIN",
       "REMAINING_USEFUL_LIFE": "REMAINING USEFUL LIFE",
       "HEALTH_STATUS": "HEALTH STATUS",
@@ -3277,18 +3276,38 @@
       "10_PERCENT_-20_PERCENT_BAD": "10% - 20% Bad",
       "21_PERCENT_-50_PERCENT_OK": "21% - 50% Ok",
       "ABOVE_50_PERCENT_GOOD": "Above 50% Good",
-      "EFFECTS_OF_TEMPERATURE_ON_VISCOSITY": "Effects of Temperature on Viscosity",
       "ODOMETER_READING_KILOMETERS": "Odometer Reading [Kilometers]",
+      "ODOMETER_READING_MILES": "Odometer Reading [Miles]",
+      "KM_SMALL_LABEL":"Km",
+      "MILES_SMALL_LABEL":"Miles",
       "ENGINE_OIL_LIFE_IN_PERCENT": "Engine Oil life in %",
       "ACTUAL": "Actual",
       "ODOMETER_READING": "Odometer Reading",
       "ENGINE_OIL_LIFE": "Engine Oil Life",
       "PREDICTION": "Prediction",
-      "STANDARD": "Standard",
+      "STANDARD": "Standard"
+    },
+    "ENGINE_OIL_DIESEL": {
+      "ENGINE_OIL_DIESEL": "Engine Oil Diesel",
+      "EFFECTS_OF_TEMPERATURE_ON_VISCOSITY": "Effects of Temperature on Viscosity",
       "REGENERATION_DURATION_SEC": "Regeneration Duration(sec)",
       "AMBIENT_TEMPERATURE_IN_C": "Ambient Temperature in °C",
       "AMBIENT_TEMPERATURE": "Ambient Temperature",
       "SERVICE_MANUAL": "Service Manual"
+    },
+    "ENGINE_OIL_GASOLINE": {
+      "ENGINE_OIL_GASOLINE": "Engine Oil Gasoline",
+      "OIL_PRESSURE_IN_PERCENTAGE": "Oil Pressure in %",
+      "OIL_PRESSURE": "Oil Pressure",
+      "TREND_LINE": "Trend-line",
+      "OIL_TEMPERATURE_IN_C": "Oil Temperature in °C",
+      "OIL_TEMPERATURE": "Oil Temperature",
+      "OIL_TEMP_MESSAGE":"Higher oil temperatures from heavy engine load or poor cooling can thin the oil, reducing its protective effectiveness.",
+      "OIL_PRESSURE_MESSAGE":"Changes in oil pressure, often due to engine load, oil levels, or system wear, can impact lubrication and engine protection.",
+      "MOVING_AVG_DATA":"Moving Average Data",
+      "CHANGE_IN_OIL_PRESSURE":"Change in Oil Pressure",
+      "CHANGE_IN_OIL_TEMPERATURE":"Change in Oil Temperature"
+      
     }
   },
   "COLLECTION NAME": "COLLECTION NAME",

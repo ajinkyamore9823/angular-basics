@@ -1,17 +1,17 @@
 <div class="rul-heading-div">
   <div class="rul-heading">
-    <span class="label-span-heading">Engine Oil Gasoline</span>
-    <span class="label-value-span">VIN: {{selectedVehicleVin}}</span>
+    <span class="label-span-heading">{{'VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.ENGINE_OIL_GASOLINE' | translate}}</span>
+    <span class="label-value-span">{{'VEHICLE_MANAGEMENT.COMMON_RUL.VIN' | translate}}: {{selectedVehicleVin}}</span>
   </div>
   <div class="rul-second-div">
     <div class="rul-life">
-      <span class="rul-life-label-span">REMAINING USEFUL LIFE</span>
+      <span class="rul-life-label-span">{{'VEHICLE_MANAGEMENT.COMMON_RUL.REMAINING_USEFUL_LIFE' | translate}}</span>
       <span class="rul-life-value-span">{{userPrefUnitDistance == kmEnum ? componentData?.remainingKilometers : componentData?.remainingMiles}}</span>
     </div>
 
     <div class="rul-life">
       <div class="rul-life-label-span">
-        HEALTH STATUS
+        {{'VEHICLE_MANAGEMENT.COMMON_RUL.HEALTH_STATUS' | translate}}
       </div>
       <div class="rul-progress-status-div">
         <span class="rul-life-value-span">{{componentData?.remainingLifePercentage}}%</span>
@@ -27,12 +27,12 @@
 <form [formGroup]="rulForm">
   <div class="rul-dropdown-top-div">
     <div class="rul-dropdown-first">
-      <div class="dropdown-label">Cycle</div>
+      <div class="dropdown-label">{{'VEHICLE_MANAGEMENT.COMMON_RUL.CYCLE' | translate}}</div>
       <div class="kamp-input-box">
         <mat-form-field class="filter-dropdown-form-field root-dropdown" [floatLabel]="'never'">
 
           <mat-label class="material-select-placeholder">
-            Select Cycle
+            {{'VEHICLE_MANAGEMENT.COMMON_RUL.SELECT_CYCLE' | translate}}
           </mat-label>
 
           <mat-select [disableOptionCentering]="true" panelClass="dropdown-with-search below-dropdown-class-new-role"
@@ -68,28 +68,28 @@
 <div class="vehicle-engine-rul-chart-top-div">
   <div class="pre-vs-act-rul-chart-label-container">
     <div class="chart-label">
-      Prediction vs Actual Remaining useful life
+      {{'VEHICLE_MANAGEMENT.COMMON_RUL.PREDICTION_VS_ACTUAL_REMAINING_USEFUL_LIFE' | translate}}
     </div>
 
     <div class="colour-info-div">
       <div class="legend-top-div">
         <div class="legend-like-div red-color-div"> </div>
-        <div class="vt-legend-text"> Below 10% Critical </div>
+        <div class="vt-legend-text"> {{'VEHICLE_MANAGEMENT.COMMON_RUL.BELOW_10_PERCENT_CRITICAL' | translate}} </div>
       </div>
 
       <div class="legend-top-div">
         <div class="legend-like-div orange-color-div"> </div>
-        <div class="vt-legend-text"> 10% - 20% Bad </div>
+        <div class="vt-legend-text"> {{'VEHICLE_MANAGEMENT.COMMON_RUL.10_PERCENT_-20_PERCENT_BAD' | translate}} </div>
       </div>
 
       <div class="legend-top-div">
         <div class="legend-like-div yellow-color-div"> </div>
-        <div class="vt-legend-text"> 21% - 50% Ok </div>
+        <div class="vt-legend-text"> {{'VEHICLE_MANAGEMENT.COMMON_RUL.21_PERCENT_-50_PERCENT_OK' | translate}} </div>
       </div>
 
       <div class="legend-top-div">
         <div class="legend-like-div green-color-div"> </div>
-        <div class="vt-legend-text"> Above 50% Good </div>
+        <div class="vt-legend-text"> {{'VEHICLE_MANAGEMENT.COMMON_RUL.ABOVE_50_PERCENT_GOOD' | translate}} </div>
       </div>
     </div>
   </div>
@@ -103,11 +103,11 @@
 
 <div class="vehicle-engine-second-chart-top-div">
   <div class="engine-second-chart-label">
-    Change in Oil Pressure
+    {{'VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.CHANGE_IN_OIL_PRESSURE' | translate}}
   </div>
 
   <div class="engine-second-chart-sublabel">
-    Moving Average Data
+    {{'VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.MOVING_AVG_DATA' | translate}}
   </div>
 
   <div *ngIf="chartTwoOilPresureData?.length" id="engine-gasoline-rul-graph-2"></div>
@@ -117,17 +117,17 @@
   </div>
 
   <div class="engine-graph-2-description">
-    Changes in oil pressure, often due to engine load, oil levels, or system wear, can impact lubrication and engine protection.
+    {{'VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.OIL_PRESSURE_MESSAGE' | translate}}
   </div>
 </div>
 
 <div class="vehicle-engine-second-chart-top-div">
   <div class="engine-second-chart-label">
-    Change in Oil Temperature
+    {{'VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.CHANGE_IN_OIL_TEMPERATURE' | translate}}
   </div>
 
   <div class="engine-second-chart-sublabel">
-    Moving Average Data
+    {{'VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.MOVING_AVG_DATA' | translate}}
   </div>
 
   <div *ngIf="chartThirdOilTemperatureData?.length" id="engine-gasoline-rul-graph-3"></div>
@@ -137,6 +137,6 @@
   </div>
 
   <div class="engine-graph-2-description">
-    Higher oil temperatures from heavy engine load or poor cooling can thin the oil, reducing its protective effectiveness.
+    {{'VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.OIL_TEMP_MESSAGE' | translate}}
   </div>
 </div>
