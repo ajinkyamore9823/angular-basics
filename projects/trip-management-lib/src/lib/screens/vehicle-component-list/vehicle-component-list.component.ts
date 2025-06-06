@@ -287,20 +287,24 @@ export class VehicleComponentListComponent implements OnInit {
     let selectedRulComponent = component.selected[0];
 
     console.log('selectedRulComponent',selectedRulComponent);
-    
-    console.log(component);
-    this.router.navigate([`/screens/vehicle-mgmt/vehicle-monitoring-data/comp-list/rul-graph-data`],{
-    queryParams: {
-      vehicleId: this.selectedVehicleId,
-      model: this.modelName,
-      fleetId: this.fleetId,
-      searchVin: this.searchTextVin,
-      selectedRulComponent: selectedRulComponent.componentName,
-      vin: this.vin,
-      RUL: selectedRulComponent.remainingKilometers,
-      remainingLifePercentage : selectedRulComponent.remainingLifePercentage
-    }
-  });
+
+    // check componentName then only redirect to the next page
+    if (selectedRulComponent.componentName == 'Tire' || selectedRulComponent.componentName == 'Engine Oil Gasoline' ||
+      selectedRulComponent.componentName == 'Lithium Ion Battery' || selectedRulComponent.componentName == 'Engine Oil Diesel') {
+
+      this.router.navigate([`/screens/vehicle-mgmt/vehicle-monitoring-data/comp-list/rul-graph-data`], {
+        queryParams: {
+          vehicleId: this.selectedVehicleId,
+          model: this.modelName,
+          fleetId: this.fleetId,
+          searchVin: this.searchTextVin,
+          selectedRulComponent: selectedRulComponent.componentName,
+          vin: this.vin,
+          RUL: selectedRulComponent.remainingKilometers,
+          remainingLifePercentage: selectedRulComponent.remainingLifePercentage
+        }
+      });
+    } 
   }
 
   onFilterChange(selectedValue: string) {

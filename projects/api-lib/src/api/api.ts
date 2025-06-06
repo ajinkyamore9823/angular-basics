@@ -156,6 +156,9 @@ export * from './dieselModelController.service'
 import { DieselModelControllerService } from './dieselModelController.service'
 export * from './gasolineModelController.service'
 import { GasolineModelControllerService } from './gasolineModelController.service';
+export * from './lithiumBatteryController.service'
+import { LithiumBatteryControllerService } from './lithiumBatteryController.service';
+
 
 
 
@@ -191,5 +194,5 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     BatteryRangeControllerService, BlobFileResourceService, ProjectDataResourceService, ProgramDataResourceService,
     PlanTripControllerService,FilterVehiclesResourceService,DtcMasterControllerService,FleetResourceService,
     CertificateControllerService,UnitPreferencesResourceService,UsageBehaviourResourceService,PathAnalysisResourceService,
-    NearRealTimeDeviceLogsResourceService,DigitalTwinResourceService,DieselModelControllerService,GasolineModelControllerService
+    NearRealTimeDeviceLogsResourceService,DigitalTwinResourceService,DieselModelControllerService,GasolineModelControllerService,LithiumBatteryControllerService
 ];

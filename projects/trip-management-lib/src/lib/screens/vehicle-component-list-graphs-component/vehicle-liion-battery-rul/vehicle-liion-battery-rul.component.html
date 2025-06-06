@@ -24,34 +24,58 @@
   </div>
 </div>
 
-<div #graphDiv [ngClass]="{'hideChart' : rulActualResult.length === 0}">
+<div #graphDiv>
   <div class="background-card">
     <div class="graphcontainer">
+      <div class="engine-second-chart-label">
+        SOH TEST RESULT
+      </div>
+
+      <div class="engine-second-chart-sublabel">
+        Cell capacity estimation
+      </div>
       <div id="graph1"></div>
     </div>
   </div>
 
   <div class="background-card">
     <div class="graphcontainer">
+      <div class="engine-second-chart-label">
+        RUL TEST RESULT
+      </div>
+
+      <div class="engine-second-chart-sublabel">
+        Charge cycle number estimation
+      </div>
       <div id="graph2"></div>
     </div>
   </div>
 
   <div class="background-card">
     <div class="graphcontainer">
+      <div class="engine-second-chart-label">
+        State of Health
+      </div>
+      <div class="engine-second-chart-sublabel">
+      </div>
       <div id="graph3"></div>
     </div>
   </div>
 
   <div class="background-card">
     <div class="graphcontainer">
+      <div class="engine-second-chart-label">
+        Temperature Variation
+      </div>
+      <div class="engine-second-chart-sublabel">
+      </div>
       <div id="graph4"></div>
     </div>
   </div>
 
-  <div class="background-card">
+  <!-- <div class="background-card">
     <div class="graphcontainer">
       <div id="graph5"></div>
     </div>
-  </div>
+  </div> -->
 </div>
