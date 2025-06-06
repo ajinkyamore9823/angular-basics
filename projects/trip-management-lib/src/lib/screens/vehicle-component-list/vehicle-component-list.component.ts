@@ -289,8 +289,8 @@ export class VehicleComponentListComponent implements OnInit {
     console.log('selectedRulComponent',selectedRulComponent);
 
     // check componentName then only redirect to the next page
-    if (selectedRulComponent.componentName == 'Tire' || selectedRulComponent.componentName == 'Engine Oil' ||
-      selectedRulComponent.componentName == 'Lithium Ion Battery' || selectedRulComponent.componentName == 'Engine Oil ') {
+    if (selectedRulComponent.componentName == 'Tire' || selectedRulComponent.componentName == 'Engine Oil Gasoline' ||
+      selectedRulComponent.componentName == 'Lithium Ion Battery' || selectedRulComponent.componentName == 'Engine Oil Diesel') {
 
       this.router.navigate([`/screens/vehicle-mgmt/vehicle-monitoring-data/comp-list/rul-graph-data`], {
         queryParams: {
