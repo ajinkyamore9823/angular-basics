@@ -3307,7 +3307,30 @@
       "MOVING_AVG_DATA":"Moving Average Data",
       "CHANGE_IN_OIL_PRESSURE":"Change in Oil Pressure",
       "CHANGE_IN_OIL_TEMPERATURE":"Change in Oil Temperature"
-      
+    },
+    "LITHIUM_BATTERY": {
+      "LITHIUM_ION_BATTERY":"Lithium Ion Battery",
+      "SOH_TEST_RESULT": "SOH TEST RESULT",
+      "CELL_CAPACITY_ESTIMATE": "cell capacity estimation",
+      "CELL_CAPACITY": "Cell capacity (unit:Ah)",
+      "CHANGE_CYCLE_NUMBER": "Charge cycle number",
+      "PREDICTIONN": "Prediction",
+      "ACTUAL_CELL_CAPACITY": "Actual Cell Capacity (unit Ah)  ",
+      "PREDICTED_CELL_CAPACITY": "Predicted Cell Capacity (unit Ah)  ",
+      "RUL_RESULT": "RUL TEST RESULT",
+      "CHARGE_ESTIMATION": "charge cycle number estimation",
+      "RUL": "RUL(charge cycle number)",
+      "CHARGE_CYCLE_NO": "Charge cycle number",
+      "STATE_OF_HEALTH": "State of Health",
+      "CYCLE": "Cycle",
+      "POPULATION_AVG": "Population Avg",
+      "RANGE": "Range",
+      "TEMP_VARIATION": "Temperature Variation",
+      "TEMPERATURE_CELCIUS": "Temperature (C)",
+      "TEMPERATURE_FAHRENHEIT": "Temperature (F)",
+      "CC_DEGRADATION": "CC-Time Degradation",
+      "CC_SEC": "CC-Time (sec)",
+      "SOH_PERCENTAGE": "SOH (%)"
     }
   },
   "COLLECTION NAME": "COLLECTION NAME",

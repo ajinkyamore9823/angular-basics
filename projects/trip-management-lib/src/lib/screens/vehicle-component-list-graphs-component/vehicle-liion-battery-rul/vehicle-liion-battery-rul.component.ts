@@ -1,10 +1,11 @@
 import { ChangeDetectorRef, Component, ElementRef, HostListener, Input, ViewChild } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { BatteryRangeControllerService, LithiumBatteryControllerService } from 'api-lib';
+import { BatteryRangeControllerService, LithiumBatteryControllerService, VehicleResourceService } from 'api-lib';
 import * as Highcharts from 'highcharts';
 import { Subscription } from 'rxjs';
 import { IntercomService } from 'common-lib';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'lib-vehicle-liion-battery-rul',
@@ -49,6 +50,7 @@ export class VehicleLiionBatteryRulComponent {
   TEMPERATURE_FAHRENHEIT = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.TEMPERATURE_FAHRENHEIT';
   CC_DEGRADATION = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CC_DEGRADATION';
   CC_SEC = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CC_SEC';
+  SOH_PERCENTAGE = "VEHICLE_MANAGEMENT.LITHIUM_BATTERY.SOH_PERCENTAGE"
 
   selectedVehicleVin: any;
   componentRUL;
@@ -64,8 +66,21 @@ export class VehicleLiionBatteryRulComponent {
   chartDataTemperature: any
   userPrefUnitTemperature: any;
   selectedCustomerSubscription: Subscription;
-    routeSubscription: Subscription;
-    isFirstSubscribe = true;
+  routeSubscription: Subscription;
+  isFirstSubscribe = true;
+  componentData: any;
+  userPrefUnitDistance;
+  kmEnum = 'kilometres';
+  milesEnum = 'miles';
+
+  chartDistanceLabel;
+  chartDistanceLabelSmall;
+  componentName;
+
+  ODOMETER_READING_KILOMETERS: any;
+  KM_SMALL_LABEL: any;
+  MILES_SMALL_LABEL: any;
+  ODOMETER_READING_MILES: any;
 
   @ViewChild('graphDiv') graphDiv: ElementRef;
   @Input() datasetId: any;
@@ -74,13 +89,14 @@ export class VehicleLiionBatteryRulComponent {
   @Input() selectedBatteryTitle: any;
 
   constructor(
-    private batteryRangeControllerService: BatteryRangeControllerService,
     private translateService: TranslateService, 
     private intercom: IntercomService,
     private router: Router, 
     private activatedRoute: ActivatedRoute,
     private changeDetectorRef: ChangeDetectorRef,
-    private lithiumBatteryControllerService: LithiumBatteryControllerService
+    private lithiumBatteryControllerService: LithiumBatteryControllerService,
+    private ngxSpinnerService: NgxSpinnerService,
+    private vehicleResourceService: VehicleResourceService
     ) { }
 
   ngOnDestroy(): void {
@@ -98,12 +114,15 @@ export class VehicleLiionBatteryRulComponent {
       this.selectedVehicleVin = params.get('vin');
       this.componentRUL = params.get('RUL');
       this.remainingLifePercentage = params.get('remainingLifePercentage');
-
+      this.vehicleId = params.get('vehicleId');
+      this.componentName = params.get('selectedRulComponent');
       this.getGraphData(this.selectedVehicleVin);
     });
 
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       if (data && data?.customerId) {
+        
+        this.getComponentRULData(data.customerId);
         if (this.isFirstSubscribe) {
           this.isFirstSubscribe = false;
         } else {
@@ -112,6 +131,15 @@ export class VehicleLiionBatteryRulComponent {
       }
 
     });
+  }
+
+  getComponentRULData(customerId) {
+    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(customerId, this.vehicleId, 1, undefined, undefined, this.componentName).subscribe(res => {
+      this.componentData = res.componentDetailsDTO[0];
+      this.userPrefUnitDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
+      this.chartDistanceLabel = this.userPrefUnitDistance == this.kmEnum ? this.ODOMETER_READING_KILOMETERS : this.ODOMETER_READING_MILES;
+      this.chartDistanceLabelSmall = this.userPrefUnitDistance == this.kmEnum ? this.KM_SMALL_LABEL : this.MILES_SMALL_LABEL;
+    })
   }
 
   // create Data for chart one
@@ -146,19 +174,25 @@ export class VehicleLiionBatteryRulComponent {
   getGraphData(vin) {
 
     this.refreshArray();
+    this.ngxSpinnerService.show();
     // one api call
     this.lithiumBatteryControllerService.getPredectionUsingGET(vin).subscribe((response: any) => {
-      console.log('response', response);
       if (response) {
         this.createDataForChartOneAndTwo(response);
+        this.ngxSpinnerService.hide();
       }
+    },(error) => {
+      this.ngxSpinnerService.hide();
     });
 
     // second api call
     this.lithiumBatteryControllerService.getEDAUsingGET(vin).subscribe((response: any) => {
       if (response) {
         this.createDataForChartthirdAndFouth(response);
+        this.ngxSpinnerService.hide();
       }
+    },(error) => {
+      this.ngxSpinnerService.hide();
     });
   }
 
@@ -417,6 +451,7 @@ export class VehicleLiionBatteryRulComponent {
     const cycle = this.translateService.instant(this.CYCLE);
     const population_avg = this.translateService.instant(this.POPULATION_AVG);
     const range = this.translateService.instant(this.RANGE);
+    const soh_per = this.translateService.instant(this.SOH_PERCENTAGE)
 
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
@@ -467,7 +502,7 @@ export class VehicleLiionBatteryRulComponent {
 
       yAxis: {
         title: {
-          text: 'SOH (%)',
+          text: soh_per,
           margin: 20,
           style: {
             color: '#FFF',
@@ -807,5 +842,17 @@ export class VehicleLiionBatteryRulComponent {
 
 
     return arr;
+  }
+
+  checkRulProgressColor(percentage) {
+    if (percentage > 50) {
+      return "green-color-div";
+    } else if (percentage > 20 && percentage < 51) {
+      return "yellow-color-div";
+    } else if (percentage >= 10 && percentage <= 20) {
+      return "orange-color-div";
+    } else {
+      return "red-color-div";
+    }
   }
 }
