@@ -162,7 +162,7 @@ describe('VehicleEngineOilGasolineRulComponent', () => {
       }
       return of(componentAPIRes);
     }
-  });
+  }); 
 
   let componentAPIRes = {
     "componentDetailsDTO": [{

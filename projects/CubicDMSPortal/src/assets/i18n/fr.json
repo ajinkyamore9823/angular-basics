@@ -3370,6 +3370,14 @@
   "new vehicle list": "Liste des nouveaux véhicules",
   "new vehicle device position list": "Liste des positions des dispositifs des nouveaux véhicules",
   "new gate array list": "Liste des nouveaux ensembles de portes",
-  "new station device position list": "Liste des positions des dispositifs des nouvelles stations"
+  "new station device position list": "Liste des positions des dispositifs des nouvelles stations",
+  "Vehicle Management > Vehicle Monitoring > Summary > Component Status > Engine Oil Diesel": "Gestion de Véhicules > Surveillance de Véhicules > Résumé > État de Composants > Huile de Moteur Diesel",
+  "Vehicle Management > Vehicle Monitoring > Summary > Component Status > Tire": "Gestion de Véhicules > Surveillance de Véhicules > Résumé > État de Composants > Pneu",
+  "Vehicle Management > Vehicle Monitoring > Summary > Component Status > Lithium Ion Battery": "Gestion de Véhicules > Surveillance de Véhicules > Résumé > État de Composants > Batterie au Lithium-Ion",
+  "Vehicle Management > Vehicle Monitoring > Summary > Component Status > Engine Oil Gasoline": "Gestion de Véhicules > Surveillance de Véhicules > Résumé > État de Composants > Huile de Moteur Essence",
+  "Tire":"Pneu",
+  "Lithium Ion Battery":"Batterie au Lithium-Ion",
+  "Engine Oil Gasoline":"Huile de Moteur Essence",
+  "Engine Oil Diesel":"Huile de Moteur Diesel"
 
 }
