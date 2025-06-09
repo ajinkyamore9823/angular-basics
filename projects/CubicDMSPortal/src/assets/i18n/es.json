@@ -3511,5 +3511,14 @@
   "new vehicle list": "Lista de nuevos vehículos",
   "new vehicle device position list": "Lista de posiciones de dispositivos de nuevos vehículos",
   "new gate array list": "Lista de nuevos arrays de compuertas",
-  "new station device position list": "Lista de posiciones de dispositivos de nuevas estaciones"
+  "new station device position list": "Lista de posiciones de dispositivos de nuevas estaciones",
+  "Vehicle Management > Vehicle Monitoring > Summary > Component Status > Engine Oil Diesel": "Gestión de Vehículos > Monitoreo de Vehículos > Resumen > Estado de Componentes > Aceite del Motor Diesel",
+  "Vehicle Management > Vehicle Monitoring > Summary > Component Status > Tire": "Gestión de Vehículos > Monitoreo de Vehículos > Resumen > Estado de Componentes > Llanta",
+  "Vehicle Management > Vehicle Monitoring > Summary > Component Status > Lithium Ion Battery": "Gestión de Vehículos > Monitoreo de Vehículos > Resumen > Estado de Componentes > Batería de Ión de Litio",
+  "Vehicle Management > Vehicle Monitoring > Summary > Component Status > Engine Oil Gasoline": "Gestión de Vehículos > Monitoreo de Vehículos > Resumen > Estado de Componentes > Aceite del Motor Gasolina",
+  "Tire":"Llanta",
+  "Lithium Ion Battery":"Batería de Ión de Litio",
+  "Engine Oil Gasoline":"Aceite del Motor Gasolina",
+  "Engine Oil Diesel":"Aceite del Motor Diesel"
+
 }

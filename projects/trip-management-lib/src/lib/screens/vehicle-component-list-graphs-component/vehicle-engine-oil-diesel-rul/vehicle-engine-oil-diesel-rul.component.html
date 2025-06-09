@@ -6,7 +6,7 @@
   <div class="rul-second-div">
     <div class="rul-life">
       <span class="rul-life-label-span">{{'VEHICLE_MANAGEMENT.COMMON_RUL.REMAINING_USEFUL_LIFE' | translate}}</span>
-      <span class="rul-life-value-span">{{componentRUL}}</span>
+      <span class="rul-life-value-span">{{userPrefUnitDistance == kmEnum ? componentData?.remainingKilometers : componentData?.remainingMiles}}</span>
     </div>
 
     <div class="rul-life">

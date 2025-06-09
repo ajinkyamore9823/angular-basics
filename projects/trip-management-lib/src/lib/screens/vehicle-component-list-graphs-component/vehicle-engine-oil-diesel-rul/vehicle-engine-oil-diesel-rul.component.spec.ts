@@ -6,7 +6,7 @@ import { IntercomService, RouterEventsService } from 'common-lib';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { RouterTestingModule } from '@angular/router/testing';
-import { DieselModelControllerService } from 'api-lib';
+import { DieselModelControllerService, VehicleResourceService } from 'api-lib';
 import { of, Subscription } from 'rxjs';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA, Pipe, PipeTransform } from '@angular/core';
 import { MatInputModule } from '@angular/material/input';
@@ -58,79 +58,112 @@ describe('VehicleEngineOilDieselRulComponent', () => {
   }
 
   const dieselModelControllerServiceStub = () => ({
-      getCyclesUsingGET: (vin, observe = 'body', reportProgress = false) => {
-        if (observe === 'events') {
-          return of({} as HttpEvent<any>);
-        }
-        if (observe === 'response') {
-          return of({ body: ["Cycle 1", "Cycle 2"] } as HttpResponse<any>);
-        }
-        // Default: 'body'
-        return of(["Cycle 1", "Cycle 2"]);
-      },
-      getPredictionResultUsingGET: (cycle, vin, observe = 'body', reportProgress = false) => {
-        if (observe === 'events') {
-          return of({} as HttpEvent<any>);
-        }
-        if (observe === 'response') {
-          return of({ body: predictionRes } as HttpResponse<any>);
-        }
-        // Default: 'body'
-        return of(predictionRes);
-      },
-      getEDAResultUsingGET: (cycle, vin, observe = 'body', reportProgress = false) => {
-        if (observe === 'events') {
-          return of({} as HttpEvent<any>);
-        }
-        if (observe === 'response') {
-          return of({ body: edaRes } as HttpResponse<any>);
-        }
-        // Default: 'body'
-        return of(edaRes);
-      },
-
-    });
-
-    let predictionRes = [
-      {
-        label: "Prediction",
-        labelValue: "PREDICTION",
-        data: {
-          "Cycle 1": [[30.0, 99.10985565], [210.0, 99.26636505]]
-        }
-      },
-      {
-        label: "Actual",
-        labelValue: "ACTUAL",
-        data: {
-          "Cycle 1": [[30.0, 99.10985565], [210.0, 99.26636505]]
-        }
-      },
-    ];
-
-    let edaRes = [
-      {
-        label: "Regeneration Duration",
-        labelValue: "Regeneration_Duration",
-        data: {
-          "Cycle 1": [[75721.5625, 1896.0], [76474.765625, 2176.0]]
-        }
-      },
-      {
-        label: "Ambient Temperature",
-        labelValue: "Ambient_Temperature",
-        data: {
-          "Cycle 1": [[74658.421875, 26.5], [74658.828125, 27.0]]
-        }
-      },
-      {
-        label: "Engine Oil Life",
-        labelValue: "Engine_Oil_Life",
-        data: {
-          "Cycle 1": [[74658.421875, 99.9938960748], [74658.828125, 99.9938960748]]
-        }
+    getCyclesUsingGET: (vin, observe = 'body', reportProgress = false) => {
+      if (observe === 'events') {
+        return of({} as HttpEvent<any>);
       }
-    ];
+      if (observe === 'response') {
+        return of({ body: ["Cycle 1", "Cycle 2"] } as HttpResponse<any>);
+      }
+      // Default: 'body'
+      return of(["Cycle 1", "Cycle 2"]);
+    },
+    getPredictionResultUsingGET: (cycle, vin, observe = 'body', reportProgress = false) => {
+      if (observe === 'events') {
+        return of({} as HttpEvent<any>);
+      }
+      if (observe === 'response') {
+        return of({ body: predictionRes } as HttpResponse<any>);
+      }
+      // Default: 'body'
+      return of(predictionRes);
+    },
+    getEDAResultUsingGET: (cycle, vin, observe = 'body', reportProgress = false) => {
+      if (observe === 'events') {
+        return of({} as HttpEvent<any>);
+      }
+      if (observe === 'response') {
+        return of({ body: edaRes } as HttpResponse<any>);
+      }
+      // Default: 'body'
+      return of(edaRes);
+    },
+
+  });
+
+  let predictionRes = [
+    {
+      label: "Prediction",
+      labelValue: "PREDICTION",
+      data: {
+        "Cycle 1": [[30.0, 99.10985565], [210.0, 99.26636505]]
+      }
+    },
+    {
+      label: "Actual",
+      labelValue: "ACTUAL",
+      data: {
+        "Cycle 1": [[30.0, 99.10985565], [210.0, 99.26636505]]
+      }
+    },
+  ];
+
+  let edaRes = [
+    {
+      label: "Regeneration Duration",
+      labelValue: "Regeneration_Duration",
+      data: {
+        "Cycle 1": [[75721.5625, 1896.0], [76474.765625, 2176.0]]
+      }
+    },
+    {
+      label: "Ambient Temperature",
+      labelValue: "Ambient_Temperature",
+      data: {
+        "Cycle 1": [[74658.421875, 26.5], [74658.828125, 27.0]]
+      }
+    },
+    {
+      label: "Engine Oil Life",
+      labelValue: "Engine_Oil_Life",
+      data: {
+        "Cycle 1": [[74658.421875, 99.9938960748], [74658.828125, 99.9938960748]]
+      }
+    }
+  ];
+
+  const vehicleResourceServiceStub = () => ({
+    getVehicleComponentsByVehicleIdUsingGET: (customerId: number, vehicleId: number, limit?: number, sortType?: string, statusFilter?: string, componentFilter?: string, observe = 'body', reportProgress = false) => {
+      if (observe === 'events') {
+        return of({} as HttpEvent<any>);
+      }
+      if (observe === 'response') {
+        return of({ body: componentAPIRes } as HttpResponse<any>);
+      }
+      return of(componentAPIRes);
+    }
+  });
+
+  let componentAPIRes = {
+    "componentDetailsDTO": [{
+      "componentName": "Engine Oil ",
+      "version": "Advance AI",
+      "remainingLifePercentage": 14,
+      "status": "Bad",
+      "remainingKilometers": "800 kilometres / 34 Days",
+      "remainingMiles": "497 Miles / 34 Days",
+      "vehicleId": 27,
+      "vin": "1F9VZ23S9A5903540"
+    }],
+    "goodComponentsCount": 0,
+    "badComponentsCount": 1,
+    "okComponentsCount": 0,
+    "criticalComponentsCount": 0,
+    "userPrefUnitDistance": "kilometres",
+    "systemDefaultUnitDistance": "miles",
+    "displayUnitDistance": "Kilometres"
+  }
+
 
 
 
@@ -175,13 +208,15 @@ describe('VehicleEngineOilDieselRulComponent', () => {
 
     TestBed.configureTestingModule({
       imports: [RouterTestingModule, FormsModule, ReactiveFormsModule, MatFormFieldModule,
-        MatInputModule,MatSelectModule,NoopAnimationsModule
+        MatInputModule, MatSelectModule, NoopAnimationsModule
       ],
       declarations: [VehicleEngineOilDieselRulComponent, MockTranslatePipe],
       providers: [
         { provide: TranslateService, useFactory: translateServiceStub },
         { provide: IntercomService, useFactory: intercomServiceStub },
         { provide: DieselModelControllerService, useFactory: dieselModelControllerServiceStub },
+        { provide: VehicleResourceService, useFactory: vehicleResourceServiceStub },
+
         {
           provide: NG_VALUE_ACCESSOR,
           multi: true,
@@ -275,7 +310,7 @@ describe('VehicleEngineOilDieselRulComponent', () => {
 
     spyOn(dieselService, 'getPredictionResultUsingGET').and.callFake((
       vin: any,
-      cycle:any,
+      cycle: any,
       observe?: 'body' | 'response' | 'events',
       reportProgress?: boolean
     ): any => {
@@ -297,68 +332,68 @@ describe('VehicleEngineOilDieselRulComponent', () => {
   });
 
 
-it('should reset chart data arrays and call getChartData on onCycleChange', () => {
-  // Arrange: set chart data arrays with dummy data
-  component.chartOneActualData = [1];
-  component.chartOnePredictionData = [2];
-  component.chartOneStandardData = [3];
-  component.chartTwoEngineOilData = [4];
-  component.chartTwoAmbientTemperatureData = [5];
-  component.chartTwoRegenerationData = [6];
+  it('should reset chart data arrays and call getChartData on onCycleChange', () => {
+    // Arrange: set chart data arrays with dummy data
+    component.chartOneActualData = [1];
+    component.chartOnePredictionData = [2];
+    component.chartOneStandardData = [3];
+    component.chartTwoEngineOilData = [4];
+    component.chartTwoAmbientTemperatureData = [5];
+    component.chartTwoRegenerationData = [6];
 
-  component.rulForm = formBuilder.group({
-    selectedCycle: [{ value: 'Cycle 1' }]
+    component.rulForm = formBuilder.group({
+      selectedCycle: [{ value: 'Cycle 1' }]
+    });
+    component.selectedVehicleVin = 'VIN123';
+
+    spyOn(component, 'getChartData');
+
+    component.onCycleChange();
+
   });
-  component.selectedVehicleVin = 'VIN123';
-
-  spyOn(component, 'getChartData');
-
-  component.onCycleChange();
-
-});
 
 
 
-it('should populate chart data arrays correctly in createPredictionGraphDataForMultipleCycle', () => {
-  component.actualEnum = 'ACTUAL';
-  component.predictionEnum = 'PREDICTION';
-  component.chartOneActualData = [];
-  component.chartOnePredictionData = [];
-  component.chartOneStandardData = [];
+  it('should populate chart data arrays correctly in createPredictionGraphDataForMultipleCycle', () => {
+    component.actualEnum = 'ACTUAL';
+    component.predictionEnum = 'PREDICTION';
+    component.chartOneActualData = [];
+    component.chartOnePredictionData = [];
+    component.chartOneStandardData = [];
 
-  component.cycleArray = [
-    { value: 'all', label: 'All Cycles' },
-    { value: 'Cycle 1', label: 'Cycle 1' },
-  ];
+    component.cycleArray = [
+      { value: 'all', label: 'All Cycles' },
+      { value: 'Cycle 1', label: 'Cycle 1' },
+    ];
 
-  const response = predictionRes;
+    const response = predictionRes;
 
-  component.createPredictionGraphDataForMultipleCycle(response);
+    component.createPredictionGraphDataForMultipleCycle(response);
 
-});
+  });
 
 
-it('should populate chartTwo* arrays and call createGraphTemperatureViscosity in createDataForTemperatureForMultipleCycle', () => {
-  component.ambientEnum = 'Ambient_Temperature';
-  component.engineOilEnum = 'Engine_Oil_Life';
-  component.regenerationEnum = 'Regeneration_Duration';
+  it('should populate chartTwo* arrays and call createGraphTemperatureViscosity in createDataForTemperatureForMultipleCycle', () => {
+    component.ambientEnum = 'Ambient_Temperature';
+    component.engineOilEnum = 'Engine_Oil_Life';
+    component.regenerationEnum = 'Regeneration_Duration';
 
-  component.chartTwoAmbientTemperatureData = [];
-  component.chartTwoEngineOilData = [];
-  component.chartTwoRegenerationData = [];
+    component.chartTwoAmbientTemperatureData = [];
+    component.chartTwoEngineOilData = [];
+    component.chartTwoRegenerationData = [];
 
-  component.cycleArray = [
-    { value: 'all', label: 'All Cycles' },
-    { value: 'Cycle 1', label: 'Cycle 1' }
-  ];
+    component.cycleArray = [
+      { value: 'all', label: 'All Cycles' },
+      { value: 'Cycle 1', label: 'Cycle 1' }
+    ];
 
-  const response = edaRes;
+    const response = edaRes;
 
-  spyOn(component, 'createGraphTemperatureViscosity');
+    spyOn(component, 'createGraphTemperatureViscosity');
 
-  component.createDataForTemperatureForMultipleCycle(response);
+    component.createDataForTemperatureForMultipleCycle(response);
 
-});
+  });
 
 
 

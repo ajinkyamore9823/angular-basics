@@ -1,7 +1,7 @@
 import { AfterContentChecked, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import * as Highcharts from 'highcharts';
-import { DieselModelControllerService } from 'api-lib';
+import { DieselModelControllerService, VehicleResourceService } from 'api-lib';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { TranslateService } from '@ngx-translate/core';
@@ -20,6 +20,16 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
   engineOilEnum = 'Engine_Oil_Life';
   regenerationEnum = 'Regeneration_Duration';
 
+  kmEnum = 'kilometres';
+  milesEnum = 'miles';
+
+  chartDistanceLabel;
+  chartDistanceLabelSmall;
+  vehicleId;
+  componentName;
+
+
+
   cycleArray = [];
   rulForm: FormGroup;
   selectedVehicleVin: any;
@@ -33,8 +43,16 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
   chartTwoAmbientTemperatureData = [];
   chartTwoRegenerationData = [];
 
+  componentData: any;
+  userPrefUnitDistance;
+
+
   ALL_CYCLES: any;
   ODOMETER_READING_KILOMETERS: any;
+  ODOMETER_READING_MILES: any;
+  KM_SMALL_LABEL: any;
+  MILES_SMALL_LABEL: any;
+
   ENGINE_OIL_LIFE_IN_PERCENT: any;
   ACTUAL: any;
   ODOMETER_READING: any;
@@ -56,6 +74,7 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
     private activatedRoute: ActivatedRoute,
     private changeDetectorRef: ChangeDetectorRef,
     private intercom: IntercomService,
+    private vehicleResourceService: VehicleResourceService,
     private router: Router) {
     this.createForm();
   }
@@ -69,9 +88,37 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
     }
   }
 
+  ngOnInit(): void {
+
+    this.routeSubscription = this.activatedRoute.queryParamMap.subscribe((params: any) => {
+      this.selectedVehicleVin = params.get('vin');
+      this.componentRUL = params.get('RUL');
+      this.remainingLifePercentage = params.get('remainingLifePercentage');
+      this.vehicleId = params.get('vehicleId');
+      this.componentName = params.get('selectedRulComponent');
+
+      this.getCycleData(this.selectedVehicleVin);
+    });
+
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if (data && data?.customerId) {
+        this.getComponentRULData(data.customerId);
+        if (this.isFirstSubscribe) {
+          this.isFirstSubscribe = false;
+        } else {
+          this.router.navigateByUrl('/screens/vehicle-mgmt/vehicle-monitoring');
+        }
+      }
+
+    });
+  }
+
   ngAfterContentChecked(): void {
     this.ALL_CYCLES = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ALL_CYCLES');
+    this.ODOMETER_READING_MILES = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ODOMETER_READING_MILES');
     this.ODOMETER_READING_KILOMETERS = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ODOMETER_READING_KILOMETERS');
+    this.KM_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.KM_SMALL_LABEL');
+    this.MILES_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.MILES_SMALL_LABEL');
     this.ENGINE_OIL_LIFE_IN_PERCENT = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ENGINE_OIL_LIFE_IN_PERCENT');
     this.ACTUAL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ACTUAL');
     this.ODOMETER_READING = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ODOMETER_READING');
@@ -84,28 +131,15 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
     this.SERVICE_MANUAL = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.SERVICE_MANUAL');
   }
 
-  ngOnInit(): void {
-
-    this.routeSubscription = this.activatedRoute.queryParamMap.subscribe((params: any) => {
-      this.selectedVehicleVin = params.get('vin');
-      this.componentRUL = params.get('RUL');
-      this.remainingLifePercentage = params.get('remainingLifePercentage');
-
-      this.getCycleData(this.selectedVehicleVin);
+  getComponentRULData(customerId) {
+    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(customerId, this.vehicleId, 1, undefined, undefined, this.componentName).subscribe(res => {
+      this.componentData = res.componentDetailsDTO[0];
+      this.userPrefUnitDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
+      this.chartDistanceLabel = this.userPrefUnitDistance == this.kmEnum ? this.ODOMETER_READING_KILOMETERS : this.ODOMETER_READING_MILES;
+      this.chartDistanceLabelSmall = this.userPrefUnitDistance == this.kmEnum ? this.KM_SMALL_LABEL : this.MILES_SMALL_LABEL;
     });
-
-    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
-      if (data && data?.customerId) {
-        if (this.isFirstSubscribe) {
-          this.isFirstSubscribe = false;
-        } else {
-          this.router.navigateByUrl('/screens/vehicle-mgmt/vehicle-monitoring');
-        }
-      }
-
-    });
-
   }
+
 
   createForm() {
     this.rulForm = this.formBuilder.group({
@@ -195,10 +229,10 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
 
 
   createPredictionGraphData(response, cycle) {
-    let chartOneActualDataObj = response.filter(ele => ele.labelValue	 === this.actualEnum)[0]?.data;
+    let chartOneActualDataObj = response.filter(ele => ele.labelValue === this.actualEnum)[0]?.data;
     this.chartOneActualData = chartOneActualDataObj[cycle];
 
-    let chartOnePredictionDataObj = response.filter(ele => ele.labelValue	 === this.predictionEnum)[0]?.data;
+    let chartOnePredictionDataObj = response.filter(ele => ele.labelValue === this.predictionEnum)[0]?.data;
     this.chartOnePredictionData = chartOnePredictionDataObj[cycle];
 
 
@@ -211,8 +245,8 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
   }
 
   createPredictionGraphDataForMultipleCycle(response) {
-    let chartOneActualDataObj = response.filter(ele => ele.labelValue	 === this.actualEnum)[0]?.data;
-    let chartOnePredictionDataObj = response.filter(ele => ele.labelValue	 === this.predictionEnum)[0]?.data;
+    let chartOneActualDataObj = response.filter(ele => ele.labelValue === this.actualEnum)[0]?.data;
+    let chartOnePredictionDataObj = response.filter(ele => ele.labelValue === this.predictionEnum)[0]?.data;
 
     let cycleKeys = [...this.cycleArray.map(ele => ele.value)];
     cycleKeys.splice(0, 1);
@@ -252,13 +286,13 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
 
 
   createDataForTemperature(response, cycle) {
-    let ambientObj = response.filter(ele => ele.labelValue	 === this.ambientEnum)[0]?.data;
+    let ambientObj = response.filter(ele => ele.labelValue === this.ambientEnum)[0]?.data;
     this.chartTwoAmbientTemperatureData = ambientObj[cycle];
 
-    let engineOilObj = response.filter(ele => ele.labelValue	 === this.engineOilEnum)[0]?.data;
+    let engineOilObj = response.filter(ele => ele.labelValue === this.engineOilEnum)[0]?.data;
     this.chartTwoEngineOilData = engineOilObj[cycle];
 
-    let regenerationObj = response.filter(ele => ele.labelValue	 === this.regenerationEnum)[0]?.data;
+    let regenerationObj = response.filter(ele => ele.labelValue === this.regenerationEnum)[0]?.data;
     this.chartTwoRegenerationData = regenerationObj[cycle];
 
     this.createGraphTemperatureViscosity(this.chartTwoRegenerationData, this.chartTwoAmbientTemperatureData, this.chartTwoEngineOilData);
@@ -266,9 +300,9 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
 
   createDataForTemperatureForMultipleCycle(response) {
 
-    let ambientObj = response.filter(ele => ele.labelValue	 === this.ambientEnum)[0]?.data;
-    let engineOilObj = response.filter(ele => ele.labelValue	 === this.engineOilEnum)[0]?.data;
-    let regenerationObj = response.filter(ele => ele.labelValue	 === this.regenerationEnum)[0]?.data;
+    let ambientObj = response.filter(ele => ele.labelValue === this.ambientEnum)[0]?.data;
+    let engineOilObj = response.filter(ele => ele.labelValue === this.engineOilEnum)[0]?.data;
+    let regenerationObj = response.filter(ele => ele.labelValue === this.regenerationEnum)[0]?.data;
 
     let cycleKeys = [...this.cycleArray.map(ele => ele.value)];
     cycleKeys.splice(0, 1);
@@ -333,7 +367,7 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
         lineColor: '#3C3F42',
         lineWidth: 2,
         title: {
-          text: this.ODOMETER_READING_KILOMETERS,
+          text: this.chartDistanceLabel,
           margin: 20,
           style: {
             color: '#FFF',
@@ -431,6 +465,7 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
           custom: {
             xAxisLabelForTooltip: this.ODOMETER_READING,
             yAxisLabelForTooltip: this.ENGINE_OIL_LIFE,
+            chartDistanceLabelSmall: this.chartDistanceLabelSmall
           },
 
         },
@@ -473,7 +508,7 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
           return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
             `<span style="font-size: 14px;">${this.series.options.custom.yAxisLabelForTooltip}: <b>${Highcharts.numberFormat(this.y, 2)} %</b></span><br>` +
             `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
-            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${this.x} Km </b></span>`;
+            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0,undefined,',')} ${this.series.options.custom.chartDistanceLabelSmall} </b></span>`;
         }
       }
     }
@@ -524,7 +559,7 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
         lineColor: '#3C3F42',
         lineWidth: 2,
         title: {
-          text: this.ODOMETER_READING_KILOMETERS,
+          text: this.chartDistanceLabel,
           margin: 20,
           style: {
             color: '#FFF',

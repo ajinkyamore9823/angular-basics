@@ -85,7 +85,7 @@
       {{'VEHICLE_MANAGEMENT.COMMON_RUL.PREDICTION_VS_ACTUAL_REMAINING_USEFUL_LIFE' | translate}}
     </div>
 
-    <div class="colour-info-div">
+    <div class="colour-info-div" *ngIf="graphOnePredictionDataArray?.length">
       <div class="legend-top-div">
         <div class="legend-like-div red-color-div"> </div>
         <div class="vt-legend-text"> {{'VEHICLE_MANAGEMENT.COMMON_RUL.BELOW_10_PERCENT_CRITICAL' | translate}} </div>
@@ -120,17 +120,17 @@
     {{'VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.CHANGE_IN_OIL_PRESSURE' | translate}}
   </div>
 
-  <div class="engine-second-chart-sublabel">
+  <div *ngIf="chartTwoOilPresureData?.length" class="engine-second-chart-sublabel">
     {{'VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.MOVING_AVG_DATA' | translate}}
   </div>
 
   <div *ngIf="chartTwoOilPresureData?.length" id="engine-gasoline-rul-graph-2"></div>
 
-  <div *ngIf="!chartTwoOilPresureData?.length" class="no-data-rul">
+  <div *ngIf="!chartTwoOilPresureData?.length" class="no-data-rul rul-no-data-padding">
     {{'COMMON.NO_DATA_FOUND' | translate }}
   </div>
 
-  <div class="engine-graph-2-description">
+  <div *ngIf="chartTwoOilPresureData?.length" class="engine-graph-2-description">
     {{'VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.OIL_PRESSURE_MESSAGE' | translate}}
   </div>
 </div>
@@ -140,17 +140,17 @@
     {{'VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.CHANGE_IN_OIL_TEMPERATURE' | translate}}
   </div>
 
-  <div class="engine-second-chart-sublabel">
+  <div *ngIf="chartThirdOilTemperatureData?.length" class="engine-second-chart-sublabel">
     {{'VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.MOVING_AVG_DATA' | translate}}
   </div>
 
   <div *ngIf="chartThirdOilTemperatureData?.length" id="engine-gasoline-rul-graph-3"></div>
 
-  <div *ngIf="!chartThirdOilTemperatureData?.length" class="no-data-rul">
+  <div *ngIf="!chartThirdOilTemperatureData?.length" class="no-data-rul rul-no-data-padding">
     {{'COMMON.NO_DATA_FOUND' | translate }}
   </div>
 
-  <div class="engine-graph-2-description">
+  <div *ngIf="chartThirdOilTemperatureData?.length" class="engine-graph-2-description">
     {{'VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.OIL_TEMP_MESSAGE' | translate}}
   </div>
 </div>
