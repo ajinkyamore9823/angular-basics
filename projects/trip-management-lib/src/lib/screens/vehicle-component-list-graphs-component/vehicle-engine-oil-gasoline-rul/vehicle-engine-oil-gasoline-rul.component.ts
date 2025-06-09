@@ -129,7 +129,6 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
 
   getComponentRULData(customerId) {
     this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(customerId, this.vehicleId, 1, undefined, undefined, this.componentName).subscribe(res => {
-      console.log(res);
       this.componentData = res.componentDetailsDTO[0];
       this.userPrefUnitDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
       this.chartDistanceLabel = this.userPrefUnitDistance == this.kmEnum ? this.ODOMETER_READING_KILOMETERS : this.ODOMETER_READING_MILES;

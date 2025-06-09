@@ -9,8 +9,7 @@ import { Subscription } from 'rxjs';
   styleUrls: ['./vehicle-component-main-page.component.scss']
 })
 export class VehicleComponentMainPageComponent implements OnInit {
-  pageTitle = 'Vehicle Monitoring';
-  breadcrumb = 'Vehicle Monitoring > summary > Component List > Tire';
+  breadcrumb = 'Vehicle Management > Vehicle Monitoring > Summary > Component Status > Tire';
   mainContentOptions = {
     tabs: ['Tire']
   };
@@ -40,13 +39,12 @@ export class VehicleComponentMainPageComponent implements OnInit {
       this.fleetId = params.get('fleetId');
       this.searchTextVin = params.get('searchVin');
       this.selectedVehicleComponent = params.get('selectedRulComponent');
-      console.log('this.selectedVehicleComponent',this.selectedVehicleComponent);
       
 
       this.mainContentOptions = {
         tabs: [this.selectedVehicleComponent]
       };
-      this.breadcrumb = `Vehicle Monitoring > summary > Component List > ${this.selectedVehicleComponent}`;
+      this.breadcrumb = `Vehicle Management > Vehicle Monitoring > Summary > Component Status > ${this.selectedVehicleComponent}`;
 
       this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
         if (data && data?.customerId) {

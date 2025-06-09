@@ -3373,6 +3373,14 @@
   "new vehicle list": "New vehicle List",
   "new vehicle device position list": "New vehicle device position List",
   "new gate array list": "New gate array List",
-  "new station device position list": "New station device position List"
+  "new station device position list": "New station device position List",
+  "Vehicle Management > Vehicle Monitoring > Summary > Component Status > Engine Oil Diesel":"Vehicle Management > Vehicle Monitoring > Summary > Component Status > Engine Oil Diesel",
+  "Vehicle Management > Vehicle Monitoring > Summary > Component Status > Tire":"Vehicle Management > Vehicle Monitoring > Summary > Component Status > Tire",
+  "Vehicle Management > Vehicle Monitoring > Summary > Component Status > Lithium Ion Battery":"Vehicle Management > Vehicle Monitoring > Summary > Component Status > Lithium Ion Battery",
+  "Vehicle Management > Vehicle Monitoring > Summary > Component Status > Engine Oil Gasoline":"Vehicle Management > Vehicle Monitoring > Summary > Component Status > Engine Oil Gasoline",
+  "Tire":"Tire",
+  "Lithium Ion Battery":"Lithium Ion Battery",
+  "Engine Oil Gasoline":"Engine Oil Gasoline",
+  "Engine Oil Diesel":"Engine Oil Diesel"
 
 }
