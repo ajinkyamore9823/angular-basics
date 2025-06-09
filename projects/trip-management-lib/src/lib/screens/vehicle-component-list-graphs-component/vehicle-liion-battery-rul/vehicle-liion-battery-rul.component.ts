@@ -5,6 +5,7 @@ import * as Highcharts from 'highcharts';
 import { Subscription } from 'rxjs';
 import { IntercomService } from 'common-lib';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'lib-vehicle-liion-battery-rul',
@@ -49,6 +50,7 @@ export class VehicleLiionBatteryRulComponent {
   TEMPERATURE_FAHRENHEIT = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.TEMPERATURE_FAHRENHEIT';
   CC_DEGRADATION = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CC_DEGRADATION';
   CC_SEC = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CC_SEC';
+  SOH_PERCENTAGE = "VEHICLE_MANAGEMENT.LITHIUM_BATTERY.SOH_PERCENTAGE"
 
   selectedVehicleVin: any;
   componentRUL;
@@ -74,13 +76,13 @@ export class VehicleLiionBatteryRulComponent {
   @Input() selectedBatteryTitle: any;
 
   constructor(
-    private batteryRangeControllerService: BatteryRangeControllerService,
     private translateService: TranslateService, 
     private intercom: IntercomService,
     private router: Router, 
     private activatedRoute: ActivatedRoute,
     private changeDetectorRef: ChangeDetectorRef,
-    private lithiumBatteryControllerService: LithiumBatteryControllerService
+    private lithiumBatteryControllerService: LithiumBatteryControllerService,
+    private ngxSpinnerService: NgxSpinnerService,
     ) { }
 
   ngOnDestroy(): void {
@@ -146,19 +148,26 @@ export class VehicleLiionBatteryRulComponent {
   getGraphData(vin) {
 
     this.refreshArray();
+    this.ngxSpinnerService.show();
     // one api call
     this.lithiumBatteryControllerService.getPredectionUsingGET(vin).subscribe((response: any) => {
       console.log('response', response);
       if (response) {
         this.createDataForChartOneAndTwo(response);
+        this.ngxSpinnerService.hide();
       }
+    },(error) => {
+      this.ngxSpinnerService.hide();
     });
 
     // second api call
     this.lithiumBatteryControllerService.getEDAUsingGET(vin).subscribe((response: any) => {
       if (response) {
         this.createDataForChartthirdAndFouth(response);
+        this.ngxSpinnerService.hide();
       }
+    },(error) => {
+      this.ngxSpinnerService.hide();
     });
   }
 
@@ -417,6 +426,7 @@ export class VehicleLiionBatteryRulComponent {
     const cycle = this.translateService.instant(this.CYCLE);
     const population_avg = this.translateService.instant(this.POPULATION_AVG);
     const range = this.translateService.instant(this.RANGE);
+    const soh_per = this.translateService.instant(this.SOH_PERCENTAGE)
 
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
@@ -467,7 +477,7 @@ export class VehicleLiionBatteryRulComponent {
 
       yAxis: {
         title: {
-          text: 'SOH (%)',
+          text: soh_per,
           margin: 20,
           style: {
             color: '#FFF',
