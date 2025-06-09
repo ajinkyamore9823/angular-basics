@@ -808,4 +808,16 @@ export class VehicleLiionBatteryRulComponent {
 
     return arr;
   }
+
+  checkRulProgressColor(percentage) {
+    if (percentage > 50) {
+      return "green-color-div";
+    } else if (percentage > 20 && percentage < 51) {
+      return "yellow-color-div";
+    } else if (percentage >= 10 && percentage <= 20) {
+      return "orange-color-div";
+    } else {
+      return "red-color-div";
+    }
+  }
 }

@@ -1,22 +1,22 @@
 <div class="rul-heading-div">
   <div class="rul-heading">
     <span class="label-span-heading">High Voltage Battery</span>
-    <span class="label-value-span">VIN: 1N4AL11D96C260042</span>
+    <span class="label-value-span">{{'VEHICLE_MANAGEMENT.COMMON_RUL.VIN' | translate}}: {{selectedVehicleVin}}</span>
   </div>
   <div class="rul-second-div">
     <div class="rul-life">
-      <span class="rul-life-label-span">REMAINING USEFUL LIFE</span>
-      <span class="rul-life-value-span">50 Kilometres</span>
+      <span class="rul-life-label-span">{{'VEHICLE_MANAGEMENT.COMMON_RUL.REMAINING_USEFUL_LIFE' | translate}}</span>
+      <span class="rul-life-value-span">{{componentRUL}}</span>
     </div>
 
     <div class="rul-life">
       <div class="rul-life-label-span">
-        HEALTH STATUS
+        {{'VEHICLE_MANAGEMENT.COMMON_RUL.HEALTH_STATUS' | translate}}
       </div>
       <div class="rul-progress-status-div">
-        <span class="rul-life-value-span">70%</span>
+        <span class="rul-life-value-span">{{remainingLifePercentage}}%</span>
         <div class="rul-progress">
-          <div class="rul-progress-bar" [style.width.%]="70"></div>
+          <div class="rul-progress-bar" [ngClass]="checkRulProgressColor(remainingLifePercentage)" [style.width.%]="remainingLifePercentage"></div>
         </div>
       </div>
 
