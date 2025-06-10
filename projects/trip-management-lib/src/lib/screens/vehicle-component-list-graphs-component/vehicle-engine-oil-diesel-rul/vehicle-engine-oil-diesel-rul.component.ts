@@ -5,7 +5,7 @@ import { DieselModelControllerService, VehicleResourceService } from 'api-lib';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { TranslateService } from '@ngx-translate/core';
-import { skip, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { IntercomService } from 'common-lib';
 
 @Component({
@@ -22,9 +22,12 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
 
   kmEnum = 'kilometres';
   milesEnum = 'miles';
+  fahrenheitEnum = 'fahrenheit';
+  celsiusEnum = 'celsius';
 
   chartDistanceLabel;
   chartDistanceLabelSmall;
+  chartTemperatureLabel;
   vehicleId;
   componentName;
 
@@ -45,6 +48,7 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
 
   componentData: any;
   userPrefUnitDistance;
+  userPrefUnitTemperature;
 
 
   ALL_CYCLES: any;
@@ -61,6 +65,7 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
   STANDARD: any;
   REGENERATION_DURATION_SEC: any;
   AMBIENT_TEMPERATURE_IN_C: any;
+  AMBIENT_TEMPERATURE_IN_F: any;
   AMBIENT_TEMPERATURE: any;
   SERVICE_MANUAL: any;
   selectedCustomerSubscription: Subscription;
@@ -127,18 +132,23 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
     this.STANDARD = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.STANDARD');
     this.REGENERATION_DURATION_SEC = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.REGENERATION_DURATION_SEC');
     this.AMBIENT_TEMPERATURE_IN_C = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.AMBIENT_TEMPERATURE_IN_C');
+    this.AMBIENT_TEMPERATURE_IN_F = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.AMBIENT_TEMPERATURE_IN_F');
     this.AMBIENT_TEMPERATURE = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.AMBIENT_TEMPERATURE');
     this.SERVICE_MANUAL = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.SERVICE_MANUAL');
   }
 
   getComponentRULData(customerId) {
-    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(customerId, this.vehicleId, 1, undefined, undefined, this.componentName).subscribe(res => {
+    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(customerId, this.vehicleId, 1, undefined, undefined, this.componentName).subscribe((res: any) => {
       this.componentData = res.componentDetailsDTO[0];
-      this.userPrefUnitDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
+      this.userPrefUnitDistance = res.userPrefUnitDTO.userPrefUnitDTO.DISTANCE;
       this.chartDistanceLabel = this.userPrefUnitDistance == this.kmEnum ? this.ODOMETER_READING_KILOMETERS : this.ODOMETER_READING_MILES;
       this.chartDistanceLabelSmall = this.userPrefUnitDistance == this.kmEnum ? this.KM_SMALL_LABEL : this.MILES_SMALL_LABEL;
+
+      this.userPrefUnitTemperature = res.userPrefUnitDTO.userPrefUnitDTO.TEMPERATURE;
+      this.chartTemperatureLabel = this.userPrefUnitTemperature == this.fahrenheitEnum ? this.AMBIENT_TEMPERATURE_IN_F : this.AMBIENT_TEMPERATURE_IN_C;
     });
   }
+
 
 
   createForm() {
@@ -508,7 +518,8 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
           return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
             `<span style="font-size: 14px;">${this.series.options.custom.yAxisLabelForTooltip}: <b>${Highcharts.numberFormat(this.y, 2)} %</b></span><br>` +
             `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
-            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0,undefined,',')} ${this.series.options.custom.chartDistanceLabelSmall} </b></span>`;
+            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0, undefined, ',')} ${this.series.options.custom.chartDistanceLabelSmall} </b></span>`;
+
         }
       }
     }
@@ -640,7 +651,7 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
           gridLineWidth: .6,
 
           title: {
-            text: this.AMBIENT_TEMPERATURE_IN_C,
+            text: this.chartTemperatureLabel,
             rotation: 270,
             margin: 25,
             style: {
