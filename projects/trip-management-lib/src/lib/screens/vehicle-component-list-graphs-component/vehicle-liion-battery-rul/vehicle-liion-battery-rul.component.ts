@@ -42,12 +42,12 @@ export class VehicleLiionBatteryRulComponent {
   PREDICTED_RUL = 'DATA_SCIENCE.LI_ION_BATTERY.PREDICTED_RUL';
 
   STATE_OF_HEALTH = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.STATE_OF_HEALTH';
-  CYCLE = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CYCLE';
-  POPULATION_AVG = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.POPULATION_AVG';
-  RANGE = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.RANGE';
-  TEMP_VARIATION = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.TEMP_VARIATION';
-  TEMPERATURE_CELCIUS = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.TEMPERATURE_CELCIUS';
-  TEMPERATURE_FAHRENHEIT = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.TEMPERATURE_FAHRENHEIT';
+  CYCLE ;
+  POPULATION_AVG;
+  RANGE;
+  TEMP_VARIATION ;
+  TEMPERATURE_CELCIUS ;
+  TEMPERATURE_FAHRENHEIT;
   CC_DEGRADATION = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CC_DEGRADATION';
   CC_SEC = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CC_SEC';
   SOH_PERCENTAGE = "VEHICLE_MANAGEMENT.LITHIUM_BATTERY.SOH_PERCENTAGE"
@@ -73,14 +73,23 @@ export class VehicleLiionBatteryRulComponent {
   kmEnum = 'kilometres';
   milesEnum = 'miles';
 
+  fahrenheitEnum = 'fahrenheit';
+  celsiusEnum = 'celsius';
+
   chartDistanceLabel;
   chartDistanceLabelSmall;
+  chartTemperatureLabel;
+  chartTemperatureLabelSmall;
   componentName;
 
   ODOMETER_READING_KILOMETERS: any;
   KM_SMALL_LABEL: any;
   MILES_SMALL_LABEL: any;
   ODOMETER_READING_MILES: any;
+  OIL_TEMPERATURE_IN_F: any;
+  OIL_TEMPERATURE: any;
+  CELSIUS_SMALL_LABEL: any;
+  FAHRENHEIT_SMALL_LABEL: any;
 
   @ViewChild('graphDiv') graphDiv: ElementRef;
   @Input() datasetId: any;
@@ -106,6 +115,26 @@ export class VehicleLiionBatteryRulComponent {
     if (this.selectedCustomerSubscription) {
       this.selectedCustomerSubscription.unsubscribe();
     }
+  }
+
+  ngAfterContentChecked(): void {
+
+
+    this.TEMP_VARIATION = this.translateService.instant('DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.TEMP_VARIATION');
+    this.CYCLE = this.translateService.instant('DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CYCLE');
+    this.RANGE = this.translateService.instant('DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.RANGE');
+    this.POPULATION_AVG = this.translateService.instant('DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.POPULATION_AVG');
+
+    this.ODOMETER_READING_MILES = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ODOMETER_READING_MILES');
+    this.ODOMETER_READING_KILOMETERS = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ODOMETER_READING_KILOMETERS');
+    this.KM_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.KM_SMALL_LABEL');
+    this.MILES_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.MILES_SMALL_LABEL');
+    this.ACTUAL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ACTUAL');
+    
+    this.CELSIUS_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.CELSIUS_SMALL_LABEL');
+    this.FAHRENHEIT_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.FAHRENHEIT_SMALL_LABEL');
+    this.TEMPERATURE_CELCIUS = this.translateService.instant('VEHICLE_MANAGEMENT.LITHIUM_BATTERY.TEMPERATURE_CELCIUS');
+    this.TEMPERATURE_FAHRENHEIT = this.translateService.instant('VEHICLE_MANAGEMENT.LITHIUM_BATTERY.TEMPERATURE_FAHRENHEIT');
   }
 
   ngOnInit() {
@@ -134,11 +163,15 @@ export class VehicleLiionBatteryRulComponent {
   }
 
   getComponentRULData(customerId) {
-    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(customerId, this.vehicleId, 1, undefined, undefined, this.componentName).subscribe(res => {
+    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(customerId, this.vehicleId, 1, undefined, undefined, this.componentName).subscribe((res: any) => {
       this.componentData = res.componentDetailsDTO[0];
-      this.userPrefUnitDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
+      this.userPrefUnitDistance = res.userPrefUnitDTO.userPrefUnitDTO.DISTANCE;
       this.chartDistanceLabel = this.userPrefUnitDistance == this.kmEnum ? this.ODOMETER_READING_KILOMETERS : this.ODOMETER_READING_MILES;
       this.chartDistanceLabelSmall = this.userPrefUnitDistance == this.kmEnum ? this.KM_SMALL_LABEL : this.MILES_SMALL_LABEL;
+
+      this.userPrefUnitTemperature = res.userPrefUnitDTO.userPrefUnitDTO.TEMPERATURE;
+      this.chartTemperatureLabel = this.userPrefUnitTemperature == this.fahrenheitEnum ? this.TEMPERATURE_FAHRENHEIT : this.TEMPERATURE_CELCIUS;
+      this.chartTemperatureLabelSmall = this.userPrefUnitTemperature == this.fahrenheitEnum ? this.FAHRENHEIT_SMALL_LABEL : this.CELSIUS_SMALL_LABEL;
     })
   }
 
@@ -571,17 +604,6 @@ export class VehicleLiionBatteryRulComponent {
   // graph fourth
   createChartForTemperature() {
     this.changeDetectorRef.detectChanges();
-    let temperatureTitle = '';
-
-    if (this.userPrefUnitTemperature === 'celsius') {
-      temperatureTitle = this.translateService.instant(this.TEMPERATURE_CELCIUS);
-    } else {
-      temperatureTitle = this.translateService.instant(this.TEMPERATURE_FAHRENHEIT);
-    }
-    const temp_variation = this.translateService.instant(this.TEMP_VARIATION);
-    const cycle = this.translateService.instant(this.CYCLE);
-    const range = this.translateService.instant(this.RANGE);
-    const population_avg = this.translateService.instant(this.POPULATION_AVG);
 
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
@@ -612,7 +634,7 @@ export class VehicleLiionBatteryRulComponent {
       xAxis: {
         // max: this.chartDataTemperature.length + 50,
         title: {
-          text: cycle,
+          text: this.CYCLE,
           margin: 20,
           style: {
             color: '#FFF',
@@ -633,7 +655,7 @@ export class VehicleLiionBatteryRulComponent {
       yAxis: {
         // max: this.chartDataTemperature.length + 15,
         title: {
-          text: temperatureTitle,
+          text: this.chartTemperatureLabel,
           margin: 20,
           style: {
             color: '#FFF',
@@ -658,7 +680,7 @@ export class VehicleLiionBatteryRulComponent {
       },
 
       series: [{
-        name: population_avg,
+        name: this.POPULATION_AVG,
         data: this.getTempMean(),
         zIndex: 1,
         dashStyle: 'dash',
@@ -667,7 +689,7 @@ export class VehicleLiionBatteryRulComponent {
           enabled: false
         }
       }, {
-        name: range,
+        name: this.RANGE,
         data: this.getRangeForTemperature(this.chartDataTemperature),
         type: 'arearange',
         lineWidth: 0,
@@ -681,7 +703,7 @@ export class VehicleLiionBatteryRulComponent {
       },
       {
         type: 'line',
-        name: temperatureTitle,
+        name: this.chartTemperatureLabel,
         data: this.getTempPredMean(),
         marker: {
           symbol: 'circle',
