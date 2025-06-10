@@ -22,9 +22,13 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
 
   kmEnum = 'kilometres';
   milesEnum = 'miles';
+  fahrenheitEnum = 'fahrenheit';
+  celsiusEnum = 'celsius';
 
   chartDistanceLabel;
   chartDistanceLabelSmall;
+  chartTemperatureLabel;
+  chartTemperatureLabelSmall;
 
   cycleArray = [];
   rulForm: FormGroup;
@@ -35,6 +39,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   componentName;
   componentData: any;
   userPrefUnitDistance;
+  userPrefUnitTemperature;
 
 
   graphOneActualDataArray = [];
@@ -62,7 +67,11 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   OIL_PRESSURE: any;
   TREND_LINE: any;
   OIL_TEMPERATURE_IN_C: any;
+  OIL_TEMPERATURE_IN_F: any;
+
   OIL_TEMPERATURE: any;
+  CELSIUS_SMALL_LABEL: any;
+  FAHRENHEIT_SMALL_LABEL: any;
 
 
   constructor(private formBuilder: FormBuilder,
@@ -122,17 +131,25 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
     this.OIL_PRESSURE_IN_PERCENTAGE = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.OIL_PRESSURE_IN_PERCENTAGE');
     this.OIL_PRESSURE = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.OIL_PRESSURE');
     this.TREND_LINE = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.TREND_LINE');
-    this.OIL_TEMPERATURE_IN_C = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.OIL_TEMPERATURE_IN_C');
     this.OIL_TEMPERATURE = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.OIL_TEMPERATURE');
+    this.OIL_TEMPERATURE_IN_C = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.OIL_TEMPERATURE_IN_C');
+    this.OIL_TEMPERATURE_IN_F = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_GASOLINE.OIL_TEMPERATURE_IN_F');
+    this.CELSIUS_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.CELSIUS_SMALL_LABEL');
+    this.FAHRENHEIT_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.FAHRENHEIT_SMALL_LABEL')
 
   }
 
   getComponentRULData(customerId) {
-    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(customerId, this.vehicleId, 1, undefined, undefined, this.componentName).subscribe(res => {
+    this.vehicleResourceService.getVehicleComponentsByVehicleIdUsingGET(customerId, this.vehicleId, 1, undefined, undefined, this.componentName).subscribe((res: any) => {
+
       this.componentData = res.componentDetailsDTO[0];
-      this.userPrefUnitDistance = res.userPrefUnitDistance || res.systemDefaultUnitDistance;
+      this.userPrefUnitDistance = res.userPrefUnitDTO.userPrefUnitDTO.DISTANCE;
       this.chartDistanceLabel = this.userPrefUnitDistance == this.kmEnum ? this.ODOMETER_READING_KILOMETERS : this.ODOMETER_READING_MILES;
       this.chartDistanceLabelSmall = this.userPrefUnitDistance == this.kmEnum ? this.KM_SMALL_LABEL : this.MILES_SMALL_LABEL;
+
+      this.userPrefUnitTemperature = res.userPrefUnitDTO.userPrefUnitDTO.TEMPERATURE;
+      this.chartTemperatureLabel = this.userPrefUnitTemperature == this.fahrenheitEnum ? this.OIL_TEMPERATURE_IN_F : this.OIL_TEMPERATURE_IN_C;
+      this.chartTemperatureLabelSmall = this.userPrefUnitTemperature == this.fahrenheitEnum ? this.FAHRENHEIT_SMALL_LABEL : this.CELSIUS_SMALL_LABEL;
     })
   }
 
@@ -426,7 +443,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
           return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
             `<span style="font-size: 14px;">${this.series.options.custom.yAxisLabelForTooltip}: <b>${Highcharts.numberFormat(this.y, 2)} %</b></span><br>` +
             `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
-            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0,undefined,',')} ${this.series.options.custom.chartDistanceLabelSmall} </b></span>`;
+            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0, undefined, ',')} ${this.series.options.custom.chartDistanceLabelSmall} </b></span>`;
         }
       }
     }
@@ -566,7 +583,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
           return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
             `<span style="font-size: 14px;">${this.series.options.custom.yAxisLabelForTooltip}: <b>${Highcharts.numberFormat(this.y, 2)} %</b></span><br>` +
             `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
-            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0,undefined,',')} ${this.series.options.custom.chartDistanceLabelSmall} </b></span>`;
+            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0, undefined, ',')} ${this.series.options.custom.chartDistanceLabelSmall} </b></span>`;
         }
       }
     }
@@ -643,7 +660,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             zIndex: 5
           }],
           title: {
-            text: this.OIL_TEMPERATURE_IN_C,
+            text: this.chartTemperatureLabel,
             style: {
               color: '#FFF',
               fontSize: '16px'
@@ -676,7 +693,8 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
           custom: {
             xAxisLabelForTooltip: this.ODOMETER_READING,
             yAxisLabelForTooltip: this.OIL_TEMPERATURE,
-            chartDistanceLabelSmall: this.chartDistanceLabelSmall
+            chartDistanceLabelSmall: this.chartDistanceLabelSmall,
+            chartTemperatureLabelSmall: this.chartTemperatureLabelSmall
           }
         },
         {
@@ -700,9 +718,9 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
         headerFormat: '',
         formatter: function () {
           return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
-            `<span style="font-size: 14px;">${this.series.options.custom.yAxisLabelForTooltip}: <b>${Highcharts.numberFormat(this.y, 2)} °C</b></span><br>` +
+            `<span style="font-size: 14px;">${this.series.options.custom.yAxisLabelForTooltip}: <b>${Highcharts.numberFormat(this.y, 2)} ${this.series.options.custom.chartTemperatureLabelSmall}</b></span><br>` +
             `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
-            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0,undefined,',')} ${this.series.options.custom.chartDistanceLabelSmall} </b></span>`;
+            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0, undefined, ',')} ${this.series.options.custom.chartDistanceLabelSmall} </b></span>`;
         }
       }
     }

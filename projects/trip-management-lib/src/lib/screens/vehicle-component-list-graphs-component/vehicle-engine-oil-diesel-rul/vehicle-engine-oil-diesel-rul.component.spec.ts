@@ -146,12 +146,12 @@ describe('VehicleEngineOilDieselRulComponent', () => {
 
   let componentAPIRes = {
     "componentDetailsDTO": [{
-      "componentName": "Engine Oil ",
+      "componentName": "Engine Oil Gasoline",
       "version": "Advance AI",
       "remainingLifePercentage": 14,
       "status": "Bad",
-      "remainingKilometers": "800 kilometres / 34 Days",
-      "remainingMiles": "497 Miles / 34 Days",
+      "remainingKilometers": "800 kilometres / 35 Days",
+      "remainingMiles": "497 Miles / 35 Days",
       "vehicleId": 27,
       "vin": "1F9VZ23S9A5903540"
     }],
@@ -159,9 +159,16 @@ describe('VehicleEngineOilDieselRulComponent', () => {
     "badComponentsCount": 1,
     "okComponentsCount": 0,
     "criticalComponentsCount": 0,
-    "userPrefUnitDistance": "kilometres",
+    "userPrefUnitDistance": "miles",
     "systemDefaultUnitDistance": "miles",
-    "displayUnitDistance": "Kilometres"
+    "displayUnitDistance": "Miles",
+    "userPrefUnitDTO": {
+      "userPrefUnitDTO": {
+        "DISTANCE": "miles",
+        "TEMPERATURE": "fahrenheit",
+        "VOLUME": "litres"
+      }
+    }
   }
 
 
