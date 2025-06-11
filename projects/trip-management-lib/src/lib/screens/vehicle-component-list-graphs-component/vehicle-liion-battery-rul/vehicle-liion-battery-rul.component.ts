@@ -730,22 +730,6 @@ export class VehicleLiionBatteryRulComponent {
     this.chartDataSOH = [];
   }
 
-  // range data for CC chart
-  getRangeForCCTime(chartData) {
-    const arr = []
-    chartData.forEach(element => {
-      arr[element.cycle_number] = [element.cc_minstd, element.cc_maxstd]
-    });
-
-    for (let i = 0; i < arr.length; i++) {
-      if (!(i in arr)) {
-        arr[i] = null
-      }
-    }
-
-    return arr;
-  }
-
   // dash line data for SOH  
   getSohMean() {
     const arr = []
@@ -805,34 +789,6 @@ export class VehicleLiionBatteryRulComponent {
     return arr;
   }
 
-  // dash line data for CC 
-  getCCMean() {
-    const arr = []
-    this.chartDataCCTime.forEach(element => {
-      arr[element.cycle_number] = parseFloat(element.cc_mean)
-    });
-    for (let i = 0; i < arr.length; i++) {
-      if (!(i in arr)) {
-        arr[i] = null
-      }
-    }
-    return arr;
-  }
-
-  // line data for CC 
-  getCCPredMean() {
-    const arr = []
-    this.chartDataCCTime.forEach(element => {
-      arr[element.cycle_number] = element.cc_smooth
-    });
-
-    for (let i = 0; i < arr.length; i++) {
-      if (!(i in arr)) {
-        arr[i] = null
-      }
-    }
-    return arr;
-  }
 
   // range data for soh chart
   getRange(chartData) {
