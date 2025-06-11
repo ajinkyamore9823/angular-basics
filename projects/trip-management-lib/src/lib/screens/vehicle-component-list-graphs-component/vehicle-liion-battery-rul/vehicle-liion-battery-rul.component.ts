@@ -61,7 +61,6 @@ export class VehicleLiionBatteryRulComponent {
   sohPredictedResult: any = [];
   options: any;
   chartDataSOH: any
-  chartDataCCTime: any
   vehicleId: any;
   chartDataTemperature: any
   userPrefUnitTemperature: any;
