@@ -42,11 +42,11 @@ export class VehicleLiionBatteryRulComponent {
   PREDICTED_RUL = 'DATA_SCIENCE.LI_ION_BATTERY.PREDICTED_RUL';
 
   STATE_OF_HEALTH = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.STATE_OF_HEALTH';
-  CYCLE ;
+  CYCLE;
   POPULATION_AVG;
   RANGE;
-  TEMP_VARIATION ;
-  TEMPERATURE_CELCIUS ;
+  TEMP_VARIATION;
+  TEMPERATURE_CELCIUS;
   TEMPERATURE_FAHRENHEIT;
   CC_DEGRADATION = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CC_DEGRADATION';
   CC_SEC = 'DATA_SCIENCE.VEHICLE_INSIGHT_BATTERY.CC_SEC';
@@ -97,15 +97,15 @@ export class VehicleLiionBatteryRulComponent {
   @Input() selectedBatteryTitle: any;
 
   constructor(
-    private translateService: TranslateService, 
+    private translateService: TranslateService,
     private intercom: IntercomService,
-    private router: Router, 
+    private router: Router,
     private activatedRoute: ActivatedRoute,
     private changeDetectorRef: ChangeDetectorRef,
     private lithiumBatteryControllerService: LithiumBatteryControllerService,
     private ngxSpinnerService: NgxSpinnerService,
     private vehicleResourceService: VehicleResourceService
-    ) { }
+  ) { }
 
   ngOnDestroy(): void {
     if (this.routeSubscription) {
@@ -129,7 +129,7 @@ export class VehicleLiionBatteryRulComponent {
     this.KM_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.KM_SMALL_LABEL');
     this.MILES_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.MILES_SMALL_LABEL');
     this.ACTUAL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ACTUAL');
-    
+
     this.CELSIUS_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.CELSIUS_SMALL_LABEL');
     this.FAHRENHEIT_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.FAHRENHEIT_SMALL_LABEL');
     this.TEMPERATURE_CELCIUS = this.translateService.instant('VEHICLE_MANAGEMENT.LITHIUM_BATTERY.TEMPERATURE_CELCIUS');
@@ -149,7 +149,7 @@ export class VehicleLiionBatteryRulComponent {
 
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       if (data && data?.customerId) {
-        
+
         this.getComponentRULData(data.customerId);
         if (this.isFirstSubscribe) {
           this.isFirstSubscribe = false;
@@ -192,13 +192,13 @@ export class VehicleLiionBatteryRulComponent {
 
   createDataForChartthirdAndFouth(response) {
     // graph one response
-    
+
     let sohResult = response.filter(ele => ele.labelValue === this.StateOfHealthEnum)[0]?.data;
     this.chartDataSOH = sohResult['soh'];
 
     let temperatureResult = response.filter(ele => ele.labelValue === this.TemperatureVariationEnum)[0]?.data;
     this.chartDataTemperature = temperatureResult['temperature'];
-    
+
     this.createChartForSOHGraph();
     this.createChartForTemperature();
   }
@@ -213,7 +213,7 @@ export class VehicleLiionBatteryRulComponent {
         this.createDataForChartOneAndTwo(response);
         this.ngxSpinnerService.hide();
       }
-    },(error) => {
+    }, (error) => {
       this.ngxSpinnerService.hide();
     });
 
@@ -223,7 +223,7 @@ export class VehicleLiionBatteryRulComponent {
         this.createDataForChartthirdAndFouth(response);
         this.ngxSpinnerService.hide();
       }
-    },(error) => {
+    }, (error) => {
       this.ngxSpinnerService.hide();
     });
   }
@@ -312,40 +312,57 @@ export class VehicleLiionBatteryRulComponent {
         name: actual,
         data: sohActualResult,
         marker: {
-          enabled: false
+          enabled: false,
+          symbol: 'circle',
+          radius: 7,
+          fillColor: 'rgba(255, 255, 255, 0.80)',
+          lineColor: '#2caffe',
+          lineWidth: 1,
+        },
+        color: '#2caffe',
+        findNearestPointBy: 'xy',
+        stickyTracking: false,
+        custom: {
+          rowOneLabel: actual_cell_capacity,
+          rowTwoLabel: charge_cycle_number,
+          rowOneSmallLabel: '',
+          rowTwoSmallLabel: ''
         }
-      }, {
+      },
+      {
         color: '#fff',
         name: prediction,
         data: sohPredictedResult,
         marker: {
           enabled: false,
-          symbol: 'circle'
+          symbol: 'circle',
+          radius: 7,
+          fillColor: 'rgba(255, 255, 255, 0.80)',
+          lineColor: '#fff',
+          lineWidth: 1,
         },
-        enableMouseTracking: true,
-          stickyTracking: false,
-          yAxis: 0,
-          animation: {
-            duration: 800,
-            defer: 600
-          },
+        findNearestPointBy: 'xy',
+        stickyTracking: false,
+        yAxis: 0,
+        animation: {
+          duration: 800,
+          defer: 600
+        },
+        custom: {
+          rowOneLabel: predicted_cell_capacity,
+          rowTwoLabel: charge_cycle_number,
+          rowOneSmallLabel: '',
+          rowTwoSmallLabel: ''
+        }
       }],
 
       tooltip: {
+        headerFormat: '',
         formatter: function () {
-          if (this.series.userOptions.name == 'Actual') {
-            return `${actual_cell_capacity} : <b>${this.y}</b> <br/>${charge_cycle_number} : <b>${this.x}</b>`;
-          }
-          else {
-            return `${predicted_cell_capacity} : <b>${this.y}</b> <br/>${charge_cycle_number} : <b>${this.x}</b>`;
-
-          }
-        },
-        backgroundColor: 'rgba(255, 255, 255, 1)',
-        fontSize: '14px',
-        style: {
-          color: '#000',
-          fontSize: '14px'
+          return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+            `<span style="font-size: 14px;">${this.series.options.custom.rowOneLabel}: <b>${Highcharts.numberFormat(this.y, 2)} ${this.series.options.custom.rowOneSmallLabel}</b></span><br>` +
+            `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+            `<span style="font-size: 14px;">${this.series.options.custom.rowTwoLabel}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0, undefined, ',')} ${this.series.options.custom.rowTwoSmallLabel} </b></span>`;
         }
       },
 
@@ -443,34 +460,55 @@ export class VehicleLiionBatteryRulComponent {
       series: [{
         name: actual,
         data: rulActualResult,
+        color: '#2caffe',
         marker: {
-          enabled: false
+          enabled: false,
+          symbol: 'circle',
+          radius: 7,
+          fillColor: 'rgba(255, 255, 255, 0.80)',
+          lineColor: '#2caffe',
+          lineWidth: 1,
+        },
+        findNearestPointBy: 'xy',
+        stickyTracking: false,
+        custom: {
+          rowOneLabel: actual_rul,
+          rowTwoLabel: charge_cycle_number,
+          rowOneSmallLabel: '',
+          rowTwoSmallLabel: ''
         }
-      }, {
-        color: 'white',
+      },
+      {
+        color: '#fff',
         name: prediction,
         data: rulPredictedResult,
         marker: {
           enabled: false,
-          symbol: 'circle'
+          symbol: 'circle',
+          radius: 7,
+          fillColor: 'rgba(255, 255, 255, 0.80)',
+          lineColor: '#fff',
+          lineWidth: 1,
+        },
+        findNearestPointBy: 'xy',
+        stickyTracking: false,
+        custom: {
+          rowOneLabel: predicted_rul,
+          rowTwoLabel: charge_cycle_number,
+          rowOneSmallLabel: '',
+          rowTwoSmallLabel: ''
         }
       }],
 
       tooltip: {
+        headerFormat: '',
         formatter: function () {
-          if (this.series.userOptions.name == 'Actual') {
-            return `${actual_rul} : <b>${this.y}</b> <br/>${charge_cycle_number} : <b>${this.x}</b>`;
-          }
-          else {
-            return `${predicted_rul} : <b>${this.y}</b> <br/>${charge_cycle_number} : <b>${this.x}</b>`;
-          }
-        },
-        backgroundColor: 'rgba(255, 255, 255, 1)',
-        style: {
-          color: '#000'
+          return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+            `<span style="font-size: 14px;">${this.series.options.custom.rowOneLabel}: <b>${Highcharts.numberFormat(this.y, 2)} ${this.series.options.custom.rowOneSmallLabel}</b></span><br>` +
+            `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+            `<span style="font-size: 14px;">${this.series.options.custom.rowTwoLabel}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0, undefined, ',')} ${this.series.options.custom.rowTwoSmallLabel} </b></span>`;
         }
       },
-
     }
 
     Highcharts.chart('graph2', this.options);
@@ -530,8 +568,6 @@ export class VehicleLiionBatteryRulComponent {
         text: '',
         lineColor: 'a9adb2',
       },
-
-
       yAxis: {
         title: {
           text: soh_per,
@@ -549,15 +585,6 @@ export class VehicleLiionBatteryRulComponent {
         },
         lineColor: 'a9adb2',
       },
-
-      tooltip: {
-      },
-
-      plotOptions: {
-        series: {
-        }
-      },
-
       series: [{
         name: population_avg,
         data: this.getSohMean(),
@@ -565,9 +592,23 @@ export class VehicleLiionBatteryRulComponent {
         dashStyle: 'dash',
         color: 'rgb(193, 216, 47)',
         marker: {
-          enabled: false
+          enabled: false,
+          symbol: 'circle',
+          radius: 7,
+          fillColor: 'rgba(255, 255, 255, 0.80)',
+          lineColor: '#rgb(193, 216, 47)',
+          lineWidth: 1,
+        },
+        findNearestPointBy: 'xy',
+        stickyTracking: false,
+        custom: {
+          rowOneLabel: population_avg,
+          rowTwoLabel: cycle,
+          rowOneSmallLabel: '',
+          rowTwoSmallLabel: ''
         }
-      }, {
+      },
+      {
         name: range,
         data: this.getRange(this.chartDataSOH),
         type: 'arearange',
@@ -577,7 +618,20 @@ export class VehicleLiionBatteryRulComponent {
         fillOpacity: 0.3,
         zIndex: 0,
         marker: {
-          enabled: false
+          enabled: false,
+          symbol: 'circle',
+          radius: 7,
+          fillColor: 'rgba(255, 255, 255, 0.80)',
+          lineColor: 'steelblue',
+          lineWidth: 1,
+        },
+        findNearestPointBy: 'xy',
+        stickyTracking: false,
+        custom: {
+          rowOneLabel: range,
+          rowTwoLabel: cycle,
+          rowOneSmallLabel: '',
+          rowTwoSmallLabel: ''
         },
       },
       {
@@ -586,15 +640,41 @@ export class VehicleLiionBatteryRulComponent {
         data: this.getSohPredMean(),
         marker: {
           symbol: 'circle',
-          radius: 3, // Increase the marker size
-          fillColor: 'black', // Set the inner color to black
-          lineColor: 'white', // Set the marker border (line) color to white
-          lineWidth: 1 // Set the marker border (line) width
+          radius: 3,
+          fillColor: 'black',
+          lineColor: 'white',
+          lineWidth: 1
 
         },
         lineColor: 'white',
-        lineWidth: 1 	//set line width
-      }]
+        lineWidth: 1,
+        findNearestPointBy: 'xy',
+        stickyTracking: false,
+        custom: {
+          rowOneLabel: soh_per,
+          rowTwoLabel: cycle,
+          rowOneSmallLabel: '',
+          rowTwoSmallLabel: ''
+        }
+
+      }],
+      tooltip: {
+        headerFormat: '',
+        formatter: function () {
+          if (this.series.userOptions.name == range) {
+            return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+              `<span style="font-size: 14px;">${this.series.options.custom.rowOneLabel}: <b>${Highcharts.numberFormat(this.point.low, 2)} - ${Highcharts.numberFormat(this.point.high, 2)} ${this.series.options.custom.rowOneSmallLabel}</b></span><br>` +
+              `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+              `<span style="font-size: 14px;">${this.series.options.custom.rowTwoLabel}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0, undefined, ',')} ${this.series.options.custom.rowTwoSmallLabel} </b></span>`;
+          } else {
+            return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+              `<span style="font-size: 14px;">${this.series.options.custom.rowOneLabel}: <b>${Highcharts.numberFormat(this.y, 2)} ${this.series.options.custom.rowOneSmallLabel}</b></span><br>` +
+              `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+              `<span style="font-size: 14px;">${this.series.options.custom.rowTwoLabel}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0, undefined, ',')} ${this.series.options.custom.rowTwoSmallLabel} </b></span>`;
+
+          }
+        }
+      }
     }
 
     Highcharts.chart('graph3', this.options);
@@ -607,7 +687,7 @@ export class VehicleLiionBatteryRulComponent {
     const margin = { top: 20, right: 30, bottom: 40, left: 90 };
     const width = 1350 - margin.left - margin.right;
     const height = 400 - margin.top - margin.bottom;
-
+    const range = this.RANGE;
     this.options = {
       chart: {
         zoomType: 'xy',
@@ -649,8 +729,6 @@ export class VehicleLiionBatteryRulComponent {
         text: '',
         lineColor: 'a9adb2',
       },
-
-
       yAxis: {
         // max: this.chartDataTemperature.length + 15,
         title: {
@@ -669,15 +747,6 @@ export class VehicleLiionBatteryRulComponent {
         },
         lineColor: 'a9adb2',
       },
-
-      tooltip: {
-      },
-
-      plotOptions: {
-        series: {
-        }
-      },
-
       series: [{
         name: this.POPULATION_AVG,
         data: this.getTempMean(),
@@ -685,7 +754,20 @@ export class VehicleLiionBatteryRulComponent {
         dashStyle: 'dash',
         color: 'rgb(193, 216, 47)',
         marker: {
-          enabled: false
+          enabled: false,
+          symbol: 'circle',
+          radius: 7,
+          fillColor: 'rgba(255, 255, 255, 0.80)',
+          lineColor: '#rgb(193, 216, 47)',
+          lineWidth: 1,
+        },
+        findNearestPointBy: 'xy',
+        stickyTracking: false,
+        custom: {
+          rowOneLabel: this.POPULATION_AVG,
+          rowTwoLabel: this.CYCLE,
+          rowOneSmallLabel: '',
+          rowTwoSmallLabel: ''
         }
       }, {
         name: this.RANGE,
@@ -697,8 +779,21 @@ export class VehicleLiionBatteryRulComponent {
         fillOpacity: 0.3,
         zIndex: 0,
         marker: {
-          enabled: false
+          enabled: false,
+          symbol: 'circle',
+          radius: 7,
+          fillColor: 'rgba(255, 255, 255, 0.80)',
+          lineColor: 'steelblue',
+          lineWidth: 1,
         },
+        findNearestPointBy: 'xy',
+        stickyTracking: false,
+        custom: {
+          rowOneLabel: this.RANGE,
+          rowTwoLabel: this.CYCLE,
+          rowOneSmallLabel: '',
+          rowTwoSmallLabel: ''
+        }
       },
       {
         type: 'line',
@@ -706,15 +801,40 @@ export class VehicleLiionBatteryRulComponent {
         data: this.getTempPredMean(),
         marker: {
           symbol: 'circle',
-          radius: 3, // Increase the marker size
-          fillColor: 'black', // Set the inner color to black
-          lineColor: 'white', // Set the marker border (line) color to white
-          lineWidth: 1 // Set the marker border (line) width
+          radius: 3,
+          fillColor: 'black',
+          lineColor: 'white',
+          lineWidth: 1
 
         },
         lineColor: 'white',
-        lineWidth: 1 	//set line width
-      }]
+        lineWidth: 1,
+        findNearestPointBy: 'xy',
+        stickyTracking: false,
+        custom: {
+          rowOneLabel: this.chartTemperatureLabel,
+          rowTwoLabel: this.CYCLE,
+          rowOneSmallLabel: '',
+          rowTwoSmallLabel: ''
+        },
+      }],
+      tooltip: {
+        headerFormat: '',
+        formatter: function () {
+          if (this.series.userOptions.name == range) {
+            return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+              `<span style="font-size: 14px;">${this.series.options.custom.rowOneLabel}: <b>${Highcharts.numberFormat(this.point.low, 2)} - ${Highcharts.numberFormat(this.point.high, 2)} ${this.series.options.custom.rowOneSmallLabel}</b></span><br>` +
+              `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+              `<span style="font-size: 14px;">${this.series.options.custom.rowTwoLabel}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0, undefined, ',')} ${this.series.options.custom.rowTwoSmallLabel} </b></span>`;
+          } else {
+            return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+              `<span style="font-size: 14px;">${this.series.options.custom.rowOneLabel}: <b>${Highcharts.numberFormat(this.y, 2)} ${this.series.options.custom.rowOneSmallLabel}</b></span><br>` +
+              `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+              `<span style="font-size: 14px;">${this.series.options.custom.rowTwoLabel}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0, undefined, ',')} ${this.series.options.custom.rowTwoSmallLabel} </b></span>`;
+
+          }
+        }
+      }
     }
 
     Highcharts.chart('graph4', this.options);
@@ -755,7 +875,7 @@ export class VehicleLiionBatteryRulComponent {
         arr[i] = null
       }
     }
-    
+
     return arr;
   }
 
