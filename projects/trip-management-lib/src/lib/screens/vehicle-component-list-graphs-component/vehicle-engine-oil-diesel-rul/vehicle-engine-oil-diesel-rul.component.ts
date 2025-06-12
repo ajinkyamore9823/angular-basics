@@ -28,6 +28,7 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
   chartDistanceLabel;
   chartDistanceLabelSmall;
   chartTemperatureLabel;
+  chartTemperatureLabelSmall;
   vehicleId;
   componentName;
 
@@ -71,6 +72,8 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
   selectedCustomerSubscription: Subscription;
   routeSubscription: Subscription;
   isFirstSubscribe = true;
+  FAHRENHEIT_SMALL_LABEL: any;
+  CELSIUS_SMALL_LABEL: any;
 
   constructor(private formBuilder: FormBuilder,
     private dieselModelControllerService: DieselModelControllerService,
@@ -135,6 +138,8 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
     this.AMBIENT_TEMPERATURE_IN_F = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.AMBIENT_TEMPERATURE_IN_F');
     this.AMBIENT_TEMPERATURE = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.AMBIENT_TEMPERATURE');
     this.SERVICE_MANUAL = this.translateService.instant('VEHICLE_MANAGEMENT.ENGINE_OIL_DIESEL.SERVICE_MANUAL');
+    this.FAHRENHEIT_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.FAHRENHEIT_SMALL_LABEL');
+    this.CELSIUS_SMALL_LABEL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.CELSIUS_SMALL_LABEL');
   }
 
   getComponentRULData(customerId) {
@@ -146,6 +151,7 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
 
       this.userPrefUnitTemperature = res.userPrefUnitDTO.userPrefUnitDTO.TEMPERATURE;
       this.chartTemperatureLabel = this.userPrefUnitTemperature == this.fahrenheitEnum ? this.AMBIENT_TEMPERATURE_IN_F : this.AMBIENT_TEMPERATURE_IN_C;
+      this.chartTemperatureLabelSmall = this.userPrefUnitTemperature == this.fahrenheitEnum ? this.FAHRENHEIT_SMALL_LABEL : this.CELSIUS_SMALL_LABEL;
     });
   }
 
@@ -476,8 +482,7 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
             xAxisLabelForTooltip: this.ODOMETER_READING,
             yAxisLabelForTooltip: this.ENGINE_OIL_LIFE,
             chartDistanceLabelSmall: this.chartDistanceLabelSmall
-          },
-
+          }
         },
         {
           type: 'line',
@@ -675,9 +680,16 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
           name: this.AMBIENT_TEMPERATURE,
           data: ambientTempData,
           marker: {
-            enabled: false
+            // enabled: false
+            symbol: 'circle',
+            radius: 7,
+            fillColor: 'rgba(255, 255, 255, 0.80)',
+            lineColor: '#FF8C3F',
+            lineWidth: 1,
           },
-          enableMouseTracking: false,
+          // enableMouseTracking: false,
+          findNearestPointBy: 'xy',
+          stickyTracking: false,
           color: '#FF8C3F',
           yAxis: 2,
           lineWidth: 2,
@@ -685,6 +697,12 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
             duration: 800,
             defer: 1200
           },
+          custom: {
+            xAxisLabelForTooltip: this.ODOMETER_READING,
+            yAxisLabelForTooltip: this.AMBIENT_TEMPERATURE,
+            chartTemperatureLabelSmall: this.chartTemperatureLabelSmall,
+            chartDistanceLabelSmall: this.chartDistanceLabelSmall
+          }
         },
 
         {
@@ -693,15 +711,29 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
           data: engineOilData,
           color: '#A1BB7D',
           marker: {
-            enabled: false
+            // enabled: false
+            symbol: 'circle',
+            radius: 7,
+            fillColor: 'rgba(255, 255, 255, 0.80)',
+            lineColor: '#A1BB7D',
+            lineWidth: 1,
           },
-          enableMouseTracking: false,
+          // enableMouseTracking: false,
+          findNearestPointBy: 'xy',
+          stickyTracking: false,
+
           lineWidth: 2,
           yAxis: 1,
           animation: {
             duration: 800,
             defer: 600
           },
+          custom: {
+            xAxisLabelForTooltip: this.ODOMETER_READING,
+            yAxisLabelForTooltip: this.ENGINE_OIL_LIFE,
+            chartTemperatureLabelSmall: '%',
+            chartDistanceLabelSmall: this.chartDistanceLabelSmall
+          }
         },
         {
           type: 'line',
@@ -721,7 +753,16 @@ export class VehicleEngineOilDieselRulComponent implements OnInit, AfterContentC
             defer: 1200
           },
         }
-      ]
+      ],
+      tooltip: {
+        headerFormat: '',
+        formatter: function () {
+          return `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+            `<span style="font-size: 14px;">${this.series.options.custom.yAxisLabelForTooltip}: <b>${Highcharts.numberFormat(this.y, 2)} ${this.series.options.custom.chartTemperatureLabelSmall}</b></span><br>` +
+            `<span style="font-size: 14px; color: ${this.series.color};">&#9679;</span> ` +
+            `<span style="font-size: 14px;">${this.series.options.custom.xAxisLabelForTooltip}: <b>${Highcharts.numberFormat(parseFloat(this.x.toString()), 0, undefined, ',')} ${this.series.options.custom.chartDistanceLabelSmall} </b></span>`;
+        }
+      }
     }
 
 
