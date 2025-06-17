@@ -1,0 +1,157 @@
+<div class="container-fluid px-5 main-container">
+    <form [formGroup]="newCampaignForm" class="main-container-form">
+      <div  class="main-container-inside">
+        <!-- Top Section -->
+        <div class="main-container-top-section">
+          <!-- Left Part of Top Section -->
+          <div style="">
+            <div>
+              <div class="form-group form-flat d-flex align-items-center">
+               <div class=""></div>
+                <div class="w-100">
+                  <label for="email">Configuration Name</label>
+                    <div class="campign-details">
+                      {{ data?.configName }}
+                    </div>
+                     &nbsp;
+                    <small class="form-text text-danger text-small"
+                      *ngIf="!data?.configName">
+                      Please select Configuration
+                    </small>
+                </div>
+              </div>
+            </div>
+  
+            
+            <div class="device-count-div">
+              <div class="form-group form-flat d-flex align-items-center">
+               <div ></div>
+                <div class="w-100">
+                  <label for="email">Vehicle Count</label>
+                    <div class="campign-details">
+                      {{ selectedDevicesCount }}
+                    </div>
+                    <small class="form-text text-danger text-small"
+                      *ngIf="!selectedDevicesCount">
+                      Please select Vehicle
+                    </small>
+                </div>
+              </div>
+            </div>
+           
+          </div>
+          <div class="w40"></div>
+          <!-- Right Part of Top Section -->
+          <div>
+            <!-- Batch Orchestration Type -->
+            <div class="batch-orchestration">
+              <div>
+                <div class="form-group form-flat d-flex align-items-center">
+                 <div class=""></div>
+                  <div class="w-100">
+                    <label for="email">Vehicle Type</label>
+                      <div class="campign-details">
+                        {{ data?.vehicleType }}
+                      </div>
+                       &nbsp;
+                      <small class="form-text text-danger text-small"
+                        *ngIf="!data?.vehicleType">
+                        Please select Vehicle
+                      </small>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="form-group form-flat d-flex align-items-center">
+                 <div class=""></div>
+                  <div class="w-100">
+                    <label for="email"> Configuration Type</label>
+                      <div class="campign-details">
+                        {{ data?.configType }}
+                      </div>
+                       &nbsp;
+                      <small class="form-text text-danger text-small"
+                        *ngIf="!data?.configType">
+                        Please select Configuration
+                      </small>
+                  </div>
+                </div>
+              </div>
+             
+            </div>
+          </div>
+        </div>
+  
+        
+       <!-- Horizontal Line -->
+       <div class="horizontal-line"></div>
+  
+       <div class="pt-20">
+          <div class="form-group form-flat d-flex align-items-center">
+           <div class=""></div>
+            <div class="w-100">
+              <label for="campaignName" class="px9">Campaign Name<span
+                class="astriks-color">*</span></label>
+              <div class="input-group">
+                <input
+                  id="campaignName"
+                  name="campaignName"
+                  formControlName="campaignName"
+                  placeholder="Enter Campaign Name"
+                  class="form-control input-width"
+                  type="text"
+                  
+                  autocomplete="off"
+                />
+              </div>
+              <small class="form-text text-danger fs" *ngIf="newCampaignForm.get('campaignName').hasError('required') && newCampaignForm.get('campaignName').touched">
+                {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignName')).getErrorMsg }}
+              </small>
+              <small class="form-text text-danger fs" *ngIf="newCampaignForm.get('campaignName').hasError('maxlength') && newCampaignForm.get('campaignName').touched">
+                Campaign name cannot exceed 100 characters.
+            </small>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Campaign Description -->
+        <div class="pt-20">
+          <div class="form-group form-flat d-flex align-items-center">
+           <div class=""></div>
+            <div class="w-100">
+              <label for="email" class="px9">Campaign Description<span
+                class="astriks-color">*</span></label>
+              <textarea formControlName="campaignDescription" 
+                 id="campaignDesc" 
+                 name="campaignDesc" 
+                 placeholder="Please write description here" 
+                 class="form-control text-area textarea-width" 
+                 type="text" 
+                 autocomplete="off"
+                 (input)="limitTextarea($event, 200)">
+              </textarea>
+              &nbsp;
+              <small class="form-text text-danger" *ngIf="newCampaignForm.get('campaignDescription').hasError('required') && newCampaignForm.get('campaignDescription').touched">
+                {{ errorHandlingService.getErrorMsgsForFields(newCampaignForm.get('campaignDescription')).getErrorMsg }}
+              </small>
+              <small class="form-text text-danger" *ngIf="newCampaignForm.get('campaignDescription').hasError('maxlength') && newCampaignForm.get('campaignDescription').touched">
+                Campaign description cannot exceed 200 characters.
+              </small>
+              <small class="form-text text-danger" *ngIf="newCampaignForm.get('campaignDescription').hasError('minlength') && newCampaignForm.get('campaignDescription').touched">
+                Campaign description must be at least 3 characters long.
+              </small>
+              <small style="line-height: 41px;" class="form-text text-danger" *ngIf="newCampaignForm.get('campaignDescription').hasError('pattern')">
+                Special characters are not allowed.
+              </small>
+              <div class="form-text text-right">
+                <small>{{ description.length }} / 200</small>
+              </div>
+          
+             
+            </div>
+          </div>
+        </div>
+  
+      </div>
+    </form>
+  </div>

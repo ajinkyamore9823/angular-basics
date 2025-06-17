@@ -1,0 +1,422 @@
+@import "../../../../../../../software-management-lib/src/lib/components/software-screen.scss";
+
+::ng-deep .mat-row {
+  border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
+}
+  
+  .row-details {
+    height: 44px;
+    &:hover {
+      background: rgba(183,226,255,0.1);
+    }
+  }
+  table {
+    width: 100%;
+  }
+  
+  th.mat-sort-header-sorted {
+    color: black;
+  }
+
+  ::ng-deep .td, .mat-footer-cell{
+  }
+
+.mat-column--{
+  flex: 0 0 7%;
+}
+:host ::ng-deep .mat-row,mat-footer-row{
+  // min-height: 47px !important;
+}
+.search-wrapper {
+  display: flex;
+  border: 1px solid var(--input-border);
+  border-radius: 5px;
+  padding: 10px 12px;
+  align-items: center;
+  width: 280px;
+  height: 48px;
+  margin-left: 67%;
+
+  .search-icon {
+    height: 16px;
+    width: 16px;
+    margin: 0px 4px 0px 0px;
+  }
+
+  .search-input {
+    background: var(--input-background);;
+    outline: none;
+    border: none;
+    color: var(--application-text-color);
+    width: 100%;
+  }
+
+}
+.custom-icon.mat-icon {
+  width: 20px;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  margin-left: -10px;
+}
+.search-wrapper {
+  flex: 1; 
+}
+
+.small-icon {
+  width: 1px; 
+  height: 16px;
+}
+
+.left-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.custom-icon.mat-icon {
+  width: 20px;
+}
+
+.page-size-container {
+  margin-right: auto;
+  margin-top: 10px;
+}
+.page-size-container {
+  display: inline-flex;
+  align-items: center;
+  .page-size-title {
+    font-family: var(--application-primary-font-regular);;
+   // color: #DADDE0;;
+    margin-right: 10px;
+  }
+}
+.page-size-title {
+  margin-right: 5px;
+  font-family: var(--application-primary-font-regular);;
+}
+// ::ng-deep #parentTable>mat-row>mat-cell:last-child,
+// #parentTable>mat-header-row>mat-header-cell:last-child,
+// #parentTable>mat-footer-row>mat-footer-cell:last-child {
+//   display: flex;
+//   flex: 1 !important;
+//   border: none !important;
+// }
+
+::ng-deep lib-config-table > #parentTable > mat-row > mat-cell:last-child,
+lib-config-table > #parentTable > mat-hearder-row > mat-header-cell:last-child,
+lib-config-table > #parentTable > mat-footer-row > mat-footer-cell:last-child {
+  // flex: 1 !important;
+}
+
+::ng-deep #setMrgnRgt .commonStyle{
+  margin-right: 15px !important;
+}  
+
+.icon-class-finished {
+  width: 19.99999237060547px;
+  height: 20px;
+  top: 2px;
+  left: 2px;
+  border: 1px solid #000;
+}
+
+.icon-class-in-progress {
+  width: 19.99999237060547px;
+  height: 20px;
+  top: 2px;
+  left: 2px;
+  border: 1px solid #00ff00;
+}
+
+.icon-class-started {
+  width: 19.99999237060547px;
+  height: 20px;
+  top: 2px;
+  left: 2px;
+  border: 1px solid #ff0000;
+}
+.total-packages {
+  color: var(--application-primary-color);
+  font-size: var(--application-heading-font-size);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 30px; /* 150% */
+}
+
+.total-packages {
+  margin-right: 10px; 
+}
+
+
+:host ::ng-deep .mat-header-row .mat-header-cell.cdk-column-ACTION,
+:host ::ng-deep .mat-row .mat-cell.cdk-column-ACTION {
+  // max-width: 80px !important;
+}
+
+.mw-100 {
+  max-width: 100px !important;
+}
+
+.action-col {
+  display: flex; 
+  align-items: center;
+  max-width: 100px;
+}
+
+:host ::ng-deep .menu-container {
+  padding: 0 15px!important;
+  line-height: 30px !important;
+  min-width: 120px!important;
+  //background: rgba(41,61,74,.457425)!important;
+  border: 1px solid var(--input-border)!important;
+}
+
+.header-cell {
+  color: var(--application-table-header-text-color);
+  font-family: var(--application-primary-font-medium); 
+  // padding: 0px 10px;  
+  letter-spacing: 0.42px; 
+  line-height: 35px;
+  // margin-right: 3px;
+}
+
+@media screen and (max-width: 1526px) {
+  .header-cell {
+    letter-spacing: -0.58px;
+    line-height: 22px;
+  }
+}
+@media screen and (max-width: 1683px) {
+  .header-cell {
+    letter-spacing: -0.58px;
+    line-height: 22px;
+  }
+}
+
+.data-cell {
+  padding: 0px 10px !important
+}
+
+.header-row {
+  background: var(--application-table-header-background);
+  border-bottom: 1px solid var(--application-background-color-box-border);
+  border-top: 1px solid var(--application-background-color-box-border); 
+  font-family: var(--application-primary-font-medium);
+  // border-radius: 12px; 
+  min-height: 36px !important;
+}
+
+.data-row {
+  font-family: var(--application-primary-font-regular);;
+}
+
+.main {
+  // position: sticky;
+  top: 0vh;
+  background-color: var(--application-background-color-layer-2);
+  z-index: 10000;
+}
+
+.tab {
+  position: absolute; 
+  right: 0; 
+  z-index: 10000; 
+  top: 0.5em;
+}
+
+.search {
+  //margin-right: 30px; 
+  min-width: 200px; 
+  max-height: 600px;
+}
+
+.total {
+  background-color: var(--application-background-color-layer-3);
+  border-radius: 8px; 
+  //margin: 1em;
+  border: 1px solid var(--application-background-color-box-border);
+  //overflow: auto;
+}
+
+.cell { 
+  font-family: var(--application-primary-font-regular);
+  // white-space: nowrap;
+  // text-wrap: nowrap;
+  // overflow: hidden;
+  // text-overflow: ellipsis;
+}
+.cell {
+  // display: flex;
+  // align-items: center;
+}
+
+.tabs {
+  display: block;
+  margin: 0 10px;
+}
+
+.button-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.row {
+ margin-right: 5px; 
+ min-width: auto !important;
+}
+
+.date-cell {
+  font-family: var(--application-primary-font-regular);
+  // text-wrap: wrap;
+  // overflow: hidden;
+  // text-overflow: ellipsis;
+}
+.container-fluid{
+  padding: 0px 20px 20px 20px;
+}
+
+.container-ps {
+  position: relative;
+}
+.tl-1 {
+  flex: 1 1 auto;
+}
+
+h3 {
+  width: 100%;
+  font-family: var(--application-primary-font-regular);;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--application-table-header-text-color);
+  margin-top: 10px;
+}
+::ng-deep .mat-menu-item {
+  // width:250px !important;
+}
+
+.config-action-btn {
+  cursor: pointer;
+}
+
+.header-cell1 {
+  margin-left: 65px;
+}
+
+mat-table{
+  padding: 0px 16px;
+}
+
+.bottom-padding {
+  padding-bottom: 0px !important;
+}
+
+
+
+mat-header-cell mat-cell{
+  text-align: left;
+}
+
+mat-table {
+  table-layout: fixed;  /* Ensures the table cells respect the `max-width` */
+  width: 100%;         /* Full width to allow wrapping */
+}
+
+.mat-header-cell,
+.mat-cell {
+  padding: 10px 4px !important;
+  white-space: normal;          /* Allow text to wrap */
+  overflow-wrap: break-word;    /* Break words at appropriate points */
+  word-wrap: break-word;        /* Deprecated, but included for broader browser support */
+  word-break: break-all;  
+}
+
+@media screen and (max-width: 1461px) {
+  .mat-header-cell {
+    word-break: break-word;
+  }
+}
+
+@media screen and (max-width: 1528px) {
+  .mat-header-cell {
+    word-break: break-word;
+  }
+} 
+
+.cell{
+  white-space: normal;          /* Allow text to wrap */
+  overflow-wrap: break-word;    /* Break words at appropriate points */
+  word-wrap: break-word;        /* Deprecated, but included for broader browser support */
+  word-break: break-all;  
+}
+
+// .mat-header-cell:first-child,
+// .mat-cell:first-child {
+//   padding-left: 4px !important; /* Keep left padding consistent */
+// }
+
+.mat-header-cell:last-child,
+.mat-cell:last-child {
+  padding-right: 4px !important; /* Keep right padding consistent */
+}
+
+/* Adjust any specific styles for table header cells */
+.first-header {
+  padding: 10px 4px !important; /* Apply consistent padding */
+  margin: 0 !important;
+  padding-left:25px !important;
+}
+
+/* Ensure other elements maintain their look */
+.px4 {
+  text-align: center;
+  padding: 10px 4px !important; /* Apply consistent padding */
+}
+
+.header-cell1,
+.header-cell2 {
+  padding: 10px 4px !important;
+  margin: 0 !important;
+}
+
+.name-cell{
+  padding-left: 15px !important;
+  margin-right: 10px;
+}
+
+mat-header-row {
+  border-bottom: 1px solid #D2D2D2 !important;
+  border-top: 1px solid #D2D2D2 !important;
+}
+
+
+.mat-icon{
+  margin-left: 20px;
+}
+
+.campaign-name-cell{
+  margin-right: 10px;
+}
+
+.status-container{
+  display: flex;
+}
+
+.status-text{
+  margin-top: 5px;
+}
+
+:host ::ng-deep .cdk-column-Configuration-ID{
+  max-width: 159px;
+}
+
+:host ::ng-deep .cdk-column-Name{
+  max-width:205px;
+  margin-right: 20px;
+}
+
+.table-container{
+  padding: 0px 16px;
+}

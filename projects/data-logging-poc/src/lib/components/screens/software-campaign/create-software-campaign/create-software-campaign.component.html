@@ -1,0 +1,183 @@
+<div class="container-fluid px-5 main-container">
+  <form class="main-container-form">
+    <div  class="main-container-inside">
+      <!-- Top Section -->
+      <div class="main-container-top-section">
+        <!-- Left Part of Top Section -->
+        <div style="">
+          <div>
+            <div class="form-group form-flat d-flex align-items-center">
+              <div class=""></div>
+              <div class="w-100">
+                <label for="email">Target Package Details</label>
+                <div
+                  class="campign-details"
+                >
+                  {{ data?.pkgTitle }}
+              </div>
+                &nbsp;
+                <small
+                  class="form-text text-danger error-msg"
+                  *ngIf="!data?.pkgTitle"
+                >
+                  Please select package
+                </small>
+              </div>
+            </div>
+          </div>
+          <div class="device-count-div">
+            <div class="form-group form-flat d-flex align-items-center">
+              <div class=""></div>
+              <div class="w-100">
+                <label for="email">Device Count</label>
+                <div
+                  class="campign-details"
+                >
+                  {{ selectedDevicesCount }}
+              </div>
+                <small
+                  class="form-text text-danger error-msg"
+                  *ngIf="!selectedDevicesCount"
+                >
+                  Please select device
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="form-group form-flat d-flex align-items-center">
+              <div class=""></div>
+              <div class="w-100">
+                <label for="email">Binary Package</label>
+                <div
+                  class="campign-details"
+                >
+                {{ binaryPackage }}
+              </div>
+                <small
+                 
+                  class="form-text text-danger error-msg"
+                  *ngIf="!selectedDevicesCount"
+                >
+                  Please select device
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="wd-40"></div>
+        <!-- Right Part of Top Section -->
+        <div>
+          <!-- Batch Orchestration Type -->
+          <div class="batch-orchestration">
+            <div>
+              <div class="form-group form-flat d-flex align-items-center">
+                <div class=""></div>
+                <div class="w-100">
+                  <label for="email">Vehicle Type</label>
+                  <div
+                    class="campign-details"
+                  >
+                    {{ data?.vehicleType }}
+                </div>
+                  &nbsp;
+                  <small
+                    class="form-text text-danger error-msg"
+                    *ngIf="!data?.vehicleType"
+                  >
+                    Please select vehicle type
+                  </small>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="form-group form-flat d-flex align-items-center">
+                <div class=""></div>
+                <div class="w-100">
+                  <label for="email">Device Type</label>
+                  <div
+                    class="campign-details"
+                  >
+                    {{ data?.deviceType }}
+                </div>
+                  &nbsp;
+                  <small
+                    
+                    class="form-text text-danger error-msg"
+                    *ngIf="!data?.deviceType"
+                  >
+                    Please select device type
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Line -->
+      <div class="horizontal-line"></div>
+
+      <div class="">
+        <div class="form-group form-flat d-flex align-items-center">
+          <div class=""></div>
+          <div class="w-100">
+            <label for="campaignName">Campaign Name<span
+              class="astriks-color">*</span></label>
+            <div class="input-group">
+              <input
+                id="campaignName"
+                name="campaignName"
+                placeholder="Enter Campaign Name"
+                class="form-control input-width"
+                type="text"
+                autocomplete="off"
+                [(ngModel)]="campaignName"
+                [value]="campaignName"
+                (input)="limitTextarea($event, 500, 'campaignName')"
+              />
+            </div>
+            &nbsp;<small
+              class="form-text text-danger error-msg"
+              *ngIf="errorTextCampaign"
+            >
+              {{ errorTextCampaign }}
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campaign Description -->
+      <div class="">
+        <div class="form-group form-flat d-flex align-items-center">
+          <div class=""></div>
+          <div class="w-100">
+            <label for="email">Campaign Description<span
+              class="astriks-color">*</span></label>
+            <textarea
+              id="campaignDesc"
+              name="campaignDesc"
+              placeholder="Please write description here"
+              class="form-control text-area textarea-width"
+              type="text"
+              autocomplete="off"
+              [(ngModel)]="description"
+              (input)="limitTextarea($event, 200, 'description')"
+            ></textarea>
+            &nbsp;
+            <small
+              class="form-text text-danger error-msg"
+              *ngIf="errorText"
+            >
+              {{ errorText }}
+            </small>
+              <div class="form-text text-right" *ngIf="!errorText">
+                <small>{{ description.length }} / 200</small>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

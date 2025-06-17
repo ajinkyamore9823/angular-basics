@@ -1,0 +1,24 @@
+<div class="roles-select-wrapper roles-color">
+    <div class="roles-select-header">
+        <div  class="fl-d">
+            <div (click)="onClose()">
+                <!-- <mat-icon>close</mat-icon> -->
+                <img [src]="'img/delete.svg' | assetUrl" alt="Cancel Icon" class="img-cl"
+                    />
+            </div>
+        </div>
+    </div>
+    <div  class="roles-select-body roles-color">
+        <div class="row-c">
+        </div>
+
+        <p class="popup-description">Multiple package selection, this feature is coming soon.
+            If you want to select a new package, please uncheck the first one and select a new one.
+            Do you want to select a new package? Please click yes to proceed.</p>
+        <div  class="txt">
+            <div class="row-d">
+                <app-button class="ml-10"  (click)="onClose()">YES</app-button>
+            </div>
+        </div>
+    </div>
+</div>

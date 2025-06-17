@@ -1,0 +1,171 @@
+<base-layout pageTitle="Configuration Campaign Management"
+  breadcrumb="Configuration Campaign Management > New Campaign">
+  <div class="container-fluid">
+    <creation-content-area [contentOptions]="contentOptions">
+      <div class="row-vc">
+        <div *ngIf="activeTab === 'Configuration Repository'">
+
+          <br><br><br>
+          <div class="select">
+            <span class="select-title">Please select the package and devices to create a campaign</span>
+          </div>
+        </div>
+
+        <!-- <div *ngIf="activeTab === 'Asset'">
+
+        </div>
+        <div *ngIf="activeTab === 'Campaign'">
+
+        </div> -->
+        <app-scrollabel-tabs #child #forCampBtnValue class="mr0" [showBtn]="false" [scrollable]='false' [tabs]="tabs"
+          (emitSelectedTab)="selectedTab($event)" (tabsftCampValue)="checkTabAfterValue($event)">
+        </app-scrollabel-tabs>
+      </div>
+
+      <div *ngIf="activeTab === 'Campaign'" class="activeTabCampaign">
+        <div class="container-fluid py-4 px-5">
+          <!-- Content for the Campaign tab component -->
+          <lib-create-configuration-campaign [data]="createCampaignData.packageData"
+            [selectedDevicesCount]="selectedVehicles.length" (onCreateCampaignClicked)="createCampaign()"
+            [selectedDeviceIds]="selectedVehicles"></lib-create-configuration-campaign>
+
+        </div>
+      </div>
+
+      <div *ngIf="activeTab === 'Configuration Repository'">
+        <div class="">
+          <div class="ps-r">
+            <div class="py-3">
+              <div class="package-tab-wrapper-inner">
+
+                <lib-data-table-search2  [columns]="customColumns" [searchTextRetain]='searchRetain'   [dataSource]="packageDataSource"
+                (packageSelectedEvent)="packageSelectedEvent($event)"
+                (onSortTrigger)="onSortTriggerClicked($event)"
+                (onSearchTrigger)="onSearchTriggerClicked($event)">
+                  </lib-data-table-search2>
+                <h3 *ngIf="isLoading" class="p-1 px-5 align-content-center">
+                  Please wait, currently fetching software packages from the server.
+                </h3>
+                <p *ngIf=" !isLoading && packageDataSource.length === 0" class="p-1 px-5 align-content-center">
+                  No records found
+                </p>
+                <!-- <div class="row-sb  vcenter bt">
+                  <div class="container">
+                    <div class="page-size-container">
+                      <span class="page-size-title">Row per page</span>
+                      <app-dropdown class="page-size-dropdown" #dgnRowPerPage id="dgnRowPerPage"
+                        [options]="pageSizeOptions" [key]="'value'" (afterSelected)="afterSelectingPageSize($event)"
+                        [value]="selectedPageSize">
+                      </app-dropdown>
+                    </div>
+                  </div>
+                  <div class="" *ngIf="PAGES > 1">
+                    <pagination #campPage [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                      (afterPageSelected)="afterPageSelected($event)">
+                    </pagination>
+                  </div>
+                </div> -->
+
+                <div *ngIf="PAGES > 1">
+                  <pagination #campPage [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                    (afterPageSelected)="afterPageSelected($event)" (afterPageSizeSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+                  </pagination>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="activeTab === 'Asset'">
+        <div class="setting-container">
+          <!-- Horizontal section with Vehicle Type and Search -->
+          <div class="vehicle-search-container align">
+            <!-- Vehicle Type Dropdown -->
+            <div class="vehicle-type-section">
+              <div class="row-title">Vehicle Type<span class="asterisk">*</span></div>
+              <app-dropdown #dgnAssetType [options]="vehiclesList" [key]="'vehicleType'"
+                (afterSelected)="afterSelectingAssetType($event)" [value]="selectedVehicleType" [disabled]="true">
+              </app-dropdown>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-wrapper search-wrapper-align">
+              <input class="search-input search-input-flex" placeholder="Search" type="search" [(ngModel)]="searchModel"
+                (ngModelChange)="updateSearchModel($event)" />
+              <img class="search-icon mr-10" [src]="'img/search-icon.svg' | assetUrl" 
+                alt="search-icon" />
+            </div>
+
+            <!-- Grid/List View Toggle -->
+            <div class="view-toggle-section view-toggle-section-container" *ngIf="showView != 'files'">
+              <div mat-button (click)="changeView('grid')" class="cursor-pointer">
+                <img *ngIf="showView != 'grid'" [src]="'img/grid-deselected.svg' | assetUrl" alt="Grid Icon" />
+                <img *ngIf="showView == 'grid'" [src]="'img/grid-selected.svg' | assetUrl" alt="Grid Icon" />
+              </div>
+              <div mat-button (click)="changeView('list')"class="cursor-pointer">
+                <img *ngIf="showView != 'list'" [src]="'img/list-deselected.svg' | assetUrl" alt="List Icon" />
+                <img *ngIf="showView == 'list'" [src]="'img/list-selected.svg' | assetUrl" alt="List Icon" />
+              </div>
+
+            </div>
+          </div>
+          <!-- <ng-templ console.log("eventtt else",event)ate #showSimpleOptions>
+            <button mat-menu-item *ngFor="let option of selectVehicleOptions" class="mat-menu-item"
+              (click)="selectedVehicleViewOptions($event, option)">
+              {{ option }}
+            </button>
+          </ng-template> -->
+
+          <!-- Vehicle Cards Section -->
+          <div class="vehicle-cards-container vehicle-cards-container-height">
+            <div class="vehicle-list" *ngIf="!vehicles[CURR_PAGE - 1] || vehicles[CURR_PAGE - 1].length === 0">
+              0 Vehicles found
+            </div>
+              <div *ngIf="configurationType === 'ON_DEMAND'" class="selecteAllText">
+                <button 
+                class="col-md-2 underline-button" 
+                mat-stroked-button 
+                color="primary" 
+                (click)="toggleSelectAll()">
+                {{ isAllSelected ? 'Deselect All' : 'Select All' }}
+              </button>
+           
+            </div>
+            <!-- <div *ngIf="selectedVehicles.length > 0 ? searchModel && searchVehicles.length == 0 : false">
+              0 Vehicles found
+            </div> -->
+
+            <div *ngIf="showView == 'grid'" class="card-grid">
+              <div *ngFor="let one of vehicles" class="vehicle-card">
+                <device-card [isCheckboxDisabled]="configurationType !== 'ON_DEMAND'" [one]="one"
+                  (onSelectDevice)="onSelectVehicle(one)" [dataViewOptions]="cols" [showVehicle]="true"></device-card>
+              </div>
+            </div>
+
+
+            <div *ngIf="showView == 'list'&& selectedVehicleType" class="vehicle-list">
+              <lib-multi-select-table-vehicle 
+              [rows]="vehicles"
+              [selected]="selectedVehicles"
+              [ngClass]="{ 'another-class': configurationType !== 'ON_DEMAND' }"
+              (setSelected)="setSelectedVehicles($event)"
+              [showCampaignVehicle]="true">
+            </lib-multi-select-table-vehicle>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <!-- <div *ngIf="PAGES > 1" class="pagination-container" style="display: flex; justify-content: flex-end; padding-top: 20px;">
+            <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize" 
+                        (afterPageSelected)="afterPageSelected($event)">
+            </pagination>
+          </div> -->
+        </div>
+      </div>
+
+
+
+    </creation-content-area>
+  </div>
+</base-layout>

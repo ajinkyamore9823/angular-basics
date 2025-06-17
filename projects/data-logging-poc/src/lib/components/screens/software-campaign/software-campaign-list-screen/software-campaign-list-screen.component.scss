@@ -1,0 +1,303 @@
+@import "../../common4.scss" ;
+
+// ::ng-deep tabs{
+//     display:block;
+//     margin: 0px 15px;
+// }
+
+.search-wrapper {
+  display: flex;
+  border: 1px solid var(--input-border);
+  border-radius: 5px;
+  padding: 10px 12px;
+  justify-content: space-between;
+  background-color: var(--application-background-color-layer-5);
+  // width: 470px;
+  // width: 95%;
+  height: 45px;
+  // margin-left: 50%;
+  margin-right: 24px;
+  .search-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0px 4px 0px 0px;
+  }
+
+  .search-input {
+    background: var(--input-background);;
+    outline: none;
+    border: none;
+    color: var(--application-text-color);
+    width: 100%;
+  }
+
+}
+.custom-icon.mat-icon {
+  width: 20px;
+  
+}
+
+.container {
+  display: flex;
+  align-items: center; 
+  margin-left: 0px;
+  padding-left: 0px;
+}
+.search-wrapper {
+  width: 297px;
+}
+
+.small-icon {
+  width: 1px; 
+  height: 16px;
+}
+
+.left-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.custom-icon.mat-icon {
+  width: 20px;
+  
+}
+
+.page-size-container {
+  margin-right: auto;
+  margin-top: 10px;
+}
+.page-size-container {
+  display: inline-flex;
+  align-items: center;
+  .page-size-title {
+    
+    font-family: var(--application-primary-font-regular);
+   // color: #DADDE0;;
+    margin-right: 10px;
+  }
+}
+.page-size-title {
+  margin-right: 5px;
+  
+  font-family: var(--application-primary-font-regular);
+}
+// ::ng-deep #parentTable>mat-row>mat-cell:last-child,
+// #parentTable>mat-header-row>mat-header-cell:last-child,
+// #parentTable>mat-footer-row>mat-footer-cell:last-child {
+//   display: flex;
+//   flex: 1 !important;
+//   border: none !important;
+// }
+
+::ng-deep lib-config-table > #parentTable > mat-row > mat-cell:last-child,
+lib-config-table > #parentTable > mat-hearder-row > mat-header-cell:last-child,
+lib-config-table > #parentTable > mat-footer-row > mat-footer-cell:last-child {
+  flex: 1 !important;
+}
+
+::ng-deep #setMrgnRgt .commonStyle{
+  margin-right: 15px !important;
+}  
+
+.icon-class-finished {
+  width: 19.99999237060547px;
+  height: 20px;
+  top: 2px;
+  left: 2px;
+  border: 1px solid #000;
+}
+.no-records-found {
+  //align-content: center;
+}
+.icon-class-in-progress {
+  width: 19.99999237060547px;
+  height: 20px;
+  top: 2px;
+  left: 2px;
+  border: 1px solid #00ff00;
+}
+
+.icon-class-started {
+  width: 19.99999237060547px;
+  height: 20px;
+  top: 2px;
+  left: 2px;
+  border: 1px solid #ff0000;
+}
+.total-packages {
+  border-radius: 8px;
+  margin-right: 5px;
+  
+  font-family: var(--application-primary-font-regular);
+  font-weight: bolder;
+}
+.mr10 {
+  // margin-right: 10px; 
+  color: var(--Neutrals-Obsidian-600, #1C1C1C);
+  text-align: center;
+  leading-trim: both;
+  text-edge: cap;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.5rem; /* 150% */
+}
+
+
+:host ::ng-deep .menu-container {
+  padding: 12px !important;
+  line-height: 30px !important;
+  min-width: 120px!important;
+  background: #fff !important;
+  border: 1px solid var(--input-border)!important;
+}
+
+.campaign-container{
+  background-color: var(--application-background-color-layer-3);
+  border-radius: 8px; 
+}
+
+.campaign-details-container{
+  border-radius: 0.5rem;
+  border: 1px solid var(--application-background-color-box-border);
+  padding: 0.5rem 0rem;
+  box-sizing: border-box;
+}
+
+.campaign-details{
+  // border:1px solid var(--application-background-color-box-border);
+  width: 100%;
+  box-sizing: border-box;
+  // padding: 1rem;
+}
+
+
+.campaign-details-heading{
+  margin-bottom: 15px;
+  color: var(--Neutrals-Obsidian-500, #494949);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.25rem; /* 125% */
+  align-self: stretch;
+}
+
+
+.campaign-status-cards{
+  display: flex;
+  justify-content: space-between;
+}
+// .campaign-status-cards .campaign-card:last-child {
+//   border-right: none;
+// }
+
+
+.campaign-card{
+  width:19%;
+  height: 64px;
+  // border-right:1px solid var(--application-background-color-box-border) !important;
+  position: relative;
+  box-sizing: border-box;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.campaign-card:not(:last-child) {
+  border-right:1px solid var(--application-background-color-box-border);
+}
+
+
+.image-container{
+  padding-right: 15px;
+}
+
+.details-value{
+  //font-family: var(--application-primary-font-medium);
+  font-size: 40px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.details-heading{
+  font-size: var(--application-heading-font-size);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 20px;
+}
+.container-fluid-wrapper {
+  padding: 20px;
+}
+.tab-wrapper {
+  position: relative;
+}
+
+.tab-wrapper-outer {
+  background-color: var(--application-background-color-layer-2);
+  z-index: 10000;
+  padding: 16px 0px;
+}
+.tab-blk {
+  display: block;
+  margin: 0 10px;
+}
+.tab-wrapper-inner {
+  z-index: 10000;
+}
+.btn-container {
+  display: flex;
+  justify-content: flex-end; 
+  align-items: center; 
+}
+.btn-div {
+  //margin-right: 24px; 
+  min-width: 200px; 
+  max-height: 600px;
+}
+.rows-per-page-dropdown {
+   
+  margin-right: 5px; 
+  min-width: auto !important;
+}
+h3 {
+  width: 100%;
+  font-family: var(--application-primary-font-regular);
+  font-style: normal;
+  font-weight: 500;
+  //color: #FFFFFF;
+  margin-top: 10px;
+}
+.px-5 {
+  padding-right: 3rem !important;
+  padding-left: 3rem !important;
+}
+
+.table-container{
+padding: 1rem;
+border-radius: 0.625rem;
+border: 1px solid var(--application-background-color-box-border);
+background: var(--application-background-color-layer-5);
+}
+
+
+:host ::ng-deep .app-btn{
+  height: 45px;
+}
+
+.failed-img{
+  width:60px;
+  height:59px;
+}
+
+
+@media screen and (max-width: 1270px) {
+.details-heading{
+  font-size: 0.9rem;
+}
+
+.details-value{
+  font-size: 2rem;
+}
+  
+}

@@ -1,0 +1,160 @@
+<base-layout pageTitle="Software Campaign Management" [breadcrumb]="breadcrumb">
+    <div class="container-fluid container-fluid-wrapper">
+                    <div class="tab-wrapper">
+                        
+                        <div class="">
+                            <div class="campaign-container">
+                                <div class="row-sb p-3 vcenter campaign-details-container">
+                                    <div class="campaign-details">
+                                        <div class="campaign-status-cards">
+                                            <div class="campaign-card">
+                                                <div class="image-container">
+                                                    <img [src]="'img/Total Campaigns.svg' | assetUrl" alt="Total Campaigns">
+                                                </div>
+                                                <div class="text-container">
+                                                    <div class="details-value">{{totalCampaign?totalCampaign:0}}</div>
+                                                    <div class="details-heading">Total</div>
+                                                </div>
+                                            </div>
+                                            <div class="campaign-card">
+                                                <div class="image-container">
+                                                    <img [src]="'img/Pending-approval.svg' | assetUrl" alt="Created">
+                                                </div>
+                                                <div class="text-container">
+                                                    <div class="details-value">
+                                                        {{campaignCounts?.CREATED?campaignCounts?.CREATED:0}}
+                                                    </div>
+                                                    <div class="details-heading">Created</div>
+                                                   
+                                                </div>
+                                            </div>
+                                            <div class="campaign-card">
+                                                <div class="image-container">
+                                                    <img [src]="'img/In_Progress.svg' | assetUrl" alt="In Progress">
+                                                </div>
+                                                <div class="text-container">
+                                                    <div class="details-value">
+                                                        {{campaignCounts?.IN_PROGRESS?campaignCounts?.IN_PROGRESS:0}}
+                                                    </div>
+                                                    <div class="details-heading">In Progress</div>
+                                                </div>
+                                            </div>
+                                            <div class="campaign-card">
+                                                <div class="image-container">
+                                                    <img [src]="'img/Completed.svg' | assetUrl" alt="Finished">
+                                                </div>
+                                                <div class="text-container">
+                                                    <div class="details-value">{{campaignCounts?.FINISHED?
+                                                        campaignCounts?.FINISHED:0}}</div>
+                                                    <div class="details-heading">Finished</div>
+                                                   
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="campaign-card">
+                                                <div class="image-container">
+                                                    <img [src]="'img/rejected-circle.svg' | assetUrl" alt="Rejected">
+                                                </div>
+                                                <div class="text-container">
+                                                    <div class="details-value">{{campaignCounts?.REJECTED
+                                                        ?campaignCounts?.REJECTED:0}}</div>
+                                                    <div class="details-heading">Rejected</div>
+                                                    
+                                                </div>
+                                            </div>
+                                            <div class="campaign-card">
+                                                <div class="image-container">
+                                                    <img class="failed-img" [src]="'img/failed-installed.svg' | assetUrl" alt="failed">
+                                                </div>
+                                                <div class="text-container">
+                                                    <div class="details-value">{{campaignCounts?.FAILED
+                                                        ?campaignCounts?.FAILED:0}}</div>
+                                                    <div class="details-heading">Failed</div>
+                                                    
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <!-- <div class="total-packages">
+                                    Total {{totalPackage}} Campaigns
+                                </div> -->
+                                
+                                </div>
+                            </div>
+                            <div class="tab-wrapper-outer">
+                                <div class="tab-wrapper-inner">
+                                    <div class="main-container">
+                                        <div class="button-container btn-container">
+                                            <!-- <div class="search-wrapper">
+                                                <input class="search-input" placeholder="Enter Search Here" type="search"
+                                                    [(ngModel)]="campaignSearchModel"
+                                                    (ngModelChange)="updateSearchModel($event,'campaign')">
+                                                <img *ngIf="!campaignSearchModel" class="search-icon" [src]="'img/search-icon.svg' | assetUrl" alt="search-icon">
+                                            </div> -->
+                                            <div class="btn-div">
+                                                <app-select-search [dropdownName]="'Data View'" [options]="campaignOptions" [key]="'key'"
+                                                      [isSelectAll]="false" [valueKey]="'value'" [label]="'Data View'"
+                                                      (afterSelected)="afterSelectingDropdown($event)" [isSearch]="true" 
+                                                      [isCheckbox]="true" class="filterSelect2 col-md-6" [maxSelection]="11" [showSelectAll]="false"
+                                                      [searchPlaceholder]="'Select max 11 or min 10 headers'">Data View>
+                                                </app-select-search>
+                                            </div>
+                                            <ng-container *hasPermission="createPermission">
+                                                <app-button class="mr10" (click)="onNewCampaignClicked()">+ New Campaign
+                                                </app-button>
+                                            </ng-container>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="campaign-container table-container">    
+                                <lib-data-table-search [columns]="customColumns" [dataSource]="elementData"
+          (releaseNoteClicked)="onReleaseNoteClicked($event)"
+          (rowClicked)="campaignRowClicked($event)"
+          (onApproveClick)="onApproveRejectClick($event)"
+          (onRejectClick)="onApproveRejectClick($event)"
+          (onSortTrigger)="onSortTriggerClicked($event)"
+          (onSearchTrigger)="onSearchTriggerClicked($event)">
+          </lib-data-table-search>
+                                
+                                <h3 *ngIf="isFetchingData && elementData.length === 0" class="p-1 px-5 no-records-found">
+                                    Please wait, currently fetching software campaign list from the server.
+                                </h3>
+                                <h3 *ngIf="isFetchingData == false && elementData.length === 0" 
+                                class="p-1 px-5 no-records-found">
+                                    No records found
+                                </h3>
+                                
+                                                        
+          <!-- <div class="row-sb pt-3 pb-3 vcenter">
+            <div class="container">
+              <div class="page-size-container">
+                <span class="page-size-title">Row per page</span>
+                <app-dropdown #dgnRowPerPage id ="dgnRowPerPage"  class="rows-per-page-dropdown" [options]="pageSizeOptions" [key]="'value'"
+                (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+              </app-dropdown>
+              </div>
+            </div>    
+            <div *ngIf="PAGES > 1">
+              <pagination #campPgnCmp [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+              </pagination>
+            </div>
+          </div> -->
+          <div *ngIf="PAGES > 1">
+            <pagination #campPgnCmp [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)"
+            (afterPageSizeSelected)="afterSelectingPageSize($event)"
+            >
+            
+            </pagination>
+          </div>
+          <!-- <lib-custom-table >
+          </lib-custom-table> -->
+          
+                            </div>
+                        </div>
+                    </div>
+    </div>
+
+</base-layout>
+
+

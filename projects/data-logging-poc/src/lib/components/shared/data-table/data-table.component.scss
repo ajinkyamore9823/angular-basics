@@ -1,0 +1,159 @@
+p {
+  font-family: Lato;
+}
+
+.d-none {
+  display: none;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.column-selector {
+  position: absolute;
+  right: 16px;
+  z-index: 10;
+  width: 250px;
+  max-height: 400px;
+  overflow-y: auto;
+  background-color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.table-container {
+  overflow: auto;
+  margin-top: 16px;
+  
+  table {
+    width: 100%;
+    table-layout: fixed; // This helps with column width control
+  }
+  
+  :host ::ng-deep th, td {
+    padding: 0 1rem !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  
+  ::ng-deep .mat-form-field-wrapper {
+    padding-bottom: 0;
+  }
+
+  ::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix {
+    padding: 0.6em 0 0.6em 0 !important;
+  }
+  
+  
+  .no-default-height {
+    height: unset;
+  }
+  
+  .filters-container {
+    overflow: hidden;
+    max-height: 0px;
+    transition: max-height .5s ease-in-out;
+    &.animate {
+      max-height: 74px !important;
+    }
+  }
+  
+  .check-icon {
+    color: green;
+  }
+  
+  .cross-icon {
+    color: red;
+  }
+  
+  .warning-icon {
+    color: orange;
+  }
+
+  // Status icon styles
+  .status-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+  
+  // Action button styles
+  .action-button {
+    padding: 0;
+    min-width: unset;
+    line-height: normal;
+    background: transparent;
+    border: none;
+    
+    .action-icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  
+  .notes-center {
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav-element {
+    color: var(--application-primary-color);
+    text-decoration-line: underline;
+    font-weight: 600;
+    // margin-left:2px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mat-form-field{
+    display: block;
+    .mat-icon-button {
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      
+      .mat-icon {
+        font-size: 18px;
+        height: 18px;
+        width: 18px;
+        line-height: 18px;
+      }
+    }
+  }
+
+  .header-row{
+    background-color: var(--application-table-header-background);
+    border-top: solid 1px;
+  }
+
+  .header-text{
+    font-weight: 600;    
+  }
+
+  // New styles for search functionality
+  mat-hint {
+    font-size: 12px;
+    color: #666;
+  }
+  
+  // Highlight search input when it meets the minimum length requirement
+  input.mat-input-element {
+    &.min-length-met {
+      border-color: #2196F3;
+    }
+  }
+}
+
+  @media screen and (max-width: 1568px) {
+    :host ::ng-deep th, td {
+      padding: 0 1rem !important;
+      max-width: 28vh !important
+    }
+  
+     .responsive-scroll table {
+      width: max-content;
+    }
+  }

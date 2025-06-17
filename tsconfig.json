@@ -74,6 +74,9 @@
         "dist/dashboard-programm-lib/dashboard-programm-lib",
         "dist/dashboard-programm-lib"
       ],
+      "data-logging-poc": [
+        "dist/data-logging-poc"
+      ],
       
       "access-control-lib": [
         "dist/access-control-lib"

@@ -1,0 +1,88 @@
+<base-layout pageTitle="Configuration Management" breadcrumb="Configuration Management > Configurations">
+  <div class="container-fluid">
+    <div class="container-ps">
+      <div class="main" [ngStyle]="">
+        <tabs [tabs]="tabOptions.tabs" [mainContentOptions]="tabOptions" (afterTabSelected)="afterTabSelected($event)">
+        </tabs>
+        <div class="tab">
+          <div class="main-container">
+            <div *ngIf="activeTab == 'Available Configurations'" class="button-container">
+              <div class="search">
+                <app-select-search [dropdownName]="'Data View'" [options]="configOptions" [key]="'key'"
+                  [isSelectAll]="false" [valueKey]="'value'" [label]="'Data View'"
+                  (afterSelected)="afterSelectingDropdown($event)" [isSearch]="true" [isCheckbox]="true"
+                  class="filterSelect2 col-md-6" [maxSelection]="9" [showSelectAll]="false"
+                  [searchPlaceholder]="'Select max 9 or min 8 headers'">Data View>
+                </app-select-search>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-padding">
+        <div class="total">
+          <div class="row-sb p-3 vcenter top-padding">
+            <div class="total-packages">
+              Total {{totalPackage}} Configurations
+            </div>
+          </div>
+         
+        <div class="table-container">
+
+          <ng-container *ngIf="activeTab == 'Available Configurations'">
+            <lib-data-table-search2 [columns]="customTable" [dataSource]="content" (onSortTrigger)="onSortTriggerClicked($event)"
+            (onSearchTrigger)="onSearchClicked($event)"
+            (onApproveConfigClick)="onApproveRejectClick($event,'approved')"
+            (onRejectConfigClick)="onApproveRejectClick($event,'rejected')"
+            (onDownloadPackageClicked)="downloadPackage($event)"
+            >
+          </lib-data-table-search2>
+          </ng-container>
+          <ng-container *ngIf="activeTab == 'Applied Configurations'">
+            <lib-data-table-search2 [columns]="customTable" [dataSource]="content" (onSortTrigger)="onSortTriggerClicked($event)"
+            (onSearchTrigger)="onSearchClicked($event)"
+            (onDownloadPackageClicked)="downloadPackage($event)"
+            >
+          </lib-data-table-search2>
+          </ng-container>
+
+          <h3 *ngIf="fetchingData" class="p-1 px-5 px-msg">
+            Please wait, currently fetching configurations list from the server.
+          </h3>
+          <h3 *ngIf="!fetchingData && !content[0]" class="p-1 px-5 px-records">No records
+            found
+          </h3>
+
+          <!-- <div class="row-sb pt-3 pb-3 vcenter">
+            <div class="">
+              <div class="page-size-container">
+                <span class="page-size-title">Row per page</span>
+                <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="rows-per-page-dropdown" [options]="pageSizeOptions"
+                  [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+                </app-dropdown>
+              </div>
+            </div>
+            <div *ngIf="PAGES > 1">
+              <pagination #campPgnCmp [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                (afterPageSelected)="afterPageSelected($event)">
+              </pagination>
+            </div>
+          </div> -->
+          <div *ngIf="PAGES > 1">
+            <pagination 
+            #campPgnCmp 
+            [pageCount]="PAGES" 
+            [selectedPageSize]="PER_PAGE"
+            (afterPageSelected)="afterPageSelected($event)" 
+            (afterPageSizeSelected)="afterSelectingPageSize($event)"
+            >
+            </pagination>
+          </div>
+
+        </div> 
+        </div>
+      </div>
+    </div>
+  </div>
+</base-layout>
