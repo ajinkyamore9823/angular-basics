@@ -72,6 +72,8 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
   OIL_TEMPERATURE: any;
   CELSIUS_SMALL_LABEL: any;
   FAHRENHEIT_SMALL_LABEL: any;
+  ACTUAL_ODOMETER_READING: any;
+  PREDICTION_ODOMETER_READING: any;
 
 
   constructor(private formBuilder: FormBuilder,
@@ -124,6 +126,8 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
     this.ENGINE_OIL_LIFE_IN_PERCENT = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ENGINE_OIL_LIFE_IN_PERCENT');
     this.ACTUAL = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ACTUAL');
     this.ODOMETER_READING = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ODOMETER_READING');
+    this.ACTUAL_ODOMETER_READING = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ACTUAL_ODOMETER_READING');
+    this.PREDICTION_ODOMETER_READING = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.PREDICTION_ODOMETER_READING');
     this.ENGINE_OIL_LIFE = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.ENGINE_OIL_LIFE');
     this.PREDICTION = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.PREDICTION');
     this.STANDARD = this.translateService.instant('VEHICLE_MANAGEMENT.COMMON_RUL.STANDARD');
@@ -398,7 +402,7 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
             defer: 0
           },
           custom: {
-            xAxisLabelForTooltip: this.ODOMETER_READING,
+            xAxisLabelForTooltip: this.ACTUAL_ODOMETER_READING,
             yAxisLabelForTooltip: this.ENGINE_OIL_LIFE,
             chartDistanceLabelSmall: this.chartDistanceLabelSmall
           }
@@ -410,14 +414,24 @@ export class VehicleEngineOilGasolineRulComponent implements OnInit {
           data: predictedData,
           color: '#E76C6C',
           marker: {
-            enabled: false
+            symbol: 'circle',
+            radius: 7,
+            fillColor: 'rgba(255, 255, 255, 0.80)',
+            lineColor: '#E76C6C',
+            lineWidth: 1,
           },
-          enableMouseTracking: false,
+          findNearestPointBy: 'xy',
+          stickyTracking: false,
           yAxis: 0,
           animation: {
             duration: 800,
             defer: 600
           },
+          custom: {
+            xAxisLabelForTooltip: this.PREDICTION_ODOMETER_READING,
+            yAxisLabelForTooltip: this.ENGINE_OIL_LIFE,
+            chartDistanceLabelSmall: this.chartDistanceLabelSmall
+          }
         },
 
         {
