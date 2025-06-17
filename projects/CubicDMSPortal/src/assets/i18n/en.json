@@ -3285,6 +3285,8 @@
       "ENGINE_OIL_LIFE_IN_PERCENT": "Engine Oil life in %",
       "ACTUAL": "Actual",
       "ODOMETER_READING": "Odometer Reading",
+      "ACTUAL_ODOMETER_READING": "Actual Odometer Reading",
+      "PREDICTION_ODOMETER_READING": "Prediction Odometer Reading",
       "ENGINE_OIL_LIFE": "Engine Oil Life",
       "PREDICTION": "Prediction",
       "STANDARD": "Standard"

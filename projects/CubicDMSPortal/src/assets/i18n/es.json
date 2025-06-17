@@ -3400,6 +3400,8 @@
       "ENGINE_OIL_LIFE_IN_PERCENT": "Vida del Aceite del Motor en %",
       "ACTUAL": "Real",
       "ODOMETER_READING": "Lectura del Odómetro",
+      "ACTUAL_ODOMETER_READING": "Lectura del Odómetro Actual",
+      "PREDICTION_ODOMETER_READING": "Lectura del Odómetro de Predicción",
       "ENGINE_OIL_LIFE": "Vida del Aceite del Motor",
       "PREDICTION": "Predicción",
       "STANDARD": "Estándar"
