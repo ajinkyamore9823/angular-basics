@@ -3,6 +3,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ConfigCampaignResourceService, ManifestVersionResourceService, CampaignDataResourceService, DeviceUpdateResourceService, ConfigVehicleUpdateResourceService } from 'api-lib-poc';
 import { IntercomService, PaginationComponent, UserAuthority, TimezoneService} from 'common-lib';
+import { UserAuthorityPaccarPoc } from 'projects/common-lib/src/lib/kpit-component/enums/user-authority-paccar-poc';
 
 @Component({
   selector: 'lib-campaign-details-screen',
