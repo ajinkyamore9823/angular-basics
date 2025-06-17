@@ -39,6 +39,7 @@ import { KeycloakAngularModule, KeycloakService } from 'keycloak-angular';
 import { NgxSpinnerModule } from "ngx-spinner";
 import { LoginSsoServiceService } from 'authentication-lib';
 import { config } from 'process';
+import { ApiModulePoc } from 'api-lib-poc';
 
 /* ***************************************************** */
 
@@ -72,6 +73,7 @@ export function apiConfigFactory(): Configuration {
     MatTableModule,
     KeycloakAngularModule,
     NgxSpinnerModule,
+    ApiModulePoc.forRoot(apiConfigFactory),
     ApiModule.forRoot(apiConfigFactory),    // TODO: proper api initialisation
     TranslateModule.forRoot({
       loader: {

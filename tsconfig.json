@@ -70,6 +70,12 @@
       "api-lib/*": [
         "dist/api-lib/*"
       ],
+      "api-lib-poc": [
+        "dist/api-lib-poc"
+      ],
+      "api-lib-poc/*": [
+        "dist/api-lib-poc/*"
+      ],
       "dashboard-programm-lib": [
         "dist/dashboard-programm-lib/dashboard-programm-lib",
         "dist/dashboard-programm-lib"
