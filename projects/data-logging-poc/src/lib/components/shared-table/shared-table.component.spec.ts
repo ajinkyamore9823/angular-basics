@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA, SimpleChange } from '@angular/core';
-import { DeviceTypeControllerService } from 'api-lib';
+import { DeviceTypeControllerService } from 'api-lib-poc';
 import { ErrorHandlingService } from 'common-lib';
 import { UntypedFormControl, UntypedFormGroup, FormsModule } from '@angular/forms';
 import { SharedTableComponent } from './shared-table.component';

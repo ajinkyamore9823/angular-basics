@@ -1,8 +1,8 @@
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ConfigCampaignResourceService, ManifestVersionResourceService, CampaignDataResourceService, DeviceUpdateResourceService, ConfigVehicleUpdateResourceService } from 'api-lib';
-import { IntercomService, PaginationComponent, UserAuthority, TimezoneService, ColumnDefinition } from 'common-lib';
+import { ConfigCampaignResourceService, ManifestVersionResourceService, CampaignDataResourceService, DeviceUpdateResourceService, ConfigVehicleUpdateResourceService } from 'api-lib-poc';
+import { IntercomService, PaginationComponent, UserAuthority, TimezoneService} from 'common-lib';
 
 @Component({
   selector: 'lib-campaign-details-screen',
@@ -36,7 +36,7 @@ export class CampaignDetailsScreenComponent implements OnInit {
   mainContentOptions = {
   tabs: ['Campaign Vehicles', 'Configuration Tables'],
   onCreateClicked: this.onNewCampaignClicked.bind(this),
-  permissions:[UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN],
+  permissions:[UserAuthorityPaccarPoc.CAMPAIGNS.CREATE_CAMPAIGN],
   };
   fetchingData: boolean = true;
   selectedCustomer: any;
@@ -83,7 +83,7 @@ export class CampaignDetailsScreenComponent implements OnInit {
     }
   ];
   loadingStatusHistory: boolean = false;
-  customColumns: ColumnDefinition[] = [ 
+  customColumns: any = [ 
     { field: "noFilter" ,visible: true, width: '0px'},
     { field: "select",visible: true, width: '80px'},
     { field: "vin", header: "Vin",  sortable: true, searchable: true ,visible: true},

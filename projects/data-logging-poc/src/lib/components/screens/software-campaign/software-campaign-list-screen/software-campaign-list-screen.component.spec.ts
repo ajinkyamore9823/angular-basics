@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { Router } from '@angular/router';
-import { CampaignDataResourceService } from 'api-lib';
+import { CampaignDataResourceService } from 'api-lib-poc';
 import { IntercomService, PopupComponent, TimezoneService, UserAuthority } from 'common-lib';
 import { SoftwareCampaignListScreenComponent } from './software-campaign-list-screen.component';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';

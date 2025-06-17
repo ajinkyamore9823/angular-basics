@@ -105,6 +105,9 @@ import { ErrorHandlingService } from './services/error-handling.service';
 import { MobileCodeDropdownComponent } from './kpit-component/mobile-code-dropdown/mobile-code-dropdown.component';
 import { CalenderRangePickerComponent } from './atoms/calender-range-picker/calender-range-picker.component';
 import { RestrictStartSpaceForInputDirective } from './kpit-component/custom-directives/restrict-start-space-for-input.directive';
+import { assetUrl } from './kpit-component/pipes/asset-url';
+import { AssetUrlPipe } from './kpit-component/pipes/asseturl.pipe';
+import { SearchHeaderComponent } from './custom-table/search-header.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -114,6 +117,8 @@ export function HttpLoaderFactory(http: HttpClient) {
 @NgModule({
   declarations: [
     // DefaultModalComponent,
+    AssetUrlPipe,
+    SearchHeaderComponent,
     DefaultModalDirectiveComponent,
     DefaultModalSelectorComponent,
     ErrorComponent,
@@ -300,8 +305,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     SuccessPopup,
     ErrorPopup,
     MobileCodeDropdownComponent,
-    RestrictStartSpaceForInputDirective
-  ],
+    RestrictStartSpaceForInputDirective,
+    SearchHeaderComponent,
+    ],
   providers: [
     ErrorHandlingService,
     BsModalRef,

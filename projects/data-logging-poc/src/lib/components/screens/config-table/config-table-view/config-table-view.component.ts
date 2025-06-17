@@ -1,11 +1,12 @@
 import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { ConfigDataResourceService, PackageVersionResourceService, ConfigCampaignResourceService } from 'api-lib';
-import { ColumnDefinition, ErrorHandlingService, IntercomService, PaginationComponent, PopupComponent, TimezoneService, UserAuthority, UserPermissionService } from 'common-lib';
+import { ConfigDataResourceService, PackageVersionResourceService, ConfigCampaignResourceService } from 'api-lib-poc';
+import { ErrorHandlingService, IntercomService, PaginationComponent, PopupComponent, TimezoneService, UserAuthority, UserPermissionService } from 'common-lib';
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { UserAuthorityPaccarPoc } from 'projects/common-lib/src/lib/kpit-component/enums/user-authority-paccar-poc';
 @Component({
   selector: "lib-config-table-view",
   templateUrl: "./config-table-view.component.html",
@@ -16,7 +17,7 @@ export class ConfigTableViewComponent implements OnInit {
     @ViewChild('campPgnCmp') elPagination: any
 
   approveDLConfigAuthority =
-    UserAuthority.DL_CONFIGURATION.APPROVE_DATA_LOGGING_CONFIGS;
+    UserAuthorityPaccarPoc.DL_CONFIGURATION.APPROVE_DATA_LOGGING_CONFIGS;
 
   constructor(
     private router: Router,
@@ -56,7 +57,7 @@ export class ConfigTableViewComponent implements OnInit {
 
 
   // search sort variables
-  customAppliedTableColumns: ColumnDefinition[] = [
+  customAppliedTableColumns: any = [
     { field: "noFilter", visible: true, width: "0px" },
     { field: "select", visible: true, width: "0px" },
     {
@@ -119,7 +120,7 @@ export class ConfigTableViewComponent implements OnInit {
     },
   ];
 
-  customAvailableTableColumns: ColumnDefinition[] = [
+  customAvailableTableColumns: any = [
     { field: "noFilter", visible: true, width: "0px" },
     { field: "select", visible: true, width: "80px" },
     {

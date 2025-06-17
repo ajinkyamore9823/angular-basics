@@ -4,7 +4,7 @@ import { CreateConfigurationCampaignComponent } from './create-configuration-cam
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from 'common-lib';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CampaignRequestResourceService, ConfigCampaignResourceService } from 'api-lib';
+import { CampaignRequestResourceService, ConfigCampaignResourceService } from 'api-lib-poc';
 import { SimpleChanges } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 

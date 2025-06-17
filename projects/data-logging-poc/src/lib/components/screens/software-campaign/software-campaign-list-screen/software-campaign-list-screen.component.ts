@@ -1,19 +1,37 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, Pipe, PipeTransform, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { CampaignDataResourceService, GeocodingService, PackageCreationResourceService, PackageVersionResourceService } from 'api-lib';
-import { ApprCampReqDTO } from 'api-lib/model/apprCampReqDTO';
-import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
+import { CampaignDataResourceService, GeocodingService, PackageCreationResourceService, PackageVersionResourceService } from 'api-lib-poc';
+import { ApprCampReqDTO } from 'api-lib-poc/model/apprCampReqDTO';
+import { CampaignApprovalReqDTO } from 'api-lib-poc/model/campaignApprovalReqDTO';
 import { ControlStyle } from 'azure-maps-control';
 import { IntercomService, MenuService, PopupComponent, UserAuthority, TimezoneService, TOASTER_TYPES, SearchHeaderComponent, UserPermissionService } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { UserAuthorityPaccarPoc } from 'projects/common-lib/src/lib/kpit-component/enums/user-authority-paccar-poc';
 // import { error } from 'console';
-import { assetUrl } from 'projects/campaign-management-lib/src/lib/pipes/asset-url';
+// import { assetU=rl } from 'projects/campaign-management-lib/src/lib/pipes/asset-url';
 import { forkJoin } from 'rxjs';
-import { ColumnDefinition } from '../../../shared/data-table/data-table.component';
 declare var bigInt;
+
+
+@Pipe({ name: 'assetUrl' })
+export class AssetUrlPipe implements PipeTransform {
+  transform(value: string): string {
+    return assetUrl(value);
+  }
+}
+
+function assetUrl(url: string): string {
+  // @ts-ignore
+  const publicPath = __webpack_public_path__;
+  const publicPathSuffix = publicPath.endsWith('/') ? '' : '/';
+  const urlPrefix = url.startsWith('/') ? '' : '/';
+
+  return `${publicPath}${publicPathSuffix}assets${urlPrefix}${url}`;
+}
+
 
 @Component({
   selector: 'lib-soft-campaign-list-screen',
@@ -26,7 +44,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
   showTable:  boolean = false;
   sortCondition : any =  [{direction: "desc", field: "createdOn"}];
   searchCondition : any = {};
-  customColumns: ColumnDefinition[] = [
+  customColumns: any = [
     { field: "filter" ,visible: true, width: '80px'},
     { field: "id", header: "Campaign ID", sortable: true, searchable: true ,visible: true,  width:'120px'},
     { field: "title", header: "Name", sortable: true, searchable: true ,visible: true, customTemplate: 'navi-link'},
@@ -126,7 +144,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
     tabs: ['Campaigns'],
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
-    createPermission:UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN
+    createPermission:UserAuthorityPaccarPoc.CAMPAIGNS.CREATE_CAMPAIGN
   };
   selectedCustomer: any;
   activeSlide: any;
@@ -228,8 +246,8 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
   defaultCols = ['Campaign ID','Name', 'Description', 'Target Vehicle/<br/>Device Type', 'Device Count', 
   'Campaign Status', 'Created By', 'Date' ,'Release Notes','Actions'];
   displayedCols = this.defaultCols;
-  createPermission: string = UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN;
-  approveOTACampaignAuthority: string = UserAuthority.CAMPAIGNS.APPROVE_CAMPAIGN;
+  createPermission: string = UserAuthorityPaccarPoc.CAMPAIGNS.CREATE_CAMPAIGN;
+  approveOTACampaignAuthority: string = UserAuthorityPaccarPoc.CAMPAIGNS.APPROVE_CAMPAIGN;
 
   ngOnInit(): void {
     if(!this.userPermissionService.checkAuthority(this.approveOTACampaignAuthority)){
@@ -455,7 +473,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
   getAllCampaigns() {
     this.getCampaignCounts();
     let filter_criteria =  `{\"$and\":[{\"\content_type":\"SOFTWARE\"}]}`;
-    if(!this.intercom.getPersist('userData')?.authorities?.includes(UserAuthority.CAMPAIGNS.VIEW_CAMPAIGN_LIST_AND_SUMMARY)){
+    if(!this.intercom.getPersist('userData')?.authorities?.includes(UserAuthorityPaccarPoc.CAMPAIGNS.VIEW_CAMPAIGN_LIST_AND_SUMMARY)){
       filter_criteria=`{\"$and\":[{\"\content_type":\"SOFTWARE\"},{\"\login":\"${this.intercom.getPersist('userData')?.login}\"}]}`
       //this.campaignForNonAdmin(filter_criteria);
     this.elementData = [];

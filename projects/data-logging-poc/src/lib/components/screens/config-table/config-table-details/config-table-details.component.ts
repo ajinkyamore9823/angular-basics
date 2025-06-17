@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
-import { PackageDataResourceService, PackageVersionResourceService } from 'api-lib';
+import { PackageDataResourceService, PackageVersionResourceService } from 'api-lib-poc';
 import { IntercomService } from 'common-lib';
-import { ContentDataMappingResourceService } from 'api-lib';
+import { ContentDataMappingResourceService } from 'api-lib-poc';
 import moment from 'moment';
 
 // const moment = moment_;

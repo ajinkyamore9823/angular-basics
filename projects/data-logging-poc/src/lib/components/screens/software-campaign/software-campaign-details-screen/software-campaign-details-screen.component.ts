@@ -12,7 +12,7 @@ import {
   CampaignDataResourceService,
   DeviceUpdateResourceService,
   StatusUpdateResourceService
-} from "api-lib";
+} from "api-lib-poc";
 import {
   IntercomService,
   PaginationComponent,
@@ -88,7 +88,7 @@ export class SoftwareCampaignDetailsScreenComponent implements OnInit {
     tabs: ["Campaign Details"],
     onCreateClicked: this.onNewCampaignClicked.bind(this),
     afterTabSelected: this.afterTabSelected.bind(this),
-    createPermission:UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN
+    createPermission:UserAuthorityPaccarPoc.CAMPAIGNS.CREATE_CAMPAIGN
   };
   isConfirmationDialogConfirmed: boolean = false;
   clickedBatchIndex: number;

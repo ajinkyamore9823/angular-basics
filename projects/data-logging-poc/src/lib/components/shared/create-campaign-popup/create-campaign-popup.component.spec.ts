@@ -7,12 +7,12 @@ import { CreateCampaignPopupComponent } from './create-campaign-popup.component'
 import { MatTableDataSource } from '@angular/material/table';
 import { of, throwError } from 'rxjs';
 import { HttpResponse,HttpErrorResponse, HttpClient, HttpClientModule } from '@angular/common/http';
-import { BatchDetailDTO } from 'api-lib/model/batchDetailDTO';
-import { PageOfDeviceDTO } from 'api-lib/model/pageOfDeviceDTO';
-import { PageOfDeviceReportResponseDTO } from 'api-lib/model/pageOfDeviceReportResponseDTO';
-import { DeviceReportResponseDTO } from 'projects/api-lib/src/model/deviceReportResponseDTO';
-import { DeviceDTO } from 'api-lib/model/deviceDTO';
-import { BatchDetailResourceService, CampaignRequestResourceService, DeviceUpdateResourceService, KdmServerResourceService, ManifestVersionResourceService, SoftwareVersionResourceService } from 'api-lib';
+import { BatchDetailDTO } from 'api-lib-poc/model/batchDetailDTO';
+import { PageOfDeviceDTO } from 'api-lib-poc/model/pageOfDeviceDTO';
+import { PageOfDeviceReportResponseDTO } from 'api-lib-poc/model/pageOfDeviceReportResponseDTO';
+import { DeviceReportResponseDTO } from 'projects/api-lib-poc/src/model/deviceReportResponseDTO';
+import { DeviceDTO } from 'api-lib-poc/model/deviceDTO';
+import { BatchDetailResourceService, CampaignRequestResourceService, DeviceUpdateResourceService, KdmServerResourceService, ManifestVersionResourceService, SoftwareVersionResourceService } from 'api-lib-poc';
 
 // (global as any).bigInt = (value: string | number) => {
 //   if (typeof value === 'number' && !Number.isInteger(value)) {

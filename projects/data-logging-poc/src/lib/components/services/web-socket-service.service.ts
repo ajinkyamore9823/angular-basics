@@ -1,6 +1,6 @@
 
 import { Injectable } from '@angular/core';
-import { AccountResourceService } from 'api-lib';
+import { AccountResourceService } from 'api-lib-poc';
 import { RxStompConfig, RxStompState } from '@stomp/rx-stomp';
 import { myRxStompConfig } from './my-rx-stomp.config';
 import { RxStompService } from './rx-stomp.service';

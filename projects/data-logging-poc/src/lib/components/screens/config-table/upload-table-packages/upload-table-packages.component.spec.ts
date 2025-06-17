@@ -6,12 +6,12 @@ import {
 } from '@angular/common/http/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { DeviceTypeControllerService } from 'api-lib';
-import { FileUploadRequestResourceService } from 'api-lib';
+import { DeviceTypeControllerService } from 'api-lib-poc';
+import { FileUploadRequestResourceService } from 'api-lib-poc';
 import { FileParserService, TOASTER_TYPES } from 'common-lib';
 import { IntercomService } from 'common-lib';
-import { PackageVersionResourceService } from 'api-lib';
-import { PackageDataResourceService } from 'api-lib';
+import { PackageVersionResourceService } from 'api-lib-poc';
+import { PackageDataResourceService } from 'api-lib-poc';
 import { UploadTablePackagesComponent } from './upload-table-packages.component';
 import { MatTableDataSource } from '@angular/material/table';
 import { Subscription, of, throwError } from 'rxjs';

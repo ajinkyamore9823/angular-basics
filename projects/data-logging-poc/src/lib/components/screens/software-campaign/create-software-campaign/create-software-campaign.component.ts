@@ -14,7 +14,7 @@ import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib
 import {
   CampaignRequestResourceService,
   DeviceUpdateResourceService,
-} from "api-lib";
+} from "api-lib-poc";
 import { PopupComponent } from "common-lib";
 import { Router } from "@angular/router";
 import {

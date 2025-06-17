@@ -1,21 +1,38 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, Pipe, PipeTransform, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { CampaignDataResourceService, DeviceSoftwareUpdateControllerService, DeviceUpdateResourceService, GeocodingService, PackageCreationResourceService, PackageVersionResourceService, StatusUpdateResourceService,CustomerApprovalControllerService, VehicleSignalDataDTO1, PackageVersionSearchParamDTO, VehicleResourceService } from 'api-lib';
-import { ApprCampReqDTO } from 'api-lib/model/apprCampReqDTO';
-import { CampaignApprovalReqDTO } from 'api-lib/model/campaignApprovalReqDTO';
+import { CampaignDataResourceService, DeviceSoftwareUpdateControllerService, DeviceUpdateResourceService, GeocodingService, PackageCreationResourceService, PackageVersionResourceService, StatusUpdateResourceService,CustomerApprovalControllerService, VehicleSignalDataDTO1, PackageVersionSearchParamDTO, VehicleResourceService } from 'api-lib-poc';
+import { ApprCampReqDTO } from 'api-lib-poc/model/apprCampReqDTO';
+import { CampaignApprovalReqDTO } from 'api-lib-poc/model/campaignApprovalReqDTO';
 import { ControlStyle } from 'azure-maps-control';
-import { IntercomService, MenuService, PopupComponent, UserAuthority, TimezoneService, TOASTER_TYPES, UserPermissionService, ColumnDefinition, LocalStorageService } from 'common-lib';
+import { IntercomService, MenuService, PopupComponent, UserAuthority, TimezoneService, TOASTER_TYPES, UserPermissionService, LocalStorageService } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 import { event } from 'jquery';
 import { NgxSpinnerService } from 'ngx-spinner';
 // import { error } from 'console';
-import { assetUrl } from 'projects/campaign-management-lib/src/lib/pipes/asset-url';
+// import { assetUrl } from 'projects/campaign-management-lib/src/lib/pipes/asset-url';
 import { forkJoin } from 'rxjs';
 import { campaignManagementTabs } from '../../../enums/campaign-management-tabs';
 import { SelectionModel } from '@angular/cdk/collections';
+import { UserAuthorityPaccarPoc } from 'projects/common-lib/src/lib/kpit-component/enums/user-authority-paccar-poc';
 declare var bigInt;
+
+@Pipe({ name: 'assetUrl' })
+export class AssetUrlPipe implements PipeTransform {
+  transform(value: string): string {
+    return assetUrl(value);
+  }
+}
+
+function assetUrl(url: string): string {
+  // @ts-ignore
+  const publicPath = __webpack_public_path__;
+  const publicPathSuffix = publicPath.endsWith('/') ? '' : '/';
+  const urlPrefix = url.startsWith('/') ? '' : '/';
+
+  return `${publicPath}${publicPathSuffix}assets${urlPrefix}${url}`;
+}
 
 @Component({
   selector: 'lib-ota-software-tcu',
@@ -140,7 +157,7 @@ export class OtaSoftwareTcuComponent {
     SCM_TAB=campaignManagementTabs.SCM_TAB
     TCU_TAB=campaignManagementTabs.TCU_TAB
     displayedCols:any;
-    createPermission: string = UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN;
+    createPermission: string = UserAuthorityPaccarPoc.CAMPAIGNS.CREATE_CAMPAIGN;
     loadingStatusHistory:boolean=false
     autoApproveChecked:string
     componentName:string='OTA-TCU'
@@ -154,9 +171,9 @@ export class OtaSoftwareTcuComponent {
   inprogressCheckImg = 'img/inprogress_check.png';
   finishedCheckImg = 'img/finished_check.png';
   activeStausImg = 'img/status_active.svg'
-  TCU_PERMISSION=UserAuthority.OTA_Software.VIEW_TCU
-  SCM_PERMISSION=UserAuthority.OTA_Software.VIEW_SCM
-  customerApproval=UserAuthority.OTA_Software.CUSTOMER_Approval
+  TCU_PERMISSION=UserAuthorityPaccarPoc.OTA_Software.VIEW_TCU
+  SCM_PERMISSION=UserAuthorityPaccarPoc.OTA_Software.VIEW_SCM
+  customerApproval=UserAuthorityPaccarPoc.OTA_Software.CUSTOMER_Approval
   autoApprovalEnabledCount:number=0
   autoApprovalDisabledCount:number=0
   toggleStatus:string
@@ -203,9 +220,9 @@ headerFieldsByUserType = {
   'Fleet': ["filter","select","vin","currentVersion","nextVersion","autoApprovalStatus","releaseNotes","currentStatus","progress"]
 };
 
-customColumns: ColumnDefinition[] = []
+customColumns: any = []
 
-customTcuColumns: ColumnDefinition[] = [
+customTcuColumns: any = [
     { field: "noFilter" ,visible: true, width: '0px'},
     { field: "select",visible: true, width: '80px'},
     { field: "vin", header: "OTA-TCU", customTemplate: 'OTA-TCU',componentName:'OTA-TCU',sortable: true, searchable: true ,visible: true,width:'280px'},
@@ -219,7 +236,7 @@ customTcuColumns: ColumnDefinition[] = [
   ];
 
 
-  customScmColumns: ColumnDefinition[] = [
+  customScmColumns: any = [
       { field: "filter" ,customTemplate: 'select-checkbox',visible: true, width: '60px',padding:'15px'},
       { field: "select",visible: true, width: '80px'},
       { field: "vin", header: "OTA-TCU",customTemplate: 'OTA-TCU',componentName:'OTA-SCM',sortable: true, searchable: true ,visible: true,width:'260px'},

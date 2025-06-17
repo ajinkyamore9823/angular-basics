@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, tick, fakeAsync, waitForAsync } from '@angular/core/testing';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { SoftwareCampaignDetailsScreenComponent } from './software-campaign-details-screen.component';
-import { BatchDetailResourceService, CampaignDataResourceService, DeviceUpdateResourceService} from 'api-lib';
+import { BatchDetailResourceService, CampaignDataResourceService, DeviceUpdateResourceService} from 'api-lib-poc';
 import { AssetUrlPipe } from '../../../../pipes/asseturl.pipe';
 import { ActivatedRoute, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';

@@ -31,7 +31,7 @@ import { MatSort } from "@angular/material/sort";
 // import { Address } from "cluster";
 import { event } from "jquery";
 import { assetUrl } from "../../../pipes/asset-url";
-import { ConfigCampaignResourceService } from 'api-lib';
+import { ConfigCampaignResourceService } from 'api-lib-poc';
 import { PaginationComponent } from 'common-lib';
 
 @Component({
@@ -145,8 +145,8 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
   selectedCampaignType = 'MANUAL';
   selectedFilterType='All'
 
-  approveDLCampaignAuthority = UserAuthority.DL_CAMAPIGNS.APPROVE_DATA_LOGGING_CAMPAIGN;
-  approveOTACampaignAuthority = UserAuthority.CAMPAIGNS.APPROVE_CAMPAIGN;
+  approveDLCampaignAuthority = UserAuthorityPaccarPoc.DL_CAMAPIGNS.APPROVE_DATA_LOGGING_CAMPAIGN;
+  approveOTACampaignAuthority = UserAuthorityPaccarPoc.CAMPAIGNS.APPROVE_CAMPAIGN;
 
    //OTA History filter
    componentFilterOptions = [

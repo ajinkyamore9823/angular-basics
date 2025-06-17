@@ -24,10 +24,10 @@ import {
   CompanyResourceService,
   VehicleRegistrationControlllerService,
   PageOfVehicleResponseDTO,
-} from "api-lib";
+} from "api-lib-poc";
 import * as Atlas from "azure-maps-control";
 import * as AtlasDrawingTools from "azure-maps-drawing-tools";
-import { ColumnDefinition, PaginationComponent, PopupComponent, UserAuthority } from "common-lib";
+import { PaginationComponent, PopupComponent, UserAuthority } from "common-lib";
 import { IntercomService, TimezoneService } from "common-lib";
 import { TOASTER_TYPES } from "common-lib";
 import { CreateCampaignPopupComponent } from "../../../shared/create-campaign-popup/create-campaign-popup.component";
@@ -51,8 +51,8 @@ export class SoftwareNewCampaignScreenComponent
     onCreateClicked: this.createCampaign.bind(this), // Bind the method here
     onCancleClicked: this.goBack.bind(this),
     isDisabled: this.isDisabled,
-    createPermission:UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN,
-    cancelPermission:UserAuthority.CAMPAIGNS.CREATE_CAMPAIGN
+    createPermission:UserAuthorityPaccarPoc.CAMPAIGNS.CREATE_CAMPAIGN,
+    cancelPermission:UserAuthorityPaccarPoc.CAMPAIGNS.CREATE_CAMPAIGN
   };
   @Input() newCampaignForm: UntypedFormGroup;
   @ViewChild("swcDeviceType") elDeviceType: any;
@@ -355,7 +355,7 @@ export class SoftwareNewCampaignScreenComponent
   sortCondition : any =  [];
   searchCondition : any = {};
 
-  customColumns: ColumnDefinition[] = [ 
+  customColumns: any = [ 
         { field: "noFilter" ,visible: true, width: '0px'},
         { field: "select",visible: true, width: '80px'},
         { field: "title", header: "Software", customTemplate:"software", sortable: true, searchable: true ,visible: true,width:"300px"},
@@ -623,7 +623,7 @@ export class SoftwareNewCampaignScreenComponent
   }
 
   getAllPackages() {
-    if (!this.intercom.getPersist('userData')?.authorities?.includes(UserAuthority.PACKAGES.VIEW_S_W_PACKAGE_LIST_AND_SUMMARY)) {
+    if (!this.intercom.getPersist('userData')?.authorities?.includes(UserAuthorityPaccarPoc.PACKAGES.VIEW_S_W_PACKAGE_LIST_AND_SUMMARY)) {
       this.getAllPackagesForNonAdmin();
     } else {
       this.getAllPackagesForAdmin();

@@ -2,9 +2,9 @@
 // import { NO_ERRORS_SCHEMA } from '@angular/core';
 // import { ActivatedRoute } from '@angular/router';
 // import { Router } from '@angular/router';
-// import { CampaignRequestResourceService } from 'api-lib';
-// import { DeviceUpdateResourceService } from 'api-lib';
-// import { ManifestVersionResourceService } from 'api-lib';
+// import { CampaignRequestResourceService } from 'api-lib-poc';
+// import { DeviceUpdateResourceService } from 'api-lib-poc';
+// import { ManifestVersionResourceService } from 'api-lib-poc';
 // import { IntercomService } from 'common-lib';
 // import { CampaignDetailsScreenComponent } from './campaign-details-screen.component';
 // import { of } from 'rxjs';

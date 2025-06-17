@@ -3,9 +3,9 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib';
+import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib-poc';
 import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
-import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib';
+import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib-poc';
 import moment from 'moment';
 
 // const moment = moment_;
@@ -67,8 +67,8 @@ export class UploadTablePackagesComponent implements OnInit {
     onCreateClicked: this.startUploadFlow.bind(this),
     onCancleClicked: this.goBack.bind(this),
     isDisabled: this.isDisabled,
-    createPermission:UserAuthority.PACKAGES.CREATE_S_W_PACKAGE,
-    cancelPermission:UserAuthority.PACKAGES.CREATE_S_W_PACKAGE
+    createPermission:UserAuthorityPaccarPoc.PACKAGES.CREATE_S_W_PACKAGE,
+    cancelPermission:UserAuthorityPaccarPoc.PACKAGES.CREATE_S_W_PACKAGE
   };
 
   componentSelected = 'software-component';

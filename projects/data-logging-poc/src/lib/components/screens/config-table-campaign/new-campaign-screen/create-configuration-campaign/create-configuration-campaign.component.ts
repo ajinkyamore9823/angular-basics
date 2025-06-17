@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, EventEmitter, Inject, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
-import { CampaignRequestResourceService, ConfigCampaignResourceService } from 'api-lib';
+import { CampaignRequestResourceService, ConfigCampaignResourceService } from 'api-lib-poc';
 import { PopupComponent } from 'common-lib';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AbstractControl, UntypedFormControl, UntypedFormGroup, ValidatorFn, Validators } from '@angular/forms';

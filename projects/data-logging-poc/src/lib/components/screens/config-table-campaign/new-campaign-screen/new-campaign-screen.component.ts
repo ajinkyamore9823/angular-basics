@@ -2,10 +2,10 @@ import { AfterViewInit, Component, OnChanges, OnInit, SimpleChange, SimpleChange
 import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
-import { VehicleTypeResourceService, ConfigDataResourceService, VehicleResourceService } from 'api-lib';
+import { VehicleTypeResourceService, ConfigDataResourceService, VehicleResourceService } from 'api-lib-poc';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
-import { PaginationComponent, TOASTER_TYPES, PopupComponent, UserAuthority, ColumnDefinition } from 'common-lib';
+import { PaginationComponent, TOASTER_TYPES, PopupComponent, UserAuthority } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { CreateConfigurationCampaignComponent } from './create-configuration-campaign/create-configuration-campaign.component';
 
@@ -26,8 +26,8 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
     onCreateClicked: this.createCampaign.bind(this),
     onCancleClicked: this.goBack.bind(this),
     isDisabled: this.isDisabled,
-    createPermission:UserAuthority.DL_CAMAPIGNS.CREATE_DATA_LOGGING_CAMPAIGN,
-    cancelPermission:UserAuthority.DL_CAMAPIGNS.CREATE_DATA_LOGGING_CAMPAIGN
+    createPermission:UserAuthorityPaccarPoc.DL_CAMAPIGNS.CREATE_DATA_LOGGING_CAMPAIGN,
+    cancelPermission:UserAuthorityPaccarPoc.DL_CAMAPIGNS.CREATE_DATA_LOGGING_CAMPAIGN
   };
   selectedDevicesCount: number;
   selectedPackage: {};
@@ -116,7 +116,7 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
   sortCondition : any =  [];
   searchCondition : any = {};
 
-  customColumns: ColumnDefinition[] = [ 
+  customColumns: any = [ 
           { field: "noFilter" ,visible: true, width: '0px'},
           { field: "select",visible: true, width: '80px'},
           { field: "id", header: "Configuration ID", customTemplate:"config-data", sortable: true, searchable: true ,visible: true},

@@ -3,7 +3,7 @@
 // import { MatDialogModule } from '@angular/material/dialog';
 // import { MatSnackBarModule } from '@angular/material/snack-bar';
 // import { RouterTestingModule } from '@angular/router/testing';
-// import { DeviceControllerService, FileUploadRequestResourceService, PackageVersionResourceService, PageOfDeviceFilterDTO } from 'api-lib';
+// import { DeviceControllerService, FileUploadRequestResourceService, PackageVersionResourceService, PageOfDeviceFilterDTO } from 'api-lib-poc';
 
 // import { ConfigTableViewComponent } from './config-table-view.component';
 // import { Router } from '@angular/router';

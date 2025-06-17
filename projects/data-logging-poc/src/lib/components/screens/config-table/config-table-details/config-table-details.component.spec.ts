@@ -2,10 +2,10 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
-import { PackageDataResourceService } from 'api-lib';
-import { PackageVersionResourceService } from 'api-lib';
+import { PackageDataResourceService } from 'api-lib-poc';
+import { PackageVersionResourceService } from 'api-lib-poc';
 import { IntercomService } from 'common-lib';
-import { ContentDataMappingResourceService } from 'api-lib';
+import { ContentDataMappingResourceService } from 'api-lib-poc';
 import { ConfigTableDetailsComponent } from './config-table-details.component';
 import { of } from 'rxjs';
 

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
-import { AccountResourceService, BatchDetailResourceService, CampaignDataResourceService, CampaignRequestResourceService, DeviceUpdateResourceService, KdmServerResourceService, ManifestVersionResourceService, PauseCampaignRequestResourceService, SoftwareVersionResourceService } from 'api-lib';
+import { AccountResourceService, BatchDetailResourceService, CampaignDataResourceService, CampaignRequestResourceService, DeviceUpdateResourceService, KdmServerResourceService, ManifestVersionResourceService, PauseCampaignRequestResourceService, SoftwareVersionResourceService } from 'api-lib-poc';
 import { PopupComponent } from 'common-lib';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RxStompService } from '../../services/rx-stomp.service';

@@ -12,7 +12,7 @@ import {
   MatDialogRef,
 } from "@angular/material/dialog";
 import { RouterTestingModule } from "@angular/router/testing";
-import { VehicleTypeResourceService, ConfigDataResourceService, VehicleResourceService } from 'api-lib';
+import { VehicleTypeResourceService, ConfigDataResourceService, VehicleResourceService } from 'api-lib-poc';
 import { NewCampaignScreenComponent } from "./new-campaign-screen.component";
 import { DebugElement, NO_ERRORS_SCHEMA } from "@angular/core";
 import { IntercomService } from "projects/common-lib/src/lib/services/intercom.service";

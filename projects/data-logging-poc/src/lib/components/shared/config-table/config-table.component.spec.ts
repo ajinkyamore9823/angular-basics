@@ -5,7 +5,7 @@ import { MenuService, IntercomService, TOASTER_TYPES } from 'common-lib';
 import { ChangeDetectorRef, NO_ERRORS_SCHEMA, SimpleChanges } from '@angular/core';
 import { of } from 'rxjs';
 import { Router } from '@angular/router';
-import { ConfigCampaignResourceService } from 'api-lib';
+import { ConfigCampaignResourceService } from 'api-lib-poc';
 
 describe('ConfigTableComponent', () => {
   let component: ConfigTableComponent;

@@ -2,8 +2,8 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { ConfigCampaignResourceService } from 'api-lib';
-import { IntercomService, UserAuthority, PopupComponent, TimezoneService, TOASTER_TYPES, ColumnDefinition, UserPermissionService } from 'common-lib';
+import { ConfigCampaignResourceService } from 'api-lib-poc';
+import { IntercomService, UserAuthority, PopupComponent, TimezoneService, TOASTER_TYPES, UserPermissionService } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
 
@@ -27,7 +27,7 @@ export class CampaignListScreenComponent implements OnInit {
   sortCondition : any =  [];
   searchCondition : any = {};
 
-   customColumns: ColumnDefinition[] = [
+   customColumns: any = [
       { field: "noFilter" ,visible: true, width: '0px'},
       { field: "select",visible: true, width: '80px'},
       { field: "id", header: "Campaign ID", sortable: true, searchable: true ,visible: true,width:'120px'},
@@ -56,7 +56,7 @@ export class CampaignListScreenComponent implements OnInit {
   private userPermissionService:UserPermissionService) { }
 
   breadcrumb = 'Configuration Campaign Management > Campaigns'
-  createPermission: string = UserAuthority.DL_CAMAPIGNS.CREATE_DATA_LOGGING_CAMPAIGN;
+  createPermission: string = UserAuthorityPaccarPoc.DL_CAMAPIGNS.CREATE_DATA_LOGGING_CAMPAIGN;
   fetchingData: boolean = true;
   selectedCustomer: any;
   PAGES = 1;
@@ -150,7 +150,7 @@ export class CampaignListScreenComponent implements OnInit {
   defaultCols = [ 'Campaign ID', 'Name', 'Description', 'Vehicle Type', 'Vehicle Count', 
   'Campaign Type', 'Status', 'Action Taken By', 'Created By', 'Actions'];
   displayedCols = this.defaultCols;
-  approveDLCampaignAuthority: string = UserAuthority.DL_CAMAPIGNS.APPROVE_DATA_LOGGING_CAMPAIGN;
+  approveDLCampaignAuthority: string = UserAuthorityPaccarPoc.DL_CAMAPIGNS.APPROVE_DATA_LOGGING_CAMPAIGN;
 
   ngOnInit(): void {
      if(!this.userPermissionService.checkAuthority(this.approveDLCampaignAuthority)){

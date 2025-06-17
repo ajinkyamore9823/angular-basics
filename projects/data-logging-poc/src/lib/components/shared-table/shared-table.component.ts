@@ -1,7 +1,7 @@
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Component, Input, OnChanges, OnInit, Output, ViewChildren, EventEmitter, ViewChild } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
-import { DeviceTypeControllerService } from 'api-lib';
+import { DeviceTypeControllerService } from 'api-lib-poc';
 import { emailValidator, ErrorHandlingService } from 'common-lib';
 import * as moment_ from 'moment';
 const moment = moment_;
