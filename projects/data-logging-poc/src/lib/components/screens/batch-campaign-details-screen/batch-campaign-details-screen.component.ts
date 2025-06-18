@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignRequestResourceService, DeviceUpdateResourceService, ManifestVersionResourceService } from 'api-lib-poc';
-import { IntercomService, UserAuthority } from 'common-lib';
+import { IntercomService, UserAuthorityPaccarPoc } from 'common-lib';
 declare var bigInt;
 
 @Component({

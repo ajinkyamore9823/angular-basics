@@ -6,7 +6,7 @@ import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { UserAuthorityPaccarPoc } from 'projects/common-lib/src/lib/kpit-component/enums/user-authority-paccar-poc';
+import { UserAuthorityPaccarPoc } from 'common-lib';
 @Component({
   selector: "lib-config-table-view",
   templateUrl: "./config-table-view.component.html",

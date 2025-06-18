@@ -27,7 +27,7 @@ import {
 } from "api-lib-poc";
 import * as Atlas from "azure-maps-control";
 import * as AtlasDrawingTools from "azure-maps-drawing-tools";
-import { PaginationComponent, PopupComponent, UserAuthority } from "common-lib";
+import { PaginationComponent, PopupComponent, UserAuthorityPaccarPoc } from "common-lib";
 import { IntercomService, TimezoneService } from "common-lib";
 import { TOASTER_TYPES } from "common-lib";
 import { CreateCampaignPopupComponent } from "../../../shared/create-campaign-popup/create-campaign-popup.component";

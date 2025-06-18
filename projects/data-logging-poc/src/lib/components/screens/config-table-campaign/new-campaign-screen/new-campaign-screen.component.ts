@@ -8,7 +8,7 @@ import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
 import { PaginationComponent, TOASTER_TYPES, PopupComponent, UserAuthority } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { CreateConfigurationCampaignComponent } from './create-configuration-campaign/create-configuration-campaign.component';
-import { UserAuthorityPaccarPoc } from 'projects/common-lib/src/lib/kpit-component/enums/user-authority-paccar-poc';
+import { UserAuthorityPaccarPoc } from 'common-lib';
 
 @Component({
   selector: 'lib-new-campaign-screen',

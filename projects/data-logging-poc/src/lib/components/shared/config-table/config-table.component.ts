@@ -21,7 +21,7 @@ import {
   PopupComponent,
   TOASTER_TYPES,
   MenuService,
-  UserAuthority,
+  UserAuthorityPaccarPoc,
 } from "common-lib";
 import { MultipleSelectionPopupComponent } from "../multiple-selection-popup/multiple-selection-popup.component";
 import { Router } from "@angular/router";

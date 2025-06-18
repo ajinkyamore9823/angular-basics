@@ -9,7 +9,7 @@ import { ControlStyle } from 'azure-maps-control';
 import { IntercomService, MenuService, PopupComponent, UserAuthority, TimezoneService, TOASTER_TYPES, SearchHeaderComponent, UserPermissionService } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { UserAuthorityPaccarPoc } from 'projects/common-lib/src/lib/kpit-component/enums/user-authority-paccar-poc';
+import { UserAuthorityPaccarPoc } from 'common-lib';
 // import { error } from 'console';
 // import { assetU=rl } from 'projects/campaign-management-lib/src/lib/pipes/asset-url';
 import { forkJoin } from 'rxjs';

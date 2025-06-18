@@ -20,7 +20,7 @@ import {
   UserAuthority,
   TimezoneService,
 } from "common-lib";
-import { UserAuthorityPaccarPoc } from "projects/common-lib/src/lib/kpit-component/enums/user-authority-paccar-poc";
+import { UserAuthorityPaccarPoc } from "common-lib";
 import { forkJoin, Observable } from 'rxjs';
 
 @Component({

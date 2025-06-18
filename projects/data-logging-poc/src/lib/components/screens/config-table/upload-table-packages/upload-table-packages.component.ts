@@ -4,7 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib-poc';
-import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
+import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, UserAuthorityPaccarPoc } from 'common-lib';
 import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib-poc';
 import moment from 'moment';
 

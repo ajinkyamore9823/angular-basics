@@ -13,6 +13,7 @@ import { CreateSoftwareCampaignComponent } from "./components/screens/software-c
 import { CreateConfigurationCampaignComponent } from "./components/screens/config-table-campaign/new-campaign-screen/create-configuration-campaign/create-configuration-campaign.component";
 import { CheckPermissionGuard, UserAuthority } from 'common-lib';
 import { OtaSoftwareTcuComponent } from "./components/screens/ota-software-tcu/ota-software-tcu.component";
+import { UserAuthorityPaccarPoc } from "common-lib";
 
 const routes = [
    

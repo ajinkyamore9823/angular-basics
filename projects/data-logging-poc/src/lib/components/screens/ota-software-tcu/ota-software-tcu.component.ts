@@ -15,7 +15,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { forkJoin } from 'rxjs';
 import { campaignManagementTabs } from '../../../enums/campaign-management-tabs';
 import { SelectionModel } from '@angular/cdk/collections';
-import { UserAuthorityPaccarPoc } from 'projects/common-lib/src/lib/kpit-component/enums/user-authority-paccar-poc';
+import { UserAuthorityPaccarPoc } from 'common-lib';
 declare var bigInt;
 
 @Pipe({ name: 'assetUrl' })

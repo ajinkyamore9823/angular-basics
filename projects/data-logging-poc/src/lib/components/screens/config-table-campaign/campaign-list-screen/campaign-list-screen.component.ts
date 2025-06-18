@@ -6,7 +6,7 @@ import { ConfigCampaignResourceService } from 'api-lib-poc';
 import { IntercomService, UserAuthority, PopupComponent, TimezoneService, TOASTER_TYPES, UserPermissionService } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { UserAuthorityPaccarPoc } from 'projects/common-lib/src/lib/kpit-component/enums/user-authority-paccar-poc';
+import { UserAuthorityPaccarPoc } from 'common-lib';
 
 @Component({
   selector: 'lib-campaign-list-screen',
