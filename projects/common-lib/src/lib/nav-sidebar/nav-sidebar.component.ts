@@ -29,9 +29,9 @@ export class NavSidebarComponent implements OnInit {
 
   ngOnInit(): void {
     this.menuService.getMenuData().subscribe((dynamicMenuData) => {
-    //  console.log('Received Dynamic Menu Data:', dynamicMenuData);
+      //  console.log('Received Dynamic Menu Data:', dynamicMenuData);
       if (dynamicMenuData && dynamicMenuData.user && dynamicMenuData.user.menuGroups) {
-     //   console.log('Dynamic Menu Data:', dynamicMenuData.user.menuGroups);
+        //   console.log('Dynamic Menu Data:', dynamicMenuData.user.menuGroups);
         this.populateNavItems(dynamicMenuData.user.menuGroups);
       }
     });
@@ -39,14 +39,14 @@ export class NavSidebarComponent implements OnInit {
 
 
   populateNavItems(menuGroups: any[]): void {
-  //  console.log('Menu Groups:', menuGroups);
+    //  console.log('Menu Groups:', menuGroups);
     this.navItems = [];
     if (!menuGroups || !Array.isArray(menuGroups)) {
       console.error('Invalid or empty menu groups.');
       return;
     }
     this.navItems = menuGroups.map((group) => {
-     // console.log('Processing group:', group);
+      // console.log('Processing group:', group);
       if (!group.menuItems || !Array.isArray(group.menuItems)) {
         console.error('Invalid or empty menu items for group:', group);
         return null;
@@ -76,8 +76,29 @@ export class NavSidebarComponent implements OnInit {
 
 
 
-    console.log('***************** -> ',this.navItems);
-    
+    console.log('***************** -> ', this.navItems);
+    this.navItems.push({
+      img: "assets/img/Dashboard.svg",
+      menu_name: "Data Logger",
+      mode: 187,
+      showMenu: false,
+      tooltip: "Data Logger",
+      children: [
+        {
+          authorities: ['ROLE_USER'],
+          link: "/screens/data-logging/list",
+          mode: 123,
+          tooltip: "Lists"
+        },
+        {
+          authorities: ['ROLE_USER'],
+          link: "/screens/data-logging/list",
+          mode: 122,
+          tooltip: "Lists"
+        }
+      ]
+    });
+
   }
 
   checkLocalStorage(item) {
@@ -85,7 +106,7 @@ export class NavSidebarComponent implements OnInit {
     this.intercom.setPersist('selectionCustomer', undefined);
     this.menuService.setClickedMenuItemAuthorities(item.authorities);
     const clickedMenuItemAuthorities = this.menuService.getClickedMenuItemAuthorities();
-   // console.log('Clicked menu item authorities in component:', clickedMenuItemAuthorities);
+    // console.log('Clicked menu item authorities in component:', clickedMenuItemAuthorities);
   }
 
   isActiveGroup(group: any): boolean {
