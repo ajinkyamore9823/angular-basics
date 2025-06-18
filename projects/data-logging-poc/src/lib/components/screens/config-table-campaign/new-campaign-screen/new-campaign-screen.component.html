@@ -60,16 +60,16 @@
                     </div>
                   </div>
                   <div class="" *ngIf="PAGES > 1">
-                    <pagination #campPage [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                    <pagination-poc #campPage [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                       (afterPageSelected)="afterPageSelected($event)">
-                    </pagination>
+                    </pagination-poc>
                   </div>
                 </div> -->
 
                 <div *ngIf="PAGES > 1">
-                  <pagination #campPage [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                  <pagination-poc #campPage [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                     (afterPageSelected)="afterPageSelected($event)" (afterPageSizeSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
-                  </pagination>
+                  </pagination-poc>
                 </div>
               </div>
             </div>
@@ -157,9 +157,9 @@
 
           <!-- Pagination -->
           <!-- <div *ngIf="PAGES > 1" class="pagination-container" style="display: flex; justify-content: flex-end; padding-top: 20px;">
-            <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize" 
+            <pagination-poc #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize" 
                         (afterPageSelected)="afterPageSelected($event)">
-            </pagination>
+            </pagination-poc>
           </div> -->
         </div>
       </div>

@@ -136,16 +136,16 @@
               </div>
             </div>    
             <div *ngIf="PAGES > 1">
-              <pagination #campPgnCmp [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
-              </pagination>
+              <pagination-poc #campPgnCmp [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)">
+              </pagination-poc>
             </div>
           </div> -->
           <div *ngIf="PAGES > 1">
-            <pagination #campPgnCmp [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)"
+            <pagination-poc #campPgnCmp [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)"
             (afterPageSizeSelected)="afterSelectingPageSize($event)"
             >
             
-            </pagination>
+            </pagination-poc>
           </div>
           <!-- <lib-custom-table >
           </lib-custom-table> -->

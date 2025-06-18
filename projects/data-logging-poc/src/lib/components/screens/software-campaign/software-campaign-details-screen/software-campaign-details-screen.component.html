@@ -144,22 +144,22 @@
                     </div>
                   </div>
                   <div class="px-3" *ngIf="PAGES > 1">
-                    <pagination #campDetPage
+                    <pagination-poc #campDetPage
                       [pageCount]="PAGES"
                       [visiblePages]="PER_PAGE"
                       (afterPageSelected)="afterPageSelected($event)"
                     >
-                    </pagination>
+                    </pagination-poc>
                   </div>
                 </div> -->
                 <div class="px-3" *ngIf="PAGES > 1">
-                  <pagination #campDetPage
+                  <pagination-poc #campDetPage
                     [pageCount]="PAGES"
                     [visiblePages]="PER_PAGE"
                     (afterPageSelected)="afterPageSelected($event)"
                     (afterPageSizeSelected)="afterSelectingPageSize($event)"
                   >
-                  </pagination>
+                  </pagination-poc>
                 </div>
               </div>
             </div>

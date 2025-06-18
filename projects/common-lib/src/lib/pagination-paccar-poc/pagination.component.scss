@@ -1,0 +1,51 @@
+@import "../../../../package-management-lib/src/lib/components/screens/packages-screen/packages-screen.component.scss";
+
+:host {
+  margin: 0 auto;
+}
+
+.pagination-wrapper {
+ // margin: 0 auto;
+  padding: 8px 0px;
+  background: var(--application-background-color-layer-5);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--application-primary-font-regular);
+
+  .page-item {
+    height: 24px;
+    width: 24px;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin: 0 4px;
+    padding: 2px 0;
+    color: var(--application-text-color);
+
+    &.active {
+      background-color: var(--primary-button-background);
+      border-radius: 4px;
+      color: var(--application-text-color);
+      font-family: var(--application-primary-font-medium);
+  }
+    &.disabled {
+      color: #a4a4a4; 
+      border: 1px solid #a4a4a4; 
+      cursor: not-allowed;
+    }
+  }
+
+  .act-btn {
+    border-radius: 4px;
+    border: 1px solid var(--application-background-color-box-border);
+    height: 24px;
+    width: 24px;
+  }
+}
+

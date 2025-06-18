@@ -2,8 +2,8 @@
   <div class="container-fluid">
     <div class="container-ps">
       <div class="main" [ngStyle]="">
-        <tabs [tabs]="tabOptions.tabs" [mainContentOptions]="tabOptions" (afterTabSelected)="afterTabSelected($event)">
-        </tabs>
+        <tabs-poc [tabs]="tabOptions.tabs" [mainContentOptions]="tabOptions" (afterTabSelected)="afterTabSelected($event)">
+        </tabs-poc>
         <div class="tab">
           <div class="main-container">
             <div *ngIf="activeTab == 'Available Configurations'" class="button-container">
@@ -64,20 +64,20 @@
               </div>
             </div>
             <div *ngIf="PAGES > 1">
-              <pagination #campPgnCmp [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+              <pagination-poc #campPgnCmp [pageCount]="PAGES" [visiblePages]="PER_PAGE"
                 (afterPageSelected)="afterPageSelected($event)">
-              </pagination>
+              </pagination-poc>
             </div>
           </div> -->
           <div *ngIf="PAGES > 1">
-            <pagination 
+            <pagination-poc 
             #campPgnCmp 
             [pageCount]="PAGES" 
             [selectedPageSize]="PER_PAGE"
             (afterPageSelected)="afterPageSelected($event)" 
             (afterPageSizeSelected)="afterSelectingPageSize($event)"
             >
-            </pagination>
+            </pagination-poc>
           </div>
 
         </div> 

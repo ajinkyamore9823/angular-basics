@@ -1,0 +1,10 @@
+<div class="snakebar-wrapper" [ngClass]="{'removeBorder': withoutBorderBottom}">
+  <div class="snakebar-lable" [ngClass]="{active: active == tab}" *ngFor="let tab of tabs;let i = index" (click)="onClick(tab)">
+    {{ tab }}
+    <div class="snake-bar" [ngClass]="i === 0 ? 'snake-bar-margin':''"></div>
+  </div>
+  <div *ngIf="showRefreshBtn" class="container-clss">
+    <img class="img-class"  (click)="mainContentOptions.onRefreshBtn()"
+    [src]="'img/reset-icon.svg' | assetUrl" alt="Reset Icon" />
+  </div>
+</div>

@@ -9,8 +9,8 @@
                                         <div class="button-container btn-container">
                                     <div class="tabs-div">
                                             <div class="device-tabs">
-                                                <tabs [tabs]="tabOptions.tabs" [mainContentOptions]="tabOptions" [active]="activeTab" (afterTabSelected)="afterTabSelected($event)">
-                                             </tabs>
+                                                <tabs-poc [tabs]="tabOptions.tabs" [mainContentOptions]="tabOptions" [active]="activeTab" (afterTabSelected)="afterTabSelected($event)">
+                                             </tabs-poc>
                                               </div>
                                             </div>
                                         </div>
@@ -193,9 +193,9 @@
                                 </h3>
 
                             <div>
-                              <pagination #otaTcu [currentPage]="CURR_PAGE" [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)"
+                              <pagination-poc #otaTcu [currentPage]="CURR_PAGE" [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)"
                               (afterPageSizeSelected)="afterSelectingPageSize($event)">
-                              </pagination>
+                              </pagination-poc>
                             </div>
                         </div>
                          

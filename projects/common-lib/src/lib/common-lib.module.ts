@@ -59,7 +59,9 @@ import { MatTableModule } from '@angular/material/table';
 import { DropdownComponent } from './dropdown/dropdown.component';
 import { MatMenuModule } from '@angular/material/menu';
 import { PaginationComponent } from './pagination/pagination.component';
+import { PaginationComponentPoc } from './pagination-paccar-poc/pagination-paccar-poc.component';
 import { TabsComponent } from './tabs/tabs.component';
+import { TabsComponentPoc } from './tabs-paccar-poc/tabs-paccar-poc.component';
 import { GenericCollapsibleTableComponent } from './generics/generic-collapsible-table/generic-collapsible-table.component';
 import { BaseLayoutComponent } from './layouts/base-layout/base-layout.component';
 import { CreationContentAreaComponent } from './layouts/creation-content-area/creation-content-area.component';
@@ -166,7 +168,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     NestedCollapsibleTableComponent,
     DropdownComponent,
     PaginationComponent,
+    PaginationComponentPoc,
     TabsComponent,
+    TabsComponentPoc,
     GenericCollapsibleTableComponent,
     BaseLayoutComponent,
     CreationContentAreaComponent,
@@ -277,7 +281,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     DropdownComponent,
     CdkAccordionModule,
     PaginationComponent,
+    PaginationComponentPoc,
     TabsComponent,
+    TabsComponentPoc,
     GenericCollapsibleTableComponent,
     BaseLayoutComponent,
     CreationContentAreaComponent,
