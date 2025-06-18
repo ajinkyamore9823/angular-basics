@@ -19,18 +19,18 @@ const routes = [
    
 //{ path: 'batch-details/:id', component : BatchCampaignDetailsScreenComponent},
     {path : 'list', component : CampaignListScreenComponent,data:{requiredPermission:UserAuthorityPaccarPoc.DL_CAMAPIGNS.VIEW_CAMPAIGN_LIST_AND_SUMMARY}},
-    {path : 'create-campaign', component : CreateSoftwareCampaignComponent,data:{requiredPermission:UserAuthorityPaccarPoc.DL_CAMAPIGNS.CREATE_DATA_LOGGING_CAMPAIGN}, canActivate:[CheckPermissionGuard]},
+    {path : 'create-campaign', component : CreateSoftwareCampaignComponent,data:{requiredPermission:UserAuthorityPaccarPoc.DL_CAMAPIGNS.CREATE_DATA_LOGGING_CAMPAIGN}},
     {path : 'create-config-campaign', component : CreateConfigurationCampaignComponent},
     { path: 'details/:id', component: CampaignDetailsScreenComponent,
-        data:{requiredPermission:UserAuthorityPaccarPoc.DL_CAMAPIGNS.VIEW_CAMPAIGN_LIST_AND_SUMMARY}, canActivate:[CheckPermissionGuard]
+        data:{requiredPermission:UserAuthorityPaccarPoc.DL_CAMAPIGNS.VIEW_CAMPAIGN_LIST_AND_SUMMARY}
      },
-    { path: 'new-campaign', component: NewCampaignScreenComponent, data:{requiredPermission:UserAuthorityPaccarPoc.DL_CAMAPIGNS.CREATE_DATA_LOGGING_CAMPAIGN}, canActivate:[CheckPermissionGuard] },
+    { path: 'new-campaign', component: NewCampaignScreenComponent, data:{requiredPermission:UserAuthorityPaccarPoc.DL_CAMAPIGNS.CREATE_DATA_LOGGING_CAMPAIGN} },
     { path: 'config-table-view', component: ConfigTableViewComponent },
     { path: 'config-table-details', component: ConfigTableDetailsComponent },
     { path: 'upload-table-package', component: UploadTablePackagesComponent },
-    {path : 'software-list', component : SoftwareCampaignListScreenComponent, data:{requiredPermission:UserAuthorityPaccarPoc.PROFILE.VIEW_USER_CAMPAIGNS}, canActivate:[CheckPermissionGuard]},
-    { path: 'software-details/:id', component: SoftwareCampaignDetailsScreenComponent,data:{requiredPermission:UserAuthorityPaccarPoc.CAMPAIGNS.VIEW_CAMPAIGN_LIST_AND_SUMMARY}, canActivate:[CheckPermissionGuard] },
-    { path: 'software-new-campaign', component: SoftwareNewCampaignScreenComponent,data:{requiredPermission:UserAuthorityPaccarPoc.CAMPAIGNS.CREATE_CAMPAIGN}, canActivate:[CheckPermissionGuard]},
+    {path : 'software-list', component : SoftwareCampaignListScreenComponent, data:{requiredPermission:UserAuthorityPaccarPoc.PROFILE.VIEW_USER_CAMPAIGNS}},
+    { path: 'software-details/:id', component: SoftwareCampaignDetailsScreenComponent,data:{requiredPermission:UserAuthorityPaccarPoc.CAMPAIGNS.VIEW_CAMPAIGN_LIST_AND_SUMMARY}},
+    { path: 'software-new-campaign', component: SoftwareNewCampaignScreenComponent,data:{requiredPermission:UserAuthorityPaccarPoc.CAMPAIGNS.CREATE_CAMPAIGN}},
     { path: 'ota-software-tcu', component: OtaSoftwareTcuComponent },
     { path: '**', redirectTo: '/screens/campaign-management/list', pathMath: 'full' },
 ];
