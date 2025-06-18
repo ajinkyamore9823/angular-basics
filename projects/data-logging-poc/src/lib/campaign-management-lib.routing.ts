@@ -18,7 +18,7 @@ import { UserAuthorityPaccarPoc } from "common-lib";
 const routes = [
    
 //{ path: 'batch-details/:id', component : BatchCampaignDetailsScreenComponent},
-    {path : 'list', component : CampaignListScreenComponent,data:{requiredPermission:UserAuthorityPaccarPoc.DL_CAMAPIGNS.VIEW_CAMPAIGN_LIST_AND_SUMMARY}, canActivate:[CheckPermissionGuard]},
+    {path : 'list', component : CampaignListScreenComponent,data:{requiredPermission:UserAuthorityPaccarPoc.DL_CAMAPIGNS.VIEW_CAMPAIGN_LIST_AND_SUMMARY}},
     {path : 'create-campaign', component : CreateSoftwareCampaignComponent,data:{requiredPermission:UserAuthorityPaccarPoc.DL_CAMAPIGNS.CREATE_DATA_LOGGING_CAMPAIGN}, canActivate:[CheckPermissionGuard]},
     {path : 'create-config-campaign', component : CreateConfigurationCampaignComponent},
     { path: 'details/:id', component: CampaignDetailsScreenComponent,
