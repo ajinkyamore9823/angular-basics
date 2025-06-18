@@ -32,8 +32,8 @@ import { VehicleSignalDataDTO1 } from '../model/vehicleSignalDataDTO1';
 import { VehicleSignalDataReqDTO } from '../model/vehicleSignalDataReqDTO';
 import { VehicleSignalDataFilterReqDTO } from '../model/vehicleSignalDataFilterReqDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 import { PageOfActiveFaultDataResponseDTO } from '../model/pageOfActiveFaultDataResponseDTO';
 import { PageOfVehicleLocationRespDTO } from '../model/pageOfVehicleLocationRespDTO';
 import { PageOfFaultDataResponseDTO } from '../model/pageOfFaultDataResponseDTO';
@@ -66,11 +66,11 @@ export class ConfigVehicleMonitoringResourceService {
 
     private basePath;
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
-            this.basePath = basePath + '/services/config-management';
+            this.basePath = basePath + 'config-management';
         }
         if (configuration) {
             this.configuration = configuration;

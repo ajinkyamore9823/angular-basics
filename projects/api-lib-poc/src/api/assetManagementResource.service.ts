@@ -23,8 +23,8 @@ import { PageOfVehiclesOwnershipMappingsRespDTO } from '../model/pageOfVehiclesO
 import { VehicleOwnershipFilterReqDTO } from '../model/vehicleOwnershipFilterReqDTO';
 import { VehiclesOwnershipMappingsReqDTO } from '../model/vehiclesOwnershipMappingsReqDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 import { FilterSortRequestDTO } from '../model/filterSortRequestDTO';
 import { PageOfCampaignDetailResponseDTO } from '../model/pageOfCampaignDetailResponseDTO';
 import { VehicleInvalidMappingUpdateReqDTO } from '../model/vehicleInvalidMappingUpdateReqDTO';
@@ -35,11 +35,11 @@ export class AssetManagementResourceService {
 
     protected basePath 
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
-            this.basePath = basePath + '/services/vehicles-services';
+            this.basePath = basePath + 'vehicles-services';
         }
         if (configuration) {
             this.configuration = configuration;

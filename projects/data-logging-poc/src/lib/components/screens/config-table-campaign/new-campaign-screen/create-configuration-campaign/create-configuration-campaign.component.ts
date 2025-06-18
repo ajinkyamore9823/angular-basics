@@ -170,7 +170,7 @@ export class CreateConfigurationCampaignComponent implements OnInit {
   }
 
   onCancel() {
-    this.router.navigateByUrl('/screens/campaign-management/software-new-campaign');
+    this.router.navigateByUrl('/screens/data-logging/software-new-campaign');
   }
 
   onCreateClicked() {
@@ -216,7 +216,7 @@ export class CreateConfigurationCampaignComponent implements OnInit {
       setTimeout(() => {
         localStorage.removeItem('selectedPackageVersionId');
         successDiaglo.close();
-        this.router.navigateByUrl("screens/campaign-management/list")
+        this.router.navigateByUrl("screens/data-logging/list")
       }, 600);
     }, (err: any) => {
       loadingPopup.close();
@@ -241,7 +241,7 @@ export class CreateConfigurationCampaignComponent implements OnInit {
   }
 
   goBack() {
-    this.router.navigateByUrl('/screens/campaign-management/software-list');
+    this.router.navigateByUrl('/screens/data-logging/software-list');
   }
   
   validate() {

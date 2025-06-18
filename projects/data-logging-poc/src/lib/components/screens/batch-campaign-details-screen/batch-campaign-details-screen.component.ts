@@ -80,7 +80,7 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
   }
 
   public onNewCampaignClicked() {
-    this.router.navigateByUrl("/screens/campaign-management/software-new-campaign");
+    this.router.navigateByUrl("/screens/data-logging/software-new-campaign");
 
   }
 
@@ -195,7 +195,7 @@ export class BatchCampaignDetailsScreenComponent implements OnInit {
   }
 
   onPrevClick() {
-    this.router.navigateByUrl('/screens/campaign-management/software-list');
+    this.router.navigateByUrl('/screens/data-logging/software-list');
   }
 
   getConfigPackageVersionsByManifest(manifestVersionId: number) {

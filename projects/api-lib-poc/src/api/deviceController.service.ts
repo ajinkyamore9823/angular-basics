@@ -66,8 +66,8 @@ import { TblDeviceHwComponent } from '../model/tblDeviceHwComponent';
 import { UploadReqDTO } from '../model/uploadReqDTO';
 import { UploadRespDTO } from '../model/uploadRespDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 import { PageOfBusPositionDTO } from '../model/pageOfBusPositionDTO';
 import { CreateCustomerCnMappingDTO } from '../model/createCustomerCnMappingDTO';
 import { data } from 'jquery';
@@ -84,11 +84,11 @@ export class DeviceControllerService {
 
     private basePath;
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
-            this.basePath = basePath + '/services/device-management';
+            this.basePath = basePath + 'device-management';
         }
         if (configuration) {
             this.configuration = configuration;

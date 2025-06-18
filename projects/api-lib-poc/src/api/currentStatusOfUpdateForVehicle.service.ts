@@ -21,8 +21,8 @@ import { Observable } from 'rxjs';
 
 import { VehicleUpdateStatusDTO } from '../model/vehicleUpdateStatusDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
-import { Configuration } from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS } from '../variables';
+import { ConfigurationPoc } from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
 
 
@@ -31,9 +31,9 @@ export class CurrentStatusOfUpdateForVehicleService {
 
     protected basePath = 'http://localhost:8090/api';
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc,
         private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).otaServiceBasePath;
         if (basePath) {

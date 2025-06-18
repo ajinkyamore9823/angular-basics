@@ -56,9 +56,9 @@ describe('SoftwareCampaignListScreenComponent', () => {
     expect(component.activeSlide).toEqual(component.mainContentOptions.tabs[0]);
   });
 
-  it('should navigate to /screens/campaign-management/software-new-campaign when onNewCampaignClicked is called', () => {
+  it('should navigate to /screens/data-logging/software-new-campaign when onNewCampaignClicked is called', () => {
     component.onNewCampaignClicked();
-    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith("/screens/campaign-management/software-new-campaign");
+    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith("/screens/data-logging/software-new-campaign");
   });
 
   it('should set activeSlide, call getAllCampaigns, and update campaignDataSource.data', () => {
@@ -229,7 +229,7 @@ describe('SoftwareCampaignListScreenComponent', () => {
   it('should navigate to correct URL', () => {
     const event = { element: { data: { id: 1 } } };
     component.campaignRowClicked(event);
-    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/campaign-management/software-details/1');
+    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/data-logging/software-details/1');
   });
 
   it('should set item.selected to false for items not in defaultCols when event is null', () => {

@@ -13,11 +13,11 @@
 
 export interface ConfigDataStatusDTO { 
     /**
-     * Configuration data status
+     * ConfigurationPoc data status
      */
     configDataStatus: string;
     /**
-     * Configuration data id
+     * ConfigurationPoc data id
      */
     id: number;
     /**

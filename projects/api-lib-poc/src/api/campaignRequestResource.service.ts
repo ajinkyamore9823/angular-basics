@@ -26,8 +26,8 @@ import { DeviceFilterRequestDTO } from '../model/deviceFilterRequestDTO';
 import { ICampaignReqResp } from '../model/iCampaignReqResp';
 import { RequestStatusDTO } from '../model/requestStatusDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 import { CampaignCreateReqDTO } from '../model/campaignCreateReqDTO';
 import { CampaignReqDTO } from '../model/campaignReqDTO';
 import { CampApplyRespDTOV2 } from '../model/campApplyRespDTOV2';
@@ -38,11 +38,11 @@ export class CampaignRequestResourceService {
 
     private basePath;
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
-            this.basePath = basePath + '/services/campaignmgmt';
+            this.basePath = basePath + 'campaignmgmt';
         }
         if (configuration) {
             this.configuration = configuration;

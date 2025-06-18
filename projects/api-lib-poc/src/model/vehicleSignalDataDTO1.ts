@@ -15,11 +15,11 @@ export interface VehicleSignalDataDTO1 {
     data: any;
     active?: boolean;
     /**
-     * Configuration data id
+     * ConfigurationPoc data id
      */
     configId: number;
     /**
-     * Configuration type of signal
+     * ConfigurationPoc type of signal
      */
     configType: string;
     /**

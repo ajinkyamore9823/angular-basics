@@ -21,8 +21,8 @@ import { CustomHttpUrlEncodingCodec } from '../encoder';
 import { Observable } from 'rxjs';
 
 
-import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
-import { Configuration } from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS } from '../variables';
+import { ConfigurationPoc } from '../configuration';
 import { ComponentLifeTrendDTO } from '../model/componentLifeTrendDTO';
 import { CryptoServiceService, LocalStorageService } from 'common-lib';
 
@@ -32,9 +32,9 @@ export class ComponentAssetTrendsResourceService {
 
     protected basePath = 'https://52.172.178.215:8079/services/maintenance-management';
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc,
         private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).maintenanceServiceBasePath;
 

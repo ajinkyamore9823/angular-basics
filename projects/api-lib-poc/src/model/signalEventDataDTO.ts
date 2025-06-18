@@ -21,7 +21,7 @@ export interface EventDataDTO {
      */
     argumentValue: string;
     /**
-     * Configuration data id
+     * ConfigurationPoc data id
      */
     configId: number;
     /**

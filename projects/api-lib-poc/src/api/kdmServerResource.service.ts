@@ -24,8 +24,8 @@ import { UpdateDeviceStatusDTO } from '../model/updateDeviceStatusDTO';
 import { UpdateStatusRespDTO } from '../model/updateStatusRespDTO';
 import { UpdateVehicleStatusDTO } from '../model/updateVehicleStatusDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 import { Observable } from 'rxjs';
 import { ActiveDeviceUpdateDTO } from '../model/activeDeviceUpdateDTO';
 import { OtaMessageRequestDTO } from '../model/otaMessageRequestDTO';
@@ -37,9 +37,9 @@ export class KdmServerResourceService {
 
     protected basePath = 'https://20.219.138.179:9503';
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
             this.basePath = basePath;
         }

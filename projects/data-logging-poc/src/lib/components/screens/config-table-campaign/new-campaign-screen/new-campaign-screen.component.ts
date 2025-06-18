@@ -215,7 +215,7 @@ resetPaginationPackage() {
 
 
   goBack() {
-    this.router.navigateByUrl('/screens/campaign-management/list');
+    this.router.navigateByUrl('/screens/data-logging/list');
   }
 
   selectVehicleType() {

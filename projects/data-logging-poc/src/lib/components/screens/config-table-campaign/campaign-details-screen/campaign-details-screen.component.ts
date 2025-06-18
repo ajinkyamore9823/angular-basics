@@ -184,7 +184,7 @@ export class CampaignDetailsScreenComponent implements OnInit {
   }
 
   onPrevClick() {
-    this.router.navigateByUrl('/screens/campaign-management/list');
+    this.router.navigateByUrl('/screens/data-logging/list');
   }
 
   getConfigPackageVersionsByManifest(manifestVersionId: number) {

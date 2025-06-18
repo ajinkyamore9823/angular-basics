@@ -26,8 +26,8 @@ import { FleetIdListDTO } from '../model/fleetIdListDTO';
 import { VehicleListDTO } from '../model/vehicleListDTO';
 import { VehiclesDTO } from '../model/vehiclesDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
-import { Configuration } from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS } from '../variables';
+import { ConfigurationPoc } from '../configuration';
 import { LocalStorageService, CryptoServiceService } from 'common-lib';
 import { ResetDtcDto } from '../model/resetDtcDto';
 import { ResetVehicleDtc } from '../model/resetVehicleDtc';
@@ -38,9 +38,9 @@ export class DtcControllerService {
 
     protected basePath = 'http://52.140.99.42:8089';
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration,
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc,
         private localStorageService: LocalStorageService, private cryptoService: CryptoServiceService) {
         basePath = cryptoService.decryptData(localStorageService.getItem('config')).diagnosticServiceBasePath;
         // basePath = 'http://52.140.99.42:8089';

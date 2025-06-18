@@ -29,8 +29,8 @@ import { TblPackageSearchParamResDTO } from '../model/tblPackageSearchParamResDT
 import { TblPackageVersionReqDTO } from '../model/tblPackageVersionReqDTO';
 import { UpdateTblPkgVersionDTO } from '../model/updateTblPkgVersionDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 import { PkgDownloadRespDTO } from '../model/pkgDownloadRespDTO';
 import { TblPkgVersionRespDTO } from '../model/tblPkgVersionRespDTO';
 import { AppSoftwareVersionResponseDTO } from '../model/appSoftwareVersionResponseDTO';
@@ -46,11 +46,11 @@ export class PackageCreationResourceService {
 
     private basePath;
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
-            this.basePath = basePath + '/services/packaging';
+            this.basePath = basePath + 'packaging';
         }
         if (configuration) {
             this.configuration = configuration;

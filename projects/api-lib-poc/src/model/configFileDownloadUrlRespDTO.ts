@@ -13,7 +13,7 @@
 
 export interface ConfigFileDownloadUrlRespDTO { 
     /**
-     * Configuration file download url
+     * ConfigurationPoc file download url
      */
     downloadUrl?: string;
 }

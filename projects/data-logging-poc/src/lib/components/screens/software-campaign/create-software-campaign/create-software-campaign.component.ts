@@ -162,7 +162,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
             localStorage.removeItem("selectedPackageVersionId");
             successDiaglo?.close();
             this.router.navigateByUrl(
-              "screens/campaign-management/software-list"
+              "screens/data-logging/software-list"
             );
           }, 600);
         },
@@ -218,7 +218,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   
 
   public goBack() {
-    this.router.navigateByUrl("/screens/campaign-management/software-list");
+    this.router.navigateByUrl("/screens/data-logging/software-list");
   }
 
   public validate() {

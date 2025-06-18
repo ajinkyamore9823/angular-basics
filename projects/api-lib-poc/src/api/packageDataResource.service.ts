@@ -38,8 +38,8 @@ import { PkgUpdateDTO } from '../model/pkgUpdateDTO';
 import { TagResponseDTO } from '../model/tagResponseDTO';
 import { UpdateNewPackageDTO } from '../model/updateNewPackageDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 import { PackageDataUpdateReqDTO } from '../model/packageDataUpdateReqDTO';
 
 
@@ -48,11 +48,11 @@ export class PackageDataResourceService {
 
     private basePath;
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
-            this.basePath = basePath + '/services/packaging';
+            this.basePath = basePath + 'packaging';
         }
         if (configuration) {
             this.configuration = configuration;

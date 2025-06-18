@@ -25,8 +25,8 @@ import { IDeviceReportResp } from '../model/iDeviceReportResp';
 import { UpdateDeviceStatusDTO } from '../model/updateDeviceStatusDTO';
 import { UpdateStatusRespDTO } from '../model/updateStatusRespDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 import { PageOfDeviceReportResponseDTO } from '../model/pageOfDeviceReportResponseDTO';
 import { BlobDetailsReqDTO } from '../model/blobDetailsReqDTO';
 import { BlobDetails } from '../model/blobDetails';
@@ -45,11 +45,11 @@ export class DeviceUpdateResourceService {
 
     private basePath;
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
-            this.basePath = basePath + '/services/updatemgmt';
+            this.basePath = basePath + 'updatemgmt';
         }
         if (configuration) {
             this.configuration = configuration;

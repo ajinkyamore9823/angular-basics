@@ -184,7 +184,7 @@ searchCondition : any = {};
 
   onNewCampaignClicked() {
     this.router.navigateByUrl(
-      "/screens/campaign-management/software-new-campaign"
+      "/screens/data-logging/software-new-campaign"
     );
   }
 
@@ -439,10 +439,10 @@ searchCondition : any = {};
 
   onPrevClick() {
     if (this.selectedCampaign && this.selectedCampaign.hasOwnProperty('componentName')) {
-      this.router.navigateByUrl("/screens/campaign-management/ota-software-tcu");
+      this.router.navigateByUrl("/screens/data-logging/ota-software-tcu");
     this.intercom.setPersist("selectedCampaign", "");
     }else{
-      this.router.navigateByUrl("/screens/campaign-management/software-list");
+      this.router.navigateByUrl("/screens/data-logging/software-list");
       this.intercom.setPersist("selectedCampaign", "");
 
     }

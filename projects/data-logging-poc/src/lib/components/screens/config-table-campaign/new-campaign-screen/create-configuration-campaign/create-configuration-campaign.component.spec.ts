@@ -318,7 +318,7 @@ describe('CreateConfigurationCampaignComponent', () => {
     component.onCancel();
 
     // Assert
-    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/campaign-management/software-new-campaign');
+    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/data-logging/software-new-campaign');
   });
   it('should limit the textarea input to the specified maxLength', () => {
     // Arrange
@@ -439,7 +439,7 @@ describe('CreateConfigurationCampaignComponent', () => {
     component.goBack();
 
     // Assert
-    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/campaign-management/software-list');
+    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/data-logging/software-list');
   });
   // it('should call confirmCreateCampaign if validation passes', () => {
   //   // Arrange

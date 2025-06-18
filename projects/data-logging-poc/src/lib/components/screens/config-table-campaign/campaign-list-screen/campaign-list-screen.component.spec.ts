@@ -57,9 +57,9 @@ describe('CampaignListScreenComponent', () => {
     expect(component.selectedCustomer).toEqual(mockSelectedCustomer);
   });
 
-  it('should navigate to /screens/campaign-management/software-new-campaign when onNewCampaignClicked is called', () => {
+  it('should navigate to /screens/data-logging/software-new-campaign when onNewCampaignClicked is called', () => {
     component.onNewCampaignClicked();
-    // expect(mockRouter.navigateByUrl).toHaveBeenCalledWith("/screens/campaign-management/software-new-campaign");
+    // expect(mockRouter.navigateByUrl).toHaveBeenCalledWith("/screens/data-logging/software-new-campaign");
   });
 
   it('should set activeSlide, call getAllCampaigns, and update campaignDataSource.data', () => {
@@ -77,7 +77,7 @@ describe('CampaignListScreenComponent', () => {
       element: { data: { configCampaignDataId: 123 } }
     };
     component.campaignRowClicked(eventData);
-    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith(`/screens/campaign-management/details/${eventData.element.data.configCampaignDataId}`);
+    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith(`/screens/data-logging/details/${eventData.element.data.configCampaignDataId}`);
   });
 
   it('should set PER_PAGE and call getAllCampaigns', () => {

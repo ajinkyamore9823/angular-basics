@@ -267,7 +267,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
   
   onNewCampaignClicked() {
     this.intercom.setPersist('selectedPak',{})
-    this.router.navigateByUrl("/screens/campaign-management/software-new-campaign");
+    this.router.navigateByUrl("/screens/data-logging/software-new-campaign");
   }
 
   afterTabSelected(label) {
@@ -284,12 +284,12 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
       this.clickedRow = event.element;
     this.campaignDataSource.data = [...this.campaignDataSource.data]
     this.intercom.setPersist('selectedCampaign',event.element);
-    this.router.navigateByUrl(`/screens/campaign-management/software-details/${event.element.data.id}`);
+    this.router.navigateByUrl(`/screens/data-logging/software-details/${event.element.data.id}`);
     }else{
     this.clickedRow = event;
     this.campaignDataSource.data = [...this.campaignDataSource.data]
     this.intercom.setPersist('selectedCampaign',event);
-    this.router.navigateByUrl(`/screens/campaign-management/software-details/${event.data.id}`);
+    this.router.navigateByUrl(`/screens/data-logging/software-details/${event.data.id}`);
     }
     
   }

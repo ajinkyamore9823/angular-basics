@@ -97,7 +97,7 @@ export class UploadTablePackagesComponent implements OnInit {
   onEditClicked() { }
 
   onCreateClicked() {
-    this.router.navigateByUrl('/screens/campaign-management/upload-table-packages');
+    this.router.navigateByUrl('/screens/data-logging/upload-table-packages');
   }
   updateComponents(str: string) { }
 
@@ -108,7 +108,7 @@ export class UploadTablePackagesComponent implements OnInit {
   }
 
   goBack() {
-    this.router.navigateByUrl('/screens/campaign-management/config-table-view');
+    this.router.navigateByUrl('/screens/data-logging/config-table-view');
   }
 
   onUploadClicked() {
@@ -249,7 +249,7 @@ export class UploadTablePackagesComponent implements OnInit {
             }
           });
           successPopup.afterClosed().subscribe(() => {
-            this.router.navigate(['/screens/campaign-management/config-table-view']);
+            this.router.navigate(['/screens/data-logging/config-table-view']);
           });
         }));
       },

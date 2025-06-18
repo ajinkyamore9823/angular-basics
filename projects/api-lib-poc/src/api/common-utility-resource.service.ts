@@ -4,8 +4,8 @@ import { HttpClient, HttpHeaders,
 
 import { Observable }                                        from 'rxjs';
 
-import { BASE_PATH}                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC}                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 import { AggVehicleSignalDataBricksReqDTO } from '../model/aggVehicleSignalDataBricksReqDTO';
 import { AggVehicleSignalDataBricksRespDTO } from '../model/aggVehicleSignalDataBricksRespDTO';
 import { DataExportDataBricksReqDTO } from '../model/dataExportDataBricksReqDTO';
@@ -18,11 +18,11 @@ export class CommonUtilityResourceService {
 
     private basePath;
       public defaultHeaders = new HttpHeaders();
-      public configuration = new Configuration();
+      public configuration = new ConfigurationPoc();
   
-      constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+      constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
           if (basePath) {
-              this.basePath = basePath + '/services/commonapputility';
+              this.basePath = basePath + 'commonapputility';
           }
           if (configuration) {
               this.configuration = configuration;

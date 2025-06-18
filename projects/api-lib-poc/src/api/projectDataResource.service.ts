@@ -29,8 +29,8 @@ import { ProjectRespDTO } from '../model/projectRespDTO';
 import { ProjectUpdateDTO } from '../model/projectUpdateDTO';
 import { TokenRespDTO } from '../model/tokenRespDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 
 
 @Injectable()
@@ -38,11 +38,11 @@ export class ProjectDataResourceService {
 
     private basePath;
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
-            this.basePath = basePath + '/services/infotainmentmgmt';
+            this.basePath = basePath + 'infotainmentmgmt';
         }
         if (configuration) {
             this.configuration = configuration;

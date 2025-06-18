@@ -1,4 +1,5 @@
 import { Configuration, ConfigurationParameters, BASE_PATH, APP_ENVIRONMENT } from 'api-lib';
+import { ConfigurationPoc, ConfigurationParametersPoc, BASE_PATH_POC, APP_ENVIRONMENT_POC } from 'api-lib-poc';
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule, APP_INITIALIZER } from '@angular/core';
 import { FlexLayoutModule } from '@angular/flex-layout';
@@ -54,6 +55,17 @@ export function apiConfigFactory(): Configuration {
   return new Configuration(params);
 }
 
+export function apiConfigFactoryPoc(): ConfigurationPoc {
+  /*  setting authorization key's value null here as it will be set from interceptor while
+   making api calls */
+  const params: ConfigurationParametersPoc = {
+    apiKeys: {
+      Authorization: null
+    }
+  };
+  return new ConfigurationPoc(params);
+}
+
 @NgModule({
   declarations: [
     AppComponent
@@ -73,7 +85,7 @@ export function apiConfigFactory(): Configuration {
     MatTableModule,
     KeycloakAngularModule,
     NgxSpinnerModule,
-    ApiModulePoc.forRoot(apiConfigFactory),
+    ApiModulePoc.forRoot(apiConfigFactoryPoc),
     ApiModule.forRoot(apiConfigFactory),    // TODO: proper api initialisation
     TranslateModule.forRoot({
       loader: {
@@ -112,6 +124,8 @@ export function apiConfigFactory(): Configuration {
   { provide: HTTP_INTERCEPTORS, useClass: ApplicationInterceptor, multi: true },
   { provide: BASE_PATH, useValue: environment.baseUrl },  // TODO: proper base path
   { provide: APP_ENVIRONMENT, useValue: environment },  // TODO: proper base path
+  { provide: BASE_PATH_POC, useValue: environment.baseUrl },  // TODO: proper base path
+  { provide: APP_ENVIRONMENT_POC, useValue: environment },  // TODO: proper base path
 
     RouterEventsService
   ],

@@ -170,12 +170,12 @@ export class CampaignListScreenComponent implements OnInit {
 
   public onNewCampaignClicked() {
     this.intercom.setPersist('filtersModel',[])
-    this.router.navigateByUrl('/screens/campaign-management/new-campaign');
+    this.router.navigateByUrl('/screens/data-logging/new-campaign');
   }
 
   public campaignRowClicked(event) {
     this.intercom.setPersist('selectedConfigCampaign',event);
-    this.router.navigateByUrl(`/screens/campaign-management/details/${event.data.configCampaignDataId}`);
+    this.router.navigateByUrl(`/screens/data-logging/details/${event.data.configCampaignDataId}`);
   }
 
   onApproveClick(selectedCampaign: any) {

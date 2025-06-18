@@ -277,7 +277,7 @@ customTcuColumns: any = [
 
 
     onNewCampaignClicked() {
-      this.router.navigateByUrl("/screens/campaign-management/software-new-campaign");
+      this.router.navigateByUrl("/screens/data-logging/software-new-campaign");
     }
 
   afterTabSelected(label) {
@@ -333,7 +333,7 @@ customTcuColumns: any = [
     if (event.title != '-') {
       this.clickedRow = event;
       this.intercom.setPersist('selectedCampaign', event);
-      this.router.navigateByUrl(`/screens/campaign-management/software-details/${event.data.id}`);
+      this.router.navigateByUrl(`/screens/data-logging/software-details/${event.data.id}`);
     }
   }
     

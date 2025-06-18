@@ -24,19 +24,19 @@ import { ProtocolDTO } from '../model/protocolDTO';
 import { PageOfProtocolDTO } from '../model/pageOfProtocolDTO';
 import { CustomHttpUrlEncodingCodec } from '../encoder';
 import { ProtocolUpdateDTO } from '../model/protocolUpdateDTO';
-import { Configuration } from '../configuration';
-import { BASE_PATH } from '../variables';
+import { ConfigurationPoc } from '../configuration';
+import { BASE_PATH_POC } from '../variables';
 
 @Injectable({ providedIn: 'root' })
 export class ProtocolResourceService {
 
     private basePath;
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
-            this.basePath = basePath + '/services/device-management';
+            this.basePath = basePath + 'device-management';
         }
         if (configuration) {
             this.configuration = configuration;        

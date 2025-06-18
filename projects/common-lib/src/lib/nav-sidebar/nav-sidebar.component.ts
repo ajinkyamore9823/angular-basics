@@ -92,10 +92,40 @@ export class NavSidebarComponent implements OnInit {
         },
         {
           authorities: ['ROLE_USER'],
-          link: "/screens/data-logging/list",
-          mode: 122,
-          tooltip: "Lists"
-        }
+          link: "/screens/data-logging/new-campaign",
+          mode: 125,
+          tooltip: "new-campaign"
+        }, {
+          authorities: ['ROLE_USER'],
+          link: "/screens/data-logging/config-table-view",
+          mode: 126,
+          tooltip: "config-table-view"
+        }, {
+          authorities: ['ROLE_USER'],
+          link: "/screens/data-logging/upload-table-package",
+          mode: 127,
+          tooltip: "upload-table-package"
+        }, {
+          authorities: ['ROLE_USER'],
+          link: "/screens/data-logging/software-list",
+          mode: 128,
+          tooltip: "software-list"
+        }, {
+          authorities: ['ROLE_USER'],
+          link: "/screens/data-logging/software-new-campaign",
+          mode: 129,
+          tooltip: "software-new-campaign"
+        }, {
+          authorities: ['ROLE_USER'],
+          link: "/screens/data-logging/config-table-details",
+          mode: 130,
+          tooltip: "config-table-details"
+        }, {
+          authorities: ['ROLE_USER'],
+          link: "/screens/data-logging/ota-software-tcu",
+          mode: 131,
+          tooltip: "ota-software-tcu"
+        },
       ]
     });
 

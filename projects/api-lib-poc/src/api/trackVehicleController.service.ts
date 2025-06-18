@@ -21,8 +21,8 @@ import { Observable }                                        from 'rxjs';
 import { TrackingSessionRequestDTO } from '../model/trackingSessionRequestDTO';
 import { TrackingSessionResponseDTO } from '../model/trackingSessionResponseDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 import { ApiSessionResponseDTO } from '../model/apiSessionResponseDTO';
 import { DeviceLocationDTO } from '../model/deviceLocationDTO';
 import { PageOfTblTrackingSessionDTO } from '../model/pageOfTblTrackingSessionDTO';
@@ -35,11 +35,11 @@ export class TrackVehicleControllerService {
 
     private basePath;
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
-            this.basePath = basePath + '/services/tracking';
+            this.basePath = basePath + 'tracking';
         }
         if (configuration) {
             this.configuration = configuration;

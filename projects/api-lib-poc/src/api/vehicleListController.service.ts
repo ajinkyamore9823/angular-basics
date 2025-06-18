@@ -17,8 +17,8 @@ import { HttpClient, HttpHeaders, HttpParams,
 import { CustomHttpUrlEncodingCodec }                        from '../encoder';
 
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 import { Observable } from 'rxjs';
 import { VehicleListSummaryDetailsDTO } from '../model/vehicleListSummaryDetailsDTO';
 import { PageOfVehicleListResponseDTO } from '../model/pageOfVehicleListResponseDTO';
@@ -37,11 +37,11 @@ export class VehicleListControllerService {
 
     protected basePath;
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
-            this.basePath = basePath + '/services/vehicles-services';
+            this.basePath = basePath + 'vehicles-services';
         }
         if (configuration) {
             this.configuration = configuration;

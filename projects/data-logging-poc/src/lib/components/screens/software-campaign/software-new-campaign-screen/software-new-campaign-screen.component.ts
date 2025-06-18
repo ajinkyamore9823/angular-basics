@@ -514,7 +514,7 @@ export class SoftwareNewCampaignScreenComponent
   }
 
   goBack() {
-    this.router.navigateByUrl("/screens/campaign-management/software-list");
+    this.router.navigateByUrl("/screens/data-logging/software-list");
   }
 
   selectedTab(tab) {

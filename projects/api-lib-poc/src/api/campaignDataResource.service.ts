@@ -22,8 +22,8 @@ import { ApiAuthorityMapDTO } from '../model/apiAuthorityMapDTO';
 import { CampaignDataRespDTO } from '../model/campaignDataRespDTO';
 import { CampaignGraphResponseDTO } from '../model/campaignGraphResponseDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 import { PageOfCampaignResponseDTO } from '../model/pageOfCampaignResponseDTO';
 import { DeviceFilterRequestDTO } from '../model/deviceFilterRequestDTO';
 import { CampaignSummaryReqDTO } from '../model/campaignSummaryReqDTO';
@@ -42,11 +42,11 @@ export class CampaignDataResourceService {
 
     private basePath;
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
-            this.basePath = basePath + '/services/campaignmgmt';
+            this.basePath = basePath + 'campaignmgmt';
         }
         if (configuration) {
             this.configuration = configuration;

@@ -1,4 +1,4 @@
-export interface ConfigurationParameters {
+export interface ConfigurationParametersPoc {
     apiKeys?: {[ key: string ]: string};
     username?: string;
     password?: string;
@@ -7,7 +7,7 @@ export interface ConfigurationParameters {
     withCredentials?: boolean;
 }
 
-export class Configuration {
+export class ConfigurationPoc {
     apiKeys?: {[ key: string ]: string};
     username?: string;
     password?: string;
@@ -15,18 +15,18 @@ export class Configuration {
     basePath?: string;
     withCredentials?: boolean;
 
-    constructor(configurationParameters: ConfigurationParameters = {}) {
-        this.apiKeys = configurationParameters.apiKeys;
-        this.username = configurationParameters.username;
-        this.password = configurationParameters.password;
-        this.accessToken = configurationParameters.accessToken;
-        this.basePath = configurationParameters.basePath;
-        this.withCredentials = configurationParameters.withCredentials;
+    constructor(ConfigurationParametersPoc: ConfigurationParametersPoc = {}) {
+        this.apiKeys = ConfigurationParametersPoc.apiKeys;
+        this.username = ConfigurationParametersPoc.username;
+        this.password = ConfigurationParametersPoc.password;
+        this.accessToken = ConfigurationParametersPoc.accessToken;
+        this.basePath = ConfigurationParametersPoc.basePath;
+        this.withCredentials = ConfigurationParametersPoc.withCredentials;
     }
 
     /**
      * Select the correct content-type to use for a request.
-     * Uses {@link Configuration#isJsonMime} to determine the correct content-type.
+     * Uses {@link ConfigurationPoc#isJsonMime} to determine the correct content-type.
      * If no content type is found return the first found type if the contentTypes is not empty
      * @param contentTypes - the array of content types that are available for selection
      * @returns the selected content-type or <code>undefined</code> if no selection could be made.
@@ -45,7 +45,7 @@ export class Configuration {
 
     /**
      * Select the correct accept content-type to use for a request.
-     * Uses {@link Configuration#isJsonMime} to determine the correct accept content-type.
+     * Uses {@link ConfigurationPoc#isJsonMime} to determine the correct accept content-type.
      * If no content type is found return the first found type if the contentTypes is not empty
      * @param accepts - the array of content types that are available for selection.
      * @returns the selected content-type or <code>undefined</code> if no selection could be made.

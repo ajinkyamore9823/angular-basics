@@ -19,8 +19,8 @@ import { CustomHttpUrlEncodingCodec }  from '../encoder';
 import { Observable } from 'rxjs';
 
 
-import { BASE_PATH, COLLECTION_FORMATS }    from '../variables';
-import { Configuration }  from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }    from '../variables';
+import { ConfigurationPoc }  from '../configuration';
 import { AutoApprovalStatusDTO } from '../model/autoApprovalStatusDTO';
 import { VehicleApprovalResponse } from '../model/vehicleApprovalResponse';
 
@@ -30,11 +30,11 @@ export class CustomerApprovalControllerService {
 
     protected basePath;
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
-            this.basePath = basePath + '/services/vehicles-services';
+            this.basePath = basePath + 'vehicles-services';
         }
         if (configuration) {
             this.configuration = configuration;

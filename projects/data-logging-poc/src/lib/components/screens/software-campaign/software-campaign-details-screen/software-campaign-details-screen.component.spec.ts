@@ -61,7 +61,7 @@ const mockCampaignDataResourceSpy=jasmine.createSpy('getStatusHistoryUsingGET')
   
   it('should navigate to new campaign screen when onNewCampaignClicked is called', () => {
     component.onNewCampaignClicked();
-    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/campaign-management/software-new-campaign');
+    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/data-logging/software-new-campaign');
   });
 
   // it('should set active slide to the given label', () => {
@@ -89,7 +89,7 @@ const mockCampaignDataResourceSpy=jasmine.createSpy('getStatusHistoryUsingGET')
 
   it('should navigate to campaign list component', () => {
     component?.onPrevClick();
-    // expect(mockRouter?.navigateByUrl)?.toHaveBeenCalledWith('/screens/campaign-management/software-list');
+    // expect(mockRouter?.navigateByUrl)?.toHaveBeenCalledWith('/screens/data-logging/software-list');
   });
 
   it('should retrieve pending batch data', fakeAsync(() => {

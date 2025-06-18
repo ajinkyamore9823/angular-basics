@@ -1,5 +1,5 @@
 import { NgModule, ModuleWithProviders, SkipSelf, Optional } from '@angular/core';
-import { Configuration } from './configuration';
+import { ConfigurationPoc } from './configuration';
 import { HttpClient } from '@angular/common/http';
 import { AccountResourceService } from './api/accountResource.service';
 import { UserAssetPermissionResourceService } from './api/userAssetPermissionResource.service';
@@ -196,10 +196,10 @@ import { AssetManagementResourceService } from './api/assetManagementResource.se
  ]
 })
 export class ApiModulePoc {
-    public static forRoot(configurationFactory: () => Configuration): ModuleWithProviders<ApiModulePoc> {
+    public static forRoot(configurationFactory: () => ConfigurationPoc): ModuleWithProviders<ApiModulePoc> {
         return {
             ngModule: ApiModulePoc,
-            providers: [ { provide: Configuration, useFactory: configurationFactory } ]
+            providers: [ { provide: ConfigurationPoc, useFactory: configurationFactory } ]
         };
     }
 

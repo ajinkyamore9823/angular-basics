@@ -21,8 +21,8 @@ import { OtaTypeReqDTO } from '../model/otaTypeReqDTO';
 import { OtaTypeRespDTO } from '../model/otaTypeRespDTO';
 import { OtaTypeUpdateDTO } from '../model/otaTypeUpdateDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 import { Observable } from 'rxjs';
 import { PageOfOtaTypeGetDTO } from '../model/pageOfOtaTypeGetDTO';
 
@@ -32,11 +32,11 @@ export class OtaTypeResourceService {
 
     private basePath;
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
-            this.basePath = basePath + '/services/device-management';
+            this.basePath = basePath + 'device-management';
         }
         if (configuration) {
             this.configuration = configuration;

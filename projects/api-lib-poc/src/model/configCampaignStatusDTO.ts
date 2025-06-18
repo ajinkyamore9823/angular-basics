@@ -13,11 +13,11 @@
 
 export interface ConfigCampaignStatusDTO { 
     /**
-     * Configuration data status
+     * ConfigurationPoc data status
      */
     configCampaignStatus: string;
     /**
-     * Configuration data id
+     * ConfigurationPoc data id
      */
     id: number;
     /**

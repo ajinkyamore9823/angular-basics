@@ -14,7 +14,7 @@
 export interface VehicleSignalEventDataDTO { 
     active?: boolean;
     /**
-     * Configuration data id
+     * ConfigurationPoc data id
      */
     configId: number;
     /**

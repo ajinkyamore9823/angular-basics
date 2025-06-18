@@ -26,8 +26,8 @@ import { VehicleUpdateDTO } from '../model/vehicleUpdateDTO';
 import { VehicleView } from '../model/vehicleView';
 import {PageOfVehicleTypeRespDTO} from '../model/pageOfVehicleTypeRespDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 import { VehicleCountDTO } from '../model/vehicleCountDTO';
 import { LocationDTO } from '../model/allLocationDTO';
 import { PageOfTblMasterDataFileHistory } from '../model/pageOfTblMasterDataFileHistory';
@@ -47,12 +47,12 @@ export class VehicleResourceService {
 
     private basePath;
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         
         if (basePath) {
-            this.basePath = basePath + '/services/vehicles-services';
+            this.basePath = basePath + 'vehicles-services';
         }
         if (configuration) {
             this.configuration = configuration;

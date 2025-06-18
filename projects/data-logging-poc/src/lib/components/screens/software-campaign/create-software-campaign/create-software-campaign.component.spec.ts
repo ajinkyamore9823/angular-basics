@@ -185,7 +185,7 @@ describe('CreateSoftwareCampaignComponent', () => {
 
   it('should navigate back to software list', () => {
     component.goBack();
-    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/campaign-management/software-list');
+    expect(mockRouter.navigateByUrl).toHaveBeenCalledWith('/screens/data-logging/software-list');
   });
 
 
@@ -369,7 +369,7 @@ describe('CreateSoftwareCampaignComponent', () => {
     // Verify navigation
     setTimeout(() => {
       expect(localStorage.removeItem).toHaveBeenCalledWith("selectedPackageVersionId");
-      expect(mockRouter.navigateByUrl).toHaveBeenCalledWith("screens/campaign-management/software-list");
+      expect(mockRouter.navigateByUrl).toHaveBeenCalledWith("screens/data-logging/software-list");
       expect(loadingPopupRef.close).toHaveBeenCalled();
       expect(successPopupRef.close).toHaveBeenCalled();
     }, 600);

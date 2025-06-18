@@ -24,8 +24,8 @@ import { PageOfFileDetailsRespDTO } from '../model/pageOfFileDetailsRespDTO';
 import { ReferenceDataRespDTO } from '../model/referenceDataRespDTO';
 import { ReferenceFileRequestDTO } from '../model/referenceFileRequestDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 
 
 @Injectable()
@@ -33,9 +33,9 @@ export class ReferenceDataFilesControllerService {
 
     protected basePath = 'https://20.204.137.4:8091';
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
             this.basePath = basePath;
         }

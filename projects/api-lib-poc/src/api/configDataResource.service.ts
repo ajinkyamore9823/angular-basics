@@ -26,8 +26,8 @@ import { FilterRequestDTO } from '../model/filterRequestDTO';
 import { MessageDTO } from '../model/messageDTO1';
 import { PageOfConfigDataDTO } from '../model/pageOfConfigDataDTO';
 
-import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
-import { Configuration }                                     from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS }                     from '../variables';
+import { ConfigurationPoc }                                     from '../configuration';
 import { FilterSortRequestDTO } from '../model/filterSortRequestDTO';
 import { PageOfCampaignResponseDTO } from '../model/pageOfCampaignResponseDTO';
 
@@ -38,11 +38,11 @@ export class ConfigDataResourceService {
 
     private basePath;
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional()@Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
-            this.basePath = basePath + '/services/config-management';
+            this.basePath = basePath + 'config-management';
         }
         if (configuration) {
             this.configuration = configuration;

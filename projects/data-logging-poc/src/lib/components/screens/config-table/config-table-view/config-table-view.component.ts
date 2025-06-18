@@ -299,7 +299,7 @@ export class ConfigTableViewComponent implements OnInit {
 
   onPackageClicked() {
     this.router.navigateByUrl(
-      "/screens/campaign-management/upload-table-package"
+      "/screens/data-logging/upload-table-package"
     );
   }
 

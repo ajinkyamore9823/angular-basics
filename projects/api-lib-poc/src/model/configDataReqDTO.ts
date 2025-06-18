@@ -21,7 +21,7 @@ export interface ConfigDataReqDTO {
      */
     configFileUrl: string;
     /**
-     * Configuration file name
+     * ConfigurationPoc file name
      */
     configName: string;
     /**

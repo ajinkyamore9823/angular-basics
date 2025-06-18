@@ -23,8 +23,8 @@ import { Observable } from 'rxjs';
 import { StateDefinerDTO } from '../model/stateDefinerDTO';
 import { TblStateDefiner } from '../model/tblStateDefiner';
 
-import { BASE_PATH, COLLECTION_FORMATS } from '../variables';
-import { Configuration } from '../configuration';
+import { BASE_PATH_POC, COLLECTION_FORMATS } from '../variables';
+import { ConfigurationPoc } from '../configuration';
 
 
 @Injectable({ providedIn: 'root' })
@@ -32,9 +32,9 @@ export class StateDefinerResourceService {
 
     protected basePath = 'https://localhost:8085';
     public defaultHeaders = new HttpHeaders();
-    public configuration = new Configuration();
+    public configuration = new ConfigurationPoc();
 
-    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH) basePath: string, @Optional() configuration: Configuration) {
+    constructor(protected httpClient: HttpClient, @Optional() @Inject(BASE_PATH_POC) basePath: string, @Optional() configuration: ConfigurationPoc) {
         if (basePath) {
             this.basePath = basePath;
         }
