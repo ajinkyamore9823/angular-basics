@@ -112,6 +112,7 @@ export * from './lib/config-listing-sidebar/config-listing-sidebar.component';
 export * from './lib/data-table/data-table.component';
 export * from './lib//multi-select-table-vehicle/multi-select-table-vehicle.component';
 export * from './lib/kpit-component/enums/user-authority';
+export * from './lib/kpit-component/enums/user-authority-paccar-poc';
 export * from './lib/services/user-permission.service';
 export * from './lib/directives/directives.module';
 export * from './lib/directives/has-permission.directive';
