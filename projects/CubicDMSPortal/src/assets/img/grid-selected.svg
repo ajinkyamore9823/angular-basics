@@ -1,0 +1,11 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="path-1-inside-1_5797_66793" fill="white">
+<path d="M0 4C0 1.79086 1.79086 0 4 0H48V48H4C1.79086 48 0 46.2091 0 44V4Z"/>
+</mask>
+<path d="M0 4C0 1.79086 1.79086 0 4 0H48V48H4C1.79086 48 0 46.2091 0 44V4Z" fill="#3CBD7A"/>
+<path d="M-1 4C-1 1.23858 1.23858 -1 4 -1H48V1H4C2.34315 1 1 2.34315 1 4H-1ZM48 49H4C1.23858 49 -1 46.7614 -1 44H1C1 45.6569 2.34315 47 4 47H48V49ZM4 49C1.23858 49 -1 46.7614 -1 44V4C-1 1.23858 1.23858 -1 4 -1V1C2.34315 1 1 2.34315 1 4V44C1 45.6569 2.34315 47 4 47V49ZM48 0V48V0Z" fill="#A4A4A4" mask="url(#path-1-inside-1_5797_66793)"/>
+<rect x="11.5234" y="11.5195" width="9.36" height="9.36" rx="1" stroke="#1C1C1C" stroke-width="1.5"/>
+<rect x="11.5234" y="27.1211" width="9.36" height="9.36" rx="1" stroke="#1C1C1C" stroke-width="1.5"/>
+<rect x="27.125" y="11.5195" width="9.36" height="9.36" rx="1" stroke="#1C1C1C" stroke-width="1.5"/>
+<rect x="27.125" y="27.1211" width="9.36" height="9.36" rx="1" stroke="#1C1C1C" stroke-width="1.5"/>
+</svg>
