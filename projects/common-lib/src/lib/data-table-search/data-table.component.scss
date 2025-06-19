@@ -1,0 +1,434 @@
+p {
+  font-family: Lato;
+}
+
+.d-none {
+  display: none;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.column-selector {
+  position: absolute;
+  right: 16px;
+  z-index: 10;
+  width: 250px;
+  max-height: 400px;
+  overflow-y: auto;
+  background-color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.table-container {
+  margin-top: 16px;
+  
+  table {
+    width: 100%;
+    table-layout: fixed; // This helps with column width control
+  }
+  
+  :host ::ng-deep th, td,th {
+    padding: 0 0.5rem !important;
+    text-overflow: ellipsis !important;
+   // white-space: nowrap;
+  }
+  
+
+  ::ng-deep .mat-form-field-wrapper {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  ::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix {
+    padding: 0.6em 0 0.6em 0 !important;
+  }
+  
+  
+  .no-default-height {
+    height: unset;
+  }
+  
+  .filters-container {
+    overflow: hidden;
+    max-height: 0px;
+    transition: max-height .5s ease-in-out;
+    &.animate {
+      max-height: 74px !important;
+    }
+  }
+  
+  .check-icon {
+    color: green;
+  }
+  
+  .cross-icon {
+    color: red;
+  }
+  
+  .warning-icon {
+    color: orange;
+  }
+
+  // Status icon styles
+  .status-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+  
+  // Action button styles
+  .action-button {
+    padding: 0;
+    min-width: unset;
+    line-height: normal;
+    background: transparent;
+    border: none;
+    
+    .action-icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  
+  .notes-center {
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav-element {
+    color: var(--application-primary-color);
+    text-decoration-line: underline;
+    font-weight: 600;
+    // margin-left:2px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: break-word;
+  }
+
+  .mat-form-field{
+    display: block;
+    .mat-icon-button {
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      
+      .mat-icon {
+        font-size: 18px;
+        height: 18px;
+        width: 18px;
+        line-height: 18px;
+      }
+    }
+  }
+
+  .header-row{
+    background-color: var(--application-table-header-background);
+    border-top: solid 1px;
+  }
+
+  .header-text{
+    font-weight: 600;    
+  }
+
+  // New styles for search functionality
+  mat-hint {
+    font-size: 12px;
+    color: #666;
+  }
+  
+  // Highlight search input when it meets the minimum length requirement
+  input.mat-input-element {
+    &.min-length-met {
+      border-color: #2196F3;
+    }
+  }
+
+
+  :host::ng-deep .row-selected .mat-cell {
+    background-color: var(--application-table-row-selected) !important;
+  }
+}
+
+
+.wrap-text {
+  max-width: 200px; /* set your desired max width */
+  white-space: normal; /* allow wrapping */
+  word-wrap: break-word; /* break long words */
+  overflow-wrap: break-word;
+}
+
+.signal-icon{
+  padding-left: 10px;
+}
+
+
+
+.header-img{
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.block-tcu{
+  display: block;
+  text-align: start;
+}
+
+.block-item{
+  display: block;
+}
+
+.tcu-first{
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 12px;
+}
+
+.text-ellipsis {
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.inprogress-connection{
+  margin-top: 10px;
+  width: 400px;
+  margin-bottom: 5px;
+}
+
+.inprogress-parent{
+  display: flex;
+  justify-content: space-between;
+}
+
+.inprogress-accordian {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+.status-text-progress {
+  display: flex;
+  justify-content: space-between; 
+  width: 100%;
+}
+.status-text-progress1{
+  width: 50%;
+}
+
+.status-text-middle{
+  width: 50%;
+}
+
+.status-text-last{
+  width: 20%;
+}
+
+.filter-item{
+
+  padding: 10px;
+  display: flex;
+}
+
+.selected-option {
+  background-color: #D8F2E4 !important;
+  }
+
+  ::ng-deep .child-table .mat-row,
+  ::ng-deep .child-table .mat-cell {
+    border-bottom: none !important;
+  }
+  
+  
+
+.ota-history-menu {
+  width: 200px ! important;
+  background: var(--application-background-color-layer-3) !important;
+  border-bottom: 1px solid var(--application-table-row-border) !important;
+}
+
+
+.primary-text{
+  color: var(--application-primary-color);
+  font-weight: 600;
+  margin-left: 5px;
+}
+.pd1 {
+  padding: 0px !important;
+  padding-right: 10px;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+  background-color: var(--application-primary-color) !important;
+}
+
+.status-element{
+
+    text-decoration-line: underline;
+    font-weight: 600;
+    // margin-left:2px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+}
+
+.menu-border-css {
+  border-bottom: 1px solid var(--application-table-row-border) !important;
+}
+.selected-menu {
+  background-color: var(--application-table-row-selected) !important;
+}
+
+.software-radio{
+  display: flex; 
+  align-items: center;
+}
+
+.expanded-detail.rendered {
+  outline: 2px dashed red;
+}
+
+.expanded-detail{
+  height: 40vh;
+}
+
+.child-table {
+  margin-bottom: 16px;
+}
+
+.progress-column {
+
+  display: flex;
+}
+
+:host::ng-deep #refDataType .mainDropdwnDiv{
+  padding-top: .5rem;
+  padding-bottom: .5rem;
+  margin: .25em 0;
+}
+
+:host::ng-deep #refDataType .menu-container{
+  height: 40px !important;
+  min-width: 90px !important;
+}
+.filters-container.no-overflow {
+
+  overflow: visible !important;
+}
+
+.dropdown-search {
+
+  overflow: visible !important;
+  width: 100px !important;
+
+}
+
+.field-search {
+
+  width: 160px;
+}
+
+.Ota-tcu-container {
+
+  display: flex;
+}
+
+@media screen and (max-width: 1568px) {
+  :host ::ng-deep th, td {
+    padding: 0 1rem !important;
+    // max-width: 28vh !important
+  }
+
+   .responsive-scroll table {
+    width: max-content;
+  }
+
+  .child-table table {
+    width: 100% !important;
+    table-layout: fixed;
+  }
+
+  .software-radio{
+    display: flex; 
+    align-items: center;
+  }
+
+  .software-text{
+    white-space: normal;
+     word-wrap: break-word; 
+     max-width: 120px;
+  }
+
+}
+
+
+
+// info icon
+
+.info-icon-popup-label {
+  font-weight: 600;
+  font-family: var(--application-primary-font-regular);
+}
+
+.info-icon-popup-label-span {
+  width: auto;
+  height: auto;
+  white-space: nowrap;
+  font-family: var(--application-primary-font-regular);
+}
+
+.connection-info {
+  display: flex;
+  align-items: center;
+
+  .connection-info-icon {
+    font-size: 18px;
+    margin-left: 10px;
+  }
+}
+
+.btn-outline-secondary:focus {
+  box-shadow: none;
+}
+
+.btn-outline-secondary:hover {
+  color: var(--application-background-color-layer-1) !important;
+}
+
+.info-outlined-btn-out {
+  padding: 0;
+  color: var(--info-icon-color);
+}
+
+.info-outlined-btn-cls {
+  cursor: pointer;
+}
+
+// Ensure the tooltip/popover has a max width and wraps text
+::ng-deep .my-info-class .tooltip-inner {
+  max-width: 350px !important; // or any width you prefer
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+  height: auto !important;
+  min-width: 200px;
+  padding: 10px 16px;
+}
+
+// Ensure the error text wraps
+.info-icon-popup-label-span {
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+  max-width: 320px; // slightly less than tooltip max-width
+}

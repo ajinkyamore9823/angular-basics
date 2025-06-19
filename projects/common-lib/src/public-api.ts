@@ -98,6 +98,8 @@ export * from './lib/atoms/button/button.component';
 export * from './lib/atoms/searchbar/searchbar.component';
 export * from './lib/listing-sidebar/listing-sidebar.component';
 export * from './lib/layouts/listing-content-area/listing-content-area.component';
+export * from './lib/layouts/listing-content-area-poc/listing-content-area-poc.component';
+export * from './lib/listing-sidebar-poc/listing-sidebar-poc.component';
 export * from './lib/layouts/tabs-content-area/tabs-content-area.component';
 export * from './lib/simple-popup/simple-popup.component';
 export * from './lib/screens/dashboard/dashboard.component';
@@ -123,6 +125,7 @@ export * from './lib/kpit-component/guards/roleAuthority.guard';
 export * from './lib/popups/success-popup/success-popup.component';
 export * from './lib/popups/error-popup/error-popup.component';
 export * from './lib/atoms/calender-range-picker/calender-range-picker.component';
+export * from './lib/card-list-sidebar-poc/card-list-sidebar-poc.component';
 export * from './lib/kpit-component/custom-directives/restrict-start-space-for-input.directive';
 
 
@@ -130,4 +133,5 @@ export * from './lib/services/idle.service';
 export * from './lib/services/refresh-token.service';
 export * from './lib/services/timezone.service';
 
-export * from './lib/custom-table/search-header.component'
+export * from './lib/custom-table/search-header.component';
+export * from './lib/data-table-search/data-table-search.component'

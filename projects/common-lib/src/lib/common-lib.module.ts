@@ -110,6 +110,11 @@ import { RestrictStartSpaceForInputDirective } from './kpit-component/custom-dir
 import { assetUrl } from './kpit-component/pipes/asset-url';
 import { AssetUrlPipe } from './kpit-component/pipes/asseturl.pipe';
 import { SearchHeaderComponent } from './custom-table/search-header.component';
+import { DataTableSearchComponent, FilterByPipe } from './data-table-search/data-table-search.component';
+import { MatSortModule } from '@angular/material/sort';
+import { ListingContentAreaPocComponent } from './layouts/listing-content-area-poc/listing-content-area-poc.component';
+import { ListingSidebarPocComponent } from './listing-sidebar-poc/listing-sidebar-poc.component';
+import { CardListSidebarPocComponent } from './card-list-sidebar-poc/card-list-sidebar-poc.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -201,7 +206,12 @@ export function HttpLoaderFactory(http: HttpClient) {
     ErrorPopup,
     MobileCodeDropdownComponent,
     CalenderRangePickerComponent,
-    RestrictStartSpaceForInputDirective
+    RestrictStartSpaceForInputDirective,
+    DataTableSearchComponent,
+    FilterByPipe,
+    ListingContentAreaPocComponent,
+    ListingSidebarPocComponent,
+    CardListSidebarPocComponent
   ],
   imports: [
     TranslateModule.forRoot({
@@ -233,7 +243,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgbModule,
     NgxDatatableModule,
     DirectivesModule,
-    CdkAccordionModule
+    CdkAccordionModule,
+    MatSortModule
   ],
   exports: [
     // DefaultModalComponent,
@@ -313,6 +324,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     MobileCodeDropdownComponent,
     RestrictStartSpaceForInputDirective,
     SearchHeaderComponent,
+    DataTableSearchComponent,
+    ListingContentAreaPocComponent,
+    ListingSidebarPocComponent,
+    CardListSidebarPocComponent
     ],
   providers: [
     ErrorHandlingService,

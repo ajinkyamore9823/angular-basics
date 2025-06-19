@@ -1,0 +1,44 @@
+<base-layout pageTitle="{{ pageTitle }}" breadcrumb="{{ breadcrumb }}">
+  <div class="container-fluid">
+    <div class="row">
+      <div *ngIf="!isCollapsible" class="col-md-3 p-0">
+        <listing-sidebar-poc #l1 *ngIf="!isCardSideBar" [forDeviceMonitoring]="forDeviceMonitoring" (mapClicked)="mapClickedEvent($event)"
+          (filterClicked)="filterClickedEvent($event)" (updatedDevices)="updatedDevicesEvent($event)"
+          [listOptions]="listOptions" (fetchListData)="pageChangeEvent($event)" [sortOptionChanged]="sortOptionChanged" [selectedDeviceGrp]="selectedDevice" (viewDevicesSelect)="afterSelectingViewDevices($event)"
+          [tabOptions]="tabOptions" [activeTab]="activeTab" (tabClicked)="afterTabClicked($event)" 
+          (userTypeClicked)="afterUserTypeSelected($event)" 
+          (customerClicked)="afterSelectingCustomer($event)">
+        </listing-sidebar-poc>
+
+        <card-list-sidebar-poc (selectedSearchCriteria)="setSelectedSearchCriteria($event)" (fetchVehicleListData)="pageVehicleChangeEvent($event)" *ngIf="isCardSideBar" [forDeviceMonitoring]="forDeviceMonitoring" (mapClicked)="mapClickedEvent($event)"
+          (filterClicked)="filterClickedEvent($event)" (updatedDevices)="updatedDevicesEvent($event)"
+          [listOptions]="listOptions" [showDropdowns]="showDropdowns" [sortOptionChanged]="sortOptionChanged" [selectedDeviceGrp]="selectedDevice" (viewDevicesSelect)="afterSelectingViewDevices($event)"></card-list-sidebar-poc>
+      </div>
+      <div *ngIf="isCollapsible" class="col-md-12 collapsible-sidebar-container">
+        <div class="sidebar-slider" [class.sidebar-slide-in]="sidebarShow">
+          <div class="sidebar-btn" (click)="sidebarShow = !sidebarShow">
+            <mat-icon *ngIf="!sidebarShow" class="sidebar-icon">chevron_right</mat-icon>
+            <mat-icon *ngIf="sidebarShow" class="sidebar-icon">chevron_left</mat-icon>
+          </div>
+          <div class="">
+            <listing-sidebar-poc #l2 *ngIf="!isCardSideBar" [forDeviceMonitoring]="forDeviceMonitoring" (mapClicked)="mapClickedEvent($event)"
+            (filterClicked)="filterClickedEvent($event)" (updatedDevices)="updatedDevicesEvent($event)"
+            [listOptions]="listOptions" [sortOptionChanged]="sortOptionChanged" [selectedDeviceGrp]="selectedDevice" (viewDevicesSelect)="afterSelectingViewDevices($event)" 
+            [tabOptions]="tabOptions" [activeTab]="activeTab" (tabClicked)="afterTabClicked($event)" (userTypeClicked)="afterUserTypeSelected($event)" (customerClicked)="afterSelectingCustomer($event)"></listing-sidebar-poc>
+  
+            <card-list-sidebar-poc *ngIf="isCardSideBar" [placeholderText]="placeholderText" [forDeviceMonitoring]="forDeviceMonitoring" (mapClicked)="mapClickedEvent($event)"
+            (filterClicked)="filterClickedEvent($event)" (fetchVehicleListData)="pageVehicleChangeEvent($event)" (updatedDevices)="updatedDevicesEvent($event)"
+            [listOptions]="listOptions" [showDropdowns]="showDropdowns" [isVehicleMonitoring]="isVehicleMonitoring" 
+            [sortOptionChanged]="sortOptionChanged" [selectedDeviceGrp]="selectedDevice" 
+            (viewDevicesSelect)="afterSelectingViewDevices($event)"
+            (selectedSearchCriteria)="setSelectedSearchCriteria($event)"></card-list-sidebar-poc>
+          </div>
+        </div>
+        <div *ngIf="sidebarShow" class="sidebar-backdrop-css" (click)="hideSidebar()"></div>
+      </div>
+      <div class="forPdng" [ngClass]="{'col-md-12': isCollapsible, 'col-md-9': !isCollapsible}">
+        <ng-content></ng-content>
+      </div>
+    </div>
+  </div>
+</base-layout>

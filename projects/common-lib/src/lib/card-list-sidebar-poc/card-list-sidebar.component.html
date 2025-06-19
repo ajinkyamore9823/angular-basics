@@ -1,0 +1,232 @@
+<div class="listing-sidebar-wrapper" *ngIf="showvehicles">
+
+  <div>
+    <div *ngIf="showDropdowns">
+      <app-select-search [dropdownName]="'Customer Account'" [key]="'name'" [value]="selectedCustomer" [options]="customerAccount"
+      [valueKey]="'name'" [showSelectAll]="false"  [saveCancelBtn]="true" (afterSelected)="afterSelectingCustomer($event)"
+        [isSearch]="true" [isCheckbox]="false"
+         [showLabel]="true" class="list-search-div">
+      </app-select-search>
+      <app-select-search *ngIf="userType.toLowerCase().trim() == 'external'" [dropdownName]="'Marketing Model'"
+        [key]="'marketingConfig'" [value]="selectedMarketingModel" [options]="vehicleTypes" [valueKey]="'vehicleTypeId'"
+        (afterSelected)="afterSelectingVehicleType($event)" [isCheckbox]="false" [isSearch]="true"
+        [label]="selectedMarketingModel" [saveCancelBtn]="true" [showSelectAll]="false" [showLabel]="true"
+        class="list-search-div">
+      </app-select-search>
+
+      <app-select-search *ngIf="userType.toLowerCase().trim() != 'external'" [dropdownName]="'Accelera Model'"
+        [key]="'modelName'" [value]="selectedVehicleType" [options]="vehicleTypes" [valueKey]="'vehicleTypeId'"
+        (afterSelected)="afterSelectingVehicleType($event)" [isCheckbox]="false" [isSearch]="true"
+        [label]="selectedVehicleType" [saveCancelBtn]="true" [showSelectAll]="false" [showLabel]="true"
+        class="list-search-div">
+      </app-select-search>
+
+
+
+
+    </div>
+    <div class="search-criteria-drop-parent">
+      <div style="width: 100px;">
+        <app-dropdown [options]="searchCriteriaDropdown" [key]="'displayName'"
+        [value]="searchCriteriaDropdown[0].displayName"
+        (afterSelected)="afterSelectingSearchCriteria($event)">
+        </app-dropdown>
+      </div>
+      <div class="search-bar-container">
+        <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
+        (afterSearch)="afterSearch($event)" class="list-search-div" [placeholderText]="placeholderText">
+      </searchbar>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="listing" *ngIf="!showFilter">
+    <div class="sort-wrapper pl-15px">
+      <div class="sort-key">
+        <div class="card-text-heading">
+          List of Vehicles </div>
+      </div>
+      <div class="sort-key">
+        <div class="card-text-heading">
+          Total: {{totalElements}} </div>
+
+      </div>
+    </div>
+
+    <div class="list-wrapper">
+
+      <div *ngIf="!fetchingData">
+        <div class="cur-poi" (click)="selectSidebarItem(item)"
+          *ngFor="let item of content">
+
+          <mat-card class="connected-card card-mat-card" [ngClass]="[getConnectionColor(item)]"
+          [ngStyle]="{'border-left': getBorderColor(item)}">
+
+          <div *ngIf="!isVehicleMonitoring" class="card-header mat-card-header">
+            <span class="mat-card-header-span" title="{{item[listOptions.sortKeys[0]] || 'NA' }}">
+              VIN: {{item.vin || "NA"}}
+            </span>
+          </div>
+          <div *ngIf="isVehicleMonitoring" class="card-header mat-card-header">
+            <span class="mat-card-header-span" title="{{item[listOptions.sortKeys[0]] || 'NA' }}">
+              SSN: {{item.ssn || "NA"}};
+            </span>&nbsp;&nbsp;
+            <span class="mat-card-header-span" title="{{item[listOptions.sortKeys[0]] || 'NA' }}">
+              Body No: {{item.engineNo || "NA"}}
+            </span>
+          </div>
+
+
+        <mat-divider class="mat-divider-color"></mat-divider>
+
+        <div class="div-vin" *ngIf="!isVehicleMonitoring">
+          <div class="flex-1">
+            <div class="vin-label-div">Licence Number </div>
+            <div class="vin-value-div">
+              {{item.chassisNo || "NA"}}
+            </div>
+          </div>
+          <div class="connetion-state">
+            <div>
+              <div class="vin-label-div">Connection State </div>
+              <div class="vin-value-div">
+                {{item.vehicleConnectedState || "NA"}}
+              </div>
+            </div>
+            <span class="btn-outline-secondary"
+              [ngbPopover]="infoicon" triggers="mouseenter:mouseleave" popoverClass="my-info-class" container="body">
+              <mat-icon class="white-icon">info_outlined</mat-icon>
+            </span>
+          </div>
+        </div>
+        <div class="div-vin" *ngIf="isVehicleMonitoring">
+
+            <span class="mat-card-header-span" title="{{item[listOptions.sortKeys[0]] || 'NA' }}">
+              VIN: {{item.vin || "NA"}}
+            </span>
+
+        </div>
+      </mat-card>
+
+
+          <ng-template #infoicon>
+            <div>
+              <label class="card-infoicon-div">Model:</label><br />
+              <span class="card-infoicon-span">{{item.tblVehicleModel ?
+                item.tblVehicleModel.model : 'No data available'}}
+                <br /></span>
+              <mat-divider class="pt-7px"></mat-divider>
+              <label class="card-infoicon-div mt-1">Chassis No:</label><br />
+              <span class="card-infoicon-span">{{item.chassisNo || "NA"}}
+                <br /></span>
+              <mat-divider class="pt-7px"></mat-divider>
+              <label class="card-infoicon-div mt-1">Vin No:</label><br />
+              <span class="card-infoicon-span">{{item.vin || "NA"}}
+                <br /></span>
+              <mat-divider class="pt-7px"></mat-divider>
+
+            </div>
+          </ng-template>
+        </div>
+      </div>
+
+      <div *ngIf="content?.length === 0" class="ff-Helvetica">
+        No records found
+      </div>
+      <div id="linespinner" class="no-filter-class">
+        <ngx-spinner
+        bdColor="transparent"
+        color="#3CBD7A"
+        size="default"
+        type="line-scale"
+        name="fetchingDataSpinner"
+        [fullScreen]="false"
+      >
+        <p>Fetching  data...</p>
+      </ngx-spinner>
+    </div>
+    </div>
+    <div class="px-4 py-2"  *ngIf="PAGES>1">
+      <pagination-poc [currentPage]="CURR_PAGE" [pageCount]="PAGES" (afterPageSelected)="afterPageSelected($event)" [showChildDropDown]="false">
+      </pagination-poc>
+    </div>
+  </div>
+</div>
+
+<div class="listing-sidebar-wrapper" *ngIf="showtrips">
+
+  <div>
+
+    <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
+      (afterSearch)="afterSearch($event)" class="list-search-div">
+    </searchbar>
+
+  </div>
+
+
+  <div class="listing" *ngIf="!showFilter">
+    <div class="sort-wrapper">
+      <div class="sort-key">
+        <div class="card-text-heading">
+          Trips </div>
+      </div>
+      <div class="sort-key">
+        <div class="card-text-heading">
+          Total: {{totalElements}} </div>
+
+      </div>
+    </div>
+
+    <div class="list-wrapper">
+
+      <div>
+        <div class="cur-poi" (click)="selectSidebarItem(item)"
+          *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content">
+
+          <mat-card class="connected-card card-mat-card" [ngClass]="[getConnectionColor(item)]"
+            [ngStyle]="{'border-left':getBorderColor(item)}">
+            <div class="card-header mat-card-header">
+              <span class="mat-card-header-span" title="{{item[listOptions.sortKeys[0]] || 'NA' }}">{{item.tripName ||
+                "NA"
+                }}</span>
+            </div>
+            <mat-divider class="mat-divider-color"></mat-divider>
+            <div class="div-vin">
+              <div class="flex-2">
+                <div class="vin-label-div">
+                  Vehicle Name: </div>
+                <div class="vin-value-div">
+                  {{item.vehicleFriendlyName || item.vin || "NA"}}</div>
+              </div>
+              <div class="info-outlined-btn">
+                <span class="btn-outline-secondary btn-col" [ngbPopover]="infoicon1" triggers="mouseenter:mouseleave"
+                  popoverClass="my-info-class" container="body">
+                  <mat-icon class="white-icon">info_outlined</mat-icon>
+                </span>
+              </div>
+            </div>
+          </mat-card>
+          <ng-template #infoicon1>
+            <div>
+              <label class="card-infoicon-div">Vin No:</label><br />
+              <span class="card-infoicon-span">{{item.vin || "NA"}}
+                <br /></span>
+              <mat-divider class="pt-7px"></mat-divider>
+
+            </div>
+          </ng-template>
+        </div>
+      </div>
+
+      <div *ngIf="content?.length === 0" class="ff-Helvetica">
+        No records found
+      </div>
+    </div>
+    <div class="px-4 py-2" *ngIf="PAGES>1">
+      <pagination-poc [currentPage]="CURR_PAGE" [pageCount]="PAGES" (afterPageSelected)="afterPageSelected($event)" [showChildDropDown]="false">
+      </pagination-poc>
+    </div>
+  </div>
+</div>

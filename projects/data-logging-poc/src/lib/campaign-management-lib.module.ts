@@ -43,6 +43,13 @@ import { MatSortModule } from '@angular/material/sort';
 import { MatInputModule } from '@angular/material/input';
 import { DataTableComponent, FilterByPipe } from './components/shared/data-table/data-table.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { VehicleMonitoringComponent } from './components/screens/vehicle-monitoring/vehicle-monitoring.component';
+import { SuccessPopupComponent } from './components/success-popup/success-popup.component';
+import { SlotBookedPopupComponent } from './components/slot-booked-popup/slot-booked-popup.component';
+import { SlotBookingPopupComponent } from './components/slot-booking-popup/slot-booking-popup.component';
+import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
+import { HighchartsChartModule } from 'highcharts-angular';
+import { DataTableNewComponent } from './components/data-table-new/data-table-new.component';
 
 @NgModule({
   declarations: [
@@ -68,9 +75,16 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     AccordianTableComponent,
     OtaSoftwareTcuComponent,
     DataTableComponent,
-    FilterByPipe
+    FilterByPipe,
+    VehicleMonitoringComponent,
+    SuccessPopupComponent,
+    SlotBookedPopupComponent,
+    SlotBookingPopupComponent,
+    DataTableNewComponent
   ],
   imports: [
+    NgxDaterangepickerMd.forRoot(),
+    // HighchartsChartModule,
     CommonModule,
     PackageManagementRoutingModule,
     FormsModule,
@@ -94,7 +108,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     MatInputModule,
     MatIconModule,
     MatButtonModule,
-    NgbModule
+    NgbModule,
   ],
   exports: [
     CampaignManagementLibComponent

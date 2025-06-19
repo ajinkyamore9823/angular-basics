@@ -1,0 +1,59 @@
+<div class="container1">
+  <div class="header-text">
+    Triage System
+    <mat-divider class="divider"></mat-divider>
+  </div>
+  <div class="text">
+    Based on fault information most probable cause is Purge valve 90%
+    <mat-divider class="divider"></mat-divider>
+  </div>
+  <div class="txt">
+    Additional - Service Action SA456 to be carried out on window lift system
+    <mat-divider class="divider"></mat-divider>
+  </div>
+  <div class="text-style">
+    Below is workshop availability, please select to create repair order
+  </div>
+
+
+
+  <div class="second-container">
+    <div class="container-vc" >
+      <span  class="ml-15">Workshop</span><br><span  class="ml-41">1</span>
+    </div>
+    <div class="row-sd">
+      <span class="col-wh" >LA Fleet Service (Preferred Shop) 1233 Main Blvd Los Angeles CA
+        97665</span>
+    </div>
+    <div  class="third-container">
+      <span class="col-wh" >Monday 8th Jan <br />
+        Parts to be delivered</span>
+    </div>
+    <div class="fourth-container">
+      <mat-radio-button value="1" value="1" (change)="onRadioChange($event, 1)"></mat-radio-button>
+    </div>
+  </div>
+  <div class="second-container">
+    <div class="row-vb" >
+      <span class="ml-15" >Workshop</span><br><span  class="ml-41">2</span>
+
+    </div>
+    <div class="row-sa">
+      <span  class="col-wh">Joe’s Garage 3222 Maple Ind Area Los Angeles CA 92337
+      </span>
+    </div>
+    <div class="third-container">
+      <span class="col-wh">Friday 5th Jan <br />Parts available </span>
+    </div>
+    <div  class="fourth-container">
+      <mat-radio-button value="2" (change)="onRadioChange($event, 2)"></mat-radio-button>
+    </div>
+  </div>
+
+  <div class="row-l">
+    <div class="row-b">
+      <app-button color="secondary" class="cancelBtn" (click)="onCancleClicked()">Cancel</app-button>
+      <app-button class="ml-10" (click)="onBtnClicked()">Submit</app-button>
+    </div>
+  </div>
+</div>
