@@ -76,7 +76,7 @@ export class NavSidebarComponent implements OnInit {
 
 
 
-    console.log('***************** -> ', this.navItems);
+    console.log('***************** -> ', this.navItems); 
     this.navItems.push({
       img: "assets/img/Dashboard.svg",
       menu_name: "Data Logger",
