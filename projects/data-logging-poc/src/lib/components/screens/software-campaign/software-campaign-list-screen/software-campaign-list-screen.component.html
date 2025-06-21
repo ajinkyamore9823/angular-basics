@@ -91,7 +91,7 @@
                                                     (ngModelChange)="updateSearchModel($event,'campaign')">
                                                 <img *ngIf="!campaignSearchModel" class="search-icon" [src]="'img/search-icon.svg' | assetUrl" alt="search-icon">
                                             </div> -->
-                                            <div class="btn-div">
+                                            <div class="btn-div app-dropdown-height">
                                                 <app-select-search [dropdownName]="'Data View'" [options]="campaignOptions" [key]="'key'"
                                                       [isSelectAll]="false" [valueKey]="'value'" [label]="'Data View'"
                                                       (afterSelected)="afterSelectingDropdown($event)" [isSearch]="true" 

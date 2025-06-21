@@ -4,11 +4,17 @@
   margin: 0 auto;
 }
 
+.bottom-pagination {
+  margin: 2rem 0;
+  margin-bottom: 0.5rem;
+  // padding: 0.5rem 0;
+}
+
 .pagination-wrapper {
  // margin: 0 auto;
-  padding: 8px 0px;
+  padding: 8px 40px;
   background: var(--application-background-color-layer-5);
-  border-radius: 4px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -26,7 +32,8 @@
     cursor: pointer;
     margin: 0 4px;
     padding: 2px 0;
-    color: var(--application-text-color);
+    color: var(--application-pagination-item-color);
+    font-size: 16px;
 
     &.active {
       background-color: var(--primary-button-background);
@@ -42,8 +49,8 @@
   }
 
   .act-btn {
-    border-radius: 4px;
-    border: 1px solid var(--application-background-color-box-border);
+    border-radius: 8px;
+    border: 1px solid #7B7B7B;
     height: 24px;
     width: 24px;
   }

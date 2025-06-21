@@ -74,7 +74,7 @@
                         
                             <div class="main-container">
                                 <div class="button-container main-container-inner-div1">
-                                        <div class="btn-div">
+                                        <div class="btn-div app-dropdown-height">
                                         <app-select-search [dropdownName]="'Data View'" [options]="campaignOptions" [key]="'key'"
                                             [isSelectAll]="false" [valueKey]="'value'" [label]="'Data View'"
                                             (afterSelected)="afterSelectingDropdown($event)" [isSearch]="true"
@@ -82,7 +82,8 @@
                                             [searchPlaceholder]="'Select max 10 or min 9 headers'">Data View>
                                         </app-select-search>
                                     </div>
-                                    <ng-container *hasPermission="createPermission">
+                                    <!-- *hasPermission="createPermission" -->
+                                    <ng-container>
                                         <app-button class="mr10" (click)="onNewCampaignClicked()">+ New Campaign
                                         </app-button>
                                     </ng-container>

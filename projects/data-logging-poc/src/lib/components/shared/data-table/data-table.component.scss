@@ -24,6 +24,12 @@ p {
 .table-container {
   overflow: auto;
   margin-top: 16px;
+
+  .form-control-poc {
+    min-height: 25px;
+    font-size: 14px;
+    box-shadow: none !important;
+  }
   
   table {
     width: 100%;
@@ -42,7 +48,8 @@ p {
   }
 
   ::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix {
-    padding: 0.6em 0 0.6em 0 !important;
+    padding: 0em 0 0em 0 !important;
+    min-height: 40px;
   }
   
   
@@ -114,6 +121,8 @@ p {
       width: 24px;
       height: 24px;
       line-height: 24px;
+      position: relative;
+      bottom: 2px;
       
       .mat-icon {
         font-size: 18px;
@@ -126,11 +135,14 @@ p {
 
   .header-row{
     background-color: var(--application-table-header-background);
-    border-top: solid 1px;
+    // border-top: solid 1px;
   }
 
   .header-text{
     font-weight: 600;    
+    text-transform: uppercase;
+    opacity: 0.7;
+    font-family: var(--application-primary-font-regular);
   }
 
   // New styles for search functionality

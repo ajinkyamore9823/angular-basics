@@ -92,13 +92,16 @@
   line-height: 1.5rem; /* 150% */
 }
 
-:host ::ng-deep .menu-container {
-  padding: 12px !important;
-  line-height: 30px !important;
-  min-width: 120px !important;
-  background: #fff !important;
-  border: 1px solid var(--input-border) !important;
+.btn-div.app-dropdown-height {
+  top: 0;
+  margin-right: 15px;
+
+  .menu-container {
+    height: 40px !important;
+    border-radius: 5px !important;
+  }
 }
+
 .container-fluid-wrapper {
   padding: 20px !important;
 }

@@ -72,6 +72,7 @@
 					<mat-form-field *ngIf="i > 0 && isSearchable(column)" appearance="outline">
 						<input matInput [placeholder]="'Search '+column.header" 
 							[(ngModel)]="filtersModel[getColumnIndex(column)]"
+							class="form-control-poc"
 							(input)="onSearchInputChange(getColumnIndex(column), $event.target.value,column)">
 						<!-- <mat-hint *ngIf="filtersModel[getColumnIndex(column)] && filtersModel[getColumnIndex(column)].length > 0 && filtersModel[getColumnIndex(column)].length < MIN_SEARCH_LENGTH">
 							{{ MIN_SEARCH_LENGTH - filtersModel[getColumnIndex(column)].length }} more characters needed

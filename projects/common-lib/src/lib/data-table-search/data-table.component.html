@@ -608,9 +608,12 @@
 						CLEAR
 					</button>
 					<mat-form-field *ngIf="i > 0 && isSearchable(column) && column.header != 'OTA-TCU'" appearance="outline">
-						<input matInput [placeholder]="'Search '+column.header" 
-							[(ngModel)]="filtersModel[getColumnIndex(column)]"
-							(input)="onSearchInputChange(getColumnIndex(column), $event.target.value,column)">
+						<div>
+							<input matInput [placeholder]="'Search '+column.header" 
+								[(ngModel)]="filtersModel[getColumnIndex(column)]"
+								class="form-control-poc"
+								(input)="onSearchInputChange(getColumnIndex(column), $event.target.value,column)">
+						</div>
 						<!-- <mat-hint *ngIf="filtersModel[getColumnIndex(column)] && filtersModel[getColumnIndex(column)].length > 0 && filtersModel[getColumnIndex(column)].length < MIN_SEARCH_LENGTH">
 							{{ MIN_SEARCH_LENGTH - filtersModel[getColumnIndex(column)].length }} more characters needed
 						</mat-hint> -->
