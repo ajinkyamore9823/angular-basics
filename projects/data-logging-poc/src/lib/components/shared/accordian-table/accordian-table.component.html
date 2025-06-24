@@ -1,0 +1,135 @@
+<mat-table
+  #table
+  id="parentTable"
+  [ngClass]="!forNewCampaign ? 'notForCampaign' : ''"
+  [dataSource]="dataSource"
+  matSort
+  matSortDisableClear
+  (matSortChange)="sortData($event)"
+  multiTemplateDataRows
+>
+  <ng-container
+    matColumnDef="{{ column }}"
+    *ngFor="let column of displayedColumns; let i = index"
+  >
+    <div>
+      <mat-header-cell *matHeaderCellDef mat-sort-header="{{ column }}"  class="mat-header-cell-wrapper">
+        <div
+          [ngClass]="i === 0 ? 'first-header' : ''"
+          [innerHTML]="column"
+        ></div>
+      </mat-header-cell>
+
+      <mat-cell
+        *matCellDef="let element; let i = dataIndex"
+        title="{{ element[column] }}"
+        class="mat-cell-tag"
+        [ngClass]="column == 'Version' ? 'versionClass' : ''"
+        (click)="toggleSecondChildTable(element)"
+      >
+        <ng-container>
+          <div>
+            <img
+              *ngIf="column == 'Vin Number'"
+              [src]="(expandedElement == element? openedToggle : closedToggle) | assetUrl"
+            />
+            <span *ngIf="column == 'Vin Number'">&nbsp;</span>
+            {{ element[column]?element[column]:'-' }}
+          </div>
+        </ng-container>
+      </mat-cell>
+    </div>
+  </ng-container>
+
+  <ng-container matColumnDef="expandedDetail">
+    <mat-cell class="expanded-mat-cell" *matCellDef="let element">
+      <div
+        class="example-element-detail"
+        [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'"
+      >
+        <div class="childTable">
+          <div *ngIf="!childTableData.length" class="loading">Please wait, currently we are fetching data...</div>
+          <mat-table
+          *ngIf="childTableData.length"
+          class="child-mat-table"
+            [dataSource]="childTableData"
+            class="mat-elevation-z8"
+            multiTemplateDataRows
+          >
+            <ng-container
+              matColumnDef="{{ column }}"
+              *ngFor="let column of childDisplayedColumns; let i = index"
+            >
+              <div>
+                <mat-header-cell
+                  *matHeaderCellDef
+                  class="mat-header-cell-wrapper mat-header-cell-wrapper-child"
+                >
+                  <div
+                 class="opy"
+                    [ngClass]="i === 0 ? 'first-header' : ''"
+                    [innerHTML]="column"
+                  ></div>
+
+                </mat-header-cell>
+
+                <mat-cell
+                  *matCellDef="let childElement; let i = dataIndex"
+                  title="{{ childElement[column] }}"
+                  class="expanded-mat-cell-tag"
+                 
+                >
+
+                  <ng-container *ngIf="column == 'OTA Status'; else elseBlock">
+                    <div class="pointed" (click)="showStatusHistory(element,childElement)">
+                      {{childElement[column]}}
+                    </div>
+
+                  </ng-container>
+                  <ng-template #elseBlock >
+                    <div>
+                      {{ childElement[column]?childElement[column]:'-' }}
+                    </div>
+                  </ng-template>
+                </mat-cell>
+              </div>
+            </ng-container>
+            <mat-header-row
+            class="expanded-mat-header-row"
+              *matHeaderRowDef="childDisplayedColumns"
+            ></mat-header-row>
+
+            <mat-row
+            class="child-mat-row"
+              *matRowDef="
+                let childElement;
+                columns: childDisplayedColumns;
+                let i = dataIndex
+              "
+            >
+            </mat-row>
+          </mat-table>
+        </div>
+      </div>
+    </mat-cell>
+  </ng-container>
+
+  <mat-header-row
+  class="mat-header-row-tag"
+    *matHeaderRowDef="displayedColumns"
+  ></mat-header-row>
+
+  <mat-row
+    *matRowDef="let element; columns: displayedColumns; let i = dataIndex"
+    (click)="toggleExpand(element)"
+    [ngClass]="{'odd-row': i % 2 === 1, 'even-row': i % 2 === 0}"
+  >
+    >
+  </mat-row>
+  <mat-row
+    *matRowDef="let row; columns: ['expandedDetail']; let i = dataIndex"
+    [ngStyle]="{ display: expandedElement == row ? 'block' : 'none' }"
+    class="example-detail-row"
+  >
+  </mat-row>
+</mat-table>

@@ -1,0 +1,61 @@
+<mat-table [dataSource]="tableDataSource?.data[currentPage - 1]">
+    <div>
+      <ng-container *ngFor="let col of cols;" [matColumnDef]="col">
+        <mat-header-cell *matHeaderCellDef class="header-cell">
+          <div>
+            {{ col }}
+          </div>
+          <img *ngIf="showOTAHistoryFilter ? col !== 'Component' : true" class="sort-icon" (click)="sortColumn(col)" [src]="'img/sortnew.svg' | assetUrl" />
+          <button *ngIf="showOTAHistoryFilter && col === 'Component'" class="filter-btn" mat-icon-button [matMenuTriggerFor]="otaHistoryMenu" [disabled]="filterDisable">
+            <mat-icon class="filter-icon">filter_list</mat-icon>
+          </button>
+          <!-- OTA History Filter -->
+          <mat-menu #otaHistoryMenu="matMenu" class="ota-history-menu" xPosition="before">
+            <ng-template matMenuContent let-name="name">
+              <div mat-menu-item *ngFor="let option of componentFilterOptions; let i = index" 
+                [ngClass]="{'menu-border-css': i !== componentFilterOptions.length-1}" 
+              >
+              <input type="checkbox" class="form-check-input" name="componentFilterOptions" value="{{option.value}}" [(ngModel)]="option.checked" (change)="onComponentFilterChange($event)" />
+              <span class="filter-text">{{option.name}}</span>
+            </div>
+            </ng-template>
+          </mat-menu>
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element;let i = index;" style="padding: 0px;">
+          <div class="table-cell" title="{{element[col]}}"> 
+            {{element[col] || '-' }}
+          </div>
+        </mat-cell>
+      </ng-container>
+    </div>
+    <mat-header-row *matHeaderRowDef="cols" class="header-row">
+    </mat-header-row>
+    <mat-row *matRowDef="let row; columns: cols;" class="data-row" (click)="onRowClick(row)">
+    </mat-row>
+</mat-table>
+<div *ngIf="showLoading && loaderMessage" class="py-3 no-data-message">
+  {{loaderMessage}}
+</div>
+<div *ngIf="!showLoading && tableDataSource?.data?.length === 0" class="py-3 text-center no-data-message">
+  No records found
+</div>
+<div *ngIf="!paginationDisable" class="row-sb mt-3 vcenter">
+  <div *ngIf="tableDataSource?.data?.length ? tableDataSource?.data[0].length >= 5 : false" class="data-container">
+    <div class="page-size-container">
+      <span class="page-size-title">Row per page</span>
+      <app-dropdown (click)="scrollToElement()" #rowPerPageRef id ="rowPerPageRef" class="pagination-dropdown-css" [options]="pageSizeOptions" [key]="'value'"
+      (afterSelected)="onPageSizeSelected($event)" [value]="selectedPageSize">
+      </app-dropdown>
+    </div>
+  </div>
+  <!-- <div class="col-md-2">
+    <div class="pagination-size" [ngStyle]="{'text-align': totalPages > 1 ? 'center' : 'end'}">
+      1 – {{selectedPageSize}} of {{totalPages}}
+    </div>
+  </div> -->
+  <div *ngIf="totalPages > 1">
+    <pagination-poc #paginationRef [pageCount]="totalPages" [visiblePages]="defaultPageSize" 
+      (afterPageSelected)="onPageSelected($event)" [showChildDropDown]="false">
+    </pagination-poc>
+  </div>
+</div>

@@ -13,6 +13,7 @@ export class SearchbarComponent implements OnInit, OnChanges {
   @Input() searchLabels: Array<any>;
   @Input() searchModel: string = '';
   @Input() filterDataKeys: Array<string>;
+  @Input() placeholderText: string = 'Search';
   @Output() afterSearch = new EventEmitter();
   filteredContents = null;
   selectedModule;
@@ -64,5 +65,9 @@ export class SearchbarComponent implements OnInit, OnChanges {
       value: this.filteredContents, 
       selectedItem: selectedItem 
     });
+  }
+
+  setSearchLabel(text: string){
+    this.updateSearchModel(text);
   }
 }

@@ -1,0 +1,96 @@
+<div class="table-container responsive-scroll">
+	<table mat-table [dataSource]="sortedData" matSortDisableClear matSort (matSortChange)="sortData($event)">
+		<!-- Only create containers for visible columns -->
+		<ng-container *ngFor="let column of columns | filterBy:'visible':true; let i=index" [matColumnDef]="column.field">
+			<th mat-header-cell *matHeaderCellDef [mat-sort-header]="isSortable(column) ? column.field : null"
+				[disabled]="!isSortable(column)" [ngStyle]="{'width': column.width || 'auto'}">
+				<button *ngIf="i == 0" mat-icon-button matTooltip="Toggle Filters"
+					(click)="toggleFilters = !toggleFilters">
+					<mat-icon>{{toggleFilters ? 'search_off': 'search'}}</mat-icon>
+				</button>
+				<span class="header-text" title="{{column.header}}" *ngIf="i > 0">{{column.header}}</span>
+			</th>
+			<td mat-cell *matCellDef="let element" [ngStyle]="{'width': column.width || 'auto'}">
+				<ng-container [ngSwitch]="column.customTemplate">
+					<!-- Default template for regular data -->
+					<ng-container *ngSwitchDefault>
+						<span title="{{element[column.field]}}">{{element[column.field]}} </span>
+					</ng-container>
+
+					<ng-container *ngSwitchCase="'campaign-status'">
+						<img *ngIf="element[column.field] === 'IN_PROGRESS'" [src]="'img/In-Progress.svg' | assetUrl"
+							alt="In Progress Icon" class="status-icon in-progress" />
+						<img *ngIf="element[column.field] === 'STARTED'" [src]="'img/Started.svg' | assetUrl"
+							alt="Started Icon" class="status-icon started" />
+						<img *ngIf="element[column.field] === 'CREATED'" [src]="'img/Created.svg' | assetUrl"
+							alt="Started Icon" class="status-icon started" />
+						<img *ngIf="element[column.field] === 'FAILED'" [src]="'img/Close.svg' | assetUrl"
+							alt="failed Icon" class="status-icon failed" />
+						<img *ngIf="element[column.field] === 'COMPLETED'" [src]="'img/Group 16.svg' | assetUrl"
+							alt="cancel Icon" class="status-icon cancelled" />
+						<img *ngIf="element[column.field] === 'REJECTED'" [src]="'img/Rejected.svg' | assetUrl"
+							alt="failed Icon" class="status-icon failed" />
+						<img *ngIf="element[column.field] === 'FINISHED'" [src]="'img/Finished.svg' | assetUrl"
+							alt="finished Icon" class="status-icon finished" />
+						{{element[column.field]}}
+					</ng-container>
+					<ng-container *ngSwitchCase="'release-notes'">
+						<button (click)="onRelaseNotesClick($event,element);" class="action-button btn notes-center">
+							<img title="Release Notes" [src]="'img/notes-tcu.svg' | assetUrl "
+								class="action-icon pause-button" id="" />
+						</button>
+					</ng-container>
+					<ng-container *ngSwitchCase="'navi-link'">
+						<div class="nav-element" (click)="naviagate($event,element)">{{element[column.field]}}</div>
+					</ng-container>
+					<ng-container *ngSwitchCase="'campaign-action'">
+						<ng-container>
+						  <button *ngIf="element?.status === 'CREATED' || element?.status === 'CREATED'"
+						  (click)="onApproveClicked($event,element);" 
+						  class="action-button btn">
+						  <img title="Approve" [src]="'img/Group 16.svg' | assetUrl " class="action-icon pause-button" id="" />
+						</button>&nbsp;&nbsp;&nbsp;
+			  
+						<button *ngIf="element?.status === 'CREATED' || element?.status === 'CREATED'"
+							(click)="onRejectClicked($event,element);"
+						  class="action-button btn">
+						  <img title="Reject" [src]="'img/Rejected.svg' | assetUrl" class="action-icon pause-button" id="" />
+						</button>&nbsp;
+						</ng-container>
+					  </ng-container>
+				</ng-container>
+			</td>
+		</ng-container>
+
+		<!-- Filter row should also only be created for visible columns -->
+		<ng-container *ngFor="let column of columns | filterBy:'visible':true; let i=index" [matColumnDef]="column.field + '_filter'">
+			<th mat-header-cell *matHeaderCellDef [ngStyle]="{'width': column.width || 'auto'}">
+				<div class="filters-container" [class.animate]="toggleFilters">
+					<button *ngIf="i == 0" mat-icon-button matTooltip="Clear Filters" (click)="clearFilters()">
+						CLEAR
+					</button>
+					<mat-form-field *ngIf="i > 0 && isSearchable(column)" appearance="outline">
+						<input matInput [placeholder]="'Search '+column.header" 
+							[(ngModel)]="filtersModel[getColumnIndex(column)]"
+							class="form-control-poc"
+							(input)="onSearchInputChange(getColumnIndex(column), $event.target.value,column)">
+						<!-- <mat-hint *ngIf="filtersModel[getColumnIndex(column)] && filtersModel[getColumnIndex(column)].length > 0 && filtersModel[getColumnIndex(column)].length < MIN_SEARCH_LENGTH">
+							{{ MIN_SEARCH_LENGTH - filtersModel[getColumnIndex(column)].length }} more characters needed
+						</mat-hint> -->
+						<button *ngIf="!filtersModel[getColumnIndex(column)]" mat-icon-button matSuffix>
+							<mat-icon>search</mat-icon>
+						</button>
+						<button *ngIf="filtersModel[getColumnIndex(column)]" mat-icon-button matSuffix (click)="clearFilterForColumn(getColumnIndex(column))">
+							<mat-icon>close</mat-icon>
+						</button>
+					</mat-form-field>
+				</div>
+			</th>
+		</ng-container>
+
+		<!-- Use the updated filter column definitions -->
+		<tr mat-header-row *matHeaderRowDef="displayedColumns" class="header-row"></tr>
+		<tr mat-header-row class="no-default-height" *matHeaderRowDef="filterColumns"></tr>
+		<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+	</table>
+</div>

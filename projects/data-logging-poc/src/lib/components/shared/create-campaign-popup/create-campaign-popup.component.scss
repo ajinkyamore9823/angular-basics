@@ -1,0 +1,461 @@
+.campaign-item {
+  margin-bottom: 8px;
+}
+:ng-deep .mat-menu-panel{
+  width: 21rem !important;
+  max-width: 400px !important;
+}
+
+::ng-deep .mat-dialog-container{
+  width: 100% !important;
+  margin: 0px auto;
+}
+
+.popup-input{
+  background-color: var(--input-background) !important;
+    border: solid 0.5px var(--input-border) !important;
+    padding: 8px !important;
+    color: #ffffff !important;
+    font-family: var(--application-primary-font-regular);
+    
+}
+
+::ng-deep .cdk-overlay-container {
+    z-index: 99999999 !important;
+}
+.campaign-item {
+  cursor: pointer;
+  transition: color 0.3s ease;
+
+}
+
+.campaign-item:hover {
+  color: #00F; 
+}
+
+
+.custom-help-button {
+  border: none;
+  background-color: transparent;
+}
+
+
+.slider.round {
+  background-color: grey;
+}
+
+.switch input:checked + .slider.round {
+  background-color: blue;
+}
+
+.slider.round:before {
+  background-color: white; 
+}
+
+.help-container {
+  position: relative;
+  display: inline-block;
+}
+
+.help-box {
+  position: relative;
+  display: none;
+  width: 100%; 
+padding: 10px;
+color: #FFFFFF;
+;
+border-radius: 4px;
+
+line-height: 1.5;
+
+}
+
+.help-box.show {
+  display: block;
+  
+}
+
+.close-button {
+  cursor: pointer;
+ position: absolute;;
+  color: white; 
+  top: 0;
+  right: 0;
+  padding: 10px;
+}
+
+
+
+.custom-help-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+::ng-deep .input-group-append{
+
+     color: #DADDE0;
+
+   }
+  
+::ng-deep .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
+  background-color: var(--input-background);;
+  color: #FFF;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  height: 45px;
+  font-family: var(--application-primary-font-regular);
+  font-style: normal;
+  font-weight: 400;
+  
+  line-height: 19px;
+
+
+}
+.dropDown{
+box-sizing: border-box !important;
+}
+
+mat-sidenav table.mat-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 80px;
+}
+
+mat-sidenav .mat-header-row {
+  background-color: var(--application-background-color-layer-3);
+}
+
+
+mat-sidenav .mat-header-cell {
+  color: #FFF;
+  font-weight: bold;
+  padding: 10px;
+  text-align: left;
+}
+
+mat-sidenav .mat-row {
+ 
+  border-bottom: 1px solid #ddd;
+}
+
+
+mat-sidenav .mat-cell {
+  padding: 10px;
+}
+
+@import "../../../../../../common-lib/src/lib/nested-screen.scss" ;
+
+.mat-table {
+ 
+}
+
+.mat-header-cell-wrapper {
+  
+  font-family:  var(--application-primary-font-medium)!important;
+ 
+  padding: 0;
+}
+
+::ng-deep #parentTable mat-header-row {
+  
+  z-index: 100;
+}
+
+.mat-row {
+  border-bottom:1px solid rgba(109, 110, 112, 0.4) !important;
+  margin: 0 1em;
+}
+
+.not-selected-row{
+padding-left: 46px !important;}
+
+
+.row-details {
+
+  &:hover {
+    background: rgba(183,226,255,0.1);
+  }
+}
+
+#parentTable > mat-row > mat-cell:first-child > div{
+position: relative;left: 2em;
+}
+
+.notForCampaign{
+mat-row > mat-cell:first-child > div{
+position: relative;left: 1em !important;
+}
+}
+
+.first-header{
+
+padding: 5px 10px 5px 10px !important;
+}
+
+.example-radio-group {
+  display: flex;
+  flex-direction: column;
+  margin: 15px 0;
+  align-items: flex-start;
+}
+
+.example-radio-button {
+  margin: 5px;
+}
+
+::ng-deep .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+  border: 1px solid var(--radio-button-border-color) !important;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle,
+.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+  background-color: var(--application-primary-color) !important;
+}
+
+::ng-deep .mat-header-cell{
+  font-family:  var(--application-primary-font-medium)!important;
+  
+}
+::ng-deep .mat-row,mat-footer-row{
+  min-height: 47px !important;
+}
+
+
+$border-color: #fff;
+
+body {
+  background-color: #1d1f20;
+}
+
+.circle {
+  
+}
+
+a.icon-play {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: solid 2px $border-color;
+  border-radius: 100px;
+  top: 50px;
+  left: 50px;
+  
+  &:before {
+    content: "";
+    width: 34px;
+    height: 53px;
+    border-left: 2px solid $border-color;
+    border-radius: 5px;
+    position: absolute;
+    top: 23px;
+    left: 37px;
+  }
+  
+  &:after {
+    content: "";
+    position: absolute;
+    top: 27px;
+    left: 19px;
+    width: 42px;
+    height: 42px;
+    transform: rotate(45deg) skew(-5deg, -5deg);
+    border-top: 2px solid $border-color;
+    border-right: 2px solid $border-color;
+    border-radius: 5px;
+  }
+  
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+}
+
+.status-container {
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  width: max-content; 
+  height: 24px;
+  border-radius: 20px;
+}
+
+.status-icon {
+  width: 24px; 
+  height: 24px;
+}
+
+.finished {
+ 
+}
+
+.started {
+ 
+}
+
+.in-progress {
+ 
+}
+
+.status-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 25px 0 0;
+  flex-grow: 1;
+}
+.circle-element {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 10px;
+  
+}
+
+
+table {
+  width: 100%;
+}
+
+tr.example-detail-row {
+  height: 0;
+}
+
+.action-button {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  position: relative;
+}
+
+.stop-button:hover::after,
+.pause-button:hover::after,
+.resume-button:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: -30px; 
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  display: block;
+  z-index: 1;
+}
+
+.stop-button:hover {
+  transform: scale(1.1);
+  
+}
+
+.pause-button:hover {
+  transform: scale(1.1);
+  
+}
+
+.resume-button:hover {
+  transform: scale(1.1);
+ 
+}
+
+.example-element-row td {
+  border-bottom-width: 0;
+}
+
+.example-element-detail {
+  overflow: hidden;
+  display: flex;
+}
+
+.example-element-diagram {
+  min-width: 80px;
+  border: 2px solid black;
+  padding: 8px;
+  font-weight: lighter;
+  margin: 8px 0;
+  height: 104px;
+}
+
+.example-element-symbol {
+  font-weight: bold;
+  line-height: normal;
+}
+
+.example-element-description {
+  padding: 16px;
+}
+
+.example-element-description-attribution {
+  opacity: 0.5;
+}
+.inner-table{
+  width: 100%;
+}
+.example-element-description{
+  width: 100%;
+}
+.example-element-detail{
+  width: 100%;
+  pointer-events: none;
+}
+.example-element-detail .plus-sign {
+  pointer-events: auto;
+}
+
+.name{
+  display: flex;
+    float: left;
+    align-items: center;
+    justify-content: center;
+}
+.main-container-row {
+  border: 1px solid var(--application-primary-color);
+  border-radius: 20px; 
+  background-color: var(--application-background-color-layer-3);
+  box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);
+  padding: 1em 1em;
+  color: #FFF; 
+  position: relative;
+  overflow-y: auto; 
+  max-height: 700px;
+}
+.title-color {
+  color: var(--application-primary-color);
+}
+
+
+.txt-r {
+  text-align: right;
+}
+.div-row {
+  display: inline-block;
+}
+.ml-10 {
+  margin-left: 10px;
+}
+.btn {
+  float: right;
+  top: 0;
+  margin-bottom: 6px;
+}
+.mt-cl-class {
+  flex: 1;
+  font-family: var(--application-primary-font-regular);
+}
+.td-c {
+  flex: 1;
+  font-family: var(--application-primary-font-regular);
+  
+}
+.wd {
+  width: 900px;
+}
+.al-c {
+  align-content: center;
+}
+.tr-f {
+  background-color: rgba(156, 211, 250, 0.3);
+  border: 1px solid #535558;
+  border-radius: 12px;
+}

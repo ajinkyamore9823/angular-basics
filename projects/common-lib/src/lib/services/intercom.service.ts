@@ -142,4 +142,8 @@ export class IntercomService {
     return this.intercom.get(s);
   }
 
+  getSelectedModule() {
+    return this.getISub('selectedModule').getValue();
+  }
+
 }

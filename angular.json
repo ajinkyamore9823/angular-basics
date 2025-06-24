@@ -886,6 +886,7 @@
         }
       }
     },
+
     "project-management-lib": {
       "projectType": "library",
       "root": "projects/project-management-lib",
@@ -1009,8 +1010,73 @@
           }
         }
       }
+    },
+    "data-logging-poc": {
+      "projectType": "library",
+      "root": "projects/data-logging-poc",
+      "sourceRoot": "projects/data-logging-poc/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/data-logging-poc/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/data-logging-poc/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/data-logging-poc/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/data-logging-poc/src/test.ts",
+            "tsConfig": "projects/data-logging-poc/tsconfig.spec.json",
+            "karmaConfig": "projects/data-logging-poc/karma.conf.js"
+          }
+        }
+      }
+    },
+    "ApiLibPoc": {
+      "projectType": "library",
+      "root": "projects/api-lib-poc",
+      "sourceRoot": "projects/api-lib-poc/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-ng-packagr:build",
+          "options": {
+            "tsConfig": "projects/api-lib-poc/tsconfig.lib.json",
+            "project": "projects/api-lib-poc/ng-package.json"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/api-lib-poc/src/test.ts",
+            "tsConfig": "projects/api-lib-poc/tsconfig.spec.json",
+            "karmaConfig": "projects/api-lib-poc/karma.conf.js"
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/api-lib-poc/tsconfig.lib.json",
+              "projects/api-lib-poc/tsconfig.spec.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        }
+      }
     }
-    
   },
   "defaultProject": "CubicDMSPortal"
 }

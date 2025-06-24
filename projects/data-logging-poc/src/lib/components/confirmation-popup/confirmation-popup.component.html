@@ -1,0 +1,26 @@
+<div class="container-m">
+    <div class="container mb-4 mx-d">
+        <h2 class="h2-title">
+            {{data.title}}
+        </h2>
+
+        <!-- <mat-divider class="divider"></mat-divider> -->
+
+        <div class="mt-4">
+            <div class="msg-m">
+                {{data.message}}
+            </div>
+
+            <div *ngIf="data.subText" class="sub-text">
+                {{data.subText}}
+            </div>
+        </div>
+    </div>
+
+    <div class="mx-txt">
+        <div  class="row-btn">
+            <!-- <app-button color="secondary" (click)="onCancleClicked()"  class="cancelBtn">Cancel</app-button>
+            <app-button  (click)="onBtnClicked()" class="ml">Yes</app-button> -->
+        </div>
+    </div>
+</div>

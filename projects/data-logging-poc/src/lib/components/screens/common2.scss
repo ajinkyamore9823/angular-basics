@@ -1,0 +1,85 @@
+::ng-deep .cdk-overlay-connected-position-bounding-box {
+    z-index: 10000000000;
+  }
+  
+  ::ng-deep .mat-menu-item {
+    background: var(--application-background-color-layer-3) !important;
+    border-bottom: 1px solid var(--application-table-row-border);
+    padding: 0 2em !important;
+  
+  
+    &:hover {
+      background: rgba(183, 226, 255, 0.11);
+    }
+  
+    &:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+  
+    &:last-child {
+      border-radius: 0 0 8px 8px;
+      border-bottom: none !important;
+    }
+  }
+  
+  ::ng-deep .filterSelect .menu-option-wrapper,
+  ::ng-deep .filterSelect2 .menu-option-wrapper {
+    width: 100% !important;
+    position: absolute !important;
+    // top: 3em !important;
+  }
+  
+  ::ng-deep .filterSelect2 .menu-option-wrapper, ::ng-deep .filterSelect .menu-option-wrapper {
+    // right: 1px;
+  }
+  
+  ::ng-deep .filterSelect2 .mat-checkbox-layout,::ng-deep .multiSelect .mat-checkbox-layout{
+    display: inline-flex !important;
+  }
+  
+  .mat-drawer-content {
+    overflow-x: hidden;
+  }
+  #test1 {
+    height: auto;
+  }
+  
+  #test2 {
+    height: auto;
+  }
+  
+  #test3 {
+    height: 12vh;
+  }
+  
+  @media (min-width: 768px) {
+    #test1 {
+      height: auto;
+    }
+  
+    #test2 {
+      height: auto;
+    }
+  
+    #test3 {
+      height: auto;
+    }
+  }
+  
+  ::ng-deep #test1 .menu-container {
+    min-width: auto;
+    height: 32px;
+  }
+  
+  ::ng-deep #test1 .menu-option-wrapper {
+    width: 100% !important;
+    position: absolute !important;
+    // right: 1px;
+  }
+  
+  ::ng-deep mat-sidenav{
+    box-shadow: -10px 0 10px #00000040;
+  }
+  ::ng-deep button.mat-menu-item {
+    font-family: var(--application-primary-font-regular);
+  }

@@ -1,0 +1,661 @@
+<div [ngClass]="scroll ? 'table-container responsive-scroll' : 'table-container'" [ngStyle]="{'overflow': sortedData?.length == 0
+&& selectedModule == 'OTA-updates' ? 'visible' : 'auto'}">
+	<table mat-table [dataSource]="sortedData" matSortDisableClear matSort (matSortChange)="sortData($event)">
+		<!-- Only create containers for visible columns -->
+		<ng-container *ngFor="let column of columns | filterBy:'visible':true; let i=index" [matColumnDef]="column.field">
+			<th mat-header-cell *matHeaderCellDef [mat-sort-header]="isSortable(column) ? column.field : null"
+				[disabled]="!isSortable(column)" [ngStyle]="{'width': column.width || 'auto'}">
+				<input  *ngIf="i == 0 
+				&& column.field==='filter'" 
+				[disabled]="!hasAnyChangedRows()"
+				[checked]="isSelectedAll" 
+				[indeterminate]="selectedItem?.length >0 && indeterminate" (click)="onSelectAllCheckboxClick()"  type="checkbox" class="form-check-input"
+				 />
+				<button *ngIf="i == 1" mat-icon-button matTooltip="Toggle Filters"
+					(click)="toggleFilters = !toggleFilters">
+					<mat-icon>{{toggleFilters ? 'search_off': 'search'}}</mat-icon>
+				</button>
+				
+				<ng-container *ngIf="column.header === 'OTA-TCU'; else defaultHeader">
+					<div class="header-img header-text">
+						<img [src]="'img/tcu.svg' | assetUrl" alt="Icon" class="action-icon pause-button" />
+						<div *ngIf="column.componentName === 'OTA-TCU'" class="block-tcu">
+						MAC ID:<br>SSN:<br>VIN:
+						</div>
+						<div *ngIf="column.componentName === 'OTA-SCM'" class="block-tcu">
+							SSN:<br>VIN:<br>Marketing Name:
+							</div>
+					  </div>
+				  </ng-container>
+			  
+				  <!-- Default Header Cell -->
+				  <ng-template #defaultHeader>
+					<span class="header-text" title="{{ column.header }}" *ngIf="i > 0">
+					  {{ column.header }}
+					</span>
+
+					<button *ngIf=" column.field === 'autoApprovalStatus'" class="filter-btn" mat-icon-button [matMenuTriggerFor]="otaHistoryMenu">
+						<img class="filter-img" [src]="'img/Filter.svg' | assetUrl" />
+					  </button>
+
+					  <button *ngIf="column.field === 'configCampaignType'" mat-icon-button [matMenuTriggerFor]="appMenu">
+						<mat-icon class="filter-icon">filter_list</mat-icon>
+					  </button>
+				  </ng-template>
+
+				   <!-- OTA History Filter -->
+				   <mat-menu #otaHistoryMenu="matMenu"  xPosition="before">
+					<ng-template matMenuContent let-name="name">
+					  <div class="ota-history-menu" *ngFor="let option of componentFilterOptions; let i = index">
+					  <div [ngClass]="{'selected-option': selectedFilterType === option.name}" class="filter-item" (click)="onComponentFilterChange(option)">
+						<span style="width: 20%;">
+						<img *ngIf="selectedFilterType === option.name"  class="filter-img" [src]="'img/approve-tick.svg' | assetUrl" /></span>
+						<span class="filter-text">{{option.name}}</span>
+					  </div>
+					</div>
+					</ng-template>
+				  </mat-menu>
+
+
+				  <mat-menu #appMenu="matMenu" xPosition="before">
+					<ng-template matMenuContent let-name="name">
+					  <button mat-menu-item *ngFor="let option of campaignTypeOptions; let i = index" 
+						[ngClass]="{'menu-border-css': i !== campaignTypeOptions.length-1, 'selected-menu': selectedCampaignType == option}" 
+						(click)="onCampaignTypeChange(option)">{{option}}</button>
+					</ng-template>
+				  </mat-menu>
+		  
+			</th>
+			<td mat-cell *matCellDef="let element" [ngStyle]="{'width': column.width || 'auto'}">
+				<ng-container [ngSwitch]="column.customTemplate">
+					<!-- Default template for regular data -->
+					<ng-container *ngSwitchDefault>
+						<span class="wrap-text" title="{{element[column.field]}}">{{element[column.field]}} </span>
+					</ng-container>
+
+					<ng-container  *ngSwitchCase="'select-checkbox'">
+						
+						<input (click)="onSingleCheckboxClick($event,element);" [checked]="isSelected(element)" [ngStyle]="{'padding-left': column.padding || 'auto'}" type="checkbox" class="form-check-input"
+				 />
+					</ng-container>
+
+					<ng-container *ngSwitchCase="'ship-icon'">
+							<img
+							*ngIf="element[column.field] == 'APPROVED'"
+							class="ship-icon"
+							[src]="'img/icon/tick-success.svg' | assetUrl"
+							alt="ship-icon"
+						  />
+						  <img
+							*ngIf="element[column.field] == 'UNAPPROVED'"
+							class="ship-icon"
+							[src]="'img/icon/tick-failed.svg' | assetUrl"
+							alt="ship-icon"
+						  />
+						  <img
+							*ngIf="element[column.field] == 'PLUGIN FOR OTA'"
+							class="ship-icon"
+							[src]="'img/icon/tick-pending.svg' | assetUrl"
+							alt="ship-icon"
+						  />
+					</ng-container>
+
+					<ng-container *ngSwitchCase="'vin-col'">
+						{{element[column.field]}}
+						<img *ngIf="element['data']?.vinMismatch" 
+						class="signal-icon" 
+						[src]="'img/misswarning.svg' | assetUrl" alt="" />
+					</ng-container>
+					
+					<ng-container *ngSwitchCase="'ssn-col'">
+						<span (click)="naviagate($event,element,column)" 
+						class="nav-element">{{element[column.field]}}</span>
+						<img *ngIf="!element['data']?.fleetName" 
+						class="signal-icon" 
+						[src]="'img/misswarning.svg' | assetUrl" alt="" />
+					</ng-container>
+
+					<ng-container *ngSwitchCase="'campaign-status'">
+						<img *ngIf="element[column.field] === 'IN_PROGRESS'" [src]="'img/In-Progress.svg' | assetUrl"
+							alt="In Progress Icon" class="status-icon in-progress" />
+							<img *ngIf="element[column.field] === 'PENDING'" [src]="'img/In-Progress.svg' | assetUrl"
+							alt="In Progress Icon" class="status-icon in-progress" />
+						<img *ngIf="element[column.field] === 'STARTED'" [src]="'img/Started.svg' | assetUrl"
+							alt="Started Icon" class="status-icon started" />
+						<img *ngIf="element[column.field] === 'CREATED'" [src]="'img/Created.svg' | assetUrl"
+							alt="Started Icon" class="status-icon started" />
+						<img *ngIf="element[column.field] === 'FAILED'" [src]="'img/Close.svg' | assetUrl"
+							alt="failed Icon" class="status-icon failed" />
+						<img *ngIf="element[column.field] === 'COMPLETED'" [src]="'img/Group 16.svg' | assetUrl"
+							alt="cancel Icon" class="status-icon cancelled" />
+						<img *ngIf="element[column.field] === 'REJECTED'" [src]="'img/Rejected.svg' | assetUrl"
+							alt="failed Icon" class="status-icon failed" />
+						<img *ngIf="element[column.field] === 'FINISHED'" [src]="'img/Finished.svg' | assetUrl"
+							alt="finished Icon" class="status-icon finished" />
+							<img *ngIf="element[column.field] === 'APPROVED'" [src]="'img/Finished.svg' | assetUrl"
+							alt="finished Icon" class="status-icon finished" />
+						{{element[column.field]}}
+					</ng-container>
+					<ng-container *ngSwitchCase="'release-notes'">
+						<button *ngIf="element[column.field] !='-'" (click)="onRelaseNotesClick($event,element);" class="action-button btn notes-center">
+							<img title="Release Notes" [src]="'img/notes-tcu.svg' | assetUrl "
+								class="action-icon pause-button" id="" />
+						</button>
+						<span *ngIf="element[column.field] ==='-'">-</span>
+					</ng-container>
+					<ng-container *ngSwitchCase="'status-history'">
+						<button
+						(click)="onstatusHistoryClick($event,element);" 
+						class="action-button btn notes-center">
+						<img title="Status History" [src]="'img/status-tcu.svg' | assetUrl " class="action-icon pause-button" id="" />
+					  </button>
+					</ng-container>
+					<ng-container *ngSwitchCase="'OTA-TCU'">
+						<div  class="tcu-first">
+						    <img [src]="'img/tcu.svg' | assetUrl" alt="Icon" class="action-icon pause-button" />
+							<div  class="block-item">
+							<span  title="{{ element[column.field] }}" *ngFor="let status of element[column.field] ;let i = index" [ngStyle]="{'font-weight': i === 0 ? '600' : '400'}"  class="block-item text-ellipsis">{{status || "-" }}</span>
+							</div>
+						</div>	
+					</ng-container>
+					<ng-container *ngSwitchCase="'navi-link'">
+						<div [ngClass]="element[column.field] != '-' ? 'nav-element' : ''" (click)="naviagate($event,element,column)">{{element[column.field]}}</div>
+					</ng-container>
+					<ng-container *ngSwitchCase="'campaign-action'">
+						<ng-container>
+						  <button *ngIf="element?.status === 'CREATED' || element?.status === 'CREATED' ||  element?.packageApprovalStatus === 'PENDING' || element?.campaignDataStatus==='CREATED'"
+						  (click)="onApproveClicked($event,element);" 
+						  class="action-button btn">
+						  <img title="Approve" [src]="'img/Group 16.svg' | assetUrl " class="action-icon pause-button" id="" />
+						</button>&nbsp;&nbsp;&nbsp;
+			  
+						<button *ngIf="element?.status === 'CREATED' || element?.status === 'CREATED' ||  element?.packageApprovalStatus === 'PENDING' || element?.campaignDataStatus==='CREATED'"
+							(click)="onRejectClicked($event,element);"
+						  class="action-button btn">
+						  <img title="Reject" [src]="'img/Rejected.svg' | assetUrl" class="action-icon pause-button" id="" />
+						</button>&nbsp;
+						</ng-container>
+					  </ng-container>
+					  <ng-container *ngSwitchCase="'config-campaign-action'">
+						<ng-container>
+						  <button *ngIf="element?.configDataStatus === 'PENDING'"
+						  (click)="onApproveConfigClicked(element);" 
+						  class="action-button btn">
+						  <img title="Approve" [src]="'img/Group 16.svg' | assetUrl " class="action-icon pause-button" id="" />
+						</button>&nbsp;&nbsp;&nbsp;
+			  
+						<button *ngIf="element?.configDataStatus === 'PENDING'"
+							(click)="onRejectConfigClicked(element);"
+						  class="action-button btn">
+						  <img title="Reject" [src]="'img/Rejected.svg' | assetUrl" class="action-icon pause-button" id="" />
+						</button>&nbsp;
+						</ng-container>
+					  </ng-container>
+					  <ng-container *ngSwitchCase="'download'">
+						<mat-icon class="download-icon"
+						(click)="downloadPackage(element);">
+						download
+					  </mat-icon>
+					</ng-container>
+
+					<ng-container *ngSwitchCase="'progress'">
+						<div class="progress-column">
+						<div class="inprogress-connection">
+							<div>
+							<!-- first image -->
+							  <span>
+							  <img  *ngIf="['UPDATED', 'INTERRUPTED','APPROVED','DOWNLOADED','INSTALLED'].includes(element[column.field])" [src]="'img/downloaded-success.svg' | assetUrl" alt="In Progress Icon" class="in-progress" />
+							  <img  *ngIf="['IN_PROGRESS', 'WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(element[column.field])" [src]="'img/not-started.svg' | assetUrl" alt="In Progress Icon" class="line-icon in-progress" />
+							  <img  *ngIf="!['UPDATED', 'INTERRUPTED','APPROVED','DOWNLOADED','INSTALLED','IN_PROGRESS','WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(element[column.field])" [src]="'img/not-started.svg' | assetUrl" alt="In Progress Icon" class="in-progress" />
+							</span>
+							<!-- first line -->
+							  <img *ngIf="['UPDATED', 'INTERRUPTED','APPROVED','DOWNLOADED','INSTALLED'].includes(element[column.field])" [src]="'img/success-line.svg' | assetUrl" alt="Started Icon" class="line-icon started" />
+							  <img *ngIf="['IN_PROGRESS', 'WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(element[column.field])" [src]="'img/line.svg' | assetUrl" alt="Started Icon" class="line-icon started" />
+							  <img *ngIf="!['UPDATED', 'INTERRUPTED','APPROVED','DOWNLOADED','INSTALLED','IN_PROGRESS','WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(element[column.field])" [src]="'img/line.svg' | assetUrl" alt="Started Icon" class="line-icon started" />
+							  <!-- second img -->
+							  <span>
+							  <img *ngIf="['IN_PROGRESS', 'WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(element[column.field])" [src]="'img/not-started.svg' | assetUrl" alt="In Progress Icon" class="line-icon in-progress" />
+							  <img *ngIf="['APPROVED'].includes(element[column.field])"  [src]="'img/inprogress-scm.svg' | assetUrl" alt="In Progress Icon" class="in-progress" />
+							  <img  *ngIf="['DOWNLOADED','INSTALLED','INTERRUPTED','UPDATED'].includes(element[column.field])" [src]="'img/downloaded-success.svg' | assetUrl" alt="In Progress Icon" class="in-progress" />
+							  <img  *ngIf="!['UPDATED', 'INTERRUPTED','APPROVED','DOWNLOADED','INSTALLED','IN_PROGRESS','WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(element[column.field])" [src]="'img/not-started.svg' | assetUrl" alt="In Progress Icon" class="in-progress" />
+							</span>
+							<!-- second line -->
+							<img *ngIf="['INSTALLED','INTERRUPTED','UPDATED'].includes(element[column.field])"  [src]="'img/success-line.svg' | assetUrl" alt="Started Icon" class="line-icon started" />
+							  <img  *ngIf="!['INSTALLED','INTERRUPTED','UPDATED'].includes(element[column.field])" [src]="'img/line.svg' | assetUrl" alt="Started Icon" class="line-icon started" />
+							  <!-- third img -->
+							  <span>
+							  <img *ngIf="!['INSTALLED', 'INTERRUPTED','UPDATED'].includes(element[column.field])" [src]="'img/not-started.svg' | assetUrl" alt="In Progress Icon" class="line-icon in-progress" />
+							  <img  *ngIf="['INTERRUPTED'].includes(element[column.field])" [src]="'img/failed-installed.svg' | assetUrl" alt="In Progress Icon" class="in-progress" />
+							  <img  *ngIf="['INSTALLED','UPDATED'].includes(element[column.field])" [src]="'img/downloaded-success.svg' | assetUrl" alt="In Progress Icon" class="in-progress" />
+							</span>
+							</div>
+							<div class="status-text-progress">
+							  <span class="status-text-progress1">
+								<label *ngIf="['IN_PROGRESS', 'WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(element[column.field])" >Waiting for Approval</label>
+								<label *ngIf="!['UPDATED', 'INTERRUPTED','APPROVED','DOWNLOADED','INSTALLED','IN_PROGRESS','WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(element[column.field])" >Waiting for Approval</label>
+								<label class="approved-text" *ngIf="['UPDATED', 'INTERRUPTED','APPROVED','DOWNLOADED','INSTALLED'].includes(element[column.field])">Approved</label>
+							  </span>
+							  <span class="status-text-middle">Downloaded</span>
+							  <span  class="status-text-last">
+								<label class="approved-text" *ngIf="!['INTERRUPTED'].includes(element[column.field])">Installed</label>
+								<label class="approved-text" *ngIf="['INTERRUPTED'].includes(element[column.field])">Interrupted</label>
+								</span>
+							</div>
+						  </div>
+
+
+						  <div class="inprogress-accordian">
+							<div *hasPermission="viewAccordion">
+								<mat-cell class="mat-cell-tag">
+									<ng-container>
+										<div>
+											<img [src]="(expandedElement == element? openedToggle : closedToggle) | assetUrl" />
+										</div>
+									</ng-container>
+								</mat-cell>
+							</div>
+						</div>
+					</div>
+					</ng-container>
+
+
+					<ng-container *ngSwitchCase="'progressss'">
+					
+						<div class="inprogress-parent">
+							<div>
+								{{element[column.field]}}
+							</div>
+							<div *hasPermission="viewAccordion">
+								<mat-cell class="mat-cell-tag" (click)="toggle(element)">
+									<ng-container>
+										<div>
+											<img [src]="(expandedElement == element? openedToggle : closedToggle) | assetUrl" />
+										</div>
+									</ng-container>
+								</mat-cell>
+							</div>
+						</div>
+					</ng-container>
+
+
+					<ng-container *ngSwitchCase="'software'">
+						<div class="software-radio">
+						  <div>
+							<mat-radio-group [(ngModel)]="selectedPackageVersion" (change)="packageSelected(element)">
+							  <mat-radio-button class="pd1" [value]="getPackageId(element)">
+							  </mat-radio-button>
+							</mat-radio-group>
+						  </div>
+						  
+						  <div  class="software-text">
+							{{ element[column.field] }}
+						  </div>
+						</div>
+					  </ng-container>
+					  
+
+					<ng-container *ngSwitchCase="'config-data'">
+						<mat-radio-group [(ngModel)]="selectedConfigId"(change)="configSelected(element)">
+							<mat-radio-button class="pd1" [value]="getConfigId(element)"
+							>
+							</mat-radio-button>
+							</mat-radio-group>        
+		       		   		
+						{{element[column.field]}}
+					</ng-container>
+
+					<ng-container *ngSwitchCase="'update-status'">
+						<div [ngClass]="element[column.field] != '-' ? 'status-element' : ''" (click)="showStatusHistory(element)">
+							{{element[column.field]}}
+						</div>
+					  </ng-container>
+
+					  <ng-container *ngSwitchCase="'company-column'">
+						<div>
+							<img *ngIf="checkApproval(column.field, element)"
+						title="Approved"
+						style="padding-right: 5px;"
+						[src]="'img/Group 16.svg' | assetUrl"
+						alt=""
+					  />{{element[column.field]}}
+						</div>
+					  </ng-container>
+
+					<ng-container *ngSwitchCase="'bus-strength'">
+						<img
+						title="Excellent"
+						*ngIf="element.data?.strength?.toLowerCase() == 'excellent'"
+						class="signal-icon"
+						[src]="'img/signalStrengthExcellent.svg' | assetUrl"
+						alt=""
+					  />
+					  <img
+						title="Good"
+						*ngIf="element.data?.strength?.toLowerCase() == 'good'"
+						class="signal-icon"
+						[src]="'img/signalStrengthGood.svg' | assetUrl"
+						alt=""
+					  />
+					  <img
+						title="Fair"
+						*ngIf="element.data?.strength?.toLowerCase() == 'fair'"
+						class="signal-icon"
+						[src]="'img/signalStrengthFair.svg' | assetUrl"
+						alt=""
+					  />
+					  <img
+						title="Poor"
+						*ngIf="element.data?.strength?.toLowerCase() == 'poor'"
+						class="signal-icon"
+						[src]="'img/signalStrengthPoor.svg' | assetUrl"
+						alt=""
+					  />
+					  <img
+						title="No Signal"
+						*ngIf="
+						  element.data?.strength?.toLowerCase() == 'no signal' ||
+						  !element.data.strength
+						"
+						class="signal-icon"
+						[src]="'img/signalStrengthNoSignal.svg' | assetUrl"
+						alt=""
+					  />
+					  <span class="primary-text">{{element[column.field]}}</span>
+					 
+				</ng-container>
+				<ng-container  *ngSwitchCase="'select-checkbox-custom'">
+						<input  *ngIf="element['dealerChanged'] || element['fleetChanged']" 
+						 		(click)="onSingleCheckboxClick($event,element);" 
+								[checked]="isSelected(element)" 
+								[ngStyle]="{'padding-left': column.padding || 'auto'}" 
+								type="checkbox" class="form-check-input"/>
+					</ng-container>
+
+				<ng-container *ngSwitchCase="'dropdown-vehicle-mapping'">					
+					<div class="table-cell-overflow">
+						<div class="inline-icon">
+						<img *ngIf="checkApproval(column.field, element)"
+						title="Approved"
+						style="padding-right: 5px;"
+						[src]="'img/Group 16.svg' | assetUrl"
+						alt=""
+					  />
+					  <app-dropdown class="pagination-dropdown-css" 
+							[options]="element[column.field] || []"
+							(afterSelected)="afterSelectingCustomer($event,element,column.field)"
+							[key]="'name'"
+							[value]="getVehicleMappingDropdownValue(column,element)"
+							[label]="getVehicleMappingDropdownValue(column,element)">
+						</app-dropdown>
+					</div>
+					</div>
+				
+				</ng-container>
+				<ng-container *ngSwitchCase="'vehicle-approval-action'">
+					<ng-container>
+					  <button *ngIf="element?.mappingStatus === 'Need-Approval' || element?.mappingStatus === 'Assigned - Pending Accept'"
+					  (click)="onMappingApproveClicked($event,element);" 
+					  class="action-button btn">
+					  <img title="Approve" [src]="'img/Group 16.svg' | assetUrl " class="action-icon pause-button" id="" />
+					</button>&nbsp;&nbsp;&nbsp;
+		  
+					<button *ngIf="element?.mappingStatus === 'Need-Approval' || element?.mappingStatus === 'Assigned - Pending Accept'"
+						(click)="onMappingRejectClicked($event,element);"
+					  class="action-button btn">
+					  <img title="Reject" [src]="'img/Rejected.svg' | assetUrl" class="action-icon pause-button" id="" />
+					</button>&nbsp;
+					</ng-container>
+				  </ng-container>
+
+				<ng-container *ngSwitchCase="'vehicle-edit-action'">
+					<div *ngIf="!element.isEditing" (click)="enableEdit(element)">
+						<img  title="edit" [src]="'img/edit-vehicle.svg' | assetUrl"
+							class="action-icon pause-button" />
+						<span class="primary-text">{{element[column.field]}}</span>
+					</div>
+					<div  (click)="saveRow(element)" *ngIf="element.isEditing" >
+						<img  title="edit" [src]="'img/save-vehicle.svg' | assetUrl" class="action-icon pause-button" />
+						<span  class="primary-text">Save</span>
+					</div>
+				</ng-container>
+
+				<ng-container *ngSwitchCase="'editable-vin'">
+					<ng-container *ngIf="element.isEditing; else vinDisplay">
+					  <input maxlength="17" [(ngModel)]="element[column.field]" (ngModelChange)="onSsnVinChange(element, column.field)"  type="text" class="form-control" />
+					</ng-container>
+					<ng-template #vinDisplay>
+					  <span class="wrap-text">{{element[column.field]}}</span>
+					</ng-template>
+				  </ng-container>
+				  <ng-container *ngSwitchCase="'company-error'">
+					 <div style="display: flex;">
+						 <div>
+							{{element[column.field]}}
+						 </div>
+						 &nbsp;
+					   <div *ngIf="element?.errorStatus?.split(',')?.length" class="btn-outline-secondary info-outlined-btn-out" [ngbPopover]="errorInfo"
+							popoverClass="my-info-class" container="body" triggers="click">
+							<mat-icon class="connection-info-icon info-outlined-btn-cls" style="color: red;">info</mat-icon>
+						</div>
+					 </div>
+
+					  <ng-template #errorInfo class="">
+							<div *ngFor="let error of element?.errorStatus?.split(','); let i = index">
+								<div>
+									{{ error }}
+								</div>
+								<ng-container *ngIf="i !== (element?.errorStatus?.split(',')?.length - 1)">
+									<hr>
+								</ng-container>
+							</div>
+          			  </ng-template>
+				  </ng-container>
+				  
+
+
+				  <ng-container *ngSwitchCase="'editable-ssn'">
+					<ng-container *ngIf="element.isEditing; else ssnDisplay">
+					  <input maxlength="8" [(ngModel)]="element[column.field]" (ngModelChange)="onSsnVinChange(element, column.field)"  type="text" class="form-control" />
+					</ng-container>
+					<ng-template #ssnDisplay>
+					  <span class="wrap-text">{{element[column.field]}}</span>
+					</ng-template>
+				  </ng-container>
+				  
+
+				</ng-container>
+			</td>
+		</ng-container>
+
+
+
+		<ng-container matColumnDef="expandedDetail">
+			<td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns.length">
+				<div class="table-container child-table">
+					<div *ngIf="loading" class="loading">Please wait, currently we are fetching data...</div>
+					<div *ngIf="!loading && childTableData.length===0">No record found</div>
+					<table *ngIf="childTableData?.length > 0" mat-table [dataSource]="childTableData" class="mat-elevation-z8">
+		
+						<!-- Define Columns -->
+						<ng-container *ngFor="let col of childDisplayedColumns; let i = index" [matColumnDef]="col">
+		
+							<td mat-cell *matCellDef="let child" [ngStyle]="{'width': childColumnWidths[col]}">
+		
+								<!-- Editable Column: Release Note -->
+								<ng-container *ngIf="col === 'releaseNotes'; else checkProgress">
+									<button *ngIf="child[col] !='-'" (click)="onReleaseNotesChildClick(child)" class="action-button btn notes-center">
+										<img title="Release Notes" [src]="'img/notes-tcu.svg' | assetUrl"
+											class="action-icon pause-button" />
+									</button>
+									<span *ngIf="child[col] ==='-'">-</span>
+								</ng-container>
+		
+								<!-- Editable Column: Progress -->
+								<ng-template #checkProgress>
+									<ng-container *ngIf="col === 'progress'; else defaultCell">
+		
+		
+										<div class="inprogress-connection">
+											<div>
+												<!-- first image -->
+												<span>
+													<img *ngIf="['UPDATED', 'INTERRUPTED','APPROVED','DOWNLOADED','INSTALLED'].includes(child[col])"
+														[src]="'img/downloaded-success.svg' | assetUrl" alt="In Progress Icon"
+														class="in-progress" />
+													<img *ngIf="['IN_PROGRESS', 'WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(child[col])"
+														[src]="'img/not-started.svg' | assetUrl" alt="In Progress Icon"
+														class="line-icon in-progress" />
+													<img *ngIf="!['UPDATED', 'INTERRUPTED','APPROVED','DOWNLOADED','INSTALLED','IN_PROGRESS','WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(child[col])"
+														[src]="'img/not-started.svg' | assetUrl" alt="In Progress Icon"
+														class="in-progress" />
+												</span>
+												<!-- first line -->
+												<img *ngIf="['UPDATED', 'INTERRUPTED','APPROVED','DOWNLOADED','INSTALLED'].includes(child[col])"
+													[src]="'img/success-line.svg' | assetUrl" alt="Started Icon"
+													class="line-icon started" />
+												<img *ngIf="['IN_PROGRESS', 'WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(child[col])"
+													[src]="'img/line.svg' | assetUrl" alt="Started Icon"
+													class="line-icon started" />
+												<img *ngIf="!['UPDATED', 'INTERRUPTED','APPROVED','DOWNLOADED','INSTALLED','IN_PROGRESS','WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(child[col])"
+													[src]="'img/line.svg' | assetUrl" alt="Started Icon"
+													class="line-icon started" />
+												<!-- second img -->
+												<span>
+													<img *ngIf="['IN_PROGRESS', 'WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(child[col])"
+														[src]="'img/not-started.svg' | assetUrl" alt="In Progress Icon"
+														class="line-icon in-progress" />
+													<img *ngIf="['APPROVED'].includes(child[col])"
+														[src]="'img/inprogress-scm.svg' | assetUrl" alt="In Progress Icon"
+														class="in-progress" />
+													<img *ngIf="['DOWNLOADED','INSTALLED','INTERRUPTED','UPDATED'].includes(child[col])"
+														[src]="'img/downloaded-success.svg' | assetUrl" alt="In Progress Icon"
+														class="in-progress" />
+													<img *ngIf="!['UPDATED', 'INTERRUPTED','APPROVED','DOWNLOADED','INSTALLED','IN_PROGRESS','WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(child[col])"
+														[src]="'img/not-started.svg' | assetUrl" alt="In Progress Icon"
+														class="in-progress" />
+												</span>
+												<!-- second line -->
+												<img *ngIf="['INSTALLED','INTERRUPTED','UPDATED'].includes(child[col])"
+													[src]="'img/success-line.svg' | assetUrl" alt="Started Icon"
+													class="line-icon started" />
+												<img *ngIf="!['INSTALLED','INTERRUPTED','UPDATED'].includes(child[col])"
+													[src]="'img/line.svg' | assetUrl" alt="Started Icon"
+													class="line-icon started" />
+												<!-- third img -->
+												<span>
+													<img *ngIf="!['INSTALLED', 'INTERRUPTED','UPDATED'].includes(child[col])"
+														[src]="'img/not-started.svg' | assetUrl" alt="In Progress Icon"
+														class="line-icon in-progress" />
+													<img *ngIf="['INTERRUPTED'].includes(child[col])"
+														[src]="'img/failed-installed.svg' | assetUrl" alt="In Progress Icon"
+														class="in-progress" />
+													<img *ngIf="['INSTALLED','UPDATED'].includes(child[col])"
+														[src]="'img/downloaded-success.svg' | assetUrl" alt="In Progress Icon"
+														class="in-progress" />
+												</span>
+											</div>
+											<div class="status-text-progress">
+												<span class="status-text-progress1">
+													<label
+														*ngIf="['IN_PROGRESS', 'WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(child[col])">Waiting
+														for Approval</label>
+													<label
+														*ngIf="!['UPDATED', 'INTERRUPTED','APPROVED','DOWNLOADED','INSTALLED','IN_PROGRESS','WAITING_FOR_APPROVAL','NEED_UPDATE'].includes(child[col])">Waiting
+														for Approval</label>
+													<label class="approved-text"
+														*ngIf="['UPDATED', 'INTERRUPTED','APPROVED','DOWNLOADED','INSTALLED'].includes(child[col])">Approved</label>
+												</span>
+												<span class="status-text-middle">Downloaded</span>
+												<span class="status-text-last">
+                                                    <label
+														*ngIf="!['INTERRUPTED'].includes(child[col])">Installed</label>
+													<label class="approved-text"*ngIf="['INTERRUPTED'].includes(child[col])">Interrrupted</label>
+												</span>
+											</div>
+										</div>
+									</ng-container>
+								</ng-template>
+		
+								<!-- Default Cell -->
+								<ng-template #defaultCell>
+									<ng-container *ngIf="col === 'deviceType'; else regularText">
+										<img [src]="'img/Trail.svg' | assetUrl" alt="In Progress Icon"
+											class="line-icon in-progress" />
+										{{ child[col] }}
+									</ng-container>
+									<ng-template #regularText>
+										<span class="wrap-text" *ngIf="i >= 1">{{ child[col] }}</span>
+									</ng-template>
+								</ng-template>
+		
+		
+							</td>
+						</ng-container>
+		
+						<!-- Rows -->
+						<tr mat-row *matRowDef="let row; columns: childDisplayedColumns" class="child-table-row"></tr>
+					</table>
+				</div>
+			</td>
+		
+		</ng-container>
+
+		<!-- Filter row should also only be created for visible columns -->
+		<ng-container *ngFor="let column of columns | filterBy:'visible':true; let i=index" [matColumnDef]="column.field + '_filter'">
+			<th mat-header-cell *matHeaderCellDef [ngStyle]="{'width': column.width || 'auto'}">
+				<div class="filters-container" [ngClass]="{'no-overflow': column.header === 'OTA-TCU' && toggleFilters}" [class.animate]="toggleFilters">
+					<button *ngIf="i == 1" mat-icon-button matTooltip="Clear Filters" (click)="clearFilters()">
+						CLEAR
+					</button>
+					<mat-form-field *ngIf="i > 0 && isSearchable(column) && column.header != 'OTA-TCU'" appearance="outline">
+						<div>
+							<input matInput [placeholder]="'Search '+column.header" 
+								[(ngModel)]="filtersModel[getColumnIndex(column)]"
+								class="form-control-poc"
+								(input)="onSearchInputChange(getColumnIndex(column), $event.target.value,column)">
+						</div>
+						<!-- <mat-hint *ngIf="filtersModel[getColumnIndex(column)] && filtersModel[getColumnIndex(column)].length > 0 && filtersModel[getColumnIndex(column)].length < MIN_SEARCH_LENGTH">
+							{{ MIN_SEARCH_LENGTH - filtersModel[getColumnIndex(column)].length }} more characters needed
+						</mat-hint> -->
+						<button *ngIf="!filtersModel[getColumnIndex(column)]" mat-icon-button matSuffix>
+							<mat-icon>search</mat-icon>
+						</button>
+						<button *ngIf="filtersModel[getColumnIndex(column)]" mat-icon-button matSuffix (click)="clearFilterForColumn(getColumnIndex(column))">
+							<mat-icon>close</mat-icon>
+						</button>
+					</mat-form-field>
+
+
+					<div  class="Ota-tcu-container" *ngIf="i > 0 && isSearchable(column) && column.header === 'OTA-TCU'">
+						<div class="dropdown-search">
+						<app-dropdown id="refDataType" [options]="updateOption(column)" [key]="'displayName'"
+						[value]="searchCriteriaDropdownTCU[0].displayName"  (afterSelected)="afterSelectingSearchCriteria($event); clearFilterForColumn(getColumnIndex(column))">
+						</app-dropdown>
+					</div>
+					<mat-form-field  class="field-search" *ngIf="i > 0 && isSearchable(column) && column.header === 'OTA-TCU'" appearance="outline">
+						<input matInput [placeholder]="'Search '+searchCriteria" 
+							[(ngModel)]="filtersModel[getColumnIndex(column)]"
+							(input)="onSearchInputChange(getColumnIndex(column), $event.target.value,column)">
+						<!-- <mat-hint *ngIf="filtersModel[getColumnIndex(column)] && filtersModel[getColumnIndex(column)].length > 0 && filtersModel[getColumnIndex(column)].length < MIN_SEARCH_LENGTH">
+							{{ MIN_SEARCH_LENGTH - filtersModel[getColumnIndex(column)].length }} more characters needed
+						</mat-hint> -->
+						<button *ngIf="!filtersModel[getColumnIndex(column)]" mat-icon-button matSuffix>
+							<mat-icon>search</mat-icon>
+						</button>
+						<button *ngIf="filtersModel[getColumnIndex(column)]" mat-icon-button matSuffix (click)="clearFilterForColumn(getColumnIndex(column))">
+							<mat-icon>close</mat-icon>
+						</button>
+					</mat-form-field>
+				</div>
+				</div>
+			</th>
+		</ng-container>
+
+		<!-- Use the updated filter column definitions -->
+		<tr mat-header-row *matHeaderRowDef="displayedColumns" class="header-row"></tr>
+		<tr mat-header-row class="no-default-height" *matHeaderRowDef="filterColumns"></tr>
+		<tr mat-row  (click)="accordian ? toggle(row) : null" [ngClass]="{'row-selected': getSelectedSignal(row)}" *matRowDef="let row; columns: displayedColumns;"></tr>
+		<tr mat-row *matRowDef="let row; columns: ['expandedDetail']; when: isExpansionDetailRow"></tr>
+
+	</table>
+</div> 	

@@ -1,0 +1,189 @@
+
+<div class="listing-sidebar-wrapper" [ngClass]="{'scm-sidebar-wrapper': forProductRegistration}">
+  <div class="radio-contaniner" *ngIf="listOptions?.radioOptions?.length">
+    <ng-container >
+      <mat-radio-group  [(ngModel)]="userTypeSelected" class="radio-items">
+      <mat-radio-button *ngFor="let item of listOptions.radioOptions;let i = index" class="radio-item" 
+        [value]="item.name" 
+        (change)="afterUserTypeSelected($event)"
+      >
+        {{item.name}}
+      </mat-radio-button>
+    </mat-radio-group>
+    </ng-container>
+
+    <app-dropdown 
+    *ngIf="userTypeSelected?.toLowerCase() != 'internal users'" 
+    [options]="customerAccountList" 
+    [key]="'companyName'" [label]="'Customer Account'" 
+    (afterSelected)="afterSelectingCustomer($event)">
+    </app-dropdown>
+  </div>
+
+  <div *ngIf="!forDeviceMonitoring">
+    <searchbar #s1 [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
+      (afterSearch)="afterSearch($event)" class="search-class-1">
+    </searchbar>
+    <div *ngIf="forProductRegistration" class="total-scm-count">
+      {{listOptions.list.length}} {{activeTab}}s
+    </div>
+  </div>
+
+  <div *ngIf="forDeviceMonitoring && !showFilter">
+    <div class="device-tabs">
+      <tabs-poc [tabs]="tabOptions.tabs" [mainContentOptions]="tabOptions" [active]="activeTab" (afterTabSelected)="afterTabSelected($event)">
+      </tabs-poc>
+    </div>
+  </div>
+  <div *ngIf="forDeviceMonitoring">
+    <searchbar #s2 class="search-class-2" [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
+      (afterSearch)="afterSearch($event)">
+    </searchbar>
+    <div *ngIf=!showFilter class="total-scm-count">
+      {{totalCount || listOptions.list.length}} {{activeTab}}s
+    </div>
+  </div>
+
+  <div class="filter" *ngIf="showFilter">
+    <div class="filter-div-1">
+
+      <div class="p-3 filter-div-2">
+        <div class="filter-div-label-name">
+          Device Type</div>
+        <app-dropdown #lsDeviceType class="filter-app-dropdown-class" [options]="deviceTypes" [key]="'deviceType'"
+          (afterSelected)="afterSelectingDeviceType($event)" [value]="selectedDeviceType">
+        </app-dropdown>
+        
+      </div>
+   
+      <div *ngIf="selectedDevice === 'Device Groups'" class="bg-color">
+        <div>
+          <lib-config-listing-sidebar [listOptions]="sideListOptions">
+          </lib-config-listing-sidebar>
+        </div>
+      </div>   
+    </div>
+    <div class="p-3 right-float" *ngIf="selectedDevice !== 'Device Groups'">
+      <app-button (click)="resetFilter()">RESET</app-button>
+    </div>
+  </div>
+  <div class="listing" *ngIf="!showFilter">
+    <div class="sort-wrapper">
+     
+      <div class="sort-key" *ngFor="let key of listOptions.sortLabels;let i=index;" (click)='sort(i)'>
+        
+        <div [ngClass]="{ 'ml-30': forDeviceMonitoring && key == 'Connection State' }">{{ key }} </div>
+        <div *ngIf=" key==='Connection State'">
+          <button  class="filter-btn" mat-icon-button [matMenuTriggerFor]="connectionTypeMenu">
+            <img class="filter-img" [src]="'img/Filter.svg' | assetUrl" />
+          </button>
+        </div>
+        <div *ngIf="sortIndex == i && key!='Connection State' && key!='Device Name'"
+          class="listoption-sort-class">
+          <mat-icon *ngIf="!sortOrder" class="sort-order-icon">south</mat-icon>
+          <mat-icon *ngIf="sortOrder" class="sort-order-icon">north</mat-icon>
+        </div>
+
+
+        <mat-menu #connectionTypeMenu="matMenu"  xPosition="before">
+          <ng-template matMenuContent let-name="name">
+            <div class="ota-history-menu" *ngFor="let option of componentFilterOptions; let i = index">
+            <div [ngClass]="{'selected-option': selectedConnectionType === option.name}" (click)="onConnectionStateChange(option)" class="filter-item" >
+              <span style="width: 20%;">
+              <img  *ngIf="selectedConnectionType === option.name" class="filter-img" [src]="'img/approve-tick.svg' | assetUrl" /></span>
+              <span class="filter-text">{{option.name}}</span>
+            </div>
+          </div>
+          </ng-template>
+        </mat-menu>
+      </div>
+    </div>
+
+    <div class="list-wrapper">
+      <div *ngIf="!forDeviceMonitoring">
+        <div class="list-item list-wrap-div-1" (click)="selectSidebarItem(item)"
+          *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content"
+[ngClass]="selectedModule == 'user-mgmt' ? (selectedItem[listOptions.sortKeys[2]] === item[listOptions.sortKeys[2]] ?
+'onclick-active' : 'item-item' ): (selectedItem[listOptions.sortKeys[0]] === item[listOptions.sortKeys[0]] ?
+'onclick-active' : 'item-item')">
+          <span class="list-wrap-span-1">
+            <ng-container *ngIf="item.imageUrl">
+              <div *ngIf="item.imageUrl.length===2" class="user-fab fab-sm">{{ item.imageUrl }}</div>
+              <img *ngIf="item.imageUrl.length > 2" [src]="item.imageUrl" class="user-fab fab-sm">
+            </ng-container>
+            <span class="list-wrap-span-2"
+              [ngClass]="selectedItem === item ? 'active-txt' : 'other-txt'"
+              title="{{ item[listOptions.sortKeys[0]] }}">{{ item[listOptions.sortKeys[0]] }}
+              <span *ngIf="item.userCount || item.userCount == 0">
+                ({{item?.userCount || 0}})
+              </span>
+            </span>
+          </span>
+          <span *ngIf="item[listOptions.sortKeys[1]]" class="list-wrap-span-3" title="{{ item[listOptions.sortKeys[1]] }}">{{
+            item[listOptions.sortKeys[1]] }}</span>
+          <span class="hide list-wrap-span-5" *ngIf="listOptions.showDelete" (click)="deleteSidebarItem(item)">Delete</span>
+        </div>
+      </div>
+      <div *ngIf="forDeviceMonitoring && !fetchingData">  
+
+        <div class="cur-pointer" (click)="selectSidebarItem(item)"
+          *ngFor="let item of paginatedContent[CURR_PAGE - 1] || content">   
+
+            <mat-card class="mat-card-for-DM"
+            [ngStyle]="{'border-left':getStyle(item)}" [ngClass]="{
+              'selected-card': item.deviceId === selectedItem?.deviceId, 
+              'connected-card': item.connectionState === 'CONNECTED' && item.deviceId !== selectedItem?.deviceId, 
+              'offline-card': item.connectionState !== 'CONNECTED' && item.deviceId !== selectedItem?.deviceId}
+              ">
+
+            <div class="card-header mat-card-header-for-DM" style="display: flex;justify-content: space-between;">
+              <div class="card-title-text" title="{{item[listOptions.sortKeys[0]] || 'NA' }}">
+                {{item[listOptions.sortKeys[0]] || "NA" }}
+              </div>
+
+              <div title="{{item[listOptions.sortKeys[1]] || 'NA' }}" class="card-title-text2">
+                <div class="card-title-text2-1">
+                  {{item[listOptions.sortKeys[1]] || "NA" }}
+                </div>
+
+                <div class="btn-outline-secondary info-outlined-btn-out" [ngbPopover]="connectionInfo"
+                  popoverClass="my-info-class" container="body" triggers="mouseenter:mouseleave">
+                  <mat-icon class="connection-info-icon info-outlined-btn-cls">info_outlined</mat-icon>
+              </div>
+
+              </div>
+            </div>
+          </mat-card>
+          <ng-template #connectionInfo class="info-popup-class">
+            <label class="info-icon-popup-label">Connection At</label><br />
+            <span class="info-icon-popup-label-span"
+                title="{{getFormattedDateString(item?.connectionStateAt)}}"> 
+                {{getFormattedDateString(item?.connectionStateAt)}}
+                <br />
+            </span>
+          </ng-template>
+        </div>       
+        </div>
+
+      <div class="no-filter-class" *ngIf="content?.length === 0">
+        No records found 
+      </div>
+      <div id="linespinner" class="no-filter-class">
+        <ngx-spinner 
+        bdColor="transparent"
+        color="#3CBD7A"
+        size="default"
+        type="line-scale" 
+        name="fetchingDataSpinner" 
+        [fullScreen]="false"
+      >
+        <p>Fetching  data...</p>
+      </ngx-spinner>
+    </div>
+    </div>
+    <div class="px-4 py-2" *ngIf="PAGES>1">
+      <pagination-poc [currentPage]="CURR_PAGE" [pageCount]="PAGES" [visiblePages]="5" (afterPageSelected)="afterPageSelected($event)" [showChildDropDown]="false">
+      </pagination-poc>
+    </div>
+  </div>
+</div>

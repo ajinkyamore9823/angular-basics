@@ -59,7 +59,9 @@ import { MatTableModule } from '@angular/material/table';
 import { DropdownComponent } from './dropdown/dropdown.component';
 import { MatMenuModule } from '@angular/material/menu';
 import { PaginationComponent } from './pagination/pagination.component';
+import { PaginationComponentPoc } from './pagination-paccar-poc/pagination-paccar-poc.component';
 import { TabsComponent } from './tabs/tabs.component';
+import { TabsComponentPoc } from './tabs-paccar-poc/tabs-paccar-poc.component';
 import { GenericCollapsibleTableComponent } from './generics/generic-collapsible-table/generic-collapsible-table.component';
 import { BaseLayoutComponent } from './layouts/base-layout/base-layout.component';
 import { CreationContentAreaComponent } from './layouts/creation-content-area/creation-content-area.component';
@@ -105,6 +107,14 @@ import { ErrorHandlingService } from './services/error-handling.service';
 import { MobileCodeDropdownComponent } from './kpit-component/mobile-code-dropdown/mobile-code-dropdown.component';
 import { CalenderRangePickerComponent } from './atoms/calender-range-picker/calender-range-picker.component';
 import { RestrictStartSpaceForInputDirective } from './kpit-component/custom-directives/restrict-start-space-for-input.directive';
+import { assetUrl } from './kpit-component/pipes/asset-url';
+import { AssetUrlPipe } from './kpit-component/pipes/asseturl.pipe';
+import { SearchHeaderComponent } from './custom-table/search-header.component';
+import { DataTableSearchComponent, FilterByPipe } from './data-table-search/data-table-search.component';
+import { MatSortModule } from '@angular/material/sort';
+import { ListingContentAreaPocComponent } from './layouts/listing-content-area-poc/listing-content-area-poc.component';
+import { ListingSidebarPocComponent } from './listing-sidebar-poc/listing-sidebar-poc.component';
+import { CardListSidebarPocComponent } from './card-list-sidebar-poc/card-list-sidebar-poc.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -114,6 +124,8 @@ export function HttpLoaderFactory(http: HttpClient) {
 @NgModule({
   declarations: [
     // DefaultModalComponent,
+    AssetUrlPipe,
+    SearchHeaderComponent,
     DefaultModalDirectiveComponent,
     DefaultModalSelectorComponent,
     ErrorComponent,
@@ -161,7 +173,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     NestedCollapsibleTableComponent,
     DropdownComponent,
     PaginationComponent,
+    PaginationComponentPoc,
     TabsComponent,
+    TabsComponentPoc,
     GenericCollapsibleTableComponent,
     BaseLayoutComponent,
     CreationContentAreaComponent,
@@ -192,7 +206,12 @@ export function HttpLoaderFactory(http: HttpClient) {
     ErrorPopup,
     MobileCodeDropdownComponent,
     CalenderRangePickerComponent,
-    RestrictStartSpaceForInputDirective
+    RestrictStartSpaceForInputDirective,
+    DataTableSearchComponent,
+    FilterByPipe,
+    ListingContentAreaPocComponent,
+    ListingSidebarPocComponent,
+    CardListSidebarPocComponent
   ],
   imports: [
     TranslateModule.forRoot({
@@ -224,7 +243,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgbModule,
     NgxDatatableModule,
     DirectivesModule,
-    CdkAccordionModule
+    CdkAccordionModule,
+    MatSortModule
   ],
   exports: [
     // DefaultModalComponent,
@@ -272,7 +292,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     DropdownComponent,
     CdkAccordionModule,
     PaginationComponent,
+    PaginationComponentPoc,
     TabsComponent,
+    TabsComponentPoc,
     GenericCollapsibleTableComponent,
     BaseLayoutComponent,
     CreationContentAreaComponent,
@@ -300,8 +322,13 @@ export function HttpLoaderFactory(http: HttpClient) {
     SuccessPopup,
     ErrorPopup,
     MobileCodeDropdownComponent,
-    RestrictStartSpaceForInputDirective
-  ],
+    RestrictStartSpaceForInputDirective,
+    SearchHeaderComponent,
+    DataTableSearchComponent,
+    ListingContentAreaPocComponent,
+    ListingSidebarPocComponent,
+    CardListSidebarPocComponent
+    ],
   providers: [
     ErrorHandlingService,
     BsModalRef,

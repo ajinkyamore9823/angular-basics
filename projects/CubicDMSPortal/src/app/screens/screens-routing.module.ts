@@ -200,6 +200,14 @@ const routes: Routes = [
           subTitle: 'Analytics'
         },
       },
+      {
+        path: 'data-logging',
+        loadChildren: () => import('../data-logging/data-logging-poc.module').then(m => m.DataLoggingPocModule),
+        data: {
+          breadcrumb: 'Data Logging',
+          subTitle: 'Data Logging'
+        },
+      },
 
       {
         path: '',

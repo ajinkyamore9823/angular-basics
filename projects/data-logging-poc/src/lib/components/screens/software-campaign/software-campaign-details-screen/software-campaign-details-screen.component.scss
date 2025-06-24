@@ -1,0 +1,243 @@
+.faded-button {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.column-name{
+  color: var(--Neutrals-Obsidian-600, #1C1C1C);
+font-size: 0.875rem;
+font-style: normal;
+font-weight: 400;
+line-height: 1.5rem; /* 171.429% */
+}
+
+.data-column{
+  padding: 0.5rem 0rem;
+  width: 16.6%;
+  text-align: start;
+  box-sizing: border-box;
+  padding: 0 0 0 10px;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+// .data-column:not(:last-child) {
+//   border-right: 1px solid #6D6E7066;
+// }
+
+
+.column-data{
+  color: var(--Neutrals-Obsidian-600, #1C1C1C);
+font-size: 1rem;
+font-style: normal;
+font-weight: 600;
+line-height: 1.25rem; /* 125% */
+}
+
+.page-size-container {
+  margin-right: auto;
+  margin-top: 10px;
+}
+.page-size-container {
+  display: inline-flex;
+  align-items: center;
+  .page-size-title {
+
+    font-family: var(--application-primary-font-regular);
+   // color: #DADDE0;;
+    margin-right: 10px;
+  }
+}
+.page-size-title {
+  margin-right: 5px;
+
+  font-family: var(--application-primary-font-regular);
+}
+
+
+.search-wrapper {
+  display: flex;
+  border: 1px solid var(--input-border);
+  border-radius: 5px;
+  padding: 10px 12px;
+  justify-content: space-between;
+  background-color: var(--application-background-color-layer-5);
+  height: 45px;
+  width: 280px;
+  .search-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0px 4px 0px 0px;
+  }
+
+  .search-input {
+    background: var(--input-background);;
+    outline: none;
+    border: none;
+    color: var(--application-text-color);
+    width: 100%;
+  }
+}
+
+
+.history-side-nav{
+  position: relative;
+}
+
+.OTAStatusheading{
+  color: var(--Accelera-Green-500, #3CBD7A);
+  font-size: 1.5rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.statusHeading{
+  color: var(--Neutrals-Obsidian-600, #1C1C1C);
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+  margin-bottom: 15px;
+}
+
+.statusBlock:not(:first-child) {
+  margin-top: 2rem;
+}
+
+
+.statusConatainer{
+  position: relative;
+
+}
+
+.status{
+  padding: 0.5rem 0;
+  display: flex;
+}
+
+.timeline-connection{
+  position: absolute;
+  border: 1px solid #6D7986;
+  z-index: -1;
+  top: 10px;
+  left: 12px;
+}
+
+
+.close-btn-container{
+  position: absolute;
+  bottom: 1.5rem;
+  right: 2.9rem;
+}
+
+.close-btn{
+  padding: 0.5rem 1.5rem;
+  background: transparent;
+  border-radius: 0.25rem;
+  border: 1px solid var(--Neutrals-Obsidian-600, #1C1C1C);
+  color: #1C1C1C;
+}
+
+.date-text{
+  color: var(--Neutrals-Obsidian-600, #1C1C1C);
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5rem;
+  align-self: center;
+}
+
+.eachStatus{
+  margin-left:1rem;
+  color: var(--Neutrals-Obsidian-600, #1C1C1C);
+font-size: 1rem;
+font-style: normal;
+font-weight: 600;
+line-height: 1.5rem; /* 150% */
+align-self: center;
+}
+
+::ng-deep .mat-drawer-inner-container{
+  overflow-y: auto !important;
+}
+.onPreClick {
+  display: flex;
+  cursor: pointer;
+}
+.btn-back {
+  margin: 3px 0 0 10px;
+}
+.tab-wrapper {
+  position: relative;
+}
+.pd1 {
+  // padding: 1rem 0 0.5rem 0;
+}
+
+.tab-wrapper-inner {
+  background-color: var(--application-background-color-layer-3);;
+  border-radius: 8px;
+  margin: 16px 0 0 0;
+  overflow: auto;
+  border-radius: 8px;
+  border: 1px solid var(--application-background-color-box-border);
+  background: var(--application-background-color-layer-3);
+}
+.tab-wrapper-outer {
+  background-color: var(--application-background-color-layer-3);
+  border-radius: 8px;
+  margin: 16px 0 0 0;
+  overflow: auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--application-background-color-box-border);
+}
+
+.tab-wrapper-sub-inner {
+  padding: 1rem 1rem 0 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+.ac-c {
+  align-content: center;
+  font-family: var(--application-primary-font-regular);
+}
+.mr0 {
+  margin-left: 0
+}
+.rPer-page {
+  margin-left: 100px;
+  min-width: auto !important;
+  position: absolute;
+}
+.bb {
+  box-sizing: border-box;
+}
+.flow-a {
+  overflow: auto;
+}
+.mat-sidenav {
+  //background-color: #04304C;
+  width: 43rem;
+  padding: 1.5rem;
+  box-sizing: border-box !important;
+  box-shadow: -10px 0px 10px 0px rgba(0, 0, 0, 0.25);
+}
+.z1000 {
+
+}
+
+.tab-wrapper-sub-inner{
+  color: var(--application-primary-color);
+  font-size: var(--application-heading-font-size);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.875rem; /* 150% */
+}
+
+
+.container-fluid {
+  padding: 20px;
+}

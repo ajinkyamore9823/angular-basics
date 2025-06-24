@@ -1,0 +1,1091 @@
+<listing-content-area-poc class="vehicle-monitoring-component" [listOptions]="listOptions" pageTitle="Vehicle Monitoring" id="setPgeWdt"
+  breadcrumb="Vehicle Management > Vehicle Monitoring > {{activeSlide}}" [selectedDevice]="selectedVehicle" [isVehicleMonitoring]="true"
+  [isCardSideBar]="true" (fetchVehicleListData)="getSearchPagination($event)"  
+  [isCollapsible]="true" [showDropdowns]="true" 
+  [placeholderText]="'Search for #SSN, VIN, Body No.#'"
+  (selectedSearchCriteria)="setSelectedSearchCriteria($event)">
+  
+  <div *hasPermission="VEHICLE_SUMMARY_PERMISSION" class="header-container">
+    <div class="header-row line-class">
+      <div *ngFor="let data of headerRowFirst" class="data-container">
+        <div class="title-text">{{data.name}}</div>
+        <div (click)="data?.link?redirect():''" [ngClass]="{ 'link': data?.link && data?.value }" class="value-text">{{data.value ? data.value : '-'}}</div>
+      </div>
+    </div>
+    <div class="header-row">
+      <div *ngFor="let data of headerRowSecond" class="data-container">
+        <div class="title-text">{{data.name}}
+          <img *ngIf="data.name === 'Calibration (updated on)'" [src]="'img/icon/warning.svg' | assetUrl" class="header-img" alt="" />
+        </div>
+        <div  (click)="data?.link?redirectWithCalibration():''" [ngClass]="{ 'link': data?.link && data?.value }" class="value-text">{{data.value ? data.value : '-'}}</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div  style="position: absolute;right: 0;z-index: 10000;top: 0.5em;margin: 0 13px;">
+     <ng-container *hasPermission="enableTrackingPermission">
+      <app-button *ngIf="selectedTripDetails.Status === 'TERMINATED'else isDisable;"
+      style="margin-left: 10px;" class="newBtn" (click)="openConfirmPopup();">Enable Tracking</app-button>
+     </ng-container>
+    </div>
+    <ng-container #isDisable>
+      <div class="sticky-inner-container">
+        <app-button *ngIf="selectedTripDetails.Status === 'ACTIVE'" class="newBtn stopBtn disable-btn"
+          (click)="openStopConfirmPopup();" [color]="'#E76C6C'">Disable Tracking</app-button>
+      </div>
+    </ng-container>
+    <tabs-poc #tabsComp [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"
+      (afterTabSelected)="afterTabSelected($event)" [active]="activeSlide"></tabs-poc>
+  </div>
+  <div class="main-container">
+    <!-- <ngx-spinner
+                            color="#3CBD7A"
+                            size="default"
+                            type="line-scale"
+                            name="vehicle-monitoring"
+                            [fullScreen]="true"
+                          >
+                            <p class="loader-message">Loading Data...</p>
+                          </ngx-spinner> -->
+    <ng-container *ngIf="activeSlide == 'Status'">
+      <div style="/*overflow-y: auto;height: 80vh; min-height: 80vh;*/">
+        <div style="padding: right 50px;padding-top: 0px !important;">
+          <div class="upper-container" style="width:100% ;height: auto;">
+
+            <ng-container>
+              <div class="status-tab-container">
+                <div class="header-container forVehicleStatus">
+                  <div class="header-row line-class header-row-vehicle-status">
+                    <div *ngFor="let data of vehicleStatusHeaderRowFirst" class="data-container">
+                      <div class="title-text">{{data.name}}</div>
+                      <div (click)="data?.link?redirect():''" [ngClass]="{ 'link': data?.link && data?.value }" class="value-text status-value-text">{{data.value ? data.value : '-'}}</div>
+                    </div>
+                  </div>
+                  <div class="header-row header-row-vehicle-status">
+                    <div *ngFor="let data of vehicleStatusHeaderRowSecond" class="data-container">
+                      <div class="title-text">{{data.name}}
+                        <img *ngIf="data.name === 'Calibration (updated on)'" [src]="'img/icon/warning.svg' | assetUrl" class="header-img" alt="" />
+                      </div>
+                      <div class="value-text status-value-text">{{data.value ? data.value : '-'}}
+                        <span *ngIf="data.name === 'Last known Location' && invalidGps" class="btn-outline-secondary info-outlined-btn-out" 
+                        title="" [ngbPopover]="connectionInfo"
+                        popoverClass="my-info-class" container="body" triggers="mouseenter:mouseleave">
+                        <mat-icon class="connection-info-icon info-outlined-btn-cls">info_outlined</mat-icon>
+                      </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tab-section">
+                  <div class="mx-auto">
+                    <app-scrollabel-tabs [tabs]="vehicleConfigurationTabs" 
+                      (emitSelectedTab)="selectVehicleConfigurationTab($event)" [showBtn]="false" [scrollable]='false' #tabComponent>
+                    </app-scrollabel-tabs>
+                  </div>
+                </div>
+                <ng-container *ngIf="activeVehicleConfSlide == 'Vehicle Location'">
+                  <div class="map-main-container">
+                    <div style="border-radius: 8px;height: 100%;">
+                      <div class="status-map-container">
+                        <div *ngIf="selectedVehicle?.longitude !==null && toggleClicked" id="vehicleLocationMap"></div>
+                        <div class="map-no-data-message"
+                          *ngIf="!statusLocationData">
+                          No location found for this vehicle
+                        </div>
+                        <div class="map-no-data-message"
+                          *ngIf="statusLocationData?.lattitude == 0.0 && statusLocationData?.longitude == 0.0">
+                          Location cannot be displayed for (0,0) coordinates.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+                
+                <ng-container *ngIf="activeVehicleConfSlide == 'Applied Configurations'">
+                  <div class="config-table-container">
+                    <lib-data-table-new 
+                      [cols]="appliedConfigurationCols" 
+                      [dataSource]="appliedConfigurations"
+                      [allDataSource]="appliedConfigurations1"
+                      [showLoading]="fetchingAppliedConfiguration"
+                      [loaderMessage]="'Please wait, currently fetching applied configurations from the server.'"
+                      [paginationDisable]="true"
+                    >
+                    </lib-data-table-new>
+                  </div>
+                </ng-container>
+
+                <ng-container *ngIf="activeVehicleConfSlide == 'Hardware Components'">
+                  <div class="device-table-container">
+                    <lib-data-table-new 
+                      [cols]="defaultHardwareManifestCols" 
+                      [currentPage]="HARDWARE_MANIFEST_CURR_PAGE"
+                      [totalPages]="HARDWARE_MANIFEST_PAGES"
+                      [dataSource]="hardwareManifestDataSource"
+                      [allDataSource]="hardwareManifestContent"
+                      [showLoading]="fetchingHardwareManifest"
+                      [loaderMessage]="'Please wait, currently fetching device data from the server.'"
+                      (rowClicked)="onHardwareManifestTableRowClick($event)"
+                    >
+                    </lib-data-table-new>
+                  </div>
+                </ng-container>
+              </div>
+            </ng-container>
+            
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="activeSlide == 'Data'">
+
+      <div class="padding-left-10px">
+        <div class="row">
+          <div class="col-md-4">
+            <app-dropdown [options]="filesTypes" value="ALL"></app-dropdown>
+          </div>
+          <div class="col-md-3">
+            <div>
+              <div class="input-group mb-2 cal-div" (click)="showFromCalendar()">
+                <div>
+                  <span *ngIf="filesFromDate">{{ filesFromDate | date : "MMM d, y, h:mm:ss a" }}</span>
+                  <span *ngIf="!filesFromDate">Start Date</span>
+                </div>
+                <img [src]="'img/calender.svg' | assetUrl" class="cal-img" alt="" />
+              </div>
+
+              <calender #fromDateTime [(show)]="showCal" (afterDateSelected)="afterFromDateSelected($event)" class="cal-block">
+              </calender>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div>
+              <div class="input-group mb-2 cal-div" (click)="showToCalendar()">
+                <div>
+                  <span *ngIf="filesToDate">{{ filesToDate | date : "MMM d, y, h:mm:ss a" }}</span>
+                  <span *ngIf="!filesToDate">End Date</span>
+                </div>
+                <img [src]="'img/calender.svg' | assetUrl" class="cal-img" alt="" />
+              </div>
+
+              <calender class="cal-block" #toDateTime [(show)]="showCal2" (afterDateSelected)="afterToDateSelected($event)">
+              </calender>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+            <listing-sidebar [listOptions]="listOptionsForFiles">
+            </listing-sidebar>
+          </div>
+          <div class="col-md-8">
+            <div class="tab-container tab-file-container">
+              <div *ngIf="showContents">
+                <div *ngIf="loading" class="loader"></div>
+
+                <pre *ngIf="isOtherFile(selectedBlobFileType)" class="padding-10">{{ otherFileContents }}</pre>
+
+                <img *ngIf="isImage(selectedBlobFileType)" [src]="selectedBlobFileUrl" alt="Image" class="fit-content"
+                  (load)="onImageOrVideoLoad()">
+
+                <video controls autoplay *ngIf="isVideo(selectedBlobFileType)" class="fit-content"
+                  (loadedmetadata)="onImageOrVideoLoad()">
+                  <source [src]="selectedBlobFileUrl" type="video/mp4">
+                  <source [src]="selectedBlobFileUrl" type="video/mkv">
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </div>
+            <div class="download-btn-container">
+              <button class="btn btn-primary download-file-btn" type="button" [disabled]="isDownloading"
+                (click)="downloadFile(selectedBlobFileUrl,selectedBlobFileName)">
+                <span *ngIf="!isDownloading">
+                  Download
+                </span>
+                <span *ngIf="isDownloading">
+                  <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                  Downloading...
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="activeSlide == 'Vehicle Info'">
+      <!-- <div class="row-sb"> -->
+        <!-- <div class="signal-data-container col-md-12">
+          <div class="content-section data-logger-container">
+            <div class="row-sb data-search-container justify-content-end">
+              <div class="col-md-4 mb-2">
+                <div class="search-wrapper">
+                  <input class="search-input" placeholder="Search" type="search" [(ngModel)]="searchResult"
+                      (ngModelChange)="onDataLoggerSearch()" />
+                  <img class="search-icon" [src]="'img/search-icon.svg' | assetUrl" alt="search-icon" />
+                </div>
+              </div>
+            </div>
+           
+            <div>         
+              <lib-data-table-new 
+                #dataTableNew
+                [cols]="defaultVehicleInfoCols" 
+                [currentPage]="CURR_PAGE"
+                [totalPages]="PAGES"
+                [dataSource]="dataLoggerDataSource"
+                [allDataSource]="dataLoggerDataSource1"
+                [showLoading]="fetchingVehicleInfo"
+                [loaderMessage]="'Please wait, currently fetching vehicle info from the server.'"
+                (pageSizeSelected)="onPageSizeSelected($event)"
+              >
+              </lib-data-table-new>
+            </div>
+          </div>
+        </div> -->
+        
+      <!-- </div> -->
+      <lib-vehicle-ownership [vin]="selectedVin"></lib-vehicle-ownership>
+    </ng-container>
+
+    <ng-container *ngIf="activeSlide == 'OTA History'">
+      <div class="row-sb">
+        <div class="signal-data-container col-md-12">
+          <div class="content-section data-logger-container">
+            <div>         
+              <lib-data-table-search2 [columns]="customOTAHistoryTableColumns"  [dataSource]="otaHistoryFilterDataSource"
+                (onSortTrigger)="onSortOTAHistoryTriggerClicked($event)"
+                (onSearchTrigger)="onSearchOTAHistoryClicked($event)" 
+                >
+                </lib-data-table-search2>
+            </div>
+            <div class="row-sb vcenter">
+              <div *ngIf="!dataLoggerDataSource1[0] && !fetchingOTAHistory" class="p-3 mt-3 data-message text-center">
+                No records found
+              </div>
+              <div *ngIf="fetchingOTAHistory" class="p-3 mt-3 data-message">
+                Please wait, currently fetching OTA history data from the server.
+              </div>
+            </div>
+  
+            <!-- <div class="row-sb mt-3 vcenter">
+              <div class="data-container">
+                <div *ngIf="otaHistoryFilterDataSource.length > 0" class="page-size-container">
+                  <span class="page-size-title">Row per page</span>
+                  <app-dropdown #dgnRowPerPage (click)="scrollToElement()" id ="dgnRowPerPage" style=" margin-right: 5px; min-width: auto !important;" 
+                  [options]="pageSizeOptions" [key]="'value'"
+                  (afterSelected)="afterSelectingOTAHistoryPageSize($event)" [value]="selectedOTAHistoryPageSize">
+                  </app-dropdown>
+                </div>
+              </div>
+  
+          
+              <div class="px-3 pd-r-0" *ngIf="OTA_HISTORY_PAGES > 1">
+                <pagination-poc #elOTAHistoryPagination [pageCount]="OTA_HISTORY_PAGES" [visiblePages]="OTA_HISTORY_PER_PAGE" 
+                (afterPageSelected)="afterOTAHistoryPageSelected($event)" [showChildDropDown]="false">
+                </pagination-poc>
+              </div>
+            </div> -->
+            <div class="px-3 pd-r-0" *ngIf="otaHistoryFilterDataSource.length > 0">
+              <pagination-poc #elOTAHistoryPagination [currentPage]="OTA_HISTORY_CURR_PAGE" [pageCount]="OTA_HISTORY_PAGES" [visiblePages]="OTA_HISTORY_PER_PAGE" 
+              (afterPageSelected)="afterOTAHistoryPageSelected($event)" [selectedPageSize]="selectedOTAHistoryPageSize" (afterPageSizeSelected)="afterSelectingOTAHistoryPageSize($event)">
+              </pagination-poc>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="activeSlide == 'Data Logger'">
+      <div class="row-sb">
+        <div class="signal-data-container col-md-7">
+          <div class="dl-content-section data-logger-container" #dlSignalTbl id="dlSignalTbl">
+           
+            <div class="search-container main-div">
+              <div class="download-filter-container">
+                <div class="pd-r-0 mb-2">
+                  <div [ngClass]="{'el-disabled': totalRecords == 0}">
+                  
+                    <input 
+                      [(ngModel)]="filterFromDate"
+                      [maxDate]="fromMaxDate"
+                      (ngModelChange)="onStartDateChange($event)"
+                      type="text"
+                      ngxDaterangepickerMd
+                      [timePicker]="true"
+                      [showClearButton]="true"
+                      [singleDatePicker]="true"
+                      class="form-control with-calendar-icon-forDL"
+                      placeholder="Start Date"
+                      />
+                    
+                    <img [src]="'img/calender.svg' | assetUrl" class="cal-icon-dataLogger-forDL" alt="" />
+  
+                  </div>
+                </div>
+                <div class="pd-r-0 mb-2 ml">
+                  <div [ngClass]="{'el-disabled': totalRecords == 0}">
+                      <input 
+                      type="text"
+                      [(ngModel)]="filterToDate"
+                      ngxDaterangepickerMd
+                      [timePicker]="true"
+                      [maxDate]="toMaxDate"
+                      (click)="handleEndDateClick($event)"
+                      [minDate]="filterFromDate?.startDate"
+                      [singleDatePicker]="true"
+                       [showClearButton]="true"
+                       class="form-control with-calendar-icon-forDL"
+                       placeholder="End Date"
+                    />
+                    <img [src]="'img/calender.svg' | assetUrl" class="cal-icon-dataLogger-forDL" alt="" />
+                  </div>
+                </div>
+                <div class="mb-2 ml">
+                  <div class="h-40">
+                  <app-select-search  #configType id="configType"
+                  [dropdownName]="'Default'"
+                  [key]="'configType'"
+                  [options]="configTypeList"
+                  [valueKey]="'configDataId'"
+                  (afterSelected)="afterConfigTypeSelected($event)"
+                  [isCheckbox]="false"
+                  [isSearch]="true"
+                  [saveCancelBtn]="false"
+                  [showSelectAll]="false"
+                  [showLabel]="true"
+                >
+                </app-select-search>
+                  </div>
+                </div>
+                <div class="mb-2 ml download-btn-width">
+                  <button class="download-btn-new h-40"  (click)="downloadDataLogger();">
+                    <img [src]="'img/download-poc.svg' | assetUrl" class="download-icon" alt="" />
+                    <span class="download-text">Download</span>
+                  </button>
+                </div> 
+              </div>
+              <!-- <div class="col-md-3 mb-2">
+                <button class="download-btn-new btn-new"  (click)="downloadDataLogger();">
+                  <img [src]="'img/download-poc.svg' | assetUrl" class="download-icon" alt="" />
+                  <span class="download-text">Download</span>
+                </button>
+              </div>  -->
+            </div>
+                 
+              <div>
+                <lib-data-table-search2 [columns]="customColumns"  [selection]="selection.selected" [dataSource]="dataLoggerDataSource"
+                (onSortTrigger)="onSortTriggerClicked($event)"
+                (onSearchTrigger)="onSearchTriggerClicked($event)"
+                (singleCheckboxClicked)="onSingleCheckboxClicked($event)"
+                (onSelectAllCheckboxClicked)="onSelectAllCheckboxClicked($event)"
+                >
+                </lib-data-table-search2>
+              </div>
+
+            <div class="row-sb vcenter d-flex flex-column">
+              <h3 *ngIf="(totalRecords === 0 && !fetchingSignalData) || (!fetchingSignalData && !dataLoggerDataSource.length)" class="p-3 mt-3 data-message text-center">
+                No records found
+              </h3>
+              <div *ngIf="fetchingSignalData" class="p-3 mt-3 data-message-new">
+                Please wait, currently fetching signal data from the server.
+              </div>
+            </div>
+
+            <!-- <div class="row-sb mt-3 vcenter">
+              <div class="data-container">
+                <div *ngIf="dataLoggerDataSource.length > 0"  class="page-size-container">
+                  <span class="page-size-title">Row per page</span>
+                  <app-dropdown (click)="scrollToElement()" #dgnRowPerPage id ="dgnRowPerPage" style=" margin-right: 5px; min-width: auto !important;" [options]="pageSizeOptions" [key]="'value'"
+                  (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+                  </app-dropdown>
+                </div>
+              </div>
+          
+
+              <div class="px-3 pd-r-0" *ngIf="PAGES > 1">
+                <pagination-poc-poc #dgnPagination [pageCount]="PAGES" [visiblePages]="PER_PAGE" 
+                (afterPageSelected)="afterPageSelected($event)">
+                </pagination-poc>
+              </div>
+            </div> -->
+            <div class="px-3 pd-r-0" *ngIf="dataLoggerDataSource.length > 0">
+              <pagination-poc #dgnPagination [currentPage]="CURR_PAGE" [pageCount]="PAGES" [visiblePages]="PER_PAGE" 
+              (afterPageSelected)="afterPageSelected($event)" [selectedPageSize]="selectedPageSize" (afterPageSizeSelected)="afterSelectingPageSize($event)">
+              </pagination-poc>
+            </div>
+          </div>
+        </div>
+          
+        <div class="signal-data-container col-md-5 pdl-10">
+          <div class="chart-content-section" #dlSignalChart id="dlSignalChart" [style.height.px]="signalChartHeight">
+            <div *ngFor="let selectedSignal of selectedSignalList; let i = index">
+              <lib-signal-chart [ngClass]="{'chart-margin': i > 0}" [selectedRowSignal]="selectedSignal" [selectedVin]="selectedVin" [selectedConfigIds]="selectedConfigIds"></lib-signal-chart>
+            </div>
+            <div class="empty-chart-message" *ngIf="selection.selected.length === 0">
+              Please select signal to display charts.
+            </div>
+            <div class="empty-chart-message" *ngIf="selection.selected.length > 3">
+              Max 3 signals selection is allowed to display charts.
+            </div>
+          </div>
+        </div>
+      </div>
+    
+    </ng-container>
+
+    <ng-container *ngIf="activeSlide == 'Active Fault'">
+      <div class="row-sb">
+        <div class="signal-data-container col-md-12">
+          <div class="content-section data-logger-container">
+            <div class="search-container active-faults-parent">
+              <div class="left-group d-flex align-items-center">
+                <div class="pd-r-0 mb-2 filter-item">
+                  <div [ngClass]="{'el-disabled': totalFaults == 0}">
+                 
+                    <input 
+                      [(ngModel)]="filterFromDate"
+                      type="text"
+                      (ngModelChange)="onStartDateChange($event)"
+                      ngxDaterangepickerMd
+                      [timePicker]="true"
+                      [maxDate]="fromMaxDate"
+                      [singleDatePicker]="true"
+                       [showClearButton]="true"
+                       class="form-control with-calendar-icon-forDL"
+                       placeholder="Start Date"
+                    />
+                    <img [src]="'img/calender.svg' | assetUrl" class="cal-icon-dataLogger-forDL" alt="" />
+                  </div>
+                </div>
+                <div class="pd-r-0 mb-2 filter-item">
+                  <div [ngClass]="{'el-disabled': totalFaults == 0}">
+                  
+                    <input 
+                    type="text"
+                    [(ngModel)]="filterToDate"
+                    ngxDaterangepickerMd
+                    [timePicker]="true"
+                    [maxDate]="toMaxDate"
+                    
+                    (click)="handleEndDateClick($event)"
+                    [minDate]="filterFromDate?.startDate"
+                    [singleDatePicker]="true"
+                    [showClearButton]="true"
+                    class="form-control with-calendar-icon-forDL"
+                    placeholder="End Date"
+                  />
+                  <img [src]="'img/calender.svg' | assetUrl" class="cal-icon-dataLogger-forDL" alt="" />
+                  </div>
+                </div>
+                <div class="pd-r-0 mb-2 filter-item">
+                  <button  class="download-btn-new btn-new"  (click)="downloadActiveFaults();">
+                    <img [src]="'img/download-poc.svg' | assetUrl" class="download-icon" alt="" />
+                    <span class="download-text">Download</span>
+                  </button>
+                </div>
+              </div>
+              <div class="mb-2 search-container-parent">
+              </div>
+            </div>
+                  
+              <div>
+
+
+                <lib-data-table-search2 [columns]="customFaultTableColumns" [scroll]=true [dataSource]="faultTableDataSource"
+                (onSortTrigger)="onSortFaultTriggerClicked($event)"
+                (onSearchTrigger)="onSearchFaultTriggerClicked($event)"
+                (rowClicked)="openPanel('ACTIVE_FAULT',$event)" 
+                >
+                </lib-data-table-search2>
+              </div>
+  
+            <div class="row-sb vcenter">
+              <h3 *ngIf="!faultTableDataSource[0] && !fetchingFaultData" class="p-3 mt-3 data-message text-center">
+                No records found
+              </h3>
+              <div *ngIf="fetchingFaultData" class="p-3 mt-3 data-message">
+                Please wait, currently fetching active fault data from the server.
+              </div>
+            </div>
+  
+            <!-- <div class="row-sb mt-3 vcenter">
+              <div class="data-container">
+                <div *ngIf="faultTableDataSource.length > 0" class="page-size-container">
+                  <span class="page-size-title">Row per page</span>
+                  <app-dropdown #dgnRowPerPage (click)="scrollToElement()" id ="dgnRowPerPage" style=" margin-right: 5px; min-width: auto !important;" [options]="pageSizeOptions" [key]="'value'"
+                  (afterSelected)="afterSelectingFaultPageSize($event)" [value]="selectedFaultPageSize">
+                  </app-dropdown>
+                </div>
+              </div>
+  
+              <div class="px-3 pd-r-0" *ngIf="FAULT_PAGES > 1">
+                <pagination-poc #dgnFaultPagination [pageCount]="FAULT_PAGES" [visiblePages]="FAULT_PER_PAGE" 
+                (afterPageSelected)="afterFaultPageSelected($event)" [showChildDropDown]="false">
+                </pagination-poc>
+              </div>
+            </div> -->
+            <div class="px-3 pd-r-0" *ngIf="faultTableDataSource.length > 0">
+              <pagination-poc #dgnFaultPagination [currentPage]="FAULT_CURR_PAGE" [pageCount]="FAULT_PAGES" [visiblePages]="FAULT_PER_PAGE" 
+              (afterPageSelected)="afterFaultPageSelected($event)" [selectedPageSize]="selectedFaultPageSize" (afterPageSizeSelected)="afterSelectingFaultPageSize($event)">
+              </pagination-poc>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="signal-data-container col-md-4 pdl-10">
+          <div *ngIf="selectedFault && !fetchingFaultVehicleLocation && vehicleLocationData && !invalidVehicleLocation" class="content-section data-logger-container">
+            <div class="map-heading">Vehicle Location</div>            
+            <div class="vehicle-map-container">     
+              <div *ngIf="vehicleLocationData" class="map-data" (resized)="onResized($event)">
+                <div id="vehicleLocationMap"></div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="fetchingFaultVehicleLocation" class="loader-content map-area">
+            <ngx-spinner 
+              bdColor="rgba(33,44,56,0.1)"
+              color="#3CBD7A"
+              size="default"
+              type="line-scale" 
+              name="faultVehicleMap" 
+              [fullScreen]="false"
+              >
+              <p class="loader-message">Fetching location data...</p>
+            </ngx-spinner>
+          </div>
+          <div *ngIf="selectedFault && !fetchingFaultVehicleLocation && !vehicleLocationData" class="map-area">
+            Location not found.
+          </div>
+          <div *ngIf="invalidVehicleLocation" class="map-area" style="text-align: center;">
+            Location cannot be displayed for (0,0) coordinates.
+          </div>
+          <div *ngIf="!selectedFault" class="map-area">
+            Please select fault to display vehicle location.
+          </div>
+        </div> -->
+      </div>
+    </ng-container>
+
+
+    <ng-container *ngIf="activeSlide == 'Events'">
+      <div class="row-sb">
+        <div class="signal-data-container col-md-12">
+          <div class="content-section data-logger-container">
+            <div class="data-search-container space">
+              <div class="filters-container d-flex justify-content-between align-items-center">
+                <!-- Left Group -->
+                <div class="left-group d-flex align-items-center">
+                  <div class="pd-r-0 mb-2 filter-item">
+                    <div [ngClass]="{'el-disabled': totalEvents == 0}">
+                      <input 
+                        [(ngModel)]="filterFromDate"
+                        type="text"
+                        (ngModelChange)="onStartDateChange($event)"
+                        ngxDaterangepickerMd
+                        [timePicker]="true"
+                        [maxDate]="fromMaxDate"
+                        [singleDatePicker]="true"
+                        [showClearButton]="true"
+                        class="form-control with-calendar-icon-forDL"
+                        placeholder="Start Date"
+                      />
+                      <img [src]="'img/calender.svg' | assetUrl" class="cal-icon-dataLogger-forDL" alt="" />
+                    </div>
+                  </div>
+                  <div class="pd-r-0 mb-2 filter-item">
+                    <div [ngClass]="{'el-disabled': totalEvents == 0}">
+                      <input 
+                        type="text"
+                        [(ngModel)]="filterToDate"
+                        ngxDaterangepickerMd
+                        [timePicker]="true"
+                        [maxDate]="toMaxDate"
+                        (click)="handleEndDateClick($event)"
+                        [minDate]="filterFromDate?.startDate"
+                        [singleDatePicker]="true"
+                        [showClearButton]="true"
+                        class="form-control with-calendar-icon-forDL"
+                        placeholder="End Date"
+                      />
+                      <img [src]="'img/calender.svg' | assetUrl" class="cal-icon-dataLogger-forDL" alt="" />
+                    </div>
+                  </div>
+                  <div class="pd-r-0  mb-2 filter-item">
+                    <button  class="download-btn-new btn-new"  (click)="downloadEventsDetails();">
+                      <img [src]="'img/download-poc.svg' | assetUrl" class="download-icon" alt="" />
+                      <span class="download-text">Download</span>
+                    </button>
+                  </div>
+                </div>
+    
+                <!-- Right Group -->
+                <div class="right-group">
+                </div>
+              </div>
+            </div>
+    
+            <!-- Table Section -->
+            <div>
+
+              <lib-data-table-search2 [columns]="customEventTableColumns"  [dataSource]="eventTableDataSource"
+              (onSortTrigger)="onSortEventTriggerClicked($event)"
+              (onSearchTrigger)="onSearchEventTriggerClicked($event)"
+              >
+              </lib-data-table-search2>
+            </div>
+    
+            <div class="row-sb vcenter">
+              <h3 *ngIf="!eventTableDataSource[0] && !fetchingEventData" class="p-3 mt-3 data-message text-center">
+                No records found
+              </h3>
+              <div *ngIf="fetchingEventData" class="p-3 mt-3 data-message">
+                Please wait, currently fetching event data from the server.
+              </div>
+            </div>
+    
+            <!-- <div class="row-sb mt-3 vcenter">
+              <div class="data-container">
+                <div *ngIf="eventTableDataSource.length > 0" class="page-size-container">
+                  <span class="page-size-title">Row per page</span>
+                  <app-dropdown #dgnRowPerPage 
+                    (click)="scrollToElement()" 
+                    id="dgnRowPerPage" 
+                    style="margin-right: 5px; min-width: auto !important;" 
+                    [options]="pageSizeOptions" 
+                    [key]="'value'"
+                    (afterSelected)="afterSelectingEventPageSize($event)" 
+                    [value]="selectedEventPageSize">
+                  </app-dropdown>
+                </div>
+              </div>
+    
+              <div class="px-3 pd-r-0" *ngIf="EVENT_PAGES > 1">
+                <pagination-poc #dgnEventPagination 
+                  [pageCount]="EVENT_PAGES" 
+                  [visiblePages]="EVENT_PER_PAGE" 
+                  (afterPageSelected)="afterEventPageSelected($event)"
+                 >
+                </pagination-poc>
+              </div>
+            </div> -->
+            <div class="px-3 pd-r-0" *ngIf="eventTableDataSource.length > 0">
+              <pagination-poc #dgnEventPagination
+                [currentPage]="EVENT_CURR_PAGE" 
+                [pageCount]="EVENT_PAGES" 
+                [visiblePages]="EVENT_PER_PAGE" 
+                (afterPageSelected)="afterEventPageSelected($event)"
+                (afterPageSizeSelected)="afterSelectingEventPageSize($event)" 
+                [selectedPageSize]="selectedEventPageSize"
+               >
+              </pagination-poc>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+    
+    <ng-container *ngIf="activeSlide == 'UDS'">
+      <div class="row-sb">
+        <div class="signal-data-container col-md-12">
+          <div class="content-section data-logger-container">
+            <div class="data-search-container space">
+              <div class="filters-container d-flex justify-content-between align-items-center">
+                <!-- Left Group -->
+                <div class="left-group d-flex align-items-center">
+                  <div class="pd-r-0 mb-2 filter-item">
+                <div [ngClass]="{'el-disabled': totalUds == 0}">
+              
+                  <input 
+                  [(ngModel)]="filterFromDate"
+                  type="text"
+                  (ngModelChange)="onStartDateChange($event)"
+                  ngxDaterangepickerMd
+                  [timePicker]="true"
+                  [maxDate]="fromMaxDate"
+                  [singleDatePicker]="true"
+                   [showClearButton]="true"
+                   class="form-control with-calendar-icon-forDL"
+                   placeholder="Start Date"
+                />
+                <img [src]="'img/calender.svg' | assetUrl" class="cal-icon-dataLogger-forDL" alt="" />
+                </div>
+              </div>
+              <div class="pd-r-0 mb-2 filter-item">
+                <div [ngClass]="{'el-disabled': totalUds == 0}">
+                
+                  <input 
+                  type="text"
+                  [(ngModel)]="filterToDate"
+                  ngxDaterangepickerMd
+                  [timePicker]="true"
+                  [maxDate]="toMaxDate"
+                  (click)="handleEndDateClick($event)"
+                  [minDate]="filterFromDate?.startDate"
+                  [singleDatePicker]="true"
+                   [showClearButton]="true"
+                   class="form-control with-calendar-icon-forDL"
+                   placeholder="End Date"
+                />
+                <img [src]="'img/calender.svg' | assetUrl" class="cal-icon-dataLogger-forDL" alt="" />
+                </div>
+              </div>
+              <div class="pd-r-0 mb-2 filter-item">
+                <button  class="download-btn-new btn-new" (click)="downloadUds();">
+                  <img [src]="'img/download-poc.svg' | assetUrl" class="download-icon" alt="" />
+                  <span class="download-text">Download</span>
+                </button>
+              </div> 
+            </div>
+            <div class="right-group">
+              <div class="search-container-forEvent">
+              </div>
+            </div>
+            </div>
+            </div>
+           
+              <!-- Table Section -->  
+              <div>
+
+
+                <lib-data-table-search2 [columns]="customUdsTableColumns"  [dataSource]="udsTableDataSource"
+                (onSortTrigger)="onSortUdsTriggerClicked($event)"
+                (onSearchTrigger)="onSearchUdsTriggerClicked($event)"
+                >
+                </lib-data-table-search2>
+              </div>
+            
+  
+            <div class="row-sb vcenter">
+              <div *ngIf="!udsTableDataSource[0] && !fetchingUdsData" class="p-3 mt-3 data-message text-center">
+                No records found
+              </div>
+              <div *ngIf="fetchingUdsData" class="p-3 mt-3 data-message">
+                Please wait, currently fetching UDS data from the server.
+              </div>
+            </div>
+  
+            <!-- <div class="row-sb mt-3 vcenter">
+              <div class="data-container">
+                <div *ngIf="udsTableDataSource.length > 0" class="page-size-container">
+                  <span class="page-size-title">Row per page</span>
+                  <app-dropdown #dgnRowPerPage (click)="scrollToElement()" id ="dgnRowPerPage" style=" margin-right: 5px; min-width: auto !important;" [options]="pageSizeOptions" [key]="'value'"
+                  (afterSelected)="afterSelectingUdsPageSize($event)" [value]="selectedUdsPageSize">
+                  </app-dropdown>
+                </div>
+              </div>
+  
+          
+              <div class="px-3 pd-r-0" *ngIf="UDS_PAGES > 1">
+                <pagination-poc #udsPagination [pageCount]="UDS_PAGES" [visiblePages]="UDS_PER_PAGE" 
+                (afterPageSelected)="afterUdsPageSelected($event)">
+                </pagination-poc>
+              </div>
+            </div> -->
+            <div class="px-3 pd-r-0" *ngIf="udsTableDataSource.length > 0">
+              <pagination-poc #udsPagination [currentPage]="UDS_CURR_PAGE" [pageCount]="UDS_PAGES" [visiblePages]="UDS_PER_PAGE" 
+              (afterPageSelected)="afterUdsPageSelected($event)" [selectedPageSize]="selectedUdsPageSize" (afterPageSizeSelected)="afterSelectingUdsPageSize($event)">
+              </pagination-poc>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container> 
+
+   
+    <ng-container *ngIf="activeSlide == 'Fault History'">
+      <div class="row-sb">
+        <div class="signal-data-container col-md-12">
+          <div class="content-section data-logger-container">
+            <div class="data-search-container space">
+              <div class="filters-container d-flex justify-content-between align-items-center">
+                <!-- Left Group -->
+                <div class="left-group d-flex align-items-center">
+                  <div class="pd-r-0 mb-2 filter-item">
+                    <div [ngClass]="{'el-disabled': faultHistoryTableDataSource.length == 0}">
+              
+                  <input 
+                  [(ngModel)]="filterFromDate"
+                  type="text"
+                  (ngModelChange)="onStartDateChange($event)"
+                  ngxDaterangepickerMd
+                  [timePicker]="true"
+                  [maxDate]="fromMaxDate"
+                  [singleDatePicker]="true"
+                   [showClearButton]="true"
+                   class="form-control with-calendar-icon-forDL"
+                   placeholder="Start Date"
+                />
+                <img [src]="'img/calender.svg' | assetUrl" class="cal-icon-dataLogger-forDL" alt="" />
+                </div>
+              </div>
+              <div class="pd-r-0 mb-2 filter-item">
+                <div [ngClass]="{'el-disabled': faultHistoryTableDataSource.length == 0}">
+                 
+                  <input 
+                  [(ngModel)]="filterToDate"
+                  type="text"
+                  ngxDaterangepickerMd
+                  [timePicker]="true"
+                  [maxDate]="toMaxDate"
+                  (click)="handleEndDateClick($event)"
+                  [minDate]="filterFromDate?.startDate"
+                  [singleDatePicker]="true"
+                   [showClearButton]="true"
+                   class="form-control with-calendar-icon-forDL"
+                   placeholder="End Date"
+                />
+                <img [src]="'img/calender.svg' | assetUrl" class="cal-icon-dataLogger-forDL" alt="" />
+                </div>
+              </div>
+              <div class="pd-r-0 mb-2 filter-item">
+                <button  class="download-btn-new btn-new" (click)="downloadFaultHistoryDetails();">
+                  <img [src]="'img/download-poc.svg' | assetUrl" class="download-icon" alt="" />
+                  <span class="download-text">Download</span>
+                </button>
+              </div>
+             </div>
+
+              <!-- Right Group -->
+                <div class="right-group">   
+            </div>
+            </div>
+          </div>
+          
+            <!-- Table Section -->
+            <div>
+
+              <lib-data-table-search2 [columns]="customFaultHistoryTableColumns"  [dataSource]="faultHistoryTableDataSource"
+                (onSortTrigger)="onSortFaultHistoryTriggerClicked($event)"
+                (onSearchTrigger)="onSearchFaultHistoryClicked($event)"
+                (rowClicked)="openPanel('FAULT_HISTORY',$event)" 
+                >
+                </lib-data-table-search2>
+              </div>
+         
+  
+            <div class="row-sb vcenter">
+              <h3 *ngIf="!faultHistoryTableDataSource[0] && !fetchingFaultHistoryData" class="p-3 mt-3 data-message text-center">
+                No records found
+              </h3>
+              <div *ngIf="fetchingFaultHistoryData" class="p-3 mt-3 data-message">
+                Please wait, currently fetching fault history data from the server.
+              </div>
+            </div>
+  
+            <!-- <div class="row-sb mt-3 vcenter">
+              <div class="data-container">
+                <div *ngIf="faultHistoryTableDataSource.length > 0" class="page-size-container">
+                  <span class="page-size-title">Row per page</span>
+                  <app-dropdown #dgnRowPerPage (click)="scrollToElement()" id ="dgnRowPerPage" style=" margin-right: 5px; min-width: auto !important;" [options]="pageSizeOptions" [key]="'value'"
+                  (afterSelected)="afterSelectingFaultHistoryPageSize($event)" [value]="selectedFaultHistoryPageSize">
+                  </app-dropdown>
+                </div>
+              </div>
+             
+              <div class="px-3 pd-r-0" *ngIf="FAULT_HISTORY_PAGES > 1">
+                <pagination-poc #dgnFaultHistoryPagination [pageCount]="FAULT_HISTORY_PAGES" [visiblePages]="FAULT_HISTORY_PER_PAGE" 
+                (afterPageSelected)="afterFaultHistoryPageSelected($event)">
+                </pagination-poc>
+              </div>
+            </div> -->
+            <div class="px-3 pd-r-0" *ngIf="faultHistoryTableDataSource.length > 0">
+              <pagination-poc #dgnFaultHistoryPagination [currentPage]="FAULT_HISTORY_CURR_PAGE" [pageCount]="FAULT_HISTORY_PAGES" [visiblePages]="FAULT_HISTORY_PER_PAGE" 
+              (afterPageSelected)="afterFaultHistoryPageSelected($event)" [selectedPageSize]="selectedFaultHistoryPageSize" (afterPageSizeSelected)="afterSelectingFaultHistoryPageSize($event)">
+              </pagination-poc>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  
+    <div id="faultPanel" [ngClass]="{'open': isPanelOpen}" class="fault-panel">
+      <div class="panel-content">
+        <div class="panel-row-head">
+          <div class="fault-code">{{getFaultAdditionalDetails?.faultCd || '-999'}}</div>
+          <img [src]="'img/cancel.svg' | assetUrl" (click)="closePanel()" class="close-btn" />
+        </div>
+        <div class="panel-row">
+          <div class="fault-heading">Source Address</div>
+          <div class="fault-data">{{getFaultAdditionalDetails?.sourceAddress}}</div>
+        </div>
+        <div class="panel-row">
+          <div class="fault-heading">SPN-FMI</div>
+          <div class="fault-data">{{getFaultAdditionalDetails?.spn}}-{{getFaultAdditionalDetails?.fmi}}</div>
+        </div>
+        <div class="panel-row">
+          <div class="fault-heading">Severity</div>
+          <div class="fault-data">{{getFaultAdditionalDetails?.severity ? getFaultAdditionalDetails?.severity : '-'}}</div>
+        </div>
+        <div class="panel-row">
+          <div class="fault-heading">Lamp color</div>
+          <div class="fault-data">{{getFaultAdditionalDetails?.lampColor ? getFaultAdditionalDetails?.lampColor : '-'}}</div>
+        </div>
+        <div class="panel-row">
+          <div class="fault-heading">Lamp Status</div>
+          <div class="fault-data">{{getFaultAdditionalDetails?.lampStatus ? getFaultAdditionalDetails?.lampStatus : '-'}}</div>
+        </div>
+        <div class="panel-row">
+          <div class="fault-heading">Fault Code Description</div>
+          <div class="fault-data">{{getFaultAdditionalDetails?.faultCdDesc ? getFaultAdditionalDetails?.faultCdDesc : '-'}}</div>
+        </div>
+        <div class="panel-row">
+          <div class="fault-heading">Potential Cause</div>
+          <div class="fault-data">{{getFaultAdditionalDetails?.potentialCause ? getFaultAdditionalDetails?.potentialCause : '-'}}</div>
+        </div>
+        <div class="panel-row">
+          <div class="fault-heading">Instructions for Fleet Manager</div>
+          <div class="fault-data">{{getFaultAdditionalDetails?.recommendation ? getFaultAdditionalDetails?.recommendation : '-'}}</div>
+        </div>
+        <div class="panel-row">
+          <div class="fault-heading">Occurrence Date & Time</div>
+          <div class="fault-data">{{getFaultAdditionalDetails?.formattedDate ? getFaultAdditionalDetails?.formattedDate : '-'}}</div>
+        </div>
+        <div class="panel-row">
+          <div class="fault-heading">Trigger Location</div>
+          <div class="fault-data">
+            <div *ngIf="getFaultAdditionalDetails?.triggerLocation?.latitude || getFaultAdditionalDetails?.triggerLocation?.longitude">
+              Latitude: {{getFaultAdditionalDetails?.triggerLocation?.latitude}}
+              Longitude: {{getFaultAdditionalDetails?.triggerLocation?.longitude}}
+            </div>
+            <div *ngIf="!getFaultAdditionalDetails?.triggerLocation?.latitude && !getFaultAdditionalDetails?.triggerLocation?.longitude">-</div>
+          </div>
+        </div>
+        <div class="panel-row">
+          <div class="fault-heading">Current Location</div>
+          <div class="fault-data">
+            <div *ngIf="getFaultAdditionalDetails?.currentLocation?.latitude || getFaultAdditionalDetails?.currentLocation?.longitude">
+              Latitude: {{getFaultAdditionalDetails?.currentLocation?.latitude}}
+              Longitude: {{getFaultAdditionalDetails?.currentLocation?.longitude}}
+            </div>
+            <div *ngIf="!getFaultAdditionalDetails?.currentLocation?.latitude && !getFaultAdditionalDetails?.currentLocation?.longitude">-</div>
+          </div>
+        </div>
+        <div class="panel-row">
+          <div class="fault-heading">Occurrence Count</div>
+          <div class="fault-data">{{getFaultAdditionalDetails?.occurrenceCount}}</div>
+        </div>
+      </div>
+      <ngx-spinner 
+        bdColor="#FFF"
+        color="#3CBD7A"
+        size="default"
+        type="line-scale" 
+        name="fetchFaultDetails" 
+        [fullScreen]="false"
+        >
+        <p class="loader-message">Fetching fault details...</p>
+      </ngx-spinner>
+    </div>
+
+    <ng-container *ngIf="activeSlide == 'Data Export'">
+      <div class="row-sb">
+        <div class="signal-data-container col-md-12">
+          <div class="content-section data-logger-container center-content">
+            <div class="export-data-container">
+              <div class="data-export-title">
+                You can download all the logged J1939 Public raw data in the CSV format for a duration of up to 15 days.
+              </div>
+              <div class="export-data-option">
+                <div class="date-range-picker-container-forDataExport">
+                  <span>Enter a date range</span>
+                  <input type="text"
+                    ngxDaterangepickerMd
+                    [(ngModel)]="dateRange"
+                    (datesUpdated)="dateRangeChanges('signal')"
+                    [showCustomRangeLabel]="true"
+                    [alwaysShowCalendars]="true"
+                    [ranges]="rangesForDataExport"
+                    [linkedCalendars]="true"
+                    [showClearButton]="true"
+                    class="form-control with-calendar-icon-forDL data-export-input"
+                    placeholder="Select Date Range" />
+                  <img [src]="'img/calender.svg' | assetUrl" class="cal-icon-dataLogger-forDL data-export-icon" alt="Calendar Icon" />
+                  <button class="download-btn" (click)="onDataExportClick('signal')">
+                    <span class="download-text">Download</span>
+                  </button>
+                </div>
+                <hr>
+                <div class="export-data-container">
+                  <div class="data-export-title">
+                    You can download all the logged GPS data in the CSV format for a duration of up to 15 days.
+                  </div>
+                  <div class="export-data-option">
+                    <div class="date-range-picker-container-forDataExport">
+                      <span>Enter a date range</span>
+                      <input type="text"
+                        ngxDaterangepickerMd
+                        [(ngModel)]="dateRangeGPS"
+                        (datesUpdated)="dateRangeChanges('gps')"
+                        [showCustomRangeLabel]="true"
+                        [alwaysShowCalendars]="true"
+                        [ranges]="rangesForDataExportGPS"
+                        [linkedCalendars]="true"
+                        [showClearButton]="true"
+                        class="form-control with-calendar-icon-forDL data-export-input"
+                        placeholder="Select Date Range" />
+                      <img [src]="'img/calender.svg' | assetUrl" class="cal-icon-dataLogger-forDL data-export-icon" 
+                      alt="Calendar Icon" />
+                      <button   class="download-btn" (click)="onDataExportClick('gps')">
+                        <span class="download-text">Download</span>
+                      </button>
+                    </div>
+                   
+                   </div>
+                </div>
+               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="activeSlide == 'Vehicle Analytics'">
+      <div class="main-container chart-container">
+      <div class="date-range-picker-container">
+        <span> Select date range</span>
+       
+        <input type="text"
+             ngxDaterangepickerMd
+             (datesUpdated)="onDateRangeSelected($event)"
+             [(ngModel)]="selectedDateRange"
+             [showCustomRangeLabel]="true"
+             [alwaysShowCalendars]="true"
+             [ranges]="ranges"
+             [linkedCalendars]="true"
+             [showClearButton]="true"
+             class="form-control with-calendar-icon-forDL"
+             placeholder="Select Date Range"/>
+             <img [src]="'img/calender.svg' | assetUrl" class="cal-icon-dataLogger-forDL" alt="" />
+    </div>
+    
+  
+      <!-- Line Chart -->
+      <div *ngIf="!isGraphLoaded" id="lineChartContainer" class="chart"></div>
+    
+  
+      <hr *ngIf="!isGraphLoaded">
+  
+    
+      <!-- Dual Axes Chart: Line and Bar -->
+      <highcharts-chart *ngIf="!isGraphLoaded"
+        [Highcharts]="Highcharts"
+        [options]="chartOptions"
+        style="width: 100%; height: 250px; display: block;"
+      ></highcharts-chart>
+      </div>
+    </ng-container>
+
+  </div>
+  <ng-template #connectionInfo class="info-popup-class">
+    <span class="info-icon-popup-label-span"> 
+        <span>Did not receive valid GPS signal post <br> {{lastValidLocationTime}}</span>
+        <br />
+    </span>
+  </ng-template>
+</listing-content-area-poc>

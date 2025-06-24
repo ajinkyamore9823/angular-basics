@@ -1,0 +1,100 @@
+.header-cell {
+  color: var(--application-table-header-text-color);
+  background-color: var(--application-table-header-background);
+  font-family: var( --application-primary-font-medium);
+  padding: 0px 10px;     
+  line-height: 15px;
+  padding-top: 5px;
+}
+
+.table-cell {
+  font-family: var( --application-primary-font-regular);    
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 5px 10px 0px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-row {
+  background: var(--application-table-header-background);
+  border-bottom: none; 
+  margin: 0px;
+  align-items: normal;
+}
+ 
+.data-row {
+  margin: 0px;
+  border-bottom: 1px solid var(--application-table-row-border);
+}
+
+.no-data-message {
+  color: var(--application-text-color);
+  font-family: var(--application-primary-font-regular);
+}
+
+.data-container {
+  display: flex;
+  align-items: center; /* Vertically align the contents */
+}
+
+.page-size-container {
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  
+  .page-size-title {  
+    font-family: var(--application-primary-font-regular);
+    margin-right: 10px;
+  }
+}
+
+.pagination-size {
+  font-family: var(--application-primary-font-regular);
+}
+
+.pagination-dropdown-css {
+  margin-right: 5px !important; 
+  min-width: auto !important;
+}
+
+:host::ng-deep #rowPerPageRef .menu-container {
+  padding: 0.3em 0.5em !important;
+  min-width: 68px !important;
+  height: 32px !important;
+}
+
+:host::ng-deep #rowPerPageRef .menu-option-wrapper button {
+  // height: 32px !important;
+  // line-height: 32px !important;
+}
+
+.sort-icon {
+  width: 16px;
+  height: 16px;
+  margin: 0px 0px 4px 8px;
+}
+
+.menu-border-css {
+  border-bottom: 1px solid var(--application-table-row-border) !important;
+}
+
+::ng-deep .mat-menu-panel.ota-history-menu {
+  background: #FFF !important;
+  width: 140px !important;
+  overflow-x: hidden !important;
+}
+
+::ng-deep .mat-menu-panel.ota-history-menu .mat-menu-item {
+  display: flex !important;
+  align-items: center !important;
+  min-width: 140px !important;
+}
+
+.filter-btn {
+  color: var(--primary-button-text-color) !important;
+}
+.filter-text {
+  margin-left: 10px;
+}

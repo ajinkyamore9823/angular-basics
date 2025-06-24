@@ -1,0 +1,258 @@
+<base-layout pageTitle="OTA Software Updates"  breadcrumb="OTA Software Updates > {{activeTab}}" >
+    <div class="container-fluid container-fluid-wrapper">
+                    <div class="tab-wrapper">
+                        
+                        <div class="">
+                            <div class="tab-wrapper-outer">
+                                <div class="tab-wrapper-inner">
+                                    <div class="main-container">
+                                        <div class="button-container btn-container">
+                                    <div class="tabs-div">
+                                            <div class="device-tabs">
+                                                <tabs-poc [tabs]="tabOptions.tabs" [mainContentOptions]="tabOptions" [active]="activeTab" (afterTabSelected)="afterTabSelected($event)">
+                                             </tabs-poc>
+                                              </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="campaign-container table-container" [ngClass]="{'scm-tab': activeTab === SCM_TAB}"> 
+
+                              <div class="campaign-container">
+                                <div class="row-sb p-3 vcenter campaign-details-container">
+                                    <div class="campaign-details">
+                                        <div class="campaign-status-cards">
+                                            <div class="campaign-card">
+                                                <div class="image-container">
+                                                    <img [src]="'img/total-tcu.svg' | assetUrl" alt="Total Campaigns">
+                                                </div>
+                                                <div class="text-container">
+                                                    <div class="details-value">{{totalTcuCampaign?totalTcuCampaign:0}}</div>
+                                                    <div class="details-heading">{{ activeTab === 'TCU' ? 'Total No. of TCUs' : 'Total No. of Vehicles' }}</div>
+                                                </div>
+                                            </div>
+                                            <div class="campaign-card">
+                                                <div class="image-container">
+                                                    <img [src]="'img/Up-to-date.svg' | assetUrl" alt="Created">
+                                                </div>
+                                                <div class="text-container">
+                                                    <div *ngIf="activeTab===SCM_TAB" class="details-value">{{softwareTcuCounts?.installedCount?softwareTcuCounts?.installedCount:0}}</div>
+                                                    <div *ngIf="activeTab===TCU_TAB" class="details-value">{{softwareTcuCounts?.upToDateCount?softwareTcuCounts?.upToDateCount:0}}</div>
+                                                    <div class="details-heading">Up to date</div>
+                                                   
+                                                </div>
+                                            </div>
+                                            <div *ngIf="activeTab===TCU_TAB" class="campaign-card">
+                                                <div class="image-container">
+                                                    <img [src]="'img/need-update.svg' | assetUrl" alt="In Progress">
+                                                </div>
+                                                <div class="text-container">
+                                                    <div class="details-value">
+                                                        {{softwareTcuCounts?.needUpdateCount?softwareTcuCounts?.needUpdateCount:0}}
+                                                    </div>
+                                                    <div class="details-heading">Need Update</div>
+                                                </div>
+                                            </div>
+
+                                      
+                                          <div  *ngIf="activeTab===SCM_TAB" class="campaign-card">
+                                            <div class="image-container">
+                                                <img [src]="'img/waiting-aaproval.svg' | assetUrl" alt="Rejected">
+                                            </div>
+                                            <div class="text-container">
+                                                <div class="details-value">{{softwareTcuCounts?.waitingForApproval
+                                                    ?softwareTcuCounts?.waitingForApproval:0}}</div>
+                                                <div class="details-heading">Waiting for Approval</div>
+                                                
+                                            </div>
+                                        </div>
+                                            <div class="campaign-card">
+                                                <div class="image-container">
+                                                    <img [src]="'img/In-progress2.svg' | assetUrl" alt="Finished">
+                                                </div>
+                                                <div class="text-container">
+                                                    <div class="details-value">{{softwareTcuCounts?.inProgressCount?
+                                                      softwareTcuCounts?.inProgressCount:0}}</div>
+                                                    <div class="details-heading">In progress</div>
+                                                   
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="campaign-card">
+                                                <div class="image-container">
+                                                    <img [src]="'img/Interrupted.svg' | assetUrl" alt="Rejected">
+                                                </div>
+                                                <div class="text-container">
+                                                    <div class="details-value">{{softwareTcuCounts?.interruptedCount
+                                                        ?softwareTcuCounts?.interruptedCount:0}}</div>
+                                                    <div class="details-heading">Interrupted</div>
+                                                    
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                               
+                                </div>
+                            </div>
+                            <div  *ngIf="activeTab===SCM_TAB" class="main-container2">
+                              <div>
+                              <div class="button-container btn-container">
+                          <div class="main-container3">
+                                  <div class="device-tabs">
+                                     <div style="display: flex;" >
+                              <span class='fleet-heading'>Auto Approval Status:</span>
+                              <div>
+                              <span class='fleet-status'>Enabled:</span>
+                              <span class='fleet-heading'>{{autoApprovalEnabledCount}}</span>
+                            </div>
+                            <div>
+                              <span class='fleet-status'>Disabled:</span>
+                              <span class='fleet-heading'>{{autoApprovalDisabledCount}}</span>
+                            </div>
+                            </div>
+                                  </div>
+                                  </div>
+                                    <div class="search-tab">
+                                    <div class="btn-div">
+                                      <button [disabled]="isenabled" (click)="onApprovalTypeChange('Enable')" class="button cancel-btn">Enable Auto Approval</button>
+                                      <button [disabled]="isdisabled" (click)="onApprovalTypeChange('Disable')" class="button cancel-btn">Disable Auto Approval</button>
+                                      <button  *hasPermission="customerApproval" [disabled]="approveEnable" class="approve-button"  (click)="onApprovebuttonclicked()">
+                                        <span class="btn-outline-secondary"
+                                       [ngbPopover]="infoicon" triggers="mouseenter:mouseleave"  popoverClass="my-info-class" container="body">
+                                      <mat-icon class="white-icon">info_outlined</mat-icon>
+                                       </span>       
+                                        Approve OTA</button>
+                                  </div>     
+                                    <ng-template #infoicon>
+                                      <div>
+                                        <div>Use the checkbox to select the vehicles for campaign approval</div>
+                          
+                                      </div>
+                                    </ng-template>
+                                  </div>
+                              </div>
+                            </div>
+                          </div>
+
+
+                          <div *ngIf="activeTab===TCU_TAB" class="main-container2">
+                            <div class="button-container btn-container">
+                        <div class="tabs-div">
+                                <div class="device-tabs">
+                                  <div class='vehicle-count'>{{totalTcuCampaign?totalTcuCampaign:0}} Vehicles</div> 
+                                  </div>
+                                </div>
+                                  <div class="search-tab">
+                                  <div class="current-status">
+                                    <app-select-search
+                                    [dropdownName]="'Current Status'"
+                                    [key]="'key'"
+                                    [value]="selectedLabel"
+                                    [isSelectAll]="false"
+                                    [options]="campaignOptions"
+                                    [valueKey]="'key'"
+                                    (afterSelected)="afterSelectingDropdown($event)"
+                                    [isCheckbox]="false"
+                                    [isSearch]="true"
+                                    [label]="selectedLabel"
+                                    [saveCancelBtn]="true"
+                                    [showSelectAll]="false"
+                                    [showLabel]="true"
+                                  >
+                                  </app-select-search>
+                                </div>     
+                            </div>
+                            </div>
+                        </div>
+
+                        <div>
+                          <lib-data-table-search2 #otaclear [columns]="customColumns" [childDataSource]="childTableData" [selection]="selection.selected" [dataSource]="OtaTcuDataSource"
+                          (rowClicked)="campaignRowClicked($event)"
+                          (releaseNoteClicked)="onReleaseNoteClicked($event)"
+                          (releaseNoteChildClicked)="onReleaseNoteClicked($event)"
+                          (statusHistoryClicked)="onStatusHistoryClicked($event)"
+                          (onSortTrigger)="onSortTriggerClicked($event)"
+                          (onSearchTrigger)="onSearchTriggerClicked($event)"
+                          (singleCheckboxClicked)="onSingleCheckboxClicked($event)"
+                          (onSelectAllCheckboxClicked)="onSelectAllCheckboxClicked($event)"
+                          (approvalTypeFilterChange)="onApprovalTypeFilterChange($event)"
+                          [scroll]=true
+                          [accordian]="accordianTable"
+                          (expandRowClick)="expandRowClicked($event)"
+                          (selectedSearchCriteriaClicked)="selectedSearchCriteriaClicked($event)"
+                          >
+                         </lib-data-table-search2>
+                                
+                                <h3 *ngIf="isFetchingData" class="p-1 px-5 no-records-found">
+                                    Please wait, currently fetching software campaign list from the server.
+                                </h3>
+                                <h3 *ngIf="!isFetchingData && !OtaTcuDataSource[0]" 
+                                class="p-1 px-5 no-records-found">
+                                    No records found
+                                </h3>
+
+                            <div>
+                              <pagination-poc #otaTcu [currentPage]="CURR_PAGE" [pageCount]="PAGES" [visiblePages]="PER_PAGE" (afterPageSelected)="afterPageSelected($event)"
+                              (afterPageSizeSelected)="afterSelectingPageSize($event)">
+                              </pagination-poc>
+                            </div>
+                        </div>
+                         
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 bb">
+                      <mat-sidenav-container
+                        class="example-sidenav-container flow-a"
+                        [style.marginTop.px]="true ? 56 : 0"
+                      >
+                        <mat-sidenav
+                          class="sidenav-content mat-sidenav"
+                          #snav
+                          [mode]="'over'"
+                          [fixedInViewport]="true"
+                          [fixedTopGap]="0"
+                          [fixedBottomGap]="0"
+                          position="end"
+                          class="row"
+                        >
+                          <mat-nav-list>
+                            <div *ngIf="loadingStatusHistory">
+                              <div class="OTAStatusheading">Status History</div>
+                              <small> Please wait, currently we are fetching data... </small>
+                            </div>
+                            <div *ngIf="!loadingStatusHistory" class="history-side-nav">
+                              <div class="OTAStatusheading">Status History</div>
+                              <div class="statusBlock">
+                                <!-- <div class="statusHeading">Campaign History</div> -->
+                                <div class="statusConatainer">
+                                  <div
+                                    [ngStyle]="{ height: getHeight(campaignHistory) }"
+                                    class="timeline-connection"
+                                  ></div>
+                                  <div *ngFor="let history of campaignHistory" class="status">
+                                    <div>
+                                      <img [src]="history?.icon | assetUrl" alt="img" />
+                                    </div>
+                                    <div class="eachStatus">
+                                      {{ history?.statusMessage
+                                      }}{{ history.date ? "," : "" }} &nbsp;
+                                    </div>
+                                    <div class="date-text">{{ history?.date }}</div>
+                                  </div>
+                                </div>
+                              </div>
+                              
+                            </div>
+                            <div class="close-btn-container">
+                              <button (click)="snav.toggle()" class="close-btn">Close</button>
+                            </div>
+                          </mat-nav-list>
+                        </mat-sidenav>
+                      </mat-sidenav-container>
+                    </div>              
+    </div>
+
+</base-layout>

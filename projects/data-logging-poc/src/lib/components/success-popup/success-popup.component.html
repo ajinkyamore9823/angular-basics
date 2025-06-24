@@ -1,0 +1,19 @@
+<div class="row-content">
+    <div *ngIf="!data.isError" class="container mb-4 container-f">
+        <img class="container-f-2"  [src]="'img/success-new.svg' | assetUrl"
+            mattooltip="Redirect to Device Monitoring" mattooltipposition="right" mattooltiphidedelay="200">
+    </div>
+    <div *ngIf="data.isError" class="container mb-4 cont-vc"
+        >
+        <img class="image-cl"  [src]="'img/icon/cancel.svg' | assetUrl"
+            mattooltip="Redirect to Device Monitoring" mattooltipposition="right" mattooltiphidedelay="200">
+    </div>
+    <div  class="row-mn">
+        <div *ngIf="!data.isError" class="row-nm">
+            {{data.message}}
+        </div>
+        <div *ngIf="data.isError" class="row-nm">
+            {{data.message}}
+        </div>
+    </div>
+</div>

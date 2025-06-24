@@ -1,0 +1,72 @@
+.label {
+    font-family: var(--application-primary-font-regular);
+    color: #BBBDC0;
+}
+
+.label-text {
+    font-family: var(--application-primary-font-regular);
+}
+
+.divider {
+    position: absolute;
+    width: 90%;
+    left: 25px;
+    color: rgba(109, 110, 112, .33);
+    border: 1px solid rgba(109, 110, 112, 0.4);
+}
+
+::ng-deep .cancelBtn button {
+    background-color: #202e3800 !important;
+    border: 1px solid #d9dbcc;
+    border-radius: 10px;
+}
+
+.row-content {
+    position: relative;
+    border: solid 1px#009AFF;
+    border-radius: 20px;
+    background-color: var(--application-background-color-layer-3);
+    box-shadow: 0 0 32px 8px rgba(0, 151, 255, 0.32);
+    padding: 1em 0px;
+    color: #FFF;
+    position: relative;
+}
+
+.container-f {
+    width: 410px;
+    height: 129px;
+    text-align: center;
+    margin-bottom: 0px !important;
+}
+
+.container-f-2 {
+    cursor: pointer;
+    width: 100px;
+    height: 100px;
+}
+
+.cont-vc {
+    width: 410px;
+    height: 129px;
+    text-align: center;
+    margin-bottom: 0px !important;
+}
+
+.image-cl {
+    cursor: pointer;
+    width: 100px;
+    height: 100px;
+}
+
+.row-mn {
+    margin-top: 0px !important;
+    text-align: center;
+    margin-bottom: 9px;
+    padding: 10px;
+}
+
+.row-nm {
+    font-family: var(--application-primary-font-regular);
+    font-style: normal;
+    line-height: 23px;
+}

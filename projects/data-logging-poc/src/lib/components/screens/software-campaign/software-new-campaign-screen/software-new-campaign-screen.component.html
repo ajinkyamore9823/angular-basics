@@ -1,0 +1,320 @@
+<base-layout pageTitle="Software Campaign Management" [breadcrumb]="'Software Campaign Management > New Campaign'">
+  <div class="container-fluid">
+    <creation-content-area [contentOptions]="contentOptions" id="setWdt">
+      <div class="row-vc">
+        <div *ngIf="activeTab === 'Software Package'">
+
+          <br /><br /><br />
+          <div class="select-package-message-outer-1">
+            <div class="select-package-message">Please select the package and device to create a campaign</div>
+          </div>
+        </div>
+
+        <div *ngIf="activeTab === 'Accelera Model'"></div>
+
+        <div *ngIf="activeTab === 'Campaign'"></div>
+        <app-scrollabel-tabs #child #forCampBtnValue class="scrollable-tab-center" [showBtn]="false"
+          [scrollable]="false" [tabs]="tabs" (emitSelectedTab)="selectedTab($event)"
+          (tabsftCampValue)="checkTabAfterValue($event)">
+        </app-scrollabel-tabs>
+      </div>
+
+      <div *ngIf="activeTab === 'Campaign'" class="campaign-tab">
+        <div class="container-fluid px-5">
+          <!-- Content for the Campaign tab component -->
+          <lib-create-software-campaign [data]="createCampaignPayload" [selectedDevicesCount]="selectedDevicesCount"
+            (onCreateCampaignClicked)="createCampaign()"
+            [selectedDeviceIds]="createCampaignData.devices"></lib-create-software-campaign>
+        </div>
+      </div>
+
+      <div *ngIf="activeTab === 'Software Package'">
+        <div class="">
+          <div class="package-tab-wrapper">
+            <div class="py-4">
+              <div class="package-tab-wrapper-inner">
+                <lib-data-table-search2  [columns]="customColumns" [searchTextRetain]='searchRetain' [dataSource]="packageDataSource"
+                (packageSelectedEvent)="packageSelectedEvent($event)"
+                (onSortTrigger)="onSortTriggerClicked($event)"
+                (onSearchTrigger)="onSearchTriggerClicked($event)"
+                  >
+                  </lib-data-table-search2>
+                <h3 *ngIf="isLoading" class="p-1 px-3 align-content-center">
+                  Please wait, currently fetching software packages from the
+                  server.
+                </h3>
+                <h3 *ngIf="!isLoading && packageDataSource.length === 0" class="p-1 px-5 align-content-center">
+                  No records found
+                </h3>
+                <!-- <div class="row-sb pt-3 pb-3 vcenter">
+                  <div class="container mr0">
+                    <div class="page-size-container">
+                      <span class="page-size-title">Row per page</span>
+                      <app-dropdown class="page-size-dropdown" #dgnRowPerPage id="dgnRowPerPage"
+                        [options]="pageSizeOptions" [key]="'value'" (afterSelected)="afterSelectingPageSize($event)"
+                        [value]="selectedPageSize">
+                      </app-dropdown>
+                    </div>
+                  </div>
+                  <div *ngIf="PAGES > 1">
+                    <pagination-poc #newCamp [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                      (afterPageSelected)="afterPageSelected($event)">
+                    </pagination-poc>
+                  </div>
+                </div> -->
+                <div *ngIf="PAGES > 1">
+                  <pagination-poc #newCamp [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                    (afterPageSelected)="afterPageSelected($event)" (afterPageSizeSelected)="afterSelectingPageSize($event)"
+                   >
+                  </pagination-poc>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="activeTab === 'Accelera Model'">
+        <div class="">
+          <div class="package-tab-wrapper">
+            <div class="">
+              <div class="row1">
+                <div class="px-0 col-md-4 device-tab-left-colmn">
+                 <div class="device-tab-left-colmn-inner">
+                  <div class="dropdown-section-border">
+                    <div class="dropdown-section-label">
+                      Accelera Model<span class="asterisk">*</span>
+                    </div>
+                    <div id="last_name" class="form-control">
+                      {{selectedVehicleType}}
+                    </div>
+                  </div>
+                  <div class="dropdown-section-border">
+                    <div class="dropdown-section-label">
+                      Component Type<span class="asterisk">*</span>
+                    </div>
+                    <div id="last_name" class="form-control">{{selectedDeviceType}}</div>
+                  </div>
+                  <div class="dropdown-section-border">
+                    <div class="dropdown-section-label">
+                      Customer Name<span class="asterisk">*</span>
+                    </div>
+                    <div class="dropdown-container">
+                      <app-dropdown  #ota1  id="ota1"
+                        [options]="companyGroup"
+                        [key]="'companyGroupName'"
+                        [value]="selectedCompany"
+                        (afterSelected)="afterCompanySelected($event)"
+                        >
+                      </app-dropdown >
+
+                    
+
+                      <app-select-search  #ota id="ota" class="override-style"
+                      [dropdownName]="'Select'"
+                      [key]="'name'"
+                      [options]="selectedCompantlist"
+                      [valueKey]="'name'"
+                      (afterSaving)="afterSelectingCompanylist($event)"
+                      (afterClosing)="afterClosingCompanylist($event)"
+                      [isSearch]="true"
+                      [saveCancelBtn]="true"
+                      [showSelectAll]="true"
+                      [showLabel]="true"
+                      [isCheckbox]="true"
+                      >
+                    </app-select-search>
+                    </div>
+                  </div>    
+                 </div>
+                  <!-- <div *ngIf="
+                      selectedDevice === 'Device Groups' &&
+                      listOptions.list.length > 0
+                    " class="device-tab-bg">
+                    <div>
+                      <lib-config-listing-sidebar [listOptions]="listOptions">
+                      </lib-config-listing-sidebar>
+                    </div>
+                  </div> -->
+                  <div class="device-tab-right-colmn-inner">
+                    <!-- Search Bar -->
+                    <div class="search-wrapper">
+                      <input class="search-input" placeholder="Enter Search Here" type="search" [(ngModel)]="searchModel"
+                        (ngModelChange)="updateSearchModel($event)" />
+                      <img *ngIf="!searchModel" class="search-icon" [src]="'img/search-icon.svg' | assetUrl" alt="search-icon" />
+                    </div>
+                    <div class="img-wrapper ">
+                      <div class="padding-0" mat-button (click)="changeView('grid')" [ngStyle]="">
+                        <img *ngIf="showView != 'grid'" [src]="'img/grid-deselected.svg' | assetUrl" alt="Globe Icon" />
+                        <img *ngIf="showView == 'grid'" [src]="'img/grid-selected.svg' | assetUrl" alt="Globe Icon" />
+                      </div>
+                      <div class="padding-0" mat-button (click)="changeView('list')" [ngStyle]="">
+                        <img *ngIf="showView != 'list'" [src]="'img/list-deselected.svg' | assetUrl" alt="Globe Icon" />
+                        <img *ngIf="showView == 'list'" [src]="'img/list-selected.svg' | assetUrl" alt="Globe Icon" />
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+                <div class="over-auto">
+                  
+                  <div class="example-container" [class.example-is-mobile]="true">
+                    <div class="col-md-12 vehicles-found">
+                     
+                     <div class="vehicle-count-select-row">
+                      <div class="col-md-4 mr-3 no-device-found">
+                        {{ totalCheckedVehicles?.length }} out of {{ totalVehicles.length }} selected
+                      </div>
+                      <div>
+                        <button 
+                        class="col-md-2 underline-button" 
+                        mat-stroked-button 
+                        color="primary" 
+                        (click)="toggleSelectAll()">
+                        {{ isAllSelected ? 'Deselect All' : 'Select All' }}
+                      </button>
+                      </div>
+                     </div>
+
+                      <!--  -->
+                      <div class="col-md-6" *ngIf="devicesForFilter.length > 0">
+                        <div class="filter-btn-wrapper" *ngIf="showView == 'map'"></div>
+                        <app-dropdown [options]="sortOptions" [key]="'key'"
+                          (afterSelected)="afterSelectingSortParams($event)" [value]="'Sort by'"
+                          class="filterSelect col-md-4 filter-select-dropdown" *ngIf="showView != 'map'">Sort by
+                        </app-dropdown>
+                        <app-select-search *ngIf="showView !== 'list' && showView !== 'map'"
+                          [dropdownName]="'Data View'" class="filter-select-dropdown6" [options]="selectCols"
+                          [key]="'name'" [isSelectAll]="false" [valueKey]="'value'"
+                          (afterSelected)="afterColSelect($event)" [selectedLabel]="'Data View'" [isSearch]="true"
+                          [isCheckbox]="true" class="filterSelect2 col-md-6" [maxSelection]="2" [showSelectAll]="false"
+                          [searchPlaceholder]="'Select max 2 properties'">Data View</app-select-search>
+                      </div>
+                    </div>
+                    <div class="col-md-12">
+                      <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
+                        <!-- <mat-sidenav #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0"
+                          [fixedBottomGap]="0" position="end" class="row">
+                          <mat-nav-list>
+                            <div id="test1">
+                              <div class="devices-count">
+                                {{ totalCheckedVehicles?.length }} selected vehicles
+                                <span class="toolbar-filler toolbar-filler1"></span>
+                                <button mat-icon-button (click)="snav.toggle() && snavClosed()"
+                                  class="mat-icon-button sidenav-toggle-button close-btn" [hidden]="!snav.opened">
+                                  <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
+                                </button>
+                              </div>
+                              <mat-divider></mat-divider>
+                              <div class="search-wrapper-outer">
+                                <div class="search-wrapper search-wrapper-inner">
+                                  <input class="search-input" placeholder="Enter Search Here" type="search"
+                                    [(ngModel)]="searchSelectedModel" (ngModelChange)="
+                                      updateSelectedSearchModel($event)
+                                    " />
+                                  <img class="search-icon" [src]="'img/search-icon.svg' | assetUrl" alt="search-icon" />
+                                </div>
+                                <app-dropdown class="sort-by-app-dropdown" [options]="sortOptions" [key]="'key'"
+                                  (afterSelected)="
+                                    afterSortTypeSelected($event)
+                                  " [value]="'Sort by'">Sort by
+                                </app-dropdown>
+                              </div>
+                            </div>
+                            <div *ngIf="showView == 'grid' || showView == 'list'" class="row row-1" id="test2">
+                              <ng-container
+                                *ngIf="!searchSelectedModel?.length || selectedFilteredVehicles?.length; else notFound">
+                                <div *ngFor="
+                                let one of selectedFilteredVehicles || totalCheckedVehicles
+                              " class="col-md-4 mt-2 mb-2">
+                                  <lib-vehicle-card [one]="one" (onSelectVehicle)="onSelectVehicle(one)"
+                                    [dataViewOptions]="cols" [showVehicle]="true" [showVin]="true"
+                                    [devicesForDeviceType]="one?.devices" (onToggleDevices)="onToggleDevices($event)"
+                                    [selectedVehicleView]="true"></lib-vehicle-card>
+                                </div>
+                              </ng-container>
+                              
+                              <ng-template #notFound>
+                                <div class="ml-15">
+                                  0 vehicles found
+                                </div>
+                              </ng-template>
+                            </div>
+                          </mat-nav-list>
+                        </mat-sidenav> -->
+
+                        <mat-sidenav-content class="sidenav-content">
+                          <div *ngIf="showView == 'grid'" class="row card-section">
+                            <ng-container *ngIf="totalVehicles.length && (!searchModel?.length || selectedVehicleView?.length); else notFound">
+                              <div *ngFor="
+                                let one of selectedVehicleView || vehicles
+                              " class="vehicle-card-container">
+                                <lib-vehicle-card [one]="one" (onSelectVehicle)="onSelectVehicle(one)"
+                                  [dataViewOptions]="cols" [showVehicle]="true" [showVin]="true"
+                                  [devicesForDeviceType]="one?.devices"
+                                  (onToggleDevices)="onToggleDevices($event)"></lib-vehicle-card>
+                              </div>
+                            </ng-container>
+                            <ng-template #notFound>
+                              <div class="ml-15">
+                                No data to display
+                              </div>
+                            </ng-template>
+                            <div *ngIf="!selectedVehicleType">
+                              <div class="msg-area">
+                                <div class="msg-area-inner">
+                                  <img [src]="'img/no_devices.svg' | assetUrl" />
+                                  <br />
+                                  <div class="msg-area-body">
+                                    Please select vehicle type <br />
+                                    Try filters to view all the vehicles list.
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div *ngIf="showView == 'list'" class="row">
+                            <ng-container *ngIf="totalVehicles.length && (!searchModel?.length || selectedVehicleView?.length); else notFound">
+                              <lib-multi-select-table-vehicle [showCheckbox]="showMtCheckbox"
+                                [rows]="selectedVehicleView || vehicles" [selected]="checkedVehicles"
+                                (onCheckBoxClicked)="onCheckBoxClicked($event)" [showCampaignVehicle]="true"
+                                (onToggleDevices)="onToggleDevices($event)"></lib-multi-select-table-vehicle>
+                            </ng-container>
+                            <ng-template #notFound>
+                              <div class="ml-15">
+                                No data to display
+                              </div>
+                            </ng-template>
+                          </div>
+                        </mat-sidenav-content>
+                      </mat-sidenav-container>
+                    </div>
+                  </div>
+
+                  <div *ngIf="showView == 'map'">
+                    <div class="map-view-area">
+                      <div class="map-container-ota-group" (resized)="onResized($event)">
+                        <div id="geoFenceMap"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div *ngIf="CARD_PAGES > 1 && !selectedVehicleView" class="row-sb p-3 vcenter pagination-wrapper">
+                  <div>
+                    <div class="page-item act-btn"></div>
+                  </div>
+                  <div class="px-3" *ngIf="CARD_PAGES > 1 && !selectedVehicleView">
+                    <pagination-poc [visiblePages]="CARD_PER_PAGE" [pageCount]="CARD_PAGES" [currentPage]="CARD_CURR_PAGE"
+                      (afterPageSelected)="afterPageSelectedCard($event)">
+                    </pagination-poc>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </creation-content-area>
+  </div>
+</base-layout>
