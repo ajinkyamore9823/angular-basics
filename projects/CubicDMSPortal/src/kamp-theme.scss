@@ -1019,6 +1019,12 @@ input[type=checkbox]:checked {
   }
 }
 
+.select-search-height {
+  .menu-container {
+    height: 45px !important;
+  }
+}
+
 .popover {
   border: 1px solid var(--application-primary-color);
 }
