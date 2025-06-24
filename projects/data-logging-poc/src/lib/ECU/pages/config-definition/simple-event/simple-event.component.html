@@ -1,0 +1,577 @@
+<div>
+  <app-header />
+  <app-breadcrumb [title]="screenName" [breadcrumb]="breadcrumbMenu" />
+  <div class="card-container-sample bgColor3">
+    <div class="row-div-simple">
+      <label class="txtColorPrimary" for="title">{{
+        "breadcrumb.SIMPLE_EVENT" | translate
+      }}</label>
+
+      <div class="buttons-div">
+        <div class="searchWidth">
+          <app-kpit-input
+            [name]="'search'"
+            [placeHolder]="'simpleEvent.search' | translate"
+            [type]="'text'"
+            [icon]="assetsIcon?.search"
+            [iconVisible]="true"
+            [customClass]="'bgColor '"
+            (textChange)="onSearchEvent($event)"
+          />
+        </div>
+
+        <app-kpit-button
+          [buttonClass]="
+            !permission_add ? 'button-disable' : 'icon-button buttonBorderFocus'
+          "
+          [imgIcon]="true"
+          [icon]="assetsIcon?.plus"
+          [tooltip]="'common.add'"
+          [toolTipShow]="true"
+          (buttonClick)="onClickModal()"
+          [disabled]="!permission_add"
+        />
+        <app-kpit-button
+          [buttonClass]="
+            !permission_delete
+              ? 'button-disable'
+              : 'icon-button buttonBorderFocus'
+          "
+          [imgIcon]="true"
+          [icon]="assetsIcon?.minus"
+          [tooltip]="'common.delete'"
+          [toolTipShow]="true"
+          (buttonClick)="confirmDeleteModal()"
+          [disabled]="!permission_delete"
+        />
+        <app-kpit-button
+          [buttonClass]="
+            !form.dirty
+              ? 'icon-button button-disable'
+              : 'icon-button buttonBorderFocus'
+          "
+          [imgIcon]="true"
+          [icon]="assetsIcon?.close"
+          [tooltip]="'common.discard'"
+          [toolTipShow]="true"
+          (buttonClick)="confirmDiscard()"
+        />
+        <app-kpit-button
+          [buttonClass]="
+            !form.dirty
+              ? 'icon-button button-disable'
+              : 'icon-button buttonBorderFocus'
+          "
+          [imgIcon]="true"
+          [icon]="assetsIcon?.save"
+          [tooltip]="'common.save'"
+          (buttonClick)="onUpdateMultipleEvent()"
+          [toolTipShow]="true"
+        />
+      </div>
+    </div>
+    <div class="grid-wrapper bgColor borderGray" style="height: 85%">
+      <ag-grid-angular
+        style="width: 100%; height: 100%; border: none"
+        class="ag-theme-quartz"
+        [gridOptions]="gridOptions"
+        [rowSelection]="rowSelection"
+        (gridReady)="onGridReady($event)"
+        [suppressMovableColumns]="true"
+        [suppressRowClickSelection]="true"
+      />
+    </div>
+    <!-- Add PaginationComponent below the grid -->
+    <app-pagination
+      [totalItems]="totalItems"
+      [currentPage]="currentPage"
+      [disableClass]="loading.eventLoading"
+      (pageChanged)="onPageChanged($event)"
+    />
+  </div>
+  <app-modal
+    [titles]="!editEvent ? modalTitles : updateTitle"
+    *ngIf="modalService.addDefState$ | async as addDefState"
+    [closeFn]="closeAddDefModal"
+  >
+    <form [formGroup]="form" #dorpDown>
+      <div class="form-input">
+        <label for="title"
+          >{{ "simpleEvent.addEvent.eventId" | translate }}
+          <label for="title" class="required-star">*</label></label
+        >
+
+        <input
+          #firstInput
+          [class]="'bgColor3'"
+          class="form-control"
+          [placeholder]="'simpleEvent.addEvent.eventId' | translate"
+          type="text"
+          formControlName="eventId"
+          [ngClass]="{ borderError: submitted && f['eventId'].errors }"
+          [readonly]="editEvent"
+          [class.disable-input]="editEvent"
+        />
+        <div
+          *ngIf="submitted && f['eventId'].errors"
+          class="required-field"
+          style="margin-top: 10px"
+        >
+          <div
+            *ngIf="
+              f['eventId'].errors['required'] ||
+              f['eventId'].errors['isOnlyWhiteSpace']
+            "
+          >
+            {{ "simpleEvent.addEvent.eventId" | translate }}
+            {{ "common.isRequired" | translate }}
+          </div>
+          <div *ngIf="f['eventId'].errors['pattern']">
+            {{ "addConfig.modal.symbolNotAllow" | translate }}
+          </div>
+
+          <div *ngIf="f['eventId'].errors['maxLengthExceeded']">
+            {{ "addConfig.modal.maxLength" | translate }}
+          </div>
+          <div *ngIf="f['eventId'].errors['invalidEventId']">
+            {{ "simpleEvent.addEvent.eventIdError" | translate }}
+          </div>
+        </div>
+      </div>
+
+      <div class="form-input">
+        <label for="desc">{{ "simpleEvent.addEvent.desc" | translate }} </label>
+        <input
+          [class]="'bgColor3'"
+          class="form-control"
+          [placeholder]="'simpleEvent.addEvent.desc' | translate"
+          type="text"
+          formControlName="description"
+          [ngClass]="{ borderError: submitted && f['description'].errors }"
+        />
+        <div
+          *ngIf="submitted && f['description'].errors"
+          class="required-field"
+          style="margin-top: 10px"
+        >
+          <div *ngIf="f['description'].errors['pattern']">
+            {{ "addConfig.modal.symbolNotAllow" | translate }}
+          </div>
+          <div *ngIf="f['description'].errors['maxLengthExceeded']">
+            {{ "addConfig.modal.eventDescription" | translate }}
+          </div>
+          <div *ngIf="f['description'].errors['isOnlyWhiteSpace']">
+            {{ "simpleEvent.addEvent.desc" | translate }}
+            {{ "common.isRequired" | translate }}
+          </div>
+        </div>
+      </div>
+
+      <app-kpit-select
+        [options]="eventTypes"
+        [selectedOption]="selectedEventType"
+        [label]="'simpleEvent.addEvent.type'"
+        [required]="true"
+        customClass="bottom"
+        formControlName="eventType"
+        (valueChange)="onChangeEventType($event)"
+        [isSearchable]="true"
+        [NgClass]="{ borderError: submitted && f['eventType'].errors }"
+      />
+
+      <div
+        *ngIf="submitted && f['eventType'].errors"
+        class="required-field"
+        style="margin-top: 10px"
+      >
+        <div *ngIf="f['eventType'].errors['required']">
+          {{ "simpleEvent.addEvent.type" | translate }}
+          {{ "common.isRequired" | translate }}
+        </div>
+      </div>
+      <!-- /**
+        *
+        *
+        *
+        if type not equal to Parameter Compare With Value
+        *
+        *
+        */ -->
+      <div *ngIf="selectedEventType?.value !== evType">
+        <app-kpit-select
+          [options]="spns"
+          [selectedOption]="selectedSpns"
+          [label]="'simpleEvent.addEvent.spn'"
+          [required]="true"
+          customClass="top"
+          formControlName="spn"
+          [isSearchable]="true"
+          [NgClass]="{ borderError: submitted && f['spn'].errors }"
+        />
+        <div
+          *ngIf="submitted && f['spn'].errors"
+          class="required-field"
+          style="margin-top: 10px"
+        >
+          <div *ngIf="f['spn'].errors['required']">
+            {{ "simpleEvent.addEvent.spn" | translate }}
+            {{ "common.isRequired" | translate }}
+          </div>
+        </div>
+
+        <div class="form-input custom-dropdown">
+          <label for="fmi"
+            >{{ "simpleEvent.addEvent.fmi" | translate }}
+            <label for="fmi" class="required-star">*</label></label
+          >
+
+          <input
+            [class]="'bgColor3'"
+            class="form-control"
+            [placeholder]="'simpleEvent.addEvent.fmiPlaceholder' | translate"
+            type="text"
+            formControlName="fmi"
+            [required]="true"
+            [ngClass]="{ borderError: submitted && f['fmi'].errors }"
+            (click)="toggleFmi()"
+            (blur)="onBlurFmi()"
+          />
+          <ul *ngIf="showFmi" class="bgColor3 borderClrHover">
+            <li
+              class="bgColor3 borderGray optionBgHover"
+              *ngFor="let item of fmiList"
+              (click)="selectFmi(item)"
+            >
+              {{ item }}
+            </li>
+          </ul>
+
+          <div
+            *ngIf="submitted && f['fmi'].errors"
+            class="required-field"
+            style="margin-top: 10px"
+          >
+            <div *ngIf="f['fmi'].errors['required']">
+              {{ "simpleEvent.addEvent.fmi" | translate }}
+              {{ "common.isRequired" | translate }}
+            </div>
+            <div *ngIf="f['fmi'].errors['invalidRange']">
+              {{ "simpleEvent.addEvent.fmiError" | translate }}
+            </div>
+          </div>
+        </div>
+        <app-kpit-select
+          [options]="sourceAddress"
+          [selectedOption]="selectSourceAddress"
+          [label]="'simpleEvent.addEvent.sourceAddress'"
+          customClass="top"
+          formControlName="sourceAddress"
+          [isSearchable]="true"
+          [NgClass]="{ borderError: submitted && f['sourceAddress'].errors }"
+        />
+      </div>
+
+      <div *ngIf="selectedEventType?.value === evType">
+        <div class="form-input">
+          <label for="signal"
+            >{{ "simpleEvent.addEvent.signal" | translate }}
+            <label for="signal" class="required-star">*</label></label
+          >
+          <div class="signal-row">
+            <div class="signal-input">
+              <input
+                [class]="'bgColor3'"
+                class="form-control"
+                [placeholder]="'simpleEvent.addEvent.signal' | translate"
+                [readOnly]="true"
+                formControlName="signal"
+                [ngClass]="{ borderError: submitted && f['signal'].errors }"
+              />
+              <div
+                *ngIf="submitted && f['signal'].errors"
+                class="required-field"
+                style="margin-top: 10px"
+              >
+                <div *ngIf="f['signal'].errors['required']">
+                  {{ "simpleEvent.addEvent.signal" | translate }}
+                  {{ "common.isRequired" | translate }}
+                </div>
+              </div>
+            </div>
+            <app-kpit-button
+              [buttonText]="'...'"
+              [buttonClass]="'primary-button signal-button'"
+              [toolTipShow]="false"
+              type="submit"
+              (buttonClick)="toggleSignal()"
+            />
+          </div>
+        </div>
+
+        <app-kpit-select
+          [options]="operators"
+          [selectedOption]="selectOperator"
+          [label]="'simpleEvent.addEvent.operator'"
+          [required]="true"
+          customClass="top"
+          formControlName="operator"
+          [NgClass]="{ borderError: submitted && f['operator'].errors }"
+        />
+        <div
+          *ngIf="submitted && f['operator'].errors"
+          class="required-field"
+          style="margin-top: 10px"
+        >
+          <div *ngIf="f['operator'].errors['required']">
+            {{ "simpleEvent.addEvent.operator" | translate }}
+            {{ "common.isRequired" | translate }}
+          </div>
+        </div>
+
+        <app-kpit-select
+          [options]="dataTypes"
+          [selectedOption]="selectedDataType"
+          [label]="'simpleEvent.addEvent.dataType'"
+          [required]="true"
+          customClass="top"
+          formControlName="dataType"
+          (valueChange)="onChangeDataType($event)"
+          [NgClass]="{ borderError: submitted && f['dataType'].errors }"
+        />
+        <div
+          *ngIf="submitted && f['dataType'].errors"
+          class="required-field"
+          style="margin-top: 10px"
+        >
+          <div *ngIf="f['dataType'].errors['required']">
+            {{ "simpleEvent.addEvent.dataType" | translate }}
+            {{ "common.isRequired" | translate }}
+          </div>
+        </div>
+        <div class="form-input">
+          <label for="threshold">
+            {{ "simpleEvent.addEvent.threshold" | translate }}
+            <span class="required-star">*</span>
+          </label>
+
+          <input
+            [class]="'bgColor3'"
+            class="form-control"
+            [placeholder]="'simpleEvent.addEvent.threshold' | translate"
+            [type]="selectedDataType?.label === 'String' ? 'text' : 'number'"
+            formControlName="threshold"
+            [ngClass]="{ borderError: submitted && f['threshold'].errors }"
+          />
+
+          <div
+            *ngIf="submitted && f['threshold'].errors"
+            class="required-field"
+            style="margin-top: 10px"
+          >
+            <ng-container
+              *ngIf="
+                f['threshold'].errors['required'] ||
+                f['threshold'].errors['isOnlyWhiteSpace']
+              "
+            >
+              {{ "simpleEvent.addEvent.threshold" | translate }}
+              {{ "common.isRequired" | translate }}
+            </ng-container>
+
+            <ng-container *ngIf="f['threshold'].errors['pattern']">
+              {{ "addConfig.modal.symbolNotAllow" | translate }}
+            </ng-container>
+
+            <ng-container *ngIf="f['threshold'].errors['maxLengthExceeded']">
+              {{ "addConfig.modal.maxLength" | translate }}
+            </ng-container>
+
+            <ng-container *ngIf="f['threshold'].errors['invalidInteger']">
+              {{ "simpleEvent.addEvent.isIntegerError" | translate }}
+            </ng-container>
+
+            <ng-container
+              *ngIf="
+                f['dataType']?.value?.label === 'Integer' &&
+                f['threshold'].errors?.['outOfRange']
+              "
+            >
+              {{ "simpleEvent.addEvent.integerRangeError" | translate }}
+            </ng-container>
+
+            <ng-container *ngIf="f['threshold'].errors['invalidFloat']">
+              {{ f["threshold"].errors["invalidFloat"] }}
+            </ng-container>
+
+            <ng-container
+              *ngIf="
+                f['dataType']?.value?.label === 'Float' &&
+                f['threshold'].errors?.['outOfRange']
+              "
+            >
+              {{ "simpleEvent.addEvent.floatRangeError" | translate }}
+            </ng-container>
+
+            <ng-container
+              *ngIf="
+                f['dataType']?.value?.label === 'String' &&
+                f['threshold'].errors?.['stringMaxLengthExceeded']
+              "
+            >
+              {{ "simpleEvent.addEvent.stringMaxLengthError" | translate }}
+            </ng-container>
+
+            <!-- <ng-container
+              *ngIf="
+                f['dataType']?.value?.label === 'String' &&
+                f['threshold'].errors?.['invalidInput']
+              "
+            >
+              {{ "simpleEvent.addEvent.invalidInput" | translate }}
+            </ng-container> -->
+
+            <ng-container *ngIf="f['threshold'].errors?.['onlyWhitespace']">
+              Spaces are not allowed in the input.
+            </ng-container>
+          </div>
+        </div>
+      </div>
+      <div class="modalButtonsContainer">
+        <app-kpit-button
+          [buttonText]="modalButtons[0].title"
+          [buttonClass]="modalButtons[0].customClass"
+          [toolTipShow]="false"
+          (buttonClick)="onCancelClick()"
+        />
+
+        <ng-container *ngIf="!editEvent">
+          <app-kpit-button
+            [buttonText]="modalButtons[1].title"
+            [buttonClass]="
+              !permission_add ? 'button-disable' : modalButtons[1].customClass
+            "
+            [toolTipShow]="false"
+            type="submit"
+            (buttonClick)="onSave()"
+            [disabled]="!permission_add"
+          />
+        </ng-container>
+
+        <ng-container *ngIf="editEvent">
+          <app-kpit-button
+            [buttonText]="'common.update'"
+            [buttonClass]="
+              !permission_update
+                ? 'button-disable'
+                : modalButtons[1].customClass
+            "
+            [toolTipShow]="false"
+            type="submit"
+            (buttonClick)="onLocalUpdate()"
+            [disabled]="!permission_update"
+          />
+        </ng-container>
+      </div>
+    </form>
+  </app-modal>
+
+  <app-modal
+    *ngIf="modalService.deleteState$ | async as deleteState"
+    [titles]="deleteConfirmTitles"
+    [closeFn]="closeDeleteModal"
+  >
+    <div class="modalButtonsContainer">
+      <app-kpit-button
+        [buttonText]="modalButtons[0].title"
+        [buttonClass]="modalButtons[0].customClass"
+        [toolTipShow]="false"
+        (buttonClick)="confirmDeleteModal()"
+      />
+      <app-kpit-button
+        [buttonText]="'common.confirm'"
+        [buttonClass]="modalButtons[1].customClass"
+        [toolTipShow]="false"
+        type="submit"
+        (buttonClick)="onDelete()"
+      />
+    </div>
+  </app-modal>
+
+  <app-modal
+    *ngIf="modalService.modalState$ | async as modalState"
+    [closeFn]="closeSignalModal"
+  >
+    <label for="modalTitle" style="align-self: center">{{
+      signalModal.title | translate
+    }}</label>
+    <app-kpit-input
+      [name]="'search'"
+      [placeHolder]="'simpleEvent.signalModal.search' | translate"
+      [type]="'text'"
+      [icon]="assetsIcon?.search"
+      [iconVisible]="true"
+      [customClass]="'signal-search bgColor '"
+      (textChange)="onSearch($event)"
+    />
+    <div class="grid-wrapper bgColor3" style="height: 100vh">
+      <ag-grid-angular
+        style="width: 100%; height: 100%; border: none"
+        class="ag-theme-quartz"
+        [gridOptions]="gridOptionsSignal"
+        [rowSelection]="'single'"
+        [suppressRowClickSelection]="true"
+        (gridReady)="onSignalGridReady($event)"
+        [suppressMovableColumns]="true"
+      />
+    </div>
+
+    <div class="modalButtonsContainer">
+      <app-kpit-button
+        [buttonText]="modalButtons[0].title"
+        [buttonClass]="modalButtons[0].customClass"
+        [toolTipShow]="false"
+        (buttonClick)="toggleSignal()"
+      />
+      <app-kpit-button
+        [buttonText]="'common.confirm'"
+        [buttonClass]="modalButtons[1].customClass"
+        [toolTipShow]="false"
+        type="submit"
+        (buttonClick)="confirmSignal()"
+      />
+    </div>
+  </app-modal>
+
+  <app-modal
+    *ngIf="modalService.discardState$ | async as discardState"
+    [titles]="discardConfirmTitles"
+    [closeFn]="closeDiscardModal"
+  >
+    <div class="modalButtonsContainer" style="text-align: end">
+      <app-kpit-button
+        [buttonText]="modalButtons[0].title"
+        [buttonClass]="modalButtons[0].customClass"
+        [toolTipShow]="false"
+        (buttonClick)="confirmDiscard()"
+      />
+      <app-kpit-button
+        [buttonText]="'common.confirm'"
+        [buttonClass]="modalButtons[1].customClass"
+        [toolTipShow]="false"
+        type="submit"
+        (buttonClick)="discardChanges()"
+      />
+    </div>
+  </app-modal>
+
+  <app-footer />
+  <app-loading
+    *ngIf="
+      loading.getDetailsLoading ||
+      loading.getSelectedLoading ||
+      loading.updateLoading ||
+      loading.deleteLoading ||
+      loading.spnLoading
+    "
+  />
+</div>

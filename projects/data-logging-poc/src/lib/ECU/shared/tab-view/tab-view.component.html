@@ -1,0 +1,37 @@
+<div class="tab-view txtColorBlack">
+  <div class="tab-bar">
+    <div
+      *ngFor="let tab of tabs; let i = index"
+      [class]="selectedTab.index === tab.index ? 'tab txtColorPrimary' : 'tab'"
+      (click)="selectTab(tab)"
+      tabindex="0"
+      (keydown.enter)="selectTab(tab)"
+      (keydown.space)="selectTab(tab)"
+      role="tab"
+      [attr.aria-selected]="selectedTab.index === tab.index"
+      [attr.aria-controls]="'tabpanel-' + tab.index"
+    >
+      {{ tab?.title || "" | translate }}
+        <div *ngIf="selectedTab && selectedTab['index'] === tab.index" class="snake-bar"></div>
+    </div>
+  </div>
+
+  <div
+    [class]="'tab-content ' + customClassTab0"
+    *ngIf="selectedTab.index === '0'"
+  >
+    <div *ngIf="selectedTab" [class]="tab0ContentStyle">
+      <ng-content select="[tabContent1]"></ng-content>
+    </div>
+  </div>
+
+  <div
+    [class]="'tab-content ' + customClassTab1"
+    style="display: block; background: transparent; padding: 0px"
+    *ngIf="selectedTab.index === '1'"
+  >
+    <div *ngIf="selectedTab" style="height: 100%">
+      <ng-content select="[tabContent2]"></ng-content>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+/** css added for button */
+button {
+  border-radius: 4px;
+  font-size: 14px !important;
+  font-weight: 400;
+  overflow: hidden;
+  cursor: pointer;
+  i {
+    margin-right: 4px;
+  }
+  img {
+    height: 18px;
+    width: 18px;
+  }
+}
+.signal-button {
+  min-width: 40px !important;
+  min-height: 35px !important;
+  span {
+    display: grid;
+    span {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 18px;
+      margin: -8px 0px 0px 0px;
+    }
+  }
+}

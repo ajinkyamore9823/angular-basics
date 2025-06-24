@@ -1,0 +1,18 @@
+<div>
+  <div class="modal-header">
+    <h4 class="modal-title">Session Expired</h4>
+  </div>
+  <div class="modal-body">
+    <p>
+      Your Session has been expired, we are logging you out. Please login again.
+    </p>
+  </div>
+  <div class="modal-footer align-button-right">
+    <app-kpit-button
+      [buttonText]="'Logout'"
+      [buttonClass]="'un-save-button button-width'"
+      (buttonClick)="logout()"
+      [toolTipShow]="false"
+    />
+  </div>
+</div>

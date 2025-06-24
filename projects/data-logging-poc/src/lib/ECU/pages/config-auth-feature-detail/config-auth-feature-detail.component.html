@@ -1,0 +1,236 @@
+<!-- component for config auth feature-->
+<div style="height: 100%">
+  <!-- header component -->
+  <app-header></app-header>
+  <!-- Breadcrumb component-->
+  <app-breadcrumb
+    [title]="screenName"
+    [breadcrumb]="breadcrumbMenu"
+  ></app-breadcrumb>
+  <div class="card-container bgColor3">
+    <!-- button component-->
+    <div class="buttons-div">
+      <app-kpit-button
+        [buttonText]="''"
+        [imgIcon]="true"
+        [buttonClass]="
+          !permission_update
+            ? 'icon-button button-disable'
+            : 'icon-button buttonBorderFocus'
+        "
+        [buttonIcon]="true"
+        [icon]="assetsIcon?.refresh"
+        [tooltip]="'common.reload'"
+        [toolTipShow]="false"
+        (buttonClick)="onReload()"
+        [disabled]="!permission_update"
+      />
+      <!-- Button component-->
+      <app-kpit-button
+        [buttonText]="''"
+        [buttonClass]="
+          !editConfig.dirty
+            ? 'icon-button button-disable'
+            : 'icon-button buttonBorderFocus'
+        "
+        [imgIcon]="true"
+        [icon]="assetsIcon?.close"
+        [tooltip]="'common.discard'"
+        [toolTipShow]="false"
+        (buttonClick)="confirmDiscard()"
+      />
+
+      <!-- Button Component-->
+      <app-kpit-button
+        [buttonText]="''"
+        [buttonClass]="
+          !editConfig.dirty
+            ? 'icon-button button-disable'
+            : 'icon-button buttonBorderFocus'
+        "
+        [imgIcon]="true"
+        [icon]="assetsIcon?.save"
+        [tooltip]="'common.save'"
+        (buttonClick)="updateModel()"
+        [toolTipShow]="false"
+        [disabled]="!editConfig.dirty"
+      />
+    </div>
+
+    <!-- tab component -->
+    <app-tab-view
+      [tabs]="tabs"
+      customClassTab0="bgColor borderGray"
+      customClassTab1="bgColor"
+      tab0ContentStyle="container-width50"
+    >
+      <div tabContent1 style="width: 100%">
+        <form [formGroup]="editConfig" *ngIf="!loading.configDefLoading">
+          <div class="form-input">
+            <label for="name"
+              >{{ "addConfig.modal.name" | translate }}
+              <label for="name" class="required-star">*</label></label
+            >
+            <!-- input component-->
+            <input
+              [class]="'bgColor'"
+              class="form-control"
+              [ngClass]="{ borderError: submitted && f['longName'].errors }"
+              [placeholder]="'addConfig.modal.name' | translate"
+              type="text"
+              formControlName="longName"
+              [readonly]="!permission_update"
+            />
+              <div *ngIf="submitted && f['longName'].errors" class="required-field" style="margin-top: 10px">
+                  <div *ngIf="f['longName'].errors['required'] || f['longName'].errors['isOnlyWhiteSpace']"t>
+                    {{ "addConfig.modal.name" | translate }}
+                    {{ "common.isRequired" | translate }}
+                  </div>
+                
+                
+                  <div *ngIf="f['longName'].errors['pattern']">
+                    {{ "addConfig.modal.symbolNotAllow" | translate }}
+                  </div>
+                
+                  <div *ngIf="f['longName'].errors['maxLengthExceeded']">
+                    {{ "addConfig.modal.maxLength" | translate }}
+                  </div>
+                
+              </div>
+            
+          </div>
+
+          <!-- input div-->
+          <div class="form-input">
+            <label for="file">{{
+              "configDetail.dbcFileName" | translate
+            }}</label>
+
+            <input
+              [class]="
+                'default-input borderFocus borderGray txtColorBlack bgColor3'
+              "
+              [class.disable-input]="true"
+              class="form-control"
+              placeholder="'addConfig.modal.selectDBC' | translate"
+              type="text"
+              formControlName="dbcFileName"
+              readonly="{{ true }}"
+              tabindex="0"
+              (keydown.enter)="$event.preventDefault()"
+              aria-label="Select DBC file"
+            />
+              <div *ngIf="submitted && f['dbcFileName'].errors" class="required-field" style="margin-top: 10px">
+                  <div *ngIf="f['dbcFileName'].errors['required']">
+                    {{ "addConfig.modal.dbcFile" | translate }}
+                    {{ "common.isRequired" | translate }}
+                  </div>
+              </div>
+          </div>
+
+          <!-- component for config detail-->
+          <div class="form-input">
+            <label for="date">{{
+              "configDetail.modifiedBy" | translate
+            }}</label>
+
+            <input
+              [class]="
+                'default-input borderFocus borderGray txtColorBlack bgColor3'
+              "
+              [class.disable-input]="true"
+              class="form-control"
+              placeholder="'configDetail.modifiedBy' | translate"
+              type="text"
+              formControlName="modifiedBy"
+              readonly="{{ true }}"
+            />
+          </div>
+
+          <!-- modifiedDate for config detail-->
+          <div class="form-input">
+            <label for="date">{{
+              "configDetail.modifiedDate" | translate
+            }}</label>
+            <!--input data -->
+            <input
+              [class]="
+                'default-input borderFocus borderGray txtColorBlack bgColor3'
+              "
+              class="form-control"
+              [class.disable-input]="true"
+              placeholder="'configDetail.modifiedDate' | translate"
+              type="text"
+              formControlName="modifiedDate"
+              readonly="{{ true }}"
+            />
+            <input
+              type="file"
+              id="dbcFile"
+              #fileInput
+              style="display: none"
+              accept=".dbc"
+              (change)="onFileSelected($event)"
+            />
+          </div>
+          <!-- <div style="height: 100px"></div> -->
+        </form>
+      </div>
+
+      <div tabContent2 style="height: 100%">
+        <!-- ag grid component for angular-->
+        <ag-grid-angular
+          [autoSizeStrategy]="autoSizeStrategy"
+          style="width: 100%; height: 100%; border: none"
+          class="ag-theme-quartz"
+          [gridOptions]="gridOptions"
+          [suppressMovableColumns]="true"
+          [tooltipShowDelay]="tooltipShowDelay"
+          (gridReady)="onGridReady($event)"
+          (sortChanged)="onSortChanged($event)"
+        />
+        <!-- Pagination for changelog -->
+        <app-pagination
+          [totalItems]="totalChangeLogs"
+          [currentPage]="currentChangeLogPage"
+          [disableClass]="loading.changeLogLoading"
+          (pageChanged)="onChangeLogPage($event)"
+        ></app-pagination>
+      </div>
+    </app-tab-view>
+  </div>
+  <!-- footer component-->
+  <app-footer></app-footer>
+
+  <!-- loading component-->
+  <app-loading
+    *ngIf="
+      loading.configDefLoading ||
+      loading.updateLoading ||
+      loading.changeLogLoading
+    "
+  ></app-loading>
+
+  <!-- app modal-->
+  <app-modal
+    *ngIf="modalService.discardState$ | async as discardState"
+    [titles]="discardConfirmTitles"
+  >
+    <div class="modalButtonsContainer" style="text-align: end">
+      <!-- button component-->
+      <app-kpit-button
+        [buttonText]="modalButtons[0].title"
+        [buttonClass]="modalButtons[0].customClass"
+        [toolTipShow]="false"
+        (buttonClick)="confirmDiscard()"
+      />
+      <app-kpit-button
+        [buttonText]="'common.confirm'"
+        [buttonClass]="modalButtons[1].customClass"
+        [toolTipShow]="false"
+        type="submit"
+        (buttonClick)="discardChanges()"
+      />
+    </div>
+  </app-modal>
+</div>

@@ -1,0 +1,136 @@
+<div class="txtColorBlack card-container bgColor3">
+  <app-header />
+  <app-breadcrumb [title]="screenName" [breadcrumb]="breadcrumbMenu" />
+
+  <div class="title-div">
+    <label class="txtColorPrimary" for="title">{{
+      "breadcrumb.EXPORT_CONFIG" | translate
+    }}</label>
+    <div class="buttons-div">
+      <app-kpit-button
+        [buttonText]="'common.export'"
+        [buttonClass]="
+          !permission_export || definitions.length === 0
+            ? 'button-disable'
+            : 'primary-button modalButton button-width'
+        "
+        [styles]="'margin-right:0px'"
+        [tooltip]="'common.export'"
+        [toolTipShow]="true"
+        (buttonClick)="onExport()"
+        [disabled]="!permission_export || definitions.length === 0"
+      />
+    </div>
+  </div>
+
+  <div class="borderGray sub-div bgColor">
+    <div class="row-div-export">
+      <div class="row-block borderGray">
+        <label for="search">
+          {{ "export.export_config.config" | translate }}</label
+        >
+        <div class="search">
+          <app-kpit-input
+            [name]="'search'"
+            [placeHolder]="'addConfig.search' | translate"
+            [type]="'text'"
+            [icon]="assetsIcon?.search"
+            [iconVisible]="true"
+            [customClass]="'signal-search'"
+            (textChange)="onSearchConfiguration($event)"
+          />
+        </div>
+        <div class="divider-export"></div>
+
+        <div class="list">
+          <ul class="checkbox">
+            <li
+              *ngFor="let item of configurations; let i = index"
+              [class]="
+                item.selected
+                  ? 'borderGray selected-config-export'
+                  : 'borderGray'
+              "
+              tabindex="0"
+              (keydown)="onConfigKeyDown($event, i)"
+              (focus)="focusedConfigIndex = i"
+              [attr.aria-selected]="focusedConfigIndex === i"
+            >
+              <span class="title">{{ item.longName }}</span>
+              <input
+              [disabled]="!permission_export"
+                [checked]="item.selected"
+                type="radio"
+                id="{{ 'radio-' + item.id }}"
+                (change)="onSelectConfiguration($event, item, i)"
+                tabindex="-1"
+              />
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="row-block borderGray">
+        <label for="search">
+          {{ "export.export_config.def" | translate }}</label
+        >
+        <div class="search">
+          <app-kpit-input
+            [name]="'search'"
+            [placeHolder]="'definitions.search' | translate"
+            [type]="'text'"
+            [icon]="assetsIcon?.search"
+            [iconVisible]="true"
+            [customClass]="'signal-search'"
+            (textChange)="onSearchDefinition($event)"
+          />
+        </div>
+        <div class="divider-export"></div>
+
+        <div class="list">
+          <ul class="checkbox">
+            <li
+              *ngFor="let item of definitions; let i = index"
+              [class]="
+                item.selected
+                  ? 'borderGray selected-config-export'
+                  : 'borderGray'
+              "
+              tabindex="0"
+              (keydown)="onDefKeyDown($event, i)"
+              (focus)="focusedDefIndex = i"
+              [attr.aria-selected]="focusedDefIndex === i"
+            >
+              <span class="title">{{ item.longName }}</span>
+              <input
+                [checked]="item.selected"
+                type="checkbox"
+                id="{{ 'checkbox-' + item.id }}"
+                (change)="onSelectDefinition($event, i)"
+                tabindex="-1"
+              />
+            </li>
+          </ul>
+          <div
+            class="loadButton"
+            *ngIf="
+              (definitions?.length ?? 0) >= 20 &&
+              allDefinitions.length !== totalElements
+            "
+          >
+            <app-kpit-button
+              [buttonText]="'common.loadMore'"
+              [buttonClass]="'default-button modalButton button-width'"
+              [styles]="'margin-right:0px'"
+              [tooltip]="'common.loadMore'"
+              [toolTipShow]="true"
+              (buttonClick)="getDefinitions(configId)"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-footer />
+  <app-loading *ngIf="loading.getLoading" />
+</div>

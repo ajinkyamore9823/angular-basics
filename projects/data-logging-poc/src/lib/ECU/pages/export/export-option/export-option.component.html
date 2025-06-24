@@ -1,0 +1,38 @@
+<div class="txtColorBlack main-container bgColor3">
+  <app-header />
+  <app-breadcrumb [title]="screenName" [breadcrumb]="breadcrumbMenu" />
+
+  <div class="row-div-option">
+    <label class="txtColorPrimary" for="title">{{ "breadcrumb.EXPORT" | translate }}</label>
+
+    <!-- button component-->
+  </div>
+
+  <!-- <div class="form-div bgColor3">
+    <div class="form-row">
+      <div class="container-width100"></div>
+
+      <div class="container-width100"></div>
+    </div>
+  </div> -->
+
+  <div class="card-container grid-container bgColor borderGray">
+    <app-kpit-card
+      *ngFor="let button of options; let i = index"
+      icon="{{ button?.icon }}"
+      title="{{ button?.title }}"
+      subTitle="{{ button?.subTitle }}"
+      (singleClick)="onClickCard(button)"
+    />
+  </div>
+
+  <app-footer />
+  <app-loading
+    *ngIf="
+      loading.getDetailsLoading ||
+      loading.updateLoading ||
+      loading.getEvLoading ||
+      loading.getSamplingLoading
+    "
+  />
+</div>

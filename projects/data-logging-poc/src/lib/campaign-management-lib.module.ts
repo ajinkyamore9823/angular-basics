@@ -50,6 +50,36 @@ import { SlotBookingPopupComponent } from './components/slot-booking-popup/slot-
 import { NgxDaterangepickerMd } from 'ngx-daterangepicker-material';
 import { HighchartsChartModule } from 'highcharts-angular';
 import { DataTableNewComponent } from './components/data-table-new/data-table-new.component';
+import { KpitButtonComponent } from './ECU/common/kpit-button/kpit-button.component';
+import { KpitCardComponent } from './ECU/common/kpit-card/kpit-card.component';
+import { KpitInputComponent } from './ECU/common/kpit-input/kpit-input.component';
+import { KpitSelectComponent } from './ECU/common/kpit-select/kpit-select.component';
+import { KpitToastComponent } from './ECU/common/kpit-toast/kpit-toast.component';
+import { KpitTooltipComponent } from './ECU/common/kpit-tooltip/kpit-tooltip.component';
+import { ConfigAuthFeatureDetailComponent } from './ECU/pages/config-auth-feature-detail/config-auth-feature-detail.component';
+import { ConfigAuthoringComponent } from './ECU/pages/config-authoring/config-authoring.component';
+import { ConfigDefinitionComponent } from './ECU/pages/config-definition/config-definition/config-definition.component';
+import { ConfigurationComponent } from './ECU/pages/configuration/configuration.component';
+import { ExportOptionComponent } from './ECU/pages/export/export-option/export-option.component';
+import { ExportConfigurationComponent } from './ECU/pages/export/export-configuration/export-configuration.component';
+import { ToolSettingComponent } from './ECU/pages/tool-setting/tool-setting.component';
+import { AssetUrlPipeStandalone } from './ECU/Pipe/asset-url.pipe';
+import { ConfigDataService } from './ECU/services/config-data.service';
+import { HttpRequestInterceptor } from './ECU/services/api.interceptor';
+import { AzureStorageService } from './ECU/services/azure-storage.service';
+import { CacheService } from './ECU/services/cache.service';
+import { CommonService } from './ECU/services/common.service';
+import { CryptoService } from './ECU/services/crypto.service';
+import { ConfigurationService } from './ECU/services/configuration.service';
+import { DefinitionService } from './ECU/services/definition.service';
+import { IdleService } from './ECU/services/idle.service';
+import { LoadingService } from './ECU/services/loading.service';
+import { ModalService } from './ECU/services/modal.service';
+import { PermissionValidationService } from './ECU/services/permission-validation.service';
+import { RestService } from './ECU/services/rest.service';
+import { StorageService } from './ECU/services/storage.service';
+import { ToastService } from './ECU/services/toast.service';
+import { TranslationService } from './ECU/services/translation.service';
 
 @NgModule({
   declarations: [
@@ -109,6 +139,21 @@ import { DataTableNewComponent } from './components/data-table-new/data-table-ne
     MatIconModule,
     MatButtonModule,
     NgbModule,
+    KpitButtonComponent,
+    KpitCardComponent,
+    KpitInputComponent,
+    KpitSelectComponent,
+    KpitToastComponent,
+    KpitTooltipComponent,
+    ConfigAuthFeatureDetailComponent,
+    ConfigAuthoringComponent,
+    ConfigDefinitionComponent,
+    ConfigurationComponent,
+    ExportOptionComponent,
+    ExportConfigurationComponent,
+    ToolSettingComponent,
+    AssetUrlPipeStandalone
+
   ],
   exports: [
     CampaignManagementLibComponent
@@ -118,6 +163,24 @@ import { DataTableNewComponent } from './components/data-table-new/data-table-ne
       {
         provide: RxStompService,
         useFactory: rxStompServiceFactory,
-      } ]
+      },
+      ConfigDataService,
+      AssetUrlPipeStandalone,
+      HttpRequestInterceptor,
+      AzureStorageService,
+      CacheService,
+      CommonService,
+      CryptoService,
+      ConfigurationService,
+      DefinitionService,
+      IdleService,
+      LoadingService,
+      ModalService,
+      PermissionValidationService,
+      RestService,
+      StorageService,
+      ToastService,
+      TranslationService
+     ]
 })
 export class CampaignManagementLibModule { }

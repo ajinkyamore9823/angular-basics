@@ -1,0 +1,15 @@
+<div class="loading-container txtClrWhite bgModal">
+  <div class="loading">
+    <div
+      *ngIf="spinner"
+      id="strip"
+      class="d-flex align-items-center justify-content-center"
+    >
+      <div id="custom-spinner" class="spinner-loading"></div>
+    </div>
+    <img alt="loading" [src]="'img/loading.svg' | assetUrlECU" alt="loading" />
+    <label for="loading-text">{{
+      "loadingConstants.processing" | translate
+    }}</label>
+  </div>
+</div>

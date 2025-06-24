@@ -1,0 +1,38 @@
+.subTitle {
+  font-size: 20;
+  font-weight: 500;
+}
+
+.config-button-container {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.fileLabel {
+  font-size: 12px;
+  font-weight: 400;
+  margin: 10px 0px 5px 0px;
+}
+
+.card-container {
+  height: calc(100vh - 176px);
+  border-radius: 8px;
+  padding: 10px;
+  overflow-y: auto;
+  margin: 0px 0px 0px 10px;
+}
+
+.modalButtonsContainer {
+  text-align: right;
+  margin-top: 10px;
+}
+
+.searchWidth {
+  width: 350px !important;
+}
+
+.button-width {
+  width: 100px !important;
+}

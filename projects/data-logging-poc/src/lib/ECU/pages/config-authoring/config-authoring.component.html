@@ -1,0 +1,28 @@
+<div class="bgColor3">
+  <!-- header component-->
+  <app-header></app-header>
+  <!-- Breadcrumb component-->
+  <app-breadcrumb
+    [title]="screenName"
+    [breadcrumb]="breadcrumbMenu"
+  ></app-breadcrumb>
+
+  <div style="padding: 0px 10px 10px 10px">
+    <!-- grid container component-->
+    <div class="card-container grid-container borderGray bgColor">
+      <app-kpit-card
+        *ngFor="let button of configButtons"
+        icon="{{ button?.icon }}"
+        title="{{ button?.title }}"
+        subTitle="{{ button?.subTitle }}"
+        (singleClick)="onClickCard(button?.route)"
+        [subTitleClass]="''"
+      />
+    </div>
+  </div>
+  <!-- loading component-->
+  <app-loading *ngIf="loading"></app-loading>
+
+  <!-- footer component-->
+  <app-footer></app-footer>
+</div>

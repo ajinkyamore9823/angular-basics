@@ -1,0 +1,12 @@
+export const CONFIG = 'config';
+export const CONFIG_AUTHORING = 'config-authoring/:id';
+export const CONFIG_FEATURE = 'config-feature/:id';
+export const CONFIG_DEF = 'config-def/:id';
+export const CONFIG_DEF_OPTION = 'config-def-option/:id1/:id2';
+export const CONFIG_DEF_DETAIL = 'config-def-detail/:id1/:id2';
+export const CONFIG_DEF_NETWORK = 'config-def-network/:id1/:id2';
+export const SAMPLING_INSTRUCTION = 'sampling-instruction/:id1/:id2';
+export const SIMPLE_EVENT = 'simple-event/:id1/:id2';
+export const EXPORT_OPTION = 'export-option';
+export const EXPORT_CONFIGURATION = 'export-configuration';
+export const TOOL_SETTING = 'tool-setting';

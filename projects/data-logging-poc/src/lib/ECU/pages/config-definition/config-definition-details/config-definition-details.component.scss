@@ -1,0 +1,23 @@
+.card-container {
+  margin: 0px 10px;
+  .row-div-def {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0px 0px 10px;
+    .buttons-div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+
+  .form-div {
+    border-radius: 8px;
+    margin: 10px 0px 0px 10px;
+    display: flex;
+    height: calc(100vh - 168px);
+    justify-content: center;
+    overflow-y: auto;
+  }
+}

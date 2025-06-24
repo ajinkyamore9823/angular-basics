@@ -1,0 +1,115 @@
+/** css added for tooltip */
+.tooltip {
+    position: fixed;
+    background-color: black;
+    border-radius: 4px;
+    color: #ffffff;
+    padding: 3px 6px;
+    font-size: 10px;
+    opacity: 0;
+
+  /** css added for content */
+    &::before {
+      content: '';
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+  /** css added for visible */
+    &--visible {
+      opacity: 1;
+      transition: opacity 300ms;
+    }
+  
+    /** css added for light */
+    &--light {
+      background-color: #d8f2e4 ;
+      color: black;
+  
+      /** css added for before */
+      &::before {
+        border: 5px solid white;
+      }
+    }
+  
+    /** css added for dark */
+    &--dark {
+      background-color: black;
+      color: white;
+  
+      /** css added for before */
+      &::before {
+        border: 5px solid black;
+      }
+    }
+  
+    /** css added for below */
+    &--below {
+      transform:translateX(-50%);
+      margin-top: 7px;
+  
+      /** css added for tooltip */
+      &::before {
+        border-left-color: transparent;
+        border-right-color: transparent;
+        border-top: none;
+        left: calc(50% - 5px);
+        top: -5px;
+      }
+    }
+  
+    /** css added for above */
+    &--above {
+      transform:translate(-50%, -100%);
+      margin-bottom: 7px;
+  
+      /** css added for before */
+      &::before {
+        border-left-color: transparent;
+        border-right-color: transparent;
+        border-bottom: none;
+        left: calc(50% - 5px);
+        bottom: -5px;
+      }
+    }
+  
+    /** css added for left */
+    &--left {
+      transform:translate(calc(-100% - 7px), -50%);
+  
+      /** css added for before */
+      &::before {
+        border-top-color: transparent;
+        border-bottom-color: transparent;
+        border-right: none;
+        right: -5px;
+        top: calc(50% - 5px);
+      }
+    }
+  
+    /** css added for right */
+    &--right {
+      transform:translateY(-50%);
+      margin-left: 7px;
+  
+      /** css added for before */
+      &::before {
+        border-top-color: transparent;
+        border-bottom-color: transparent;
+        border-left: none;
+        left: -5px;
+        top: calc(50% - 5px);
+      }
+    }
+  
+    /** css added for dynamic */
+    &--dynamic {
+      margin-left: 20px;
+  
+      &::before {
+        display: none;
+      }
+    }
+  }
+  

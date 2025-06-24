@@ -1,0 +1,13 @@
+<div class="help-wrapper">
+  <div class="spinner-help" *ngIf="loading"></div>
+
+  <div *ngIf="!loading" class="help-content" [innerHTML]="sanitizedHtml"></div>
+  <div class="close-button">
+    <app-kpit-button
+      [buttonText]="'Close'"
+      buttonClass="default-button"
+      (buttonClick)="closeModal()"
+      [toolTipShow]="false"
+    />
+  </div>
+</div>

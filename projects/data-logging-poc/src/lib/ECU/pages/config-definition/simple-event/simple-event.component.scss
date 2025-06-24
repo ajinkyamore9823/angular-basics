@@ -1,0 +1,62 @@
+.card-container-sample {
+  padding: 10px 10px 14px 20px;
+  height: calc(100vh - 122px) !important;
+  .row-div-simple {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .buttons-div {
+      display: flex;
+      align-items: center;
+      gap: 10px !important;
+    }
+  }
+
+  .grid-wrapper {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 10px;
+    border-radius: 8px;
+  }
+}
+
+.searchWidth {
+  min-width: 350px !important;
+}
+
+.custom-dropdown {
+  position: relative;
+
+  ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    position: absolute;
+    z-index: 999;
+    width: 100%;
+    top: 60px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  li {
+    padding: 5px 5px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+}
+
+.modalButtonsContainer {
+  text-align: right;
+  margin-top: 10px;
+}
+
+.signal-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  .signal-input {
+    width: 100%;
+  }
+}

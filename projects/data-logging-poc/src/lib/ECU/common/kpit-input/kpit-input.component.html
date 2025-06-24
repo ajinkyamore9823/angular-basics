@@ -1,0 +1,39 @@
+<!-- Generic button added -->
+<div
+  [class]="
+    customClass === 'signal-search bgColor '
+      ? 'input-container custom-margin'
+      : 'input-container'
+  "
+  [tooltip]="placeHolder"
+  [position]="TooltipPosition.BELOW"
+>
+  <label *ngIf="labelVisible" for="{{ label }}"
+    >{{ label | translate }}
+    <label class="required-star" *ngIf="required" for="{{ label }}"
+      >*</label
+    ></label
+  >
+
+  <!-- Generic input container added -->
+  <div class="icon-input-container">
+    <input
+      [class]="
+        'default-input borderFocus borderGray txtColorBlack disable-input ' +
+        customClass
+      "
+      placeholder="{{ placeHolder }}"
+      type="{{ type }}"
+      value="{{ value }}"
+      disabled="{{ disabled }}"
+      autocomplete="off"
+      name="{{ name }}"
+      (input)="onInputChange($event)"
+      (blur)="onBlur()"
+      (keyup)="onKeyUp($event)"
+      (focus)="onFocus()"
+    />
+    <!--icon added -->
+    <img *ngIf="iconVisible" class="icon" [src]="icon | assetUrlECU" alt="icon" (click)="onIcon()" />
+  </div>
+</div>

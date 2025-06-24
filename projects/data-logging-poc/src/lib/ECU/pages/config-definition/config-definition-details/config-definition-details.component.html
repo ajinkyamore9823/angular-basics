@@ -1,0 +1,302 @@
+<!-- config definition detail component-->
+<div class="">
+  <!-- header component-->
+  <app-header />
+  <!-- breadcrumb component-->
+  <app-breadcrumb [title]="screenName" [breadcrumb]="breadcrumbMenu" />
+  <div class="card-container bgColor3">
+    <div class="row-div-def">
+      <label class="txtColorPrimary" for="title">{{
+        "definitions.def_option_list.defDetails.title" | translate
+      }}</label>
+
+      <!-- button component-->
+      <div class="buttons-div">
+        <app-kpit-button
+          [buttonText]="''"
+          [buttonClass]="
+            !definitionForm.dirty
+              ? 'icon-button button-disable'
+              : 'icon-button buttonBorderFocus'
+          "
+          [styles]="'margin-right:0px'"
+          [imgIcon]="true"
+          [icon]="assetsIcon?.close"
+          [tooltip]="'common.discard'"
+          [toolTipShow]="false"
+          [disabled]="!permission_update"
+          (buttonClick)="confirmDiscard()"
+        />
+
+        <!-- button component-->
+        <app-kpit-button
+          [buttonText]="''"
+          [buttonClass]="
+            !definitionForm.dirty
+              ? 'icon-button button-disable'
+              : 'icon-button buttonBorderFocus'
+          "
+          [imgIcon]="true"
+          [icon]="assetsIcon?.save"
+          [tooltip]="'common.save'"
+          (buttonClick)="updateModel()"
+          [toolTipShow]="false"
+          [disabled]="!definitionForm.dirty || !permission_update"
+        />
+      </div>
+    </div>
+
+    <!-- container detail component-->
+    <div class="borderGray form-div bgColor">
+      <div class="container-width50">
+        <form [formGroup]="definitionForm" class="container-width100">
+          <div class="form-input">
+            <label class="txtColorBlack" for="name"
+              >{{ "addConfig.modal.name" | translate }}
+              <label for="star" class="required-star">*</label></label
+            >
+            <!-- input component-->
+            <input
+              [class]="''"
+              class="form-control"
+              [ngClass]="{ borderError: submitted && f['longName'].errors }"
+              [placeholder]="'addConfig.modal.name' | translate"
+              type="text"
+              formControlName="longName"
+              [readonly]="!permission_update"
+            />
+              <div *ngIf="submitted && f['longName'].errors" class="required-field" style="margin-top: 10px">
+                
+                  <div *ngIf="f['longName'].errors['required'] || f['longName'].errors['isOnlyWhiteSpace']">
+                    {{ "addConfig.modal.name" | translate }}
+                    {{ "common.isRequired" | translate }}
+                  </div>
+                  <div *ngIf="f['longName'].errors['pattern']">
+                    {{ "addConfig.modal.symbolNotAllow" | translate }}
+                  </div>
+                  <div *ngIf="f['longName'].errors['maxLengthExceeded']">
+                    {{ "addConfig.modal.maxLength" | translate }}
+                  </div>
+              </div>
+          </div>
+
+          <!-- definition message version detail-->
+          <div class="form-input">
+            <label for="version"
+              >{{ "definitions.modal.msgVersion" | translate }}
+              <label for="star" class="required-star">*</label></label
+            >
+
+            <!-- input component-->
+            <input
+              [class]="''"
+              class="form-control"
+              [class.disable-input]="true"
+              [placeholder]="'definitions.modal.msgVersion' | translate"
+              type="text"
+              formControlName="messageFormatVersion"
+              [readOnly]="true"
+            />
+              <div *ngIf="submitted && f['messageFormatVersion'].errors" class="required-field" style="margin-top: 10px">
+               
+                  <div *ngIf="f['messageFormatVersion'].errors['required'] || f['messageFormatVersion'].errors['isOnlyWhiteSpace']">
+                    {{ "addConfig.modal.name" | translate }}
+                    {{ "common.isRequired" | translate }}
+                  </div>
+                  <div *ngIf="f['messageFormatVersion'].errors['pattern']">
+                    {{ "addConfig.modal.symbolNotAllow" | translate }}
+                  </div>
+                  <div *ngIf="f['messageFormatVersion'].errors['maxLengthExceeded']">
+                    {{ "addConfig.modal.maxLength" | translate }}
+                  </div>
+              </div>
+          </div>
+
+          <!-- config definition for expTime -->
+          <div class="form-input">
+            <label for="expTime"
+              >{{ "definitions.modal.expTime" | translate }}
+              <label for="star" class="required-star">*</label></label
+            >
+
+            <!-- ng template for data and time-->
+            <ng-template #popTemplate>
+              <ngb-datepicker
+                [hidden]="!isDateVisible"
+                [minDate]="minDate"
+                [weekdays]="true"
+                (ngModelChange)="updateDate()"
+                (dateSelect)="dateSelectionDone($event)"
+              />
+
+              <!-- timepicker component-->
+              <!-- <ngb-timepicker
+                [hidden]="isDateVisible"
+                (ngModelChange)="updateTime($event)"
+                [(ngModel)]="currentTime"
+                [meridian]="isMeridian"
+                [ngModelOptions]="{ standalone: true }"
+              /> -->
+              <app-time-picker
+                *ngIf="!isDateVisible"
+                [time]="currentTime"
+                (timeChange)="updateTime($event)"
+              />
+
+              <div style="padding: 5px">
+                <div class="row">
+                  <div class="col-md-4">
+                    <!-- button component-->
+                    <button
+                      type="button"
+                      class="btn btn-info btn-sm"
+                      (click)="today()"
+                    >
+                      {{ "common.today" | translate }}
+                    </button>
+                  </div>
+
+                  <!-- component for current time-->
+                  <div class="col-md-4">
+                    <button
+                      type="button"
+                      class="btn btn-info btn-sm"
+                      (click)="now()"
+                    >
+                      {{ "common.now" | translate }}
+                    </button>
+                  </div>
+
+                  <!-- component for clear data-->
+                  <div class="col-md-4">
+                    <button
+                      type="button"
+                      class="btn btn-danger btn-sm"
+                      (click)="clear()"
+                    >
+                      {{ "common.clear" | translate }}
+                    </button>
+                  </div>
+                </div>
+
+                <!-- component for show date-->
+                <div class="row" style="margin-top: 10px">
+                  <div class="col-md-4">
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-sm"
+                      (click)="showDate()"
+                    >
+                      &nbsp;{{ "common.date" | translate }}&nbsp;
+                    </button>
+                  </div>
+                  <div class="col-md-4">
+                    <!-- button for show time-->
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-sm"
+                      (click)="showTime()"
+                    >
+                      {{ "common.time" | translate }}
+                    </button>
+                  </div>
+                  <div class="col-md-4">
+                    <!--button for close data -->
+                    <button
+                      type="button"
+                      class="btn btn-success btn-sm"
+                      (click)="close()"
+                    >
+                      {{ "common.close" | translate }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </ng-template>
+
+            <!-- input button-->
+            <input
+              [class]="''"
+              class="form-control"
+              [readOnly]="true"
+              [disabled]="!permission_update"
+              [ngbPopover]="permission_update ? popTemplate : null"
+              #popoverRef="ngbPopover"
+              formControlName="expiryTimeInEpoch"
+              [placeholder]="'definitions.modal.expTime' | translate"
+              [autoClose]="'outside'"
+              [popoverClass]="'custom-ngbPopover'"
+              [ngClass]="{
+                borderError: submitted && f['expiryTimeInEpoch'].errors,
+              }"
+              (keydown.enter)="openExpiryPopover()"
+            />
+
+              <div *ngIf="submitted && f['expiryTimeInEpoch'].errors" class="required-field" style="margin-top: 10px">
+                  <div *ngIf="f['expiryTimeInEpoch'].errors['required']">
+                    {{ "definitions.modal.expTime" | translate }}
+                    {{ "common.isRequired" | translate }}
+                  </div>
+              </div>
+          </div>
+          <!-- component for modified by-->
+          <div class="form-input">
+            <label for="modifiedBy">{{
+              "configDetail.modifiedBy" | translate
+            }}</label>
+            <input
+              [class]="'default-input borderFocus borderGray txtColorBlack'"
+              [class.disable-input]="true"
+              class="form-control"
+              [placeholder]="'configDetail.modifiedBy' | translate"
+              type="text"
+              formControlName="modifiedBy"
+              readonly="{{ true }}"
+            />
+          </div>
+
+          <!-- component for modified date-->
+          <div class="form-input">
+            <label for="modifiedDate">{{
+              "configDetail.modifiedDate" | translate
+            }}</label>
+            <input
+              [class]="'default-input borderFocus borderGray txtColorBlack'"
+              class="form-control"
+              [class.disable-input]="true"
+              [placeholder]="'configDetail.modifiedDate' | translate"
+              type="text"
+              formControlName="modifiedDate"
+              readonly="{{ true }}"
+            />
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- footer end-->
+  <app-footer />
+
+  <!-- loading component-->
+  <app-loading *ngIf="loading.defLoading || loading.updateLoading" />
+  <app-modal
+    *ngIf="modalService.discardState$ | async as discardState"
+    [titles]="discardConfirmTitles"
+  >
+    <div class="modalButtonsContainer" style="text-align: end">
+      <app-kpit-button
+        [buttonText]="modalButtons[0].title"
+        [buttonClass]="modalButtons[0].customClass"
+        [toolTipShow]="false"
+        (buttonClick)="confirmDiscard()"
+      />
+      <app-kpit-button
+        [buttonText]="'common.confirm'"
+        [buttonClass]="modalButtons[1].customClass"
+        [toolTipShow]="false"
+        type="submit"
+        (buttonClick)="discardChanges()"
+      />
+    </div>
+  </app-modal>
+</div>

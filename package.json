@@ -43,6 +43,7 @@
   },
   "private": true,
   "dependencies": {
+    "@azure/storage-blob": "^12.27.0",
     "@angular-architects/module-federation": "^16.0.4",
     "@angular-devkit/schematics": "^16.2.11",
     "@angular/animations": "^16.0.8",

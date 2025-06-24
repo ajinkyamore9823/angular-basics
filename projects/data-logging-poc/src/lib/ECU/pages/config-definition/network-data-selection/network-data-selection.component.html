@@ -1,0 +1,209 @@
+<div class="txtColrBlack bgColor3">
+  <app-header />
+  <app-breadcrumb [title]="screenName" [breadcrumb]="breadcrumbMenu" />
+  <div class="card-container-network">
+    <div class="row-div-network">
+      <label class="txtColorPrimary" for="'title"
+        >{{ "networkSignal.selectedSig" | translate }}:{{
+          getSelectedSignalString()
+        }}</label
+      >
+
+      <div class="buttons-div">
+        <div class="searchWidth">
+          <app-kpit-input
+            [name]="'search'"
+            [placeHolder]="'networkSignal.searchNetwork' | translate"
+            [type]="'text'"
+            [icon]="assetsIcon?.search"
+            [iconVisible]="true"
+            [customClass]="'bgColor '"
+            (textChange)="onSearch($event)"
+            (clickIcon)="onClickSearch()"
+            (enterKeyDown)="onClickSearch()"
+            (inputBlur)="onClickSearch()"
+          />
+        </div>
+
+        <div class="dropdown txtColorBlack">
+          <app-kpit-button
+            [buttonText]="''"
+            [buttonClass]="
+              isShowMenu
+                ? 'icon-button button-selected'
+                : 'icon-button buttonBorderFocus'
+            "
+            [imgIcon]="true"
+            [icon]="assetsIcon?.sidebar"
+            [tooltip]="'common.selectColumn'"
+            (buttonClick)="setMenu()"
+            [toolTipShow]="true"
+          />
+
+          <div
+            *ngIf="isShowMenu"
+            class="dropdown-content bgColor borderClrHover"
+          >
+            <ul class="checkbox">
+              <li
+                *ngFor="let item of tableMenus; let i = index"
+                class="border05pxGrayBottom"
+              >
+                <input
+                  type="checkbox"
+                  [checked]="item.selected"
+                  id="{{ 'checkbox-' + item.id }}"
+                  (change)="onSelectMenu($event, i)"
+                />
+                {{ item.title }}
+              </li>
+            </ul>
+
+            <div>
+              <app-kpit-button
+                [buttonText]="'networkSignal.applyButton'"
+                [buttonClass]="'primary-button applyButton'"
+                [icon]="assetsIcon?.sidebar"
+                (buttonClick)="applyColumns()"
+              />
+            </div>
+          </div>
+        </div>
+        <!-- <app-kpit-button
+          [buttonText]="''"
+          [buttonClass]="
+            !this.permissionSave
+              ? 'icon-button button-disable'
+              : !selectAll &&
+                  selectedSignalCount !== 0 &&
+                  searchString.length === 0
+                ? 'icon-button button-selected'
+                : isFilter && selectedSignalCount === 0
+                  ? 'icon-button buttonBorderFocus'
+                  : searchString.length > 0
+                    ? 'icon-button button-disable'
+                    : 'icon-button buttonBorderFocus'
+          "
+          [imgIcon]="true"
+          [icon]="assetsIcon?.check_all"
+          [tooltip]="
+            selectAll || (isFilter && selectedSignalCount === 0)
+              ? 'common.selectAll'
+              : 'common.unselectAll'
+          "
+          [toolTipShow]="true"
+          (buttonClick)="onSelectAllSignals()"
+          [disabled]="this.searchString.length > 0 || !this.permissionSave"
+        /> -->
+        <app-kpit-button
+          [buttonText]="''"
+          [buttonClass]="
+            isFilter
+              ? 'icon-button button-selected'
+              : 'icon-button buttonBorderFocus'
+          "
+          [imgIcon]="true"
+          [icon]="assetsIcon?.filter"
+          [tooltip]="'common.filter'"
+          [toolTipShow]="true"
+          (buttonClick)="filterSignals()"
+        />
+
+        <app-kpit-button
+          [buttonText]="''"
+          [buttonClass]="
+            !isDirtyPage
+              ? 'icon-button button-disable'
+              : 'icon-button buttonBorderFocus'
+          "
+          [imgIcon]="true"
+          [icon]="assetsIcon?.close"
+          [tooltip]="'common.discard'"
+          [toolTipShow]="true"
+          (buttonClick)="confirmDiscard()"
+          [disabled]="!isDirtyPage"
+        />
+        <app-kpit-button
+          [buttonText]="''"
+          [buttonClass]="
+            !permissionSave
+              ? 'icon-button button-disable'
+              : !isDirtyPage
+                ? 'icon-button button-disable'
+                : 'icon-button buttonBorderFocus'
+          "
+          [imgIcon]="true"
+          [icon]="assetsIcon?.save"
+          [tooltip]="'common.save'"
+          (buttonClick)="callSaveAPI()"
+          [toolTipShow]="true"
+          [disabled]="!isDirtyPage"
+        />
+      </div>
+    </div>
+
+    <div class="grid-wrapper bgColor borderGray" style="height: 88%">
+      <ag-grid-angular
+        style="width: 100%; height: 100%; border: none"
+        class="ag-theme-quartz"
+        [gridOptions]="gridOptions"
+        [rowSelection]="rowSelection"
+        [suppressRowClickSelection]="true"
+        [suppressMovableColumns]="true"
+        [pagination]="false"
+        (gridReady)="onGridReady($event)"
+        (sortChanged)="onSortChanged($event)"
+      />
+    </div>
+
+    <div class="pagination-div">
+      <app-pagination
+        [totalItems]="totalElements"
+        [currentPage]="pageNumber"
+        (pageChanged)="onPaginationChanged($event)"
+      />
+    </div>
+    <app-modal
+      *ngIf="modalService.discardState$ | async as discardState"
+      [titles]="discardConfirmTitles"
+    >
+      <div class="modalButtonsContainer" style="text-align: end">
+        <app-kpit-button
+          [buttonText]="modalButtons[0].title"
+          [buttonClass]="modalButtons[0].customClass"
+          [toolTipShow]="false"
+          (buttonClick)="confirmDiscard()"
+        />
+        <app-kpit-button
+          [buttonText]="'common.confirm'"
+          [buttonClass]="modalButtons[1].customClass"
+          [toolTipShow]="false"
+          type="submit"
+          (buttonClick)="discardChanges()"
+        />
+      </div>
+    </app-modal>
+
+    <app-modal *ngIf="isFilterModal" [titles]="saveChangesTitle">
+      <div class="modalButtonsContainer" style="text-align: center">
+        <app-kpit-button
+          [buttonText]="'saveChanges.button1'"
+          [buttonClass]="modalButtons[1].customClass"
+          [toolTipShow]="false"
+          (buttonClick)="onPressOk()"
+        />
+      </div>
+    </app-modal>
+
+    <app-footer />
+    <app-loading
+      [spinner]="true"
+      *ngIf="
+        loading.getAllLoading ||
+        loading.getSelectedLoading ||
+        loading.updateLoading ||
+        loading.getDetailsLoading
+      "
+    />
+  </div>
+</div>

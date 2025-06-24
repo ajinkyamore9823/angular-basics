@@ -1,0 +1,35 @@
+.tab-view {
+  .box-view {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .tab-bar {
+    display: flex;
+    gap: 10px;
+    font-size: 14px !important;
+    font-weight: 500;
+    flex-direction: row;
+    border-bottom: 1px solid #e8e8e8 !important;
+    margin: 0px 10px;
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    .tab {
+      cursor: pointer;
+      position: relative;
+      text-align: center;
+      width: auto;
+    }
+  }
+
+  .tab-content {
+    padding: 0px 10px 0px 0px;
+    border-radius: 8px;
+    height: calc(100vh - 220px);
+    margin: 10px;
+    width: 100%;
+    justify-content: center;
+    display: flex;
+  }
+}

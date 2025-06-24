@@ -1,0 +1,57 @@
+<div
+  class="{{ disabled ? 'opacity-50 custom-select' : 'custom-select' }}"
+  [class.borderNone]="NgClass"
+>
+  <p>
+    {{ label | translate }}
+    <label class="required-star" *ngIf="required" for="{{ label }}">*</label>
+  </p>
+  <div
+    class="selected-option borderGray borderFocus"
+    (click)="toggleDropdown()"
+    [ngClass]="NgClass"
+    tabindex="0"
+    (keydown)="onDropdownKeydown($event)"
+  >
+    {{ selectedOption?.label || "Select" }}
+    <span
+      class="arrow-icon"
+      [ngClass]="{ 'arrow-up': showDropdown, 'arrow-down': !showDropdown }"
+    >
+      <img alt="arrow" [src]="'img/down-arrow.svg' | assetUrlECU" />
+    </span>
+  </div>
+  <div [class]="customClass + ' options border05px'" *ngIf="showDropdown">
+    <div *ngIf="isSearchable" class="search-container-dropdown">
+      <input
+        class="search-input-dropdown borderFocus"
+        type="text"
+        (input)="onSearchInputChange($event)"
+        [value]="searchInput"
+        placeholder="Search"
+        (keydown)="onSearchKeyDown($event)"
+      />
+    </div>
+    <div
+      *ngFor="
+        let option of isSearchable ? filteredOptions : options;
+        let i = index
+      "
+      (click)="onSelectOption(option)"
+      [tabindex]="showDropdown ? 0 : -1"
+      (keydown)="onOptionKeydown($event, option, i)"
+      class="txtClrOrange borderBottom bgColor3 optionBgHover {{
+        focusedOptionIndex === i ? 'focused' : ''
+      }}"
+    >
+      <img
+        alt="stroke"
+        *ngIf="option.label === selectedOption?.label"
+        [src]="'img/stroke.svg' | assetUrlECU"
+        width="10px"
+        height="10px"
+      />
+      <label for="label" class="txtColorBlack">{{ option.label }}</label>
+    </div>
+  </div>
+</div>

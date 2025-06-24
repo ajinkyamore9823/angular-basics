@@ -15,6 +15,7 @@ import { CheckPermissionGuard, UserAuthority } from 'common-lib';
 import { OtaSoftwareTcuComponent } from "./components/screens/ota-software-tcu/ota-software-tcu.component";
 import { UserAuthorityPaccarPoc } from "common-lib";
 import { VehicleMonitoringComponent } from "./components/screens/vehicle-monitoring/vehicle-monitoring.component";
+import { ConfigurationComponent } from "./ECU/pages/configuration/configuration.component";
 
 const routes = [
    
@@ -34,6 +35,11 @@ const routes = [
     { path: 'software-new-campaign', component: SoftwareNewCampaignScreenComponent,data:{requiredPermission:UserAuthorityPaccarPoc.CAMPAIGNS.CREATE_CAMPAIGN}},
     { path: 'ota-software-tcu', component: OtaSoftwareTcuComponent },
     { path: 'vehicle-monitoring', component: VehicleMonitoringComponent },
+
+    { path: 'config', component: ConfigurationComponent },
+
+
+
     { path: '**', redirectTo: '/screens/campaign-management/list', pathMath: 'full' },
 ];
 

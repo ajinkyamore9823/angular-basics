@@ -1,0 +1,44 @@
+.row-div-page {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .dropdown {
+    width: 80px !important;
+    margin: -9px 0px 0px 0px;
+  }
+  .pagination-div {
+    display: flex;
+    gap: 5px;
+    img {
+      height: 10px;
+      vertical-align: baseline !important;
+    }
+    .left {
+      transform: rotateZ(90deg);
+    }
+    .right {
+      transform: rotateZ(270deg);
+    }
+    button {
+      height: 30px;
+      width: 30px;
+      border-radius: 4px;
+      background-color: transparent;
+      font-size: 12px;
+      img {
+        filter: brightness(0%) saturate(100%);
+      }
+      &:disabled {
+        opacity: 50%;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+.disableButton{
+  cursor: not-allowed;
+}
+.borderNone {
+  border: none;
+}
