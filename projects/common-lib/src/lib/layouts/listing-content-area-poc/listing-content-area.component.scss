@@ -20,7 +20,7 @@
     bottom: 0;
     transform: translateX(-100%);
     transition: ease-in-out 300ms transform;
-    background: var(--application-sidelistbar-background-color);
+    background: var(--application-background-color-layer-3);
     width: 25%;
     z-index: 999998;
   }

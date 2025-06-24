@@ -2,24 +2,30 @@
 
   <div>
     <div *ngIf="showDropdowns">
-      <app-select-search [dropdownName]="'Customer Account'" [key]="'name'" [value]="selectedCustomer" [options]="customerAccount"
-      [valueKey]="'name'" [showSelectAll]="false"  [saveCancelBtn]="true" (afterSelected)="afterSelectingCustomer($event)"
-        [isSearch]="true" [isCheckbox]="false"
-         [showLabel]="true" class="list-search-div">
-      </app-select-search>
-      <app-select-search *ngIf="userType.toLowerCase().trim() == 'external'" [dropdownName]="'Marketing Model'"
-        [key]="'marketingConfig'" [value]="selectedMarketingModel" [options]="vehicleTypes" [valueKey]="'vehicleTypeId'"
-        (afterSelected)="afterSelectingVehicleType($event)" [isCheckbox]="false" [isSearch]="true"
-        [label]="selectedMarketingModel" [saveCancelBtn]="true" [showSelectAll]="false" [showLabel]="true"
-        class="list-search-div">
-      </app-select-search>
+      <div class="select-search-height">
+        <app-select-search [dropdownName]="'Customer Account'" [key]="'name'" [value]="selectedCustomer" [options]="customerAccount"
+        [valueKey]="'name'" [showSelectAll]="false"  [saveCancelBtn]="true" (afterSelected)="afterSelectingCustomer($event)"
+          [isSearch]="true" [isCheckbox]="false"
+          [showLabel]="true" class="list-search-div app-dropdown-style">
+        </app-select-search>
+      </div>
+      <div class="select-search-height">
+        <app-select-search *ngIf="userType.toLowerCase().trim() == 'external'" [dropdownName]="'Marketing Model'"
+          [key]="'marketingConfig'" [value]="selectedMarketingModel" [options]="vehicleTypes" [valueKey]="'vehicleTypeId'"
+          (afterSelected)="afterSelectingVehicleType($event)" [isCheckbox]="false" [isSearch]="true"
+          [label]="selectedMarketingModel" [saveCancelBtn]="true" [showSelectAll]="false" [showLabel]="true"
+          class="list-search-div">
+        </app-select-search>
+      </div>
 
-      <app-select-search *ngIf="userType.toLowerCase().trim() != 'external'" [dropdownName]="'Accelera Model'"
-        [key]="'modelName'" [value]="selectedVehicleType" [options]="vehicleTypes" [valueKey]="'vehicleTypeId'"
-        (afterSelected)="afterSelectingVehicleType($event)" [isCheckbox]="false" [isSearch]="true"
-        [label]="selectedVehicleType" [saveCancelBtn]="true" [showSelectAll]="false" [showLabel]="true"
-        class="list-search-div">
-      </app-select-search>
+      <div class="select-search-height">
+        <app-select-search *ngIf="userType.toLowerCase().trim() != 'external'" [dropdownName]="'Accelera Model'"
+          [key]="'modelName'" [value]="selectedVehicleType" [options]="vehicleTypes" [valueKey]="'vehicleTypeId'"
+          (afterSelected)="afterSelectingVehicleType($event)" [isCheckbox]="false" [isSearch]="true"
+          [label]="selectedVehicleType" [saveCancelBtn]="true" [showSelectAll]="false" [showLabel]="true"
+          class="list-search-div">
+        </app-select-search>
+      </div>
 
 
 
@@ -27,10 +33,12 @@
     </div>
     <div class="search-criteria-drop-parent">
       <div style="width: 100px;">
-        <app-dropdown [options]="searchCriteriaDropdown" [key]="'displayName'"
-        [value]="searchCriteriaDropdown[0].displayName"
-        (afterSelected)="afterSelectingSearchCriteria($event)">
-        </app-dropdown>
+        <div class="select-search-height">
+          <app-dropdown [options]="searchCriteriaDropdown" [key]="'displayName'"
+          [value]="searchCriteriaDropdown[0].displayName"
+          (afterSelected)="afterSelectingSearchCriteria($event)">
+          </app-dropdown>
+        </div>
       </div>
       <div class="search-bar-container">
         <searchbar [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
