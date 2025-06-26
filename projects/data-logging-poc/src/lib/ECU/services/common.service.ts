@@ -25,6 +25,119 @@ import { AssetUrlPipeStandalone } from '../Pipe/asset-url.pipe';
   providedIn: 'root',
 })
 export class CommonService {
+
+  // we are mocking these values because Dta platform dont have SMN feature as of now
+  vehicleTypes:any = [{
+    "vehicleTypeId": 4,
+    "vehicleType": "BES CM2450 EV111B",
+    "description": "Onboarding new vehicle type",
+    "createdAt": "2025-01-06T16:20:57.793+0000",
+    "updatedAt": "2025-01-06T16:22:14.587+0000",
+    "createdBy": "admin",
+    "updatedBy": null,
+    "isActive": true
+  }, {
+    "vehicleTypeId": 1,
+    "vehicleType": "SMN_WITHOUT_VIN",
+    "description": "SMN_WITHOUT_VIN",
+    "createdAt": "2025-01-06T09:59:05.944+0000",
+    "updatedAt": "2025-02-06T06:16:01.539+0000",
+    "createdBy": "admin",
+    "updatedBy": null,
+    "isActive": true
+  }, {
+    "vehicleTypeId": 2,
+    "vehicleType": "SMN_WITH_VIN",
+    "description": "SMN_WITH_VIN",
+    "createdAt": "2025-01-06T10:02:14.854+0000",
+    "updatedAt": "2025-02-06T06:16:01.539+0000",
+    "createdBy": "admin",
+    "updatedBy": null,
+    "isActive": true
+  }, {
+    "vehicleTypeId": 3,
+    "vehicleType": "SMN_NOT_FOUND_IN_ERP",
+    "description": "Onboarding new vehicle type",
+    "createdAt": "2025-01-06T05:54:17.304+0000",
+    "updatedAt": "2025-02-06T06:16:01.539+0000",
+    "createdBy": "admin",
+    "updatedBy": null,
+    "isActive": true
+  }, {
+    "vehicleTypeId": 394,
+    "vehicleType": "BES CM2450 EV111C",
+    "description": "Onboarding new vehicle type",
+    "createdAt": "2025-02-08T07:47:03.928+0000",
+    "updatedAt": null,
+    "createdBy": "testUser",
+    "updatedBy": null,
+    "isActive": true
+  }, {
+    "vehicleTypeId": 395,
+    "vehicleType": "SMN1234",
+    "description": "Onboarding new vehicle type",
+    "createdAt": "2025-02-28T08:33:13.263+0000",
+    "updatedAt": null,
+    "createdBy": "testUser",
+    "updatedBy": null,
+    "isActive": true
+  }, {
+    "vehicleTypeId": 396,
+    "vehicleType": "BES CM2450 EV111J",
+    "description": "Onboarding new vehicle type",
+    "createdAt": "2025-03-20T16:23:29.944+0000",
+    "updatedAt": null,
+    "createdBy": "testUser",
+    "updatedBy": null,
+    "isActive": true
+  }, {
+    "vehicleTypeId": 397,
+    "vehicleType": "BES CM2450 EV111I",
+    "description": "Onboarding new vehicle type",
+    "createdAt": "2025-04-15T15:15:38.572+0000",
+    "updatedAt": null,
+    "createdBy": "testUser",
+    "updatedBy": null,
+    "isActive": true
+  }, {
+    "vehicleTypeId": 398,
+    "vehicleType": "SMN789",
+    "description": "Onboarding new vehicle type",
+    "createdAt": "2025-05-06T06:24:07.676+0000",
+    "updatedAt": null,
+    "createdBy": "testUser",
+    "updatedBy": null,
+    "isActive": true
+  }, {
+    "vehicleTypeId": 399,
+    "vehicleType": "SMN456",
+    "description": "Onboarding new vehicle type",
+    "createdAt": "2025-05-06T17:23:27.051+0000",
+    "updatedAt": null,
+    "createdBy": "testUser",
+    "updatedBy": null,
+    "isActive": true
+  }, {
+    "vehicleTypeId": 400,
+    "vehicleType": "BES CM2450 EV111A",
+    "description": "Onboarding new vehicle type",
+    "createdAt": "2025-05-14T11:18:09.801+0000",
+    "updatedAt": null,
+    "createdBy": "testUser",
+    "updatedBy": null,
+    "isActive": true
+  }, {
+    "vehicleTypeId": 401,
+    "vehicleType": "BES CM2450 EV107B",
+    "description": "BES CM2450 EV107B",
+    "createdAt": "2025-06-17T09:36:12.684+0000",
+    "updatedAt": "2025-06-17T09:36:12.684+0000",
+    "createdBy": "system",
+    "updatedBy": null,
+    "isActive": true
+  }
+  ];
+
   constructor(
     private restService: RestService,
     private storageService: StorageService,
@@ -100,20 +213,23 @@ export class CommonService {
 
   /** method to get vehicle Type*/
   getVehicleType() {
-    this.loadingService.setLoading(true);
-    const url =
-      ApiConstants.getCumminsUrl() + ApiConstants.endPoints.getAllVehicleType;
-    this.restService.doGet(url)?.subscribe({
-      next: (res: any) => {
-        this.loadingService.setLoading(false);
-        if (res && res.content) {
-          this.configService.saveVehicleTypes(this.createSMNData(res.content));
-        }
-      },
-      error: () => {
-        this.loadingService.setLoading(false);
-      },
-    });
+    // this.loadingService.setLoading(true);
+    // const url =
+    //   ApiConstants.getCumminsUrl() + ApiConstants.endPoints.getAllVehicleType;
+    // this.restService.doGet(url)?.subscribe({
+    //   next: (res: any) => {
+    //     this.loadingService.setLoading(false);
+    //     if (res && res.content) {
+    //       this.configService.saveVehicleTypes(this.createSMNData(res.content));
+    //     }
+    //   },
+    //   error: () => {
+    //     this.loadingService.setLoading(false);
+    //   },
+    // });
+
+    this.configService.saveVehicleTypes(this.createSMNData(this.vehicleTypes));
+
   }
 
   /** method to create SMN data*/

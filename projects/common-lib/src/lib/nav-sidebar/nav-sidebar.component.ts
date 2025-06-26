@@ -84,12 +84,6 @@ export class NavSidebarComponent implements OnInit {
       showMenu: false,
       tooltip: "Data Logger",
       children: [
-        // {
-        //   authorities: ['ROLE_USER'],
-        //   link: "/screens/data-logging/vehicle-monitoring",
-        //   mode: 131,
-        //   tooltip: "Vehicle Monitoring"
-        // },
         {
           authorities: ['ROLE_USER'],
           link: "/screens/data-logging/list",
@@ -135,10 +129,10 @@ export class NavSidebarComponent implements OnInit {
         //   mode: 131,
         //   tooltip: "ota-software-tcu"
         // },
-        ,{
+        {
           authorities: ['ROLE_USER'],
           link: "/screens/data-logging/home",
-          mode: 131,
+          mode: 133,
           tooltip: "ECU editor"
         }
       ]
