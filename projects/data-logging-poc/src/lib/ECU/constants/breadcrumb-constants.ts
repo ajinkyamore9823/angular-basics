@@ -1,4 +1,4 @@
-export const BASE_PATH = 'ecu/';
+export const BASE_PATH = '/screens/data-logging/';
 
 export class BreadcrumbConstants {
   /** Breadcrumb screen title */

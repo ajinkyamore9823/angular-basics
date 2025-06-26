@@ -15,17 +15,17 @@ import { UploadTablePackagesComponent } from './components/screens/config-table/
 import { SharedTableComponent } from './components/shared-table/shared-table.component';
 import { CampaignListScreenComponent } from './components/screens/config-table-campaign/campaign-list-screen/campaign-list-screen.component';
 import { MatRadioModule } from '@angular/material/radio';
-import {MatCardModule} from '@angular/material/card';
-import {MatDividerModule} from '@angular/material/divider';
-import {MatCheckboxModule} from '@angular/material/checkbox';
+import { MatCardModule } from '@angular/material/card';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { CreateCampaignPopupComponent } from './components/shared/create-campaign-popup/create-campaign-popup.component';
 import { SoftwareCampaignDetailsScreenComponent } from './components/screens/software-campaign/software-campaign-details-screen/software-campaign-details-screen.component';
 import { SoftwareCampaignListScreenComponent } from './components/screens/software-campaign/software-campaign-list-screen/software-campaign-list-screen.component';
 import { SoftwareNewCampaignScreenComponent } from './components/screens/software-campaign/software-new-campaign-screen/software-new-campaign-screen.component';
 import { MultipleSelectionPopupComponent } from './components/shared/multiple-selection-popup/multiple-selection-popup.component';
 import { MatSelect } from '@angular/material/select';
-import {MatSidenavModule} from '@angular/material/sidenav';
-import {MatToolbarModule} from '@angular/material/toolbar';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { CreateSoftwareCampaignComponent } from './components/screens/software-campaign/create-software-campaign/create-software-campaign.component';
@@ -80,6 +80,15 @@ import { RestService } from './ECU/services/rest.service';
 import { StorageService } from './ECU/services/storage.service';
 import { ToastService } from './ECU/services/toast.service';
 import { TranslationService } from './ECU/services/translation.service';
+import { IndexComponent } from './ECU/index/index.component';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { HttpClient } from '@angular/common/http';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+
+
+export function HttpLoaderFactory(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
 
 @NgModule({
   declarations: [
@@ -113,6 +122,13 @@ import { TranslationService } from './ECU/services/translation.service';
     DataTableNewComponent
   ],
   imports: [
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient]
+      }
+    }),
     NgxDaterangepickerMd.forRoot(),
     // HighchartsChartModule,
     CommonModule,
@@ -152,35 +168,41 @@ import { TranslationService } from './ECU/services/translation.service';
     ExportOptionComponent,
     ExportConfigurationComponent,
     ToolSettingComponent,
-    AssetUrlPipeStandalone
-
+    AssetUrlPipeStandalone,
+    IndexComponent
   ],
   exports: [
     CampaignManagementLibComponent
   ],
-     schemas: [CUSTOM_ELEMENTS_SCHEMA],
-     providers: [MatSelect, WebSocketServiceService,
-      {
-        provide: RxStompService,
-        useFactory: rxStompServiceFactory,
-      },
-      ConfigDataService,
-      AssetUrlPipeStandalone,
-      HttpRequestInterceptor,
-      AzureStorageService,
-      CacheService,
-      CommonService,
-      CryptoService,
-      ConfigurationService,
-      DefinitionService,
-      IdleService,
-      LoadingService,
-      ModalService,
-      PermissionValidationService,
-      RestService,
-      StorageService,
-      ToastService,
-      TranslationService
-     ]
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  providers: [
+    MatSelect,
+    WebSocketServiceService,
+    {
+      provide: RxStompService,
+      useFactory: rxStompServiceFactory,
+    },
+    ConfigDataService,
+    AssetUrlPipeStandalone,
+    HttpRequestInterceptor,
+    AzureStorageService,
+    CacheService,
+    CommonService,
+    CryptoService,
+    ConfigurationService,
+    DefinitionService,
+    IdleService,
+    LoadingService,
+    ModalService,
+    PermissionValidationService,
+    RestService,
+    StorageService,
+    ToastService,
+    TranslationService
+  ]
 })
-export class CampaignManagementLibModule { }
+export class CampaignManagementLibModule {
+  constructor(private configDataService: ConfigDataService) {
+    configDataService.getData();
+  }
+}

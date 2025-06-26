@@ -9,5 +9,5 @@ export function assetUrl(url: string): string {
   const publicPathSuffix = publicPath?.endsWith('/') ? '' : '/';
   const urlPrefix = url?.startsWith('/') ? '' : '/';
 
-  return `${publicPath}${publicPathSuffix}assets${urlPrefix}${url}`;
+  return `${publicPath}${publicPathSuffix}assets/ECU${urlPrefix}${url}`;
 }

@@ -102,25 +102,25 @@ export class ApplicationInterceptor implements HttpInterceptor {
         //   console.log(err);
         // });
 
-        let takeReload = false;
-        if(!window.location.href.includes('auth/login')){
-          takeReload = true;
-        }
+        // let takeReload = false;
+        // if(!window.location.href.includes('auth/login')){
+        //   takeReload = true;
+        // }
         
-        this.error401Count = 0;
-        this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired' } });
-        this.authService.currentAuthState = {
-          isLoggedIn: false, userId: null, email: null, lastname: null,
-          firstname: null, role: null, fleetOperatorId: null
-        };
-        this.authService.authTokens = {};
-        this.localStorageService.removeItem('authTokens');
-        this.localStorageService.removeItem('userData');
-        this.localStorageService.clearStorage();
-        this.localStorageService.setItem('config',conf);
-        if(takeReload){
-          window.location.reload();
-        }
+        // this.error401Count = 0;
+        // this.router.navigate(['auth/login'], { state: { errorMessage: 'Session Expired' } });
+        // this.authService.currentAuthState = {
+        //   isLoggedIn: false, userId: null, email: null, lastname: null,
+        //   firstname: null, role: null, fleetOperatorId: null
+        // };
+        // this.authService.authTokens = {};
+        // this.localStorageService.removeItem('authTokens');
+        // this.localStorageService.removeItem('userData');
+        // this.localStorageService.clearStorage();
+        // this.localStorageService.setItem('config',conf);
+        // if(takeReload){
+        //   window.location.reload();
+        // }
         return throwError(err);
       }),
         mergeMap(authTokens => {

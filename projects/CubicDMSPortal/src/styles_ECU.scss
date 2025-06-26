@@ -1,0 +1,915 @@
+$bgColor: #ffffff;
+$bgColor2: #d8f2e4;
+$bgColor3: #f9f9f9;
+$borderClrHover: #3cbd7a;
+$txtBlack: #1c1c1c;
+$borderClrDefault: #d2d2d2;
+$btnColor1: #127aca;
+$white: #ffffff;
+$txtColor2: #6a7987;
+$txtPrimary: #3cbd7a;
+$colorA4: #a4a4a4;
+$colorE8: #e8e8e8;
+$placeHolderTxt: #546271;
+$dividerColor: #6d6e7066;
+$red: red;
+$optionBgColor: $bgColor2;
+$modalBg: #00000099;
+$bgProfile: #bbbdc0;
+$bredCrumbClr: #344754;
+$disableInput: #314050;
+$fontFamily: "";
+$success: $borderClrHover;
+$warning: #ffc107;
+$scrollBgBarColor: $borderClrHover;
+$scrollBarBorder: $bgColor;
+$scrollBarBgHover: $borderClrHover;
+$scrollBarTrackBg: $bgColor2;
+
+$scroll-bg: #f9f9f9;
+$scroll-thumb-bg: #d2d2d2;
+$scroll-border-color: #d2d2d2;
+$scroll-hover: #a4a4a4;
+
+
+// .ECU-component-parent-class {
+
+
+
+  body {
+    margin: 0;
+    background-color: $bgColor !important;
+  }
+
+  .select-text {
+    user-select: none !important;
+  }
+
+  .bgModal {
+    background: $modalBg !important;
+  }
+
+  .unsaved-label {
+    color: $txtPrimary;
+    background-color: transparent;
+    border: 1px solid $txtPrimary;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: bold;
+    animation: blinker 3s linear infinite;
+  }
+
+  @keyframes blinker {
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  .grid-container {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-gap: 10px 10px;
+    display: grid;
+    grid-auto-rows: min-content;
+  }
+
+  .bgColor {
+    background-color: $bgColor !important;
+  }
+
+  .bgColor2 {
+    background-color: $bgColor2 !important;
+  }
+
+  .bgColor3 {
+    background-color: $bgColor3 !important;
+  }
+
+  .bgProfile {
+    background-color: $bgProfile;
+  }
+
+  .bgBreadcrumb {
+    background: $white !important;
+  }
+
+  .boxColor {
+    background-color: $bgColor2 !important;
+  }
+
+  .borderGray {
+    border: 1px solid $borderClrDefault !important;
+  }
+
+  .borderWhite {
+    border: 1px solid $white !important;
+  }
+
+  .borderFocus {
+    &:hover {
+      border: 1px solid $borderClrHover !important;
+    }
+
+    &:focus {
+      border: 1px solid $borderClrHover !important;
+    }
+  }
+
+  .borderHover {
+    &:hover {
+      border: 4px solid $borderClrHover !important;
+      transition: border-color 0.3s ease;
+    }
+  }
+
+  .borderPrimary2px {
+    border: 1px solid $borderClrHover !important;
+    transition: border-color 0.5s ease;
+  }
+
+  .selectCard {
+    box-shadow: 0px 2px 16px 0px $txtPrimary;
+    border: 2px solid $txtPrimary !important;
+    transition:
+      border-color,
+      box-shadow 0.5s ease;
+  }
+
+  .border05px {
+    border: 0.5px solid $borderClrHover !important;
+  }
+
+  .border1px {
+    border: 1px solid $borderClrHover !important;
+  }
+
+  .borderBottom {
+    border-bottom: 1px solid $borderClrDefault !important;
+  }
+
+  .border05pxGrayBottom {
+    border-bottom: 0.5px solid $colorA4 !important;
+  }
+
+  .border05pxPrimaryBottom {
+    border-bottom: 0.5px solid $borderClrHover !important;
+  }
+
+  .borderBottom4px {
+    border-bottom: 4px solid $borderClrHover !important;
+  }
+
+  .borderClrHover {
+    border: 1px solid $borderClrHover !important;
+    overflow: hidden;
+  }
+
+  .optionBgHover {
+    &:hover {
+      background-color: $optionBgColor !important;
+    }
+  }
+
+  .txtClrWhite {
+    color: $white !important;
+  }
+
+  .txtColorPrimary {
+    color: $txtPrimary !important;
+  }
+
+  .txtColorBlack {
+    color: $txtBlack;
+  }
+
+  .success {
+    background: $success !important;
+  }
+
+  .warning {
+    background-color: $warning !important;
+  }
+
+  .error {
+    background-color: $red !important;
+  }
+
+  .shadow-primary-hover {
+    &:hover {
+      box-shadow: 0px 2px 16px 0px $txtPrimary;
+      border: 2px solid $txtPrimary !important;
+      transition:
+        border-color,
+        box-shadow 0.3s ease;
+    }
+  }
+
+  .shadow-primary {
+    box-shadow: 0px 2px 16px 0px $txtPrimary;
+  }
+
+  .txtClrGray {
+    color: $txtColor2 !important;
+  }
+
+  .txtClrOrange {
+    color: $borderClrHover !important;
+  }
+
+  .txtClrDrk {
+    color: $bgColor3 !important;
+  }
+
+  .modal-dialog {
+    // font-family: $fontFamily !important;
+
+    .modal-content {
+      box-shadow: 0px 0px 32px 8px #0097ff51 !important;
+      background-color: $bgColor !important;
+      border: 1px solid $borderClrHover !important;
+      color: $txtBlack !important;
+      margin-top: 120px !important;
+
+      .modal-header {
+        border-bottom: 1px solid $borderClrDefault !important;
+      }
+
+      .modal-footer {
+        border-top: none !important;
+        justify-content: center !important;
+      }
+    }
+  }
+
+  .dropdown-content {
+    a {
+      background-color: $bgColor3;
+      color: $txtBlack;
+
+      &:hover {
+        background-color: $disableInput;
+        color: $txtBlack;
+        border-radius: 4px;
+      }
+    }
+
+    .selected {
+      background-color: $borderClrHover;
+    }
+  }
+
+  .checkbox {
+    input[type="checkbox"] {
+      accent-color: $borderClrHover;
+    }
+
+    input[type="checkbox"]:checked {
+      background-color: $borderClrHover;
+      border: 1px solid $borderClrHover;
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"]:checked {
+      background-color: $borderClrHover;
+      border: 1px solid $borderClrHover;
+    }
+
+    input[type="checkbox"]:disabled {
+      background-color: $txtColor2;
+      border: 1px solid #ddd;
+      color: #333;
+      cursor: not-allowed;
+      font-size: 12px;
+    }
+
+    input[type="checkbox"]:checked::before {
+      border: 1px solid #ddd;
+    }
+
+    input[type="radio"] {
+      accent-color: $borderClrHover;
+    }
+
+    input[type="radio"] {
+      // -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      outline: none;
+      border: 3px solid gray;
+    }
+
+    input[type="radio"]:before {
+      display: block;
+      width: 60%;
+      height: 60%;
+      margin: 20% auto;
+      border-radius: 50%;
+    }
+
+    input[type="radio"]:checked:before {
+      background: $borderClrHover;
+    }
+
+    input[type="radio"]:checked {
+      border-color: $borderClrHover;
+    }
+  }
+
+  .required-field {
+    color: #f67570;
+    font-size: 10px;
+  }
+
+  .selectFile {
+    width: 100%;
+    border-radius: 4px;
+    background-color: transparent;
+    padding: 6px 6px 6px 10px !important;
+    color: $txtBlack;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 100;
+  }
+
+  .form-input {
+    display: flex;
+    flex-direction: column;
+    margin-block: 10px;
+    width: 100%;
+
+    label {
+      font-size: 12px;
+      font-weight: 400;
+      margin-bottom: 5px;
+      display: inline;
+    }
+
+    input {
+      font-size: 14px;
+      font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        "Open Sans",
+        "Helvetica Neue",
+        sans-serif;
+      width: 100%;
+      padding: 5px 5px 5px 10px !important;
+      border-radius: 4px !important;
+      font-weight: 400 !important;
+      border: 1px solid $borderClrDefault;
+      color: $txtBlack;
+
+      &:focus,
+      &:hover {
+        border: 1px solid $borderClrHover !important;
+        box-shadow: 0px 2px 16px 0px #ccbcfc26;
+        color: $txtBlack;
+      }
+    }
+  }
+
+  .form-control {
+    // font-family: $fontFamily;
+    font-weight: 400;
+  }
+
+  .form-control::placeholder {
+    color: $placeHolderTxt !important;
+    opacity: 0.5 !important;
+    font-size: 14px;
+  }
+
+  .form-control:-ms-input-placeholder {
+    color: $placeHolderTxt !important;
+    opacity: 0.5 !important;
+  }
+
+  .form-control::-ms-input-placeholder {
+    color: $placeHolderTxt !important;
+    opacity: 0.5 !important;
+  }
+
+  .borderError {
+    border: 1px solid #f67570 !important;
+  }
+
+  .disable-input {
+    &:read-only {
+      background-color: $borderClrDefault !important;
+      color: $txtBlack;
+      border-radius: 4px;
+    }
+  }
+
+  .fontFamily {
+    // font-family: $fontFamily;
+  }
+
+  .subTxtOpacity {
+    opacity: 50%;
+  }
+
+  :host {
+    display: block;
+    width: 100vw;
+    height: 100vw;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .custom-body {
+    background-color: $bgColor !important;
+  }
+
+  .container {
+    align-items: center;
+    justify-content: center;
+    background: $bgColor;
+    height: 33rem;
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    color: $txtBlack;
+    justify-content: space-between;
+    padding: 10px;
+
+    p {
+      margin: 0;
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+
+      img {
+        height: 20px;
+      }
+    }
+
+    .right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+
+      .icon-button {
+        align-self: flex-end;
+        cursor: pointer;
+        border: none;
+        width: 22px;
+        background-color: transparent;
+      }
+    }
+  }
+
+  .divider {
+    opacity: 40%;
+    border: solid 1px $white;
+    height: 15px;
+  }
+
+  .divider-export {
+    height: 1px !important;
+    margin: 20px 0px 10px 0px !important;
+    border: solid 1px $borderClrDefault;
+  }
+
+  .divider-horizontal {
+    border: 1px solid $dividerColor;
+    margin-block: 10px;
+  }
+
+  .modalTitle {
+    h1 {
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 40px;
+      letter-spacing: 0em;
+      margin: 0;
+      text-align: center;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 24px;
+      letter-spacing: 0em;
+      margin: 0;
+    }
+  }
+
+  .primary-button {
+    background: $txtPrimary;
+    border: none;
+    color: $white;
+    min-width: 100px;
+  }
+
+  .default-button {
+    background-color: transparent;
+    color: $txtPrimary;
+    border: 1px solid $txtPrimary;
+    min-width: 100px;
+  }
+
+  .un-save-button {
+    background-color: transparent;
+    color: $txtBlack;
+    border: 1px solid $txtBlack;
+    min-width: 100px;
+  }
+
+  .icon-button {
+    background: $bgColor;
+    color: $txtBlack;
+    min-width: 35px;
+    border: 1px solid $borderClrHover;
+    border-radius: 4px;
+    justify-content: center;
+    align-items: center;
+
+    &:hover {
+      background-color: $borderClrHover;
+
+      img {
+        filter: brightness(0%) saturate(100%) invert(100%);
+      }
+    }
+  }
+
+  .required-star {
+    color: $red;
+    margin-left: 2px;
+  }
+
+  .modalButton {
+    margin-left: 20px;
+  }
+
+  .color-active {
+    li {
+      &:not(:last-child) {
+        a {
+          color: $borderClrHover;
+
+          &:hover {
+            color: $borderClrHover;
+          }
+        }
+      }
+
+      &:last-child {
+        a {
+          color: $txtBlack;
+
+          &:hover {
+            color: $borderClrHover;
+          }
+        }
+      }
+    }
+  }
+
+  .pagination_container {
+    .current {
+      background: $btnColor1;
+      color: $white;
+      border-radius: 4px;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    margin: 15px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: $scroll-bg;
+    border-radius: 4px;
+    border: 0.2px solid $scroll-border-color;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: $scroll-border-color;
+    border-radius: 4px;
+    border: 0.2px solid $scroll-border-color;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: $scroll-hover;
+    border-radius: 4px;
+    border: 0.2px solid $scroll-border-color;
+  }
+
+  .ag-checkbox-input-wrapper.ag-checked::after {
+    color: $borderClrHover !important;
+    background-color: black;
+  }
+
+  .ag-checkbox .ag-input-wrapper,
+  .ag-radio-button .ag-input-wrapper {
+    overflow: hidden !important;
+  }
+
+  .ag-checkbox-input-wrapper {
+    color: $bgProfile !important;
+    background-color: $bgColor3 !important;
+  }
+
+  .ag-grid-wrapper {
+    width: 100%;
+  }
+
+  .ag-pagination .ag-paging-button {
+    background-color: $borderClrHover;
+  }
+
+  .ag-sort-indicator-icon {
+    span {
+      color: $txtBlack;
+    }
+  }
+
+  .ag-theme-quartz {
+    --ag-borders: none;
+    --ag-background-color: $bgColor;
+    --ag-odd-row-background-color: $colorA4;
+    --ag-selected-row-background-color: $colorA4 !important;
+  }
+
+  .ag-root-wrapper-body.ag-layout-normal.ag-focus-managed {
+    // border: 1px solid $borderClrHover;
+    // border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .ag-body-horizontal-scroll-viewport {
+    overflow-x: clip;
+  }
+
+  .ag-row-animation .ag-row {
+    // background-color: $dividerColor;
+  }
+
+  .ag-row-odd {
+    background-color: $colorE8 !important;
+  }
+
+  .ag-row {
+    border-bottom: none !important;
+  }
+
+  .ag-root-wrapper {
+    border-radius: 0px !important;
+  }
+
+  .ag-row-hover {
+    background-color: $bgColor2 !important;
+  }
+
+  .ag-root-wrapper.ag-layout-normal.ag-ltr {
+    background-color: $bgColor;
+  }
+
+  .ag-header.ag-focus-managed {
+    // background-color: $bgColor2;
+  }
+
+  .ag-paging-panel.ag-unselectable {
+    justify-content: space-between;
+    height: 40px;
+    background-color: $bgColor;
+    color: $txtBlack;
+  }
+
+  .ag-list.ag-select-list.ag-ltr.ag-popup-child.ag-popup-positioned-under {
+    background-color: $bgColor;
+    color: $txtBlack;
+    border: 1px solid $bgProfile;
+  }
+
+  .ag-wrapper.ag-picker-field-wrapper.ag-picker-collapsed {
+    border: 1px solid $bgProfile;
+  }
+
+  .ag-button {
+    span {
+      color: $txtBlack;
+    }
+  }
+
+  .rag-red {
+    border: 2px solid #f67570 !important;
+  }
+
+  .ag-wrapper.ag-picker-field-wrapper {
+    background: $bgColor;
+    color: $txtBlack;
+
+    .ag-icon {
+      color: $txtBlack;
+    }
+  }
+
+  .ag-paging-row-summary-panel {
+    display: none;
+  }
+
+  .ag-header-cell {
+    background-color: $colorE8;
+    color: $txtBlack;
+    width: 100%;
+  }
+
+  .ag-center-cols-viewport {
+    background-color: $bgColor;
+  }
+
+  .ag-cell {
+    color: $txtBlack;
+    border-bottom: 0.5px solid $dividerColor;
+    font-size: 12px;
+  }
+
+  .ag-header {
+    // border-radius: 4px 4px 0px 0px;
+
+    // &:hover {
+    //   background-color: $bgColor3;
+    // }
+  }
+
+  .ag-input-field-input {
+    background-color: $bgColor !important;
+  }
+
+  .ag-header-cell-resize::after {
+    background-color: $bgProfile !important;
+  }
+
+  .popover-body {
+    .ngb-dp-weekday {
+      // font-family: $fontFamily !important;
+      font-style: normal !important;
+    }
+
+    .ngb-tp-input {
+      color: $bgColor !important;
+    }
+  }
+
+  .container-width50 {
+    width: 50% !important;
+    display: flex;
+    align-items: center;
+  }
+
+  .container-width100 {
+    width: 100% !important;
+  }
+
+  .list-bg-hover {
+    &:hover {
+      background-color: $bgColor2;
+    }
+  }
+
+  .button-selected {
+    background-color: $borderClrHover;
+
+    img {
+      filter: brightness(0%) saturate(100%) invert(100%);
+    }
+  }
+
+  .buttonBorderFocus {
+    &:hover {
+      border: 1px solid $borderClrHover !important;
+    }
+  }
+
+  .borderNone {
+    border: none !important;
+  }
+
+  // Define styles for hiding arrows on number input
+  input[type="number"] {
+
+    // For WebKit-based browsers (like Chrome and Safari)
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    // For other browsers
+    &[type="number"] {
+      -moz-appearance: textfield;
+
+      // WebKit
+      &::-webkit-outer-spin-button,
+      &::-webkit-inner-spin-button {
+        display: none;
+      }
+    }
+  }
+
+  .borderGray2px {
+    border: 2px solid $borderClrDefault !important;
+  }
+
+  .active-page {
+    background-color: $borderClrHover !important;
+    color: $white !important;
+  }
+
+  .pagination-text {
+    color: $txtColor2;
+  }
+
+  .help-content {
+    h4 {
+      font-weight: 400;
+      margin: 20px 0px 20px 0px;
+    }
+
+    h5 {
+      font-weight: 200;
+    }
+
+    p {
+      font-weight: 100 !important;
+    }
+
+    ul {
+      li {
+        font-weight: 200 !important;
+
+        b {
+          font-weight: 600 !important;
+        }
+      }
+    }
+  }
+
+  .button-disable {
+    opacity: 30%;
+    cursor: not-allowed !important;
+  }
+
+  .spinner-loading {
+    border: 0.5vw solid $white !important;
+    border-top-color: $borderClrHover !important;
+  }
+
+  .custom-ngbPopover {
+    position: fixed !important;
+  }
+
+  .snake-bar {
+    background-color: $borderClrHover;
+    border-radius: 8px 8px 0 0;
+    height: 5px;
+    transition: 0.5s;
+    width: 100%;
+  }
+
+  // required css for shell app
+  .cdk-overlay-container {
+    top: 50px;
+    position: absolute;
+    z-index: 999999;
+    left: calc(100% - 263px);
+  }
+
+  .cdk-overlay-pane {
+    position: absolute;
+    pointer-events: auto;
+    box-sizing: border-box;
+    z-index: 999999;
+    display: flex;
+    max-height: 100%;
+    max-width: 15em;
+    min-width: 15em;
+  }
+
+  @media screen and (max-width: 1000px) {}
+
+
+// }
