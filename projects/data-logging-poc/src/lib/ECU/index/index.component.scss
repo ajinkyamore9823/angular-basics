@@ -1,7 +1,7 @@
 /** css added for index container */
 .container {
   max-width: 100%;
-  height: 100%;
+  height: calc(100vh - 160px);
   /** css added for title */
   .title-box {
     border-radius: 8px;
