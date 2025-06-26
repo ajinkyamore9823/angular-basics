@@ -1,6 +1,8 @@
+<base-layout pageTitle="abd" breadcrumb="sdsd">
+
 <div class="txtColorBlack card-container bgColor3">
-  <app-header />
-  <app-breadcrumb [title]="screenName" [breadcrumb]="breadcrumbMenu" />
+  <app-header-ecu />
+  <app-breadcrumb-ecu [title]="screenName" [breadcrumb]="breadcrumbMenu" />
 
   <div class="title-div">
     <label class="txtColorPrimary" for="title">{{
@@ -131,6 +133,8 @@
     </div>
   </div>
 
-  <app-footer />
+  <app-footer-ecu />
   <app-loading *ngIf="loading.getLoading" />
 </div>
+
+</base-layout>

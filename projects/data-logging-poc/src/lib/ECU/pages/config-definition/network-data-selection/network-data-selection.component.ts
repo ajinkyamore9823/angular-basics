@@ -52,6 +52,7 @@ import { PaginationComponent } from '../../../shared/pagination/pagination.compo
 import { ModalComponent } from '../../../shared/modal/modal.component';
 import { DirtyComponent } from '../../../interfaces/dirty-component-enum';
 import { CheckboxComponent } from '../../../shared/checkbox/checkbox.component';
+import { CommonLibModule } from 'common-lib';
 interface ISort {
   sort: string;
   colId: string;
@@ -72,6 +73,7 @@ interface ISort {
     CommonModule,
     ModalComponent,
     PaginationComponent,
+    CommonLibModule
   ],
   templateUrl: './network-data-selection.component.html',
   styleUrls: ['./network-data-selection.component.scss'],

@@ -1,11 +1,13 @@
+<base-layout pageTitle="abd" breadcrumb="sdsd">
+
 <div class="bgColor3">
   <!-- header component-->
-  <app-header></app-header>
+  <app-header-ecu></app-header-ecu>
   <!-- Breadcrumb component-->
-  <app-breadcrumb
+  <app-breadcrumb-ecu
     [title]="screenName"
     [breadcrumb]="breadcrumbMenu"
-  ></app-breadcrumb>
+  ></app-breadcrumb-ecu>
 
   <div style="padding: 0px 10px 10px 10px">
     <!-- grid container component-->
@@ -24,5 +26,6 @@
   <app-loading *ngIf="loading"></app-loading>
 
   <!-- footer component-->
-  <app-footer></app-footer>
+  <app-footer-ecu></app-footer-ecu>
 </div>
+</base-layout>

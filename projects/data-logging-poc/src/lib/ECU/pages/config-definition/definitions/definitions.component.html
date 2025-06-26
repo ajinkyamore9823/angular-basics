@@ -1,9 +1,10 @@
+<base-layout pageTitle="abd" breadcrumb="sdsd">
 <div>
-  <app-header></app-header>
-  <app-breadcrumb
+  <app-header-ecu></app-header-ecu>
+  <app-breadcrumb-ecu
     [title]="screenName"
     [breadcrumb]="breadcrumbMenu"
-  ></app-breadcrumb>
+  ></app-breadcrumb-ecu>
 
   <div class="bgColor3" style="padding: 0px 10px 10px 10px">
     <div class="header-content">
@@ -53,7 +54,7 @@
       (onPageChange)="onPaginationChanged($event)"
     /> -->
   </div>
-  <app-footer></app-footer>
+  <app-footer-ecu></app-footer-ecu>
 
   <app-modal
     *ngIf="modalService.addDefState$ | async as addDefState"
@@ -284,3 +285,5 @@
     "
   ></app-loading>
 </div>
+
+</base-layout>

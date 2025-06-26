@@ -23,6 +23,7 @@ import { ConfigurationEnum } from '../../interfaces/configuration-enum';
 import { BreadcrumbEnum } from '../../interfaces/common-enum';
 import { PermissionConstants } from '../../constants/permission-constants';
 import { PermissionValidationService } from '../../services/permission-validation.service';
+import { CommonLibModule } from 'common-lib';
 
 @Component({
   selector: 'app-config-authoring',
@@ -38,6 +39,7 @@ import { PermissionValidationService } from '../../services/permission-validatio
     NgIf,
     NgFor,
     BreadcrumbComponent,
+    CommonLibModule
   ],
 })
 export class ConfigAuthoringComponent implements OnInit {

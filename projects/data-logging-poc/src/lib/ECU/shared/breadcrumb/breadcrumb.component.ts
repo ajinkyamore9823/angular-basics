@@ -13,7 +13,7 @@ import { TooltipPosition } from '../../common/kpit-tooltip/tooltip.enums';
 import { AssetUrlPipeStandalone } from '../../Pipe/asset-url.pipe';
 
 @Component({
-  selector: 'app-breadcrumb',
+  selector: 'app-breadcrumb-ecu',
   standalone: true,
   imports: [
     NgFor,

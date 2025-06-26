@@ -49,6 +49,7 @@ import { SimpleEventEnum } from '../../../interfaces/simple-events-enum';
 import { SamplingInstructionEnum } from '../../../interfaces/sampling-instruction-enum';
 import { PermissionConstants } from '../../../constants/permission-constants';
 import { PermissionValidationService } from '../../../services/permission-validation.service';
+import { CommonLibModule } from 'common-lib';
 
 @Component({
   selector: 'app-sampling-instructions',
@@ -65,6 +66,7 @@ import { PermissionValidationService } from '../../../services/permission-valida
     ReactiveFormsModule,
     CommonModule,
     ModalComponent,
+    CommonLibModule
   ],
   templateUrl: './sampling-instructions.component.html',
   styleUrls: ['./sampling-instructions.component.scss'],

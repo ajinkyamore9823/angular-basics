@@ -64,6 +64,7 @@ import { ConfigurationEnum } from '../../../interfaces/configuration-enum';
 import { DefinitionEnum } from '../../../interfaces/definitions-enum';
 import { PermissionConstants } from '../../../constants/permission-constants';
 import { PermissionValidationService } from '../../../services/permission-validation.service';
+import { CommonLibModule } from 'common-lib';
 
 interface DefCard {
   icon: string;
@@ -94,6 +95,7 @@ interface DefCard {
     FormsModule,
     TimePickerComponent,
     NgbPopoverModule,
+    CommonLibModule
   ],
 
   templateUrl: './definitions.component.html',

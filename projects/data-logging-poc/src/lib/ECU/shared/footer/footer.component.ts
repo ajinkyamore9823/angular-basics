@@ -5,7 +5,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-footer',
+  selector: 'app-footer-ecu',
   standalone: true,
   imports: [NgIf, TranslateModule],
   templateUrl: './footer.component.html',

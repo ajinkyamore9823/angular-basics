@@ -1,9 +1,10 @@
+<base-layout pageTitle="abd" breadcrumb="sdsd">
 <!-- config-definition component-->
 <div>
   <!-- header component-->
-  <app-header />
+  <app-header-ecu />
   <!-- breadcrumb component-->
-  <app-breadcrumb [title]="screenName" [breadcrumb]="breadcrumbMenu" />
+  <app-breadcrumb-ecu [title]="screenName" [breadcrumb]="breadcrumbMenu" />
   <div class="card-container bgColor3">
     <!-- tab view component-->
     <app-tab-view [tabs]="tabs" tab0ContentStyle="container-width100">
@@ -38,7 +39,8 @@
     </app-tab-view>
   </div>
   <!-- footer end-->
-  <app-footer />
+  <app-footer-ecu />
   <!-- loading component-->
   <app-loading *ngIf="loading.getDefDetail || loading.getDetailsLoading" />
 </div>
+</base-layout>

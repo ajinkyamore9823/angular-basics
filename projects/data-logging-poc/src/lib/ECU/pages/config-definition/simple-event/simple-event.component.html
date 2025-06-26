@@ -1,6 +1,8 @@
+<base-layout pageTitle="abd" breadcrumb="sdsd">
+
 <div>
-  <app-header />
-  <app-breadcrumb [title]="screenName" [breadcrumb]="breadcrumbMenu" />
+  <app-header-ecu />
+  <app-breadcrumb-ecu [title]="screenName" [breadcrumb]="breadcrumbMenu" />
   <div class="card-container-sample bgColor3">
     <div class="row-div-simple">
       <label class="txtColorPrimary" for="title">{{
@@ -564,7 +566,7 @@
     </div>
   </app-modal>
 
-  <app-footer />
+  <app-footer-ecu />
   <app-loading
     *ngIf="
       loading.getDetailsLoading ||
@@ -575,3 +577,5 @@
     "
   />
 </div>
+
+</base-layout>

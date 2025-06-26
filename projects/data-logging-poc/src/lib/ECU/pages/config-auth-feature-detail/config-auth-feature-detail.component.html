@@ -1,12 +1,14 @@
+<base-layout pageTitle="abd" breadcrumb="sdsd">
+
 <!-- component for config auth feature-->
 <div style="height: 100%">
   <!-- header component -->
-  <app-header></app-header>
+  <app-header-ecu></app-header-ecu>
   <!-- Breadcrumb component-->
-  <app-breadcrumb
+  <app-breadcrumb-ecu
     [title]="screenName"
     [breadcrumb]="breadcrumbMenu"
-  ></app-breadcrumb>
+  ></app-breadcrumb-ecu>
   <div class="card-container bgColor3">
     <!-- button component-->
     <div class="buttons-div">
@@ -200,7 +202,7 @@
     </app-tab-view>
   </div>
   <!-- footer component-->
-  <app-footer></app-footer>
+  <app-footer-ecu></app-footer-ecu>
 
   <!-- loading component-->
   <app-loading
@@ -234,3 +236,5 @@
     </div>
   </app-modal>
 </div>
+
+</base-layout>

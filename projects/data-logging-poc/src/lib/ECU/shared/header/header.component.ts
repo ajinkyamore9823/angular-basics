@@ -16,7 +16,7 @@ import { HelpInfoComponent } from '../help-info/help-info.component';
 import { AssetUrlPipeStandalone } from '../../Pipe/asset-url.pipe';
 
 @Component({
-  selector: 'app-header',
+  selector: 'app-header-ecu',
   standalone: true,
   imports: [
     NgIf,

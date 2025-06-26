@@ -24,6 +24,7 @@ import { ExportEnum } from '../../../interfaces/export-configuration.enum';
 import { BreadcrumbEnum } from '../../../interfaces/common-enum';
 import { PermissionConstants } from '../../../constants/permission-constants';
 import { PermissionValidationService } from '../../../services/permission-validation.service';
+import { CommonLibModule } from 'common-lib';
 
 @Component({
   selector: 'app-export-configuration',
@@ -38,6 +39,7 @@ import { PermissionValidationService } from '../../../services/permission-valida
     KpitButtonComponent,
     TranslateModule,
     KpitInputComponent,
+    CommonLibModule
   ],
   templateUrl: './export-configuration.component.html',
   styleUrls: ['./export-configuration.component.scss'],

@@ -23,6 +23,7 @@ import {
   ToastTitle,
   ToastType,
 } from '../../../services/toast.service';
+import { CommonLibModule } from 'common-lib';
 
 @Component({
   selector: 'app-export-option',
@@ -36,6 +37,7 @@ import {
     NgFor,
     TranslateModule,
     KpitCardComponent,
+    CommonLibModule
   ],
   templateUrl: './export-option.component.html',
   styleUrls: ['./export-option.component.scss'],

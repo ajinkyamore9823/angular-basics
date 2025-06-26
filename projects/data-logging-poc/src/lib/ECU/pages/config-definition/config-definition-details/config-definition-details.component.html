@@ -1,9 +1,11 @@
+<base-layout pageTitle="abd" breadcrumb="sdsd">
+
 <!-- config definition detail component-->
 <div class="">
   <!-- header component-->
-  <app-header />
+  <app-header-ecu />
   <!-- breadcrumb component-->
-  <app-breadcrumb [title]="screenName" [breadcrumb]="breadcrumbMenu" />
+  <app-breadcrumb-ecu [title]="screenName" [breadcrumb]="breadcrumbMenu" />
   <div class="card-container bgColor3">
     <div class="row-div-def">
       <label class="txtColorPrimary" for="title">{{
@@ -275,7 +277,7 @@
     </div>
   </div>
   <!-- footer end-->
-  <app-footer />
+  <app-footer-ecu />
 
   <!-- loading component-->
   <app-loading *ngIf="loading.defLoading || loading.updateLoading" />
@@ -300,3 +302,5 @@
     </div>
   </app-modal>
 </div>
+
+</base-layout>

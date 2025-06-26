@@ -17,6 +17,7 @@ import { UserSession } from '../interfaces/user-session-enum';
 import { PermissionConstants } from '../constants/permission-constants';
 import { PermissionValidationService } from '../services/permission-validation.service';
 import { AssetUrlPipeStandalone } from '../Pipe/asset-url.pipe';
+import { CommonLibModule } from 'common-lib';
 
 @Component({
   selector: 'app-home',
@@ -25,11 +26,11 @@ import { AssetUrlPipeStandalone } from '../Pipe/asset-url.pipe';
   styleUrls: ['./index.component.scss'],
   imports: [
     NgFor,
-    HeaderComponent,
-    FooterComponent,
     TranslateModule,
     AssetUrlPipeStandalone,
-  ],
+    CommonLibModule,
+    HeaderComponent
+],
 })
 export class IndexComponent implements OnInit, OnDestroy {
   configHomeButtons: Array<IndexButtons>;

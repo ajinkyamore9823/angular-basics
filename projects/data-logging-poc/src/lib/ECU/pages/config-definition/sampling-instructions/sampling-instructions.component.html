@@ -1,6 +1,8 @@
+<base-layout pageTitle="abd" breadcrumb="sdsd">
+
 <div class="txtColorBlack card-container bgColor3">
-  <app-header />
-  <app-breadcrumb [title]="screenName" [breadcrumb]="breadcrumbMenu" />
+  <app-header-ecu />
+  <app-breadcrumb-ecu [title]="screenName" [breadcrumb]="breadcrumbMenu" />
 
   <div class="row-div-samp">
     <label class="txtColorPrimary" for="title">{{ "breadcrumb.SAMPLING_INST" | translate }}</label>
@@ -490,7 +492,7 @@
       />
     </div>
   </app-modal>
-  <app-footer />
+  <app-footer-ecu />
   <app-loading
     *ngIf="
       loading.getDetailsLoading ||
@@ -500,3 +502,4 @@
     "
   />
 </div>
+</base-layout>

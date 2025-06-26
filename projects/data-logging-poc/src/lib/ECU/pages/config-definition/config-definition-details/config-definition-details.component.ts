@@ -48,6 +48,7 @@ import { ConfigurationEnum } from '../../../interfaces/configuration-enum';
 import { DefinitionEnum } from '../../../interfaces/definitions-enum';
 import { PermissionConstants } from '../../../constants/permission-constants';
 import { PermissionValidationService } from '../../../services/permission-validation.service';
+import { CommonLibModule } from 'common-lib';
 
 @Component({
   selector: 'app-config-definition-details',
@@ -67,6 +68,7 @@ import { PermissionValidationService } from '../../../services/permission-valida
     FormsModule,
     TimePickerComponent,
     NgbPopoverModule,
+    CommonLibModule
   ],
   templateUrl: './config-definition-details.component.html',
   styleUrls: ['./config-definition-details.component.scss'],

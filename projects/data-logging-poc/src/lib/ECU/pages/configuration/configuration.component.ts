@@ -47,6 +47,7 @@ import {
 import { PermissionValidationService } from '../../services/permission-validation.service';
 import { AzureStorageService } from '../../services/azure-storage.service';
 import { CryptoService } from '../../services/crypto.service';
+import { CommonLibModule } from 'common-lib';
 interface ConfigCard {
   icon: string;
   title: string;
@@ -74,6 +75,7 @@ interface ConfigCard {
     ReactiveFormsModule,
     TooltipModule,
     LoadingComponent,
+    CommonLibModule
   ],
   templateUrl: './configuration.component.html',
   styleUrls: ['./configuration.component.scss'],

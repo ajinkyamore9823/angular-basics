@@ -27,6 +27,7 @@ import { BreadcrumbEnum } from '../../../interfaces/common-enum';
 import { PermissionConstants } from '../../../constants/permission-constants';
 import { PermissionValidationService } from '../../../services/permission-validation.service';
 import { AssetUrlPipeStandalone } from '../../../Pipe/asset-url.pipe';
+import { CommonLibModule } from 'common-lib';
 
 @Component({
   selector: 'app-config-definition',
@@ -40,6 +41,7 @@ import { AssetUrlPipeStandalone } from '../../../Pipe/asset-url.pipe';
     NgIf,
     NgFor,
     AssetUrlPipeStandalone,
+    CommonLibModule
   ],
   templateUrl: './config-definition.component.html',
   styleUrls: ['./config-definition.component.scss'],

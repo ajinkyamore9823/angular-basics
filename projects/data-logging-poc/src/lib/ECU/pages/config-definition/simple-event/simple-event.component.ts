@@ -68,6 +68,7 @@ import { PermissionConstants } from '../../../constants/permission-constants';
 import { PermissionValidationService } from '../../../services/permission-validation.service';
 import { PaginationComponent } from '../../../shared/pagination/pagination.component';
 import { AgGridUtils } from '../../../utils/ag-grid-utils';
+import { CommonLibModule } from 'common-lib';
 
 @Component({
   selector: 'app-simple-event',
@@ -89,6 +90,7 @@ import { AgGridUtils } from '../../../utils/ag-grid-utils';
     KpitSelectComponent,
     AgGridModule,
     PaginationComponent,
+    CommonLibModule
   ],
   templateUrl: './simple-event.component.html',
   styleUrls: ['./simple-event.component.scss'],

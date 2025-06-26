@@ -58,6 +58,7 @@ import { AgGridUtils } from '../../utils/ag-grid-utils';
 import { PaginationComponent } from '../../shared/pagination/pagination.component';
 import { PermissionConstants } from '../../constants/permission-constants';
 import { PermissionValidationService } from '../../services/permission-validation.service';
+import { CommonLibModule } from 'common-lib';
 
 @Component({
   selector: 'app-config-auth-feature',
@@ -80,6 +81,7 @@ import { PermissionValidationService } from '../../services/permission-validatio
     CommonModule,
     ModalComponent,
     PaginationComponent,
+    CommonLibModule
   ],
 })
 export class ConfigAuthFeatureDetailComponent
