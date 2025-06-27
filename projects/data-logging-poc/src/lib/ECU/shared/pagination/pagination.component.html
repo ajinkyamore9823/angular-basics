@@ -1,0 +1,52 @@
+<section class="ECU-component-parent-class">
+<div class="row-div-page">
+  <div class="dropdown">
+    <app-kpit-select
+      [options]="pageSizes"
+      [selectedOption]="selectedPageSize"
+      customClass="{{ disableClass ? 'disableButton top' : 'top' }}"
+      [disabled]="disableClass"
+      (valueChange)="onChangePageSize($event)"
+    />
+  </div>
+
+  <div class="pagination-div">
+    <button
+      class="{{
+        disableClass ? 'disableButton borderGray2px' : 'borderGray2px'
+      }}"
+      [disabled]="currentPage === 1 || disableClass"
+      (click)="goToPage(currentPage - 1)"
+    >
+      <img
+        alt="arrow"
+        width="10"
+        class="left"
+        [src]="'/img/chevron.svg' | assetUrlECU"
+      />
+    </button>
+    <button
+      *ngFor="let page of pages"
+      class="{{
+        disableClass
+          ? 'disableButton pagination-text borderNone'
+          : 'pagination-text borderNone'
+      }}"
+      [class.active-page]="page === currentPage"
+      [disabled]="disableClass"
+      (click)="goToPage(page)"
+    >
+      {{ page }}
+    </button>
+    <button
+      class="{{
+        disableClass ? 'disableButton borderGray2px' : 'borderGray2px'
+      }}"
+      [disabled]="currentPage === totalPages || disableClass"
+      (click)="goToPage(currentPage + 1)"
+    >
+      <img alt="arrow" class="right" [src]="'/img/chevron.svg' | assetUrlECU" />
+    </button>
+  </div>
+</div>
+</section>

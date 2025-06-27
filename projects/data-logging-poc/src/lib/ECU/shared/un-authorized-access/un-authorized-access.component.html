@@ -1,0 +1,19 @@
+<section class="ECU-component-parent-class">
+
+<div class="modal-header">
+  <h4 class="modal-title" id="modal-title">
+    <em class="bi bi-exclamation-triangle-fill"></em>
+    {{ "unAuth.title" | translate }}
+  </h4>
+</div>
+<div class="modal-body">
+  <p>{{ "unAuth.msg" | translate }}</p>
+</div>
+<div class="modal-footer">
+  <app-kpit-button
+    [buttonText]="'unAuth.button'"
+    [buttonClass]="'primary-button button-width'"
+    (buttonClick)="modal.close(true)"
+  />
+</div>
+</section>

@@ -1,0 +1,17 @@
+/** css added for card container */
+.card-container {
+  height: calc(100vh - 122px);
+  padding: 10px 20px;
+}
+
+/** css added for button */
+.buttons-div {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  top: 26px;
+  margin-left: 70%;
+  margin-top: -20px;
+  gap: 10px;
+  z-index: 10;
+}

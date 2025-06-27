@@ -9,6 +9,7 @@ import { PaginationComponent, TOASTER_TYPES, PopupComponent, UserAuthority } fro
 import { IntercomService } from 'common-lib';
 import { CreateConfigurationCampaignComponent } from './create-configuration-campaign/create-configuration-campaign.component';
 import { UserAuthorityPaccarPoc } from 'common-lib';
+import { DeviceControllerService } from 'api-lib';
 
 @Component({
   selector: 'lib-new-campaign-screen',
@@ -55,7 +56,8 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
     packageName: '',
     devices: [],
     packageData: {
-      vehicleTypeId: null
+      vehicleTypeId: null,
+      vehicleType:null
     },
     deviceGroupId: null,
     targetType: '',
@@ -134,7 +136,8 @@ export class NewCampaignScreenComponent implements OnInit, OnChanges, AfterViewI
     public router: Router, public dialog: MatDialog,
     public vehicleTypeResourceService: VehicleTypeResourceService,
     public configDataResourceService: ConfigDataResourceService,
-    public vehicleResourceService: VehicleResourceService) {
+    public vehicleResourceService: VehicleResourceService,
+    private deviceController: DeviceControllerService) {
     this.cols = ['chassisNo'];
   }
   ngAfterViewInit(): void {
@@ -219,17 +222,25 @@ resetPaginationPackage() {
   }
 
   selectVehicleType() {
-    this.filteredVehicles = [];
-    const selectedVehicle = this.vehiclesList.find(data => data.vehicleTypeId === this.createCampaignData.packageData.vehicleTypeId)
-    if (selectedVehicle) {
-      this.selectedVehicleType = selectedVehicle;
-      setTimeout(() => {
-        this.elAssetType.setValue(this.selectedVehicleType.vehicleType);
-         if (this.filteredVehicles.length === 0) {
-          this.getVehiclesByVehicleType(this.selectedVehicleType);
-         }
-      }, 500);
-    }
+
+    this.vehicleTypeResourceService.getVehicleTypeByIdUsingGETPOC(this.createCampaignData.packageData.vehicleType).subscribe((res: any) => {
+      console.log('----> ', res);
+
+      this.filteredVehicles = [];
+      const selectedVehicle = res
+      if (selectedVehicle) {
+        this.selectedVehicleType = selectedVehicle;
+        setTimeout(() => {
+          this.elAssetType?.setValue(this.selectedVehicleType.vehicleType);
+          if (this.filteredVehicles.length === 0) {
+            this.getVehiclesByVehicleType(this.selectedVehicleType);
+          }
+        }, 500);
+      }
+
+    });
+
+
   }
 
   selectedTab(tab) {
@@ -347,9 +358,24 @@ resetPaginationPackage() {
   }
 
   getVehiclesByVehicleType(vehicleType) {
-    this.vehicleResourceService?.vehiclesByVehicleTypeUsingPOST({}, vehicleType?.vehicleTypeId, 0, 2000)
-      ?.subscribe?.((x: any) => {
-        let vehiclesForfilter = x['content'].map((y: any) => {
+    let customerId = this.intercom.getPersist('selectedCustomer');
+    let filter = {
+        "filterCriteria": `{\"$and\":[{\"customer_id\":${customerId.customerId}},{\"device_type_id\":${vehicleType?.vehicleTypeId}}]}`
+      };
+    this.deviceController.getDeviceDetailsBySearchUsingPOST(filter, 0, 2000).subscribe(res => {
+      console.log(res);
+      let res1:any = res
+      res1.content = res1.content.map(ele => {
+          return {
+          vehicleId : ele.deviceId,
+          chassisNo: ele.serialNo,
+          vin: ele.serialNo,
+          engineNo: ele.deviceType,
+          isActive: true
+        }
+      });
+
+      let vehiclesForfilter = res1['content'].map((y: any) => {
           return { ...y, isChecked: false }
         });
         this.filteredVehicles = vehiclesForfilter;
@@ -362,7 +388,24 @@ resetPaginationPackage() {
             this.selectAllVehicles();
           }, 500);
         }
-      });
+    })
+
+    // this.vehicleResourceService?.vehiclesByVehicleTypeUsingPOST({}, vehicleType?.vehicleTypeId, 0, 2000)
+    //   ?.subscribe?.((x: any) => {
+    //     let vehiclesForfilter = x['content'].map((y: any) => {
+    //       return { ...y, isChecked: false }
+    //     });
+    //     this.filteredVehicles = vehiclesForfilter;
+    //     this.vehicles = [...this.filteredVehicles]; 
+        
+    //     if (this.filteredVehicles.length === 0) {
+    //       this.clearAllSelectedVehicles();
+    //     } else {
+    //       setTimeout(() => {
+    //         this.selectAllVehicles();
+    //       }, 500);
+    //     }
+    //   });
   }
 
   checkPageValidation() {

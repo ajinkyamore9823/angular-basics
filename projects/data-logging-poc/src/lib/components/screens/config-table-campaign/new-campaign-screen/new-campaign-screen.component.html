@@ -138,20 +138,20 @@
 
             <div *ngIf="showView == 'grid'" class="card-grid">
               <div *ngFor="let one of vehicles" class="vehicle-card">
-                <device-card [isCheckboxDisabled]="configurationType !== 'ON_DEMAND'" [one]="one"
-                  (onSelectDevice)="onSelectVehicle(one)" [dataViewOptions]="cols" [showVehicle]="true"></device-card>
+                <device-card-poc [isCheckboxDisabled]="configurationType !== 'ON_DEMAND'" [one]="one"
+                  (onSelectDevice)="onSelectVehicle(one)" [dataViewOptions]="cols" [showVehicle]="true"></device-card-poc>
               </div>
             </div>
 
 
             <div *ngIf="showView == 'list'&& selectedVehicleType" class="vehicle-list">
-              <lib-multi-select-table-vehicle 
+              <lib-multi-select-table-vehicle-poc
               [rows]="vehicles"
               [selected]="selectedVehicles"
               [ngClass]="{ 'another-class': configurationType !== 'ON_DEMAND' }"
               (setSelected)="setSelectedVehicles($event)"
               [showCampaignVehicle]="true">
-            </lib-multi-select-table-vehicle>
+            </lib-multi-select-table-vehicle-poc>
             </div>
           </div>
 

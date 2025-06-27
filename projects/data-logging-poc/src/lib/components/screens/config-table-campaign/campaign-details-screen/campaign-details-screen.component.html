@@ -1,109 +1,113 @@
 <base-layout pageTitle="Configuration Campaign Management" [breadcrumb]="breadcrumb">
-    <div class="container-fluid">
-        <tabs-content-area [mainContentOptions]="mainContentOptions">
-            <div (click)="onPrevClick()" class="onPreClick">
-                <div> 
-                    <svg width="20" height="16" viewBox="0 0 20 16" fill="#000" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M0.292892 7.29289C-0.0976315 7.68342 -0.0976315 8.31658 0.292892 8.70711L6.65685 15.0711C7.04738 15.4616 7.68054 15.4616 8.07107 15.0711C8.46159 14.6805 8.46159 14.0474 8.07107 13.6569L2.41421 8L8.07107 2.34315C8.46159 1.95262 8.46159 1.31946 8.07107 0.928932C7.68054 0.538408 7.04738 0.538408 6.65685 0.928932L0.292892 7.29289ZM20 7L1 7V9L20 9V7Z" fill="#000"/>
-                    </svg> 
-                </div> 
-                <div class="btn-back">Back</div>
-            </div>
-            <div *ngIf="activeSlide == 'Campaign Vehicles'">
-                <div class="">
-                    <div class="tab-wrapper">
-                       
-                        <div class="campaign-table-container">
-                            <div class="parent-table">
-                              <div class="data-column">
-                                <div class="column-name">Name</div>
-                                <div class="column-data">
-                                  {{
-                                    selectedConfigCampaign?.title ? selectedConfigCampaign?.title : "NA"
-                                  }}
-                                </div>
-                              </div>
-                              <div class="data-column">
-                                <div class="column-name">Campaign ID</div>
-                                <div class="column-data">
-                                  {{
-                                    id ? id : "NA"
-                                  }}
-                                </div>
-                              </div>
-                              <div class="data-column">
-                                <div class="column-name">Description</div>
-                                <div class="column-data">
-                                  {{
-                                    selectedConfigCampaign?.description
-                                      ? selectedConfigCampaign?.description
-                                      : "NA"
-                                  }}
-                                </div>
-                              </div>
-                              <div class="data-column">
-                                <div class="column-name">Vehicle Type</div>
-                                <div class="column-data">
-                                  {{
-                                    selectedConfigCampaign["vehicleType"]
-                                      ? selectedConfigCampaign["vehicleType"]
-                                      : "NA"
-                                  }}
-                                </div>
-                              </div>
-                              <div class="data-column">
-                                <div class="column-name">Campaign Status</div>
-                                <div class="column-data">
-                                  {{
-                                    selectedConfigCampaign.status
-                                      ? selectedConfigCampaign.status
-                                      : "NA"
-                                  }}
-                                </div>
-                              </div>
-                              <div class="data-column">
-                                <div class="column-name">Created By</div>
-                                <div class="column-data">
-                                  {{
-                                    selectedConfigCampaign["createdBy"]
-                                      ? selectedConfigCampaign["createdBy"]
-                                      : "NA"
-                                  }}
-                                </div>
-                              </div>
-                              <div class="data-column">
-                                <div class="column-name">Date</div>
-                                <div class="column-data">
-                                  {{
-                                    selectedConfigCampaign["createdOn"]
-                                      ? selectedConfigCampaign["createdOn"]
-                                      : "NA"
-                                  }}
-                                </div>
-                              </div>
-                            </div>
-                        </div>
-              
-                        <div>
-                            <div class="vehicle-table-container">
-                                <div class="total-records">
-                                    <div>
-                                    {{ totalRecords }} {{ totalRecords == 1 ? 'Vehicle Found' : 'Vehicles Found'}}
-                                    </div>
-                                </div>
-                           <div class="paddingTable">
-                                <lib-data-table-search2  [columns]="customColumns"  [dataSource]="vehicleDataSource"
-                                (statusClicked)="statusClicked($event)"
-                                (onSortTrigger)="onSortTriggerClicked($event)"
-                                (onSearchTrigger)="onSearchTriggerClicked($event)">
-                                  </lib-data-table-search2>
-                                <h3 *ngIf="fetchingData" class="p-1 center">
-                                    Please wait, currently fetching campaign vahicles data from the server.
-                                </h3>
-                                <h3 *ngIf="!fetchingData && !vehicleDataSource[0]" class="p-1 no-records-found">No records found
-                                </h3>
+  <div class="container-fluid">
+    <tabs-content-area [mainContentOptions]="mainContentOptions">
 
-                                <!-- <div class="row-sb mt-3 vcenter">
+
+      <div class="tab-and-btns-container">
+        <div>
+          <button class="tab-back-btn" (click)="onPrevClick()">
+            <img class="" src="assets/img/back.svg" alt="back" height="41" width="41">
+          </button>
+        </div>
+        <div class="tab-box">
+          <!-- <tabs [tabs]='mainContentOptions.tabs' [mainContentOptions]="mainContentOptions"></tabs> -->
+        </div>
+      </div>
+
+      <div *ngIf="activeSlide == 'Campaign Vehicles'">
+        <div class="">
+          <div class="tab-wrapper">
+
+            <div class="campaign-table-container">
+              <div class="parent-table">
+                <div class="data-column">
+                  <div class="column-name">Name</div>
+                  <div class="column-data">
+                    {{
+                    selectedConfigCampaign?.title ? selectedConfigCampaign?.title : "NA"
+                    }}
+                  </div>
+                </div>
+                <div class="data-column">
+                  <div class="column-name">Campaign ID</div>
+                  <div class="column-data">
+                    {{
+                    id ? id : "NA"
+                    }}
+                  </div>
+                </div>
+                <div class="data-column">
+                  <div class="column-name">Description</div>
+                  <div class="column-data">
+                    {{
+                    selectedConfigCampaign?.description
+                    ? selectedConfigCampaign?.description
+                    : "NA"
+                    }}
+                  </div>
+                </div>
+                <div class="data-column">
+                  <div class="column-name">Vehicle Type</div>
+                  <div class="column-data">
+                    {{
+                    selectedConfigCampaign["vehicleType"]
+                    ? selectedConfigCampaign["vehicleType"]
+                    : "NA"
+                    }}
+                  </div>
+                </div>
+                <div class="data-column">
+                  <div class="column-name">Campaign Status</div>
+                  <div class="column-data">
+                    {{
+                    selectedConfigCampaign.status
+                    ? selectedConfigCampaign.status
+                    : "NA"
+                    }}
+                  </div>
+                </div>
+                <div class="data-column">
+                  <div class="column-name">Created By</div>
+                  <div class="column-data">
+                    {{
+                    selectedConfigCampaign["createdBy"]
+                    ? selectedConfigCampaign["createdBy"]
+                    : "NA"
+                    }}
+                  </div>
+                </div>
+                <div class="data-column">
+                  <div class="column-name">Date</div>
+                  <div class="column-data">
+                    {{
+                    selectedConfigCampaign["createdOn"]
+                    ? selectedConfigCampaign["createdOn"]
+                    : "NA"
+                    }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="vehicle-table-container">
+                <div class="total-records">
+                  <div>
+                    {{ totalRecords }} {{ totalRecords == 1 ? 'Vehicle Found' : 'Vehicles Found'}}
+                  </div>
+                </div>
+                <div class="paddingTable">
+                  <lib-data-table-search2 [columns]="customColumns" [dataSource]="vehicleDataSource"
+                    (statusClicked)="statusClicked($event)" (onSortTrigger)="onSortTriggerClicked($event)"
+                    (onSearchTrigger)="onSearchTriggerClicked($event)">
+                  </lib-data-table-search2>
+                  <h3 *ngIf="fetchingData" class="p-1 center">
+                    Please wait, currently fetching campaign vahicles data from the server.
+                  </h3>
+                  <h3 *ngIf="!fetchingData && !vehicleDataSource[0]" class="p-1 no-records-found">No records found
+                  </h3>
+
+                  <!-- <div class="row-sb mt-3 vcenter">
                                   <div class="mr-l0">
                                     <div class="page-size-container">
                                       <div class="page-size-title">Row per page</div>
@@ -126,74 +130,74 @@
                                         </pagination-poc>
                                     </div>
                                 </div> -->
-                                <div class="px-3" *ngIf="PAGES > 1">
-                                <pagination-poc #dgnPagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
-                                   (afterPageSelected)="afterPageSelected($event)" (afterPageSizeSelected)="afterSelectingPageSize($event)">
-                                </pagination-poc>
-                                </div>
-                              </div>
-                            </div>
-                        </div>
-                    </div>
+                  <div class="px-3" *ngIf="PAGES > 1">
+                    <pagination-poc #dgnPagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+                      (afterPageSelected)="afterPageSelected($event)"
+                      (afterPageSizeSelected)="afterSelectingPageSize($event)">
+                    </pagination-poc>
+                  </div>
                 </div>
+              </div>
             </div>
-        </tabs-content-area>
-
-        <!-- Status history interaction screen -->
-        <div class="col-md-12 b-size">
-          <mat-sidenav-container class="example-sidenav-container overflow-a" [style.marginTop.px]="true ? 56 : 0">
-            <mat-sidenav class="sidenav-content sidenav"
-             #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0"
-              [fixedBottomGap]="0" position="end" class="row">
-              <mat-nav-list>
-                <div *ngIf="loadingStatusHistory">
-                  <div class="DLStatusheading">
-                    DL Status History
-                  </div>
-                  <small>
-                    Please wait, currently we are fetching data...
-                  </small>
-                </div>
-                <div *ngIf="!loadingStatusHistory" class="history-side-nav">
-                  <div class="DLStatusheading">
-                    DL Status History
-                  </div>
-                  <div class="statusBlock">
-                    <div class="statusHeading">
-                      Campaign History
-                    </div>
-                    <mat-divider></mat-divider>
-                    <div class="statusConatainer">
-                      <div  [ngStyle]="{height: getHeight(campaignHistory)}" class="timeline-connection"></div>
-                      <div *ngFor="let history of campaignHistory" class="status">
-                        <div> <img [src]="(history?.icon) | assetUrl" alt="img"> </div>
-                        <div class="eachStatus"> {{history?.statusMessage}}{{history.date?',':''}}  &nbsp;</div>
-                        <div class="date-text"> {{history?.date}} </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="statusBlock">
-                    <div class="statusHeading">
-                      Vehicle History
-                    </div>
-                    <mat-divider></mat-divider>
-                    <div class="statusConatainer">
-                      <div  [ngStyle]="{height: getHeight(vehicleHistory)}" class="timeline-connection"></div>
-                      <div *ngFor="let history of vehicleHistory" class="status">
-                        <div class="z-1000"> <img [src]="(history?.icon) | assetUrl" alt="img"> </div>
-                        <div class="eachStatus"> {{history?.statusMessage}}{{history.date?',':''}}  &nbsp;</div>
-                        <div class="date-text"> {{history?.date}} </div>
-                      </div>
-                    </div>
-                  </div>            
-                </div>
-                <div class="close-btn-container">
-                  <button (click)="snav.toggle()" class="close-btn">Close</button>
-                </div>
-              </mat-nav-list>
-            </mat-sidenav>
-          </mat-sidenav-container>
+          </div>
         </div>
+      </div>
+    </tabs-content-area>
+
+    <!-- Status history interaction screen -->
+    <div class="col-md-12 b-size">
+      <mat-sidenav-container class="example-sidenav-container overflow-a" [style.marginTop.px]="true ? 56 : 0">
+        <mat-sidenav class="sidenav-content sidenav" #snav [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0"
+          [fixedBottomGap]="0" position="end" class="row">
+          <mat-nav-list>
+            <div *ngIf="loadingStatusHistory">
+              <div class="DLStatusheading">
+                DL Status History
+              </div>
+              <small>
+                Please wait, currently we are fetching data...
+              </small>
+            </div>
+            <div *ngIf="!loadingStatusHistory" class="history-side-nav">
+              <div class="DLStatusheading">
+                DL Status History
+              </div>
+              <div class="statusBlock">
+                <div class="statusHeading">
+                  Campaign History
+                </div>
+                <mat-divider></mat-divider>
+                <div class="statusConatainer">
+                  <div [ngStyle]="{height: getHeight(campaignHistory)}" class="timeline-connection"></div>
+                  <div *ngFor="let history of campaignHistory" class="status">
+                    <div> <img [src]="(history?.icon) | assetUrl" alt="img"> </div>
+                    <div class="eachStatus"> {{history?.statusMessage}}{{history.date?',':''}} &nbsp;</div>
+                    <div class="date-text"> {{history?.date}} </div>
+                  </div>
+                </div>
+              </div>
+              <div class="statusBlock">
+                <div class="statusHeading">
+                  Vehicle History
+                </div>
+                <mat-divider></mat-divider>
+                <div class="statusConatainer">
+                  <div [ngStyle]="{height: getHeight(vehicleHistory)}" class="timeline-connection"></div>
+                  <div *ngFor="let history of vehicleHistory" class="status">
+                    <div class="z-1000"> <img [src]="(history?.icon) | assetUrl" alt="img"> </div>
+                    <div class="eachStatus"> {{history?.statusMessage}}{{history.date?',':''}} &nbsp;</div>
+                    <div class="date-text"> {{history?.date}} </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="close-btn-container">
+              <button (click)="snav.toggle()" class="close-btn">Close</button>
+            </div>
+          </mat-nav-list>
+        </mat-sidenav>
+      </mat-sidenav-container>
     </div>
+  </div>
 
 </base-layout>

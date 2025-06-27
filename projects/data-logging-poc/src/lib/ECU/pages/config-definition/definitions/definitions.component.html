@@ -1,0 +1,290 @@
+<base-layout pageTitle="ECU Editor" breadcrumb="">
+<section class="ECU-component-parent-class">
+<div>
+  <app-header-ecu></app-header-ecu>
+  <app-breadcrumb-ecu
+    [title]="screenName"
+    [breadcrumb]="breadcrumbMenu"
+  ></app-breadcrumb-ecu>
+
+  <div class="bgColor3" style="padding: 0px 10px 10px 10px">
+    <div class="header-content">
+      <p class="subTitle">{{ "definitions.config-def" | translate }}</p>
+      <div class="right">
+        <div class="searchWidth">
+          <app-kpit-input
+            [name]="'search'"
+            [placeHolder]="'definitions.search' | translate"
+            [type]="'text'"
+            [icon]="configIcon?.search"
+            [value]="searchString"
+            [iconVisible]="true"
+            [customClass]="'bgColor '"
+            (textChange)="onSearch($event)"
+          />
+        </div>
+        <app-kpit-button
+          [buttonText]="'common.delete'"
+          [buttonClass]="!permission_delete ? 'button-disable' : 'default-button'"
+          (buttonClick)="confirmDeleteModal()"
+          [disabled]="!permission_delete"
+        />
+        <app-kpit-button
+          [buttonText]="'common.addNew'"
+          [buttonClass]="!permission_add ? 'button-disable' : 'primary-button'"
+          (buttonClick)="onClickModal()"
+          [disabled]="!permission_add"
+        />
+      </div>
+    </div>
+
+    <div class="card-container grid-container bgColor borderGray">
+      <app-kpit-card
+        *ngFor="let button of definitions; let i = index"
+        icon="{{ button?.icon }}"
+        title="{{ button?.title }}"
+        subTitleClass="required-star"
+        subTitle="{{isTimestampExpired(button.data.expiryTimeInEpoch) ? 'Configuration expired!':''}}"
+        [activeCard]="button?.activeCard ?? false"
+        (ctrlClick)="onSelect(i)"
+        (singleClick)="onClickCard(button)"
+      />
+    </div>
+    <!-- <app-pagination
+      [totalItems]="totalElements"
+      (onPageChange)="onPaginationChanged($event)"
+    /> -->
+  </div>
+  <app-footer-ecu></app-footer-ecu>
+
+  <app-modal
+    *ngIf="modalService.addDefState$ | async as addDefState"
+    [titles]="modalTitles"
+    [closeFn]="closeAddDefModal"
+  >
+    <form [formGroup]="form">
+      <div class="form-input">
+        <label for="name"
+          >{{ "addConfig.modal.name" | translate }}
+          <label for="*" class="required-star">*</label></label
+        >
+
+        <input
+          [class]="'bgColor3'"
+          class="form-control"
+          [placeholder]="'addConfig.modal.name' | translate"
+          type="text"
+          formControlName="longName"
+          [ngClass]="{ borderError: submitted && f['longName'].errors }"
+        />
+        <div class="required-field" style="margin-top: 10px" *ngIf="submitted && f['longName'].errors">
+          <div *ngIf="f['longName'].errors['required'] || f['longName'].errors['isOnlyWhiteSpace']">
+            {{ "addConfig.modal.name" | translate }}
+            {{ "common.isRequired" | translate }}
+          </div>
+          <div *ngIf="f['longName'].errors['pattern']">
+            {{ "addConfig.modal.symbolNotAllow" | translate }}
+          </div>
+          <div *ngIf="f['longName'].errors['maxLengthExceeded']">
+            {{ "addConfig.modal.maxLength" | translate }}
+          </div>
+        </div>
+      </div>
+
+      <div class="form-input">
+        <label for="version"
+          >{{ "definitions.modal.msgVersion" | translate }}
+          <label for="*" class="required-star">*</label></label
+        >
+
+        <input
+          [class]="'bgColor3'"
+          class="form-control"
+          [class.disable-input]="true"
+          [placeholder]="'definitions.modal.msgVersion' | translate"
+          type="text"
+          formControlName="messageFormatVersion"
+          [readonly]="true"
+          [ngClass]="{
+            borderError: submitted && f['messageFormatVersion'].errors,
+          }"
+        />
+        <div class="required-field" style="margin-top: 10px" *ngIf="submitted && f['messageFormatVersion'].errors">
+          <div *ngIf="f['messageFormatVersion'].errors['required'] || f['messageFormatVersion'].errors['isOnlyWhiteSpace']">
+            {{ "definitions.modal.dId" | translate }}
+            {{ "common.isRequired" | translate }}
+          </div>
+          <div *ngIf="f['messageFormatVersion'].errors['pattern']">
+            {{ "addConfig.modal.symbolNotAllow" | translate }}
+          </div>
+          <div *ngIf="f['messageFormatVersion'].errors['maxLengthExceeded']">
+            {{ "addConfig.modal.maxLength" | translate }}
+          </div>
+        </div>
+      </div>
+
+      <div class="form-input">
+        <label for="expTime"
+          >{{ "definitions.modal.expTime" | translate }}
+          <label for="*" class="required-star">*</label></label
+        >
+
+        <ng-template #popTemplate>
+          <ngb-datepicker
+            [hidden]="!isDateVisible"
+            [minDate]="minDate"
+            [weekdays]="true"
+            (ngModelChange)="updateDate()"
+            (dateSelect)="dateSelectionDone($event)"
+          />
+          <!-- <ngb-timepicker
+            [hidden]="isDateVisible"
+            (ngModelChange)="updateTime($event)"
+            [(ngModel)]="currentTime"
+            [meridian]="isMeridian"
+            [ngModelOptions]="{ standalone: true }"
+          /> -->
+          <app-time-picker
+            *ngIf="!isDateVisible"
+            (timeChange)="updateTime($event)"
+            [time]="currentTime"
+          />
+
+          <div style="padding: 5px">
+            <div class="row">
+              <div class="col-md-4">
+                <button
+                  type="button"
+                  class="btn btn-info btn-sm"
+                  (click)="today()"
+                >
+                  {{ "common.today" | translate }}
+                </button>
+              </div>
+              <div class="col-md-4">
+                <button
+                  type="button"
+                  class="btn btn-info btn-sm"
+                  (click)="now()"
+                >
+                  {{ "common.now" | translate }}
+                </button>
+              </div>
+              <div class="col-md-4">
+                <button
+                  type="button"
+                  class="btn btn-danger btn-sm"
+                  (click)="clear()"
+                >
+                  {{ "common.clear" | translate }}
+                </button>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top: 10px">
+              <div class="col-md-4">
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm"
+                  (click)="showDate()"
+                >
+                  &nbsp;{{ "common.date" | translate }}&nbsp;
+                </button>
+              </div>
+              <div class="col-md-4">
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm"
+                  (click)="showTime()"
+                >
+                  {{ "common.time" | translate }}
+                </button>
+              </div>
+              <div class="col-md-4">
+                <button
+                  type="button"
+                  class="btn btn-success btn-sm"
+                  (click)="close()"
+                >
+                  {{ "common.close" | translate }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+
+        <input
+          [class]="'bgColor3'"
+          class="form-control"
+          [readOnly]="true"
+          [ngbPopover]="popTemplate"
+          #popoverRef="ngbPopover"
+          formControlName="expiryTimeInEpoch"
+          [placeholder]="'definitions.modal.expTime' | translate"
+          [autoClose]="'outside'"
+          [popoverClass]="'custom-ngbPopover'"
+          [ngClass]="{
+            borderError: submitted && f['expiryTimeInEpoch'].errors,
+          }"
+           (keydown.enter)="openExpiryPopover()"
+        />
+
+        <div class="required-field" style="margin-top: 10px" *ngIf="submitted && f['expiryTimeInEpoch'].errors">
+          <div *ngIf="f['expiryTimeInEpoch'].errors['required']">
+            {{ "definitions.modal.expTime" | translate }}
+            {{ "common.isRequired" | translate }}
+          </div>
+        </div>
+      </div>
+
+      <div class="modalButtonsContainer">
+        <app-kpit-button
+          [buttonText]="modalButtons[0].title"
+          [buttonClass]="modalButtons[0].customClass"
+          [toolTipShow]="false"
+          (buttonClick)="onClickModal()"
+        />
+        <app-kpit-button
+          [buttonText]="modalButtons[1].title"
+          [buttonClass]="modalButtons[1].customClass"
+          [toolTipShow]="false"
+          type="submit"
+          (buttonClick)="createDefinition()"
+        />
+      </div>
+    </form>
+  </app-modal>
+
+  <app-modal
+    *ngIf="modalService.deleteState$ | async as deleteState"
+    [titles]="deleteConfirmTitles"
+    [closeFn]="closeDeleteModal"
+  >
+    <div class="modalButtonsContainer">
+      <app-kpit-button
+        [buttonText]="modalButtons[0].title"
+        [buttonClass]="modalButtons[0].customClass"
+        [toolTipShow]="false"
+        (buttonClick)="confirmDeleteModal()"
+      />
+      <app-kpit-button
+        [buttonText]="'common.confirm'"
+        [buttonClass]="modalButtons[1].customClass"
+        [toolTipShow]="false"
+        type="submit"
+        (buttonClick)="onDelete()"
+      />
+    </div>
+  </app-modal>
+  <app-loading
+    [spinner]="true"
+    *ngIf="
+      loading.getDefLoading ||
+      loading.createDefLoading ||
+      loading.deleteDefLoading ||
+      loading.getDetailsLoading
+    "
+  ></app-loading>
+</div>
+</section>
+</base-layout>

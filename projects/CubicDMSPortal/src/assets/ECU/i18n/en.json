@@ -1,0 +1,318 @@
+{
+  "common": {
+    "version": "Version",
+    "add": "Add",
+    "save": "Save",
+    "update": "Update",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "delete": "Delete",
+    "addNew": "Add New",
+    "search": "Search",
+    "reload": "Reload",
+    "discard": "Discard",
+    "isRequired": "is required",
+    "confirm": "Confirm",
+    "info": "Information",
+    "help": "Help",
+    "notification": "Notification",
+    "import": "Import",
+    "selectColumn": "Select Column",
+    "filter": "Filter",
+    "today": "Today",
+    "now": "Now",
+    "close": "Close",
+    "clear": "Clear",
+    "date": "Date",
+    "time": "Time",
+    "export": "Export",
+    "loadMore": "Load More",
+    "selectAll": "Select All Signals",
+    "unselectAll": "Unselect All signals"
+  },
+
+  "leavePagePopup": {
+    "confirm": "Confirmation",
+    "msg": "You have unsaved changes, if you leave this page all the unsaved changes will be lost.",
+    "button1": "LEAVE THIS PAGE",
+    "button2": "STAY ON THIS PAGE"
+  },
+  "saveChanges": {
+    "title": "Unsaved Changes",
+    "msg": "You have unsaved changes, Please save it first.",
+    "button1": "OK"
+  },
+  "about": {
+    "title": "About ECU Config Editor",
+    "releaseDate": "Release Date",
+    "devBy": "Developed By ©KPIT Technologies"
+  },
+  "loadingConstants": {
+    "processing": "Processing..."
+  },
+  "breadcrumb": {
+    "HOME": "Home",
+    "CONFIG": "CAN Database",
+    "CONFIG_AUTHORING": "CAN Database",
+    "CONFIG_AUTHORING_FEATURE": "CAN Database Features",
+    "CONFIG_DETAIL": "CAN Database Details",
+    "CONFIG_DEF": "Configuration",
+    "CONFIG_DEF_EDIT": "Configuration Editing",
+    "CONFIG_DEF_DETAILS": "Configuration Details",
+    "CONFIG_DEF_NETWORK": "Network Data Selection",
+    "SAMPLING_INST": "Sampling Instructions",
+    "SIMPLE_EVENT": "Simple Event",
+    "EXPORT": "Export",
+    "EXPORT_CONFIG": "Configuration Export"
+  },
+
+  "toast": {
+    "type": {
+      "SUCCESS": "Success",
+      "WARNING": "Warning",
+      "ERROR": "Error",
+      "UNAUTH": "Access Denied"
+    },
+    "msg": {
+      "canDataSave": "CAN database added successfully.",
+      "saveData": "Data has saved successfully.",
+      "addEvent": "Event added successfully.",
+      "saveEvent": "Event saved successfully.",
+      "error": "Something went wrong !",
+      "configSave": "Configuration has added successfully.",
+      "configDelete": "Configuration deleted.",
+      "configUpdate": "Configuration updated successfully.",
+      "databaseDelete": "CAN database deleted.",
+      "selectConfig": "Select Configuration!",
+      "selectCanDb": "Select CAN database!",
+      "duplicate": "CAN database already exists with Name :",
+      "wip": "Work in progress !",
+      "unsupportedFile": "Unsupported file !",
+      "discard": "Changes Discarded.",
+      "export_success": "Configuration Package exported successfully",
+      "configFail": "Configuration creation failed !",
+      "defFail": "Expiry time epoch has expired!",
+      "uploadFail": "File upload failed !",
+      "parsingInProgress": "Signal parsing in progress.",
+      "unAuth": "You are not authorized to perform this action.",
+      "configExpire": "Configuration is expired!",
+      "saveSignals": "Network signals saved successfully."
+    }
+  },
+  "index": {
+    "welcome": "Welcome to the",
+    "getStart": "Getting Started",
+    "select": "Select"
+  },
+  "indexButtons": {
+    "config": {
+      "title": "CAN Database",
+      "subTitle": "Configuration Authoring Tool"
+    },
+    "export": {
+      "title": "Export",
+      "subTitle": "All Exports"
+    },
+    "setting": {
+      "title": "Tool Settings",
+      "subTitle": "Setup Default Import and Export Directory"
+    }
+  },
+  "addConfig": {
+    "modal": {
+      "addNewConfig": "Add New CAN database",
+      "addSubConfig": "Enter details to create new CAN database",
+      "name": "Name",
+      "smn": "SMN",
+      "dbcFile": "DBC File",
+      "selectSMN": "Select SMN",
+      "selectDBC": "Select DBC File",
+      "symbolNotAllow": "Special Symbols not allowed !",
+      "maxLength": "length should be 255 characters !",
+      "deleteConfirm": "Do you want to delete CAN database ?",
+      "deleteEventConfirm": "Do you want to delete Event ?",
+      "discardConfirm": "Do you want to discard changes ?",
+      "maxValue": "should be in between 1 to ",
+      "minValue": "minimum value should be 1 ",
+      "maxlengthtext": "Length should be less than 250 characters",
+      "eventDescription": "Maximum length of Event Description should be 255 characters",
+      "DataSamplingConfigDescription": "Maximum length of Data Sampling Config Description should be 255 characters",
+      "ActiveDataDescription": "Maximum length of Activate Data Description should be 255 characters",
+      "DataSamplingSpecificationDescription": "Maximum length of Data Sampling Specification Description should be 255 characters"
+    },
+    "configuration": "CAN Database",
+    "search": "Search CAN database"
+  },
+
+  "definitions": {
+    "config-def": "Configuration",
+    "search": "Search Configuration",
+    "modal": {
+      "addNewDef": "Add New Configuration",
+      "addSubDef": "Enter details to create new configuration",
+      "msgVersion": "Message Format Version",
+      "dIdType": "Destination Id type",
+      "selectDIdType": "Select Destination Id Type",
+      "dId": "Destination Id",
+      "expTime": "Expiry Time In Epoch",
+      "timeError": "Select correct time",
+      "deleteConfirm": "Do you want to delete configuration ?"
+    },
+    "def_option_list": {
+      "defDetails": {
+        "title": "Configuration Details",
+        "subTitle": "Author Configuration related Details"
+      },
+      "networkData": {
+        "title": "Network Data Selection",
+        "subTitle": "Data Selection"
+      },
+      "simpleEvent": {
+        "title": "Simple Event",
+        "subTitle": "Simple Event Details"
+      },
+      "samplingInst": {
+        "title": "Sampling Instructions",
+        "subTitle": "Sampling Instruction Details"
+      }
+    }
+  },
+  "configFeatureAuth": {
+    "CONFIG_DETAIL": "CAN Database Details",
+    "CONFIG_DETAIL_SUBTEXT": "Author CAN Database Related Details",
+    "CONFIG_DEF": "Configuration",
+    "CONFIG_DEF_SUBTEXT": "Configuration Details"
+  },
+
+  "configDetail": {
+    "basicDetails": "Basic Details",
+    "changeLogs": "Change Logs",
+    "dbcFileName": "DBC File Name",
+    "modifiedBy": "Modified By",
+    "modifiedDate": "Modified Date",
+
+    "tableHead": {
+      "revision": "Revision",
+      "timestamp": "Timestamp",
+      "author": "Author",
+      "comment": "Comments"
+    }
+  },
+  "networkSignal": {
+    "selectSignal": "Select Signal !",
+    "applyButton": "Apply Column(s) settings",
+    "searchNetwork": "Press Enter to Search Network",
+    "notFound": "Configurations not found !",
+    "errorValue": "Enter valid Periodicity Time !",
+    "selectedSig": "Selected Signals",
+    "signalColumnHeader": {
+      "select": "Select",
+      "name": "Name",
+      "unit": "Unit",
+      "type": "Type",
+      "source": "Source Address (HEX)",
+      "spn": "SPN",
+      "pgn": "PGN",
+      "periodicityTime": "Periodicity Time",
+      "classification": "Classification"
+    }
+  },
+  "samplingInst": {
+    "dataSpecId": "Data Sampling Specification Id",
+    "dataSamplingInstDes": "Data Sampling Specification Description",
+    "triggerType": "Trigger type",
+    "samplingPeriodUnit": "Sampling Period Unit",
+    "samplingPeriod": "Sampling Period",
+    "maxTransmitPeriod": "Maximum Transmit Period",
+    "maxSetSize": "Maximum Set Size",
+    "preEvSamplingDuration": "Pre Event Sampling Duration",
+    "postEvSamplingDuration": "Post Event Sampling Duration",
+    "prePostEvDurationUnit": "Pre Post Event Duration Unit",
+    "startEvId": "Starting Event Id",
+    "endingEvId": "Ending Event Id",
+    "dataSamplingConfigId": "Data Sampling Config Id",
+    "dataSamplingConfigDes": "Data Sampling Config Description",
+    "dataContentSpecId": "Data Content Spec Id",
+    "activeDataDes": "Activate Data Description",
+    "resumeMode": "Resume Mode",
+    "dataPriority": "Data Priority",
+    "dataTransmitMethod": "Data Transmit Method"
+  },
+  "simpleEvent": {
+    "search": "Search Event",
+    "toastMsg": {
+      "delete": "Event deleted successfully"
+    },
+    "modal": {
+      "title": "Add new Simple Event",
+      "subTitle": "Enter details to create new Simple Event",
+      "updateTitle": "Update Simple Event",
+      "updateSubTitle": "Edit details to update Simple Event"
+    },
+    "signalModal": {
+      "title": "Select Signal",
+      "search": "Search Signal"
+    },
+    "addEvent": {
+      "eventId": "Event Id",
+      "desc": "Event Description",
+      "type": "Type",
+      "spn": "SPN",
+      "fmi": "FMI",
+      "fmiPlaceholder": "Only integer from 0 to 31 or 'allFMIs' is allowed'",
+      "sourceAddress": "Source Address",
+      "signal": "Signal",
+      "operator": "Operator",
+      "dataType": "Data Type",
+      "threshold": "Threshold",
+      "selectSignal": "Select Signal",
+      "spnError": "Value should be integer from 0 to 524287 or 'AllParameters",
+      "fmiError": "Value should be integer from 0 to 31 or 'allFMIs",
+      "eventIdError": "Event Id already present",
+      "isIntegerError": "Please enter integer value",
+      "isFloatError": "Please enter float value",
+      "floatRangeError": "Float value should be in between -3.40282347E+38 to +3.40282347E+38",
+      "integerRangeError": "Integer value should be in between -2147483648 to +2147483647",
+      "stringMaxLengthError": "String length should be less than 255 characters",
+      "invalidInput": "Numbers are not allowed. Please enter only letters and special characters."
+    },
+    "tableHead": {
+      "select": "Select",
+      "evId": "Event ID",
+      "evDes": "Event Description",
+      "evType": "Event Type",
+      "evDef": "Event Definition",
+      "action": "Actions"
+    },
+    "signalTableHead": {
+      "select": "Select",
+      "signal": "Signal",
+      "signalName": "Signal Name",
+      "network": "Network",
+      "deviceId": "Device Id",
+      "parameters": "Parameters"
+    }
+  },
+
+  "export": {
+    "export_option": {
+      "options": {
+        "title": "Configuration Export",
+        "subTitle": "Export Configuration Data"
+      }
+    },
+    "export_config": {
+      "config": "CAN Databases",
+      "def": "Configurations"
+    },
+    "toast": {
+      "notFound": "Configurations not present !"
+    }
+  },
+
+  "unAuth": {
+    "title": "UnAuthorized Access!",
+    "msg": "You don't have access to ECU Editor! Please connect with Administrator.",
+    "button": "OK"
+  }
+}

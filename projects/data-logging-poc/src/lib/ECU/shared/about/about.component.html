@@ -1,0 +1,31 @@
+
+<div class="">
+  <div class="row">
+    <div class="col widthImg">
+      <img
+        class="version-img"
+        [src]="assetIcon?.eVersion | assetUrlECU"
+        alt="version"
+      />
+    </div>
+    <div class="col" style="display: grid">
+      <label for="title" class="lableBold">{{ envData?.title }}</label>
+      <label for="version"
+        >{{ "common.version" | translate }} : {{ envData?.version }}</label
+      >
+      <label for="releaseDate"
+        >{{ "about.releaseDate" | translate }} : {{ envData?.releaseDate }}
+      </label>
+      <label for="devBy">{{ "about.devBy" | translate }}</label>
+    </div>
+  </div>
+
+  <div class="about-button">
+    <app-kpit-button
+      [buttonText]="'Close'"
+      buttonClass="default-button"
+      (buttonClick)="closeModal()"
+      [toolTipShow]="false"
+    />
+  </div>
+</div>

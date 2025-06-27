@@ -1,0 +1,25 @@
+<section class="ECU-component-parent-class">
+
+<div class="modal-header">
+  <h4 class="modal-title" id="modal-title">
+    <em class="bi bi-exclamation-triangle-fill"></em>
+    {{ "leavePagePopup.confirm" | translate }}
+  </h4>
+</div>
+<div class="modal-body">
+  <p>{{ "leavePagePopup.msg" | translate }}</p>
+</div>
+<div class="modal-footer">
+  <app-kpit-button
+    [buttonText]="'leavePagePopup.button1'"
+    [buttonClass]="'un-save-button button-width'"
+    (buttonClick)="modal.close(true)"
+  />
+
+  <app-kpit-button
+    [buttonText]="'leavePagePopup.button2'"
+    [buttonClass]="'primary-button button-width'"
+    (buttonClick)="modal.dismiss(false)"
+  />
+</div>
+</section>

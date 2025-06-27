@@ -1,0 +1,104 @@
+<div class="dropdown-container-parent">
+  <div class="dropdown-container">
+    <app-select-search [dropdownName]="'Column View'"
+  class="app-select-search" [options]="selectCols" [key]="'name'"
+    [isSelectAll]="false" [valueKey]="'value'" (afterSelected)="afterColSelect($event)" [value]="selectedTableColumn"
+    [isSearch]="true" [isCheckbox]="true" class="multiSelect">
+  </app-select-search>
+  </div>
+</div>
+
+<div class="class-container">
+  <ngx-datatable #myTable class="bootstrap ng-100" [rows]="rows" [columnMode]="ColumnMode.force"
+    [headerHeight]="50" [footerHeight]="50" rowHeight="39px" [selected]="selected"
+    [selectionType]="SelectionType.checkbox" (activate)="onActivate($event)" (select)="onSelect($event)"
+    [rowClass]="getRowClass">
+
+    <ngx-datatable-row-detail 
+          [rowHeight]="getHeight()">
+          <ng-template 
+          style="background-color: red;"
+            let-row="row" 
+            ngx-datatable-row-detail-template>
+            <div class="pd-35">
+              <div *ngFor="let device of row?.devices">
+                <input class="form-check-input mr-20" [checked]="device?.isChecked" (change)="onDeviceCheckboxChange(row,device)" type="checkbox">
+                <span>{{row?.deviceType}}</span> &nbsp;
+                <span>{{device?.serialNo}}</span>
+              </div>
+            </div>
+          </ng-template>
+        </ngx-datatable-row-detail>
+
+
+    <ngx-datatable-column [width]="30" [sortable]="false" [canAutoResize]="false" [draggable]="false"
+      [resizeable]="false" [cellClass]="getCellClass">
+      <ng-template ngx-datatable-header-template let-value="value" let-allRowsSelected="allRowsSelected"
+        let-selectFn="selectFn">
+        <div class="container-class">
+          <input *ngIf='false' type="checkbox" id="selectCb" [checked]="allRowsSelected"
+            (change)="selectFn(!allRowsSelected)" />
+        </div>
+      </ng-template>
+      <ng-template ngx-datatable-cell-template let-value="value" let-isSelected="isSelected"
+        let-onCheckboxChangeFn="onCheckboxChangeFn">
+        <div class="sm-pd-8">
+          <input *ngIf="showCheckbox" class="form-check-input" type="checkbox" [checked]="isSelected"
+            (change)="onCheckboxChangeFn($event)" />
+        </div>
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column class="ng-col-class" *ngFor="let col of vehicleCols" [name]="keyCol[col]"
+      [prop]="col" [cellClass]="getCellClass" [sortable]="false">
+      <ng-template let-c="prop" let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
+        <span title="{{col.includes('tblVehicleType')? row['tblVehicleType'][col.slice(col.indexOf('.')+1)]: col.includes('tblVehicleModel')? row['tblVehicleModel'][col.slice(col.indexOf('.')+1)] : row[col]}}">
+          {{ 
+            col.includes('tblVehicleType') 
+              ? (row['tblVehicleType'][col.slice(col.indexOf('.') + 1)] || '-') 
+              : col.includes('tblVehicleModel') 
+                ? (row['tblVehicleModel'][col.slice(col.indexOf('.') + 1)] || '-') 
+                : (row[col] || '-') 
+          }}
+        </span>
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column [width]="30" name="" [cellClass]="getCellClass" [sortable]="false">
+      <ng-template let-row="row" let-value="value" let-i="index" ngx-datatable-cell-template>
+        <mat-icon class="white-icon mat-icon-color" [title]="getTitle(row)" [ngbPopover]="infoicon"
+          placement="left" container="body">info_outlined</mat-icon>
+        <ng-template #infoicon>
+          <div>
+            <label class="label-class">Model</label><br />
+            <span class="sp-class"
+              title="{{row.tblVehicleModel.model ? row.tblVehicleModel.model : 'No data available'}}">{{row.tblVehicleModel.model ? row.tblVehicleModel.model : 'No data available'}}
+              <br /></span>
+            <mat-divider class="mat-divider-class"></mat-divider>
+          </div>
+        </ng-template>
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column
+          [width]="100"
+          [resizeable]="false" 
+          [sortable]="false" 
+          [draggable]="false"
+          [canAutoResize]="false">
+          <ng-template 
+            let-row="row" 
+            let-rowIndex="rowIndex" 
+            let-expanded="expanded" 
+            ngx-datatable-cell-template>
+            <div
+            *ngIf="row?.devices?.length"
+              class="expand-icon"
+              title="Expand/Collapse Row"
+              (click)="toggleExpandRow(row)"> <img class="expand-icon" [src]="(row?.toggled ? closeImg : expandImg) | assetUrl" alt="">
+  </div>
+          </ng-template>
+        </ngx-datatable-column>
+
+  </ngx-datatable>
+</div>
