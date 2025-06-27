@@ -1,0 +1,502 @@
+<div *ngIf="type !== 'LOADING_COMPLETE' && type !== 'LOADING' 
+&& type !== 'SUCCESS' && type !== 'CONFIRMATION' && type !=='TABLE' 
+&& type !== 'ERROR' && type !== 'INFO' && type !== 'AUTO-APPROVAL'  
+&& type !== 'NOTES' && type !== 'APPROVAL' && type !== 'NOTES-EDIT' && type !== 'INFORMATION' "  
+[ngClass]="showLExecuteCommand == true ? 'extra-height' : ''" class="roles-select-wrapper color-class">
+  <div class="roles-select-header">
+    <div class="roles-container">
+      <div (click)="onClose()" *ngIf="!showLoading">
+        <!-- <mat-icon>close</mat-icon> --> 
+        <img [src]="'img/delete.svg' | assetUrl" alt="Cancel Icon" class="img-class"
+          />
+      </div>
+    </div>
+  </div>
+  <div  class="roles-select-body color-class">
+    <div class="roles-content" >
+      <img [src]="'img/upload-cloud.svg' | assetUrl" />
+      <span class="span-content" [ngClass]="'regular-title'"
+      [title]="title">
+      {{ title }}</span>
+    </div>
+    <div *ngIf="showLoading">
+      <small class="small-content">{{ progressTitle }}</small>
+      <div id="disabledBackgroundContainer">
+        <progress id="progressBar" max="100" value="60"  class="w-100"></progress>
+      </div>
+    </div>
+    <div *ngIf="showCompleted">
+      <small class="small-content">{{ progressTitle }}</small>
+      <div id="disabledBackgroundContainer">
+        <progress id="progressBar" max="100" value="100" class="w-100"></progress>
+      </div>
+    </div>
+ 
+    <div *ngIf="showLExecuteCommand">
+      <small class="small-content">{{ progressTitle }}</small>
+      <div>
+        <form class="login-form">
+          <mat-form-field>
+            <label for="selectCommand" class="form-label">{{'SELECT_COMMAND'}}</label>
+            <input matInput  id="selectCommand" type="text" class="form-control input-class"
+              name="select command" placeholder="{{'SELECT_COMMAND'}}" disabled [(ngModel)]="executeCommandData.command"
+              id="command" autocomplete="off">
+          </mat-form-field>
+          <br>
+          <mat-form-field>
+ 
+            <!-- <mat-select [(ngModel)]="executeCommandData.hardwareComponent" name="selectHardwareComponent">
+              <mat-option *ngFor="let one of hardwareComponents" [value]="one">
+                {{one}}
+              </mat-option>
+            </mat-select> -->
+            <label for="hc" class="form-label">{{'HARDWARE_COMPONENT'}}</label>
+            <select  id="hc" name="hc" class="form-control select-content" [(ngModel)]="executeCommandData.hardwareComponent">
+              <option *ngFor="let one of hardwareComponents" [value]="one">{{one}}</option>
+            </select>
+          </mat-form-field>
+          <br>
+          <mat-form-field>
+            <label for="id" class="form-label">{{'COMMAND_ID'}}</label>
+ 
+            <input matInput disabled id="id" type="text" name="id" class="from-control" placeholder="{{'COMMAND_ID'}}"
+              [(ngModel)]="executeCommandData.id" id="commandId">
+          </mat-form-field>
+        </form>
+      </div>
+    </div>
+ 
+    <p class="popup-description">{{ description }}</p>
+    
+    <div class="align-item" *ngIf="showConfirm">
+      <div class="sm-div">
+          <app-button color="secondary" (click)="onCancleClicked()">{{'Cancel'}}</app-button>
+          <app-button class="lf-10" (click)="onconfirmClicked()">{{'Confirm'}}</app-button>
+      </div>
+  </div>
+  </div>
+ </div>
+ 
+ <div *ngIf="type === 'SUCCESS'"   [ngClass]="{'default-width': type === 'SUCCESS'}"  class="kamp-success-popup-class">
+  <div class="popup-container">
+    <div class="close-btn" (click)="onClose()">
+      <img [src]="'img/delete.svg' | assetUrl" alt="Cancel Icon" class="kamp-img-class" />
+    </div>
+  </div>
+  <div class="popup-heading">
+    <div>
+      <img [src]="'img/success_popup.svg' | assetUrl" alt="">
+    </div>
+    <div class="kamp-popup-title">
+      {{title}}
+    </div>
+    <div *ngIf="description" [innerHTML]="description
+    | safeHtml" class="popup-message">
+    </div>
+  </div>
+ </div>
+
+ <div *ngIf="type === 'INFO'" class="kamp-success-popup-class">
+  <div class="popup-heading">
+    <div class="kamp-popup-title text-left">
+      {{title}}
+    </div>
+    <div *ngIf="description" class="popup-message pre-w">
+      {{description}}
+    </div>
+  </div>
+  <br>
+  <div class="popup-container" style="justify-content: end;">
+    <div class="close-btn" style="position: relative;" (click)="onClose()">
+      <img [src]="'img/icon/close_button.svg' | assetUrl" alt="Cancel Icon" class="kamp-img-class" />
+    </div>
+  </div>
+ </div>
+
+ <div *ngIf="type == 'INFORMATION'" class="kamp-success-popup-class information-popup">
+  <div class="popup-heading">
+    <div class="kamp-popup-title text-left">
+      {{title}}
+    </div>
+    <div *ngIf="description" class="popup-message pre-w">
+      {{description}}
+    </div>
+  </div>
+  <br>
+  <div class="popup-container infromation-popup-btn-container" style="justify-content: end;">
+    <div class="close-btn" style="position: relative;" (click)="onCloseInformation()">
+      <app-button>OK</app-button>
+    </div>
+  </div>
+ </div>
+
+
+  <div *ngIf="type === 'APPROVAL'" class="kamp-success-popup-class">
+  <div class="popup-heading">
+    <div class="approval-popup-title text-left ">
+      {{title}}
+    </div>
+    <div *ngIf="description" class="approval-heading">
+      Updating Software: A Simple 4-Step Process
+    </div> 
+  </div>
+  <div class="software-update-info">
+    <ol>
+      <li>
+        <strong>Click APPROVE</strong>
+      </li>
+      <li>
+        Software will <strong>DOWNLOAD</strong> to system controller. The bus can be used normally during this step*.
+      </li>
+      <li>
+        <strong>PLUG-IN</strong> to charge bus to 100%.
+      </li>
+      <li>
+        Software <strong>INSTALLATION</strong> will occur automatically. This can take up to 5 minutes to complete**.
+      </li>
+    </ol>
+  
+    <p><strong>*</strong> The download step can take up to 1 day, depending on cellular connectivity.</p>
+    <p><strong>**</strong> In case of an installation failure, the original calibration is restored automatically, and your bus will be fully operational.</p>
+  
+    <div class="agree-info">By clicking <strong>APPROVE</strong>, you are agreeing to update the system controller with new software.</div>
+  </div>
+  <br>
+  <div class="popup-container" style="justify-content: end;">
+    <div class="align-item">
+      <div class="sm-div">
+          <app-button color="secondary" (click)="onCancleClicked()">{{'Cancel'}}</app-button>
+          <app-button class="lf-10" (click)="onapproveClicked()">{{'Approve'}}</app-button>
+      </div>
+  </div>
+  </div>
+ </div>
+
+
+
+ <div *ngIf="type === 'AUTO-APPROVAL'" class="kamp-success-popup-class">
+  <div *ngIf="!approval" class="auto-container">
+    <div class="approval-popup-title text-left ">
+      <img *ngIf="title==='Enable'" [src]="'img/downloaded-success.svg' | assetUrl" alt="In Progress Icon" class="in-progress" />
+      <img *ngIf="title==='Disable'" [src]="'img/disable.svg' | assetUrl" alt="In Progress Icon" class="in-progress" />
+      {{title}} Auto approval?
+    </div>
+    <div *ngIf="description" class="auto-approval">
+      <div>You are about to {{title}} auto approval, which will automatically approve OTA updates without manual intervention.</div><br>
+      <div>Once {{title}}d, the auto approval setting cannot be changed. This setting will take effect starting from the next campaign. Are you sure you want to proceed?</div><br>
+      <div> <strong>Are you sure you want to proceed?</strong></div><br>
+    </div> 
+  </div>
+
+  <div *ngIf="approval" class="auto-container">
+    <div class="approval-popup-title text-left ">
+    <img  [src]="'img/downloaded-success.svg' | assetUrl" alt="In Progress Icon" class="in-progress" />
+    <!-- <img  *ngIf="title ==='Disable'" [src]="'img/disable.svg' | assetUrl" alt="In Progress Icon" class="in-progress" /> -->
+     {{title}}
+    </div>
+    <div *ngIf="description" class="auto-approval">
+      <div>{{description}}</div><br>
+      <div> <strong>Are you sure you want to proceed?</strong></div><br>
+    </div> 
+  </div>
+  <br>
+  <div class="popup-container" style="justify-content: end;">
+    <div class="align-item">
+      <div class="sm-div">
+          <app-button color="secondary" (click)="onCancleClicked()">{{'Cancel'}}</app-button>
+          <app-button class="lf-10" (click)="onapproveClicked()">{{'Approve'}}</app-button>
+      </div>
+  </div>
+  </div>
+ </div>
+ 
+ 
+ <div *ngIf="type === 'ERROR'" [ngClass]="{'default-width': type === 'ERROR'}"  class="kamp-error-popup-class">
+  <div class="popup-container">
+    <div class="close-btn" (click)="onClose()">
+      <img [src]="'img/delete.svg' | assetUrl" alt="Cancel Icon" class="kamp-img-class" />
+    </div>
+  </div>
+  <div class="popup-heading">
+    <div>
+      <img [src]="'img/Cross.png' | assetUrl" alt="">
+    </div>
+    <div class="kamp-popup-title">
+      {{title}}
+    </div>
+    <div *ngIf="description" class="popup-message">
+      {{description}}
+    </div>
+  </div>
+ </div>
+ 
+ 
+ <div *ngIf="type === 'CONFIRMATION'" class="kamp-confirmation-popup-class">
+  <!-- <div class="confirmation-close-btn" (click)="onClose()">
+    <img src="assets/img/delete.svg" alt="Cancel Icon" class="kamp-img-class" />
+  </div> -->
+ 
+  <div class="confirmation-popup-body">
+    <div class="confirmation-popup-title">
+      <div class="confirmation-popup-title-inner">
+        {{title}}
+      </div>
+    </div>
+ 
+    <div class="confirmation-popup-description">
+      <div *ngIf="description; else countdownTpl">
+        {{description}}
+      </div>
+      <ng-template #countdownTpl>
+        <div *ngIf="countdownValue !== null">
+          Still there? We're about to log you out in <strong>{{ countdownValue }}</strong>.
+        </div>
+      </ng-template>
+      <div *ngIf="data.showInput">
+   
+        <label for="reason" class="form-label">{{data.subHeading}}</label>
+        <br>
+        <textarea  matInput id="reason" type="text" name="reason" class="form-control textarea" placeholder="Please describe here" [(ngModel)]="reason" (input)="limitTextarea($event, 100)"></textarea>
+        <small class="text-danger">{{errorText}}</small>
+        
+        <div class="form-text text-right">
+          <small *ngIf="!errorText">{{ reason.length }} / 100</small>
+        </div>
+   
+    </div>
+      <div *ngIf="data?.confirmationMsg" class="continue-msg">
+        {{data?.confirmationMsg}}
+      </div>
+ 
+    </div>
+  </div>
+ 
+  <div class="confirmation-popup-footer">
+    <app-button color="secondary" (click)="onCancleClicked(data?.cancelButtonText?.toLowerCase() == 'logout' ? true : false)">{{data?.cancelButtonText || 'Cancel'}}</app-button>
+    <app-button (click)="onconfirmClicked()"> {{data?.confirmButtonText || 'Confirm'}}</app-button>
+  </div>
+ </div>
+
+
+
+
+
+
+
+
+  
+ <div *ngIf="type === 'TABLE'" class="table-confirmation-popup-class">
+  <!-- <div class="confirmation-close-btn" (click)="onClose()">
+    <img src="assets/img/delete.svg" alt="Cancel Icon" class="kamp-img-class" />
+  </div> -->
+ 
+  <div class="confirmation-popup-body">
+    <div class="confirmation-popup-title">
+      <div class="confirmation-popup-title-inner">
+        {{title}}
+      </div>
+    </div>
+ 
+    <div class="confirmation-popup-description">
+      <div class="confirm-msg">
+        {{description}}
+      </div>
+
+      <div>
+   
+       <div> 
+          <div class="device-tabs">
+              <tabs-poc [tabs]="showTab" [mainContentOptions]="showTab" [active]="activeTab" (afterTabSelected)="afterTabSelected($event)">
+           </tabs-poc>
+          </div>
+   
+    </div>
+
+    <div class="tabs-div">
+
+      <div  class="status-container">
+        <div class="status-container">
+          Rejected reason: {{
+            selectedTab === 'REJECTED' && tableViewData.length > 0
+              ? rejectedReason
+              : selectedTab === 'REJECTED' && tableViewData.length === 0
+              ? 'Nil'
+              : selectedTab === 'DISALLOWED' && tableViewData.length > 0
+              ? disAllowedReason
+              : selectedTab === 'DISALLOWED' && tableViewData.length === 0
+              ? 'Nil'
+              : 'Some other reason'
+          }}
+        </div>
+        </div>
+    </div>
+
+
+
+      <div  class="table-div">
+        <mat-table
+        #table
+        id="parentTable"
+        [dataSource]="tableViewData[CURR_PAGE - 1]"
+      >
+        <!-- Dynamically generate column definitions -->
+        <ng-container
+          matColumnDef="{{ column }}"
+          *ngFor="let column of displayedColumns; let i = index"
+        >
+          <mat-header-cell *matHeaderCellDef class="mat-header-cell-wrapper">
+            <div
+              [ngClass]="i === 0 ? 'first-header' : ''"
+              [innerHTML]="column"
+            ></div>
+          </mat-header-cell>
+      
+          <mat-cell
+            *matCellDef="let element; let i = dataIndex"
+            title="{{ element[column] }}"
+            class="mat-cell-tag"
+          >
+            <div>
+              {{ element[column] ? element[column] : '-' }}
+            </div>
+          </mat-cell>
+        </ng-container>
+      
+        <!-- Table header and rows -->
+        <mat-header-row
+          class="mat-header-row-tag"
+          *matHeaderRowDef="displayedColumns"
+        ></mat-header-row>
+      
+        <mat-row
+          *matRowDef="let element; columns: displayedColumns; let i = dataIndex"
+          [ngClass]="{ 'odd-row': i % 2 === 1, 'even-row': i % 2 === 0 }"
+        ></mat-row>
+      </mat-table>
+      
+        
+          <h3 *ngIf="tableViewData.length===0" class="p-1 no-records-found">No records found
+          </h3>
+        </div>
+        <div class="table-pagination px-3" >
+          <pagination-poc *ngIf="PAGES > 1" #dgnPagination [pageCount]="PAGES" [visiblePages]="PER_PAGE"
+              (afterPageSelected)="afterPageSelected($event)" [showChildDropDown]="false">
+          </pagination-poc>
+      </div>
+    </div>
+  </div>
+    
+  <div class="table-popup-footer">
+    <app-button color="secondary" (click)="onCancleClicked()">{{'Cancel'}}</app-button>
+    <app-button (click)="onconfirmClicked()"> {{data?.confirmButtonText || 'Confirm'}}</app-button>
+  </div>
+ </div>
+
+ </div>
+
+
+ <div *ngIf="type === 'NOTES'" [ngClass]="{'notes-width': type === 'NOTES', 'default-width': type !== 'NOTES'}" class="kamp-success-popup-class">
+  <div class="popup-heading">
+    <div class="kamp-popup-title text-left">
+      {{title}}
+    </div>
+    <div *ngIf="description" class="popup-message notes">
+      {{description}}
+    </div>
+  </div>
+  <div class="notes-recent-edit"> Last edit: {{editedDate}} by {{editedBy}} </div>
+  <br>
+  <div class="popup-container" style="justify-content: end;">
+    <div class="close-btn" style="position: relative;" (click)="onClose()">
+      <img [src]="'img/icon/close_button.svg' | assetUrl" alt="Cancel Icon" class="kamp-img-class" />
+    </div>
+  </div>
+ </div>
+
+ <div *ngIf="type === 'NOTES-EDIT'" [ngClass]="{'notes-width': type === 'NOTES-EDIT', 'default-width': type !== 'NOTES-EDIT'}" class="kamp-success-popup-class">
+  <div class="popup-heading">
+    <div class="kamp-popup-title text-left">
+      {{title}}
+    </div>
+    <div *ngIf="description && userType === 'EXTERNAL'" class="popup-message notes">
+      {{description}}
+    </div>
+    <div style="text-align: initial;" *ngIf="userType === 'INTERNAL'">
+      <textarea id="releasenotes" [(ngModel)]="description" rows="4" cols="62" maxlength="255" minlength="1"></textarea>
+    </div>
+  </div>
+  <div class="notes-recent-edit"> Last edit: {{editedDate}} by {{editedBy}} </div>
+  <br>
+  <div class="popup-container" style="justify-content: end;">
+    <div class="close-btn" style="position: relative;" (click)="onClose()">
+      <img [src]="'img/icon/close_button.svg' | assetUrl" alt="Cancel Icon" class="kamp-img-class" />
+    </div>
+    <div class="close-btn" style="position: relative; padding-left: 10px;" (click)="onSave(description)" *ngIf="description?.length > 0 && userType === 'INTERNAL'">
+      <img [src]="'img/icon/save_button.svg' | assetUrl" alt="Save Icon" class="kamp-img-class" />
+    </div>
+  </div>
+ </div>
+ 
+ 
+ <div *ngIf="type === 'LOADING'" class="kamp-loading-popup-class">
+ 
+  <div class="confirmation-close-btn" (click)="onClose()">
+    <img [src]="'img/delete.svg' | assetUrl" alt="Cancel Icon" class="kamp-img-class" />
+  </div>
+ 
+  <div class="center-align-div">
+    <div class="upload-img-div">
+      <img [src]="'img/icon/upload-loader-popup.svg' | assetUrl" alt="">
+    </div>
+  
+    <div *ngIf="fileName" class="filename-div">
+      <span>{{fileName}}</span>
+    </div>
+   
+    <!-- this is custom progress bar for upload popup -->
+    <div class="custom-progress-bar loader-div">
+      <div #customProgress class="custom-progress-bar-value"></div>
+    </div>
+  
+    <div class="percentage-div">
+      {{timerNumber | async}}%
+    </div>
+    <div *ngIf="description" class="loading-description">
+      {{description}}
+    </div>
+  </div>
+  
+ </div>
+ 
+ 
+ 
+ <div *ngIf="type === 'LOADING_COMPLETE'" class="kamp-loading-popup-class">
+ 
+  <div class="confirmation-close-btn" (click)="onClose()">
+    <img [src]="'img/delete.svg' | assetUrl" alt="Cancel Icon" class="kamp-img-class" />
+  </div>
+ 
+  <div class="center-align-div">
+    <div class="upload-img-div">
+      <img [src]="'img/icon/upload-loader-popup.svg' | assetUrl" alt="">
+    </div>
+  
+    <div *ngIf="fileName" class="filename-div">
+      <span>{{fileName}}</span>
+    </div>
+   
+    <!-- this is custom progress bar for upload popup -->
+    <div class="custom-progress-bar loader-div">
+      <div #customProgress class="custom-progress-bar-value-completed"></div>
+    </div>
+  
+    <div class="percentage-div">
+      {{timerNumber | async}}%
+    </div>
+    <div *ngIf="description" class="loading-description">
+      {{description}}
+    </div>
+  </div>
+  
+ </div>
+ 

@@ -7,7 +7,7 @@ import { Subject } from "rxjs";
 import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 import { IntercomService } from "../services/intercom.service";
 import { PopupComponent } from "../popup/popup.component";
-import { TOASTER_TYPES, UserAuthorityPaccarPoc } from "../../public-api";
+import { PopupPocComponent, TOASTER_TYPES, UserAuthorityPaccarPoc } from "../../public-api";
 import { VehicleSignalDataDTO1 } from "api-lib-poc";
 import { SelectionModel } from "@angular/cdk/collections";
 
@@ -569,7 +569,7 @@ export class DataTableSearchComponent implements OnInit, OnChanges {
     subHeading: string,
     callback: (reason) => void
   ) {
-    const dialogRef = this.dialog.open(PopupComponent, {
+    const dialogRef = this.dialog.open(PopupPocComponent, {
       data: {
         title: title,
         description: message,

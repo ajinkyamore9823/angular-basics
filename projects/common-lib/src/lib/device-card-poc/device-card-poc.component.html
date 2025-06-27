@@ -1,0 +1,297 @@
+<mat-card style="padding: 0px;border-radius: 8px;" [ngStyle]="{'border-left':getStyle()}" [ngClass]="[
+    getConenctionColor()
+    ]" class="device-card-class">
+
+    <div style="padding: 10px; letter-spacing: 0; line-height: 30px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"
+        >
+        <div class="card-checkbox-container" *ngIf="allowSelection||allowSelection === undefined">
+            <span *ngIf="showVehicle" class="vehicle-text-wrap" title="{{one.vin}}">
+                VIN: {{one.vin || "NA"}}
+            </span>
+            <span *ngIf="!showVehicle" class="text-wrap">
+                {{getDeviceSerialNo(one)}}
+            </span>
+            <mat-checkbox *ngIf="allowSelection||allowSelection === undefined" style="display: block;"
+                (click)="onChecked(one)" class="example-margin" [checked]="one.isChecked"
+                [disabled]="true" [ngClass]="{'checkbox-disabled': isCheckboxDisabled}">
+            </mat-checkbox>
+        </div>
+     
+        <span *ngIf="allowSelection == false">
+            <span *ngIf="showVehicle" class="vehicle-text-wrap" title="{{one.vin}}">
+                VIN: {{one.vin || "NA"}}
+            </span>
+            <span *ngIf="!showVehicle" class="text-wrap">
+                {{getDeviceSerialNo(one)}}
+            </span>
+        </span>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <div class="dc-div-2">
+        <div class="dc-data-view-div" *ngIf="checkToShow('operationalStatus')">
+            <div class="dc-data-label-1">
+                Operational Status: </div>
+            <div class="dc-data-value-div-1">
+                {{one.operationalStatus || "NA"}}</div>
+        </div>
+        <div class="dc-data-view-div" *ngIf="checkToShow('agencyName')">
+            <div class="dc-data-label-2">
+                Agency Name: </div>
+            <div class="dc-data-value-div-2" title="{{one.hierarchy.agencyName || 'NA'}}">
+                {{one.hierarchy.agencyName || "NA"}}</div>
+        </div>
+        <div class="dc-data-view-div" *ngIf="checkToShow('operatorName')">
+            <div class="dc-data-label-2">
+                Operator Name: </div>
+            <div class="dc-data-value-div-1">
+                {{one.hierarchy.operatorName || "NA"}}</div>
+        </div>
+        <div class="dc-data-view-div" *ngIf="checkToShow('facilityName')">
+            <div class="dc-data-label-2">
+                Facility Name: </div>
+            <div class="dc-data-value-div-2" title="{{one.hierarchy.facilityName || 'NA'}}">
+                {{one.hierarchy.facilityName || "NA"}}</div>
+        </div>
+        <div class="dc-data-view-div" *ngIf="checkToShow('busId')">
+            <div class="dc-data-label-2">
+                Bus ID: </div>
+            <div class="dc-data-value-div-1">
+                {{one.hierarchy.busId || "NA"}}</div>
+        </div>
+        <div class="dc-data-view-div" *ngIf="checkToShow('position')">
+            <div class="dc-data-label-2">
+                Device Position: </div>
+            <div class="dc-data-value-div-1">
+                {{one.hierarchy.position || "NA"}}</div>
+        </div>
+
+        <div class="dc-active-fault-class" *ngIf="checkToShow('activeFaults')">
+            <div class="dc-data-label-1">
+                Fault Codes:
+            </div>
+            <div>
+                <div class="dc-fault-code-div">
+                    {{one.activeFaults&&one.activeFaults.length > 0 && one.activeFaults[0].reasonCode || "None"}}</div>
+                <span *ngIf="one.activeFaults&&one.activeFaults.length>1"
+                    class="badge rounded-pill badge-notification bg-light dc-fault-code-span" [ngbPopover]="menu"
+                    container="body" popoverClass="fault-popover-class">+{{one.activeFaults.length-1}}</span>
+            </div>
+        </div>
+
+        <div style="flex: 1; white-space: nowrap;
+        overflow: hidden;margin-left: 10px;" *ngIf="checkToShow('connectionState')">
+            <div style="letter-spacing: 0; line-height: 24px;" title="Connection State">
+                Connection State:
+            </div>
+            <div>
+                <div
+                    style="letter-spacing: 0; line-height: 24px;  float: left;">
+                    {{one.connectionState || "None"}}</div>
+            </div>
+        </div>
+
+        <div style="flex: 1; white-space: nowrap;
+        overflow: hidden;margin-left: 10px;" *ngIf="checkToShow('deviceConnectionStatus')">
+            <div style="letter-spacing: 0; line-height: 24px;" title="Connection State">
+                Connection State:
+            </div>
+            <div>
+                <div
+                    style="letter-spacing: 0; line-height: 24px;  float: left;">
+                    {{one.deviceConnectionStatus || "None"}}</div>
+            </div>
+        </div>
+
+        <div class="card-data" *ngIf="checkToShow('chassisNo')">
+            <div class="item-label">
+                Licence Number:
+            </div>
+            <div>
+                <div class="item-value" title="{{one.chassisNo}}">
+                    {{one.chassisNo || "None"}}
+                </div>
+            </div>
+        </div>
+
+        <div class="card-data" *ngIf="checkToShow('vehicleConnectedState')">
+            <div class="item-label" title="">
+                Connection State:
+            </div>
+            <div>
+                <div class="item-value" title="{{one.vehicleConnectedState}}">
+                    {{one.vehicleConnectedState || "None"}}
+                </div>
+            </div>
+        </div>
+
+        <div style="flex: 1; white-space: nowrap;
+            overflow: hidden;margin-left: 10px;" *ngIf="checkToShow('deviceType')">
+                <div style="letter-spacing: 0; line-height: 24px;" title="Device Type">
+                    Device Type:
+                </div>
+                <div>
+                    <div
+                        style="letter-spacing: 0; line-height: 24px;  float: left;">
+                        {{one.deviceType || "None"}}</div>
+                </div>
+        </div>
+
+
+        <div class="dc-data-view-div" *ngIf="checkToShow('stationName')">
+            <div class="dc-data-label-2">
+                Station: </div>
+            <div class="dc-data-value-div-2" title="{{one.hierarchy.stationName || 'NA'}}">
+                {{one.hierarchy.stationName || "NA"}}</div>
+        </div>
+        <div class="dc-data-view-div" *ngIf="checkToShow('subStationName')">
+            <div class="dc-data-label-2">
+                Sub Station: </div>
+            <div class="dc-data-value-div-2" title="{{one.hierarchy.subStationName || 'NA'}}">
+                {{one.hierarchy.subStationName || "NA"}}</div>
+        </div>
+        <div class="dc-data-view-div" *ngIf="checkToShow('stationDevicePosition')">
+            <div class="dc-data-label-2">
+                Station Device Position: </div>
+            <div class="dc-data-value-div-2" title="{{one.hierarchy.stationDevicePosition || 'NA'}}">
+                {{one.hierarchy.stationDevicePosition || "NA"}}</div>
+        </div>
+        <div class="dc-data-view-div" *ngIf="checkToShow('arrayName')">
+            <div class="dc-data-label-2">
+                Gate Array: </div>
+            <div class="dc-data-value-div-2" title="{{one.hierarchy.arrayName || 'NA'}}">
+                {{one.hierarchy.arrayName || "NA"}}</div>
+        </div>
+        <div class="dc-data-view-div" *ngIf="checkToShow('vin')">
+            <div class="dc-data-label-1">
+                VIN: </div>
+            <div class="dc-data-value-div-1">
+                {{one.vin || "NA"}}</div>
+        </div>
+        <ng-template #menu>
+            <div>
+                <span *ngFor="let item of one.activeFaults.slice(1)" class="reason-code-desc-div">{{item.reasonCode}} -
+                    {{item.description}} <br /></span>
+            </div>
+        </ng-template>
+        <span *ngIf="showInfoPopup" class="btn-outline-secondary info-outlined-btn-out" [ngbPopover]="infoicon"
+            popoverClass="my-info-class" container="body" triggers="mouseenter:mouseleave">
+            <mat-icon class="white-icon info-outlined-btn-cls">info_outlined</mat-icon>
+        </span>
+    </div>
+</mat-card>
+
+
+<ng-template #infoicon class="info-popup-class">
+
+    <div *ngIf="!showVehicle">
+        <label class="info-icon-popup-label">Logical ID</label><br />
+        <span class="info-icon-popup-label-span"
+            title="{{one.logicalDeviceId ? one.logicalDeviceId : 'No data available'}}"> {{one.logicalDeviceId ?
+            one.logicalDeviceId : 'No data available'}}
+            <br />
+        </span>
+
+        <!-- <mat-divider class="p-top-7px"></mat-divider> -->
+
+        <!-- <label class="info-icon-popup-label">Agency Name</label><br />
+        <span class="info-icon-popup-label-span" title="{{one.hierarchy.agencyName ? 
+          one.hierarchy.agencyName: 'No data available'}}"> {{one.hierarchy.agencyName ?
+            one.hierarchy.agencyName: 'No data available'}}
+            <br />
+        </span>
+
+        <mat-divider class="p-top-7px"></mat-divider>
+
+        <label class="info-icon-popup-label">Operator Name</label><br />
+        <span class="info-icon-popup-label-span" title="{{one.hierarchy.operatorName ? 
+          one.hierarchy.operatorName: 'No data available' }}">{{one.hierarchy.operatorName ?
+            one.hierarchy.operatorName: 'No data available'}} <br />
+        </span> -->
+
+        <div *ngIf="one.deviceType == '47'">
+            <mat-divider class="p-top-7px"></mat-divider>
+            <label class="info-icon-popup-label">Facility Name</label><br />
+            <span class="info-icon-popup-label-span" title="{{one.hierarchy.facilityName ? 
+                one.hierarchy.facilityName: 'No data available'}}">{{one.hierarchy.facilityName ?
+                one.hierarchy.facilityName: 'No data available'}} <br />
+            </span>
+        </div>
+
+        <div *ngIf="one.deviceType == '47'">
+            <mat-divider class="p-top-7px"></mat-divider>
+            <label class="info-icon-popup-label">Vehicle ID</label><br />
+            <span class="info-icon-popup-label-span" title="{{one.hierarchy.vehicleId?
+                one.hierarchy.vehicleId: 'No data available'}}">{{one.hierarchy.vehicleId?
+                one.hierarchy.vehicleId: 'No data available'}}
+                <br />
+            </span>
+        </div>
+
+        <div *ngIf="one.deviceType == '47'">
+            <mat-divider class="p-top-7px"></mat-divider>
+            <label class="info-icon-popup-label">Device Position</label><br />
+            <span class="info-icon-popup-label-span" title="{{one.hierarchy.position?
+                one.hierarchy.position: 'No data available'}}">{{one.hierarchy.position?
+                one.hierarchy.position: 'No data available'}} <br />
+            </span>
+        </div>
+
+        <div *ngIf="one.deviceType == '30' || one.deviceType == '27'">
+            <mat-divider class="p-top-7px"></mat-divider>
+
+            <label class="info-icon-popup-label">Station</label><br />
+            <span class="info-icon-popup-label-span" title="{{one.hierarchy.stationName?
+          one.hierarchy.stationName: 'No data available'}}">{{one.hierarchy.stationName?
+                one.hierarchy.stationName: 'No data available'}} <br />
+            </span>
+        </div>
+
+        <div *ngIf="one.deviceType == '30' || one.deviceType == '27'">
+            <mat-divider class="p-top-7px"></mat-divider>
+            <label class="info-icon-popup-label">Sub Station</label><br />
+            <span class="info-icon-popup-label-span" title="{{one.hierarchy.subStationName?
+                one.hierarchy.subStationName: 'No data available'}}">{{one.hierarchy.subStationName?
+                one.hierarchy.subStationName: 'No data available'}} <br />
+            </span>
+        </div>
+
+        <div *ngIf="one.deviceType == '30'">
+            <mat-divider class="p-top-7px"></mat-divider>
+
+            <label class="info-icon-popup-label">Station Device
+                Position</label><br />
+            <span class="info-icon-popup-label-span" title="{{one.hierarchy.positionName?
+                one.hierarchy.positionName: 'No data available'}}">{{one.hierarchy.positionName?
+                one.hierarchy.positionName: 'No data available'}} <br />
+            </span>
+        </div>
+
+        <div *ngIf="one.deviceType == '27'">
+            <mat-divider class="p-top-7px" *ngIf="one.deviceType == '27'"></mat-divider>
+            <label class="info-icon-popup-label">Gate Array</label><br />
+            <span class="info-icon-popup-label-span" title="{{one.hierarchy.arrayName?
+                one.hierarchy.arrayName: 'No data available'}}">{{one.hierarchy.arrayName?
+                one.hierarchy.arrayName: 'No data available'}} <br />
+            </span>
+        </div>
+
+        <div *ngIf="one.deviceType == '27'">
+            <mat-divider class="p-top-7px" *ngIf="one.deviceType == '27'"></mat-divider>
+            <label class="info-icon-popup-label">Gate Position</label><br />
+            <span class="info-icon-popup-label-span" title="{{one.hierarchy.arrayPosition?
+                one.hierarchy.arrayPosition: 'No data available'}}">{{one.hierarchy.arrayPosition?
+                one.hierarchy.arrayPosition: 'No data available'}} <br />
+            </span>
+        </div>
+    </div>
+
+    <div *ngIf="showVehicle">
+        <label class="info-icon-popup-label">Model</label><br />
+        <span class="info-icon-popup-label-span"title="{{one.tblVehicleModel ? one.tblVehicleModel.model: one.model? one.model :'No data
+        available'}}">{{one.tblVehicleModel ? one.tblVehicleModel.model : one.model? one.model :'No data available'}}
+        <br /></span>
+    </div>
+
+</ng-template>
