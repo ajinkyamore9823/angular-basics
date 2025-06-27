@@ -10,8 +10,8 @@ export const environment = {
   cumminsUrl: 'https://digitalplatform-backend.azurefd.net/services',
 
   baseUrl:
-    'https://cecontainerdemo.calmfield-dee3eaab.centralus.azurecontainerapps.io',
-  blobAccount: 'ecudemosa',
-  containerName: 'ecu-config-editor',
+    'https://cekpitappdemo.victoriousforest-bcb03736.centralus.azurecontainerapps.io',
+  blobAccount: 'sakampdemocentindia01.blob.core.windows.net',
+  containerName: 'data-logger-ecu-config',
   textSelection: true,
 };
