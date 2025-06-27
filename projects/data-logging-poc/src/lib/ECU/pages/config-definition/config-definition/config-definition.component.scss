@@ -1,0 +1,52 @@
+/** css added for card container */
+.card-container {
+  height: calc(100vh - 122px);
+  padding: 10px;
+
+  /** css added for list container */
+  .list-container {
+    border-radius: 8px;
+    overflow: hidden;
+    /** css added for ul */
+    ul {
+      padding: 0px !important;
+      margin: 0px !important;
+      /** css added for Li */
+      li {
+        padding: 10px !important;
+        display: flex;
+        align-items: center;
+
+        /** css added for icon */
+        .icon {
+          margin-right: 10px;
+          height: 35px;
+          width: 35px;
+        }
+
+        /** css added for title */
+        .title {
+          font-weight: 600;
+          font-size: 14px;
+        }
+
+        /** css added for subtitle */
+        .subtitle {
+          font-weight: 400;
+          font-size: 10px;
+        }
+
+        /** css added for arrow-icon */
+        .arrow-icon {
+          margin-left: auto;
+        }
+      }
+    }
+  }
+}
+
+.cardbutton.keyboard-focused,
+.cardbutton:focus {
+  outline:#3cbd7a;
+  background: #d8f2e4;
+}

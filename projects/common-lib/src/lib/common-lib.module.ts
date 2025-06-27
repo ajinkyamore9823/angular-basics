@@ -115,6 +115,11 @@ import { MatSortModule } from '@angular/material/sort';
 import { ListingContentAreaPocComponent } from './layouts/listing-content-area-poc/listing-content-area-poc.component';
 import { ListingSidebarPocComponent } from './listing-sidebar-poc/listing-sidebar-poc.component';
 import { CardListSidebarPocComponent } from './card-list-sidebar-poc/card-list-sidebar-poc.component';
+import { DeviceCardPocComponent } from './device-card-poc/device-card-poc.component';
+import { MultiSelectTableVehiclePocComponent } from './multi-select-table-vehicle-poc/multi-select-table-vehicle-poc.component';
+import { PopupPocComponent } from './popup-poc/popup-poc.component';
+import { DateFormatPipe } from './pipes/dateFormat.pipe';
+import { SafeHtmlPipe } from './pipes/safehtml.pipe';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -166,6 +171,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     TimeDifferencePipe,
     ScrollabelTabsComponent,
     PopupComponent,
+    PopupPocComponent,
     GenericListSidebarComponent,
     NavSidebarComponent,
     HeaderComponent,
@@ -188,6 +194,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     GenericJsonEditorRowComponent,
     SimplePopupComponent,
     TruncatePipe,
+    DateFormatPipe,
+    SafeHtmlPipe,
     DashboardComponent,
     DashbordDropdwonComponent,
     AlertMessageComponent,
@@ -196,7 +204,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     DndDirective,
     SelectSearchComponent,
     DeviceCardComponent,
+    DeviceCardPocComponent,
     MultiSelectTableComponent,
+    MultiSelectTableVehiclePocComponent,
     ConfigListingSidebarComponent,
     DataTableLibComponent,
     MultiSelectTableVehicleComponent,
@@ -285,6 +295,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     TimeDifferencePipe,
     ScrollabelTabsComponent,
     PopupComponent,
+    PopupPocComponent,
     NavSidebarComponent,
     HeaderComponent,
     CustomerSelectionDropdownComponent,
@@ -309,15 +320,19 @@ export function HttpLoaderFactory(http: HttpClient) {
     DashboardComponent,
     AlertMessageComponent,
     TruncatePipe,
+    DateFormatPipe,
+    SafeHtmlPipe,
     CalenderComponent,
     CalenderRangePickerComponent,
     DndDirective,
     SelectSearchComponent,
     DeviceCardComponent,
+    DeviceCardPocComponent,
     ConfigListingSidebarComponent,
     DataTableLibComponent,
     MultiSelectTableComponent,
     MultiSelectTableVehicleComponent,
+    MultiSelectTableVehiclePocComponent,
     HasPermissionDirective,
     SuccessPopup,
     ErrorPopup,

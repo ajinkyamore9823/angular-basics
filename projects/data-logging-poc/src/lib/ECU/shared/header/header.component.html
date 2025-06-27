@@ -1,0 +1,73 @@
+<div class="header bgColor" *ngIf="show">
+  <div class="header-content header-container bgColor">
+    <div class="left">
+      <img [src]="logo | assetUrlECU" alt="svg logo" />
+      <div class="divider"></div>
+      <p>{{ title }}</p>
+    </div>
+
+    <div class="right">
+      <app-kpit-button
+        [buttonClass]="'icon-button'"
+        [imgIcon]="true"
+        [icon]="assetIcon?.info"
+        [tooltip]="'common.info'"
+        (buttonClick)="openModal()"
+      />
+
+      <app-kpit-button
+        *ngIf="path !== '/'"
+        [buttonClass]="'icon-button'"
+        [imgIcon]="true"
+        [icon]="assetIcon?.help"
+        [tooltip]="'common.help'"
+        (buttonClick)="help()"
+      />
+      <app-kpit-button
+        [buttonClass]="'icon-button'"
+        [imgIcon]="true"
+        [tooltip]="'common.notification'"
+        [icon]="assetIcon?.bell"
+        (buttonClick)="help()"
+      />
+
+      <div class="dropdown txtClrWhite" *ngIf="translation">
+        <img [src]="assetIcon?.lang | assetUrlECU" alt="svg logo" />
+
+        <div class="dropdown-content bgColor2">
+          <a
+            [class]="
+              selectedLanguage === i.value
+                ? 'borderBottom selected'
+                : 'borderBottom'
+            "
+            href="#"
+            *ngFor="let i of languages"
+            (click)="onChangeLanguage(i?.value); $event.preventDefault()"
+            >{{ i.label }}
+          </a>
+        </div>
+      </div>
+      <div class="avtar bgProfile">
+        <label for="ico" class="txtClrDrk">AS</label>
+      </div>
+
+      <div class="down">
+        <img [src]="assetIcon?.downArrow | assetUrlECU" alt="svg logo" />
+      </div>
+    </div>
+  </div>
+
+  <app-modal
+    [titles]="modalTitles"
+    *ngIf="modalService.modalHeader$ | async as modalHeader"
+  >
+    <app-about />
+  </app-modal>
+  <app-modal
+    [titles]="modalTitles"
+    *ngIf="modalService.helpState$ | async as helpState"
+  >
+    <app-help-info />
+  </app-modal>
+</div>

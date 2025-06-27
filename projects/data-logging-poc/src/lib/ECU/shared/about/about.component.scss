@@ -1,0 +1,20 @@
+.widthImg{
+    flex: 0 !important;
+    .version-img{
+    height: 150;
+    width: 150;
+}}
+
+.labelBold{
+    font-size: medium;
+    font-weight: 700;
+}
+label{
+    font-size: x-small;
+    font-weight: 200;
+}
+.about-button{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}

@@ -1,0 +1,54 @@
+<div class="borderBottom">
+  <div class="breadcrumb txtColorPrimary bgBreadcrumb col">
+    <div>
+      <p>{{ title | translate }}</p>
+      <ol class="breadcrumb-list color-active">
+        <li class="breadcrumb-item" *ngFor="let item of breadcrumb">
+          <a
+            class="float-left"
+            tabindex="0"
+            (click)="getURL(item.url)"
+            (keydown)="onBreadcrumbKeydown($event, item.url)"
+            >{{ item.label | translate }}</a
+          >
+          <img [src]="icon | assetUrlECU" alt="arrow" />
+        </li>
+      </ol>
+    </div>
+    <div class="info-help-content">
+      <img
+        alt="info"
+        tabindex="0"
+        (click)="about()"
+        (keydown)="onInfoHelpKeydown($event, 'about')"
+        [src]="info | assetUrlECU"
+        [tooltip]="'common.info'"
+        [position]="TooltipPosition.BELOW"
+        style="cursor: pointer"
+      />
+      <img
+        alt="help"
+        tabindex="0"
+        (click)="help()"
+        (keydown)="onInfoHelpKeydown($event, 'help')"
+        [src]="helpIcon | assetUrlECU"
+        [tooltip]="'common.help'"
+        [position]="TooltipPosition.BELOW"
+        style="cursor: pointer"
+      />
+    </div>
+  </div>
+  <app-modal
+    *ngIf="modalService.helpState$ | async as helpState"
+    [closeFn]="closeModalHelp"
+  >
+    <app-help-info />
+  </app-modal>
+  <app-modal
+    [titles]="modalTitles"
+    *ngIf="modalService.modalHeader$ | async as modalHeader"
+    [closeFn]="closeModalAbout"
+  >
+    <app-about />
+  </app-modal>
+</div>

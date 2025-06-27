@@ -1,0 +1,23 @@
+/** css added for subtitle */
+.subTitle {
+  font-size: 20;
+  font-weight: 500;
+}
+
+/** css added for config button container */
+.config-button-container {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/** css added for card container */
+.card-container {
+  height: calc(100vh - 152px);
+  border-radius: 8px;
+  margin: 10px;
+  overflow-y: auto;
+  padding: 10px;
+}

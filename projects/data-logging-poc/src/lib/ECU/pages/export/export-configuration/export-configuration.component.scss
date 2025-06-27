@@ -1,0 +1,80 @@
+.card-container {
+  .title-div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding: 0px 10px 0px 20px;
+    .buttons-div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+
+  .sub-div {
+    border-radius: 8px;
+    margin: 10px 10px 0px 20px;
+    height: calc(100vh - 176px);
+    .row-div-export {
+      border-radius: 8px;
+      display: flex;
+      padding: 10px;
+      gap: 50px;
+      .row-block {
+        width: 100%;
+        border-radius: 4px;
+        padding: 10px;
+        height: calc(100vh - 200px);
+        overflow: hidden;
+        .search {
+          margin: 10px 0px -10px 0px;
+        }
+
+        label {
+          padding: 0px !important;
+          margin: 0px !important;
+        }
+        .list {
+          overflow-y: auto;
+          height: calc(100vh - 290px);
+          ul {
+            list-style-type: none;
+            padding: 0;
+            overflow-y: auto;
+            li {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              padding: 5px 8px 5px 8px;
+              margin-bottom: 5px;
+              border-radius: 4px;
+              .title {
+                flex-grow: 1;
+                font-size: 12px !important;
+                font-weight: 600;
+              }
+              &:hover {
+                background-color: #d8f2e4;
+              }
+            }
+          }
+
+          .loadButton {
+            text-align: center;
+          }
+        }
+      }
+    }
+  }
+}
+.selected-config-export {
+  background-color: #d8f2e4;
+}
+
+ul.checkbox li:hover,
+ul.checkbox li:focus {
+  background:#d8f2e4; // Use your hover background color here
+  border: 2px solid #3cbd7a !important;
+  outline: none;
+}

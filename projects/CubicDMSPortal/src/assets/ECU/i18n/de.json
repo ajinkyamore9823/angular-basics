@@ -1,0 +1,88 @@
+{
+  "common": {
+    "version": "Versie",
+    "add": "ADD11",
+    "save": "Save",
+    "cancel": "Cancel11",
+    "submit": "Submit",
+    "delete": "Delete",
+    "addNew": "Add New",
+    "search": "Search"
+  },
+  "about": {
+    "title": "About iDART ECU Config Editor",
+    "releaseDate": "Release Date",
+    "devBy": "Developed By ©KPIT Technologies"
+  },
+  "loadingConstants": {
+    "processing": "Processing..."
+  },
+  "breadcrumb": {
+    "HOME": "Home",
+    "CONFIG_AUTHORING": "Configuration Authoring",
+    "CONFIG_AUTHORING_FEATURE": "Configuration Authoring Features - Configuration",
+    "CONFIG_DETAIL": "Configuration Details"
+  },
+  "toast": {
+    "type": {
+      "SUCCESS": "deSuccess",
+      "WARNING": "deWarning",
+      "ERROR": "deError"
+    },
+    "msg": {
+      "saveData": "de -- Data has saved successfully."
+    }
+  },
+  "index": {
+    "welcome": "Welkom",
+    "getStart": "Aan de slag",
+    "select": "Selecteer"
+  },
+
+  "indexButtons": {
+    "config": {
+      "title": "Configuratie ontwerpen",
+      "subTitle": "Configuratie Auteurstool"
+    },
+    "export": {
+      "title": "Exporteren",
+      "subTitle": "Alle exporten"
+    },
+    "setting": {
+      "title": "Gereedschap sinstellingen",
+      "subTitle": "Standaard import- en exportmap instellen"
+    }
+  },
+  "addConfig": {
+    "modal": {
+      "addNewConfig": "Add New Configuration de",
+      "addSubConfig": "Enter details to create new Configuration de",
+      "name": "Name de",
+      "selectSMN": "Select SMN de",
+      "selectDBC": "Select DBC File de"
+    },
+    "configuration": "Configuration deeded",
+    "search": "Search"
+  },
+
+  "configFeatureAuth": {
+    "CONFIG_DETAIL": "Configuration de",
+    "CONFIG_DETAIL_SUBTEXT": "Author deeded Related Details",
+    "CONFIG_DEF": "Configuration dededed",
+    "CONFIG_DEF_SUBTEXT": "Configuration dedededed Details"
+  },
+  "configDetail": {
+    "basicDetails": "Basic Details",
+    "changeLogs": "Change Logs",
+    "dbcFileName": "DBC File Name",
+    "modifiedBy": "Modified By",
+    "modifiedDate": "Modified Date",
+
+    "tableHead": {
+      "revision": "Revision",
+      "timestamp": "Timestamp",
+      "author": "Author",
+      "comment": "Comments"
+    }
+  }
+}

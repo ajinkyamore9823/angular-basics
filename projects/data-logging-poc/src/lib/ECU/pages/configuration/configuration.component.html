@@ -1,0 +1,183 @@
+<base-layout pageTitle="ECU Editor" breadcrumb="">
+<section class="ECU-component-parent-class">
+<div>
+  <app-header-ecu></app-header-ecu>
+  <app-breadcrumb-ecu
+    [title]="screenName"
+    [breadcrumb]="breadcrumbMenu"
+  ></app-breadcrumb-ecu>
+
+  <div class="bgColor3" style="padding: 0px 10px 10px 10px">
+    <div class="header-content">
+      <p class="subTitle">{{ "addConfig.configuration" | translate }}</p>
+      <div class="right">
+        <div class="searchWidth">
+          <app-kpit-input
+            [name]="'search'"
+            [placeHolder]="'addConfig.search' | translate"
+            [type]="'text'"
+            [icon]="configIcon?.search"
+            [iconVisible]="true"
+            [customClass]="'bgColor '"
+            [value]="searchString"
+            (textChange)="onSearch($event)"
+          />
+        </div>
+        <app-kpit-button
+          [buttonText]="'common.delete'"
+          [buttonClass]="
+            !permission_delete ? 'button-disable' : 'default-button'
+          "
+          (buttonClick)="confirmDeleteModal()"
+          [disabled]="!permission_delete"
+        />
+        <app-kpit-button
+          [buttonText]="'common.addNew'"
+          [buttonClass]="!permission_add ? 'button-disable' : 'primary-button'"
+          (buttonClick)="onClickModal()"
+          [disabled]="!permission_add"
+        />
+      </div>
+    </div>
+
+    <div class="card-container grid-container bgColor borderGray">
+      <app-kpit-card
+        *ngFor="let button of configurations; let i = index"
+        icon="{{ button?.icon }}"
+        title="{{ button?.title }}"
+        subTitle="{{ button?.subTitle }}"
+        [activeCard]="button?.activeCard ?? false"
+        (singleClick)="onClickCard(button)"
+        (ctrlClick)="onSelect(i)"
+      />
+    </div>
+  </div>
+  <app-footer-ecu></app-footer-ecu>
+
+  <app-modal
+    *ngIf="modalService.modalState$ | async as modalState"
+    [titles]="modalTitles"
+    [closeFn]="closeAddModal"
+  >
+    <form [formGroup]="form">
+      <div class="form-input">
+        <label for="name"
+          >{{ "addConfig.modal.name" | translate }}
+          <label for="name" class="required-star">*</label></label
+        >
+
+        <input
+          [class]="''"
+          class="form-control"
+          [placeholder]="'addConfig.modal.name' | translate"
+          type="text"
+          formControlName="longName"
+          [ngClass]="{ borderError: submitted && f['longName'].errors }"
+          (keydown.enter)="$event.preventDefault()"
+        />
+        <div class="required-field" style="margin-top: 10px" *ngIf="submitted && f['longName'].errors">
+          <div *ngIf="f['longName'].errors['required'] || f['longName'].errors['isOnlyWhiteSpace']">
+            {{ 'addConfig.modal.name' | translate }}
+            {{ 'common.isRequired' | translate }}
+          </div>
+          <div *ngIf="f['longName'].errors['pattern']">
+            {{ 'addConfig.modal.symbolNotAllow' | translate }}
+          </div>
+          <div *ngIf="f['longName'].errors['maxLengthExceeded']">
+            {{ 'addConfig.modal.maxLength' | translate }}
+          </div>
+        </div>
+      </div>
+
+      <app-kpit-select
+        [options]="_smnOptions"
+        [selectedOption]="selectedSmnValue"
+        [label]="'addConfig.modal.selectSMN'"
+        [required]="true"
+        customClass="bottom"
+        formControlName="vehicleType"
+        [isSearchable]="true"
+        [NgClass]="{ borderError: submitted && f['vehicleType'].errors }"
+      />
+
+      <div class="required-field" style="margin-top: 10px" *ngIf="submitted && f['vehicleType'].errors">
+        <div *ngIf="f['vehicleType'].errors['required']">
+          {{ 'addConfig.modal.smn' | translate }}
+          {{ 'common.isRequired' | translate }}
+        </div>
+      </div>
+      <p class="fileLabel">
+        {{ "addConfig.modal.selectDBC" | translate }}
+        <label class="required-star" for="'addConfig.modal.selectSMN'">*</label>
+      </p>
+
+      <app-kpit-button
+        [buttonText]="
+          fValue('dbcFileName')?.name || 'addConfig.modal.selectDBC' | translate
+        "
+        [buttonClass]="'borderFocus borderGray selectFile'"
+        [toolTipShow]="false"
+        (click)="openFileExplorer()"
+        [customNgClass]="{ borderError: submitted && f['dbcFileName'].errors }"
+      />
+      <div class="required-field" style="margin-top: 10px" *ngIf="submitted && f['dbcFileName'].errors">
+        <div *ngIf="f['dbcFileName'].errors['required']">
+          {{ 'addConfig.modal.dbcFile' | translate }}
+          {{ 'common.isRequired' | translate }}
+        </div>
+      </div>
+      <input
+        type="file"
+        id="dbcFile"
+        #fileInput
+        style="display: none"
+        accept=".dbc"
+        (change)="onFileSelected($event)"
+      />
+
+      <div class="modalButtonsContainer">
+        <app-kpit-button
+          [buttonText]="modalButtons[0].title"
+          [buttonClass]="modalButtons[0].customClass"
+          [toolTipShow]="false"
+          (buttonClick)="onClickModal()"
+        />
+        <app-kpit-button
+          [buttonText]="modalButtons[1].title"
+          [buttonClass]="modalButtons[1].customClass"
+          [toolTipShow]="false"
+          type="submit"
+          (buttonClick)="validateDbcFile()"
+        />
+      </div>
+    </form>
+  </app-modal>
+
+  <app-modal
+    *ngIf="modalService.deleteState$ | async as deleteState"
+    [titles]="deleteConfirmTitles"
+    [closeFn]="closeDeleteModal"
+  >
+    <div class="modalButtonsContainer">
+      <app-kpit-button
+        [buttonText]="modalButtons[0].title"
+        [buttonClass]="modalButtons[0].customClass"
+        [toolTipShow]="false"
+        (buttonClick)="confirmDeleteModal()"
+      />
+      <app-kpit-button
+        [buttonText]="'common.confirm'"
+        [buttonClass]="modalButtons[1].customClass"
+        [toolTipShow]="false"
+        type="submit"
+        (buttonClick)="onDelete()"
+      />
+    </div>
+  </app-modal>
+
+  <app-loading
+    *ngIf="loading.getLoading || loading.addLoading || loading.deleteLoading"
+  />
+</div>
+</section>
+</base-layout>

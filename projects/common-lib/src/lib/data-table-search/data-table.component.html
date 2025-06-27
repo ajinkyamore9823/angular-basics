@@ -57,10 +57,10 @@
 				  </mat-menu>
 
 
-				  <mat-menu #appMenu="matMenu" xPosition="before">
+				  <mat-menu #appMenu="matMenu" xPosition="before" class="trip-filter-box-menu">
 					<ng-template matMenuContent let-name="name">
 					  <button mat-menu-item *ngFor="let option of campaignTypeOptions; let i = index" 
-						[ngClass]="{'menu-border-css': i !== campaignTypeOptions.length-1, 'selected-menu': selectedCampaignType == option}" 
+						[ngClass]="{'menu-border-css': i !== campaignTypeOptions.length-1, 'selected-item': selectedCampaignType == option}" 
 						(click)="onCampaignTypeChange(option)">{{option}}</button>
 					</ng-template>
 				  </mat-menu>

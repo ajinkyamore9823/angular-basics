@@ -1,0 +1,192 @@
+{
+  "ENV_VARS": {
+    "logo": "img/Logo.svg",
+    "title": "ECU Config Editor",
+    "version": "3.4.1-SNAPSHOT",
+    "releaseDate": "19/06/2025",
+    "header": false,
+    "footer": false,
+    "translation": false
+  },
+
+  "styles": {
+    "bgColor": "#1F2327",
+    "bgColor2": "#00548F20",
+    "bgColor3": "#202B37",
+    "borderClrHover": "#F7A700",
+    "borderClrDefault": "#57627B",
+    "btnColor1": " #127ACA",
+    "white": "#FFFFFF",
+    "txtColor2": "#6A7987",
+    "dividerColor": "#6D6E7066",
+    "red": "red",
+    "optionBgColor": "#2F404C",
+    "modalBg": "#03263ECC",
+    "bgProfile": "#BBBDC0",
+    "fontFamily": "'Work Sans', sans-serif"
+  },
+
+  "configAuthTableHead": [
+    "configDetail.tableHead.revision",
+    "configDetail.tableHead.timestamp",
+    "configDetail.tableHead.author",
+    "configDetail.tableHead.comment"
+  ],
+
+  "indexButtons": [
+    {
+      "button": "indexButtons.config",
+      "icon": "img/config.svg",
+      "path": "config"
+    },
+    {
+      "button": "indexButtons.export",
+      "icon": "img/export.svg",
+      "path": "export-option"
+    }
+  ],
+
+  "modalButtons": [
+    {
+      "title": "common.cancel",
+      "customClass": "un-save-button button-width"
+    },
+    {
+      "title": "common.add",
+      "customClass": "primary-button modalButton button-width"
+    }
+  ],
+
+  "modalConstants": {
+    "addNewConfig": "addConfig.modal.addNewConfig",
+    "addSubConfig": "addConfig.modal.addSubConfig",
+    "addNewDef": "definitions.modal.addNewDef",
+    "addSubDef": "definitions.modal.addSubDef",
+    "addSamplingEvent": "simpleEvent.modal.title",
+    "addSamplingSubEvent": "simpleEvent.modal.subTitle"
+  },
+
+  "assets_icon": {
+    "search": "img/Search.svg",
+    "configWhite": "img/config-white.svg",
+    "bell": "img/Notification.svg",
+    "downArrow": "img/chevron.svg",
+    "loading": "img/loading.png",
+    "refresh": "img/Refresh.svg",
+    "save": "img/Save.svg",
+    "close": "img/Close.svg",
+    "configDetail": "img/config-detail.svg",
+    "help": "img/Help.svg",
+    "info": "img/Info.svg",
+    "eVersion": "img/editorVersion.svg",
+    "arrow": "img/arrow.svg",
+    "lang": "img/language.svg",
+    "prev": "img/prev.svg",
+    "next": "img/next.svg",
+    "success": "img/success.svg",
+    "warning": "img/warning.svg",
+    "error": "img/error.svg",
+    "defDetails": "img/defDetails.svg",
+    "export_csv": "img/export_csv.svg",
+    "import_csv": "img/import_csv.svg",
+    "sidebar": "img/sidebar.svg",
+    "filter": "img/filter.svg",
+    "plus": "img/plus.svg",
+    "minus": "img/minus.svg",
+    "check_all": "img/check-all.svg"
+  },
+  "fa_icons": {
+    "add": "fa fa-plus",
+    "delete": "fa fa-trash"
+  },
+
+  "defOptionList": [
+    {
+      "title": "definitions.def_option_list.defDetails.title",
+      "subTitle": "definitions.def_option_list.defDetails.subTitle",
+      "icon": "img/defDetails.svg",
+      "path": "config-def-detail"
+    },
+    {
+      "title": "definitions.def_option_list.networkData.title",
+      "subTitle": "definitions.def_option_list.networkData.subTitle",
+      "icon": "img/networkData.svg",
+      "path": "config-def-network"
+    },
+    {
+      "title": "definitions.def_option_list.simpleEvent.title",
+      "subTitle": "definitions.def_option_list.simpleEvent.subTitle",
+      "icon": "img/sampleEv.svg",
+      "path": "simple-event"
+    },
+    {
+      "title": "definitions.def_option_list.samplingInst.title",
+      "subTitle": "definitions.def_option_list.samplingInst.subTitle",
+      "icon": "img/Instruct.svg",
+      "path": "sampling-instruction"
+    }
+  ],
+
+  "networkDataSelectionHeaders": [
+    { "title": "networkSignal.signalColumnHeader.select", "selected": true },
+    { "title": "networkSignal.signalColumnHeader.name", "selected": true },
+    { "title": "networkSignal.signalColumnHeader.unit", "selected": true },
+    { "title": "networkSignal.signalColumnHeader.type", "selected": true },
+    { "title": "networkSignal.signalColumnHeader.source", "selected": true },
+    { "title": "networkSignal.signalColumnHeader.spn", "selected": true },
+    { "title": "networkSignal.signalColumnHeader.pgn", "selected": true },
+    {
+      "title": "networkSignal.signalColumnHeader.periodicityTime",
+      "selected": true
+    },
+    {
+      "title": "networkSignal.signalColumnHeader.classification",
+      "selected": true
+    }
+  ],
+
+  "simpleEventTableHead": [
+    "simpleEvent.signalTableHead.select",
+    "simpleEvent.tableHead.evId",
+    "simpleEvent.tableHead.evDes",
+    "simpleEvent.tableHead.evType",
+    "simpleEvent.tableHead.evDef",
+    "simpleEvent.tableHead.action"
+  ],
+  "simpleEventSignalTableHead": [
+    "simpleEvent.signalTableHead.select",
+    "simpleEvent.signalTableHead.signalName",
+    "networkSignal.signalColumnHeader.type",
+    "networkSignal.signalColumnHeader.unit"
+  ],
+
+  "simpleEvent": {
+    "fmiData": ["allFMIs"],
+    "types": {
+      "ACTIVE_FAULT": "Active Fault",
+      "PARAMETER_COMPARE_WITH_VALUE": "Parameter Compare With Value"
+    },
+
+    "operators": {
+      "LESS_THAN": "<",
+      "GREATER_THAN": ">",
+      "LESS_THAN_OR_EQUAL": "<=",
+      "GREATER_THAN_OR_EQUAL": ">=",
+      "EQUALS": "==",
+      "NOT_EQUALS": "!="
+    },
+    "dataTypes": ["Integer", "Float", "String"]
+  },
+
+  "export": {
+    "export_option": {
+      "options": [
+        {
+          "title": "export.export_option.options.title",
+          "subTitle": "export.export_option.options.subTitle",
+          "icon": "img/export_config.svg"
+        }
+      ]
+    }
+  }
+}

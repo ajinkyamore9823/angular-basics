@@ -1,0 +1,101 @@
+/* kpit-select.component.scss */
+.custom-select {
+  position: relative;
+  margin-top: 10px;
+  &:disabled{
+    cursor: not-allowed;
+  }
+  p {
+    font-size: 12px;
+    font-weight: 400;
+    margin: 0px 0px -24px 0px;
+  }
+  /* css added for select option */
+  .selected-option {
+    position: relative;
+    padding: 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 400;
+    margin-top: 37px;
+  }
+  /* css added for arrow */
+  .arrow-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.3s;
+  }
+  /* css added for up arrow */
+  .arrow-up {
+    transform: translateY(-50%) rotate(180deg);
+  }
+  /* css added for down arrow */
+  .down {
+    top: 100%;
+  }
+  /* css added for top arrow */
+  .top {
+    bottom: 100%;
+  }
+  /* css added for options */
+  .options {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    box-shadow: 0px 10px 20px 0px #00000080;
+    border-radius: 4px;
+    z-index: 999;
+    max-height: 230px;
+    overflow-y: auto;
+    input {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    img {
+      margin-right: -20px;
+      margin-left: 8px;
+    }
+    /* css added for label */
+    label {
+      margin-left: 25px;
+    }
+    /* css added for cursor */
+    div {
+      padding: 8px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+  }
+ .search-container-dropdown {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: #f9f9f9;
+    border-bottom: 1px solid #d2d2d2;
+
+    .search-input-dropdown {
+      background-color: #f9f9f9;
+      outline: none;
+    }
+  }
+
+.optionBgHover.focused,
+.optionBgHover:focus {
+  background-color: #d8f2e4 !important;
+  color: #fff !important;
+  outline: none;
+}
+ 
+}
+
+
+.opacity-50 {
+  opacity: 0.5;
+}

@@ -82,6 +82,7 @@ export * from './lib/services/snack-bar.service';
 export * from './lib/kpit-component/spinner/spinner.component';
 export * from './lib/scrollabel-tabs/scrollabel-tabs.component';
 export * from './lib/popup/popup.component';
+export * from './lib/popup-poc/popup-poc.component';
 export * from './lib/services/file-parser.service';
 export * from './lib/nav-sidebar/nav-sidebar.component';
 export * from './lib/header/header.component';
@@ -106,15 +107,19 @@ export * from './lib/screens/dashboard/dashboard.component';
 export * from './lib/screens/dashbord-dropdwon/dashbord-dropdwon.component';
 export * from './lib/atoms/alert-message/alert-message.component';
 export * from './lib/pipes/truncate.pipe';
+export * from './lib/pipes/dateFormat.pipe';
+export * from './lib/pipes/safehtml.pipe';
 export * from './lib/atoms/calender/calender.component';
 export * from './lib/directives/dnd.directive'
 export * from './lib/select-search/select-search/select-search.component';
 export * from './lib/device-card/device-card.component';
+export * from './lib/device-card-poc/device-card-poc.component';
 export * from './lib//multi-select-table/multi-select-table.component'
 export * from './lib/services/logging.service';
 export * from './lib/config-listing-sidebar/config-listing-sidebar.component';
 export * from './lib/data-table/data-table.component';
 export * from './lib//multi-select-table-vehicle/multi-select-table-vehicle.component';
+export * from './lib//multi-select-table-vehicle-poc/multi-select-table-vehicle-poc.component';
 export * from './lib/kpit-component/enums/user-authority';
 export * from './lib/kpit-component/enums/user-authority-paccar-poc';
 export * from './lib/services/user-permission.service';

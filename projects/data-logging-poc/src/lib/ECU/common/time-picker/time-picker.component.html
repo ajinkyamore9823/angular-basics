@@ -1,0 +1,31 @@
+<section class="ECU-component-parent-class">
+<div class="time-input-container">
+  <div class="time-input-section">
+    <div class="time-control">
+      <span (click)="increaseHours()">
+        <img alt="arrow-up" [src]="'img/arrow-up.svg' | assetUrlECU" />
+      </span>
+      <input
+      #hourInput
+      type="text"  [(ngModel)]="hours"
+      (keydown)="onTimeInputKeydown($event, 'hours')" [value]="hours" readonly />
+      <span (click)="decreaseHours()" class="down-arrow">
+        <img alt="arrow-up" [src]="'img/arrow-up.svg' | assetUrlECU" />
+      </span>
+    </div>
+  </div>
+  <label for="colon"> : </label>
+  <div class="time-input-section">
+    <div class="time-control">
+      <span (click)="increaseMinutes()">
+        <img alt="arrow-up" [src]="'img/arrow-up.svg' | assetUrlECU" />
+      </span>
+      <input type="text" id="minutes" 
+       (keydown)="onTimeInputKeydown($event, 'minutes')" [value]="minutes" readonly />
+      <span (click)="decreaseMinutes()" class="down-arrow">
+        <img alt="arrow-up" [src]="'img/arrow-up.svg' | assetUrlECU" />
+      </span>
+    </div>
+  </div>
+</div>
+</section>

@@ -1,0 +1,19 @@
+<!-- Generic button added -->
+<button
+  [class]="buttonClass"
+  (click)="onClick()"
+  [style]="styles"
+  [tooltip]="tooltip ? tooltip : buttonText"
+  [position]="TooltipPosition.BELOW"
+  [tooltipVisible]="toolTipShow"
+  [disabled]="disabled"
+  [ngClass]="customNgClass"
+>
+  <!-- Generic Image icon added for button-->
+  <span
+    ><i *ngIf="buttonIcon" class="{{ icon }}" aria-hidden="true"></i>
+    <img *ngIf="imgIcon" [src]="icon | assetUrlECU" alt="imgIcon" class="svg-color" />
+    <!-- Generic Image icon added for button-->
+    <span *ngIf="buttonText">{{ buttonText | translate }}</span>
+  </span>
+</button>

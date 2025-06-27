@@ -1,0 +1,41 @@
+<base-layout pageTitle="ECU Editor" breadcrumb="">
+
+<div class="ECU-component-parent-class">
+  <!-- index component  -->
+  <app-header-ecu></app-header-ecu>
+  <div class="container">
+    <!-- index container -->
+    <div class="title-box bgColor2 txtColorPrimary">
+      <h1>{{ "index.getStart" | translate }}</h1>
+      <p class="txtColorBlack titleDesc">
+        {{ "index.welcome" | translate }} {{ envConfig?.title }}
+        <!-- {{ "common.version" | translate }}-->
+        {{ envConfig?.version }}
+      </p>
+    </div>
+    <!-- index sub container -->
+    <div class="sub-container">
+      <h3 class="txtColorPrimary">{{ "index.select" | translate }}</h3>
+      <div class="tab-container-ecu txtColorPrimary">
+        <div
+          (click)="onClick(i.path)"
+          (keydown)="onBoxKeyDown($event, index)"
+          class="box borderGray borderHover"
+          *ngFor="let i of configHomeButtons; let index = index"
+          tabindex="0"
+          role="button"
+          [attr.aria-selected]="focusedIndex === index"
+          (focus)="focusedIndex = index"
+        >
+          <img [src]="i.icon | assetUrlECU" alt="tab-icon" />
+          <h1 class="boxTitle">{{ i.title | translate }}</h1>
+          <p class="boxText txtColorBlack">{{ i.subTitle | translate }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- app footer container -->
+  <!-- <app-footer-ecu></app-footer-ecu> -->
+</div>
+</base-layout>

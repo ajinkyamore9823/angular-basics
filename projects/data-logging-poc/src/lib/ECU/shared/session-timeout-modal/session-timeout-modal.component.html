@@ -1,0 +1,26 @@
+<section class="ECU-component-parent-class">
+<div class="modal-header">
+  <h4 class="modal-title">Session Warning</h4>
+</div>
+<div class="modal-body">
+  <p>
+    Still there? We're about to log you out in..
+    <strong>{{ displayTime }}</strong>
+  </p>
+</div>
+<div class="modal-footer align-button-right">
+  <app-kpit-button
+    [buttonText]="'Logout'"
+    [buttonClass]="'un-save-button button-width'"
+    (buttonClick)="logout()"
+    [toolTipShow]="false"
+  />
+
+  <app-kpit-button
+    [buttonText]="'Continue...'"
+    [buttonClass]="'primary-button button-width'"
+    (buttonClick)="continue()"
+    [toolTipShow]="false"
+  />
+</div>
+</section>

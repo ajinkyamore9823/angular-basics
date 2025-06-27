@@ -1,0 +1,31 @@
+<!-- Generic button added -->
+<section class="ECU-component-parent-class">
+<div
+  class="cardbutton borderGray shadow-primary-hover"
+  [class.selectCard]="activeCard"
+  (click)="click($event)"
+  tabindex="0"
+  (keydown)="onKeyDown($event)"
+  (focus)="onFocus($event)"
+  role="button"
+  [attr.aria-pressed]="activeCard"
+>
+  <!-- Image added-->
+  <img [src]="icon | assetUrlECU" alt="icon" />
+  <div class="cardTitle">
+    <label class="txtColorPrimary" for="title" [tooltip]="title" [position]="TooltipPosition.BELOW">{{
+      truncateString(title | translate, 24)
+    }}</label
+    ><br />
+    <label
+      for="subTitle"
+      *ngIf="subTitle"
+      class="subTitle txtColorBlack"
+      [class]="subTitleClass"
+      [tooltip]="subTitle"
+      [position]="TooltipPosition.BELOW"
+      >{{ truncateString(subTitle | translate, 40) }}</label
+    >
+  </div>
+</div>
+</section>

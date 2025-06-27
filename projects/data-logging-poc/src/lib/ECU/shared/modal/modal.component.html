@@ -1,0 +1,19 @@
+<section class="ECU-component-parent-class">
+<div class="modal bgModal txtColorBlack shadow-primary">
+  <div
+    #modalContent
+    class="modal-content border1px"
+    (keydown)="onModalKeydown($event); trapFocus($event)"
+    tabindex="0"
+  >
+    <div *ngIf="titles" class="modalTitle">
+      <h1>{{ titles?.title | translate }}</h1>
+      <label for="title" *ngIf="titles.subTitle">{{
+        titles?.subTitle | translate
+      }}</label>
+    </div>
+    <div *ngIf="titles" class="divider-horizontal"></div>
+    <ng-content></ng-content>
+  </div>
+</div>
+</section>

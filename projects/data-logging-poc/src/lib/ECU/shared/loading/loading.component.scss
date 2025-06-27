@@ -1,0 +1,64 @@
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+
+  .loading {
+    display: grid;
+    text-align: center;
+    mix-blend-mode: lighten;
+
+    img {
+      width: 150px;
+      height: 50px;
+      top: 595px;
+      left: 644px;
+    }
+
+    label {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 400;
+      margin-top: 20px;
+    }
+  }
+}
+
+#custom-spinner {
+  -webkit-animation: frames 1s infinite linear;
+  animation: frames 1s infinite linear;
+  background: transparent;
+  border-radius: 100%;
+  width: 160px;
+  height: 160px;
+  opacity: 0.8;
+  padding: 0;
+  position: absolute;
+  z-index: 999;
+}
+@keyframes frames {
+  0% {
+    -webkit-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(359deg);
+    transform: rotate(359deg);
+  }
+}
+
+#strip {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+}

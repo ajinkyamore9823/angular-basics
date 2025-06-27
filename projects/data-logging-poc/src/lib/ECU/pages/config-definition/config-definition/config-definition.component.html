@@ -1,0 +1,48 @@
+<base-layout pageTitle="ECU Editor" breadcrumb="">
+<!-- config-definition component-->
+ <section class="ECU-component-parent-class">
+<div>
+  <!-- header component-->
+  <app-header-ecu />
+  <!-- breadcrumb component-->
+  <app-breadcrumb-ecu [title]="screenName" [breadcrumb]="breadcrumbMenu" />
+  <div class="card-container bgColor3">
+    <!-- tab view component-->
+    <app-tab-view [tabs]="tabs" tab0ContentStyle="container-width100">
+      <div tabContent1>
+        <!-- list container-->
+        <div class="borderGray list-container bgColor">
+          <ul>
+            <li
+              *ngFor="let i of options; let idx = index"
+              class="border05pxPrimaryBottom list-bg-hover cardbutton"
+              tabindex="0"
+              (click)="onClickMenu(i.path)"
+              (keydown)="onListItemKeydown($event, idx)"
+              (focus)="onFocus($event, idx)"
+              (mouseenter)="onMouseEnter(idx)"
+              [class.keyboard-focused]="focusedIndex === idx"
+            >
+              <img class="icon" [src]="i.icon | assetUrlECU" alt="Icon" />
+              <div>
+                <div class="title txtColorPrimary">{{ i.title }}</div>
+                <div class="subtitle txtColorBlack">{{ i.subTitle }}</div>
+              </div>
+              <img
+                alt="arrow-icon"
+                class="arrow-icon"
+                [src]="'/img/arrow-right.svg' | assetUrlECU"
+              />
+            </li>
+          </ul>
+        </div>
+      </div>
+    </app-tab-view>
+  </div>
+  <!-- footer end-->
+  <app-footer-ecu />
+  <!-- loading component-->
+  <app-loading *ngIf="loading.getDefDetail || loading.getDetailsLoading" />
+</div>
+</section>
+</base-layout>
