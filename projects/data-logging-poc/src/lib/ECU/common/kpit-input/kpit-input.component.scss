@@ -29,12 +29,13 @@
     /** css added for default input */
     .default-input {
       width: 100%;
-      padding: 0px 0px 0px 10px !important;
+      padding: 5px 0px 7px 10px !important;
       border-radius: 4px !important;
       font-weight: 400 !important;
       font-size: 14px !important;
       &:focus {
-        box-shadow: 0px 2px 16px 0px #ccbcfc26;
+        // box-shadow: 0px 2px 16px 0px #ccbcfc26;
+        box-shadow: none;
         outline: none;
       }
     }
@@ -43,6 +44,7 @@
 .signal-search {
   min-height: 35px;
   margin: 0;
+  background-color: var(--application-background-color-layer-2);
 }
 .custom-margin {
   margin: 0px 0px 5px 0px !important;

@@ -15,7 +15,7 @@
   .sub-div {
     border-radius: 8px;
     margin: 10px 10px 0px 20px;
-    height: calc(100vh - 176px);
+    height: calc(100vh - 235px);
     .row-div-export {
       border-radius: 8px;
       display: flex;
@@ -25,7 +25,7 @@
         width: 100%;
         border-radius: 4px;
         padding: 10px;
-        height: calc(100vh - 200px);
+        height: calc(100vh - 260px);
         overflow: hidden;
         .search {
           margin: 10px 0px -10px 0px;
@@ -49,13 +49,15 @@
               padding: 5px 8px 5px 8px;
               margin-bottom: 5px;
               border-radius: 4px;
+              margin-left: 0;
+              background-color: var(--application-table-header-background);
               .title {
                 flex-grow: 1;
                 font-size: 12px !important;
                 font-weight: 600;
               }
               &:hover {
-                background-color: #d8f2e4;
+                background-color: var(--input-border);
               }
             }
           }
@@ -69,12 +71,12 @@
   }
 }
 .selected-config-export {
-  background-color: #d8f2e4;
+  background-color: var(--input-border);
 }
 
 ul.checkbox li:hover,
 ul.checkbox li:focus {
-  background:#d8f2e4; // Use your hover background color here
-  border: 2px solid #3cbd7a !important;
+  background: var(--input-border); // Use your hover background color here
+  border: 2px solid var(--input-border) !important;
   outline: none;
 }

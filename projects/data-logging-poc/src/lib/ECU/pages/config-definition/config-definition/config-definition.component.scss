@@ -16,6 +16,9 @@
         padding: 10px !important;
         display: flex;
         align-items: center;
+        background-color: transparent;
+        border: none;
+        margin: 0;
 
         /** css added for icon */
         .icon {
@@ -47,6 +50,6 @@
 
 .cardbutton.keyboard-focused,
 .cardbutton:focus {
-  outline:#3cbd7a;
+  outline: var(--input-border);
   background: #d8f2e4;
 }
