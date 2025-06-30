@@ -4,7 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { DeviceTypeControllerService, FileUploadRequestResourceService } from 'api-lib-poc';
-import { FileParserService, IntercomService, PopupComponent, TOASTER_TYPES, UserAuthorityPaccarPoc } from 'common-lib';
+import { FileParserService, IntercomService, PopupComponent, PopupPocComponent, TOASTER_TYPES, UserAuthorityPaccarPoc } from 'common-lib';
 import { PackageVersionResourceService, PackageDataResourceService } from 'api-lib-poc';
 import moment from 'moment';
 
@@ -127,7 +127,7 @@ export class UploadTablePackagesComponent implements OnInit {
         if (this.file) {
           this.uploadInfo.fileName = this.file.name.replace('.zip', '')
           this.fileName = this.uploadInfo.fileName;
-          const dialogRef = this.dialog.open(PopupComponent, {
+          const dialogRef = this.dialog.open(PopupPocComponent, {
             data: {
               title: this.file.name,
               description: 'Processing....',
@@ -201,7 +201,7 @@ export class UploadTablePackagesComponent implements OnInit {
       const url = x.fileStorageUrl + '?' + x.uploadSecurityData;
       const formData: FormData = new FormData();
       formData.append('file', this.file);
-      const uploadingPopup = this.dialog.open(PopupComponent, {
+      const uploadingPopup = this.dialog.open(PopupPocComponent, {
         data: {
           title: this.uploadInfo.title,
           description: 'Configuration Package Uploading...',
@@ -237,7 +237,7 @@ export class UploadTablePackagesComponent implements OnInit {
         this.fileUploadResource.createBackendJobEntryForPackageProcessingUsingPOST(payload as any, deviceTypeId).subscribe((d => {
           this.createPackageVersion()
           uploadingPopup.close();
-          const successPopup = this.dialog.open(PopupComponent, {
+          const successPopup = this.dialog.open(PopupPocComponent, {
             data: {
               title: this.uploadInfo.title,
               description: 'Configuration Package Uploaded Successfully...',
@@ -262,7 +262,7 @@ export class UploadTablePackagesComponent implements OnInit {
             desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
           }
           uploadingPopup.close();
-          const failPopup = this.dialog.open(PopupComponent, {
+          const failPopup = this.dialog.open(PopupPocComponent, {
             data: {
               title: title,
               description: desc,
@@ -281,7 +281,7 @@ export class UploadTablePackagesComponent implements OnInit {
         title = "Access Denied"
         desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
       }
-      const failPopup = this.dialog.open(PopupComponent, {
+      const failPopup = this.dialog.open(PopupPocComponent, {
         data: {
           title: title,
           description: desc,
@@ -340,7 +340,7 @@ export class UploadTablePackagesComponent implements OnInit {
           title = "Access Denied"
           desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
         }
-        const failPopup = this.dialog.open(PopupComponent, {
+        const failPopup = this.dialog.open(PopupPocComponent, {
           data: {
             title: title,
             description: desc,
@@ -449,7 +449,7 @@ export class UploadTablePackagesComponent implements OnInit {
     this.file = fileList[0];
     if (this.file) {
       this.uploadInfo.fileName = this.file.name.replace('.zip', '')
-      const dialogRef = this.dialog.open(PopupComponent, {
+      const dialogRef = this.dialog.open(PopupPocComponent, {
         data: {
           title: this.file.name,
           description: 'Processing....',

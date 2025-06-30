@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import { MatDialog } from "@angular/material/dialog";
 import { Sort } from "@angular/material/sort";
 import { Router } from "@angular/router";
-import { IntercomService, PopupComponent, TOASTER_TYPES } from "common-lib";
+import { IntercomService, PopupComponent, PopupPocComponent, TOASTER_TYPES } from "common-lib";
 import { Subject } from "rxjs";
 import { debounceTime, distinctUntilChanged } from "rxjs/operators";
 
@@ -252,7 +252,7 @@ export class DataTableComponent implements OnInit, OnChanges {
     subHeading: string,
     callback: (reason) => void
   ) {
-    const dialogRef = this.dialog.open(PopupComponent, {
+    const dialogRef = this.dialog.open(PopupPocComponent, {
       data: {
         title: title,
         description: message,

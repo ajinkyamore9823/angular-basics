@@ -6,7 +6,7 @@ import { CampaignDataResourceService, DeviceSoftwareUpdateControllerService, Dev
 import { ApprCampReqDTO } from 'api-lib-poc/model/apprCampReqDTO';
 import { CampaignApprovalReqDTO } from 'api-lib-poc/model/campaignApprovalReqDTO';
 import { ControlStyle } from 'azure-maps-control';
-import { IntercomService, MenuService, PopupComponent, UserAuthority, TimezoneService, TOASTER_TYPES, UserPermissionService, LocalStorageService } from 'common-lib';
+import { IntercomService, MenuService, PopupComponent, UserAuthority, TimezoneService, TOASTER_TYPES, UserPermissionService, LocalStorageService, PopupPocComponent } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 import { event } from 'jquery';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -530,7 +530,7 @@ customTcuColumns: any = [
             let dialogRef;
            if(!this.relaseNotePopupOpen){
             this.relaseNotePopupOpen = true;
-            dialogRef = this.dialog.open(PopupComponent, {
+            dialogRef = this.dialog.open(PopupPocComponent, {
               data: {
                 title: 'Release Notes',
                 description: releaseNote,
@@ -808,7 +808,7 @@ customTcuColumns: any = [
       subHeading: string,
       callback: (reason) => void
     ) {
-      const dialogRef = this.dialog.open(PopupComponent, {
+      const dialogRef = this.dialog.open(PopupPocComponent, {
         data: {
           title: title,
           description: message,
@@ -853,7 +853,7 @@ customTcuColumns: any = [
 
     }else{
 
-      const dialogRefError = this.dialog.open(PopupComponent, {
+      const dialogRefError = this.dialog.open(PopupPocComponent, {
         data: {
           title: 'Error',
           description: `Selected SSN(s) should have approval type as "Disabled" and current status as "Waiting for approval" to proceed for OTA Approval`,
@@ -869,7 +869,7 @@ customTcuColumns: any = [
 
     finalApprove(){
 
-      const dialogRefProcessing = this.dialog.open(PopupComponent, {
+      const dialogRefProcessing = this.dialog.open(PopupPocComponent, {
         data: {
           fileName: `Please wait processing… `,
           description: "Processing…",
@@ -892,7 +892,7 @@ customTcuColumns: any = [
 
       dialogRefProcessing?.close();
       this.isUnCheck=true
-       const dialogRefSuccess = this.dialog.open(PopupComponent, {
+       const dialogRefSuccess = this.dialog.open(PopupPocComponent, {
         data: {
           title: 'Success',
           description: 'Approved successfully!',
@@ -915,7 +915,7 @@ customTcuColumns: any = [
       error:err=>{
         console.error(err);
         dialogRefProcessing.close();
-        const dialogRefError = this.dialog.open(PopupComponent, {
+        const dialogRefError = this.dialog.open(PopupPocComponent, {
           data: {
             title: 'Error',
             description: 'Error occurred while approving package versions.',
@@ -960,7 +960,7 @@ customTcuColumns: any = [
 
       const enableDes=`You are about to ${event.isApproved ? 'Disable' : 'Enable'} Auto Approval for this vehicle for "${event['OTA-TCU'][0]}".This will automatically approve OTA updates without manual intervention..`
        const disableeDes=`You are about to ${event.isApproved ? 'Disable' : 'Enable'} Auto Approval for this vehicle for "${event['OTA-TCU'][0]}".This means updates will require manual approval before installation..`
-      const successPopup = this.dialog.open(PopupComponent, {
+      const successPopup = this.dialog.open(PopupPocComponent, {
         data: {
           title: `${event.isApproved ? 'Disable' : 'Enable'} approval for "${event['OTA-TCU'][0]}"`,
           description: event.isApproved ? disableeDes:enableDes,
@@ -1015,7 +1015,7 @@ customTcuColumns: any = [
       }
 
        this.softwateTcuDataSource.data=[...this.softwateTcuDataSource.data]
-      const dialogRefProcessing = this.dialog.open(PopupComponent, {
+      const dialogRefProcessing = this.dialog.open(PopupPocComponent, {
         data: {
           fileName: `Please wait processing… `,
           description: "Processing…",
@@ -1037,7 +1037,7 @@ customTcuColumns: any = [
         this.getOtaSofwareList();
         this.selection.clear()
         dialogRefProcessing?.close();
-       const dialogRefSuccess = this.dialog.open(PopupComponent, {
+       const dialogRefSuccess = this.dialog.open(PopupPocComponent, {
         data: {
           title: 'Success',
           description: `${check ? 'Enabled' : 'Disabled'} successfully!`,
@@ -1068,7 +1068,7 @@ customTcuColumns: any = [
 
 
         dialogRefProcessing.close();
-        const dialogRefError = this.dialog.open(PopupComponent, {
+        const dialogRefError = this.dialog.open(PopupPocComponent, {
           data: {
             title: 'Error',
             description: 'Error occurred while enable the auto approval.',
@@ -1188,7 +1188,7 @@ customTcuColumns: any = [
 
      if(this.selection.selected.length>0){
       this.autoApproveChecked= event
-        const successPopup = this.dialog.open(PopupComponent, {
+        const successPopup = this.dialog.open(PopupPocComponent, {
           data: {
             title: this.autoApproveChecked,
             description: "Do you want to proceed with Auto Approval enable,Once it's enabled we can't revert back again ?",
@@ -1217,7 +1217,7 @@ customTcuColumns: any = [
 
 
 
-          const dialogRefError = this.dialog.open(PopupComponent, {
+          const dialogRefError = this.dialog.open(PopupPocComponent, {
             data: {
               title: 'Error',
               description: "'No SSN is selected,please select atleast one SSN.'",
@@ -1237,7 +1237,7 @@ customTcuColumns: any = [
 
     setAutoApprove(event){
 
-      const dialogRefProcessing = this.dialog.open(PopupComponent, {
+      const dialogRefProcessing = this.dialog.open(PopupPocComponent, {
         data: {
           fileName: `Please wait processing… `,
           description: "Processing…",
@@ -1253,7 +1253,7 @@ customTcuColumns: any = [
         this.getOtaSofwareList();
         this.selection.clear()
         dialogRefProcessing?.close();
-       const dialogRefSuccess = this.dialog.open(PopupComponent, {
+       const dialogRefSuccess = this.dialog.open(PopupPocComponent, {
         data: {
           title: 'Success',
           description: 'Package approved successfully!',
@@ -1270,7 +1270,7 @@ customTcuColumns: any = [
         error:err=>{
         // this.autoApproveChecked=!this.autoApproveChecked
         dialogRefProcessing.close();
-        const dialogRefError = this.dialog.open(PopupComponent, {
+        const dialogRefError = this.dialog.open(PopupPocComponent, {
           data: {
             title: 'Error',
             description: 'Error occurred while enable the auto approval.',

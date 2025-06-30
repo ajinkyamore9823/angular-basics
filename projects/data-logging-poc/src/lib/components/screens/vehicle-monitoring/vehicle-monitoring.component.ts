@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef, HostListener } from '@angular/core';
-import { IntercomService, PaginationComponent, TOASTER_TYPES, UserAuthorityPaccarPoc, TimezoneService, ScrollabelTabsComponent, PopupComponent, ColumnDefinition, UserPermissionService } from 'common-lib';
+import { IntercomService, PaginationComponent, TOASTER_TYPES, UserAuthorityPaccarPoc, TimezoneService, ScrollabelTabsComponent, PopupComponent, ColumnDefinition, UserPermissionService, PopupPocComponent } from 'common-lib';
 import * as Atlas from 'azure-maps-control';
 // import { DeviceControllerService } from 'api-lib';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -3189,7 +3189,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     }
 
     if(this.selection.selected.length===this.dataLoggerLimit){
-       const dialogRef = this.dialog.open(PopupComponent, {
+       const dialogRef = this.dialog.open(PopupPocComponent, {
                 data: {
                   title: 'Warning',
                   description: 'The maximum signal selection limit reached to 150.',
@@ -3223,7 +3223,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         this.selection.deselect(row);
     }, 100);
 
-      const dialogRef = this.dialog.open(PopupComponent, {
+      const dialogRef = this.dialog.open(PopupPocComponent, {
        data: {
          title: 'Warning',
          description: 'The maximum signal selection limit reached to 150.',
@@ -4129,7 +4129,7 @@ checkSelectedItem(){
 
     if(this.selection.selected.length === this.dataLoggerLimit){
 
-      const dialogRef = this.dialog.open(PopupComponent, {
+      const dialogRef = this.dialog.open(PopupPocComponent, {
         data: {
           title: 'Warning',
           description: 'The maximum signal selection limit reached to 150.',

@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { VehicleTypeResourceService, ConfigDataResourceService, VehicleResourceService } from 'api-lib-poc';
 import * as Atlas from 'azure-maps-control';
 import * as AtlasDrawingTools from 'azure-maps-drawing-tools';
-import { PaginationComponent, TOASTER_TYPES, PopupComponent, UserAuthority } from 'common-lib';
+import { PaginationComponent, TOASTER_TYPES, PopupComponent, UserAuthority, PopupPocComponent } from 'common-lib';
 import { IntercomService } from 'common-lib';
 import { CreateConfigurationCampaignComponent } from './create-configuration-campaign/create-configuration-campaign.component';
 import { UserAuthorityPaccarPoc } from 'common-lib';
@@ -466,7 +466,7 @@ resetPaginationPackage() {
   }
 
   openConfirmationPopup(type, title, desc) {
-    const successPopup = this.dialog.open(PopupComponent, {
+    const successPopup = this.dialog.open(PopupPocComponent, {
       data: {
         title: title,
         description: desc,

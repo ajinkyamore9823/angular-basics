@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Inject, Input, OnInit, Output } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { IntercomService, PopupPocComponent, TOASTER_TYPES } from 'common-lib';
 import { AccountResourceService, BatchDetailResourceService, CampaignDataResourceService, CampaignRequestResourceService, DeviceUpdateResourceService, KdmServerResourceService, ManifestVersionResourceService, PauseCampaignRequestResourceService, SoftwareVersionResourceService } from 'api-lib-poc';
 import { PopupComponent } from 'common-lib';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -105,7 +105,7 @@ export class CreateCampaignPopupComponent implements OnInit {
   }
 
   openConfirmationDialog(title: string, message: string, callback: () => void) {
-    const dialogRef = this.dialog.open(PopupComponent, {
+    const dialogRef = this.dialog.open(PopupPocComponent, {
       data: {
         title: title,
         description: message,
