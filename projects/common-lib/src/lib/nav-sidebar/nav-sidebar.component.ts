@@ -129,12 +129,12 @@ export class NavSidebarComponent implements OnInit {
         //   mode: 131,
         //   tooltip: "ota-software-tcu"
         // },
-        // {
-        //   authorities: ['ROLE_USER'],
-        //   link: "/screens/data-logging/home",
-        //   mode: 133,
-        //   tooltip: "ECU editor"
-        // }
+        {
+          authorities: ['ROLE_USER'],
+          link: "/screens/data-logging/home",
+          mode: 133,
+          tooltip: "ECU editor"
+        }
       ]
     });
 

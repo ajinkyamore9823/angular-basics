@@ -100,12 +100,12 @@
             <!-- Grid/List View Toggle -->
             <div class="view-toggle-section view-toggle-section-container" *ngIf="showView != 'files'">
               <div mat-button (click)="changeView('grid')" class="cursor-pointer">
-                <img *ngIf="showView != 'grid'" [src]="'img/grid-deselected.svg' | assetUrl" alt="Grid Icon" />
-                <img *ngIf="showView == 'grid'" [src]="'img/grid-selected.svg' | assetUrl" alt="Grid Icon" />
+                <img *ngIf="showView != 'grid'" [src]="'img/grid-deselected.png' | assetUrl" alt="Grid Icon" />
+                <img *ngIf="showView == 'grid'" [src]="'img/grid-selected.png' | assetUrl" alt="Grid Icon" />
               </div>
               <div mat-button (click)="changeView('list')"class="cursor-pointer">
-                <img *ngIf="showView != 'list'" [src]="'img/list-deselected.svg' | assetUrl" alt="List Icon" />
-                <img *ngIf="showView == 'list'" [src]="'img/list-selected.svg' | assetUrl" alt="List Icon" />
+                <img *ngIf="showView != 'list'" [src]="'img/list-deselected.png' | assetUrl" alt="List Icon" />
+                <img *ngIf="showView == 'list'" [src]="'img/list-selected.png' | assetUrl" alt="List Icon" />
               </div>
 
             </div>

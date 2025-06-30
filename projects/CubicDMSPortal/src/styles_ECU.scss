@@ -1,16 +1,23 @@
-$bgColor: #ffffff;
-$bgColor2: #d8f2e4;
-$bgColor3: #f9f9f9;
-$borderClrHover: #3cbd7a;
-$txtBlack: #1c1c1c;
-$borderClrDefault: #d2d2d2;
+@import "ag-grid-community/styles/ag-grid.css";
+@import "ag-grid-community/styles/ag-theme-alpine.css";
+@import "ag-grid-community/styles/ag-theme-material.css";
+@import "ag-grid-community/styles/ag-theme-balham.css";
+@import "ag-grid-community/styles/ag-theme-quartz.css";
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+$bgColor: var(--application-background-color-layer-2);
+$bgColor2: var(--application-background-color-layer-3);
+$bgColor3: var(--application-background-color-layer-2);
+$borderClrHover: var(--input-border);
+$txtBlack: #ffffff;
+$borderClrDefault: var(--input-border);
 $btnColor1: #127aca;
 $white: #ffffff;
 $txtColor2: #6a7987;
-$txtPrimary: #3cbd7a;
+$txtPrimary: white;
 $colorA4: #a4a4a4;
 $colorE8: #e8e8e8;
-$placeHolderTxt: #546271;
+$placeHolderTxt: #e8e8e8;
 $dividerColor: #6d6e7066;
 $red: red;
 $optionBgColor: $bgColor2;
@@ -31,11 +38,7 @@ $scroll-thumb-bg: #d2d2d2;
 $scroll-border-color: #d2d2d2;
 $scroll-hover: #a4a4a4;
 
-
 .ECU-component-parent-class {
-
-
-
   body {
     margin: 0;
     background-color: $bgColor !important;
@@ -91,7 +94,7 @@ $scroll-hover: #a4a4a4;
   }
 
   .bgBreadcrumb {
-    background: $white !important;
+    background: var(--application-background-color-layer-5);
   }
 
   .boxColor {
@@ -131,9 +134,7 @@ $scroll-hover: #a4a4a4;
   .selectCard {
     box-shadow: 0px 2px 16px 0px $txtPrimary;
     border: 2px solid $txtPrimary !important;
-    transition:
-      border-color,
-      box-shadow 0.5s ease;
+    transition: border-color, box-shadow 0.5s ease;
   }
 
   .border05px {
@@ -199,9 +200,7 @@ $scroll-hover: #a4a4a4;
     &:hover {
       box-shadow: 0px 2px 16px 0px $txtPrimary;
       border: 2px solid $txtPrimary !important;
-      transition:
-        border-color,
-        box-shadow 0.3s ease;
+      transition: border-color, box-shadow 0.3s ease;
     }
   }
 
@@ -261,12 +260,12 @@ $scroll-hover: #a4a4a4;
 
   .checkbox {
     input[type="checkbox"] {
-      accent-color: $borderClrHover;
+      accent-color: var(--application-primary-color);
     }
 
     input[type="checkbox"]:checked {
-      background-color: $borderClrHover;
-      border: 1px solid $borderClrHover;
+      background-color: var(--application-primary-color);
+      border: 1px solid var(--application-primary-color);
     }
 
     input[type="checkbox"] {
@@ -279,8 +278,8 @@ $scroll-hover: #a4a4a4;
     }
 
     input[type="checkbox"]:checked {
-      background-color: $borderClrHover;
-      border: 1px solid $borderClrHover;
+      background-color: var(--application-primary-color);
+      border: 1px solid var(--application-primary-color);
     }
 
     input[type="checkbox"]:disabled {
@@ -296,7 +295,7 @@ $scroll-hover: #a4a4a4;
     }
 
     input[type="radio"] {
-      accent-color: $borderClrHover;
+      accent-color: var(--application-primary-color);
     }
 
     input[type="radio"] {
@@ -305,7 +304,7 @@ $scroll-hover: #a4a4a4;
       height: 18px;
       border-radius: 50%;
       outline: none;
-      border: 3px solid gray;
+      border: 3px solid var(--application-primary-color);
     }
 
     input[type="radio"]:before {
@@ -356,24 +355,19 @@ $scroll-hover: #a4a4a4;
 
     input {
       font-size: 14px;
-      font-family:
-        system-ui,
-        -apple-system,
-        "Segoe UI",
-        "Open Sans",
-        "Helvetica Neue",
-        sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", "Open Sans",
+        "Helvetica Neue", sans-serif;
       width: 100%;
       padding: 5px 5px 5px 10px !important;
       border-radius: 4px !important;
       font-weight: 400 !important;
       border: 1px solid $borderClrDefault;
       color: $txtBlack;
-
+      background-color: transparent;
       &:focus,
       &:hover {
         border: 1px solid $borderClrHover !important;
-        box-shadow: 0px 2px 16px 0px #ccbcfc26;
+        box-shadow: none !important;
         color: $txtBlack;
       }
     }
@@ -515,7 +509,7 @@ $scroll-hover: #a4a4a4;
   }
 
   .primary-button {
-    background: $txtPrimary;
+    background: var(--primary-button-background);
     border: none;
     color: $white;
     min-width: 100px;
@@ -566,10 +560,10 @@ $scroll-hover: #a4a4a4;
     li {
       &:not(:last-child) {
         a {
-          color: $borderClrHover;
+          color: #bbbdc0;
 
           &:hover {
-            color: $borderClrHover;
+            color: #bbbdc0;
           }
         }
       }
@@ -579,7 +573,7 @@ $scroll-hover: #a4a4a4;
           color: $txtBlack;
 
           &:hover {
-            color: $borderClrHover;
+            color: #bbbdc0;
           }
         }
       }
@@ -668,7 +662,7 @@ $scroll-hover: #a4a4a4;
   }
 
   .ag-row-odd {
-    background-color: $colorE8 !important;
+    // background-color: $colorE8 !important;
   }
 
   .ag-row {
@@ -732,7 +726,7 @@ $scroll-hover: #a4a4a4;
   }
 
   .ag-header-cell {
-    background-color: $colorE8;
+    background-color: var(--application-table-header-background);
     color: $txtBlack;
     width: 100%;
   }
@@ -810,7 +804,6 @@ $scroll-hover: #a4a4a4;
 
   // Define styles for hiding arrows on number input
   input[type="number"] {
-
     // For WebKit-based browsers (like Chrome and Safari)
     &::-webkit-inner-spin-button,
     &::-webkit-outer-spin-button {
@@ -869,7 +862,6 @@ $scroll-hover: #a4a4a4;
   }
 
   .button-disable {
-    opacity: 30%;
     cursor: not-allowed !important;
   }
 
@@ -883,7 +875,7 @@ $scroll-hover: #a4a4a4;
   }
 
   .snake-bar {
-    background-color: $borderClrHover;
+    background-color: var(--application-primary-color);
     border-radius: 8px 8px 0 0;
     height: 5px;
     transition: 0.5s;
@@ -909,7 +901,24 @@ $scroll-hover: #a4a4a4;
     min-width: 15em;
   }
 
-  @media screen and (max-width: 1000px) {}
+  .help-content-list {
+    li {
+      border: none;
+      margin: 0;
+      background-color: transparent;
+      color: white !important;
+      b {
+        color: white;
+        i {
+          color: white;
+        }
+        span {
+          color: white;
+        }
+      }
+    }
+  }
 
-
+  @media screen and (max-width: 1000px) {
+  }
 }
