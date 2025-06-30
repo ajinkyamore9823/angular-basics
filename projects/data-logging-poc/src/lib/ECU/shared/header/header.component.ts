@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ConfigDataService } from '../../services/config-data.service';
-import { CommonModule, NgClass, NgFor, NgIf } from '@angular/common';
+import { CommonModule, NgFor, NgIf } from '@angular/common';
 import { ModalService } from '../../services/modal.service';
 import { ModalComponent } from '../modal/modal.component';
 import { KpitButtonComponent } from '../../common/kpit-button/kpit-button.component';
@@ -25,7 +25,6 @@ import { AssetUrlPipeStandalone } from '../../Pipe/asset-url.pipe';
     KpitButtonComponent,
     AboutComponent,
     NgFor,
-    NgClass,
     AssetUrlPipeStandalone,
     HelpInfoComponent,
   ],

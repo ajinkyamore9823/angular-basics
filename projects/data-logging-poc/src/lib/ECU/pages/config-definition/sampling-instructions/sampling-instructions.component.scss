@@ -15,7 +15,7 @@
     border-radius: 8px;
     margin: 10px 10px 0px 20px;
     display: flex;
-    height: calc(100vh - 178px);
+    height: calc(100vh - 235px);
     overflow-y: auto;
     padding: 20px;
     .form-row {
@@ -24,10 +24,11 @@
     }
   }
 
-  input[readonly], input[disabled] {
-  color: #b0b0b0 !important; // faint gray
-  background-color: #f8f8f8 !important; // optional: lighter background
-  opacity: 0.7; // optional: makes text even fainter
-  cursor: not-allowed;
-}
+  input[readonly],
+  input[disabled] {
+    color: #b0b0b0 !important; // faint gray
+    background-color: #f8f8f8 !important; // optional: lighter background
+    opacity: 0.7; // optional: makes text even fainter
+    cursor: not-allowed;
+  }
 }

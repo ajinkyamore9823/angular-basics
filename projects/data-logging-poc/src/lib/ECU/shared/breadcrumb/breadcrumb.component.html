@@ -9,7 +9,7 @@
             tabindex="0"
             (click)="getURL(item.url)"
             (keydown)="onBreadcrumbKeydown($event, item.url)"
-            >{{ item.label | translate }}</a
+            >{{getTranslatedTitle(item.label)}}</a
           >
           <img [src]="icon | assetUrlECU" alt="arrow" />
         </li>

@@ -27,6 +27,11 @@
     li {
       padding: 0px 0px;
       line-height: normal;
+      background-color: transparent;
+      border: none;
+      margin-left: 0px;
+      display: flex;
+      align-items: center;
 
       &:last-child {
         img {

@@ -1,18 +1,18 @@
-import { Component, OnInit } from '@angular/core';
-import { KpitButtonComponent } from '../../common/kpit-button/kpit-button.component';
-import { ModalService } from '../../services/modal.service';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { HttpClient } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
-import { AssetUrlPipeStandalone } from '../../Pipe/asset-url.pipe';
+import { Component, OnInit } from "@angular/core";
+import { KpitButtonComponent } from "../../common/kpit-button/kpit-button.component";
+import { ModalService } from "../../services/modal.service";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { DomSanitizer, SafeHtml } from "@angular/platform-browser";
+import { HttpClient } from "@angular/common/http";
+import { CommonModule } from "@angular/common";
+import { AssetUrlPipeStandalone } from "../../Pipe/asset-url.pipe";
 
 @Component({
-  selector: 'app-help-info',
+  selector: "app-help-info",
   standalone: true,
-  imports: [KpitButtonComponent, TranslateModule, CommonModule,],
-  templateUrl: './help-info.component.html',
-  styleUrls: ['./help-info.component.scss'],
+  imports: [KpitButtonComponent, TranslateModule, CommonModule],
+  templateUrl: "./help-info.component.html",
+  styleUrls: ["./help-info.component.scss"],
 })
 export class HelpInfoComponent implements OnInit {
   sanitizedHtml: SafeHtml;
@@ -23,7 +23,7 @@ export class HelpInfoComponent implements OnInit {
     private translateService: TranslateService,
     private sanitizer: DomSanitizer,
     private http: HttpClient,
-    private assetUrl: AssetUrlPipeStandalone,
+    private assetUrl: AssetUrlPipeStandalone
   ) {}
 
   /**
@@ -45,10 +45,10 @@ export class HelpInfoComponent implements OnInit {
    * getHelpContent
    *  */
   getHelpContent = () => {
-    const path = window.location.pathname.split('/').filter(Boolean);
-    const url = this.getTransformedUrl(`/help-content/${[path[1]]}.html`);
+    const path = window.location.hash.split("/").filter(Boolean);
+    const url = this.getTransformedUrl(`/help-content/${[path[3]]}.html`);
 
-    this.http?.get(url, { responseType: 'text' }).subscribe({
+    this.http?.get(url, { responseType: "text" }).subscribe({
       next: (response) => {
         this.translateHtml(response);
       },
@@ -77,7 +77,7 @@ export class HelpInfoComponent implements OnInit {
       for (const key of translationKeys) {
         const regex = new RegExp(
           `\\{\\{\\s*"${key}"\\s*\\|\\s*translate\\s*\\}\\}`,
-          'g',
+          "g"
         );
         translatedHtml = translatedHtml?.replace(regex, translations[key]);
       }

@@ -1,51 +1,46 @@
 /** css added for button */
-$txtPrimary: #3cbd7a;
-.cardbutton{
-    padding: 10px;
-    border-radius: 4px;
-    gap: 16px;
-    justify-content: flex-start;
-    align-items: center;
-    display: flex;
-    cursor: pointer;
-    position: relative;
-/** css added for image */
-    img{
-        width: 55px;
-        height: 55px;
+$txtPrimary: var(--input-border);
+.cardbutton {
+  padding: 10px;
+  border-radius: 4px;
+  gap: 16px;
+  justify-content: flex-start;
+  align-items: center;
+  display: flex;
+  cursor: pointer;
+  position: relative;
+  /** css added for image */
+  img {
+    width: 55px;
+    height: 55px;
+  }
+  /** css added for title */
+  .cardTitle {
+    overflow: hidden;
+    label {
+      font-size: 14px;
+      font-weight: 600;
     }
-    /** css added for title */
-    .cardTitle{
-        overflow: hidden;
-        label{
-            font-size: 14px;
-            font-weight: 600;
-        }
-        /** css added for subtitle */
-        .subTitle{
-            font-size: 10px;
-            font-weight: 400;
-        }
+    /** css added for subtitle */
+    .subTitle {
+      font-size: 10px;
+      font-weight: 400;
     }
-    .cardbutton.keyboard-focused,
-.cardbutton:focus {
-  box-shadow: 0px 2px 16px 0px $txtPrimary;
-  border: 2px solid $txtPrimary !important;
-  transition:
-    border-color,
-    box-shadow 0.3s ease;
-  outline: none;
-}
-/** css added for hover */
-
+  }
+  .cardbutton.keyboard-focused,
+  .cardbutton:focus {
+    box-shadow: 0px 2px 10px 0px $txtPrimary;
+    border: 2px solid $txtPrimary !important;
+    transition: border-color, box-shadow 0.3s ease;
+    outline: none;
+  }
+  /** css added for hover */
 }
 
 .cardbutton.keyboard-focused,
 .cardbutton:focus {
-  box-shadow: 0px 2px 16px 0px $txtPrimary;
+  box-shadow: 0px 2px 10px 0px $txtPrimary;
   border: 2px solid $txtPrimary !important;
-  transition:
-    border-color,
-    box-shadow 0.3s ease;
+  transition: border-color, box-shadow 0.3s ease;
   outline: none;
 }

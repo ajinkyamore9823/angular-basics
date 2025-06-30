@@ -1,6 +1,6 @@
 .card-container-sample {
   padding: 10px 10px 14px 20px;
-  height: calc(100vh - 122px) !important;
+  height: calc(100vh - 190px) !important;
   .row-div-simple {
     display: flex;
     justify-content: space-between;
@@ -39,11 +39,14 @@
     top: 60px;
     border-radius: 4px;
     overflow: hidden;
+    background-color: var(--application-background-color-layer-2);
   }
   li {
     padding: 5px 5px;
     cursor: pointer;
     font-size: 12px;
+    border: none !important;
+    margin: 0;
   }
 }
 
