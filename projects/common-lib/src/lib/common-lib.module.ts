@@ -120,6 +120,10 @@ import { MultiSelectTableVehiclePocComponent } from './multi-select-table-vehicl
 import { PopupPocComponent } from './popup-poc/popup-poc.component';
 import { DateFormatPipe } from './pipes/dateFormat.pipe';
 import { SafeHtmlPipe } from './pipes/safehtml.pipe';
+import { DropdownPocComponent } from './dropdown-poc/dropdown.component';
+import { SelectSearchPocComponent } from './select-search-poc/select-search/select-search.component';
+import { SearchbarPocComponent } from './atoms/searchbar-poc/searchbar.component';
+import { MatBadgeModule } from '@angular/material/badge';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -178,6 +182,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     CustomerSelectionDropdownComponent,
     NestedCollapsibleTableComponent,
     DropdownComponent,
+    DropdownPocComponent,
     PaginationComponent,
     PaginationComponentPoc,
     TabsComponent,
@@ -188,6 +193,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ButtonComponent,
     ListingSidebarComponent,
     SearchbarComponent,
+    SearchbarPocComponent,
     ListingContentAreaComponent,
     TabsContentAreaComponent,
     GenericJsonEditorComponent,
@@ -203,6 +209,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     CalenderComponent,
     DndDirective,
     SelectSearchComponent,
+    SelectSearchPocComponent,
     DeviceCardComponent,
     DeviceCardPocComponent,
     MultiSelectTableComponent,
@@ -254,7 +261,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgxDatatableModule,
     DirectivesModule,
     CdkAccordionModule,
-    MatSortModule
+    MatSortModule,
+    MatBadgeModule
   ],
   exports: [
     // DefaultModalComponent,
@@ -301,6 +309,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     CustomerSelectionDropdownComponent,
     NestedCollapsibleTableComponent,
     DropdownComponent,
+    DropdownPocComponent,
     CdkAccordionModule,
     PaginationComponent,
     PaginationComponentPoc,
@@ -312,6 +321,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ButtonComponent,
     ListingSidebarComponent,
     SearchbarComponent,
+    SearchbarPocComponent,
     ListingContentAreaComponent,
     TabsContentAreaComponent,
     GenericJsonEditorComponent,
@@ -326,6 +336,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     CalenderRangePickerComponent,
     DndDirective,
     SelectSearchComponent,
+    SelectSearchPocComponent,
     DeviceCardComponent,
     DeviceCardPocComponent,
     ConfigListingSidebarComponent,

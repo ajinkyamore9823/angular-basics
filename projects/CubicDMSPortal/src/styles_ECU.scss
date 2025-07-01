@@ -612,7 +612,7 @@ $scroll-hover: #a4a4a4;
   }
 
   .ag-checkbox-input-wrapper.ag-checked::after {
-    color: $borderClrHover !important;
+    color: var(--application-primary-color) !important;
     background-color: black;
   }
 
@@ -623,7 +623,7 @@ $scroll-hover: #a4a4a4;
 
   .ag-checkbox-input-wrapper {
     color: $bgProfile !important;
-    background-color: $bgColor3 !important;
+    background-color: $white !important;
   }
 
   .ag-grid-wrapper {
@@ -872,6 +872,7 @@ $scroll-hover: #a4a4a4;
 
   .custom-ngbPopover {
     position: fixed !important;
+    width: fit-content;
   }
 
   .snake-bar {
