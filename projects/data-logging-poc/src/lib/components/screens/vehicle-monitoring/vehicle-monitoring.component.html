@@ -5,7 +5,7 @@
   [placeholderText]="'Search for #SSN, VIN, Body No.#'"
   (selectedSearchCriteria)="setSelectedSearchCriteria($event)">
   
-  <div *hasPermission="VEHICLE_SUMMARY_PERMISSION" class="header-container">
+  <div class="header-container">
     <div class="header-row line-class">
       <div *ngFor="let data of headerRowFirst" class="data-container">
         <div class="title-text">{{data.name}}</div>
@@ -38,15 +38,6 @@
       (afterTabSelected)="afterTabSelected($event)" [active]="activeSlide"></tabs-poc>
   </div>
   <div class="main-container">
-    <!-- <ngx-spinner
-                            color="#3CBD7A"
-                            size="default"
-                            type="line-scale"
-                            name="vehicle-monitoring"
-                            [fullScreen]="true"
-                          >
-                            <p class="loader-message">Loading Data...</p>
-                          </ngx-spinner> -->
     <ng-container *ngIf="activeSlide == 'Status'">
       <div style="/*overflow-y: auto;height: 80vh; min-height: 80vh;*/">
         <div style="padding: right 50px;padding-top: 0px !important;">

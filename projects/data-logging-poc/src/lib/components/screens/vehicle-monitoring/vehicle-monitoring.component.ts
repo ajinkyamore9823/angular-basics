@@ -741,7 +741,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.activatedRoute?.paramMap?.subscribe?.((params: ParamMap) => {
       const vin = params.get('vin');
       this.intercom.setPersist('selectedVIN', vin)
-      this.activeSlide = 'Status';
+      // this.activeSlide = 'Status';
+      this.activeSlide = 'Data Logger';
       this.getToFromDates('month');
       this.intercom.setSelectedModule('trip-mgmt');
       this.selectedVehicle = this.intercom.getPersist('selectedVehicle');
@@ -811,37 +812,37 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     });
   }
 
-  generateTabsBasedOnAuthorities(){
-  if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_STATUS)){
-    this.mainContentOptions.tabs.push(VehicleMonitoringTabs.STATUS);
-  }
-  if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_VEHICLE_INFO)){
-    this.mainContentOptions.tabs.push(VehicleMonitoringTabs.INFO);
-  }
-  if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_DATA_LOGGER)){
+  generateTabsBasedOnAuthorities() {
+    if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_STATUS)){
+      this.mainContentOptions.tabs.push(VehicleMonitoringTabs.STATUS);
+    }
+    if (this.userPermissionService.checkAuthority(VEHICLE.VIEW_VEHICLE_INFO)) {
+      this.mainContentOptions.tabs.push(VehicleMonitoringTabs.INFO);
+    }
+    // if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_DATA_LOGGER)){
     this.mainContentOptions.tabs.push(VehicleMonitoringTabs.LOGGER);
-  }
-  if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_EVENTS)){
+    // }
+    // if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_EVENTS)){
     this.mainContentOptions.tabs.push(VehicleMonitoringTabs.EVENTS);
-  }
-  if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_ACTIVE_FAULTS)){
+    // }
+    // if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_ACTIVE_FAULTS)){
     this.mainContentOptions.tabs.push(VehicleMonitoringTabs.ACTIVE);
-  }
-  if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_FAULT_HISTORY)){
+    // }
+    // if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_FAULT_HISTORY)){
     this.mainContentOptions.tabs.push(VehicleMonitoringTabs.FAULT);
-  }
-  if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_OTA_HISTORY)){
-    this.mainContentOptions.tabs.push(VehicleMonitoringTabs.OTA);
-  }
-  if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_UDS)){
+    // }
+    if (this.userPermissionService.checkAuthority(VEHICLE.VIEW_OTA_HISTORY)) {
+      this.mainContentOptions.tabs.push(VehicleMonitoringTabs.OTA);
+    }
+    // if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_UDS)){
     this.mainContentOptions.tabs.push(VehicleMonitoringTabs.UDS);
-  }
-  if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_DATA_EXPORT)){
-    this.mainContentOptions.tabs.push(VehicleMonitoringTabs.EXPORT);
-  }
-  if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_ANALYTICS)){
-    this.mainContentOptions.tabs.push(VehicleMonitoringTabs.ANALYTICS);
-  }
+    // }
+    if (this.userPermissionService.checkAuthority(VEHICLE.VIEW_DATA_EXPORT)) {
+      this.mainContentOptions.tabs.push(VehicleMonitoringTabs.EXPORT);
+    }
+    if (this.userPermissionService.checkAuthority(VEHICLE.VIEW_ANALYTICS)) {
+      this.mainContentOptions.tabs.push(VehicleMonitoringTabs.ANALYTICS);
+    }
   }
 
   fetchLastSyncData() {
