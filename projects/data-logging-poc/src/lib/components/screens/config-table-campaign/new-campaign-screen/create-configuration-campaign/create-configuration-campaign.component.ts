@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, EventEmitter, Inject, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { IntercomService, TOASTER_TYPES } from 'common-lib';
+import { IntercomService, PopupPocComponent, TOASTER_TYPES } from 'common-lib';
 import { CampaignRequestResourceService, ConfigCampaignResourceService } from 'api-lib-poc';
 import { PopupComponent } from 'common-lib';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -189,7 +189,7 @@ export class CreateConfigurationCampaignComponent implements OnInit {
   }
 
   createCampaignUsingVehicles(payload) {
-    const loadingPopup = this.dialog.open(PopupComponent, {
+    const loadingPopup = this.dialog.open(PopupPocComponent, {
       data: {
         title: 'Creating Campaign',
         description: 'Please wait...',
@@ -205,7 +205,7 @@ export class CreateConfigurationCampaignComponent implements OnInit {
         this.intercom.showToaster('Error', `Campaign already exists with given name - ${payload.title}`, TOASTER_TYPES.ERROR);
         return;
       }
-      const successDiaglo = this.dialog.open(PopupComponent, {
+      const successDiaglo = this.dialog.open(PopupPocComponent, {
         data: {
           title: 'New Campaign Created',
           description: `New campaign has been created`,
@@ -228,7 +228,7 @@ export class CreateConfigurationCampaignComponent implements OnInit {
           title = "Access Denied"
           desc = "Your current role doesn’t have permission to perform the respective role please contact the administrator"
         }
-        const errDialog = this.dialog.open(PopupComponent, {
+        const errDialog = this.dialog.open(PopupPocComponent, {
           data: {
             title: title,
             description: desc,
@@ -279,7 +279,7 @@ export class CreateConfigurationCampaignComponent implements OnInit {
 
   confirmCreateCampaign() {
     if (this.validate()) {
-      const successPopup = this.dialog.open(PopupComponent, {
+      const successPopup = this.dialog.open(PopupPocComponent, {
         data: {
           title: "Confirm Campaign Creation",
           description: 'Do you want to proceed with campaign creation ?',

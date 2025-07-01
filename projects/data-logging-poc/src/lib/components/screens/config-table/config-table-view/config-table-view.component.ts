@@ -1,7 +1,7 @@
 import { Component, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { ConfigDataResourceService, PackageVersionResourceService, ConfigCampaignResourceService } from 'api-lib-poc';
-import { ErrorHandlingService, IntercomService, PaginationComponent, PopupComponent, TimezoneService, UserAuthority, UserPermissionService } from 'common-lib';
+import { ErrorHandlingService, IntercomService, PaginationComponent, PopupComponent, PopupPocComponent, TimezoneService, UserAuthority, UserPermissionService } from 'common-lib';
 import * as moment_ from 'moment';
 import { TOASTER_TYPES } from 'common-lib';
 import { MatDialog } from '@angular/material/dialog';
@@ -475,7 +475,7 @@ export class ConfigTableViewComponent implements OnInit {
     subHeading: string,
     callback: (reason) => void
   ) {
-    const dialogRef = this.dialog.open(PopupComponent, {
+    const dialogRef = this.dialog.open(PopupPocComponent, {
       data: {
         title: title,
         description: message,
@@ -504,7 +504,7 @@ export class ConfigTableViewComponent implements OnInit {
       action === "approved"
         ? "Please wait while config data is approving"
         : "Please wait while config data is rejecting";
-    const dialogRefProcessing = this.dialog.open(PopupComponent, {
+    const dialogRefProcessing = this.dialog.open(PopupPocComponent, {
       data: {
         title: message,
         description: "Processing…",
@@ -552,7 +552,7 @@ export class ConfigTableViewComponent implements OnInit {
 
   onApproveRejectSuccess(dialogRefProcessing, action) {
     dialogRefProcessing.close();
-    const dialogRefSuccess = this.dialog.open(PopupComponent, {
+    const dialogRefSuccess = this.dialog.open(PopupPocComponent, {
       data: {
         title: "Success",
         description: `Config data ${action} successfully!`,
@@ -570,7 +570,7 @@ export class ConfigTableViewComponent implements OnInit {
   onApproveRejectError(dialogRefProcessing, action) {
     let actionTaken = action === "approved" ? "approving" : "rejecting";
     dialogRefProcessing.close();
-    const dialogRefError = this.dialog.open(PopupComponent, {
+    const dialogRefError = this.dialog.open(PopupPocComponent, {
       data: {
         title: "Error",
         description: `Error occurred while ${actionTaken} config.`,
@@ -586,7 +586,7 @@ export class ConfigTableViewComponent implements OnInit {
 
   onInvalidConfigError(dialogRefProcessing, data) {
     dialogRefProcessing.close();
-    const dialogRefSuccess = this.dialog.open(PopupComponent, {
+    const dialogRefSuccess = this.dialog.open(PopupPocComponent, {
       data: {
         title: "Error",
         description: `${data.configName} is invalid, as inconsistent data found.`,

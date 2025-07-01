@@ -3,7 +3,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { ConfigCampaignResourceService } from 'api-lib-poc';
-import { IntercomService, UserAuthority, PopupComponent, TimezoneService, TOASTER_TYPES, UserPermissionService } from 'common-lib';
+import { IntercomService, UserAuthority, PopupComponent, TimezoneService, TOASTER_TYPES, UserPermissionService, PopupPocComponent } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { UserAuthorityPaccarPoc } from 'common-lib';
@@ -180,7 +180,7 @@ export class CampaignListScreenComponent implements OnInit {
 
   onApproveClick(selectedCampaign: any) {
     if(selectedCampaign) {
-      const dialogRefProcessing = this.dialog.open(PopupComponent, {
+      const dialogRefProcessing = this.dialog.open(PopupPocComponent, {
         data: {
           title: 'Please wait while campaign is approving',
           description: 'Processing…',
@@ -204,7 +204,7 @@ export class CampaignListScreenComponent implements OnInit {
   
   onRejectClick(selectedCampaign: any) {
     if(selectedCampaign) {
-      const dialogRefProcessing = this.dialog.open(PopupComponent, {
+      const dialogRefProcessing = this.dialog.open(PopupPocComponent, {
         data: {
           title: 'Please wait while campaign is rejecting',
           description: 'Processing…',
@@ -228,7 +228,7 @@ export class CampaignListScreenComponent implements OnInit {
 
   onApproveRejectSuccess(dialogRefProcessing, action) {
     dialogRefProcessing?.close();
-    const dialogRefSuccess = this.dialog.open(PopupComponent, {
+    const dialogRefSuccess = this.dialog.open(PopupPocComponent, {
       data: {
         title: 'Success',
         description: `Campaign ${action} successfully!`,
@@ -245,7 +245,7 @@ export class CampaignListScreenComponent implements OnInit {
 
   onApproveRejectError(dialogRefProcessing, action) {
     dialogRefProcessing.close();
-    const dialogRefError = this.dialog.open(PopupComponent, {
+    const dialogRefError = this.dialog.open(PopupPocComponent, {
       data: {
         title: 'Error',
         description: `Error occurred while ${action} campaigns.`,
@@ -299,7 +299,7 @@ export class CampaignListScreenComponent implements OnInit {
     }, error => {
       this.fetchingData = false;
       this.spinnerService.hide();
-      const failPopup = this.dialog.open(PopupComponent, {
+      const failPopup = this.dialog.open(PopupPocComponent, {
         data: {
           title: "Fetching data failed.",
           description: `It was not possible to fetch data at this moment please try again later.`,

@@ -10,7 +10,7 @@ import {
   MatDialog,
   MatDialogRef,
 } from "@angular/material/dialog";
-import { ErrorHandlingService, IntercomService, TOASTER_TYPES } from "common-lib";
+import { ErrorHandlingService, IntercomService, PopupPocComponent, TOASTER_TYPES } from "common-lib";
 import {
   CampaignRequestResourceService,
   DeviceUpdateResourceService,
@@ -135,7 +135,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
   }
 
   public createCampaignUsingDevices(payload) {
-    const loadingPopup = this.dialog.open(PopupComponent, {
+    const loadingPopup = this.dialog.open(PopupPocComponent, {
       data: {
         title: "Creating Campaign",
         description: "Please wait...",
@@ -151,7 +151,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
       ?.subscribe(
         (x: any) => {
           loadingPopup?.close();
-          const successDiaglo = this.dialog.open(PopupComponent, {
+          const successDiaglo = this.dialog.open(PopupPocComponent, {
             data: {
               title: "New Campaign Created",
               description: `New campaign has been created`,
@@ -177,7 +177,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
               desc =
                 "Your current role doesn’t have permission to perform the respective action please contact the administrator.";
             }
-            const errDialog = this.dialog.open(PopupComponent, {
+            const errDialog = this.dialog.open(PopupPocComponent, {
               data: {
                 title: title,
                 description: desc,
@@ -277,7 +277,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
           this.getStatusCount()
           this.getPayLoadScm(response)
           
-          const successPopup = this.dialog.open(PopupComponent, {
+          const successPopup = this.dialog.open(PopupPocComponent, {
             data: {
               title: "Confirm Campaign Creation",
               description: "Do you want to proceed with campaign creation ?",
@@ -312,7 +312,7 @@ export class CreateSoftwareCampaignComponent implements OnInit {
     }else{
 
     if (this.validate()) {
-      const successPopup = this.dialog.open(PopupComponent, {
+      const successPopup = this.dialog.open(PopupPocComponent, {
         data: {
           title: "Confirm Campaign Creation",
           description: "Do you want to proceed with campaign creation ?",

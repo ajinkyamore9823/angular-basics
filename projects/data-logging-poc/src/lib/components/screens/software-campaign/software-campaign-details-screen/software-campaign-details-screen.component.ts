@@ -193,7 +193,7 @@ searchCondition : any = {};
   }
 
   // openConfirmationDialog(title: string, message: string, callback: () => void) {
-  //   const dialogRef = this.dialog.open(PopupComponent, {
+  //   const dialogRef = this.dialog.open(PopupPocComponent, {
   //     data: {
   //       title: title,
   //       description: message,

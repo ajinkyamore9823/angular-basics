@@ -6,7 +6,7 @@ import { CampaignDataResourceService, GeocodingService, PackageCreationResourceS
 import { ApprCampReqDTO } from 'api-lib-poc/model/apprCampReqDTO';
 import { CampaignApprovalReqDTO } from 'api-lib-poc/model/campaignApprovalReqDTO';
 import { ControlStyle } from 'azure-maps-control';
-import { IntercomService, MenuService, PopupComponent, UserAuthority, TimezoneService, TOASTER_TYPES, SearchHeaderComponent, UserPermissionService } from 'common-lib';
+import { IntercomService, MenuService, PopupComponent, UserAuthority, TimezoneService, TOASTER_TYPES, SearchHeaderComponent, UserPermissionService, PopupPocComponent } from 'common-lib';
 import { PaginationComponent } from 'common-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { UserAuthorityPaccarPoc } from 'common-lib';
@@ -525,7 +525,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
   }
 
   onApproveRejectClick(selectedItems) {
-    const dialogRefProcessing = this.dialog.open(PopupComponent, {
+    const dialogRefProcessing = this.dialog.open(PopupPocComponent, {
       data: {
         title: `Please wait while campaign is ${
           selectedItems.data.description.toLowerCase().includes("approve")
@@ -547,7 +547,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
     this.campaignResourceService.approveCampaignUsingPOST(campaignApprovalRejectionPayload)?.subscribe({
       next:(response) => {
         dialogRefProcessing?.close();
-        const dialogRefSuccess = this.dialog.open(PopupComponent, {
+        const dialogRefSuccess = this.dialog.open(PopupPocComponent, {
           data: {
             title: 'Success',
             description: `Campaign  ${
@@ -569,7 +569,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
       error: (error) => {
         console.error('Error occurred while approving campaigns:', error);
         dialogRefProcessing?.close();
-        const dialogRefError = this.dialog.open(PopupComponent, {
+        const dialogRefError = this.dialog.open(PopupPocComponent, {
           data: {
             title: 'Error',
             description: 'Error occurred while approving campaigns.',
@@ -632,7 +632,7 @@ export class SoftwareCampaignListScreenComponent implements OnInit {
         let swDescirption = ""
         let releaseNote = data?.releaseNote.replace(/,/g, "\r\n");
         let editedDate = data?.updatedAt || data?.createdAt;
-        const dialogRef = this.dialog.open(PopupComponent, {
+        const dialogRef = this.dialog.open(PopupPocComponent, {
           data: {
             title: 'Release Notes',
             description: releaseNote,

@@ -22,6 +22,7 @@ import {
   TOASTER_TYPES,
   MenuService,
   UserAuthorityPaccarPoc,
+  PopupPocComponent,
 } from "common-lib";
 import { MultipleSelectionPopupComponent } from "../multiple-selection-popup/multiple-selection-popup.component";
 import { Router } from "@angular/router";
@@ -462,7 +463,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
     subHeading: string,
     callback: (reason) => void
   ) {
-    const dialogRef = this.dialog.open(PopupComponent, {
+    const dialogRef = this.dialog.open(PopupPocComponent, {
       data: {
         title: title,
         description: message,
