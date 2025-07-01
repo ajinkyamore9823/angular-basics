@@ -1,0 +1,173 @@
+@import "../../select-common.scss" ;
+
+::ng-deep .mat-select-panel{
+    width: 100%;
+}
+
+.dropdownLabel{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-color);
+    leading-trim: both;
+    text-edge: cap;
+    font-size: var(--application-heading-font-size);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px; /* 150% */
+}
+.menu-container-class{
+    position: relative;
+}
+.w-100{
+    width: 100%;
+}
+
+// ::ng-deep .mat-checkbox-inner-container {
+//     background-color: var(--application-primary-color);
+// }
+
+
+.menu-container{
+    border-radius: 0.25rem;
+    border: 1px solid var(--Neutrals-Obsidian-300, #A4A4A4) !important;
+    background-color: var(--application-background-color-layer-3) !important;
+}
+
+.mat-menu-item{
+    border-bottom: 1px solid var(--Neutrals-Obsidian-200, #D2D2D2) !important;
+}
+
+.save-cancel-btn{
+    display: flex;
+    justify-content: space-evenly;
+    padding: 16px;
+}
+
+.button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 84px;
+    height: 40px; /* Explicit height for the button */
+    padding: 0; /* Remove padding to prevent misalignment */
+    color: var(--text-color);
+    border-radius: 4px;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal; /* Ensures no height-based line spacing */
+    padding-top: 3px;
+}
+
+.cancel-btn{
+    background-color: transparent;
+    border: 1px solid var(--text-color);
+}
+
+.save-btn{
+    background-color: var(--application-primary-color);
+    border: none;
+}
+
+.fleet-badge{
+    display: flex;
+    justify-content: center;
+    width: 46px;
+    height: 18px;
+    border-radius: 16px;
+    background: var(--Secondary-Lilac, #CD9FCC);
+    position: absolute;
+    // right: 14px;
+    top: 17px;
+    padding-top: 1px;
+  }
+
+  .oem-badge{
+    display: flex;
+    justify-content: center;
+    width: 46px;
+    height: 18px;
+    border-radius: 16px;
+    background: var(--Secondary-Sky, #4DBAC1);
+    position: absolute;
+    // right: 14px;
+    top: 17px;
+    padding-top: 1px;
+  }
+
+
+
+  .dealer-badge{
+    display: flex;
+    justify-content: center;
+    width: 55px;
+    height: 18px;
+    border-radius: 16px;
+    background: var(--System-TAG-Yellow, #EBC900);
+    position: absolute;
+    // right: 14px;
+    top: 17px;
+    padding-top: 1px;
+  }
+
+  .badge{
+    display: flex;
+     gap: 16px;
+  }
+
+  .badge-header{
+    display: flex; 
+    align-items: center; 
+    gap: 12px;
+
+  }
+
+
+  :host ::ng-deep .mat-badge-content {
+    color: var(--Neutrals-Obsidian-600, #1C1C1C);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+.menu-option-wrapper-save-cancel{
+    background: var(--application-background-color-layer-3)!important;
+    border: var(--input-border) 1px solid!important;
+    border-radius: 4px!important;
+    padding: 0!important;
+    overflow-y: hidden;
+    overflow-x: hidden;
+    position: absolute;
+    width: 100%;
+    height: auto!important;
+    max-height: 400px!important;
+    z-index: 999;
+}
+
+.options-container{
+    max-height: 266px;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+}
+
+
+:host ::ng-deep .mat-menu-item-btn-fun:last-child{
+    border-radius: 0px !important;
+    border-bottom: 1px solid var(--Neutrals-Obsidian-200, #D2D2D2) !important;
+}
+
+.clear-icon {
+    cursor: pointer;
+    font-size: 18px;
+    margin-top: 5px;
+    color: #7b7b7b;
+    position: absolute;
+    right: 10px;
+
+    &:hover {
+      color: #d32f2f;
+    }
+  }

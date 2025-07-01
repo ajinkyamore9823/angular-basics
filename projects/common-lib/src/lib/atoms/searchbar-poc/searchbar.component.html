@@ -1,0 +1,6 @@
+  <!-- Search Bar -->
+  <div class="search-wrapper">
+    <input class="search-input"  [placeholder]="placeholderText"   placeholder="Search" type="search" [(ngModel)]="searchModel"
+      (ngModelChange)="updateSearchModel($event)">
+    <img class="search-icon" [src]="'img/search-icon.svg' | assetUrl" alt="search-icon">
+  </div>

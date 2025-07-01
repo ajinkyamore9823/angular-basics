@@ -1,0 +1,38 @@
+@import "../select-common.scss" ;
+
+.dropdownLabel{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.mainDropdwnDiv{
+    position: relative;
+    
+}
+
+.expand-more-icon{
+    color: #1c1c1c;
+    font-weight: 600;
+}
+
+.font-16{
+    
+}
+
+.disableDropDwn{
+ cursor: not-allowed;
+}
+
+
+
+:host-context(.vehicle-mapping-table-container) ::ng-deep .menu-container{
+  background:none !important;
+  border: none !important;
+  min-width: 0px !important;
+  width: auto !important;
+  padding: 0px !important;
+}
+
+:host-context(.vehicle-mapping-table-container) ::ng-deep .menu-option-wrapper{
+    width:auto;
+}
