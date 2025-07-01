@@ -16,18 +16,18 @@ import {
   ToastService,
   ToastTitle,
   ToastType,
-} from "../../../services/toast.service";
-import { DefinitionService } from "../../../services/definition.service";
-import { ConfigurationService } from "../../../services/configuration.service";
-import { CommonService } from "../../../services/common.service";
-import { Subscription } from "rxjs";
-import { ConfigurationEnum } from "../../../interfaces/configuration-enum";
-import { DefinitionEnum } from "../../../interfaces/definitions-enum";
-import { BreadcrumbEnum } from "../../../interfaces/common-enum";
-import { PermissionConstants } from "../../../constants/permission-constants";
-import { PermissionValidationService } from "../../../services/permission-validation.service";
-import { AssetUrlPipeStandalone } from "../../../Pipe/asset-url.pipe";
-import { CommonLibModule } from "common-lib";
+} from 'common-lib';
+import { DefinitionService } from '../../../services/definition.service';
+import { ConfigurationService } from '../../../services/configuration.service';
+import { CommonService } from '../../../services/common.service';
+import { Subscription } from 'rxjs';
+import { ConfigurationEnum } from '../../../interfaces/configuration-enum';
+import { DefinitionEnum } from '../../../interfaces/definitions-enum';
+import { BreadcrumbEnum } from '../../../interfaces/common-enum';
+import { PermissionConstants } from '../../../constants/permission-constants';
+import { PermissionValidationService } from '../../../services/permission-validation.service';
+import { AssetUrlPipeStandalone } from '../../../Pipe/asset-url.pipe';
+import { CommonLibModule } from 'common-lib';
 
 @Component({
   selector: "app-config-definition",

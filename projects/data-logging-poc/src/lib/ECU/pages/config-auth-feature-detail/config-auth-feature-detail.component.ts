@@ -44,7 +44,7 @@ import {
   ToastService,
   ToastTitle,
   ToastType,
-} from '../../services/toast.service';
+} from 'common-lib';
 import { TooltipModule } from '../../common/kpit-tooltip/tooltip.module';
 import { KpitButtonComponent } from '../../common/kpit-button/kpit-button.component';
 import { TooltipPosition } from '../../common/kpit-tooltip/tooltip.enums';

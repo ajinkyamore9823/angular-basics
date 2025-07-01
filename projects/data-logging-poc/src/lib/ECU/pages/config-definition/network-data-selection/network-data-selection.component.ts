@@ -22,7 +22,7 @@ import {
   ToastService,
   ToastTitle,
   ToastType,
-} from '../../../services/toast.service';
+} from 'common-lib';
 import { CommonService } from '../../../services/common.service';
 import { DefinitionService } from '../../../services/definition.service';
 import { RestService } from '../../../services/rest.service';

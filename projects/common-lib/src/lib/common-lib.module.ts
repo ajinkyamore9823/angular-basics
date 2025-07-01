@@ -120,6 +120,8 @@ import { MultiSelectTableVehiclePocComponent } from './multi-select-table-vehicl
 import { PopupPocComponent } from './popup-poc/popup-poc.component';
 import { DateFormatPipe } from './pipes/dateFormat.pipe';
 import { SafeHtmlPipe } from './pipes/safehtml.pipe';
+import { KpitToastComponent } from './ECU-common/components/kpit-toast/kpit-toast.component';
+import { AssetUrlPipeStandaloneForToast } from './ECU-common/pipe/asset-url-toast.pipe';
 import { DropdownPocComponent } from './dropdown-poc/dropdown.component';
 import { SelectSearchPocComponent } from './select-search-poc/select-search/select-search.component';
 import { SearchbarPocComponent } from './atoms/searchbar-poc/searchbar.component';
@@ -228,7 +230,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     FilterByPipe,
     ListingContentAreaPocComponent,
     ListingSidebarPocComponent,
-    CardListSidebarPocComponent
+    CardListSidebarPocComponent,
+    // AssetUrlPipeStandaloneForToast
   ],
   imports: [
     TranslateModule.forRoot({
@@ -262,6 +265,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     DirectivesModule,
     CdkAccordionModule,
     MatSortModule,
+    KpitToastComponent,
+    AssetUrlPipeStandaloneForToast,
     MatBadgeModule
   ],
   exports: [
@@ -353,11 +358,13 @@ export function HttpLoaderFactory(http: HttpClient) {
     DataTableSearchComponent,
     ListingContentAreaPocComponent,
     ListingSidebarPocComponent,
-    CardListSidebarPocComponent
+    CardListSidebarPocComponent,
+    AssetUrlPipeStandaloneForToast
     ],
   providers: [
     ErrorHandlingService,
     BsModalRef,
+    AssetUrlPipeStandaloneForToast,
     { provide: MatDialogRef, useValue: {} },
     { provide: MAT_DIALOG_DATA, useValue: {} },
   ],

@@ -24,7 +24,7 @@ import {
   ToastService,
   ToastTitle,
   ToastType,
-} from '../../../services/toast.service';
+} from 'common-lib';
 import { ActivatedRoute } from '@angular/router';
 import { BreadcrumbEnum, SelectOption } from '../../../interfaces/common-enum';
 import {

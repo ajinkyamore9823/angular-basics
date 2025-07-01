@@ -16,7 +16,7 @@ import {
   ToastService,
   ToastTitle,
   ToastType,
-} from '../../../services/toast.service';
+} from 'common-lib';
 import { Subscription } from 'rxjs';
 import { ConfigurationEnum } from '../../../interfaces/configuration-enum';
 import { DefinitionEnum } from '../../../interfaces/definitions-enum';

@@ -10,7 +10,7 @@ import {
   ToastService,
   ToastTitle,
   ToastType,
-} from '../../services/toast.service';
+} from 'common-lib';
 import { Subscription } from 'rxjs';
 import { HelpInfoComponent } from '../help-info/help-info.component';
 import { AssetUrlPipeStandalone } from '../../Pipe/asset-url.pipe';
