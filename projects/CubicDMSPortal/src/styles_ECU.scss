@@ -26,7 +26,7 @@ $bgProfile: #bbbdc0;
 $bredCrumbClr: #344754;
 $disableInput: #314050;
 $fontFamily: "";
-$success: $borderClrHover;
+$success: #3cbd7a;
 $warning: #ffc107;
 $scrollBgBarColor: $borderClrHover;
 $scrollBarBorder: $bgColor;
@@ -539,7 +539,7 @@ $scroll-hover: #a4a4a4;
     align-items: center;
 
     &:hover {
-      background-color: $borderClrHover;
+      background-color: $btnColor1;
 
       img {
         filter: brightness(0%) saturate(100%) invert(100%);
@@ -863,6 +863,9 @@ $scroll-hover: #a4a4a4;
 
   .button-disable {
     cursor: not-allowed !important;
+    &:hover {
+      background-color: $dividerColor;
+    }
   }
 
   .spinner-loading {
