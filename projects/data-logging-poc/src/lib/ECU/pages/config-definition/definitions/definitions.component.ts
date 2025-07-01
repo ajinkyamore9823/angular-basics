@@ -35,7 +35,7 @@ import {
   ToastService,
   ToastTitle,
   ToastType,
-} from '../../../services/toast.service';
+} from 'common-lib';
 import { CommonService } from '../../../services/common.service';
 import {
   BASE_PATH,

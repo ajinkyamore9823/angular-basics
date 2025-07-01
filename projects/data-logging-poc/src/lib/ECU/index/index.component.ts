@@ -9,7 +9,6 @@ import { StorageService } from '../services/storage.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { LoadingService } from '../services/loading.service';
-import { ToastService, ToastTitle, ToastType } from '../services/toast.service';
 import { CommonService } from '../services/common.service';
 import { BASE_PATH } from '../constants/breadcrumb-constants';
 import { EnvConfig, IndexButtons } from '../interfaces/config-enum';
@@ -17,7 +16,7 @@ import { UserSession } from '../interfaces/user-session-enum';
 import { PermissionConstants } from '../constants/permission-constants';
 import { PermissionValidationService } from '../services/permission-validation.service';
 import { AssetUrlPipeStandalone } from '../Pipe/asset-url.pipe';
-import { CommonLibModule } from 'common-lib';
+import { CommonLibModule, ToastService, ToastTitle, ToastType } from 'common-lib';
 
 @Component({
   selector: 'app-home',

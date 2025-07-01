@@ -13,7 +13,7 @@ import {
   ToastService,
   ToastTitle,
   ToastType,
-} from '../../../services/toast.service';
+} from 'common-lib';
 import { ActivatedRoute } from '@angular/router';
 import { ConfigurationService } from '../../../services/configuration.service';
 import {

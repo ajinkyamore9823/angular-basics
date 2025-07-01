@@ -16,7 +16,7 @@ import { BreadcrumbEnum, SelectOption } from '../interfaces/common-enum';
 import { ConfigurationEnum } from '../interfaces/configuration-enum';
 import { DefinitionEnum } from '../interfaces/definitions-enum';
 import { VehicleTypeEnum } from '../interfaces/vehicle-type-enum';
-import { ToastService, ToastTitle, ToastType } from './toast.service';
+import { ToastService, ToastTitle, ToastType } from 'common-lib';
 import { HttpErrorResponse } from '@angular/common/http';
 import { environment } from '../environments/environment';
 import { AssetUrlPipeStandalone } from '../Pipe/asset-url.pipe';

@@ -1,0 +1,24 @@
+<!-- Generic toast component added -->
+<section class="ECU-component-parent-class">
+<div class="custom-toast-container bgBreadcrumb borderGray" *ngIf="toast">
+  <div [ngClass]="toast.type + ' color-div'"></div>
+  <img alt="toast-icon" [src]="toast.icon | assetUrlECUToast" />
+  <div class="body-toast txtColorBlack">
+    <div class="toast-head">
+      {{ toast.title | translate }}
+      <span class="close-button-toast" (click)="hideToast()">
+        <!-- image component added -->
+        <img
+          class="img-close"
+          alt="toast-icon"
+          [src]="'img/toast-close.svg' | assetUrlECUToast"
+        />
+      </span>
+    </div>
+    <!-- input data added -->
+    <div class="toast-end txtColorBlack">
+      {{ toast.message | translate }} {{ toast.inputValue }}
+    </div>
+  </div>
+</div>
+</section>

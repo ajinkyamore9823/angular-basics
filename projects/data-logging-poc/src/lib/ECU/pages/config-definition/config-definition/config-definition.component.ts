@@ -16,7 +16,7 @@ import {
   ToastService,
   ToastTitle,
   ToastType,
-} from '../../../services/toast.service';
+} from 'common-lib';
 import { DefinitionService } from '../../../services/definition.service';
 import { ConfigurationService } from '../../../services/configuration.service';
 import { CommonService } from '../../../services/common.service';

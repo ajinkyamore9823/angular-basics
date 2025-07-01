@@ -120,6 +120,8 @@ import { MultiSelectTableVehiclePocComponent } from './multi-select-table-vehicl
 import { PopupPocComponent } from './popup-poc/popup-poc.component';
 import { DateFormatPipe } from './pipes/dateFormat.pipe';
 import { SafeHtmlPipe } from './pipes/safehtml.pipe';
+import { KpitToastComponent } from './ECU-common/components/kpit-toast/kpit-toast.component';
+import { AssetUrlPipeStandaloneForToast } from './ECU-common/pipe/asset-url-toast.pipe';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -221,7 +223,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     FilterByPipe,
     ListingContentAreaPocComponent,
     ListingSidebarPocComponent,
-    CardListSidebarPocComponent
+    CardListSidebarPocComponent,
+    // AssetUrlPipeStandaloneForToast
   ],
   imports: [
     TranslateModule.forRoot({
@@ -254,7 +257,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     NgxDatatableModule,
     DirectivesModule,
     CdkAccordionModule,
-    MatSortModule
+    MatSortModule,
+    KpitToastComponent,
+    AssetUrlPipeStandaloneForToast
   ],
   exports: [
     // DefaultModalComponent,
@@ -342,11 +347,13 @@ export function HttpLoaderFactory(http: HttpClient) {
     DataTableSearchComponent,
     ListingContentAreaPocComponent,
     ListingSidebarPocComponent,
-    CardListSidebarPocComponent
+    CardListSidebarPocComponent,
+    AssetUrlPipeStandaloneForToast
     ],
   providers: [
     ErrorHandlingService,
     BsModalRef,
+    AssetUrlPipeStandaloneForToast,
     { provide: MatDialogRef, useValue: {} },
     { provide: MAT_DIALOG_DATA, useValue: {} },
   ],

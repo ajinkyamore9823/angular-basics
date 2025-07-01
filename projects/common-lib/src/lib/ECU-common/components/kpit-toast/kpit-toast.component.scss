@@ -1,0 +1,49 @@
+/** css added for toast container */
+.custom-toast-container {
+  position: fixed;
+  top: 170px;
+  right: 10px;
+  z-index: 9999;
+  display: flex;
+  justify-content: flex-start;
+  border-radius: 4px;
+  gap: 5px;
+  width: 300px;
+  /** css added for color div */
+  .color-div {
+    width: 15px;
+    border-radius: 4px 0px 0px 4px;
+  }
+
+  /** css added for image */
+  img {
+    align-self: baseline;
+    padding: 5px;
+  }
+}
+
+/** css added for toast */
+.body-toast {
+  padding: 5px;
+  .toast-end {
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+/** css added for toast head */
+.toast-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12;
+  font-weight: 400;
+
+  /** css added for close button */
+  .close-button-toast {
+    position: fixed;
+    right: 10px;
+    margin-top: -5px;
+    cursor: pointer;
+  }
+}

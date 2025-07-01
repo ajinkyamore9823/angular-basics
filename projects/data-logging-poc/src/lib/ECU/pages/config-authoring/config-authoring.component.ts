@@ -15,7 +15,7 @@ import {
   ToastService,
   ToastTitle,
   ToastType,
-} from '../../services/toast.service';
+} from 'common-lib';
 import { ConfigurationService } from '../../services/configuration.service';
 import { Subscription } from 'rxjs';
 import { CommonService } from '../../services/common.service';

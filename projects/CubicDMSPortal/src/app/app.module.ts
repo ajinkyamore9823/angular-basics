@@ -13,7 +13,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedMaterialLibModule } from 'shared-material-lib';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { AuthScreensModule } from 'authentication-lib';
-import { CommonLibModule, RouterEventsService } from 'common-lib';
+import { CommonLibModule, KpitToastComponent, RouterEventsService } from 'common-lib';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ApiModule } from 'api-lib';
 import { environment } from '../environments/environment';
@@ -71,6 +71,7 @@ export function apiConfigFactoryPoc(): ConfigurationPoc {
     AppComponent
   ],
   imports: [
+    KpitToastComponent,
     BrowserModule,
     AppRoutingModule,
     CommonLibModule,

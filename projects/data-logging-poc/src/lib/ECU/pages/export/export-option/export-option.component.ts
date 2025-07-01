@@ -22,7 +22,7 @@ import {
   ToastService,
   ToastTitle,
   ToastType,
-} from '../../../services/toast.service';
+} from 'common-lib';
 import { CommonLibModule } from 'common-lib';
 
 @Component({

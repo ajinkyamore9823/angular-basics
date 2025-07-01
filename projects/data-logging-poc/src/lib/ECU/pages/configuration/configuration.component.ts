@@ -24,7 +24,7 @@ import {
   ToastService,
   ToastTitle,
   ToastType,
-} from '../../services/toast.service';
+} from 'common-lib';
 import { ConfigurationEnum } from '../../interfaces/configuration-enum';
 import {
   AbstractControl,
