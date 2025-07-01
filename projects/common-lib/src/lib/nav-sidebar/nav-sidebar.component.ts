@@ -134,6 +134,12 @@ export class NavSidebarComponent implements OnInit {
           link: "/screens/data-logging/home",
           mode: 133,
           tooltip: "ECU editor"
+        },
+        {
+          authorities: ['ROLE_USER'],
+          link: "/screens/data-logging/vehicle-monitoring",
+          mode: 133,
+          tooltip: "Vehicle Monitoring"
         }
       ]
     });
