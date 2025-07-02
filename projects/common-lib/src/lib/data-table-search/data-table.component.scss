@@ -49,7 +49,15 @@ p {
 
   ::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix {
     padding: 0em 0 0em 0 !important;
-    min-height: 40px;
+    min-height: 40px !important;
+  }
+
+  .collapsible-search-input {
+    height: 25px !important;
+  }
+
+  .collapsible-search-input:focus {
+    box-shadow: none !important;
   }
   
   
