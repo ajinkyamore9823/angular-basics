@@ -398,20 +398,10 @@ select>option {
   position: relative;
   max-width: 40vw;
   overflow: auto;
+}
 
 .kamp-confirmation-popup-class {
-  padding: 24px;
-  background: var(--application-background-color-layer-3);
-  color: var(--input-text-color);
-  border-radius: 8px;
-  min-width: 450px;
-  max-height: 57vh;
-  overflow: auto;
-  //box-shadow: 0 0 30px 0 #c1d82F33;
-  position: relative;
-  max-width: 40vw;
-  overflow: auto;
-
+  
   .confirmation-close-btn {
     position: absolute;
     right: 10px;
@@ -786,5 +776,4 @@ ul {
   border: 1px solid var(--input-border);
   padding: 5px;
   background: none;
-}
 }
