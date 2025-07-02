@@ -59,7 +59,7 @@ export class ConfigTableViewComponent implements OnInit {
   // search sort variables
   customAppliedTableColumns: any = [
     { field: "noFilter", visible: true, width: "0px" },
-    { field: "select", visible: true, width: "0px" },
+    { field: "select", visible: false, width: "0px" },
     {
       field: "configId",
       header: "Configuration ID",
