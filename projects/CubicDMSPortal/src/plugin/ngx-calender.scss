@@ -1,0 +1,225 @@
+.quick-range-options {
+  position: absolute;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  padding: 10px; // .form-control {
+  //   width: 225px;
+  // }
+  border-radius: 4px;
+  width: 210px;
+  margin-top: -12px;
+  margin-left: 498px;
+  height: 266px;
+  border: var(--application-primary-color) 1px solid;
+  border-left: none;
+}
+
+.quick-range {
+  cursor: pointer;
+  display: block;
+  padding: 5px;
+
+  .ngx-daterangepicker {
+    position: absolute;
+    top: 70px;
+    left: 2px;
+    z-index: 1000;
+  }
+
+
+  .ngx-daterangepicker {
+    width: auto;
+  }
+
+  color: #007bff;
+}
+
+.quick-range:hover {
+  background-color: #f1f1f1;
+}
+
+
+.calendar-wrapper {
+  // position: absolute; 
+  //   top: 70px; 
+  //   left: 2px;
+  //   z-index: 1000;
+
+}
+
+.down {
+  margin-bottom: 12px;
+}
+
+.ngx-daterangepicker-md .day-cell {
+  border-radius: 0 !important;
+}
+
+
+.md-drppicker td.active,
+.md-drppicker td.active:hover {
+  border-radius: 0 !important;
+  background-color: #f1f1f1;
+}
+
+.md-drppicker .btn {
+  background-color: var(--application-primary-color) !important;
+  color: var(--application-text-color) !important;
+  border: none !important;
+  font-family: var(--application-primary-font-medium);
+  font-size: var(--application-heading-font-size);
+  padding: 8px 24px !important;
+  line-height: normal !important;
+  height: 36px !important;
+  text-transform: capitalize !important;
+  margin-top: 15px;
+  margin-right: 15px;
+}
+
+.md-drppicker td.available:hover,
+.md-drppicker th.available:hover {
+  background-color: #eee;
+  border-color: transparent;
+  color: #000 !important;
+  background-repeat: no-repeat;
+  background-size: .5em;
+  background-position: center;
+  margin: .25em 0;
+  opacity: .8;
+  /* border-radius: 2em; */
+  transform: scale(1);
+  transition: all .45s cubic-bezier(.23, 1, .32, 1) 0ms;
+}
+
+// :host ::ng-deep .md-drppicker td.off {
+//   display:none;
+// }
+
+.md-drppicker td.active {
+  background-color: var(--application-primary-color) !important;
+  border-color: transparent;
+  color: #000 !important;
+}
+
+.md-drppicker td.in-range {
+  background-color: var(--application-primary-color) !important;
+  border-color: transparent;
+  color: #000 !important;
+  border-radius: 0;
+}
+
+.md-drppicker {
+  position: absolute;
+
+  color: #000 !important;
+  border-radius: 4px;
+  // width: 278px;
+  padding: 4px;
+  margin-top: 13px;
+  overflow: hidden;
+  z-index: 1000;
+  font-size: 14px;
+  border: var(--input-border) 1px solid;
+  background-color: #fff;
+  box-shadow: 0 2px 4px #00000029, 0 2px 8px #0000001f;
+  padding: 10px;
+}
+
+.md-drppicker td.available:hover,
+.md-drppicker th.available:hover {
+  background-color: #eee;
+  border-color: transparent;
+  color: #000 !important;
+  background-repeat: no-repeat;
+  background-size: .5em;
+  background-position: center;
+  margin: .25em 0;
+  opacity: .8;
+  border-radius: 0 !important;
+  transform: scale(1);
+  transition: all .45s cubic-bezier(.23, 1, .32, 1) 0ms;
+}
+
+.md-drppicker th {
+  color: var(--application-text-color) !important;
+  font-size: var(--application-default-font-size) !important;
+  font-family: var(--application-primary-font-regular);
+}
+
+
+.md-drppicker .ranges ul li button.active {
+  background-color: var(--application-primary-color) !important;
+  color: var(--application-text-color) !important;
+  font-size: var(--application-default-font-size) !important;
+}
+
+.md-drppicker .clear {
+  box-shadow: none;
+  margin-right: 24px;
+  background-color: var(--application-primary-color) !important;
+}
+
+.md-drppicker .clear svg {
+  // color: #eb3232;
+  // fill: currentColor;
+  display: none;
+}
+
+.md-drppicker .ranges ul li button {
+  font-family: var(--application-primary-font-regular)
+}
+
+.md-drppicker .btn.btn-default {
+  border: 1px solid var(--secondary-button-border-color) !important;
+  background-color: var(--secondary-button-background) !important;
+  color: var(--secondary-button-text-color);
+  padding: 8px 24px !important;
+  line-height: normal !important;
+  height: 36px !important;
+  text-transform: capitalize;
+  margin-top: 15px;
+}
+
+.md-drppicker.ltr .calendar.left .calendar-table {
+  padding-right: 25px;
+  padding-left: 20px;
+}
+
+.md-drppicker td.off,
+.md-drppicker td.off.in-range,
+.md-drppicker td.off.start-date,
+.md-drppicker td.off.end-date {
+  background-color: #fff;
+  border-color: transparent;
+  color: #999;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.calendar td {
+  padding: 6px !important;
+  white-space: nowrap;
+  text-align: center;
+  min-width: 34px;
+}
+
+.md-drppicker th {
+  color: var(--application-text-color) !important;
+  font-size: var(--application-default-font-size) !important;
+  font-family: var(--application-primary-font-regular);
+}
+
+
+.md-drppicker .calendar-time .select .select-item {
+  display: inline-block;
+  width: 60px;
+  position: relative;
+  font-family: 'AvenirNextLTPro-Regular';
+  background-color: transparent;
+  padding: 10px 10px 10px 0;
+  font-size: 18px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, .12);
+}

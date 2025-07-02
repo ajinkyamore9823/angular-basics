@@ -4,7 +4,7 @@
 
 .header-container {
   width: 100%;
-  background-color: var( --application-background-color-layer-3);
+  background-color: var(--application-background-color-layer-3);
   border-radius: 8px;
   border: 1px solid var(--application-background-color-box-border);
   margin-top: 1.5rem;
@@ -19,7 +19,7 @@
       white-space: normal;
       word-break: break-word;
       margin-right: 0.7rem;
-  
+
       .title-text {
         font-size: 14px;
         font-weight: 400;
@@ -31,6 +31,7 @@
           margin-left: 8px;
         }
       }
+
       .value-text {
         font-size: 16px;
         font-weight: 600;
@@ -115,7 +116,7 @@
   color: #dadde0 !important;
 }
 
-::ng-deep .mat-tab-label-active > .mat-tab-label-content {
+::ng-deep .mat-tab-label-active>.mat-tab-label-content {
   color: var(--application-primary-color) !important;
 }
 
@@ -134,10 +135,11 @@
 }
 
 ::ng-deep .mat-row:nth-child(odd) {
-      background-color: var(--application-table-alternate-row-background);
+  background-color: var(--application-table-alternate-row-background);
 }
+
 cdk-virtual-scroll-viewport .mat-row {
-  background-color:  var(--application-table-alternate-row-background);
+  background-color: var(--application-table-alternate-row-background);
 }
 
 ::ng-deep .mat-row:nth-child(odd) .mat-cell {
@@ -311,8 +313,8 @@ label {
     min-height: 500px;
     display: flex;
     flex-direction: column;
-    background-color: var(--application-background-color-layer-3); 
-    border-radius: 8px; 
+    background-color: var(--application-background-color-layer-3);
+    border-radius: 8px;
     border: 1px solid var(--application-background-color-box-border);
     padding: 16px;
 
@@ -677,7 +679,7 @@ h3 {
   align-items: center;
   border: 1px solid var(--application-map-box-border);
   font-size: 16px;
-  
+
   .map-no-data-message {
     position: absolute;
     font-family: var(--application-primary-font-regular);
@@ -701,7 +703,7 @@ h3 {
   padding: 2px;
 }
 
-button > span {
+button>span {
   font-family: var(--application-primary-font-medium) !important;
 }
 
@@ -907,9 +909,7 @@ button > span {
   outline: none;
 }
 
-::ng-deep
-  .azure-maps-control-container.light
-  .azure-maps-control-button.zoom-out {
+::ng-deep .azure-maps-control-container.light .azure-maps-control-button.zoom-out {
   border-bottom-left-radius: 8px;
   border-bottom-right-radius: 8px;
   background-color: var(--application-background-color-layer-3);
@@ -917,9 +917,7 @@ button > span {
   border-top: none;
 }
 
-::ng-deep
-  .azure-maps-control-container.light
-  .azure-maps-control-button.zoom-in {
+::ng-deep .azure-maps-control-container.light .azure-maps-control-button.zoom-in {
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
   background-color: var(--application-background-color-layer-3);
@@ -1051,6 +1049,7 @@ button > span {
   height: 60vh !important;
   padding-bottom: 6em !important;
 }
+
 // @media only screen and (min-height: 650px) {
 //   ::ng-deep .list-wrapper {
 //     max-height: 60vh !important;
@@ -1083,7 +1082,7 @@ button > span {
   border-radius: 8px;
   display: block;
   background-color: var(--application-background-color-layer-3);
-  border: 1px solid var( --application-background-color-box-border);
+  border: 1px solid var(--application-background-color-box-border);
 
   .total-packages {
     border-radius: 8px;
@@ -1095,13 +1094,15 @@ button > span {
 
   .data-container {
     display: flex;
-    align-items: center; /* Vertically align the contents */
+    align-items: center;
+    /* Vertically align the contents */
   }
 
   .page-size-container {
     margin-right: auto;
     display: inline-flex;
     align-items: center;
+
     .page-size-title {
       font-family: var(--application-primary-font-regular);
       //color: #DADDE0;;
@@ -1224,8 +1225,7 @@ button > span {
     border-bottom: 1px solid var(--application-table-row-border);
   }
 
-  .header-date-css {
-  }
+  .header-date-css {}
 
   .date-css {
     text-wrap: wrap !important;
@@ -1272,6 +1272,7 @@ button > span {
   .row-selected {
     background-color: var(--application-table-row-selected) !important;
   }
+
   .event-container {
     display: flex;
     align-items: center;
@@ -1348,7 +1349,7 @@ button > span {
     overflow-x: hidden;
     overflow-y: auto;
     background-color: var(--application-background-color-layer-3);
-    border-radius: 8px;    
+    border-radius: 8px;
     border: 1px solid var(--application-background-color-box-border);
     padding: 15px;
   }
@@ -1399,8 +1400,7 @@ button > span {
   opacity: 1 !important;
 }
 
-:host::ng-deep .mat-button-toggle {
-}
+:host::ng-deep .mat-button-toggle {}
 
 .mat-button-toggle-group {
   border: 1px solid whitesmoke;
@@ -1419,6 +1419,7 @@ button > span {
   position: relative;
   animation: rotate 1s linear infinite;
 }
+
 .spinner::before,
 .spinner::after {
   content: "";
@@ -1429,6 +1430,7 @@ button > span {
   border: 5px solid #fff;
   animation: prixClipFix 2s linear infinite;
 }
+
 .spinner::after {
   border-color: #3cbd7a;
   animation: prixClipFix 2s linear infinite, rotate 0.5s linear infinite reverse;
@@ -1439,6 +1441,7 @@ button > span {
   0% {
     transform: rotate(0deg);
   }
+
   100% {
     transform: rotate(360deg);
   }
@@ -1448,19 +1451,24 @@ button > span {
   0% {
     clip-path: polygon(50% 50%, 0 0, 0 0, 0 0, 0 0, 0 0);
   }
+
   25% {
     clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 0, 100% 0, 100% 0);
   }
+
   50% {
     clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 100%, 100% 100%, 100% 100%);
   }
+
   75% {
     clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 100%, 0 100%, 0 100%);
   }
+
   100% {
     clip-path: polygon(50% 50%, 0 0, 100% 0, 100% 100%, 0 100%, 0 0);
   }
 }
+
 ::ng-deep .event-popup-class {
   width: 400px !important;
   z-index: 10000000 !important;
@@ -1557,6 +1565,7 @@ button > span {
           order: 0;
           flex-grow: 0;
         }
+
         .config-data {
           margin-top: 5px;
           font-family: var(--application-primary-font-regular);
@@ -1609,12 +1618,12 @@ button > span {
   padding-left: 0px !important;
 }
 
-.ml{
+.ml {
 
   margin-left: 20px;
 }
 
-.main-div{
+.main-div {
   gap: 5px;
 }
 
@@ -1942,6 +1951,7 @@ button > span {
     gap: 0px;
     padding: 0px;
   }
+
   .vm-trip-inner-div1 {
     height: 94px;
     padding: 15px;
@@ -2028,6 +2038,7 @@ button > span {
     margin-top: -26px;
     margin-left: 100px;
   }
+
   .data-img1 {
     width: 54px;
     height: 54px;
@@ -2249,6 +2260,7 @@ button > span {
     padding: 0.6em;
     padding-left: 0px;
   }
+
   padding-top .download-btn {
     background: var(--application-primary-color) !important;
     border: 1px solid var(--secondary-button-border-color) !important;
@@ -2303,6 +2315,7 @@ button > span {
   text-align: left;
   padding-left: 10px;
 }
+
 .cal-div {
   display: flex;
   flex-direction: row;
@@ -2342,6 +2355,7 @@ button > span {
 .download-file-btn {
   background-color: var(--primary-button-background);
 }
+
 .download-file-btn:disabled {
   background-color: var(--primary-disabled-button-background);
   color: var(--primary-disabled-button-text-color);
@@ -2356,10 +2370,12 @@ button > span {
   text-align: center;
   gap: 0px;
   padding: 0px;
+
   .to-data-div-4 {
     padding-top: 20px;
     text-align: left;
     margin-left: 35px;
+
     .data-label-static {
       font-family: var(--application-primary-font-regular);
       font-style: normal;
@@ -2371,6 +2387,7 @@ button > span {
     }
   }
 }
+
 .td-div1 {
   width: 324px;
   height: 131.5px;
@@ -2379,6 +2396,7 @@ button > span {
   gap: 0px;
   padding: 0px;
 }
+
 .td-div2 {
   width: 100%;
   height: 95px;
@@ -2386,6 +2404,7 @@ button > span {
   border-radius: 8px;
   margin-left: 0px;
 }
+
 .td-div3 {
   width: 30%;
   height: 87px;
@@ -2394,6 +2413,7 @@ button > span {
   background: #212c38;
   border-radius: 8px;
 }
+
 .td-div4 {
   width: 54px;
   height: 54px;
@@ -2406,6 +2426,7 @@ button > span {
   justify-content: center;
   background-color: #202b37;
 }
+
 .td-div6 {
   background: #202b37 !important;
   border: 1px solid #6d6e70 !important;
@@ -2431,10 +2452,12 @@ button > span {
   width: 275px;
   height: 100%;
 }
+
 .td-div9 {
   width: -webkit-fill-available;
   height: 100%;
 }
+
 .td-div10 {
   display: flex;
   width: 100%;
@@ -2467,6 +2490,7 @@ button > span {
   height: 43px;
   width: 100%;
 }
+
 .f-16-mr {
   margin-right: 5px;
   min-width: auto !important;
@@ -2555,7 +2579,8 @@ button > span {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  border: 1px solid var(--application-background-color-box-border);;
+  border: 1px solid var(--application-background-color-box-border);
+  ;
   padding: 0.3em 10px;
   border-radius: 4px;
   height: 40px;
@@ -2584,22 +2609,14 @@ button > span {
 }
 
 .download-btn-new {
-  width: 100%;
-  max-width: 150px;
-  height: 40px;
-  background: transparent;
-  border: 1px solid #1c1c1c;
-  color: #1c1c1c;
-  cursor: pointer;
-  border-radius: 4px;
   display: flex;
   justify-content: center;
   font-weight: 600;
   align-items: center;
 
   .download-icon {
-    width: 16px;
-    height: 16px;
+    width: 19px;
+    height: 19px;
     margin-right: 5px;
   }
 }
@@ -2632,7 +2649,7 @@ button > span {
 
   .fault-data-row {
     margin: 0px;
-    border-bottom: 1px solid var(--application-table-row-border);    
+    border-bottom: 1px solid var(--application-table-row-border);
   }
 }
 
@@ -2686,15 +2703,22 @@ button > span {
 
 /* The fault panel */
 .fault-panel {
-  height: calc(100vh - 63px); /* Full height */
-  width: 0; /* Initial width is 0 */
-  position: fixed; /* Fixed position */
+  height: calc(100vh - 63px);
+  /* Full height */
+  width: 0;
+  /* Initial width is 0 */
+  position: fixed;
+  /* Fixed position */
   top: 63px;
   right: -45px;
-  background-color: white; /* White background */
-  box-shadow: -5px 0 5px rgba(0, 0, 0, 0.2); /* Optional shadow */
-  overflow-x: hidden; /* Disable horizontal scroll */
-  transition: 0.3s; /* Smooth transition effect */
+  background-color: white;
+  /* White background */
+  box-shadow: -5px 0 5px rgba(0, 0, 0, 0.2);
+  /* Optional shadow */
+  overflow-x: hidden;
+  /* Disable horizontal scroll */
+  transition: 0.3s;
+  /* Smooth transition effect */
   border-left: 1px solid #ddd;
   overflow-y: auto !important;
 
@@ -2743,7 +2767,8 @@ button > span {
   font-size: 0.8125rem;
   font-style: normal;
   font-weight: 400;
-  line-height: 1.5rem; /* 171.429% */
+  line-height: 1.5rem;
+  /* 171.429% */
 }
 
 .fault-data {
@@ -2751,7 +2776,8 @@ button > span {
   font-size: 1rem;
   font-style: normal;
   font-weight: 600;
-  line-height: 1.5rem; /* 150% */
+  line-height: 1.5rem;
+  /* 150% */
 }
 
 .fault-code {
@@ -2759,7 +2785,8 @@ button > span {
   font-size: 1.25rem;
   font-style: normal;
   font-weight: 700;
-  line-height: 1.875rem; /* 150% */
+  line-height: 1.875rem;
+  /* 150% */
 }
 
 .panel-content {
@@ -2770,7 +2797,7 @@ button > span {
 :host::ng-deep .popup-content-container {
   box-shadow: 0px 0px 15px 1px rgba(0, 0, 0, 0.5) !important;
   border-radius: 8px;
-  
+
   .map-popover-css {
     border-radius: 8px;
     background: var(--Neutrals-White, #FFF);
@@ -2821,13 +2848,15 @@ button > span {
   padding: 0.5em 1em;
   border-radius: 4px;
 }
+
 .download-text {
- // margin-top: 5px;
+  // margin-top: 5px;
 }
 
 .loader-cell-container {
   position: relative;
 }
+
 .loader-cell {
   margin-left: 45px;
 }
@@ -2881,7 +2910,7 @@ button > span {
 ::ng-deep .mat-datepicker-content .mat-calendar {
   border: 1px solid var(--input-border) !important;
   border-radius: 4px !important;
-  background: #ffffff !important;
+  background: red !important;
   margin: 10px 0px;
 }
 
@@ -2897,12 +2926,12 @@ button > span {
 
 ::ng-deep .mat-calendar-body-cell-content.mat-focus-indicator.mat-calendar-body-selected {
   background: var(--application-primary-color) !important;
-  color: var(--application-text-color);
+  color: var(--application-background-color-layer-1);
 }
 
 ::ng-deep .mat-calendar-body-cell.mat-calendar-body-in-range .mat-focus-indicator {
   background: var(--application-table-row-selected);
-  color: var(--application-text-color);
+  color: var(--application-background-color-layer-1);
 }
 
 ::ng-deep .mat-calendar-body-disabled .mat-focus-indicator {
@@ -2910,20 +2939,21 @@ button > span {
 }
 
 ::ng-deep .mat-calendar-body-cell-content.mat-focus-indicator {
-  color: var(--application-text-color);
+  color: var(--application-background-color-layer-1);
 }
 
 
 .date-range-picker-container-forDataExport {
-  position: relative;  
-  padding: 20px; 
+  position: relative;
+  padding: 20px;
   margin-left: 65px;
 }
+
 .date-range-picker-container {
-  position: relative;  
-  padding: 20px; 
-  
- }
+  position: relative;
+  padding: 20px;
+
+}
 
 
 
@@ -2932,64 +2962,66 @@ button > span {
   width: 225px;
 }
 
-.calendar-wrapper{
-  position: absolute; 
-    top: 70px; 
-    left: 2px;
-    z-index: 1000;
-    
+.calendar-wrapper {
+  position: absolute;
+  top: 70px;
+  left: 2px;
+  z-index: 1000;
+
 }
+
 .down {
   margin-bottom: 12px;
 }
 
 :host ::ng-deep .md-drppicker {
- // margin-left: 12px;
-    margin-top: 16px;
-   
+  // margin-left: 12px;
+  margin-top: 16px;
+
 }
 
 .with-calendar-icon-forDL {
   background: url('/assets/img/calender.svg') no-repeat right 10px center;
-  background-size: 20px; 
-  padding-right: 35px; 
+  background-size: 20px;
+  padding-right: 35px;
   margin-bottom: -10px;
   width: 175px;
   height: 40px !important;
-  border: 1px solid var(--input-border)
+  border: 1px solid var(--input-border);
+  color: #fff;
 }
 
 
 .with-calendar-icon {
   background: url('/assets/img/calender.svg') no-repeat right 10px center;
-  background-size: 20px; 
-  padding-right: 35px; 
+  background-size: 20px;
+  padding-right: 35px;
   margin-bottom: -10px;
   border: 1px solid var(--input-border)
 }
 
-.chart { 
-width: 100%;
-height: 250px;
-overflow: hidden;
-margin-bottom: -14px;
+.chart {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  margin-bottom: -14px;
 }
 
-    .cal-icon-range {
-      width: auto;
-      height: auto;
-      margin-left: 190px;
-      margin-top: -34px;
-      pointer-events: none;
-  }
+.cal-icon-range {
+  width: auto;
+  height: auto;
+  margin-left: 190px;
+  margin-top: -34px;
+  pointer-events: none;
+}
 
-    .analytics-container {
-      background-color: var(--application-background-color-layer-3);
-      border-radius: 8px;
-      border: 1px solid var(--application-background-color-box-border) !important;
-    }
+.analytics-container {
+  background-color: var(--application-background-color-layer-3);
+  border-radius: 8px;
+  border: 1px solid var(--application-background-color-box-border) !important;
+}
 
-    
+
 .chart-container {
   height: 630px;
   border-radius: 8px;
@@ -3022,10 +3054,10 @@ margin-bottom: -14px;
 //   margin-right: 710px;
 // }
 
-.link{
+.link {
   color: var(--application-primary-color);
-      text-decoration: underline;
-      cursor: pointer; 
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 
@@ -3040,6 +3072,7 @@ margin-bottom: -14px;
 .left-group {
   display: flex;
   gap: 2rem;
+  align-items: flex-start !important;
 }
 
 .filter-item {
@@ -3063,28 +3096,28 @@ margin-bottom: -14px;
 }
 
 
-.data-export-input{
+.data-export-input {
   width: 218px;
 }
 
 
-.data-export-icon{
+.data-export-icon {
   margin-left: 185px !important;
 }
 
 
-.forVehicleStatus{
+.forVehicleStatus {
   margin-top: 0px;
   margin-bottom: 16px;
   border: none;
 }
 
 
-.header-row-vehicle-status{
+.header-row-vehicle-status {
   padding: 24px 8px !important;
 }
 
-.status-value-text{
+.status-value-text {
   padding-right: 15px;
 }
 
@@ -3103,9 +3136,10 @@ margin-bottom: -14px;
   font-family: var(--application-primary-font-regular);
 }
 
-.info-icon-popup-label{
+.info-icon-popup-label {
   color: black;
 }
+
 .connection-info {
   display: flex;
   align-items: center;
@@ -3146,79 +3180,83 @@ margin-bottom: -14px;
   height: auto;
 }
 
-.download-filter-container{
+.download-filter-container {
   display: flex;
   justify-content: space-between;
 }
 
 
-.main-div{
+.main-div {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
 }
 
 
-.active-faults-parent{
+.active-faults-parent {
   display: flex;
   justify-content: space-between;
 }
 
-.active-faults-left{
+.active-faults-left {
   display: flex;
   justify-content: space-between;
   width: 70%;
 }
 
 
-@media (min-width:1903px){
-  .active-faults-left{
+@media (min-width:1903px) {
+  .active-faults-left {
     width: 48%;
   }
-  .search-container-parent{
+
+  .search-container-parent {
     width: 27%;
   }
 }
 
-@media (min-width:2400px){
-  .active-faults-left{
+@media (min-width:2400px) {
+  .active-faults-left {
     width: 35%;
   }
 }
 
 @media (max-width: 1746px) {
-  .active-faults-left{
+  .active-faults-left {
     width: 54%;
   }
 }
 
 @media (max-width: 1690px) {
-  .download-filter-container{
+  .download-filter-container {
     width: 100%;
   }
-  .ml{
+
+  .ml {
     margin-left: 5px;
   }
-  .search-bar-container{
+
+  .search-bar-container {
     width: 100%;
     display: flex;
     justify-content: flex-end;
   }
 
-  .active-faults-left{
+  .active-faults-left {
     width: 80%;
   }
 }
 
-.download-btn-width{
+.download-btn-width {
   width: 150px;
 }
 
 @media screen and (max-width: 1537px) {
-  .title-text{
+  .title-text {
     font-size: 0.8rem !important;
   }
-  .value-text{
+
+  .value-text {
     font-size: 0.8rem !important;
   }
 }
