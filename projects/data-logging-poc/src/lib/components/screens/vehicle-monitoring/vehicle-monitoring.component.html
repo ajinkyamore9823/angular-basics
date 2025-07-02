@@ -339,7 +339,7 @@
                 </div>
                 <div class="mb-2 ml">
                   <div class="h-40">
-                  <app-select-search  #configType id="configType"
+                  <app-select-search-poc  #configType id="configType"
                   [dropdownName]="'Default'"
                   [key]="'configType'"
                   [options]="configTypeList"
@@ -351,19 +351,19 @@
                   [showSelectAll]="false"
                   [showLabel]="true"
                 >
-                </app-select-search>
+                </app-select-search-poc>
                   </div>
                 </div>
                 <div class="mb-2 ml download-btn-width">
-                  <button class="download-btn-new h-40"  (click)="downloadDataLogger();">
-                    <img [src]="'img/download-poc.svg' | assetUrl" class="download-icon" alt="" />
+                  <button class="download-btn-new kamp-secondary-button-with-border"  (click)="downloadDataLogger();">
+                    <img [src]="'img/Download.svg' | assetUrl" class="download-icon" alt="" />
                     <span class="download-text">Download</span>
                   </button>
                 </div> 
               </div>
               <!-- <div class="col-md-3 mb-2">
                 <button class="download-btn-new btn-new"  (click)="downloadDataLogger();">
-                  <img [src]="'img/download-poc.svg' | assetUrl" class="download-icon" alt="" />
+                  <img [src]="'img/Download.svg' | assetUrl" class="download-icon" alt="" />
                   <span class="download-text">Download</span>
                 </button>
               </div>  -->
@@ -475,8 +475,8 @@
                   </div>
                 </div>
                 <div class="pd-r-0 mb-2 filter-item">
-                  <button  class="download-btn-new btn-new"  (click)="downloadActiveFaults();">
-                    <img [src]="'img/download-poc.svg' | assetUrl" class="download-icon" alt="" />
+                  <button  class="download-btn-new kamp-secondary-button-with-border"  (click)="downloadActiveFaults();">
+                    <img [src]="'img/Download.svg' | assetUrl" class="download-icon" alt="" />
                     <span class="download-text">Download</span>
                   </button>
                 </div>
@@ -608,8 +608,8 @@
                     </div>
                   </div>
                   <div class="pd-r-0  mb-2 filter-item">
-                    <button  class="download-btn-new btn-new"  (click)="downloadEventsDetails();">
-                      <img [src]="'img/download-poc.svg' | assetUrl" class="download-icon" alt="" />
+                    <button  class="download-btn-new kamp-secondary-button-with-border"  (click)="downloadEventsDetails();">
+                      <img [src]="'img/Download.svg' | assetUrl" class="download-icon" alt="" />
                       <span class="download-text">Download</span>
                     </button>
                   </div>
@@ -727,8 +727,8 @@
                 </div>
               </div>
               <div class="pd-r-0 mb-2 filter-item">
-                <button  class="download-btn-new btn-new" (click)="downloadUds();">
-                  <img [src]="'img/download-poc.svg' | assetUrl" class="download-icon" alt="" />
+                <button  class="download-btn-new kamp-secondary-button-with-border" (click)="downloadUds();">
+                  <img [src]="'img/Download.svg' | assetUrl" class="download-icon" alt="" />
                   <span class="download-text">Download</span>
                 </button>
               </div> 
@@ -835,8 +835,8 @@
                 </div>
               </div>
               <div class="pd-r-0 mb-2 filter-item">
-                <button  class="download-btn-new btn-new" (click)="downloadFaultHistoryDetails();">
-                  <img [src]="'img/download-poc.svg' | assetUrl" class="download-icon" alt="" />
+                <button  class="download-btn-new kamp-secondary-button-with-border" (click)="downloadFaultHistoryDetails();">
+                  <img [src]="'img/Download.svg' | assetUrl" class="download-icon" alt="" />
                   <span class="download-text">Download</span>
                 </button>
               </div>

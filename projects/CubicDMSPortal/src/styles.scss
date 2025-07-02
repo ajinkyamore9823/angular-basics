@@ -19,6 +19,7 @@
 // @import '~@swimlane/ngx-datatable/themes/material.scss';
 
  @import 'ngx-org-chart/_theming.scss';
+ @import './plugin/ngx-calender.scss';
 @import './assets/kamp-theme-folder/kamp-theme-variable.scss';
 @import './styles_ECU.scss';
 
@@ -328,6 +329,7 @@ body {
 
 .form-control:focus{
   box-shadow: var(--input-border-focus-color) !important;
+  color: var(--input-text-color) !important;
 }
 
 input:focus{

@@ -19,4 +19,8 @@
     width: 100%;
   }
 
+  .search-input:focus {
+    box-shadow: none !important;
+  }
+
 }

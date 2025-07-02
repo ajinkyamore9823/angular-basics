@@ -176,7 +176,7 @@
 // }
 .selected-card {
  color: var(--application-text-color) !important;
- background-color: var(--selected-card-background-color);
+ background-color: var(--selected-card-background-color) !important;
 }
 // .offline-card {
 //   background-color: var(--disconnected-card-background-color); // TODO: Offline card color
@@ -404,6 +404,7 @@ img{
     border-radius: 8px;
     margin-bottom: 5%;
     box-shadow: 0 0 5px #0006;
+    background: #293746;
   }
 
   .mat-card-header {
