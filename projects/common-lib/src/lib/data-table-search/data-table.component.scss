@@ -169,7 +169,7 @@ p {
 
 .wrap-text {
   display: inline-block;
-  max-width: 200px; /* set your desired max width */
+  max-width: 100%; /* set your desired max width */
   white-space: nowrap; /* allow wrapping */
   word-wrap: break-word; /* break long words */
   overflow: hidden;
