@@ -59,19 +59,19 @@
    // jscpd:ignore-start
  */
 .roles-select-wrapper {
-  display: block;
-  border: 1px solid var(--application-primary-color);
-  //box-shadow: 0 0 30px 0 #c1d82F33;
-  border-radius: 20px;
-  max-width: 550px;
-  position: absolute;
-  top: 30%;
-  left: 0;
-  background-color: #202e38;
-  z-index: 1000;
-  right: 0;
-  margin: 0 auto;
-  max-height: 300px;
+ display: block;
+ border: 1px solid var(--application-primary-color);
+ box-shadow: 0 0 30px 0 #c1d82F33;
+ border-radius: 20px;
+ max-width: 550px;
+ position: absolute;
+ top: 30%;
+ left: 0;
+ background-color: #202e38;
+ z-index: 1000;
+ right: 0;
+ margin: 0 auto;
+ max-height: 300px;
 
   .roles-select-header {
     display: flex;
@@ -172,15 +172,15 @@ select>option {
 
 
 .error-title {
-  font-family: var(--application-primary-font-bold);
-  font-size: 16px;
-  color: var(--popup-error-message);
+ font-family: var(--application-primary-font-bold);
+ font-size: 16px;
+ color: #DF1E16;
 }
 
 .success-title {
-  font-family: var(--application-primary-font-bold);
-  font-size: 16px;
-  color: var(--application-primary-color);
+ font-family: var(--application-primary-font-bold);
+ font-size: 16px;
+  color: #F7A700;
 }
 
 .regular-title {
@@ -251,13 +251,13 @@ select>option {
 
 
 .kamp-success-popup-class {
-  border: 1px solid var(--popup-border-color);
-  //box-shadow: 0 0 30px 0 #c1d82F33;
+  border: 1px solid var(--application-primary-color);
+ box-shadow: 0 0 30px 0 #c1d82F33;
 }
 
 .kamp-error-popup-class {
-  border: 1px solid var(--popup-border-color);
-  //box-shadow: 0 0 30px 0 #C0110933;
+  border: 1px solid #C01109;
+  box-shadow: 0 0 30px 0 #C0110933;
 }
 
 .notes-width {
@@ -328,12 +328,12 @@ select>option {
 
 .kamp-success-popup-class,
 .kamp-error-popup-class {
-  padding: 30px;
-  font-size: 15px;
-  background: var(--popup-background-color);
-  color: var(--application-text-color);
-  border-radius: 8px;
-  min-height: 266px;
+ padding: 30px;
+ font-size: 15px;
+ background: var(--application-background-color-layer-3);
+ color: var(--application-text-color);
+ border-radius: 8px;
+ min-height: 266px;
 
   .popup-container {
     position: relative;
@@ -386,9 +386,18 @@ select>option {
 }
 
 .kamp-confirmation-popup-class {
+  padding: 24px;
+  background: var(--application-background-color-layer-3);
+  color: white;
+  border-radius: 8px;
+  min-width: 450px;
+  max-height: 57vh;
+  overflow: auto;
   border: 1px solid var(--application-primary-color);
   box-shadow: 0px 0px 32px 8px rgba(0, 151, 255, 0.32);
-}
+  position: relative;
+  max-width: 40vw;
+  overflow: auto;
 
 .kamp-confirmation-popup-class {
   padding: 24px;
@@ -435,11 +444,11 @@ select>option {
   }
 
 
-  .confirmation-popup-footer {
-    justify-content: flex-end;
-    display: flex;
-    column-gap: 16px;
-  }
+ .confirmation-popup-footer {
+   justify-content: flex-end;
+   display: flex;
+   column-gap: 16px;
+ }
 
 }
 
@@ -520,7 +529,7 @@ table.mat-table td {
 
 .table-confirmation-popup-class {
   padding: 18px;
-  background: var(--popup-background-color);
+  background: var(--application-background-color-layer-3);
   color: var(--application-text-color);
   border-radius: 8px;
   width: 600px;
@@ -564,7 +573,7 @@ table.mat-table td {
   .confirmation-popup-footer {
     justify-content: flex-end;
     display: flex;
-    //  column-gap: 16px;
+    column-gap: 16px;
   }
 
 }
@@ -589,17 +598,17 @@ table.mat-table td {
 }
 
 .kamp-loading-popup-class {
-  padding: 30px;
-  background: var(--popup-background-color);
-  color: var(--application-text-color);
-  border-radius: 8px;
-  min-width: 450px;
-  max-height: 50vh;
-  overflow: auto;
-  border: 1px solid var(--popup-border-color);
-  //box-shadow: 0 0 30px 0 #c1d82F33;
-  position: relative;
-  max-width: 50vw;
+ padding: 30px;
+ background: var(--application-background-color-layer-3);
+ color: var(--application-text-color);
+ border-radius: 8px;
+ min-width: 450px;
+ max-height: 50vh;
+ overflow: auto;
+ border: 1px solid var(--popup-border-color);
+ box-shadow: 0 0 30px 0 #c1d82F33;
+ position: relative;
+ max-width: 50vw;
 
   .center-align-div {
     display: flex;
