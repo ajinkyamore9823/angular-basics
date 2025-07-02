@@ -383,7 +383,7 @@ export class ConfigTableViewComponent implements OnInit {
           });
           this.dataSource1 = this.content; // Stored for sorting
           this.PAGES = data.totalPages;
-          this.totalPackage = this.content.length;
+          this.totalPackage = data.totalElements;
           this.spinnerService.hide();
         },
         (error) => {
@@ -425,7 +425,7 @@ export class ConfigTableViewComponent implements OnInit {
           });
           this.dataSource1 = this.content; // Stored for sorting
           this.PAGES = data.totalPages;
-          this.totalPackage = this.content.length;
+          this.totalPackage = data.totalElements;
         },
         (error) => {
           this.fetchingData = false;
