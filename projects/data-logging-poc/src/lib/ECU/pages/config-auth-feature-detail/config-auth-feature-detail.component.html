@@ -180,18 +180,20 @@
         </form>
       </div>
 
-      <div tabContent2 style="height: 100%">
+      <div tabContent2 class="tab2-view">
         <!-- ag grid component for angular-->
-        <ag-grid-angular
-          [autoSizeStrategy]="autoSizeStrategy"
-          style="width: 100%; height: 100%; border: none"
-          class="ag-theme-quartz"
-          [gridOptions]="gridOptions"
-          [suppressMovableColumns]="true"
-          [tooltipShowDelay]="tooltipShowDelay"
-          (gridReady)="onGridReady($event)"
-          (sortChanged)="onSortChanged($event)"
-        />
+        <div style="height: 92%;">
+          <ag-grid-angular
+            [autoSizeStrategy]="autoSizeStrategy"
+            style="width: 100%; height: 100%; border: none"
+            class="ag-theme-quartz"
+            [gridOptions]="gridOptions"
+            [suppressMovableColumns]="true"
+            [tooltipShowDelay]="tooltipShowDelay"
+            (gridReady)="onGridReady($event)"
+            (sortChanged)="onSortChanged($event)"
+          />
+        </div>
         <!-- Pagination for changelog -->
         <app-pagination
           [totalItems]="totalChangeLogs"

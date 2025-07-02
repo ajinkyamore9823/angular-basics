@@ -5,8 +5,8 @@ export const environment = {
   cumminsUrl: 'https://digitalplatform-backend.azurefd.net/services',
 
   baseUrl:
-    'https://ceappcumminsdev.orangeriver-3406fac3.centralus.azurecontainerapps.io',
-  blobAccount: 'npbud37fc69b55c183ca.blob.core.windows.net',
+    'https://cekpitappdemo.victoriousforest-bcb03736.centralus.azurecontainerapps.io',
+  blobAccount: 'sakampdemocentindia01.blob.core.windows.net',
   containerName: 'data-logger-ecu-config',
   textSelection: true,
 };

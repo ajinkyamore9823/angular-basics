@@ -1,6 +1,6 @@
 /** css added for card container */
 .card-container {
-  height: calc(100vh - 122px);
+  height: calc(100vh - 190px);
   padding: 10px 20px;
 }
 
@@ -14,4 +14,11 @@
   margin-top: -20px;
   gap: 10px;
   z-index: 10;
+}
+
+.tab2-view {
+  height: 100%;
+  border: 1px solid var(--input-border);
+  padding: 10px;
+  border-radius: 8px;
 }

@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, Subscription } from 'rxjs';
-import { ConfigDataService } from './config-data.service';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 export enum ToastType {
   Success = 'success',
@@ -31,9 +30,6 @@ export class ToastService {
     new BehaviorSubject<ToastMessage | null>(null);
   public toast$: Observable<ToastMessage | null> =
     this.toastSubject.asObservable();
-  icons: any;
-  constructor(private dataSharingService: ConfigDataService) {}
-  private configDataSubscription: Subscription;
 
   /**
    *
@@ -43,23 +39,18 @@ export class ToastService {
     title: string,
     message: string,
     type: ToastType = ToastType.Success,
-    inputValue?: string,
+    inputValue?: string
   ) {
-    this.configDataSubscription =
-      this.dataSharingService?.sharedData$?.subscribe((data) => {
-        this.icons = data?.['assets_icon'];
-      });
-
     let icon;
     switch (type) {
       case ToastType.Success:
-        icon = this.icons?.success;
+        icon = "img/success.svg";
         break;
       case ToastType.Warning:
-        icon = this.icons?.warning;
+        icon = "img/warning.svg";
         break;
       case ToastType.Error:
-        icon = this.icons?.error;
+        icon = "img/error.svg";
         break;
     }
     const toast: ToastMessage = { title, message, type, icon, inputValue };

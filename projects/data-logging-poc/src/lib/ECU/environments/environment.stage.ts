@@ -2,10 +2,11 @@ export const environment = {
   production: true,
 
   /** base url for service*/
-  cumminsUrl: 'https://digitalplatform-stg-backend.azurefd.net/services',
+  cumminsUrl: 'https://digitalplatform-backend.azurefd.net/services',
 
-  baseUrl: 'https://ceappcumminsstage.gentleocean-e27fb01b.centralus.azurecontainerapps.io',
-  blobAccount: 'digitalplatform-uat-storage-caehc5cvezagfacr.a03.azurefd.net',
+  baseUrl:
+    'https://cekpitappdemo.victoriousforest-bcb03736.centralus.azurecontainerapps.io',
+  blobAccount: 'sakampdemocentindia01.blob.core.windows.net',
   containerName: 'data-logger-ecu-config',
   textSelection: true,
 };
