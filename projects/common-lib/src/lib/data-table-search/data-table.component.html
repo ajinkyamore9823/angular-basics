@@ -57,10 +57,10 @@
 				  </mat-menu>
 
 
-				  <mat-menu #appMenu="matMenu" xPosition="before">
+				  <mat-menu class="trip-filter-box-menu"  #appMenu="matMenu" xPosition="before">
 					<ng-template matMenuContent let-name="name">
 					  <button mat-menu-item *ngFor="let option of campaignTypeOptions; let i = index" 
-						[ngClass]="{'menu-border-css': i !== campaignTypeOptions.length-1, 'selected-menu': selectedCampaignType == option}" 
+						[ngClass]="{'menu-border-css': i !== campaignTypeOptions.length-1, 'selected-item': selectedCampaignType == option}" 
 						(click)="onCampaignTypeChange(option)">{{option}}</button>
 					</ng-template>
 				  </mat-menu>
@@ -609,6 +609,7 @@
 					</button>
 					<mat-form-field *ngIf="i > 0 && isSearchable(column) && column.header != 'OTA-TCU'" appearance="outline">
 						<input matInput [placeholder]="'Search '+column.header" 
+							class="collapsible-search-input"
 							[(ngModel)]="filtersModel[getColumnIndex(column)]"
 							(input)="onSearchInputChange(getColumnIndex(column), $event.target.value,column)">
 						<!-- <mat-hint *ngIf="filtersModel[getColumnIndex(column)] && filtersModel[getColumnIndex(column)].length > 0 && filtersModel[getColumnIndex(column)].length < MIN_SEARCH_LENGTH">
