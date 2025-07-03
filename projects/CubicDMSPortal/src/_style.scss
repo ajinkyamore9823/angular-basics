@@ -435,7 +435,7 @@ input:checked + .slider:before {
 .on, .off
 {
   color: white;
-  position: absolute;
+  // position: absolute;
   transform: translate(-50%,-50%);
   top: 52%;
   left: 35%;
