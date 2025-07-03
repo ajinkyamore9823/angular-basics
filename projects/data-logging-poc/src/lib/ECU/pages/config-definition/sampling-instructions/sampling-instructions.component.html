@@ -231,7 +231,7 @@
             </div>
           </div>
 
-          <div *ngIf="selectedTriggerType && selectedTriggerType.value === 'EVENT_BASED'">
+          <div *ngIf="selectedTriggerType && selectedTriggerType.value === EVENT_BASED">
             <div class="form-input">
               <label class="txtColorBlack" for="preEvSamplingDuration"
                 >{{ "samplingInst.preEvSamplingDuration" | translate }}
@@ -319,7 +319,7 @@
 
         <div class="container-width100">
           <!-- select component-->
-          <div *ngIf="selectedTriggerType && selectedTriggerType.value === 'EVENT_BASED'">
+          <div *ngIf="selectedTriggerType && selectedTriggerType.value === EVENT_BASED">
             <div class="select-dropdown">
               <app-kpit-select
                 [options]="prePostDurationUnits"

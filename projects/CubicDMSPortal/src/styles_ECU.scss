@@ -824,11 +824,11 @@ $scroll-hover: #a4a4a4;
   }
 
   .borderGray2px {
-    border: 2px solid $borderClrDefault !important;
+    border: 2px solid $btnColor1 !important;
   }
 
   .active-page {
-    background-color: $borderClrHover !important;
+    background-color: $btnColor1 !important;
     color: $white !important;
   }
 
@@ -870,7 +870,7 @@ $scroll-hover: #a4a4a4;
 
   .spinner-loading {
     border: 0.5vw solid $white !important;
-    border-top-color: $borderClrHover !important;
+    border-top-color: $btnColor1 !important;
   }
 
   .custom-ngbPopover {
