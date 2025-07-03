@@ -8,6 +8,7 @@ import { PaginationComponent } from 'common-lib';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { UserAuthorityPaccarPoc } from 'common-lib';
 
+
 @Component({
   selector: 'lib-campaign-list-screen',
   templateUrl: './campaign-list-screen.component.html',
