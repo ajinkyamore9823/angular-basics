@@ -190,7 +190,6 @@ export class NetworkDataSelectionComponent
       this.screenName = BreadcrumbConstants?.screenTitles?.CONFIG_DEF_NETWORK;
       this.setTableDef();
       this.getConfigDetail();
-      this.getConfig();
     });
     this.subscriptionList.push(sub);
   }
@@ -226,107 +225,106 @@ export class NetworkDataSelectionComponent
     }
   }
   /**  method to set ag grid table column definition  */
-  setColDef(shared: any) {
-    const data = shared?.['networkDataSelectionHeaders']?.map((i: any) => {
-      const data = i;
-      data.title = this.translateService.instant(i?.title);
-      return data;
+ setColDef(shared: any) {
+  const colData =  shared?.['networkDataSelectionHeaders']
+    const dataPromise = Promise.all(
+      (colData || []).map(async (i: any) => {
+        const data = { ...i };
+        data.title = await this.translateService.get(i?.title).toPromise();
+        return data;
+      })
+    );
+
+    dataPromise.then((data) => {
+      this.tableHeader = data;
+      this.tableMenus = data;
+      const cellRules = {
+        'rag-red': (params: any) => this.isSaveAttempted && !params.value,
+      };
+      const columns = [
+        {
+          headerName: '',
+          field: 'select',
+          flex: 0.5,
+          checkboxSelection: true,
+          hide: false,
+          sortable: false,
+          resizable: false,
+          headerComponent: CheckboxComponent,
+          headerComponentParams: {
+            checked: this.selectAll,
+            disabled: false,
+            onHeaderCheckboxToggle: (checked: boolean) =>
+              this.onCheckboxChanged(checked),
+          },
+        },
+        {
+          headerName: data && data[1]?.title,
+          field: 'longName',
+          flex: 2,
+          unSortIcon: true,
+          hide: false,
+        },
+        {
+          headerName: data && data[2]?.title,
+          field: 'unit',
+          flex: 1,
+          unSortIcon: true,
+          hide: false,
+        },
+        {
+          headerName: data && data[3]?.title,
+          field: 'type',
+          flex: 1,
+          unSortIcon: true,
+          hide: false,
+        },
+        {
+          headerName: data && data[4]?.title,
+          field: 'sourceAddressCanId',
+          flex: 1,
+          unSortIcon: true,
+          hide: false,
+        },
+        {
+          headerName: data && data[5]?.title,
+          field: 'spnSignalValues',
+          flex: 1,
+          unSortIcon: true,
+          hide: false,
+        },
+        {
+          headerName: data && data[6]?.title,
+          field: 'pgnValue',
+          flex: 1,
+          unSortIcon: true,
+          hide: false,
+        },
+        {
+          headerName: data && data[7]?.title,
+          field: 'periodicityTime',
+          flex: 1,
+          editable: false,
+          unSortIcon: true,
+          cellEditor: 'agNumberCellEditor',
+          hide: false,
+          cellEditorParams: {
+            precision: 0,
+          },
+          cellClassRules: cellRules,
+          resizable: false,
+        },
+        {
+          headerName: data && data[8]?.title,
+          field: 'classification',
+          flex: 1,
+          unSortIcon: true,
+          hide: false,
+        },
+      ];
+      this.gridOptions.columnDefs = columns
+      this.gridApi?.setGridOption('columnDefs', columns);
     });
-    this.tableHeader = data;
-    this.tableMenus = data;
-    const cellRules = {
-      'rag-red': (params: any) => this.isSaveAttempted && !params.value,
-    };
-    const columns = [
-      {
-        headerName: '',
-        field: 'select',
-        flex: 0.5,
-        checkboxSelection: true,
-        hide: false,
-        sortable: false,
-        resizable: false,
-        headerComponent: CheckboxComponent,
-        headerComponentParams: {
-          checked: this.selectAll,
-          disabled: false,
-          onHeaderCheckboxToggle: (checked: boolean) =>
-            this.onCheckboxChanged(checked),
-        },
-      },
-      {
-        headerName: data && data[1]?.title,
-        field: 'longName',
-        flex: 2,
-        unSortIcon: true,
-        hide: false,
-        // comparator: AgGridUtils.customComparator,
-      },
-      {
-        headerName: data && data[2]?.title,
-        field: 'unit',
-        flex: 1,
-        unSortIcon: true,
-        hide: false,
-        // comparator: AgGridUtils.customComparatorSymbols,
-      },
-      {
-        headerName: data && data[3]?.title,
-        field: 'type',
-        flex: 1,
-        unSortIcon: true,
-        hide: false,
-        // comparator: AgGridUtils.customComparator,
-      },
-      {
-        headerName: data && data[4]?.title,
-        field: 'sourceAddressCanId',
-        flex: 1,
-        unSortIcon: true,
-        hide: false,
-        // comparator: AgGridUtils.customComparator,
-      },
-      {
-        headerName: data && data[5]?.title,
-        field: 'spnSignalValues',
-        flex: 1,
-        unSortIcon: true,
-        hide: false,
-        // comparator: AgGridUtils.numberComparator,
-      },
-      {
-        headerName: data && data[6]?.title,
-        field: 'pgnValue',
-        flex: 1,
-        unSortIcon: true,
-        hide: false,
-        // comparator: AgGridUtils.numberComparator,
-      },
-      {
-        headerName: data && data[7]?.title,
-        field: 'periodicityTime',
-        flex: 1,
-        editable: false, // make it editable to true
-        unSortIcon: true,
-        cellEditor: 'agNumberCellEditor',
-        hide: false,
-        cellEditorParams: {
-          precision: 0,
-        },
-        cellClassRules: cellRules,
-        resizable: false,
-        // comparator: AgGridUtils.numberComparator,
-      },
-      {
-        headerName: data && data[8]?.title,
-        field: 'classification',
-        flex: 1,
-        unSortIcon: true,
-        hide: false,
-        // comparator: AgGridUtils.customComparator,
-      },
-    ];
-    this.gridOptions.columnDefs = columns;
   }
 
   onCheckboxChanged(event: boolean) {
@@ -490,6 +488,7 @@ export class NetworkDataSelectionComponent
   /**  method to set gridAPI when grid is ready. */
   onGridReady(params: any) {
     this.gridApi = params.api;
+    this.getConfig()
     this.getAllSignals();
   }
 

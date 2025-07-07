@@ -258,15 +258,16 @@ export class SimpleEventComponent implements OnInit, DirtyComponent, OnDestroy {
           subTitle: data?.['modalConstants']?.addSamplingSubEvent,
         };
 
-        const tableHead = data?.['simpleEventTableHead']?.map((i: string) =>
-          this.translationService.instant(i),
-        );
+         let tableHead  = [];
+         this.translationService.get(data['simpleEventTableHead']).subscribe((translations: any) => {
+          tableHead = data['simpleEventTableHead'].map((key: string) => translations[key]);
+        });
 
         this.setGridDef(tableHead);
 
-        this.signalTableHead = data?.['simpleEventSignalTableHead']?.map(
-          (i: string) => this.translationService.instant(i),
-        );
+        this.translationService.get(data['simpleEventSignalTableHead']).subscribe((translations: any) => {
+           this.signalTableHead= data['simpleEventSignalTableHead'].map((key: string) => translations[key]);
+        });
       });
   };
   /**

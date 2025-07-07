@@ -169,9 +169,9 @@ export class ConfigAuthFeatureDetailComponent
       this.dataSharingService?.sharedData$?.subscribe((data) => {
         this.assetsIcon = data?.['assets_icon'];
         this.modalButtons = data?.['modalButtons'];
-        this.tableHead = data['configAuthTableHead']?.map((i: string) =>
-          this.translationService.instant(i),
-        );
+        this.translationService.get(data['configAuthTableHead']).subscribe((translations: any) => {
+          this.tableHead = data['configAuthTableHead'].map((key: string) => translations[key]);
+        });
       });
   };
   /**
