@@ -921,7 +921,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
         this.configVehicleMonitoringResourceService.getEfficencyUsingGET(this.selectedVehicle.vin).subscribe({
           next: (efficiencyRes) => {
-            console.log('Efficiency:', efficiencyRes);
+            
 
             // Update Efficiency in vehicleStatusHeaderRowSecond
             this.vehicleStatusHeaderRowSecond.forEach((data) => {
@@ -3182,7 +3182,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.isAllSelected()
       ? this.selection.clear()
       : rowsToSelect.forEach((row) => this.selection.select(row));
-    console.log("this.selection - ", this.selection);
 
     if(this.selection.selected.length>this.dataLoggerLimit){
       const rowsTOUnSelect = this.dataLoggerContent.slice(this.dataLoggerLimit);
@@ -3205,8 +3204,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   signalClick(row) {
 
-    console.log(this.selection);
-    console.log(row);
     
     const foundSignal = this.selection.selected.find(signal => signal.data.signalName === row.data.signalName);
 
@@ -3516,7 +3513,6 @@ checkIsAllSelected(){
   dateRangeChanges(exportType) {
     const dateRangeValue = exportType == 'gps'?this.dateRangeGPS:this.dateRange;
     if (!dateRangeValue || !dateRangeValue.startDate || !dateRangeValue.endDate) {
-      console.log("Invalid Date Range: startDate or endDate is missing");
       return;
     }
 
@@ -3536,7 +3532,6 @@ checkIsAllSelected(){
     }
 
     if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
-      console.log("Invalid Dates: startDate or endDate is not a valid Date", startDate, endDate);
       return;
     }
 
@@ -3727,7 +3722,6 @@ checkIsAllSelected(){
 
   }
   clearChartData() {
-    console.log("clearingg")
     this.dualChartDistanceData = [];
     this.dualChartPowerData = [];
     this.lineChartData = [];
@@ -3917,7 +3911,6 @@ checkIsAllSelected(){
 
     this.configVehicleMonitoringResourceService.getCalculatedDataUsingPOST(payLoadForLine).subscribe(
       (data: CalculatedKpiDTO[]) => {
-        console.log("power_consumed_per_miles")
 
         this.lineChartData = data.map(item => ({
           x: new Date(item.calculatedAt).getTime(),
@@ -3945,7 +3938,6 @@ checkIsAllSelected(){
           x: new Date(item.calculatedAt).getTime(),
           y: item.value
         }));
-        console.log('Fetched total power consumption data:', this.dualChartPowerData);
         this.renderDualAxisChart();
 
       },
@@ -3967,7 +3959,6 @@ checkIsAllSelected(){
           x: new Date(item.calculatedAt).getTime(),
           y: item.value
         }));
-        console.log('Fetched total power consumption data:', this.dualChartDistanceData);
         this.renderDualAxisChart();
       },
 
@@ -4082,7 +4073,6 @@ checkIsAllSelected(){
 
 
   getSearchPagination(event){
-    console.log(event)
 
     this.dropdownValues = {
       accleramodel:event?.accleramodel || '',
@@ -4103,7 +4093,6 @@ checkIsAllSelected(){
   }
   onSingleCheckboxClicked(event){
 
-    console.log('checkarun',event)
     this.signalClick(event)
 
   }
@@ -4111,7 +4100,6 @@ checkIsAllSelected(){
   onSelectAllCheckboxClicked(event){
 
    this.isSelectedAll=event
-   console.log('isSelectedAll-afterallselected',this.isSelectedAll),
    this.checkSelectedItem()
 
 }
