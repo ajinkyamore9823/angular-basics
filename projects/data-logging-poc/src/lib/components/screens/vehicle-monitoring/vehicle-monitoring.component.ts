@@ -3205,6 +3205,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   signalClick(row) {
 
+    console.log(this.selection);
+    console.log(row);
+    
     const foundSignal = this.selection.selected.find(signal => signal.data.signalName === row.data.signalName);
 
     if (foundSignal) {

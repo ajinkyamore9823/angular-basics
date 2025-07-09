@@ -113,6 +113,7 @@ export * from './lib/pipes/truncate.pipe';
 export * from './lib/pipes/dateFormat.pipe';
 export * from './lib/pipes/safehtml.pipe';
 export * from './lib/atoms/calender/calender.component';
+export * from './lib/atoms/calender-poc/calender-poc.component';
 export * from './lib/directives/dnd.directive'
 export * from './lib/select-search/select-search/select-search.component';
 export * from './lib/device-card/device-card.component';

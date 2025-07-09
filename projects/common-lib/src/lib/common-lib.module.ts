@@ -126,6 +126,7 @@ import { DropdownPocComponent } from './dropdown-poc/dropdown.component';
 import { SelectSearchPocComponent } from './select-search-poc/select-search/select-search.component';
 import { SearchbarPocComponent } from './atoms/searchbar-poc/searchbar.component';
 import { MatBadgeModule } from '@angular/material/badge';
+import { CalenderPocComponent } from './atoms/calender-poc/calender-poc.component';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -209,6 +210,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     AlertMessageComponent,
     NestedTableComponent,
     CalenderComponent,
+    CalenderPocComponent,
     DndDirective,
     SelectSearchComponent,
     SelectSearchPocComponent,
@@ -338,6 +340,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     DateFormatPipe,
     SafeHtmlPipe,
     CalenderComponent,
+    CalenderPocComponent,
     CalenderRangePickerComponent,
     DndDirective,
     SelectSearchComponent,

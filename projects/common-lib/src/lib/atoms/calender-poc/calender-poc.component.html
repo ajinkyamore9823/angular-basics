@@ -1,0 +1,61 @@
+<div class="calendar-wrapper" *ngIf="showCal">
+  <div class="calendar-inner-wrapper">
+    <div class="calender-title">
+      <div class="d">
+        <div class="m-05">
+          {{ month() }}
+        </div>
+        <div>
+          {{ year() }}
+        </div>
+      </div>
+      <div>
+        <button class="calender-btn" (click)="onPrev()">
+          <
+        </button>
+        <button class="calender-btn" (click)="onNext()">
+          >
+        </button>
+      </div>
+    </div>
+    <div class="calender-row">
+      <span class="calender-week-cell" *ngFor="let weekday of weekdayshort">
+        {{ weekday }}
+      </span>
+    </div>
+    <div>
+      <div class="calender-row" *ngFor="let row of rows; let i = index;">
+        <ng-container *ngFor="let cell of row;let j = index;">
+          <div class="calender-cell" (click)="onDaySelect(cell)" *ngIf="!cell.prev"
+            [class.active]="cell.diff(currentDay) == 0 || cell.diff(selectedDay) == 0 " 
+            [class.disabled]="getInvalidDate(cell)">
+            {{ displayDate(cell) }}
+          </div>
+          <ng-container *ngIf="cell.prev">
+            <div class="calender-cell disabled">
+              {{ cell.date }}
+            </div>
+          </ng-container>
+        </ng-container>
+        <ng-container *ngIf="row.length < 7">
+          <div class="calender-cell disabled" *ngFor="let item of lastBlanks(row)">
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="!timeHide" class="ngx-timepicker-field-example setMrgn">
+    <ngx-timepicker-field [controlOnly]="true" [(ngModel)]="selectedTime"></ngx-timepicker-field>
+  </div> 
+  <div class="calendar-bottom-wrapper" *ngIf="!viewOnly">
+    <p>
+      {{ description }}
+    </p>
+    <div class="bottom-btn-div">
+      <app-button color='secondary' (click)="onCancleClicked()">CANCEL</app-button>
+      <div class="p-2"></div>
+      <app-button (click)="afterDateSaved()">SAVE</app-button>
+    </div>
+  </div>
+</div>
+

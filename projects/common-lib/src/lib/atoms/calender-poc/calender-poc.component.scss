@@ -1,0 +1,163 @@
+.calendar-wrapper {
+  border: var(--application-primary-color) 1px solid;
+  border-radius: 8px;
+  background-color: var(--application-background-color-layer-3);
+  width: 350px;
+  box-shadow: 0 35px 40px 0 rgba(255, 164, 0, 0.07);
+
+  .calendar-inner-wrapper {
+    padding: 1em;
+    height: 300px;
+    width: 350px;
+  }
+
+  .calendar-bottom-wrapper {
+    padding: 1em;
+    border-top: 1px solid #FFF;
+    height: 125px;
+  }
+
+}
+::ng-deep .ngx-timepicker-control{
+  color: var(--application-text-color);
+  width: 68px !important;
+  height: 35px !important;
+}
+::ng-deep .ngx-timepicker-control__arrows{
+  right: 6px !important;  
+}
+::ng-deep .ngx-timepicker-control__arrow{
+  color: #7b7b7b !important;
+}
+::ng-deep .period-selector__button--active{
+  color: #7b7b7b !important;
+}
+::ng-deep .period-control__arrow{
+  color: #7b7b7b !important;
+}
+.setMrgn{
+  margin-left: 27%;
+  margin-bottom: 3%;
+}
+.calender-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+}
+::ng-deep .ngx-timepicker-control__input {
+ background-color: var(--application-background-color-layer-3) !important;
+ border: 1px solid #7b7b7b !important;
+}
+// ::ng-deep .period-selector{
+//   background-color: #344754 !important;
+// }
+// .test {
+//   margin-left: 13px !important;
+//   border: 1px solid #7b7b7b !important;
+//   padding: 2px !important;
+//   color: #BBBDC0 !important;
+//   background: #344754 !important;  
+// }
+
+.calender-title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-family:  var(--application-primary-font-medium);
+  justify-content: space-between;
+  margin: 0 0 .5em 0;
+}
+
+.calendar-day {
+  flex: 1;
+
+  &.empty {
+    background-color: rgba($color: #F00, $alpha: 0.5);
+  }
+}
+
+.d {
+  display: flex;
+  color: var(--application-text-color);
+  
+  font-weight: bold;
+  letter-spacing: 0.59px;
+  line-height: 24px;
+  text-align: center;
+  margin: 0 .5em;
+}
+
+.calender-btn {
+  border-radius: 4px;
+  margin: 0 5px;
+  height: 24px;
+  width: 24px;
+  color: #7b7b7b;
+  border: 1px solid #7B7B7B;
+  border-radius: 8px;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+// ::ng-deep .calender-cell.active{
+//   color: var(--white) !important;
+// }
+
+.calender-week-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 100%;
+  font-family: var(--application-primary-font-regular);
+  letter-spacing: 0;
+  line-height: 19.01px;
+  text-align: center;
+
+}
+
+.calender-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 100%;
+  cursor: pointer;
+  
+  font-family: var(--application-primary-font-regular);
+
+  &.disabled {
+    color: #6D6E70;
+    
+    font-family: var(--application-primary-font-regular);
+    letter-spacing: 0;
+    line-height: 17px;
+    text-align: center;
+
+  }
+
+  &.active {
+    border-radius: 4px;
+    background-color: var(--primary-button-background);
+  }
+
+  &:hover {
+    border-radius: 4px;
+    background-color: var(--application-table-row-selected);
+  }
+
+}
+.time-hide-css {
+  visibility: hidden;
+}
+
+.m-05 {
+  margin: 0 .5em;
+}
+.bottom-btn-div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+}

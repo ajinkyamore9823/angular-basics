@@ -1,0 +1,104 @@
+<div class="chart-data-container">
+    <div class="row pd-r-0 justify-content-between">    
+      <div class="col-md-12 pd-r-0">
+        <span class="chart-title-text">Signal Name: {{selectedSignal.signalName}}</span>
+      </div>
+      <div class="col-md-6 mt-2">
+        <mat-button-toggle-group class="chart-toggle" aria-label="chart" [value]="selectedChartDataType" (change)="toggleChartDataType($event)">
+          <mat-button-toggle class="opacity-75" value="aggregated">Aggregated</mat-button-toggle>
+          <mat-button-toggle class="opacity-75" value="live">Live</mat-button-toggle>
+        </mat-button-toggle-group>
+      </div> 
+      <div class="col-md-6 mt-2">
+        <div class="data-right-align">
+          <mat-button-toggle-group class="chart-toggle" aria-label="chart" [value]="selectedChartType" (change)="toggleChart($event)">
+            <mat-button-toggle class="opacity-75" value="spline">Line</mat-button-toggle>
+            <mat-button-toggle class="opacity-75" value="column">Bar</mat-button-toggle>
+          </mat-button-toggle-group>
+        </div>
+      </div>
+
+      <div *ngIf="selectedChartDataType === 'aggregated'" class="col-md-6 mt-3 pd-r-0 data-container">
+        <div class="title-text">Select Duration:</div>
+        <app-dropdown #chartMenu id="chartMenu" [options]="signalChartDuration" [key]="'key'" [value]="selectedSignalChartDuration" (afterSelected)="afterSelectingDuration($event)">
+        </app-dropdown>
+      </div>
+      <div *ngIf="selectedChartDataType === 'aggregated'" class="col-md-6 mt-3 pd-r-0 data-container">
+        <div class="title-text">Select Aggregation:</div>
+        <app-dropdown #chartMenu id="chartMenu" [options]="signalChartAggregation" [value]="selectedSignalChartAggregation" (afterSelected)="afterSelectingAggregation($event)">
+        </app-dropdown>
+      </div>
+
+      <div *ngIf="selectedChartDataType === 'aggregated' && selectedSignalChartDuration === 'Custom'" class="col-md-6 pd-r-0 mt-2">
+        <div [ngClass]="{'el-disabled': !chartJSON}">
+          <div class="input-group chart-date-el mb-2" (click)="showChartFilterFromCal()">
+            <div class="date-text-area">
+              <span *ngIf="chartFilterFromDate" class="data-container">{{ chartFilterFromDate | date : "MMM d, y" }}</span>
+              <span *ngIf="!chartFilterFromDate" class="data-container">Start Date</span>
+              <mat-icon *ngIf="chartFilterFromDate" class="date-clear-new" (click)="clearChartFilterFromDate($event)">close</mat-icon>
+            </div>
+            <img [src]="'img/calender.svg' | assetUrl" class="cal-icon" alt="" />
+          </div>
+
+          <calender-poc
+            #fromDateChartCal
+            [(show)]="fromChartCal"
+            [maxDate]="fromChartMaxDate"
+            [timeHide]="true"
+            class="filter-cal"
+            (afterDateSelected)="chartFilterFromDateSelected($event)"
+          >
+          </calender-poc>
+        </div>
+      </div>
+      <div *ngIf="selectedChartDataType === 'aggregated' && selectedSignalChartDuration === 'Custom'" class="col-md-6 pd-r-0 mt-2">
+        <div [ngClass]="{'el-disabled': !chartJSON}">
+          <div class="input-group chart-date-el mb-2" (click)="showChartFilterToCal()">
+            <div class="date-text-area">
+              <span *ngIf="chartFilterToDate" class="data-container">{{ chartFilterToDate | date : "MMM d, y" }}</span>
+              <span *ngIf="!chartFilterToDate" class="data-container">End Date</span>
+              <mat-icon *ngIf="chartFilterToDate" class="date-clear-new" (click)="clearChartFilterToDate($event)">close</mat-icon>
+            </div>
+            <img [src]="'img/calender.svg' | assetUrl" class="cal-icon" alt="" />
+          </div>
+
+          <calender-poc
+            #toDateChartCal
+            class="filter-cal filter-to-date"
+            [(show)]="toChartCal"
+            [maxDate]="toChartMaxDate"
+            [minDate]="toChartMinDate"
+            [timeHide]="true"
+            (afterDateSelected)="chartFilterToDateSelected($event)"
+          >
+          </calender-poc>
+        </div>
+      </div>
+    </div>
+    <div class="mt-2">
+      <button *ngIf="chartDateArray.length && selectedChartDataType === 'aggregated'" type="button" class="btn btn-outline-secondary chart-back-btn" title="Back" (click)="previousChartShow()">
+        <button type="button" class="btn btn-light">Back</button>
+      </button>
+      <div class="p-0 chart-container-parent">
+        <div *ngIf="selectedChartDataType === 'aggregated'" class="col-md-11 mt-2 chart-container">
+          <span class="interval_arrow" (click)="getPreviousIntervalData()">&lsaquo;</span>
+          <div id="{{chartName}}"></div>
+          <span [ngClass]="{
+            'disabledArrow': nextDisabled}" class="interval_arrow" (click)="getNextIntervalData()">&rsaquo;</span>
+        </div>
+        <div *ngIf="selectedChartDataType === 'live'" class="col-md-11 mt-2">
+          <div id="{{liveChartName}}"></div>
+        </div>
+      </div>
+    </div>
+    <ngx-spinner 
+      bdColor="transparent"
+      color="#3CBD7A"
+      size="default"
+      type="line-scale" 
+      name="{{chartSpinnerName}}" 
+      [fullScreen]="false"
+    >
+      <p>Fetching chart data...</p>
+    </ngx-spinner>
+</div>
