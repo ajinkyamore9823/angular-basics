@@ -85,6 +85,7 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { SignalChartComponent } from './components/screens/signal-chart/signal-chart.component';
+import { NgxSpinnerModule } from 'ngx-spinner';
 
 
 export function HttpLoaderFactory(http: HttpClient) {
@@ -171,7 +172,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     ExportConfigurationComponent,
     ToolSettingComponent,
     AssetUrlPipeStandalone,
-    IndexComponent
+    IndexComponent,
+    NgxSpinnerModule
   ],
   exports: [
     CampaignManagementLibComponent
