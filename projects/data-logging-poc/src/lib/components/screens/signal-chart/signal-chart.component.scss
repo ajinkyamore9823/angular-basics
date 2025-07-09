@@ -1,0 +1,170 @@
+.chart-data-container {
+    width:100%;
+    height: auto;
+    position: relative;
+    border-radius: 8px;
+    background-color: var(--application-background-color-layer-3);
+    display: block;
+    min-height: 350px;
+
+    .data-container  {
+        font-size: 14px;
+    }
+
+    .chart-title-text {
+        font-size: 14px;
+        font-weight: 600;
+        font-family:var(--application-primary-font-regular);
+        color: var(--application-table-header-text-color);
+    }
+
+    .data-right-align {
+        float: right;
+    }
+
+    .title-text {
+        font-family:var(--application-primary-font-regular);
+        color: var(--application-table-header-text-color);;
+        margin-right: 10px;
+        margin-bottom: 5px;
+    }
+    .title-detail {
+        font-weight: 600;
+    }
+    
+    .chart-toggle {
+        border: 1px solid;
+        max-width: 200px;
+        min-width: 120px;;
+        height: 34px;
+        font-size: 14px;
+    }
+
+    .chart-data-message {
+        width: 100%;
+        font-family: var(--application-primary-font-regular);
+        margin: 0px;
+    }
+
+    .date-clear {
+        color: red;
+        margin-left: 5px;
+    }
+
+    .filter-cal {
+        display: block;
+        position: absolute;
+        z-index: 10000;
+    }
+
+    .filter-to-date {
+        right: 0;
+    }
+
+    .el-disabled {
+        pointer-events: none;
+        opacity: 0.5;
+    }
+    
+    .chart-back-btn {
+        padding:0;
+        color: #1C1C1C;
+        border: none;
+        background: transparent;
+        width: 30px;
+        position: absolute;
+        margin-top: 10px;
+        margin-left: 0px;
+        z-index: 1;
+      
+        .chart-back-icon {
+      
+        }
+    }
+
+    .chart-date-el {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid var(--application-background-color-box-border);
+        padding: 0.3em 12px;
+        border-radius: 4px;
+        height: 35px;
+        overflow: hidden;
+    }
+
+    .date-clear-new {
+        font-size: 18px;
+        color: red;
+        margin-left: 2px;
+        height: auto !important;
+        width: auto !important;
+    }
+      
+    .cal-icon {
+        width: 16px;
+        height: auto;
+    }
+      
+    .date-text-area {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 300;
+    }
+}
+
+  
+.mat-button-toggle-checked {
+    font-weight: 400;
+    background-color: var(--application-primary-color)!important;
+    color: #000 !important;
+}
+
+.mat-button-toggle-group {
+    border: 1px solid whitesmoke;
+}
+
+::ng-deep #chartMenu .menu-container {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3em;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 4px!important;
+    min-width: 160px !important;
+    overflow: hidden;
+    z-index: 100000000;
+    justify-content: space-between;
+    height: 35px !important;
+    padding: 12px;
+    font-family: var(--application-primary-font-regular);
+}
+
+:host::ng-deep .mat-menu-item {
+    font-size: 14px !important;
+}
+
+
+.interval_arrow{
+    font-size: 45px;
+    cursor: pointer;
+}
+
+.chart-container-parent{
+    display: flex; 
+    justify-content: center;
+}
+
+.chart-container{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 100%;
+}
+
+.disabledArrow{
+    cursor: not-allowed;
+    color: gray;
+}

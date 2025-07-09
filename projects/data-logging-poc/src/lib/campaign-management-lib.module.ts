@@ -84,7 +84,9 @@ import { IndexComponent } from './ECU/index/index.component';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-
+import { SignalChartComponent } from './components/screens/signal-chart/signal-chart.component';
+import { NgxSpinnerModule } from 'ngx-spinner';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -119,7 +121,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     SuccessPopupComponent,
     SlotBookedPopupComponent,
     SlotBookingPopupComponent,
-    DataTableNewComponent
+    DataTableNewComponent,
+    SignalChartComponent
   ],
   imports: [
     TranslateModule.forRoot({
@@ -169,7 +172,9 @@ export function HttpLoaderFactory(http: HttpClient) {
     ExportConfigurationComponent,
     ToolSettingComponent,
     AssetUrlPipeStandalone,
-    IndexComponent
+    IndexComponent,
+    NgxSpinnerModule,
+    MatButtonToggleModule
   ],
   exports: [
     CampaignManagementLibComponent
