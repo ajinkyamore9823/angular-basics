@@ -86,6 +86,7 @@ import { HttpClient } from '@angular/common/http';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { SignalChartComponent } from './components/screens/signal-chart/signal-chart.component';
 import { NgxSpinnerModule } from 'ngx-spinner';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -172,7 +173,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     ToolSettingComponent,
     AssetUrlPipeStandalone,
     IndexComponent,
-    NgxSpinnerModule
+    NgxSpinnerModule,
+    MatButtonToggleModule
   ],
   exports: [
     CampaignManagementLibComponent
