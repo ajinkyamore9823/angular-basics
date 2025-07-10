@@ -2,13 +2,13 @@
 
   <div>
     <div *ngIf="showDropdowns">
-      <div class="select-search-height">
+      <!-- <div class="select-search-height">
         <app-select-search-poc [dropdownName]="'Customer Account'" [key]="'name'" [value]="selectedCustomer" [options]="customerAccount"
         [valueKey]="'name'" [showSelectAll]="false"  [saveCancelBtn]="true" (afterSelected)="afterSelectingCustomer($event)"
           [isSearch]="true" [isCheckbox]="false"
           [showLabel]="true" class="list-search-div app-dropdown-style">
         </app-select-search-poc>
-      </div>
+      </div> -->
       <div class="select-search-height">
         <app-select-search-poc *ngIf="userType.toLowerCase().trim() == 'external'" [dropdownName]="'Marketing Model'"
           [key]="'marketingConfig'" [value]="selectedMarketingModel" [options]="vehicleTypes" [valueKey]="'vehicleTypeId'"
@@ -18,28 +18,28 @@
         </app-select-search-poc>
       </div>
 
-      <div class="select-search-height">
+      <!-- <div class="select-search-height">
         <app-select-search-poc *ngIf="userType.toLowerCase().trim() != 'external'" [dropdownName]="'Vehicle Model'"
           [key]="'modelName'" [value]="selectedVehicleType" [options]="vehicleTypes" [valueKey]="'vehicleTypeId'"
           (afterSelected)="afterSelectingVehicleType($event)" [isCheckbox]="false" [isSearch]="true"
           [label]="selectedVehicleType" [saveCancelBtn]="true" [showSelectAll]="false" [showLabel]="true"
           class="list-search-div">
         </app-select-search-poc>
-      </div>
+      </div> -->
 
 
 
 
     </div>
     <div class="search-criteria-drop-parent">
-      <div style="width: 100px;">
+      <!-- <div style="width: 100px;">
         <div class="select-search-height">
           <app-dropdown-poc [options]="searchCriteriaDropdown" [key]="'displayName'"
           [value]="searchCriteriaDropdown[0].displayName"
           (afterSelected)="afterSelectingSearchCriteria($event)">
           </app-dropdown-poc>
         </div>
-      </div>
+      </div> -->
       <div class="search-bar-container">
         <searchbar-poc [content]="listOptions.list" [searchLabels]="listOptions.sortKeys" [(searchModel)]="searchModel"
         (afterSearch)="afterSearch($event)" class="list-search-div" [placeholderText]="placeholderText">
@@ -79,7 +79,7 @@
           </div>
           <div *ngIf="isVehicleMonitoring" class="card-header mat-card-header">
             <span class="mat-card-header-span" title="{{item[listOptions.sortKeys[0]] || 'NA' }}">
-              SSN: {{item.ssn || "NA"}};
+              Registration No: {{item.ssn || "NA"}};
             </span>&nbsp;&nbsp;
             <span class="mat-card-header-span" title="{{item[listOptions.sortKeys[0]] || 'NA' }}">
               Body No: {{item.engineNo || "NA"}}
@@ -156,7 +156,7 @@
       </ngx-spinner>
     </div>
     </div>
-    <div class="px-4 py-2"  *ngIf="PAGES>1">
+    <div class="px-4 py-2"  *ngIf="PAGES>1" style="display: flex;">
       <pagination-poc [currentPage]="CURR_PAGE" [pageCount]="PAGES" (afterPageSelected)="afterPageSelected($event)" [showChildDropDown]="false">
       </pagination-poc>
     </div>

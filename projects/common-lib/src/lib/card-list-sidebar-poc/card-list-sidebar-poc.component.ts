@@ -38,7 +38,7 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
     oems: "OEM",
     dealers: "Dealer",
     fleets: "Fleet"
-};
+  };
 
   selectedOption1: string;
   selectedOption2: string;
@@ -57,8 +57,8 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
     paginationEnabled: true,
     showDelete: false,
     onDeleteItem: (item) => { },
-    totalPages:0,
-    totalElements:0
+    totalPages: 0,
+    totalElements: 0
   };
   paginatedContent = [];
   // Pagination VARIABLES
@@ -71,38 +71,38 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
   selectedVehicle = {};
   high = ['ZDMGAHRWXKB000301', 'ZDMGAHRWXKB000309', 'MAT907086JNL00219'];
   medium = ['ZDMGAHRWXKB000123', 'ZDMGAHRWXKB000310'];
-  fetchingData: boolean=false;
-   debouncer:BehaviorSubject<any> =  new BehaviorSubject<any>({searchString:undefined,pageNumber:0,});
-    debouncerObservable = this.debouncer.asObservable();
+  fetchingData: boolean = false;
+  debouncer: BehaviorSubject<any> = new BehaviorSubject<any>({ searchString: undefined, pageNumber: 0, });
+  debouncerObservable = this.debouncer.asObservable();
 
 
-    searchCriteriaDropdown = [
-      {
-        displayName:'SSN'
-      },
-      {
-        displayName:'VIN'
-      },
-      {
-        displayName:'BodyNo.'
-      }
-    ]
+  searchCriteriaDropdown = [
+    {
+      displayName: 'Registration No'
+    },
+    {
+      displayName: 'VIN'
+    },
+    {
+      displayName: 'BodyNo.'
+    }
+  ]
 
-    totalElements = 0;
-  filterRequestVehicleMonitoringDTO: FilterRequestVehicleMonitoringDTO = {accleramodel:'',customerAccount:''};
+  totalElements = 0;
+  filterRequestVehicleMonitoringDTO: FilterRequestVehicleMonitoringDTO = { accleramodel: '', customerAccount: '' };
   userData: any;
 
   constructor(public vehicleResourceService: VehicleResourceService,
     private localStorage: LocalStorageService,
     private userResourceService: UserResourceService,
     private vehicleRegistrationControlllerService: VehicleRegistrationControlllerService,
-     private spinnerService: NgxSpinnerService,
+    private spinnerService: NgxSpinnerService,
     private intercom: IntercomService,
-  private companyMappingResourceService: CompanyMappingResourceService) {
-       this.debouncerObservable.pipe(debounceTime(700),skip(1)).subscribe(
-            (value)=> this.fetchVehicleListData.emit(value)
-            )
-    }
+    private companyMappingResourceService: CompanyMappingResourceService) {
+    this.debouncerObservable.pipe(debounceTime(700), skip(1)).subscribe(
+      (value) => this.fetchVehicleListData.emit(value)
+    )
+  }
 
   ngOnInit(): void {
 
@@ -112,13 +112,13 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
 
     }
     if (this.selectedModule === 'trip-mgmt') {
-      this.selectedSearchCriteria.emit('SSN');
+      this.selectedSearchCriteria.emit('VIN');
       this.showvehicles = true;
     }
     this.userId = this.intercom.getPersist("userData")?.id;
     this.userType = this.intercom.getPersist("userData")?.userType || '';
     this.userData = this.intercom.getPersist("userData");
-    this.getCustomersByUserID(this.userId);
+    // this.getCustomersByUserID(this.userId);
     this.getVehicleTypes(this.userData?.customerName, this.userData?.companyLevel);
     this.getMarketingModels();
   }
@@ -128,7 +128,7 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
       this.content = changes.listOptions.currentValue.list;
       this.PAGES = changes.listOptions.currentValue.totalPages;
       this.totalElements = changes.listOptions.currentValue.totalElements;
-      this.fetchingData =false;
+      this.fetchingData = false;
       this.spinnerService.hide('fetchingDataSpinner');
 
       if (!this.intercom.getPersist('selectedVehicle')) {
@@ -140,13 +140,13 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
   }
 
   afterPageSelected(page) {
-    this.fetchingData =true;
+    this.fetchingData = true;
     this.spinnerService.show('fetchingDataSpinner');
     this.CURR_PAGE = page;
 
-    if(this.intercom.getPersist('selectedModule')==='trip-mgmt'){
-      this.debouncer.next({...this.filterRequestVehicleMonitoringDTO,searchString:(this.searchModel == '')?undefined:this.searchModel,pageNumber: page-1})
-      }
+    if (this.intercom.getPersist('selectedModule') === 'trip-mgmt') {
+      this.debouncer.next({ ...this.filterRequestVehicleMonitoringDTO, searchString: (this.searchModel == '') ? undefined : this.searchModel, pageNumber: page - 1 })
+    }
   }
 
 
@@ -174,12 +174,14 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
       filterRequestVehicleMonitoringDTO.customerAccount = this.selectedCustomer;
     }
     if (Object.keys(filterRequestVehicleMonitoringDTO).length > 0) {
-      this.fetchingData =true;
+      this.fetchingData = true;
       this.spinnerService.show('fetchingDataSpinner');
       this.filterRequestVehicleMonitoringDTO = filterRequestVehicleMonitoringDTO;
-      this.debouncer.next({...this.filterRequestVehicleMonitoringDTO,
-        searchString:(this.searchModel == '')?undefined:this.searchModel,pageNumber: 0})
-        this.CURR_PAGE = 1;
+      this.debouncer.next({
+        ...this.filterRequestVehicleMonitoringDTO,
+        searchString: (this.searchModel == '') ? undefined : this.searchModel, pageNumber: 0
+      })
+      this.CURR_PAGE = 1;
     }
   }
 
@@ -227,74 +229,74 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
 
 
   afterSearch({ search, value }) {
-    this.fetchingData =true;
+    this.fetchingData = true;
     this.spinnerService.show('fetchingDataSpinner');
     this.searchModel = search;
 
-      this.fetchingData=true
-      this.spinnerService.show('fetchingDataSpinner');
-      this.debouncer.next({...this.filterRequestVehicleMonitoringDTO,searchString:(this.searchModel == '')?undefined:this.searchModel,pageNumber: 0})
-      this.CURR_PAGE = 1
+    this.fetchingData = true
+    this.spinnerService.show('fetchingDataSpinner');
+    this.debouncer.next({ ...this.filterRequestVehicleMonitoringDTO, searchString: (this.searchModel == '') ? undefined : this.searchModel, pageNumber: 0 })
+    this.CURR_PAGE = 1
 
 
-  //   else{
+    //   else{
 
-  //   if (this.listOptions.paginationEnabled) {
-  //     this.sortOrder = true;
+    //   if (this.listOptions.paginationEnabled) {
+    //     this.sortOrder = true;
 
-  //     if (this.searchModel === '') {
+    //     if (this.searchModel === '') {
 
-  //       if ((this.selectedVehicleType && this.selectedVehicleType !== 'Vehicle Model') ||
-  //           (this.selectedCustomer && this.selectedCustomer !== "Customer Account")) {
+    //       if ((this.selectedVehicleType && this.selectedVehicleType !== 'Vehicle Model') ||
+    //           (this.selectedCustomer && this.selectedCustomer !== "Customer Account")) {
 
-  //         this.fetchFilteredVehicleMonitoringData();
-  //       } else {
+    //         this.fetchFilteredVehicleMonitoringData();
+    //       } else {
 
-  //         this.content = this.listOptions.list;
-  //         this.sortAlphabateically(this.content, Object.keys(this.content[0])[this.sortIndex]);
-  //       }
+    //         this.content = this.listOptions.list;
+    //         this.sortAlphabateically(this.content, Object.keys(this.content[0])[this.sortIndex]);
+    //       }
 
 
-  //       this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
-  //     } else {
+    //       this.paginatedContent = PaginationComponent.processPages(this.content, this.PAGES, this.PER_PAGE);
+    //     } else {
 
-  //       if (value.length > 0) {
-  //         this.content = value;
-  //         if (this.listOptions.sortKeys.length > 0) {
-  //           this.sortAlphabateically(this.content, this.listOptions.sortKeys[0]);
-  //         } else {
-  //           this.sortAlphabateically(this.content, Object.keys(value[0])[this.sortIndex]);
-  //         }
-  //       } else {
-  //         this.content = [];
-  //       }
+    //       if (value.length > 0) {
+    //         this.content = value;
+    //         if (this.listOptions.sortKeys.length > 0) {
+    //           this.sortAlphabateically(this.content, this.listOptions.sortKeys[0]);
+    //         } else {
+    //           this.sortAlphabateically(this.content, Object.keys(value[0])[this.sortIndex]);
+    //         }
+    //       } else {
+    //         this.content = [];
+    //       }
 
-  //       this.paginatedContent = PaginationComponent.processPages(value, this.PAGES, this.PER_PAGE);
-  //     }
-  //   } else {
+    //       this.paginatedContent = PaginationComponent.processPages(value, this.PAGES, this.PER_PAGE);
+    //     }
+    //   } else {
 
-  //     if (this.searchModel === '') {
+    //     if (this.searchModel === '') {
 
-  //       if ((this.selectedVehicleType && this.selectedVehicleType !== 'Vehicle Model') ||
-  //           (this.selectedCustomer && this.selectedCustomer !== "Customer Account")) {
+    //       if ((this.selectedVehicleType && this.selectedVehicleType !== 'Vehicle Model') ||
+    //           (this.selectedCustomer && this.selectedCustomer !== "Customer Account")) {
 
-  //         this.fetchFilteredVehicleMonitoringData();
-  //       } else {
+    //         this.fetchFilteredVehicleMonitoringData();
+    //       } else {
 
-  //         this.content = this.listOptions.list;
-  //       }
-  //     } else {
-  //       this.content = value;
-  //     }
+    //         this.content = this.listOptions.list;
+    //       }
+    //     } else {
+    //       this.content = value;
+    //     }
 
-  //     this.sortOrder = true;
-  //     if (this.listOptions.sortKeys.length > 0) {
-  //       this.sortAlphabateically(this.content, this.listOptions.sortKeys[0]);
-  //     } else {
-  //       this.sortAlphabateically(this.content, Object.keys(this.content[0])[this.sortIndex]);
-  //     }
-  //   }
-  // }
+    //     this.sortOrder = true;
+    //     if (this.listOptions.sortKeys.length > 0) {
+    //       this.sortAlphabateically(this.content, this.listOptions.sortKeys[0]);
+    //     } else {
+    //       this.sortAlphabateically(this.content, Object.keys(this.content[0])[this.sortIndex]);
+    //     }
+    //   }
+    // }
   }
 
 
@@ -306,7 +308,7 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
       } else {
         return '';
       }
-    }else if (this.selectedModule === 'trip-mgmt11') {
+    } else if (this.selectedModule === 'trip-mgmt11') {
       if (item?.tripId === this.selectedVehicle['tripId']) {
         return 'selected-card'
       } else {
@@ -336,14 +338,14 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
     this.companyMappingResourceService.getAllAcceleraModelNameUsingPOST([{
       'companyName': companyName,
       'companyType': companyType
-  }]).subscribe(data=>{
+    }]).subscribe(data => {
       console.log(data);
-    this.vehicleTypes = [...data];
-    this.vehicleTypes.forEach((item) => {
-      item["selected"] = false;
-    })
+      this.vehicleTypes = [...data];
+      this.vehicleTypes.forEach((item) => {
+        item["selected"] = false;
+      })
       this.vehicleTypes = [...this.vehicleTypes];
-    }, error=>{
+    }, error => {
       this.vehicleTypes = [];
     });
 
@@ -360,116 +362,116 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
     // });
   }
 
-    // External User dropdown
-    getMarketingModels(){
-      // this.vehicleResourceService.getAllMArketingDataUsingGET()?.subscribe({
-      //   next: (resp) => {
-      //     this.marketingModels = resp;
-      //     this.marketingModels.forEach((item) => {
-      //       item["selected"] = false;
-      //     })
-      //   },
-      //   error: (err) => {
-      //     this.marketingModels = [];
-      //   },
-      // });
+  // External User dropdown
+  getMarketingModels() {
+    // this.vehicleResourceService.getAllMArketingDataUsingGET()?.subscribe({
+    //   next: (resp) => {
+    //     this.marketingModels = resp;
+    //     this.marketingModels.forEach((item) => {
+    //       item["selected"] = false;
+    //     })
+    //   },
+    //   error: (err) => {
+    //     this.marketingModels = [];
+    //   },
+    // });
+  }
+  afterSelectingVehicleType(event) {
+    if (!event) {
+      this.filterRequestVehicleMonitoringDTO.accleramodel = '';
     }
-    afterSelectingVehicleType(event) {
-      if(!event){
-        this.filterRequestVehicleMonitoringDTO.accleramodel = '';
-      }
-      this.selectedVehicleType = event;
-      if (this.selectedVehicleType && this.selectedVehicleType !== 'Vehicle Model') {
-        this.fetchFilteredVehicleMonitoringData();
-      } else {
-        if (this.selectedCustomer && this.selectedCustomer !== "Customer Account") {
-          this.fetchFilteredVehicleMonitoringData();
-        } else {
-          this.fetchingData =true;
-          this.spinnerService.show('fetchingDataSpinner');
-          this.debouncer.next({...this.filterRequestVehicleMonitoringDTO,searchString:(this.searchModel == '')?undefined:this.searchModel,pageNumber: 0})
-        }
-      }
-    }
-
-    afterSelectingCustomer(event) {
-      if(!event){
-        this.filterRequestVehicleMonitoringDTO.customerAccount = '';
-        this.filterRequestVehicleMonitoringDTO.accleramodel = '';
-        this.selectedVehicleType = 'Vehicle Model'
-      }
-      this.selectedCustomer = event;
-      const selectedCustomerObj = this.customerAccount.find(customer => customer.name === event);
-      this.selectedCustomer = selectedCustomerObj ? selectedCustomerObj.id : "Customer Account";
-      if(selectedCustomerObj != undefined){
-        this.getVehicleTypes( selectedCustomerObj.name,  selectedCustomerObj.type)
-      }else{
-        this.getVehicleTypes(this.userData?.customerName, this.userData?.companyLevel);
-      }      
+    this.selectedVehicleType = event;
+    if (this.selectedVehicleType && this.selectedVehicleType !== 'Vehicle Model') {
+      this.fetchFilteredVehicleMonitoringData();
+    } else {
       if (this.selectedCustomer && this.selectedCustomer !== "Customer Account") {
         this.fetchFilteredVehicleMonitoringData();
       } else {
-        if (this.selectedVehicleType && this.selectedVehicleType !== 'Vehicle Model') {
-          this.fetchFilteredVehicleMonitoringData();
-        } else {
-          this.fetchingData =true;
-          this.spinnerService.show('fetchingDataSpinner');
-          this.debouncer.next({...this.filterRequestVehicleMonitoringDTO,searchString:(this.searchModel == '')?undefined:this.searchModel,pageNumber: 0})
-        }
-      }
-    }
-
-
-    getCustomersByUserID(userId) {
-      this.companyMappingResourceService.getAllCustomerForLoggedInUser2UsingGET(this.userData?.customerName, this.userData?.companyLevel).subscribe(data=>{
-        console.log(data);
-        for (const [key, type] of Object.entries(this.typeMapping)) {
-          if (Array.isArray(data[key])) {
-              const typedArray = data[key].map(item => ({ ...item, type }));
-              this.customerAccount = this.customerAccount.concat(typedArray);
-          }
-      }
-        this.customerAccount.forEach((item) => {
-          item["selected"] = false;
-        })
-        this.customerAccount = [...this.customerAccount];
-      }, error=>{
-        this.customerAccount = [];
-      })
-
-      // this.userResourceService
-      //   .getSpecificDetailsForCustomerUsingGET(userId)
-      //   ?.subscribe({
-      //     next: (resp: any) => {
-      //       this.customerAccount = resp.content;
-      //       this.customerAccount.forEach((item) => {
-      //         item["selected"] = false;
-      //       })
-
-      //       this.customerAccount = [...this.customerAccount];
-      //     },
-      //     error: (err) => {
-      //       this.customerAccount = [];
-      //     },
-      //   });
-    }
-
-    afterSelectingMarketingModel(event){
-
-    }
-
-
-    afterSelectingSearchCriteria(event){
-      if( this.searchModel != undefined && this.searchModel ){
         this.fetchingData = true;
         this.spinnerService.show('fetchingDataSpinner');
-        this.debouncer.next({...this.filterRequestVehicleMonitoringDTO,searchString:(this.searchModel == '')?undefined:this.searchModel,pageNumber: 0})
-
+        this.debouncer.next({ ...this.filterRequestVehicleMonitoringDTO, searchString: (this.searchModel == '') ? undefined : this.searchModel, pageNumber: 0 })
       }
-       if(event?.displayName?.toLowerCase() == 'bodyno.'){
-        this.selectedSearchCriteria.emit('bodyno');
-        return;
-      }
-      this.selectedSearchCriteria.emit(event.displayName);
     }
+  }
+
+  afterSelectingCustomer(event) {
+    if (!event) {
+      this.filterRequestVehicleMonitoringDTO.customerAccount = '';
+      this.filterRequestVehicleMonitoringDTO.accleramodel = '';
+      this.selectedVehicleType = 'Vehicle Model'
+    }
+    this.selectedCustomer = event;
+    const selectedCustomerObj = this.customerAccount.find(customer => customer.name === event);
+    this.selectedCustomer = selectedCustomerObj ? selectedCustomerObj.id : "Customer Account";
+    if (selectedCustomerObj != undefined) {
+      this.getVehicleTypes(selectedCustomerObj.name, selectedCustomerObj.type)
+    } else {
+      this.getVehicleTypes(this.userData?.customerName, this.userData?.companyLevel);
+    }
+    if (this.selectedCustomer && this.selectedCustomer !== "Customer Account") {
+      this.fetchFilteredVehicleMonitoringData();
+    } else {
+      if (this.selectedVehicleType && this.selectedVehicleType !== 'Vehicle Model') {
+        this.fetchFilteredVehicleMonitoringData();
+      } else {
+        this.fetchingData = true;
+        this.spinnerService.show('fetchingDataSpinner');
+        this.debouncer.next({ ...this.filterRequestVehicleMonitoringDTO, searchString: (this.searchModel == '') ? undefined : this.searchModel, pageNumber: 0 })
+      }
+    }
+  }
+
+
+  getCustomersByUserID(userId) {
+    this.companyMappingResourceService.getAllCustomerForLoggedInUser2UsingGET(this.userData?.customerName, this.userData?.companyLevel).subscribe(data => {
+      console.log(data);
+      for (const [key, type] of Object.entries(this.typeMapping)) {
+        if (Array.isArray(data[key])) {
+          const typedArray = data[key].map(item => ({ ...item, type }));
+          this.customerAccount = this.customerAccount.concat(typedArray);
+        }
+      }
+      this.customerAccount.forEach((item) => {
+        item["selected"] = false;
+      })
+      this.customerAccount = [...this.customerAccount];
+    }, error => {
+      this.customerAccount = [];
+    })
+
+    // this.userResourceService
+    //   .getSpecificDetailsForCustomerUsingGET(userId)
+    //   ?.subscribe({
+    //     next: (resp: any) => {
+    //       this.customerAccount = resp.content;
+    //       this.customerAccount.forEach((item) => {
+    //         item["selected"] = false;
+    //       })
+
+    //       this.customerAccount = [...this.customerAccount];
+    //     },
+    //     error: (err) => {
+    //       this.customerAccount = [];
+    //     },
+    //   });
+  }
+
+  afterSelectingMarketingModel(event) {
+
+  }
+
+
+  afterSelectingSearchCriteria(event) {
+    if (this.searchModel != undefined && this.searchModel) {
+      this.fetchingData = true;
+      this.spinnerService.show('fetchingDataSpinner');
+      this.debouncer.next({ ...this.filterRequestVehicleMonitoringDTO, searchString: (this.searchModel == '') ? undefined : this.searchModel, pageNumber: 0 })
+
+    }
+    if (event?.displayName?.toLowerCase() == 'bodyno.') {
+      this.selectedSearchCriteria.emit('VIN');
+      return;
+    }
+    this.selectedSearchCriteria.emit('VIN');
+  }
 }

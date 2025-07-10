@@ -345,7 +345,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   //header
   headerRowFirst = [
     {
-      name: 'SSN',
+      name: 'Registration No',
       value: ''
     },
     {
@@ -1181,7 +1181,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.headerRowFirst.forEach(data => {
       if (data.name === 'VIN') {
         data.value = res?.vin;
-      } else if (data.name === 'SSN') {
+      } else if (data.name === 'Registration No') {
         data.value = res?.ssn;
       } else if (data.name === 'Product ID') {
         data.value = res?.productId;
