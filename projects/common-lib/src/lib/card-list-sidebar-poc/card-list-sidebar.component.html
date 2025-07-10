@@ -19,7 +19,7 @@
       </div>
 
       <div class="select-search-height">
-        <app-select-search-poc *ngIf="userType.toLowerCase().trim() != 'external'" [dropdownName]="'Accelera Model'"
+        <app-select-search-poc *ngIf="userType.toLowerCase().trim() != 'external'" [dropdownName]="'Vehicle Model'"
           [key]="'modelName'" [value]="selectedVehicleType" [options]="vehicleTypes" [valueKey]="'vehicleTypeId'"
           (afterSelected)="afterSelectingVehicleType($event)" [isCheckbox]="false" [isSearch]="true"
           [label]="selectedVehicleType" [saveCancelBtn]="true" [showSelectAll]="false" [showLabel]="true"

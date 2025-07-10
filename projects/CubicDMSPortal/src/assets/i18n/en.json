@@ -3532,6 +3532,7 @@
       "smn": "SMN",
       "dbcFile": "DBC File",
       "selectSMN": "Select SMN",
+      "selectVehicleType": "Select Vehicle Type",
       "selectDBC": "Select DBC File",
       "symbolNotAllow": "Special Symbols not allowed !",
       "maxLength": "length should be 255 characters !",

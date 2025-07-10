@@ -75,7 +75,7 @@ export class SoftwareNewCampaignScreenComponent
 
   tabs = [
     "Software Package",
-    "Accelera Model",
+    "Vehicle Model",
     "Campaign",
   ];
   packageDetails = [];
@@ -478,12 +478,12 @@ export class SoftwareNewCampaignScreenComponent
         return;
       }
       this.selectedPackage = this.createCampaignData.packageData;
-      this.activeTab = "Accelera Model";
-      this.selectedTab("Accelera Model");
+      this.activeTab = "Vehicle Model";
+      this.selectedTab("Vehicle Model");
       this.child?.selectTab(1);
       this.forCampBtnValue?.changeSftCampBtn();
       this.resetPaginationPackage();
-    } else if (this.activeTab === "Accelera Model") {
+    } else if (this.activeTab === "Vehicle Model") {
 
       if (this.selectedDeviceType == "" ||
         !this.selectedDeviceType ||
@@ -556,7 +556,7 @@ export class SoftwareNewCampaignScreenComponent
     }
 
     this.activeTab = tab;
-    if (tab === "Accelera Model") {
+    if (tab === "Vehicle Model") {
       if (this.selectedDeviceType || this.selectedDevicesCount) {
         this.contentOptions.isDisabled = false;
       } else {

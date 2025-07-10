@@ -22,7 +22,7 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
   @Output() fetchVehicleListData = new EventEmitter<any>();
   @Output() selectedSearchCriteria = new EventEmitter<any>();
   vehicleList: any[] = [];
-  selectedVehicleType: string = "Accelera Model";
+  selectedVehicleType: string = "Vehicle Model";
   vehicleTypes = [];
 
   selectedCustomer: string = "Customer Account";
@@ -166,7 +166,7 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
   fetchFilteredVehicleMonitoringData() {
     const filterRequestVehicleMonitoringDTO: FilterRequestVehicleMonitoringDTO = {};
 
-    if (this.selectedVehicleType && this.selectedVehicleType !== 'Accelera Model') {
+    if (this.selectedVehicleType && this.selectedVehicleType !== 'Vehicle Model') {
       filterRequestVehicleMonitoringDTO.accleramodel = this.selectedVehicleType;
     }
 
@@ -244,7 +244,7 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
 
   //     if (this.searchModel === '') {
 
-  //       if ((this.selectedVehicleType && this.selectedVehicleType !== 'Accelera Model') ||
+  //       if ((this.selectedVehicleType && this.selectedVehicleType !== 'Vehicle Model') ||
   //           (this.selectedCustomer && this.selectedCustomer !== "Customer Account")) {
 
   //         this.fetchFilteredVehicleMonitoringData();
@@ -275,7 +275,7 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
 
   //     if (this.searchModel === '') {
 
-  //       if ((this.selectedVehicleType && this.selectedVehicleType !== 'Accelera Model') ||
+  //       if ((this.selectedVehicleType && this.selectedVehicleType !== 'Vehicle Model') ||
   //           (this.selectedCustomer && this.selectedCustomer !== "Customer Account")) {
 
   //         this.fetchFilteredVehicleMonitoringData();
@@ -379,7 +379,7 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
         this.filterRequestVehicleMonitoringDTO.accleramodel = '';
       }
       this.selectedVehicleType = event;
-      if (this.selectedVehicleType && this.selectedVehicleType !== 'Accelera Model') {
+      if (this.selectedVehicleType && this.selectedVehicleType !== 'Vehicle Model') {
         this.fetchFilteredVehicleMonitoringData();
       } else {
         if (this.selectedCustomer && this.selectedCustomer !== "Customer Account") {
@@ -396,7 +396,7 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
       if(!event){
         this.filterRequestVehicleMonitoringDTO.customerAccount = '';
         this.filterRequestVehicleMonitoringDTO.accleramodel = '';
-        this.selectedVehicleType = 'Accelera Model'
+        this.selectedVehicleType = 'Vehicle Model'
       }
       this.selectedCustomer = event;
       const selectedCustomerObj = this.customerAccount.find(customer => customer.name === event);
@@ -409,7 +409,7 @@ export class CardListSidebarPocComponent implements OnInit, OnChanges {
       if (this.selectedCustomer && this.selectedCustomer !== "Customer Account") {
         this.fetchFilteredVehicleMonitoringData();
       } else {
-        if (this.selectedVehicleType && this.selectedVehicleType !== 'Accelera Model') {
+        if (this.selectedVehicleType && this.selectedVehicleType !== 'Vehicle Model') {
           this.fetchFilteredVehicleMonitoringData();
         } else {
           this.fetchingData =true;
