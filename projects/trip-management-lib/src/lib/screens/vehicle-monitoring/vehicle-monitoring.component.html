@@ -233,7 +233,7 @@
             <div class="field-container">
               <div class="content-1 col-md-12">
                 <div class="frame  col-md-4">
-                  <img class="friendly-name-img" [src]="vehicleImages[selectedVehicle?.tblVehicleType?.vehicleType]">
+                  <img class="friendly-name-img" [src]="vehicleImages[selectedVehicle?.tblVehicleType?.vehicleType] ? vehicleImages[selectedVehicle?.tblVehicleType?.vehicleType] : 'assets/img/K.Car-vehicle.png'">
                   <div class="friendly-name">
                     {{selectedVehicle?.friendlyName ? selectedVehicle?.friendlyName: ''}}
                   </div>
@@ -1163,7 +1163,7 @@
     <ng-container *ngIf="activeSlide == SERVICE_HISTORY">
       <div class="service-history-section-1">
         <div class="col-md-4 vehicle-image">
-          <img class="vehicle-img-size" [src]="vehicleImages[selectedVehicle?.tblVehicleType?.vehicleType]">
+          <img class="vehicle-img-size" [src]="vehicleImages[selectedVehicle?.tblVehicleType?.vehicleType] ? vehicleImages[selectedVehicle?.tblVehicleType?.vehicleType] : 'assets/img/K.Car-vehicle.png'">
         </div>
         <div class="col display-web">
           <div class="col-6 vehicle-card-border-right">
