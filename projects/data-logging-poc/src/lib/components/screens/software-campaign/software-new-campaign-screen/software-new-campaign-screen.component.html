@@ -10,7 +10,7 @@
           </div>
         </div>
 
-        <div *ngIf="activeTab === 'Accelera Model'"></div>
+        <div *ngIf="activeTab === 'Vehicle Model'"></div>
 
         <div *ngIf="activeTab === 'Campaign'"></div>
         <app-scrollabel-tabs #child #forCampBtnValue class="scrollable-tab-center" [showBtn]="false"
@@ -74,7 +74,7 @@
         </div>
       </div>
 
-      <div *ngIf="activeTab === 'Accelera Model'">
+      <div *ngIf="activeTab === 'Vehicle Model'">
         <div class="">
           <div class="package-tab-wrapper">
             <div class="">
@@ -83,7 +83,7 @@
                  <div class="device-tab-left-colmn-inner">
                   <div class="dropdown-section-border">
                     <div class="dropdown-section-label">
-                      Accelera Model<span class="asterisk">*</span>
+                      Vehicle Model<span class="asterisk">*</span>
                     </div>
                     <div id="last_name" class="form-control">
                       {{selectedVehicleType}}

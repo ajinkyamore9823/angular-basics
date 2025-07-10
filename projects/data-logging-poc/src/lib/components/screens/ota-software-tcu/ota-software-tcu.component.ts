@@ -856,7 +856,7 @@ customTcuColumns: any = [
       const dialogRefError = this.dialog.open(PopupPocComponent, {
         data: {
           title: 'Error',
-          description: `Selected SSN(s) should have approval type as "Disabled" and current status as "Waiting for approval" to proceed for OTA Approval`,
+          description: `Selected Registration No(s) should have approval type as "Disabled" and current status as "Waiting for approval" to proceed for OTA Approval`,
           progressTitle: '',
           showLoading: false,
           type:TOASTER_TYPES.ERROR
@@ -1220,7 +1220,7 @@ customTcuColumns: any = [
           const dialogRefError = this.dialog.open(PopupPocComponent, {
             data: {
               title: 'Error',
-              description: "'No SSN is selected,please select atleast one SSN.'",
+              description: "'No Registration No is selected,please select atleast one Registration No.'",
               progressTitle: '',
               showLoading: false,
               type:TOASTER_TYPES.ERROR

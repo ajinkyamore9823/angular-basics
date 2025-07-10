@@ -489,7 +489,7 @@ export class CompanyMappingResourceService {
 
 
           /**
-     * To get accelera model or marketing config for selected customer
+     * To get Vehicle Model or marketing config for selected customer
      * 
      * @param companyName companyName
      * @param level level
@@ -544,7 +544,7 @@ export class CompanyMappingResourceService {
     }
 
       /**
-     * To get accelera model or marketing config for selected customer
+     * To get Vehicle Model or marketing config for selected customer
      * 
      * @param body modelDTOs
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.

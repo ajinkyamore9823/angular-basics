@@ -137,7 +137,7 @@ export class DataTableSearchComponent implements OnInit, OnChanges {
       fieldName:"vin"
     },
     {
-      displayName: 'SSN',
+      displayName: 'Registration No',
       fieldName:"ssn"
     },
     {
@@ -152,7 +152,7 @@ export class DataTableSearchComponent implements OnInit, OnChanges {
       fieldName:"vin"
     },
     {
-      displayName: 'SSN',
+      displayName: 'Registration No',
       fieldName:"ssn"
     },
     {

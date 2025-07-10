@@ -252,7 +252,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
             <img src="${imageUrl}" alt="Icon" class="action-icon pause-button" />
           </div>
           <div style="display: block;">
-            MAC ID<br>SSN:<br>VIN:
+            MAC ID<br>Registration No:<br>VIN:
           </div>`;
       }
   
@@ -262,7 +262,7 @@ export class ConfigTableComponent implements OnInit, OnChanges, AfterViewInit {
           <img src="${imageUrl}" alt="Icon" class="action-icon pause-button" />
         </div>
         <div style="display: block;">
-          MAC ID<br>SSN:<br>VIN:
+          MAC ID<br>Registration No:<br>VIN:
         </div>`;
        }
     }

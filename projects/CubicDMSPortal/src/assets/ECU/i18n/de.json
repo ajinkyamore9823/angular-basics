@@ -59,6 +59,7 @@
       "addSubConfig": "Enter details to create new Configuration de",
       "name": "Name de",
       "selectSMN": "Select SMN de",
+      "selectVehicleType": "Select Vehicle Type",
       "selectDBC": "Select DBC File de"
     },
     "configuration": "Configuration deeded",

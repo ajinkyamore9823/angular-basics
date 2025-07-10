@@ -345,7 +345,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   //header
   headerRowFirst = [
     {
-      name: 'SSN',
+      name: 'Registration No',
       value: ''
     },
     {
@@ -357,7 +357,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       value: ''
     },
     {
-      name: 'Accelera Model',
+      name: 'Vehicle Model',
       value: '',
       link:true
     },
@@ -758,7 +758,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       }
       if(this.userType === "EXTERNAL"){
         this.headerRowFirst = [...this.headerRowFirst.filter(item =>
-          item.name !== 'Product ID' && item.name !== 'Accelera Model'
+          item.name !== 'Product ID' && item.name !== 'Vehicle Model'
         )];
         this.vehicleResourceService.getCustomerVehiclesUsingPOST(filter,this.selectedCustomer.customerId,this.userType).subscribe((resp: any) => {
           let vehicle = resp.content.filter(item => item.vin === vin)
@@ -1181,11 +1181,11 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.headerRowFirst.forEach(data => {
       if (data.name === 'VIN') {
         data.value = res?.vin;
-      } else if (data.name === 'SSN') {
+      } else if (data.name === 'Registration No') {
         data.value = res?.ssn;
       } else if (data.name === 'Product ID') {
         data.value = res?.productId;
-      } else if (data.name === 'Accelera Model') {
+      } else if (data.name === 'Vehicle Model') {
         data.value = res?.serviceModelName;
       } else if (data.name === 'Marketing Name') {
         data.value = res?.marketingName;
