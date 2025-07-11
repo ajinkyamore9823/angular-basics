@@ -3969,12 +3969,12 @@ checkIsAllSelected(){
     this.vehicleTypeResourceService.getVehicleTypeByIdUsingGET(this.selectedVehicle.tblVehicleType.vehicleTypeId)
     .subscribe((x) => {
       this.intercom.setPersist('selectedVehicleType',x);
-      this.router.navigateByUrl(`/screens/device-mgmt/vehicle-type`);
+      this.router.navigateByUrl(`/screens/data-logging/vehicle-type`);
     })
   }
 
   redirectWithCalibration(){
-      this.router.navigateByUrl(`screens/campaign-management/ota-software-tcu`);
+      // this.router.navigateByUrl(`screens/data-logging/ota-software-tcu`);
   }
 
 

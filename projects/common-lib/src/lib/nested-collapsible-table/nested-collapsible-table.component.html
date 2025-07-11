@@ -93,7 +93,7 @@
           <div class="inner-table">
             <mat-table #innerTables [dataSource]="element.children">
               <ng-container matColumnDef="{{innerColumn}}" *ngFor="let innerColumn of innerDisplayedColumns">
-                <mat-header-cell *matHeaderCellDef mat-sort-header> {{innerColumn | translate}} </mat-header-cell>
+                <mat-header-cell *matHeaderCellDef > {{innerColumn | translate}} </mat-header-cell>
                 <mat-cell  *matCellDef="let element"> {{element[innerColumn]}} </mat-cell>
               </ng-container>
               <mat-header-row *matHeaderRowDef="innerDisplayedColumns"></mat-header-row>
