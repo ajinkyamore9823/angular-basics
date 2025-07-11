@@ -127,6 +127,7 @@ import { SelectSearchPocComponent } from './select-search-poc/select-search/sele
 import { SearchbarPocComponent } from './atoms/searchbar-poc/searchbar.component';
 import { MatBadgeModule } from '@angular/material/badge';
 import { CalenderPocComponent } from './atoms/calender-poc/calender-poc.component';
+import { NgxSpinnerModule } from 'ngx-spinner';
 
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
@@ -269,7 +270,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatSortModule,
     KpitToastComponent,
     AssetUrlPipeStandaloneForToast,
-    MatBadgeModule
+    MatBadgeModule,
+    NgxSpinnerModule,
   ],
   exports: [
     // DefaultModalComponent,

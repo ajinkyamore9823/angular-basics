@@ -272,7 +272,7 @@ customTcuColumns: any = [
       this.userType = this.intercom.getPersist("userData")?.userType || '';
       this.activeTab=this.tabOptions.tabs[0]
       this.afterTabSelected(this.activeTab)
-      this.spinnerService.show()
+      // this.spinnerService.show()
     }
 
 
