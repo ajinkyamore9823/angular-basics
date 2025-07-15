@@ -826,16 +826,16 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.mainContentOptions.tabs.push(VehicleMonitoringTabs.EVENTS);
     // }
     // if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_ACTIVE_FAULTS)){
-    this.mainContentOptions.tabs.push(VehicleMonitoringTabs.ACTIVE);
+    // this.mainContentOptions.tabs.push(VehicleMonitoringTabs.ACTIVE);
     // }
     // if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_FAULT_HISTORY)){
-    this.mainContentOptions.tabs.push(VehicleMonitoringTabs.FAULT);
+    // this.mainContentOptions.tabs.push(VehicleMonitoringTabs.FAULT);
     // }
     if (this.userPermissionService.checkAuthority(VEHICLE.VIEW_OTA_HISTORY)) {
       this.mainContentOptions.tabs.push(VehicleMonitoringTabs.OTA);
     }
     // if(this.userPermissionService.checkAuthority(VEHICLE.VIEW_UDS)){
-    this.mainContentOptions.tabs.push(VehicleMonitoringTabs.UDS);
+    // this.mainContentOptions.tabs.push(VehicleMonitoringTabs.UDS);
     // }
     if (this.userPermissionService.checkAuthority(VEHICLE.VIEW_DATA_EXPORT)) {
       this.mainContentOptions.tabs.push(VehicleMonitoringTabs.EXPORT);
@@ -4224,29 +4224,29 @@ onSearchUdsTriggerClicked(event:any){
 }
 
 transformSortingObject(source) {
-if(source?.direction !== null && source?.direction !== undefined && source?.direction !== ""){
-  return [{
-    direction: source.direction,  // Keep direction value as is
-    field: source.active          // Assign active value to field
-}];
-}else{
+  if (source?.direction !== null && source?.direction !== undefined && source?.direction !== "") {
+    return [{
+      direction: source.direction,  // Keep direction value as is
+      field: source.active          // Assign active value to field
+    }];
+  } else {
 
-  if(this.activeSlide==='Data Logger' || this.activeSlide=== 'Events'){
-  return [{direction: "desc", field: "receivedAt"}];
-  }else if(this.activeSlide==='Active Fault'){
+    if (this.activeSlide === 'Data Logger' || this.activeSlide === 'Events') {
+      return [{ direction: "desc", field: "receivedAt" }];
+    } else if (this.activeSlide === 'Active Fault') {
 
-    return [{direction: "desc", field: "activeSince"}];
+      return [{ direction: "desc", field: "activeSince" }];
+    }
+    else if (this.activeSlide === 'Fault History') {
+
+      return [{ direction: "desc", field: "activeSince" }];
+    }
+    else if (this.activeSlide === 'UDS') {
+
+      return [{ direction: "desc", field: "createdAt" }];
+    }
+
   }
-  else if(this.activeSlide==='Fault History'){
-
-    return [{direction: "desc", field: "activeSince"}];
-  }
-  else if(this.activeSlide==='UDS'){
-
-    return [{direction: "desc", field: "createdAt"}];
-  }
-
-}
 
 }
 
