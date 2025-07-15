@@ -3416,6 +3416,8 @@
     "submit": "Submit",
     "delete": "Delete",
     "addNew": "Add New",
+    "addNewDBC": "Add New DBC",
+    "addNewConfiguration": "Add New Configuration",
     "search": "Search",
     "reload": "Reload",
     "discard": "Discard",
