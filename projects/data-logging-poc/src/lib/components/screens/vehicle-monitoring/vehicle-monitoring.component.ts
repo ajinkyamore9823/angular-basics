@@ -1601,7 +1601,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     }
     if (this.asyncDownloadType) {
       requestJSON['exportType'] = DATA_EXPORT_TYPE.EVENT;
-      requestJSON['engineSerialNumber']=this.selectedVehicle?.ssn,
+      requestJSON['engineSerialNumber']="CHA-DU-02-101218",
       requestJSON['signalName']=null,
       requestJSON['allSignalsSelected']=null,
       requestJSON['allConfigsSelected']=null,
@@ -1661,7 +1661,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     if (this.asyncDownloadType) {
       requestJSON['exportType'] = DATA_EXPORT_TYPE.FAULT_HISTORY;
       requestJSON['signalName']=null,
-      requestJSON['engineSerialNumber']=this.selectedVehicle?.ssn,
+      requestJSON['engineSerialNumber']="CHA-DU-02-101218",
       requestJSON['allSignalsSelected']=null,
       requestJSON['allConfigsSelected']=null,
       requestJSON['configId']=null
@@ -2641,7 +2641,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     }
       if (this.asyncDownloadType) {
         requestJSON['exportType'] = DATA_EXPORT_TYPE.SIGNAL;
-        requestJSON['engineSerialNumber'] = this.selectedVehicle?.ssn;
+        requestJSON['engineSerialNumber'] = "CHA-DU-02-101218";
         this.asyncDataBricksDownloadAPICall(requestJSON);
       } else {
         this.configVehicleMonitoringResourceService.downloadVehicleLoggedDataUsingPOST(requestJSON).subscribe((x: any) => {
@@ -3070,7 +3070,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     }
     if (this.asyncDownloadType) {
       requestJSON['exportType'] = DATA_EXPORT_TYPE.ACTIVE_FAULT;
-      requestJSON['engineSerialNumber'] = this.selectedVehicle?.ssn;
+      requestJSON['engineSerialNumber'] = "CHA-DU-02-101218";
       requestJSON['signalName']=null,
       requestJSON['allSignalsSelected']=null,
       requestJSON['allConfigsSelected']=null,
@@ -3126,7 +3126,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     }
     if (this.asyncDownloadType) {
       requestJSON['exportType'] = DATA_EXPORT_TYPE.UDS;
-      requestJSON['engineSerialNumber']=this.selectedVehicle?.ssn,
+      requestJSON['engineSerialNumber']="CHA-DU-02-101218",
       requestJSON['signalName']=null,
       requestJSON['allSignalsSelected']=null,
       requestJSON['allConfigsSelected']=null,
@@ -3573,7 +3573,7 @@ checkIsAllSelected(){
         exportType: DATA_EXPORT_TYPE.LOCATION,
         startDate: startDate,
         endDate: endDate,
-        engineSerialNumber:this.selectedVehicle?.ssn,
+        engineSerialNumber:"CHA-DU-02-101218",
         allSignalsSelected: null,
         allConfigsSelected: null,
         signalName: null,
@@ -3589,7 +3589,7 @@ checkIsAllSelected(){
       exportType: DATA_EXPORT_TYPE.SIGNAL,
       startDate: startDate,
       endDate: endDate,
-      engineSerialNumber:this.selectedVehicle?.ssn,
+      engineSerialNumber:"CHA-DU-02-101218",
       allSignalsSelected: true,
       allConfigsSelected: true,
       signalName: [],
