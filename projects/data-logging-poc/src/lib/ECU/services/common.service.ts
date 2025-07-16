@@ -29,7 +29,7 @@ export class CommonService {
   // we are mocking these values because Dta platform dont have SMN feature as of now
   vehicleTypes:any = [{
     "vehicleTypeId": 4,
-    "vehicleType": "BES CM2450 EV111B",
+    "vehicleType": "KPIT CM2450 EV111B",
     "description": "Onboarding new vehicle type",
     "createdAt": "2025-01-06T16:20:57.793+0000",
     "updatedAt": "2025-01-06T16:22:14.587+0000",
