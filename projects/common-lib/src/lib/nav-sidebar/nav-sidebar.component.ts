@@ -133,7 +133,7 @@ export class NavSidebarComponent implements OnInit {
     //       authorities: ['ROLE_USER'],
     //       link: "/screens/data-logging/home",
     //       mode: 133,
-    //       tooltip: "ECU editor"
+    //       tooltip: "Configuration Editor"
     //     },
     //     {
     //       authorities: ['ROLE_USER'],
