@@ -1,0 +1,519 @@
+.page-container {
+  padding: 20px 20px 50px;
+  font-family: var(--application-primary-font-regular);
+
+}
+
+.trip-distance {
+  color: white;
+  margin: 15px 15px;
+}
+
+.dashboard-checkbox {
+  position: relative;
+  right: 0px;
+}
+
+.trip-name-style {
+  cursor: pointer;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.primary-button {
+  color: var(--primary-button-text-color);
+  background-color: var(--primary-button-background);
+  border: 1px solid var(--primary-button-border-color);
+  letter-spacing: 1px;
+  height: 38px;
+  // padding: 15px;
+  width: fit-content;
+  border-radius: 4px;
+}
+
+.view-all-btn {
+  position: absolute;
+  top: 6px;
+  right: 15px;
+  font-size: 16px;
+  color: var(--primary-button-background);
+  z-index: 1;
+}
+
+.action-btn-row {
+  // display: flex;
+  // align-items: center;
+  // column-gap: 15px;
+  display: block;
+  text-align: center;
+}
+
+.span-cursor {
+  cursor: pointer;
+  position: relative;
+  left: -12px;
+}
+
+.edit-btn {
+  margin-top: 6px;
+}
+
+.dot-status {
+  display: flex;
+  align-items: center;
+}
+
+.draw-circle {
+  display: inline-block;
+  height: 14px;
+  width: 14px;
+  margin-right: 15px;
+  border-radius: 50%;
+}
+
+.color-green {
+  background-color: #00b918;
+}
+
+.color-blue {
+  background-color: #0676ED;
+}
+
+.color-yellow {
+  background-color: #FFBF00;
+}
+
+.color-red {
+  background-color: #DF1E16;
+}
+
+.table-container-top {
+  background-color: var(--application-background-color-layer-3);
+  padding-top: 20px;
+  border-radius: 8px;
+}
+
+// .table-container{
+//   padding-left: 18px;
+// }
+
+.trip-dashboard-bottom-container {
+  margin-top: 20px;
+  padding-right: 20px;
+  display: flex;
+  column-gap: 20px;
+}
+
+.left-container,
+.right-container {
+  background-color: var(--application-background-color-layer-3);
+  border-radius: 8px;
+
+  .top-row {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    font-weight: bold;
+    border-bottom: 1px solid #4D5660;
+  }
+
+  .label-class {
+    opacity: 50%;
+    font-size: 14px;
+  }
+
+  .value-class {
+    font-size: 20px;
+    line-height: 23px;
+    font-weight: bold;
+  }
+
+  .value-box {
+    padding: 20px;
+    row-gap: 6px;
+    display: grid;
+  }
+
+  .vehicle-img {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 10px;
+    border-right: 1px solid #4D5660;
+
+    .count {
+      font-size: 40px;
+      font-weight: bold;
+      line-height: 47px;
+    }
+  }
+
+  .row-two {
+    display: flex;
+  }
+
+  .row-two-col-two {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #4D5660;
+  }
+
+  .row-two-col-three {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .border-bottom-class {
+    border-bottom: 1px solid #4D5660;
+    ;
+  }
+}
+
+
+
+
+
+
+
+
+.table-icon {
+  cursor: pointer;
+}
+
+.driver-div {
+  display: flex;
+  align-items: center;
+}
+
+.driver-span {
+  display: inline-block;
+  overflow-x: hidden;
+  text-overflow: ellipsis;
+  margin: 0 10px 0 0;
+}
+
+.change-driver-btn {
+  margin-left: 20px;
+  color: var(--primary-button-background);
+  cursor: pointer;
+}
+
+.search-section {
+  display: flex;
+  position: relative;
+  // flex-direction: row-reverse;
+
+  .search-inner-section {
+    width: 550px;
+  }
+
+  .delete-button {
+    position: absolute;
+    right: 0;
+    margin-top: 7px;
+    width: 120px;
+    height: 48px;
+    background-color: transparent;
+    border: 1px solid #127ACA;
+    color: #127ACA;
+  }
+}
+
+.trip-heading {
+  padding-left: 17px;
+  font-size: 16px;
+  font-weight: bolder;
+}
+
+.trip-filter-box-menu {
+  background: var(--application-primary-color);
+}
+
+.search-wrapper {
+  display: flex;
+  flex-grow: 1;
+  border: 1px solid var(--input-border);
+  border-radius: 5px;
+  padding: 10px 12px;
+  align-items: center;
+  height: 50px;
+  margin-right: 30px;
+
+
+  .trip-filter-button {
+    background: transparent;
+    border: 0;
+
+  }
+
+
+  .search-icon {
+    height: 16px;
+    width: 16px;
+    margin: 0px 0px 0px;
+  }
+
+  .search-input {
+    background: var(--input-background);
+    outline: none;
+    border: none;
+    color: #FFFFFF;
+    width: 100%;
+    font-size: 16px;
+    margin-left: 10px;
+  }
+}
+
+.delete-button {
+  width: 120px;
+  height: 50px;
+  background-color: transparent;
+  border: 1px solid #127ACA;
+  color: #127ACA;
+}
+
+.row-class {
+  align-items: center;
+  padding: 0 10px;
+}
+
+.tab-outer-div.mr-20 {
+  margin-right: 20px;
+}
+
+
+
+
+//component table css start
+::ng-deep .table-wrapper-trip-dashboard {
+  font-family: var(--application-primary-font-regular);
+  margin-top: 1.5rem;
+
+  .ngx-datatable .datatable-body {
+    max-height: 80vh !important;
+    overflow: hidden auto;
+  }
+
+
+  .vehicle-count-class {
+    display: flex;
+    justify-content: center;
+
+    .datatable-body-cell-label {
+      display: flex;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .datatable-header-cell-template-wrap {
+      display: flex;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .action-class {
+    display: flex;
+    justify-content: center;
+
+    .datatable-body-cell-label {
+      display: flex;
+      width: 100%;
+      justify-content: right;
+      padding-left: 40px;
+    }
+
+    .datatable-header-cell-template-wrap {
+      display: flex;
+      width: 100%;
+      justify-content: right;
+    }
+  }
+
+}
+
+//component table css end
+
+
+
+// show map css starts here
+.globe-img {
+  opacity: 0.6;
+  width: 22px;
+}
+
+.map-section {
+  position: fixed;
+  z-index: 99999999;
+
+  /*
+    // jscpd:ignore-start
+  */
+  .example-sidenav-container {
+    /* When the sidenav is not fixed, stretch the sidenav container to fill the available space. This
+       causes `<mat-sidenav-content>` to act as our scrolling element for desktop layouts. */
+    flex: 1;
+  }
+
+  .example-is-mobile .example-sidenav-container {
+    /* When the sidenav is fixed, don't constrain the height of the sidenav container. This allows the
+       `<body>` to be our scrolling element for mobile layouts. */
+    flex: 1 0 auto;
+  }
+
+  .devices-count {
+    display: flex;
+    border: 0px;
+    border-radius: 0px;
+    text-align: center;
+    box-sizing: border-box;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    gap: 14px;
+    width: 100%;
+    height: 70px;
+    background: var(--application-background-color-layer-2);
+    border-bottom: 1px solid #6A7987;
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+    padding-top: 22px;
+    color: #FFF;
+  }
+
+  #allgeofenceMap {
+    height: 100%;
+    width: 100%;
+  }
+
+  /*
+    // jscpd:ignore-end
+  */
+
+  ::ng-deep {
+    .pin {
+      width: 18px;
+      height: 18px;
+      border-radius: 50% 50% 50% 0;
+      position: absolute;
+      transform: rotate(-45deg);
+      left: 50%;
+      top: 50%;
+      margin: -20px 0 0 -20px;
+    }
+
+    .pin:after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin: 5px 0 0 5px;
+      background: #fff;
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    /*
+    // jscpd:ignore-start
+*/
+    .pin {
+      width: 20px;
+      height: 20px;
+      border-radius: 50% 50% 50% 0;
+      position: absolute;
+      transform: rotate(-45deg);
+      left: 50%;
+      top: 50%;
+      margin: -20px 0 0 -20px;
+      border: 2px solid rgb(85, 82, 82);
+    }
+
+    .bounce {
+      animation-name: bounce;
+      animation-fill-mode: both;
+      animation-duration: 1s;
+    }
+
+    /*
+    // jscpd:ignore-end
+*/
+
+    .mat-drawer-backdrop.mat-drawer-shown {
+      background-color: rgba(0, 0, 0, 0.6);
+      right: 0;
+      position: fixed;
+      z-index: 1;
+    }
+
+    .mat-drawer {
+      background-color: var(--application-background-color-layer-2);
+      width: 950px;
+      z-index: 9999999 !important;
+    }
+
+    .mat-drawer-container {
+      display: contents !important;
+    }
+  }
+
+
+  .mat-snav {
+    width: 1322px;
+
+    .map-header-div {
+      display: flex;
+      justify-content: space-between;
+
+      .map-header {
+        flex: 1 1 auto;
+        font-family: var(--application-primary-font-regular);
+      }
+
+      .map-close-btn {
+        float: right;
+        top: 0;
+        margin-bottom: 6px;
+      }
+    }
+
+    .map-view-container {
+      background: #202C33;
+      border-radius: 8px;
+      padding: 12px;
+      height: 690px;
+
+      .geofence-map {
+        margin-top: 12px;
+        padding: 10px 12px 12px;
+        width: 100%;
+        float: left;
+        height: 600px;
+      }
+    }
+  }
+}
+
+.disabled-delete-icon {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hidden-checkbox {
+  display: none;
+}
+
+.trip-filter-icon {
+  width: 40px;
+  height: 31px;
+}
+
+.page-container-top {
+  border-top: 1px solid #6D6E7066;
+}

@@ -42,9 +42,8 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   searchText;
   ColumnMode = ColumnMode;
   mainContentOptions = {
-    tabs: [this.ROUTE_DASHBOARD]
+    tabs: [this.ROUTE_DASHBOARD,"Dashboard"],
   };
-  activeSlide = this.ROUTE_DASHBOARD;
   paginatedRows = [];
   rows = [];
   rows1 = [];
@@ -65,6 +64,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   public allGeofenceMap: Atlas.Map;
   public selectedPickupData;
   public selectedDropData;
+  public activeSlide = '';
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
@@ -85,10 +85,10 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-
+    this.activeSlide = this.ROUTE_DASHBOARD;
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
       this.selectedCustomerId = data?.customerId
-      if(this.selectedCustomerId){
+      if (this.selectedCustomerId) {
         this.getAllTrips();
       }
     });
@@ -432,7 +432,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
 
   isAllSelected() {
     const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
-    if(currentPageRows.length){
+    if(currentPageRows?.length){
       return currentPageRows?.filter(row => row.tripStatus !== 'In-Progress')?.every(row => row.isSelected);
     }else{
       return false;
@@ -480,6 +480,10 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
       });
     }
 
+  }
+
+  afterTabSelected(tab) {
+    this.activeSlide = tab;
   }
 
   filterClickHandle(e){

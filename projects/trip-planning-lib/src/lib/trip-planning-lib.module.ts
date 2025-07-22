@@ -45,6 +45,7 @@ import { ComponentsForReferenceComponent } from './components/components-for-ref
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
+import { DashboardTmsComponent } from './screens/dashboard-tms/dashboard-tms.component';
  /*
     // jscpd:ignore-start
   */
@@ -67,7 +68,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     AssignVehiclesConfirmationComponent,
     ChangeDriverConfirmationComponent,
     ChangeDriverSuccessComponent,
-    ComponentsForReferenceComponent
+    ComponentsForReferenceComponent,
+    DashboardTmsComponent
   ],
   imports: [
     TranslateModule.forRoot({
