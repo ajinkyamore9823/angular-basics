@@ -517,3 +517,8 @@
 .page-container-top {
   border-top: 1px solid #6D6E7066;
 }
+.vehicle-icon {
+  width: 40px !important;
+  height: 40px !important;
+  transition: transform 0.2s linear  !important;
+}

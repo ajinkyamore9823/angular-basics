@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
@@ -12,6 +12,7 @@ import { TripDeleteSuccessComponent } from '../../components/trip-delete-success
 declare let FullscreenControl;
 import * as utils from '../../utility'
 import { TranslateService } from '@ngx-translate/core';
+import * as atlas from 'azure-maps-control';
 
 @Component({
   selector: 'dashboard-tms',
@@ -66,13 +67,21 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
   public selectedDropData;
   public activeSlide = '';
 
+  vehicleIcon: HTMLImageElement;
+  tripDistance: number;
+  stopsArr: any[] = []; // If you have stops
+
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
-  tripDistance;
-  // sortFilterArray = ['Sort by vehicle type', 'Sort by Start Date', 'Sort by Start Location'];
   sortFilterArray = [this.SORT_BY_START_DATE, this.SORT_BY_START_LOCATION,this.NONE];
   activeSortBy = '';
   totalTrips: number = 0;
+
+  map!: atlas.Map;
+  vehicleMarker!: atlas.HtmlMarker;
+  
+  dataSource!: atlas.source.DataSource;
+
   constructor(
     private planTripControllerService: PlanTripControllerService,
     private route: Router,
@@ -84,6 +93,239 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
     this.selectedCustomerSubscription.unsubscribe();
   }
 
+
+  mockPickupDropData() {
+    // 🚕 Pune → Bangalore mock
+    this.selectedPickupData = {
+      position: { lon: 73.8567, lat: 18.5204 },
+      name: 'Pune'
+    };
+    this.selectedDropData = {
+      position: { lon: 77.5946, lat: 12.9716 },
+      name: 'Bangalore'
+    };
+  }
+
+  loadAllGeofenceMap1(isFromInitialScreen: boolean = true) {
+    this.allGeofenceMap?.dispose();
+    this.allGeofenceMap = new Atlas.Map('allgeofenceMap', {
+      center: [this.selectedPickupData.position.lon, this.selectedPickupData.position.lat],
+      language: 'en-US',
+      view: 'Auto',
+      keyboardInteraction: true,
+      showFeedbackLink: false,
+      autoResize: true,
+      zoom: 6,
+      authOptions: {
+        authType: Atlas.AuthenticationType.subscriptionKey,
+        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
+      }
+    });
+    this.allGeofenceMap.events.add('load', () => {
+      this.allGeofenceMap.controls.add(new Atlas.control.ZoomControl(), {
+        position: Atlas.ControlPosition.BottomRight
+      });
+      this.allGeofenceMap.controls.add(new FullscreenControl({
+        style: 'auto'
+      }), {
+        position: Atlas.ControlPosition.BottomRight
+      });
+    });
+    this.allGeofenceMap.events.add('ready', () => {
+      this.allGeofenceMap.markers.clear();
+      this.AddMarkers1(this.selectedPickupData, this.translateService.instant(this.START_LOCATION));
+      this.AddMarkers1(this.selectedDropData, this.translateService.instant(this.DESTINATION));
+      this.createRoute1();
+
+    });
+
+  }
+
+
+  loadAllGeofenceMap2(isFromInitialScreen: boolean = true) {
+    this.allGeofenceMap?.dispose();
+    this.allGeofenceMap = new atlas.Map('allgeofenceMap', {
+      center: [this.selectedPickupData.position.lon, this.selectedPickupData.position.lat],
+      language: 'en-US',
+      view: 'Auto',
+      zoom: 5,
+      authOptions: {
+        authType: atlas.AuthenticationType.subscriptionKey,
+        subscriptionKey: 'YOUR_SUBSCRIPTION_KEY'
+      }
+    });
+
+    this.allGeofenceMap.events.add('load', () => {
+      this.allGeofenceMap.controls.add(new atlas.control.ZoomControl(), {
+        position: atlas.ControlPosition.BottomRight
+      });
+
+      this.allGeofenceMap.controls.add(new FullscreenControl({
+        style: 'auto'
+      }), {
+        position: Atlas.ControlPosition.BottomRight
+      });
+    });
+
+    this.allGeofenceMap.events.add('ready', () => {
+      this.allGeofenceMap.markers.clear();
+      this.AddMarkers1(this.selectedPickupData, 'Start');
+      this.AddMarkers1(this.selectedDropData, 'Destination');
+      this.createRoute1();
+    });
+  }
+
+  AddMarkers1(element, locationType) {
+    let markerColor = 'Blue';
+    let markerClass = 'active-marker';
+    if (locationType === 'Stop') {
+      markerColor = 'Red';
+      markerClass = 'red-marker';
+    }
+
+    let marker = new atlas.HtmlMarker({
+      position: [element.position.lon, element.position.lat],
+      htmlContent: `<div><div class='pin ${markerClass}'></div><div class='pulse'></div></div>`,
+      pixelOffset: [5, -18],
+      draggable: false,
+      popup: new atlas.Popup({
+        content: `<div class="atlas-popup">${locationType} : ${element.name}</div>`,
+        pixelOffset: [0, -30]
+      }),
+    });
+
+    this.allGeofenceMap.events.add('click', marker, () => {
+      marker.togglePopup();
+    });
+    this.allGeofenceMap.events.add('mouseover', marker, () => {
+      marker.togglePopup();
+    });
+    this.allGeofenceMap.events.add('mouseleave', marker, () => {
+      marker.togglePopup();
+    });
+    this.allGeofenceMap.markers.add(marker);
+  }
+
+  createRoute1() {
+    let pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.MapControlCredential(this.allGeofenceMap));
+    let routeURL = new AtlasRest.RouteURL(pipeline);
+
+    let dataSource = new atlas.source.DataSource();
+    this.allGeofenceMap.sources.add(dataSource);
+
+    let startPoint = new atlas.data.Feature(new atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]), {
+      title: 'Start'
+    });
+    let endPoint = new atlas.data.Feature(new atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]), {
+      title: 'Destination'
+    });
+
+    let stops = [];
+    this.stopsArr.forEach((stop, index) => {
+      stops.push(new atlas.data.Feature(new atlas.data.Point([stop.position.lon, stop.position.lat]), {
+        title: `Stop ${index + 1}`
+      }));
+      this.AddMarkers(stop, 'Stop');
+    });
+
+    dataSource.add([startPoint, ...stops, endPoint]);
+
+    this.allGeofenceMap.layers.add(new atlas.layer.LineLayer(dataSource, null, {
+      strokeColor: '#2272B9',
+      strokeWidth: 5,
+      lineJoin: 'round',
+      lineCap: 'round'
+    }), 'labels');
+
+    this.allGeofenceMap.layers.add(new atlas.layer.SymbolLayer(dataSource, null, {
+      textOptions: {
+        textField: ['get', 'title'],
+        offset: [0, 1.2]
+      }
+    }));
+
+    let coordinates = [startPoint.geometry.coordinates, ...stops.map(stop => stop.geometry.coordinates), endPoint.geometry.coordinates];
+
+    routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates).then((directions) => {
+      const geoJson = directions.geojson.getFeatures();
+      const data = Array.isArray(geoJson) ? geoJson : geoJson.features;
+
+      dataSource.add(data);
+
+      const distanceInMeter = directions.routes[0].summary.lengthInMeters;
+      this.tripDistance = distanceInMeter / 1000;
+
+      const routeFeature = data.find(f => f.geometry.type === 'MultiLineString');
+      if (!routeFeature) {
+        console.error('No MultiLineString found in route directions.');
+        return;
+      }
+
+      const routeLine = routeFeature.geometry.coordinates[0]; // ✅ take first line
+
+      console.log('Route Line:', routeLine);
+
+      this.addVehicleMarker(routeLine[0]);
+      this.animateVehicle(routeLine);
+    });
+  }
+
+  addVehicleMarker(position) {
+    this.vehicleIcon = document.createElement('img');
+    
+
+    this.vehicleMarker = new atlas.HtmlMarker({
+      position: position,
+      text:'🚗'
+    });
+
+    this.allGeofenceMap.markers.add(this.vehicleMarker);
+  }
+
+  animateVehicle(routeLine) {
+    let index = 0;
+
+    const move = () => {
+      if (index < routeLine.length) {
+        const coord = routeLine[index];
+        this.vehicleMarker.setOptions({ position: coord });
+
+        if (index < routeLine.length - 1) {
+          const next = routeLine[index + 1];
+          const bearing = this.calculateBearing(coord, next);
+          this.vehicleIcon.style.transform = `rotate(${bearing}deg)`;
+        }
+
+        index++;
+        requestAnimationFrame(move);
+      }
+    };
+
+    move();
+  }
+
+  calculateBearing(start, end) {
+    const startLat = this.toRad(start[1]);
+    const startLon = this.toRad(start[0]);
+    const endLat = this.toRad(end[1]);
+    const endLon = this.toRad(end[0]);
+
+    const dLon = endLon - startLon;
+
+    const y = Math.sin(dLon) * Math.cos(endLat);
+    const x = Math.cos(startLat) * Math.sin(endLat) - Math.sin(startLat) * Math.cos(endLat) * Math.cos(dLon);
+    const bearing = Math.atan2(y, x);
+    return (this.toDeg(bearing) + 360) % 360;
+  }
+
+  toRad(deg) {
+    return deg * Math.PI / 180;
+  }
+
+  toDeg(rad) {
+    return rad * 180 / Math.PI;
+  }
+
   ngOnInit(): void {
     this.activeSlide = this.ROUTE_DASHBOARD;
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
@@ -92,7 +334,11 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
         this.getAllTrips();
       }
     });
+    this.mockPickupDropData();
+    this.loadAllGeofenceMap1();
   }
+
+  
 
   createArrayForTable() {
     this.rows.forEach(ele => {
