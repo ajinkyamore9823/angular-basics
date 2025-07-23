@@ -20,9 +20,9 @@ import * as atlas from 'azure-maps-control';
   styleUrls: ['./dashboard-tms.component.scss']
 })
 export class DashboardTmsComponent implements OnInit, OnDestroy {
-/*
-    // jscpd:ignore-start
-  */
+  /*
+      // jscpd:ignore-start
+    */
   ROUTE_DASHBOARD = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROUTE_DASHBOARD';
   SORT_BY_START_DATE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.SORT_BY_START_DATE';
   SORT_BY_START_LOCATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.SORT_BY_START_LOCATION';
@@ -43,7 +43,7 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
   searchText;
   ColumnMode = ColumnMode;
   mainContentOptions = {
-    tabs: [this.ROUTE_DASHBOARD,"Dashboard"],
+    tabs: [this.ROUTE_DASHBOARD, "Dashboard"],
   };
   paginatedRows = [];
   rows = [];
@@ -73,13 +73,13 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
 
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
-  sortFilterArray = [this.SORT_BY_START_DATE, this.SORT_BY_START_LOCATION,this.NONE];
+  sortFilterArray = [this.SORT_BY_START_DATE, this.SORT_BY_START_LOCATION, this.NONE];
   activeSortBy = '';
   totalTrips: number = 0;
 
   map!: atlas.Map;
   vehicleMarker!: atlas.HtmlMarker;
-  
+
   dataSource!: atlas.source.DataSource;
 
   constructor(
@@ -272,11 +272,11 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
 
   addVehicleMarker(position) {
     this.vehicleIcon = document.createElement('img');
-    
+
 
     this.vehicleMarker = new atlas.HtmlMarker({
       position: position,
-      text:'🚗'
+      text: '🚗'
     });
 
     this.allGeofenceMap.markers.add(this.vehicleMarker);
@@ -338,7 +338,7 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
     this.loadAllGeofenceMap1();
   }
 
-  
+
 
   createArrayForTable() {
     this.rows.forEach(ele => {
@@ -349,7 +349,7 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
 
   }
 
-  
+
   createPagination() {
     if (this.rows.length) {
       this.paginatedRows = PaginationComponent.processPages(this.rows, this.PAGES, this.selectedPageSize)
@@ -382,14 +382,14 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
 
   afterSelectingPageSize(event) {
     this.selectedPageSize = event.value;
-    this.resetSelection(); 
+    this.resetSelection();
     this.createPagination();
   }
 
   resetSelection() {
     const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
     currentPageRows.forEach(row => {
-      row.isSelected = false; 
+      row.isSelected = false;
     });
   }
 
@@ -444,7 +444,7 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
     // if (row?.tripStatus === 'In-Progress' || row?.tripStatus === 'Completed') {
     //   return false;
     // }
-    
+
     const reqData = {
       tripId: row?.tripId,
 
@@ -473,7 +473,7 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
           this.intercom.showToaster(msg, '', TOASTER_TYPES.SUCCESS);
           this.getAllTrips();
         }, (err) => {
-          let errorDetail = err?.error?.detail||'undefined';
+          let errorDetail = err?.error?.detail || 'undefined';
           let title = this.translateService.instant(this.ROUTE_CANCEL_FAILED);
           let desc = this.translateService.instant(this.ROUTE_CANCEL_FAILED_DUE, { errorDetail });
           if (err.status === 403) {
@@ -486,7 +486,7 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
     })
 
   }
-  
+
   public createRoute() {
     //Use MapControlCredential to share authentication between a map control and the service module.
     let pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.MapControlCredential(this.allGeofenceMap));
@@ -555,7 +555,7 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
   }
 
   // Load map 
-  
+
   public loadAllGeofenceMap(row) {
 
     this.selectedPickupData = row.srcPlace;
@@ -639,7 +639,7 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
       this.paginatedRows = PaginationComponent.processPages(this.rows1, 0, this.selectedPageSize);
       this.PAGES = this.paginatedRows.length;
       this.CURR_PAGE = 1;
-      
+
       this.totalTrips = this.rows1.length; // Update total trips based on filtered results
 
       if (this.rows1.length === 0) {
@@ -648,7 +648,7 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
     } else {
       this.rows1 = this.rows;
       this.createPagination();
-      
+
       this.totalTrips = this.rows.length; // Reset to total number of trips
     }
 
@@ -661,13 +661,13 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
 
   selectAll(event) {
     const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
-    const visibleRows = Math.min(currentPageRows.length, this.selectedPageSize); 
-  
-   
+    const visibleRows = Math.min(currentPageRows.length, this.selectedPageSize);
+
+
     if (event.checked && this.selectedPageSize < currentPageRows.length) {
-      event.checked = false; 
+      event.checked = false;
     }
-  
+
     currentPageRows.forEach(row => {
       if (row.tripStatus !== 'In-Progress') {
         row.isSelected = event.checked;
@@ -678,9 +678,9 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
 
   isAllSelected() {
     const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
-    if(currentPageRows?.length){
+    if (currentPageRows?.length) {
       return currentPageRows?.filter(row => row.tripStatus !== 'In-Progress')?.every(row => row.isSelected);
-    }else{
+    } else {
       return false;
     }
   }
@@ -711,9 +711,9 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
           this.planTripControllerService.deletePlannedTripsByTripIdsUsingDELETE(reqPayload).subscribe((resp: any) => {
             const msg = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTES_DELETED_SUCCESSFULLY';
             this.intercom.showToaster(msg, '', TOASTER_TYPES.SUCCESS);
-              this.getAllTrips();
+            this.getAllTrips();
           }, (err) => {
-            let errorDetail = err?.error?.detail||'undefined';
+            let errorDetail = err?.error?.detail || 'undefined';
             let title = this.translateService.instant(this.ROUTE_CANCEL_FAILED);
             let desc = this.translateService.instant(this.ROUTE_CANCEL_FAILED_DUE, { errorDetail });
             if (err.status === 403) {
@@ -732,7 +732,7 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
     this.activeSlide = tab;
   }
 
-  filterClickHandle(e){
+  filterClickHandle(e) {
     this.activeSortBy = e;
     // 'Sort by vehicle type', 'Sort by Start Date', 'Sort by Start Location', 'None'
     let key = '';
@@ -755,15 +755,15 @@ export class DashboardTmsComponent implements OnInit, OnDestroy {
     let sortArr = [];
     sortArr = [...this.rows];
 
-      utils.sortAscTable(sortArr, key);
-      
-      this.paginatedRows = PaginationComponent.processPages(sortArr, this.PAGES, this.selectedPageSize);
-      this.rows1 = [...sortArr];
-      this.PAGES = this.paginatedRows.length;
-      this.CURR_PAGE = 1;
-      // this.updateSearchModel(this.searchSelectedModel)
-      this.searchSelectedModel = '';
-    
+    utils.sortAscTable(sortArr, key);
+
+    this.paginatedRows = PaginationComponent.processPages(sortArr, this.PAGES, this.selectedPageSize);
+    this.rows1 = [...sortArr];
+    this.PAGES = this.paginatedRows.length;
+    this.CURR_PAGE = 1;
+    // this.updateSearchModel(this.searchSelectedModel)
+    this.searchSelectedModel = '';
+
   }
 
 }
