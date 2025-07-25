@@ -1,0 +1,164 @@
+.edit-trip-planning {
+  padding: 0 20px;
+  margin-bottom: 50px;
+
+  .tab-outer-div {
+    margin-right: 0px !important;
+    margin-left: 0px !important;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+
+    .tab-inner-div{
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  .btn-back {
+    color: var(--secondary-button-with-border-text-color);
+    letter-spacing: 0;
+    line-height: 19px;
+    border-radius: 8px;
+    background-color: var(--secondary-button-with-border-background);
+    border: 1px solid #7b7b7b;
+    padding: 10px 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    height: 38px;
+    // padding: 15px;
+    width: 140px;
+    border-radius: 4px;
+    margin-right: 10px;
+  }
+
+  .trip-details {
+    background-color: var(--application-background-color-layer-3);
+    border-radius: 10px;
+    margin-top: 15px;
+    padding: 25px 0;
+
+    .trip-title {
+      padding-left: 25px;
+      padding-bottom: 20px;
+      font-family: var(--application-primary-font-bold);
+      font-size: 20px;
+      color: #fff;
+      text-transform: uppercase;
+      position: relative;
+    }
+  }
+
+  .details-section {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    .section-inner {
+      width: 25%;
+      padding: 25px 25px 20px;
+      border: 0.5px solid #8080805c;
+
+      span {
+        font-family: var(--application-primary-font-regular);
+        font-size: 14px;
+        color: #fff;
+        opacity: 0.5;
+      }
+
+      p {
+        font-family: var(--application-primary-font-regular);
+        font-size: 17px;
+        color: #fff;
+      }
+    }
+
+    .remove-left-border {
+      border-left: none;
+    }
+
+    .remove-border-right {
+      border-right: none;
+    }
+  }
+
+  .remove-bottom-border {
+    .section-inner {
+      border-bottom: none;
+    }
+  }
+
+  .mt-30 {
+    margin-top: 30px;
+  }
+
+  .mt-20 {
+    margin-top: 20px;
+  }
+
+
+  // table styling starts
+  ::ng-deep {
+
+    .table-wrapper-trip-dashboard {
+      margin-top: 0;
+    }
+
+    .ngx-datatable.bootstrap .datatable-header {
+      background: var(--application-background-color-layer-2) !important;
+      color: var(--application-table-header-text-color);
+      border-radius: 0px !important;
+      padding-left: 15px !important;
+      padding-right: 15px !important;
+    }
+
+
+    .ngx-datatable .datatable-body {
+      max-height: 80vh !important;
+      padding: 0 30px;
+    }
+  }
+  // table styling end
+
+
+
+
+  .edit-btn {
+    position: absolute;
+    right: 25px;
+    cursor: pointer;
+  }
+
+  .span-cursor {
+    cursor: pointer;
+  }
+
+  .divider {
+    background: var(--application-background-color-layer-2);
+  }
+
+}
+
+::ng-deep .driver-dropdown-form-field.mat-form-field-disabled {
+  color: #C0C0C0;
+}
+
+.tabs-wrapper {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  /* Adjust as needed for spacing */
+}
+
+.filter-button {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.trip-filter-icon {
+  width: 41px;
+  height: 41px;
+}

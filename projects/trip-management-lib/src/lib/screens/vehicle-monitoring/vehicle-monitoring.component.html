@@ -294,7 +294,7 @@
                     <div class="col-md-4 card1">
                       <div class="card-inner-div">
                         <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VIN'|translate}}</span>
-                        <div class="card-value-div"> {{selectedVehicle?.vin}} </div>
+                        <div class="card-value-div" [routerLink]="['/screens/driver-mgmt/tms-dashboard/', selectedVehicle?.vin]"> {{selectedVehicle?.vin}} </div>
                       </div>
                     </div>
 

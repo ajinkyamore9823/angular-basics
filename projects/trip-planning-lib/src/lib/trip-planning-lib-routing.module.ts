@@ -6,6 +6,8 @@ import { EditTripPlanningComponent } from './screens/edit-trip-planning/edit-tri
 import { EditTripDetailsComponent } from './screens/edit-trip-details/edit-trip-details.component';
 import { EditVehiclesDriverComponent } from'./screens/edit-vehicles-driver/edit-vehicles-driver.component';
 import { ComponentsForReferenceComponent } from './components/components-for-reference/components-for-reference.component';
+import { ScbTmsDashboardComponent } from './screens/SCB/scb-tms-dashboard/scb-tms-dashboard.component';
+import { ScbViewTripDetailsComponent } from './screens/SCB/scb-view-trip-details/scb-view-trip-details.component';
 
 const routes: Routes = [
   { path: 'assign-trip', component: TripPlanningComponent },
@@ -13,7 +15,10 @@ const routes: Routes = [
   { path: 'edit-trip-vehicle-details', component:  EditTripPlanningComponent},
   { path: 'edit-trip-details', component:  EditTripDetailsComponent},
   { path: 'edit-vehicles-driver', component: EditVehiclesDriverComponent,},
-  { path: 'reference-components', component: ComponentsForReferenceComponent}
+  { path: 'reference-components', component: ComponentsForReferenceComponent},
+  { path: 'tms-dashboard/:vin', component: ScbTmsDashboardComponent},
+  { path: 'tms-view-trip-details/:vin/:tripId', component: ScbViewTripDetailsComponent}
+
 
 ];
 
