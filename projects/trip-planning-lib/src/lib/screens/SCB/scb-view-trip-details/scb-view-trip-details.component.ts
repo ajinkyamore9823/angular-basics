@@ -77,7 +77,33 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
   ];
 
   scbMap: Atlas.Map;
-  
+  poiList = [
+    {
+      poiName: 'ABC Auto Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+    }, {
+      poiName: 'DriveLine Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+    }, {
+      poiName: 'GearHead Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+    }, {
+      poiName: 'ABC Auto Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+    }
+  ]
 
   constructor(
     private router: Router,
@@ -116,27 +142,27 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
 
 
   initiateMap() {
-      this.scbMap?.dispose();
-      this.scbMap = new Atlas.Map('scbMapContainer', {
-        center: [73.6847579085983, 18.59338605954691 ],
-        language: 'en-US',
-        view: 'Auto',
-        keyboardInteraction: true,
-        showFeedbackLink: false,
-        autoResize: true,
-        zoom: 8,
-        authOptions: {
-          authType: Atlas.AuthenticationType.subscriptionKey,
-          subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
-        }
-      });
-      
-      this.scbMap.events.add('ready', () => {
-        this.scbMap.markers.clear();
-  
-      });
-  
-    }
+    this.scbMap?.dispose();
+    this.scbMap = new Atlas.Map('scbMapContainer', {
+      center: [73.6847579085983, 18.59338605954691],
+      language: 'en-US',
+      view: 'Auto',
+      keyboardInteraction: true,
+      showFeedbackLink: false,
+      autoResize: true,
+      zoom: 8,
+      authOptions: {
+        authType: Atlas.AuthenticationType.subscriptionKey,
+        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
+      }
+    });
+
+    this.scbMap.events.add('ready', () => {
+      this.scbMap.markers.clear();
+
+    });
+
+  }
 
 
   // get trip details by trip id
@@ -333,7 +359,7 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
 
 
   openWashingConfirmationPopup() {
-    this.dialog.open(WashingBookingPopupComponent, {
+    const confirmWashingPopup = this.dialog.open(WashingBookingPopupComponent, {
       data: {
         routeName: 'ABC auto washing center',
         address: '23 Main street, Street 10',
@@ -343,9 +369,15 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
       },
       disableClose: false
     });
+
+    confirmWashingPopup.afterClosed().subscribe((res) => {
+      if(res){
+        this.washingBookingSuccessPopup();
+      }
+    })
   }
 
-  washingBookingSuccessopup() {
+  washingBookingSuccessPopup() {
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
         title: "Booking Successful",
