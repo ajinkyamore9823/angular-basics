@@ -1,0 +1,124 @@
+ /*
+    // jscpd:ignore-start
+  */
+ // ::ng-deep .mat-dialog-content {
+ //     overflow: hidden !important;
+ //     margin: 0px;
+ //     padding: 0px;
+ //     max-height: 75vh;
+ // }
+
+ // ::ng-deep .mat-dialog-container {
+ //     transform: none;
+ //     background: #202E38;
+ //     border: 1px solid var(--application-primary-color);
+ //     box-shadow: 0px 0px 30px 0px #C1D82F33;
+ //     border-radius: 8px;
+ //     box-sizing: border-box;
+ //     display: flex;
+ //     flex-direction: column;
+ //     align-items: flex-start;
+ //     padding: 0px !important;
+ //     width: 100% !important;
+ //     height: auto;
+ //     left: 561px;
+ //     color: #fff;
+ // }
+
+ .washing-center-wrapper {
+   width: 700px;
+ }
+
+ .close-btn {
+   position: relative;
+   float: right;
+   margin-top: -10px;
+   margin-right: -10px;
+   cursor: pointer;
+ }
+
+ .resolution-class {
+   padding: 24px 30px 30px 30px;
+   width: 100%;
+
+   .popup-heading {
+     font-family: var(--application-primary-font-regular);
+     font-size: 30px;
+     line-height: 40px;
+     margin-bottom: 15px;
+   }
+
+   .bottom-line {
+     border-bottom: 1px solid grey;
+   }
+
+   li {
+     margin-left: 0;
+     font-family: var(--application-primary-font-regular);
+     border: none;
+     padding: 2px;
+     color: #ffffff !important;
+     background: #202E38;
+   }
+
+   .trip-text {
+     font-family: var(--application-primary-font-regular);
+     font-size: 16px;
+     margin-top: 15px;
+     line-height: 24px;
+   }
+ }
+
+ .position {
+   text-align: right;
+   padding: 20px 20px;
+   border-top: 1px solid #4c4c4c;
+
+   .mr-15 {
+     margin-right: 15px;
+   }
+
+ }
+
+ .route-information .inner-row {
+   display: flex;
+   margin-bottom: 15px;
+
+   .route-details {
+     flex: 1;
+     padding: 10px 0;
+   }
+
+
+   .route-details p {
+     color: var(--application-primary-font-regular);
+     opacity: 0.5;
+     margin-bottom: 2px;
+     font-size: 16px;
+   }
+
+   .route-details span {
+     font-size: 16px;
+   }
+
+
+   .route-details:has(.part) {
+     display: flex;
+   }
+
+   //  .multi-part {
+   //    display: flex;
+   //  }
+
+   .part {
+     flex: 1;
+     padding: 0 10px;
+     box-sizing: border-box;
+   }
+
+
+ }
+
+ /*
+    // jscpd:ignore-end
+  */

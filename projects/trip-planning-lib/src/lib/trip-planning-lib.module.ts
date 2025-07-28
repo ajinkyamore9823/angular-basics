@@ -48,6 +48,7 @@ import { HttpClient } from '@angular/common/http';
 import { DashboardTmsComponent } from './screens/dashboard-tms/dashboard-tms.component';
 import { ScbTmsDashboardComponent } from './screens/SCB/scb-tms-dashboard/scb-tms-dashboard.component';
 import { ScbViewTripDetailsComponent } from './screens/SCB/scb-view-trip-details/scb-view-trip-details.component';
+import { WashingBookingPopupComponent } from './components/washing-booking-popup/washing-booking-popup.component';
  /*
     // jscpd:ignore-start
   */
@@ -73,7 +74,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     ComponentsForReferenceComponent,
     DashboardTmsComponent,
     ScbTmsDashboardComponent,
-    ScbViewTripDetailsComponent
+    ScbViewTripDetailsComponent,
+    WashingBookingPopupComponent
   ],
   imports: [
     TranslateModule.forRoot({

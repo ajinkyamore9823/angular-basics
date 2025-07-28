@@ -55,7 +55,8 @@
           <p>{{tripDetails?.vehicleDriverMappings?.length}}</p>
         </div>
         <div class="section-inner remove-border-right">
-
+          <span>VIN</span>
+          <p>{{data?.vin}}</p>
         </div>
       </div>
 
@@ -150,5 +151,8 @@
         </div>
       </div>
     </div>
+    <br>
+    <button class="kamp-primary-button" (click)="openWashingConfirmationPopup()">Booking</button> <br><br>
+    <button class="kamp-primary-button" (click)="washingBookingSuccessopup()">Booking Success</button>
   </section>
 </base-layout>

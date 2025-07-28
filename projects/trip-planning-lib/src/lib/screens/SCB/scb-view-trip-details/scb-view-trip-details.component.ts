@@ -7,6 +7,7 @@ import { DriverScoreControllerService, PlanTripControllerService } from "api-lib
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
 import { ChangeDriverConfirmationComponent } from '../../../components/change-driver-confirmation/change-driver-confirmation.component';
+import { WashingBookingPopupComponent } from '../../../components/washing-booking-popup/washing-booking-popup.component';
 
 @Component({
   selector: 'lib-scb-view-trip-details',
@@ -301,6 +302,32 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
   }
 
 
+  openWashingConfirmationPopup() {
+    this.dialog.open(WashingBookingPopupComponent, {
+      data: {
+        routeName: 'ABC auto washing center',
+        address: '23 Main street, Street 10',
+        timeSlot: '2.00 PM - 2.30 PM, July 26',
+        service: 'Washing',
+        teriff: '$50/hr'
+      },
+      disableClose: false
+    });
+  }
+
+  washingBookingSuccessopup() {
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Booking Successful",
+        description: 'Your booking at ABC Washing Center is Confirmed. Manage it from your dashboard.',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: false,
+        type: TOASTER_TYPES.SUCCESS
+      },
+      disableClose: false
+    });
+  }
 }
 /*
    // jscpd:ignore-end
