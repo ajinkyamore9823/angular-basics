@@ -14,15 +14,18 @@
         <button class="filter-button" (click)="goToDashboardPlanningTrip()">
           <img class="trip-filter-icon" src="assets/img/back.svg" alt="back">
         </button>
-        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions" [activeSlide]="activeSlide"></tabs>
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+          [activeSlide]="activeSlide"></tabs>
       </div>
     </div>
 
     <div class="trip-details">
       <div class="trip-title">
         {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_DETAILS'|translate}}
-        <img *ngIf="tripDetails?.tripStatus !== 'In-Progress' && tripDetails?.tripStatus !== 'Completed'" (click)="goToEditTripDetails()" class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
-       </div>
+        <img *ngIf="tripDetails?.tripStatus !== 'In-Progress' && tripDetails?.tripStatus !== 'Completed'"
+          (click)="goToEditTripDetails()" class="span-cursor edit-btn"
+          src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+      </div>
       <div class="details-section remove-bottom-border">
         <div class="section-inner remove-left-border">
           <span>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME'|translate}}</span>
@@ -60,17 +63,43 @@
       </div>
 
       <div class="divider"></div>
+
+    </div>
+
+    <div class="scb-map-div">
+      
+      <div class="scb-map-title-div">
+        <div class="scb-map-title">
+          Optimised Path
+        </div>
+        <div class="scb-map-middle-title">
+          Vehicle Condition: DTC, Washing Need
+        </div>
+        <div>
+          <img src="assets/img/scb/map-full-screen.svg" alt="">
+        </div>
+      </div>
+
+      <div class="scb-map-flex">
+        <div class="scb-inner-map-div-id" id="scbMapContainer"></div>
+        <div class="scb-cart-outer-div"></div>
+      </div>
+    </div>
+
+    <div class="scb-trip-details-table">
       <div class="trip-title mt-20">
         {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLES_DRIVERS'|translate}}
-        <img *ngIf="tripDetails?.tripStatus !== 'In-Progress' && tripDetails?.tripStatus !== 'Completed'" (click)="goToEditVehiclesAndDrivers()" class="span-cursor edit-btn" src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+        <img *ngIf="tripDetails?.tripStatus !== 'In-Progress' && tripDetails?.tripStatus !== 'Completed'"
+          (click)="goToEditVehiclesAndDrivers()" class="span-cursor edit-btn"
+          src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
       </div>
 
       <div class="table-container">
         <div class="table-wrapper-trip-dashboard" #wrapper>
 
-          <ngx-datatable #myTable class="bootstrap" [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50"
-            [rows]="tripDetails?.vehicleDriverMappings" rowHeight="auto" columnWidth="30px"
-            [messages]="{emptyMessage: ('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.NO_VEHICLE_DATA_AVAILABLE' | translate)}" >
+          <ngx-datatable #myTable class="bootstrap" [columnMode]="ColumnMode.force" [headerHeight]="50"
+            [footerHeight]="50" [rows]="tripDetails?.vehicleDriverMappings" rowHeight="auto" columnWidth="30px"
+            [messages]="{emptyMessage: ('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.NO_VEHICLE_DATA_AVAILABLE' | translate)}">
 
             <ngx-datatable-column prop="make" [name]="MAKE_MODEL | translate" [draggable]="false" [resizeable]="false"
               [sortable]="false">
@@ -79,8 +108,8 @@
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column prop="registrationNo" [name]="REGISTRATION_NO | translate" [width]="10" [draggable]="false"
-              [resizeable]="false" [sortable]="false">
+            <ngx-datatable-column prop="registrationNo" [name]="REGISTRATION_NO | translate" [width]="10"
+              [draggable]="false" [resizeable]="false" [sortable]="false">
             </ngx-datatable-column>
 
             <ngx-datatable-column prop="vin" [name]="VIN | translate" [draggable]="false" [resizeable]="false"
@@ -98,14 +127,15 @@
               [sortable]="false">
               <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
                 <mat-form-field class="driver-dropdown-form-field">
-                  <mat-select (selectionChange)="onDriverSelect($event,row)" panelClass="dropdown-with-search driver-dropdown-for-route"
-                    #singleSelect [value]="getValue(row)" (closed)="onCloseDriver()" [disabled]="tripDetails?.tripStatus === 'In-Progress'">
+                  <mat-select (selectionChange)="onDriverSelect($event,row)"
+                    panelClass="dropdown-with-search driver-dropdown-for-route" #singleSelect [value]="getValue(row)"
+                    (closed)="onCloseDriver()" [disabled]="tripDetails?.tripStatus === 'In-Progress'">
 
                     <mat-select-trigger>{{getLabelForDriver(row)}}</mat-select-trigger>
 
                     <div class="col search-wrapper">
-                      <input class="search-input search-with-no-focus" placeholder="{{'COMMON.SEARCH'|translate}}" type="search"
-                        [(ngModel)]="driverSearchText" (keyup)="filterDriver($event.target.value)"
+                      <input class="search-input search-with-no-focus" placeholder="{{'COMMON.SEARCH'|translate}}"
+                        type="search" [(ngModel)]="driverSearchText" (keyup)="filterDriver($event.target.value)"
                         (keydown)="$event.stopPropagation()">
                       <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
                     </div>
@@ -119,7 +149,8 @@
                       </div>
                     </div>
 
-                    <mat-option *ngIf="!driverList.length" [disabled]="true"> {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.NO_DRIVER_FOUND'|translate}} </mat-option>
+                    <mat-option *ngIf="!driverList.length" [disabled]="true">
+                      {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.NO_DRIVER_FOUND'|translate}} </mat-option>
 
                     <mat-option *ngFor="let driver of driverList" [value]="driver">
                       <div class="driver-dropdown-options">
@@ -143,12 +174,16 @@
             <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
               [canAutoResize]="false">
               <ng-template let-row="row" let-expanded="expanded" ngx-datatable-cell-template>
-                <img  *ngIf="tripDetails?.tripStatus !== 'In-Progress'" (click)="deleteVinFromTrip(row)" class="span-cursor" src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
+                <img *ngIf="tripDetails?.tripStatus !== 'In-Progress'" (click)="deleteVinFromTrip(row)"
+                  class="span-cursor" src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
               </ng-template>
             </ngx-datatable-column>
           </ngx-datatable>
         </div>
       </div>
     </div>
+
+
+
   </section>
 </base-layout>

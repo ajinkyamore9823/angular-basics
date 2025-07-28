@@ -7,6 +7,8 @@ import { DriverScoreControllerService, PlanTripControllerService } from "api-lib
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
 import { ChangeDriverConfirmationComponent } from '../../../components/change-driver-confirmation/change-driver-confirmation.component';
+import * as AtlasRest from "azure-maps-rest";
+import * as Atlas from "azure-maps-control";
 
 @Component({
   selector: 'lib-scb-view-trip-details',
@@ -73,6 +75,9 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
     { value: "25" },
   ];
 
+  scbMap: Atlas.Map;
+  
+
   constructor(
     private router: Router,
     private route: ActivatedRoute,
@@ -101,11 +106,36 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
             this.data = { ...params };
             this.getTripDetailsByTripId(this.data.tripId);
             this.getDriverList();
+            this.initiateMap();
           }
         });
       }
     });
   }
+
+
+  initiateMap() {
+      this.scbMap?.dispose();
+      this.scbMap = new Atlas.Map('scbMapContainer', {
+        center: [73.6847579085983, 18.59338605954691 ],
+        language: 'en-US',
+        view: 'Auto',
+        keyboardInteraction: true,
+        showFeedbackLink: false,
+        autoResize: true,
+        zoom: 8,
+        authOptions: {
+          authType: Atlas.AuthenticationType.subscriptionKey,
+          subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
+        }
+      });
+      
+      this.scbMap.events.add('ready', () => {
+        this.scbMap.markers.clear();
+  
+      });
+  
+    }
 
 
   // get trip details by trip id
