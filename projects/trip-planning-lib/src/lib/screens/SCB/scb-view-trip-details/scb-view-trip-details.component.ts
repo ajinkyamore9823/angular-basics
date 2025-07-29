@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -76,6 +76,8 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
     { value: "25" },
   ];
 
+  isFullScreen = false;
+
   scbMap: Atlas.Map;
   poiList = [
     {
@@ -102,6 +104,30 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
       poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+    }, {
+      poiName: 'ABC Auto Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+    }, {
+      poiName: 'ABC Auto Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+    }, {
+      poiName: 'ABC Auto Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+    }, {
+      poiName: 'ABC Auto Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
     }
   ]
 
@@ -112,6 +138,7 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
     private intercom: IntercomService,
     private planTripService: PlanTripControllerService,
     private driverScoreControllerService: DriverScoreControllerService,
+    public changeDetectorRef: ChangeDetectorRef,
     private translateService: TranslateService) {
 
 
@@ -140,8 +167,14 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
+  triggerFull() {
+    setTimeout(() => {
+      this.scbMap.resize();
+    }, 400);
+  }
 
   initiateMap() {
+    this.changeDetectorRef.detectChanges();
     this.scbMap?.dispose();
     this.scbMap = new Atlas.Map('scbMapContainer', {
       center: [73.6847579085983, 18.59338605954691],
@@ -371,7 +404,7 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
     });
 
     confirmWashingPopup.afterClosed().subscribe((res) => {
-      if(res){
+      if (res) {
         this.washingBookingSuccessPopup();
       }
     })
@@ -390,7 +423,15 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
       disableClose: false
     });
   }
+
+  getHeightOfPoiItem() {
+    let height = document.getElementById('poiListItem')?.offsetHeight
+    return height * 2;
+  }
+
 }
+
+
 /*
    // jscpd:ignore-end
  */
