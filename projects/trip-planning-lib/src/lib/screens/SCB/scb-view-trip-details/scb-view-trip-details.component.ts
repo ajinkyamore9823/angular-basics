@@ -40,6 +40,26 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
   CHANGE_DRIVER_FAILED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGE_DRIVER_FAILED';
   CHANGE_DRIVER_FAILED_DUE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGE_DRIVER_FAILED_DUE';
 
+  CREATE_ROUTE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.CREATE_ROUTE';
+  MAKE_AND_MODEL = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.MAKE_AND_MODEL';
+  DRIVER_NAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.DRIVER_NAME';
+  ERROR_TITLE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ERROR_TITLE';
+  ROUTE_START_ERROR = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTE_START_ERROR';
+  SELECT_VALID_STOP = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VALID_STOP';
+  START_END_CANNOT_SAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.START_END_CANNOT_SAME';
+  SELECT_VALID_START_END = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VALID_START_END';
+  STOP_NAME_EXIST = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.STOP_NAME_EXIST';
+  START_DESTINATION_CANNOT_SAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.START_DESTINATION_CANNOT_SAME';
+  SELECT_VALID_START_DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VALID_START_DESTINATION';
+  DRIVER_ALREADY_ASSIGNED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.DRIVER_ALREADY_ASSIGNED';
+  SELECT_VALID_STOP_LOCATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VALID_STOP_LOCATION';
+  VALID_START_DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.VALID_START_DESTINATION';
+  INVALID_DATE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.INVALID_DATE';
+  PAST_DATE_SELECTED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.PAST_DATE_SELECTED';
+  START_LOCATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.START_LOCATION';
+  DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DESTINATION';
+  STOP = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.STOP'
+
 
   public mainContentOptions = {
     tabs: [this.ROUTE_NAME]
@@ -78,6 +98,35 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
 
   isFullScreen = false;
 
+  selectedPickupData = {
+    id: "c8361999-2b68-4714-a083-2dcb9883b063",
+    name: "Mumbai, Maharashtra",
+    position: {
+      lat: 18.9690472,
+      lon: 72.8211807
+    }
+  };
+  selectedDropData = {
+    id: "91e78218-d431-427f-9b28-923318fd3f05",
+    name: "Pune, Maharashtra",
+    position: {
+      lat: 18.5207614,
+      lon: 73.8554108
+    }
+  };
+
+  stopsArr = [
+    {
+      id: "00005831-3100-1200-0000-0000773776f2",
+      name: "Karjat, Maharashtra",
+      position: {
+        lat: 18.9113726,
+        lon: 73.3266554
+      }
+    }
+  ];
+  tripDistance;
+
   scbMap: Atlas.Map;
   poiList = [
     {
@@ -85,49 +134,81 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 18.8352145,
+        lon: 73.2863644
+      }
     }, {
       poiName: 'DriveLine Washing Center',
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 18.999652,
+        lon: 73.1263281
+      }
     }, {
       poiName: 'GearHead Washing Center',
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 18.789499,
+        lon: 73.344803
+      }
     }, {
       poiName: 'ABC Auto Washing Center',
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 18.6288085,
+        lon: 73.8007064
+      }
     }, {
       poiName: 'ABC Auto Washing Center',
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 19.004977,
+        lon: 72.8535506
+      }
     }, {
       poiName: 'ABC Auto Washing Center',
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 19.004977,
+        lon: 72.8535506
+      }
     }, {
       poiName: 'ABC Auto Washing Center',
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 19.004977,
+        lon: 72.8535506
+      }
     }, {
       poiName: 'ABC Auto Washing Center',
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM'
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 19.004977,
+        lon: 72.8535506
+      }
     }
   ]
 
@@ -192,10 +273,141 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
 
     this.scbMap.events.add('ready', () => {
       this.scbMap.markers.clear();
+      this.AddMarkers(this.selectedPickupData, this.translateService.instant(this.START_LOCATION), 'start-pin');
+      this.AddMarkers(this.selectedDropData, this.translateService.instant(this.DESTINATION), 'dest-pin');
+      this.crateRoute();
+      this.addPoiIntoMap();
+      let serviceVan = {
+        id: "91e78218-d431-427f-9b28-923318fd3f05",
+        name: "chakan, Maharashtra",
+        position: {
+          lat: 18.7272461,
+          lon: 73.8029867
+        }
+      }
+      this.AddMarkers(serviceVan, 'service van', 'service-van');
+
 
     });
 
   }
+
+  crateRoute() {
+    // Use MapControlCredential to share authentication between a map control and the service module.
+    let pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.MapControlCredential(this.scbMap));
+
+    // Construct the RouteURL object
+    let routeURL = new AtlasRest.RouteURL(pipeline);
+
+    // Wait until the map resources are ready.
+    let dataSource = new Atlas.source.DataSource();
+    this.scbMap.sources.add(dataSource);
+
+    // Create the GeoJSON objects which represent the start, stops, and end points of the route.
+    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]), {
+      title: this.translateService.instant(this.START_LOCATION)
+    });
+    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]), {
+      title: this.translateService.instant(this.DESTINATION)
+    });
+
+    // Add stops with labels
+    let stops = [];
+    this.stopsArr.forEach((stop, index) => {
+      stops.push(new Atlas.data.Feature(new Atlas.data.Point([stop.position.lon, stop.position.lat]), {
+        title: this.translateService.instant(this.STOP) + (index + 1),
+        // icon: "pin-red"
+      }));
+
+      // Add markers with popups for stops
+      this.AddMarkers(stop, this.translateService.instant(this.STOP), 'selected-poi-pin');
+    });
+
+    // Add the data to the data source.
+    dataSource.add([startPoint, ...stops, endPoint]);
+
+    // Create a layer for rendering the route line under the road labels.
+    this.scbMap.layers.add(new Atlas.layer.LineLayer(dataSource, null, {
+      strokeColor: '#2695DF',
+      strokeWidth: 4,
+      lineJoin: 'round',
+      lineCap: 'round'
+    }), 'labels');
+
+    // Create a layer for rendering the start, stops, and end points of the route as symbols.
+    this.scbMap.layers.add(new Atlas.layer.SymbolLayer(dataSource, null, {
+      iconOptions: {
+        image: ['get', 'icon'],
+        allowOverlap: true,
+        ignorePlacement: true
+      },
+      textOptions: {
+        textField: ['get', 'title'],
+        offset: [0, 1.2]
+      },
+      filter: ['any', ['==', ['geometry-type'], 'Point'], ['==', ['geometry-type'], 'MultiPoint']] // Only render Point or MultiPoints in this layer.
+    }));
+
+    // Get the coordinates of the start, stops, and end points.
+    let coordinates = [startPoint.geometry.coordinates, ...stops.map(stop => stop.geometry.coordinates), endPoint.geometry.coordinates];
+
+    // Calculate a route.
+    routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates).then((directions) => {
+      // Get the route data as GeoJSON and add it to the data source.
+      let data = directions.geojson.getFeatures();
+      dataSource.add(data);
+      const distanceInMeter = directions.routes[0].summary.lengthInMeters;
+      this.tripDistance = distanceInMeter / 1000;
+    });
+  }
+
+  AddMarkers(element, locationType, markerType) {
+
+    let markerPinLocation = 'assets/img/scb/scb-map-start-pin.svg';
+    if (markerType === 'start-pin') {
+      markerPinLocation = 'assets/img/scb/scb-map-start-pin.svg';
+    } else if (markerType === 'dest-pin') {
+      markerPinLocation = 'assets/img/scb/scb-map-start-pin.svg';
+    } else if (markerType === 'poi-pin') {
+      markerPinLocation = 'assets/img/scb/scb-poi-pin.svg';
+    } else if (markerType === 'service-van') {
+      markerPinLocation = 'assets/img/scb/scb-service-van.svg';
+    } else if (markerType === 'selected-poi-pin') {
+      markerPinLocation = 'assets/img/scb/scb-blue-round-pin.svg';
+    }
+
+    let marker = new Atlas.HtmlMarker({
+      position: [element.position.lon, element.position.lat],
+      htmlContent: `<div><img src="${markerPinLocation}" alt="" height=""></div>`,
+      pixelOffset: [0, 0],
+      draggable: false,
+      popup: new Atlas.Popup({
+        content: `<div class="atlas-popup">${locationType} : ${element?.name || element?.poiName} </div>`,
+        pixelOffset: [0, -30]
+      }),
+    });
+
+    this.scbMap.events.add('click', marker, () => {
+      // this.onClickMarker();
+    });
+    this.scbMap.events.add('mouseover', marker, () => {
+      marker.togglePopup();
+    });
+    this.scbMap.events.add('mouseleave', marker, () => {
+      marker.togglePopup();
+    });
+    this.scbMap.markers.add(marker);
+  }
+
+  addPoiIntoMap() {
+    this.poiList.forEach(ele => {
+      this.AddMarkers(ele, 'POI', 'poi-pin')
+    })
+  }
+
+
+
+
 
 
   // get trip details by trip id
