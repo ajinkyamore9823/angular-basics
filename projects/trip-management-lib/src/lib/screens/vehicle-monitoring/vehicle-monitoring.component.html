@@ -294,7 +294,8 @@
                         <div class="card-btn-div">
                           <span [routerLink]="['/screens/driver-mgmt/tms-dashboard/', selectedVehicle?.vin]" class="card-btn-span">
                             Route Planned
-                          </span>
+                          </span> | 
+                          <span class="card-btn-span" (click)="onGoingTrips()">On Going Trips</span>
                         </div>
                       </div>
                     </div>
@@ -1288,6 +1289,10 @@
           
         </div>
       </div>
+    </ng-container>
+
+    <ng-container *ngIf="activeSlide == ON_GOING_TRIPS">
+      <lib-scb-trips></lib-scb-trips>
     </ng-container>
 
   </div>

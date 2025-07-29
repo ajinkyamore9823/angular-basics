@@ -38,7 +38,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   SUMMARY = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SUMMARY';
   TRIPS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.TRIPS';
   DATA = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DATA';
-  SERVICE_HISTORY = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SERVICE_HISTORY'
+  SERVICE_HISTORY = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SERVICE_HISTORY';
   ALL = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.ALL';
   IMAGES = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.IMAGES';
   VIDEOS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.VIDEOS';
@@ -62,7 +62,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   KM = 'DRIVER_MANAGEMENT.DRIVER_HISTORY.KM';
 
   DIGITAL_TWIN = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.DIGITAL_TWIN';
-
+  ON_GOING_TRIPS = 'On Going Trips';
   vehicleHealthArray = [];
   vehicleHealthStatus;
   resolutionArray = [];
@@ -162,7 +162,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   // selectedDevice: any;
   mainContentOptions = {
     createBtn: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING',
-    tabs: [this.SUMMARY, this.TRIPS, this.DATA, this.SERVICE_HISTORY],
+    tabs: [this.SUMMARY, this.TRIPS, this.DATA, this.SERVICE_HISTORY, this.ON_GOING_TRIPS],
     onEditClicked: this.onEditClicked.bind(this),
     permissions: [UserAuthority.USER.CREATE_USER],
   };
@@ -965,6 +965,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   afterTabSelected(tab) {
+    console.log('tab', tab);
+    
     if(this.activeSlide === tab){
       return;
     }
@@ -2288,6 +2290,10 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         }
       });      
     }
+  }
+
+  onGoingTrips() {
+    this.tabsComp.onClick(this.ON_GOING_TRIPS); 
   }
 
 }

@@ -1166,7 +1166,7 @@ button>span {
   .card-btn-div {
     text-align: end;
     margin-right: 20px;
-    margin-top: -22px;
+    margin-top: -30px;
   }
 
   .card-btn-span {
@@ -1178,6 +1178,8 @@ button>span {
     line-height: 16px;
     color: var(--application-primary-color);
     cursor: pointer;
+    // display: block;
+    // width: 100%;
   }
 }
 
