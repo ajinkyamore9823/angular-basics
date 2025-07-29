@@ -231,10 +231,12 @@
 
     .cart-label-div{
       display: flex;
-      justify-content: flex-end;
-      padding: 10px 15px 10px 0;
+      justify-content: space-between;
+      padding: 10px 15px;
+      font-size: 16px;
 
       .cart-btn{
+        font-size: 14px;
         display: flex;
         background-color: #293746;
         border-radius: 4px;
