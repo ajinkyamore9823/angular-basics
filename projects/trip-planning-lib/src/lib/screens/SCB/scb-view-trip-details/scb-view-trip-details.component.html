@@ -21,10 +21,10 @@
 
     <div class="trip-details">
       <div class="trip-title">
-        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_DETAILS'|translate}}
-        <img *ngIf="tripDetails?.tripStatus !== 'In-Progress' && tripDetails?.tripStatus !== 'Completed'"
+        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_DETAILS' | translate}}
+        <!-- <img *ngIf="tripDetails?.tripStatus !== 'In-Progress' && tripDetails?.tripStatus !== 'Completed'"
           (click)="goToEditTripDetails()" class="span-cursor edit-btn"
-          src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+          src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit"> -->
       </div>
       <div class="details-section remove-bottom-border">
         <div class="section-inner remove-left-border">
@@ -86,9 +86,9 @@
         <div class="scb-cart-outer-div">
           <div class="cart-label-div">
             <div>Workshop</div>
-            <div class="cart-btn">
+            <!-- <div class="cart-btn">
               <span>Cart</span><img src="assets/img/scb/scb-cart.svg" alt="" height="24">
-            </div>
+            </div> -->
           </div>
           <div class="poi-outer-div-with-all" [style.height.px]="getHeightOfPoiItem()">
             <div *ngFor="let item of poiList" class="flex-item" id='poiListItem'>
@@ -99,7 +99,7 @@
                 <div class="poi-gray-text">Tariff: {{item.poiTariff}}</div>
                 <div class="poi-gray-text slot-margin">Available Slots: {{item.poiAvailableSlots}}</div>
                 <div class="poi-btn">
-                  <button class="poi-book-btn" (click)="openWashingConfirmationPopup()"> Book </button>
+                  <button class="poi-book-btn" [ngClass]="item.isAvailableToBook ? '' : 'disable-btn-class' " (click)="item.isAvailableToBook ? openWashingConfirmationPopup() : '' "> Book </button>
                 </div>
               </div>
             </div>
@@ -111,10 +111,10 @@
 
     <div class="scb-trip-details-table">
       <div class="trip-title mt-20">
-        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLES_DRIVERS'|translate}}
-        <img *ngIf="tripDetails?.tripStatus !== 'In-Progress' && tripDetails?.tripStatus !== 'Completed'"
+        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLES_DRIVERS' | translate}}
+        <!-- <img *ngIf="tripDetails?.tripStatus !== 'In-Progress' && tripDetails?.tripStatus !== 'Completed'"
           (click)="goToEditVehiclesAndDrivers()" class="span-cursor edit-btn"
-          src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit">
+          src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit"> -->
       </div>
 
       <div class="table-container">
@@ -194,13 +194,13 @@
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
+            <!-- <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
               [canAutoResize]="false">
               <ng-template let-row="row" let-expanded="expanded" ngx-datatable-cell-template>
                 <img *ngIf="tripDetails?.tripStatus !== 'In-Progress'" (click)="deleteVinFromTrip(row)"
                   class="span-cursor" src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
               </ng-template>
-            </ngx-datatable-column>
+            </ngx-datatable-column> -->
           </ngx-datatable>
         </div>
       </div>

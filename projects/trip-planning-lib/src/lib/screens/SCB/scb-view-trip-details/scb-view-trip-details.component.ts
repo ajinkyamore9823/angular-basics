@@ -134,6 +134,7 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
+      isAvailableToBook : false,
       poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
       position: {
         lat: 18.8352145,
@@ -144,6 +145,7 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
+      isAvailableToBook : true,
       poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
       position: {
         lat: 18.999652,
@@ -154,6 +156,7 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
+      isAvailableToBook : false,
       poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
       position: {
         lat: 18.789499,
@@ -164,6 +167,7 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
+      isAvailableToBook : false,
       poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
       position: {
         lat: 18.6288085,
@@ -174,6 +178,7 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
+      isAvailableToBook : false,
       poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
       position: {
         lat: 19.004977,
@@ -184,6 +189,7 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
+      isAvailableToBook : false,
       poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
       position: {
         lat: 19.004977,
@@ -194,6 +200,7 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
+      isAvailableToBook : false,
       poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
       position: {
         lat: 19.004977,
@@ -204,6 +211,7 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
       poiAddress: '23 Elm St, Downtown',
       poiTime: 'Mon-Sat, 9 AM - 6 PM',
       poiTariff: '$50/hr',
+      isAvailableToBook : false,
       poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
       position: {
         lat: 19.004977,
@@ -278,11 +286,11 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
       this.crateRoute();
       this.addPoiIntoMap();
       let serviceVan = {
-        id: "91e78218-d431-427f-9b28-923318fd3f05",
-        name: "chakan, Maharashtra",
+        id: "fa49a15b-527e-4197-a634-6f52ad49cc48",
+        name: "Tambas, Karjat, Maharashtra",
         position: {
-          lat: 18.7272461,
-          lon: 73.8029867
+          lat: 18.948846,
+          lon: 73.371797
         }
       }
       this.AddMarkers(serviceVan, 'service van', 'service-van');
