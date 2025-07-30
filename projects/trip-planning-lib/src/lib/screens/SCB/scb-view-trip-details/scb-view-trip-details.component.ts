@@ -10,6 +10,7 @@ import { ChangeDriverConfirmationComponent } from '../../../components/change-dr
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
 import { WashingBookingPopupComponent } from '../../../components/washing-booking-popup/washing-booking-popup.component';
+declare let FullscreenControl;
 
 @Component({
   selector: 'lib-scb-view-trip-details',
@@ -280,6 +281,19 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
     });
 
     this.scbMap.events.add('ready', () => {
+
+
+      let vaControls = this.scbMap.controls.getControls();
+      this.scbMap.controls.remove(vaControls);
+      this.scbMap.controls.add(new Atlas.control.ZoomControl(), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+      this.scbMap.controls.add(new FullscreenControl({
+        style: 'auto'
+      }), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+
       this.scbMap.markers.clear();
       this.AddMarkers(this.selectedPickupData, this.translateService.instant(this.START_LOCATION), 'start-pin');
       this.AddMarkers(this.selectedDropData, this.translateService.instant(this.DESTINATION), 'dest-pin');
@@ -293,8 +307,8 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
           lon: 73.371797
         }
       }
-      this.AddMarkers(serviceVan, 'service van', 'service-van');
 
+      this.AddMarkers(serviceVan, 'service van', 'service-van');
 
     });
 
