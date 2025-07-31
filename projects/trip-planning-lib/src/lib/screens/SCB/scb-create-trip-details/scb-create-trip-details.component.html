@@ -169,13 +169,14 @@
           Optimised Path
         </div>
 
-        <div (click)="isFullScreen = !isFullScreen; triggerFull()">
+        <!-- <div (click)="isFullScreen = !isFullScreen; triggerFull()">
           <img class="full-screen-img" src="assets/img/scb/map-full-screen.svg" alt="">
-        </div>
+        </div> -->
       </div>
 
       <div class="scb-map-flex " [ngClass]="isFullScreen ? 'scb-map-flex fullscreen-map-view' : 'scb-map-flex' ">
         <div class="scb-inner-map-div-id" id="scbMapContainer"></div>
+
         <div class="scb-cart-outer-div">
           <div class="cart-label-div">
             <div>Workshop</div>
@@ -196,6 +197,11 @@
                     (click)="item.isAvailableToBook ? openWashingConfirmationPopup() : '' "> Book </button>
                 </div>
               </div>
+            </div>
+            <div class="service-van-div poi-item-outer-div">
+                <div class="poi-name">Service Van</div>
+                <div class="poi-gray-text">Van ID: Van AAK DK 1234</div>
+                <div class="poi-gray-text">Location: 40.6687, -74.1143</div>
             </div>
           </div>
 
