@@ -17,7 +17,7 @@ const routes: Routes = [
   { path: 'edit-vehicles-driver', component: EditVehiclesDriverComponent,},
   { path: 'reference-components', component: ComponentsForReferenceComponent},
   { path: 'tms-dashboard/:vin', component: ScbTmsDashboardComponent},
-  { path: 'tms-view-trip-details/:vin/:tripId', component: ScbCreateTripDetailsComponent}
+  { path: 'tms-create-trip-details/:vin/:tripId', component: ScbCreateTripDetailsComponent}
 
 
 ];
