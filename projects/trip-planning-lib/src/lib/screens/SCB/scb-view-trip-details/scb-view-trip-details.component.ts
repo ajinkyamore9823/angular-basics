@@ -350,7 +350,7 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
 
     // Create a layer for rendering the route line under the road labels.
     this.scbMap.layers.add(new Atlas.layer.LineLayer(dataSource, null, {
-      strokeColor: '#2695DF',
+      strokeColor: '#0037FF',
       strokeWidth: 4,
       lineJoin: 'round',
       lineCap: 'round'
@@ -389,7 +389,7 @@ export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
     if (markerType === 'start-pin') {
       markerPinLocation = 'assets/img/scb/scb-map-start-pin.svg';
     } else if (markerType === 'dest-pin') {
-      markerPinLocation = 'assets/img/scb/scb-map-start-pin.svg';
+      markerPinLocation = 'assets/img/scb/scb-map-end-pin.svg';
     } else if (markerType === 'poi-pin') {
       markerPinLocation = 'assets/img/scb/scb-poi-pin.svg';
     } else if (markerType === 'service-van') {
