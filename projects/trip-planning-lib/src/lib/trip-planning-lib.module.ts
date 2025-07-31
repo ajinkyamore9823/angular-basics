@@ -49,6 +49,7 @@ import { DashboardTmsComponent } from './screens/dashboard-tms/dashboard-tms.com
 import { ScbTmsDashboardComponent } from './screens/SCB/scb-tms-dashboard/scb-tms-dashboard.component';
 import { ScbCreateTripDetailsComponent } from './screens/SCB/scb-create-trip-details/scb-create-trip-details.component';
 import { WashingBookingPopupComponent } from './components/washing-booking-popup/washing-booking-popup.component';
+import { ScbViewTripDetailsComponent } from './screens/SCB/scb-view-trip-details/scb-view-trip-details.component';
  /*
     // jscpd:ignore-start
   */
@@ -75,7 +76,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     DashboardTmsComponent,
     ScbTmsDashboardComponent,
     ScbCreateTripDetailsComponent,
-    WashingBookingPopupComponent
+    WashingBookingPopupComponent,
+    ScbViewTripDetailsComponent
   ],
   imports: [
     TranslateModule.forRoot({
