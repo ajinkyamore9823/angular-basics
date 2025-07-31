@@ -174,7 +174,7 @@
         </div> -->
       </div>
 
-      <div class="scb-map-flex " [ngClass]="isFullScreen ? 'scb-map-flex fullscreen-map-view' : 'scb-map-flex' ">
+      <div class="scb-map-flex ">
         <div class="scb-inner-map-div-id" id="scbMapContainer"></div>
 
         <div class="scb-cart-outer-div">
@@ -184,7 +184,7 @@
               <span>Cart</span><img src="assets/img/scb/scb-cart.svg" alt="" height="24">
             </div> -->
           </div>
-          <div class="poi-outer-div-with-all" [style.height.px]="getHeightOfPoiItem()">
+          <div class="poi-outer-div-with-all">
             <div *ngFor="let item of poiList" class="flex-item" id='poiListItem'>
               <div class="poi-item-outer-div">
                 <div class="poi-name">{{item.name}}</div>

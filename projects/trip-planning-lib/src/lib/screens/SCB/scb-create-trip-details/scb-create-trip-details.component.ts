@@ -99,7 +99,6 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   ];
 
   scbMapData;
-  isFullScreen = false;
 
   selectedPickupData;
   selectedDropData;
@@ -201,12 +200,6 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       }]
     }
 
-  }
-
-  triggerFull() {
-    setTimeout(() => {
-      this.scbMap.resize();
-    }, 400);
   }
 
   initiateMap() {
@@ -324,20 +317,16 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   AddMarkers(element, locationType, markerType) {
 
-    let markerPinLocation = 'assets/img/scb/scb-map-start-pin.svg';
-    if (markerType === 'start-pin') {
-      markerPinLocation = 'assets/img/scb/scb-map-start-pin.svg';
-    } else if (markerType === 'dest-pin') {
-      markerPinLocation = 'assets/img/scb/scb-map-end-pin.svg';
-    } else if (markerType === 'poi-pin') {
-      markerPinLocation = 'assets/img/scb/scb-poi-pin.svg';
-    } else if (markerType === 'service-van') {
-      markerPinLocation = 'assets/img/scb/scb-service-van.svg';
-    } else if (markerType === 'selected-poi-pin') {
-      markerPinLocation = 'assets/img/scb/scb-poi-pin.svg';
-    } else if (markerType === 'washing-pin') {
-      markerPinLocation = 'assets/img/scb/scb-blue-round-pin.svg';
-    }
+    let markerTypeToIcon = {
+      'start-pin': 'assets/img/scb/scb-map-start-pin.svg',
+      'dest-pin': 'assets/img/scb/scb-map-end-pin.svg',
+      'poi-pin': 'assets/img/scb/scb-poi-pin.svg',
+      'service-van': 'assets/img/scb/scb-service-van.svg',
+      'selected-poi-pin': 'assets/img/scb/scb-poi-pin.svg',
+      'washing-pin': 'assets/img/scb/scb-blue-round-pin.svg'
+    };
+
+    const markerPinLocation = markerTypeToIcon[markerType] || markerTypeToIcon['start-pin'];
 
     let marker = new Atlas.HtmlMarker({
       position: [element.position.lon, element.position.lat],
@@ -380,12 +369,6 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
-
-
-
-
-
-  // get trip details by trip id
   public getTripDetailsByTripId(tripId) {
 
     // this.tripDetails = this.getTripData();
@@ -398,9 +381,12 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
-
-
   manipulateResponseData() {
+
+    this.stopsArr = [];
+    this.poiList = [];
+    this.washingCenterList = [];
+    this.vanList = [];
 
     //take last destPlace as destination.
     this.tripDetails['destination'] = this.tripDetails.destPlaces[this.tripDetails.destPlaces.length - 1];
@@ -735,10 +721,6 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
-  getHeightOfPoiItem() {
-    let height = document.getElementById('poiListItem')?.offsetHeight
-    return height * 2;
-  }
 
 }
 
