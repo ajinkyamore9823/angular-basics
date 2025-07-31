@@ -1,10 +1,774 @@
-import { Component } from '@angular/core';
-
+import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { ColumnMode } from '@swimlane/ngx-datatable';
+import { DriverScoreControllerService, PlanTripControllerService } from "api-lib";
+import { FileParserService, IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { Subscription } from 'rxjs';
+import { ChangeDriverConfirmationComponent } from '../../../components/change-driver-confirmation/change-driver-confirmation.component';
+import * as AtlasRest from "azure-maps-rest";
+import * as Atlas from "azure-maps-control";
+import { WashingBookingPopupComponent } from '../../../components/washing-booking-popup/washing-booking-popup.component';
+declare let FullscreenControl;
 @Component({
   selector: 'lib-scb-view-trip-details',
   templateUrl: './scb-view-trip-details.component.html',
   styleUrls: ['./scb-view-trip-details.component.scss']
 })
 export class ScbViewTripDetailsComponent {
+  /*
+       // jscpd:ignore-start
+     */
+  ROUTE_NAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME';
+  MAKE_MODEL = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.MAKE_MODEL';
+  REGISTRATION_NO = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.REGISTRATION_NO';
+  VIN = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VIN';
+  DRIVER_SCORE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_SCORE';
+  DRIVER = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER';
+  PLEASE_WAIT = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.PLEASE_WAIT';
+  UNMAP_IN_PROGRESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.UNMAP_IN_PROGRESS';
+  SUCCESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.SUCCESS';
+  VEHICLE_UNMAP_SUCCESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLE_UNMAP_SUCCESS';
+  DRIVER_CHANGE_PROGRESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_CHANGE_PROGRESS';
+  CHANGED_SUCCESS = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGED_SUCCESS';
+  VEHICLE_UNMAP_FAILED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLE_UNMAP_FAILED';
+  VEHICLE_UNMAP_FAILED_DUE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLE_UNMAP_FAILED_DUE';
+  ACCESS_DENIED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ACCESS_DENIED';
+  NOT_HAVE_PERMISSION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.NOT_HAVE_PERMISSION';
+  CHANGE_DRIVER_FAILED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGE_DRIVER_FAILED';
+  CHANGE_DRIVER_FAILED_DUE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CHANGE_DRIVER_FAILED_DUE';
 
+  CREATE_ROUTE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.CREATE_ROUTE';
+  MAKE_AND_MODEL = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.MAKE_AND_MODEL';
+  DRIVER_NAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.DRIVER_NAME';
+  ERROR_TITLE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ERROR_TITLE';
+  ROUTE_START_ERROR = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.ROUTE_START_ERROR';
+  SELECT_VALID_STOP = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VALID_STOP';
+  START_END_CANNOT_SAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.START_END_CANNOT_SAME';
+  SELECT_VALID_START_END = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VALID_START_END';
+  STOP_NAME_EXIST = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.STOP_NAME_EXIST';
+  START_DESTINATION_CANNOT_SAME = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.START_DESTINATION_CANNOT_SAME';
+  SELECT_VALID_START_DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VALID_START_DESTINATION';
+  DRIVER_ALREADY_ASSIGNED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.DRIVER_ALREADY_ASSIGNED';
+  SELECT_VALID_STOP_LOCATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.SELECT_VALID_STOP_LOCATION';
+  VALID_START_DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.CREATE_ROUTE.VALID_START_DESTINATION';
+  INVALID_DATE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.INVALID_DATE';
+  PAST_DATE_SELECTED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.PAST_DATE_SELECTED';
+  START_LOCATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.START_LOCATION';
+  DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DESTINATION';
+  STOP = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.STOP';
+
+  INVALID_FILE_TITLE = 'COMMON.INVALID_FILE_TITLE';
+  PLEASE_SELECT_CSV_FILE = 'COMMON.PLEASE_SELECT_CSV_FILE';
+  NO_FILE_SELECTED = 'COMMON.NO_FILE_SELECTED';
+  NO_FILE_SELECTED_MESSAGE = 'COMMON.NO_FILE_SELECTED_MESSAGE';
+
+
+
+  public mainContentOptions = {
+    tabs: [this.ROUTE_NAME]
+  };
+  public activeSlide = this.ROUTE_NAME;
+  breadcrumb = this.translateService.instant('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_BREADCRUMB');
+
+  public ColumnMode = ColumnMode;
+  public rows = [];
+  public rows1 = [];
+  public searchText = '';
+  public data: any;
+  public tripDetails: any = [];
+  public selectedVins = [];
+  public selectedDrivers = [];
+  public selectedVinsAndDriver: any = [];
+  public driverList = [];
+  public driverListOriginal = [];
+  public driverSearchText;
+  public enableUpdateButton = false;
+  public selectedCustomerId;
+  public selectedCustomerSubscription: Subscription;
+
+  // table config
+  public CURR_PAGE = 1;
+  public PAGES = 10;
+  public selectedPageSize = 10;
+  public paginatedRows = [];
+  public pageSizeOptions = [
+    { value: "5" },
+    { value: "10" },
+    { value: "15" },
+    { value: "20" },
+    { value: "25" },
+  ];
+
+  isFullScreen = false;
+
+  public file: any;
+  public loading = false;
+
+  selectedPickupData = {
+    id: "c8361999-2b68-4714-a083-2dcb9883b063",
+    name: "Mumbai, Maharashtra",
+    position: {
+      lat: 18.9690472,
+      lon: 72.8211807
+    }
+  };
+  selectedDropData = {
+    id: "91e78218-d431-427f-9b28-923318fd3f05",
+    name: "Pune, Maharashtra",
+    position: {
+      lat: 18.5207614,
+      lon: 73.8554108
+    }
+  };
+
+  stopsArr = [
+    {
+      id: "00005831-3100-1200-0000-0000773776f2",
+      name: "Karjat, Maharashtra",
+      position: {
+        lat: 18.9113726,
+        lon: 73.3266554
+      }
+    }
+  ];
+  tripDistance;
+
+  scbMap: Atlas.Map;
+  poiList = [
+    {
+      poiName: 'ABC Auto Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      isAvailableToBook: false,
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 18.8352145,
+        lon: 73.2863644
+      }
+    }, {
+      poiName: 'DriveLine Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      isAvailableToBook: true,
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 18.999652,
+        lon: 73.1263281
+      }
+    }, {
+      poiName: 'GearHead Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      isAvailableToBook: false,
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 18.789499,
+        lon: 73.344803
+      }
+    }, {
+      poiName: 'ABC Auto Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      isAvailableToBook: false,
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 18.6288085,
+        lon: 73.8007064
+      }
+    }, {
+      poiName: 'ABC Auto Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      isAvailableToBook: false,
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 19.004977,
+        lon: 72.8535506
+      }
+    }, {
+      poiName: 'ABC Auto Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      isAvailableToBook: false,
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 19.004977,
+        lon: 72.8535506
+      }
+    }, {
+      poiName: 'ABC Auto Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      isAvailableToBook: false,
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 19.004977,
+        lon: 72.8535506
+      }
+    }, {
+      poiName: 'ABC Auto Washing Center',
+      poiAddress: '23 Elm St, Downtown',
+      poiTime: 'Mon-Sat, 9 AM - 6 PM',
+      poiTariff: '$50/hr',
+      isAvailableToBook: false,
+      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
+      position: {
+        lat: 19.004977,
+        lon: 72.8535506
+      }
+    }
+  ]
+
+  constructor(
+    private router: Router,
+    private route: ActivatedRoute,
+    private dialog: MatDialog,
+    private intercom: IntercomService,
+    private planTripService: PlanTripControllerService,
+    private driverScoreControllerService: DriverScoreControllerService,
+    public changeDetectorRef: ChangeDetectorRef,
+    private translateService: TranslateService, public fileParser: FileParserService,) {
+
+
+  }
+
+  public ngOnDestroy(): void {
+    this.selectedCustomerSubscription?.unsubscribe();
+  }
+
+  public ngOnInit(): void {
+
+
+    this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
+      if (data && data?.customerId) {
+        this.selectedCustomerId = data.customerId;
+
+        this.route.params.subscribe(params => {
+          if (params) {
+            this.data = { ...params };
+            this.getTripDetailsByTripId(this.data.tripId);
+            this.getDriverList();
+            this.initiateMap();
+          }
+        });
+      }
+    });
+  }
+
+  triggerFull() {
+    setTimeout(() => {
+      this.scbMap.resize();
+    }, 400);
+  }
+
+  initiateMap() {
+    this.changeDetectorRef.detectChanges();
+    this.scbMap?.dispose();
+    this.scbMap = new Atlas.Map('scbMapContainer', {
+      center: [73.6847579085983, 18.59338605954691],
+      language: 'en-US',
+      view: 'Auto',
+      keyboardInteraction: true,
+      showFeedbackLink: false,
+      autoResize: true,
+      zoom: 8,
+      authOptions: {
+        authType: Atlas.AuthenticationType.subscriptionKey,
+        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
+      }
+    });
+
+    this.scbMap.events.add('ready', () => {
+
+
+      let vaControls = this.scbMap.controls.getControls();
+      this.scbMap.controls.remove(vaControls);
+      this.scbMap.controls.add(new Atlas.control.ZoomControl(), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+      this.scbMap.controls.add(new FullscreenControl({
+        style: 'auto'
+      }), {
+        position: Atlas.ControlPosition.BottomLeft
+      });
+
+      this.scbMap.markers.clear();
+      this.AddMarkers(this.selectedPickupData, this.translateService.instant(this.START_LOCATION), 'start-pin');
+      this.AddMarkers(this.selectedDropData, this.translateService.instant(this.DESTINATION), 'dest-pin');
+      this.crateRoute();
+      this.addPoiIntoMap();
+      let serviceVan = {
+        id: "fa49a15b-527e-4197-a634-6f52ad49cc48",
+        name: "Tambas, Karjat, Maharashtra",
+        position: {
+          lat: 18.948846,
+          lon: 73.371797
+        }
+      }
+
+      this.AddMarkers(serviceVan, 'service van', 'service-van');
+
+    });
+
+  }
+
+  crateRoute() {
+    // Use MapControlCredential to share authentication between a map control and the service module.
+    let pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.MapControlCredential(this.scbMap));
+
+    // Construct the RouteURL object
+    let routeURL = new AtlasRest.RouteURL(pipeline);
+
+    // Wait until the map resources are ready.
+    let dataSource = new Atlas.source.DataSource();
+    this.scbMap.sources.add(dataSource);
+
+    // Create the GeoJSON objects which represent the start, stops, and end points of the route.
+    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]), {
+      title: this.translateService.instant(this.START_LOCATION)
+    });
+    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]), {
+      title: this.translateService.instant(this.DESTINATION)
+    });
+
+    // Add stops with labels
+    let stops = [];
+    this.stopsArr.forEach((stop, index) => {
+      stops.push(new Atlas.data.Feature(new Atlas.data.Point([stop.position.lon, stop.position.lat]), {
+        title: this.translateService.instant(this.STOP) + (index + 1),
+        // icon: "pin-red"
+      }));
+
+      // Add markers with popups for stops
+      this.AddMarkers(stop, this.translateService.instant(this.STOP), 'selected-poi-pin');
+    });
+
+    // Add the data to the data source.
+    dataSource.add([startPoint, ...stops, endPoint]);
+
+    // Create a layer for rendering the route line under the road labels.
+    this.scbMap.layers.add(new Atlas.layer.LineLayer(dataSource, null, {
+      strokeColor: '#0037FF',
+      strokeWidth: 4,
+      lineJoin: 'round',
+      lineCap: 'round'
+    }), 'labels');
+
+    // Create a layer for rendering the start, stops, and end points of the route as symbols.
+    this.scbMap.layers.add(new Atlas.layer.SymbolLayer(dataSource, null, {
+      iconOptions: {
+        image: ['get', 'icon'],
+        allowOverlap: true,
+        ignorePlacement: true
+      },
+      textOptions: {
+        textField: ['get', 'title'],
+        offset: [0, 1.2]
+      },
+      filter: ['any', ['==', ['geometry-type'], 'Point'], ['==', ['geometry-type'], 'MultiPoint']] // Only render Point or MultiPoints in this layer.
+    }));
+
+    // Get the coordinates of the start, stops, and end points.
+    let coordinates = [startPoint.geometry.coordinates, ...stops.map(stop => stop.geometry.coordinates), endPoint.geometry.coordinates];
+
+    // Calculate a route.
+    routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates).then((directions) => {
+      // Get the route data as GeoJSON and add it to the data source.
+      let data = directions.geojson.getFeatures();
+      dataSource.add(data);
+      const distanceInMeter = directions.routes[0].summary.lengthInMeters;
+      this.tripDistance = distanceInMeter / 1000;
+    });
+  }
+
+  AddMarkers(element, locationType, markerType) {
+
+    let markerPinLocation = 'assets/img/scb/scb-map-start-pin.svg';
+    if (markerType === 'start-pin') {
+      markerPinLocation = 'assets/img/scb/scb-map-start-pin.svg';
+    } else if (markerType === 'dest-pin') {
+      markerPinLocation = 'assets/img/scb/scb-map-end-pin.svg';
+    } else if (markerType === 'poi-pin') {
+      markerPinLocation = 'assets/img/scb/scb-poi-pin.svg';
+    } else if (markerType === 'service-van') {
+      markerPinLocation = 'assets/img/scb/scb-service-van.svg';
+    } else if (markerType === 'selected-poi-pin') {
+      markerPinLocation = 'assets/img/scb/scb-blue-round-pin.svg';
+    }
+
+    let marker = new Atlas.HtmlMarker({
+      position: [element.position.lon, element.position.lat],
+      htmlContent: `<div><img src="${markerPinLocation}" alt="" height=""></div>`,
+      pixelOffset: [0, 0],
+      draggable: false,
+      popup: new Atlas.Popup({
+        content: `<div class="atlas-popup">${locationType} : ${element?.name || element?.poiName} </div>`,
+        pixelOffset: [0, -30]
+      }),
+    });
+
+    this.scbMap.events.add('click', marker, () => {
+      // this.onClickMarker();
+    });
+    this.scbMap.events.add('mouseover', marker, () => {
+      marker.togglePopup();
+    });
+    this.scbMap.events.add('mouseleave', marker, () => {
+      marker.togglePopup();
+    });
+    this.scbMap.markers.add(marker);
+  }
+
+  addPoiIntoMap() {
+    this.poiList.forEach(ele => {
+      this.AddMarkers(ele, 'POI', 'poi-pin')
+    })
+  }
+
+
+
+
+
+
+  // get trip details by trip id
+  public getTripDetailsByTripId(tripId) {
+    this.planTripService.getTripByTripIdUsingGET(tripId).subscribe((res: any) => {
+      this.tripDetails = res;
+      //take last destPlace as destination.
+      this.tripDetails['destination'] = this.tripDetails.destPlaces[this.tripDetails.destPlaces.length - 1];
+
+      this.selectedVinsAndDriver = res.vehicleDriverMappings.map(ele => {
+        return { vin: ele.vin, driverId: ele.driverId }
+      });
+
+      if (this.tripDetails.tripName) {
+        let breadStr = this.translateService.instant('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_BREADCRUMB');
+        this.breadcrumb = breadStr + this.tripDetails.tripName;
+        this.mainContentOptions = {
+          tabs: [this.tripDetails.tripName]
+        };
+        this.activeSlide = this.tripDetails.tripName;
+      }
+    });
+  }
+
+  public goToEditTripDetails() {
+    const reqData = {
+      tripId: this.data.tripId,
+    };
+    this.router.navigate(
+      ['/screens/driver-mgmt/edit-trip-details'],
+      { queryParams: reqData }
+    );
+  }
+
+  public goToDashboardPlanningTrip() {
+    this.router.navigate(
+      ['/screens/driver-mgmt/tms-dashboard/' + this.data.vin]
+    );
+  }
+
+  public getDriverList() {
+    this.driverScoreControllerService.getDriverDetailsUsingGET(this.selectedCustomerId).subscribe(res => {
+      this.driverList = res;
+      this.driverListOriginal = res;
+    })
+  }
+
+  public onDriverSelect(event, row) {
+    this.enableUpdateButton = true;
+    let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
+    this.selectedVinsAndDriver[index].driverId = event.value.driverId;
+
+
+    this.selectedVins = this.selectedVinsAndDriver.map(ele => ele.vin);
+    this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
+  }
+
+  public filterDriver(event) {
+    this.driverList = this.driverListOriginal.filter((ele: any) => ele.driverName.toLowerCase().includes(event.toLowerCase()));
+  }
+
+  public onCloseDriver() {
+    this.driverList = this.driverListOriginal;
+    this.driverSearchText = '';
+  }
+
+  public getValue(row) {
+    let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
+    if (selectedInd !== -1) {
+      let driver = this.selectedVinsAndDriver[selectedInd].driverId;
+      return this.driverListOriginal.filter(ele => ele.driverId === driver)[0];
+    } else {
+      return this.driverListOriginal.filter(ele => ele.driverId === row.driverId)[0];
+    }
+  }
+
+  public getLabelForDriver(row) {
+    let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
+    if (selectedInd !== -1) {
+      let driver = this.selectedVinsAndDriver[selectedInd]?.driverId;
+      return this.driverListOriginal.filter(ele => ele?.driverId === driver)[0]?.driverName;
+    } else {
+      return this.driverListOriginal.filter(ele => ele?.driverId === row?.driverId)[0]?.driverName;
+    }
+  }
+
+  public deleteVinFromTrip(row) {
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_unmap_in_progress = this.translateService.instant(this.UNMAP_IN_PROGRESS);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const updated_vehicle_unmap_success = this.translateService.instant(this.VEHICLE_UNMAP_SUCCESS);
+
+    const tripId = this.data?.tripId;
+    const vin = row.vin;
+
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.UNMAP_VEHICLE",
+        description: 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.UNMAP_DESC',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: true,
+        type: TOASTER_TYPES.CONFIRMATION
+      },
+      disableClose: false
+    });
+    successPopup.afterClosed().subscribe((d) => {
+      if (d?.data === "success") {
+        this.intercom.showToaster(updated_please_wait, updated_unmap_in_progress, TOASTER_TYPES.LOADING, 20);
+        this.planTripService.deleteTripVehicleMappingUsingDELETE(tripId, vin).subscribe((resp: any) => {
+          this.intercom.showToaster(updated_success, updated_vehicle_unmap_success, TOASTER_TYPES.SUCCESS);
+          this.ngOnInit();
+        }, (err) => {
+          let errorDetail = err?.error?.detail || 'undefined';
+          let title = this.translateService.instant(this.VEHICLE_UNMAP_FAILED);
+          let desc = this.translateService.instant(this.VEHICLE_UNMAP_FAILED_DUE, { errorDetail });
+          if (err.status === 403) {
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
+          }
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        });
+      } else {
+      }
+    });
+  }
+
+  public updateVehicleDriverForTrip() {
+    const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
+    const updated_driver_change_progress = this.translateService.instant(this.DRIVER_CHANGE_PROGRESS);
+    const updated_changed_success = this.translateService.instant(this.CHANGED_SUCCESS);
+    const updated_success = this.translateService.instant(this.SUCCESS);
+    const tripId = this.data?.tripId;
+    const driverDetailsReqObj = {
+      'mappingStatus': 'M',
+      'vehicleDriverMappings': this.selectedVinsAndDriver
+    };
+
+    const confirmationPopup = this.dialog.open(ChangeDriverConfirmationComponent, {
+      data: {},
+      disableClose: false
+    });
+
+    confirmationPopup.afterClosed().subscribe((result) => {
+      if (result === true) {
+        const loadingToast = this.intercom.showToaster(updated_please_wait, updated_driver_change_progress, TOASTER_TYPES.LOADING, 20);
+
+        this.planTripService.updateVehicleDriverDetailsUsingPUT(driverDetailsReqObj, tripId).subscribe((res) => {
+          // this.intercom.showToaster(updated_success, updated_changed_success, TOASTER_TYPES.SUCCESS);
+          this.ngOnInit();
+          this.enableUpdateButton = false;
+
+          setTimeout(() => {
+            this.dialog.closeAll();
+            const successPopup = this.dialog.open(PopupComponent, {
+              data: {
+                title: updated_changed_success
+              },
+              disableClose: false
+            });
+
+            setTimeout(() => {
+              successPopup.close();
+            }, 3000);
+          }, 2000);
+        }, (err) => {
+          let errorDetail = err?.error?.detail || 'undefined';
+          let title = this.translateService.instant(this.CHANGE_DRIVER_FAILED);
+          let desc = this.translateService.instant(this.CHANGE_DRIVER_FAILED_DUE, { errorDetail });
+          if (err.status === 403) {
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
+          }
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        });
+      } else {
+      }
+    });
+  }
+
+
+
+
+
+  public goToEditVehiclesAndDrivers() {
+    const reqData = {
+      tripId: this.data.tripId,
+    };
+    this.router.navigate(
+      ['/screens/driver-mgmt/edit-vehicles-driver'],
+      { queryParams: reqData }
+    );
+  }
+
+
+  openWashingConfirmationPopup() {
+    const confirmWashingPopup = this.dialog.open(WashingBookingPopupComponent, {
+      data: {
+        routeName: 'ABC auto washing center',
+        address: '23 Main street, Street 10',
+        timeSlot: '2.00 PM - 2.30 PM, July 26',
+        service: 'Washing',
+        teriff: '$50/hr'
+      },
+      disableClose: false
+    });
+
+    confirmWashingPopup.afterClosed().subscribe((res) => {
+      if (res) {
+        this.washingBookingSuccessPopup();
+      }
+    })
+  }
+
+  washingBookingSuccessPopup() {
+    const successPopup = this.dialog.open(PopupComponent, {
+      data: {
+        title: "Booking Successful",
+        description: 'Your booking at ABC Washing Center is Confirmed. Manage it from your dashboard.',
+        showLoading: false,
+        showCompleted: false,
+        showConfirm: false,
+        type: TOASTER_TYPES.SUCCESS
+      },
+      disableClose: false
+    });
+  }
+
+  getHeightOfPoiItem() {
+    let height = document.getElementById('poiListItem')?.offsetHeight
+    return height * 2;
+  }
+
+  
+  onFileDropped(event) {
+    const updated_invalid_file_title = this.translateService.instant(this.INVALID_FILE_TITLE);
+    const updated_please_select_CSV_file = this.translateService.instant(this.PLEASE_SELECT_CSV_FILE);
+
+    console.log('on file drop', event);
+    const fileList = event;
+    if (fileList[0] !== undefined && fileList[0].type !== "text/csv") {
+      this.intercom.showToaster(updated_invalid_file_title, updated_please_select_CSV_file, TOASTER_TYPES.ERROR);
+      return false;
+    }
+    this.file = fileList[0];
+    if (this.file) {
+      // this.uploadInfo.fileName = this.file.name.replace('.zip', '');
+      const dialogRef = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'COMMON.PROCESSING_TITLE',
+          description: `COMMON.PROCESSING_DESCRIPTION`,
+          fileName: this.file.name,
+          showLoading: true,
+          type:TOASTER_TYPES.LOADING
+        }
+      });
+      dialogRef.disableClose = true;
+      // this.fileName = this.file.name;
+      this.loading = true;
+      this.fileParser.parseFileData(fileList, true).subscribe(arg => {
+        console.log('Arg: ', arg);
+        // if (!this.checkProps(arg[0]) && this.checkDeviceType(arg)) {
+        //   this.intercom.showToaster(updated_invalid_file_title, updated_please_select_CSV_file, TOASTER_TYPES.ERROR);
+        //   this.dataSource = [];
+        //   dialogRef.close();
+        //   this.loading = false;
+        //   this.file = null;
+        //   return false;
+        // } else {
+        //   this.data = arg;
+        //   this.dataSource = this.process(arg);
+        //   console.log('s: ', this.dataSource);
+        //   setTimeout(() => {
+        //     this.loading = false;
+        //     dialogRef.close();
+        //   }, 1000);
+        // }
+      });
+      this.loading = true;
+    }
+  }
+
+  onUploadClicked() {
+    console.log(1);
+    
+    const inp = document.getElementById('file_input') as any;
+    inp.click();
+    inp.onchange = (event) => {
+      console.log(inp.files, event.target.value);
+      if (inp.files && event.target.value !== '') {
+        console.log('IN');
+        this.file = null;
+        const fileList = inp.files;
+        this.file = fileList[0];
+        if (this.file) {
+          const dialogRef = this.dialog.open(PopupComponent, {
+            data: {
+              title: this.file.name,
+              description: 'COMMON.PROCESSING_TITLE',
+              fileName: this.file.name,
+              showLoading: true,
+              type:TOASTER_TYPES.LOADING
+            }
+          });
+          dialogRef.disableClose = true;
+          this.loading = true;
+          console.log(' this.fileParser', this.fileParser)
+          this.fileParser
+            .parseFileData(fileList)
+            .subscribe(arg => {
+              console.log('Arg: ', arg);
+              // if (!this.checkProps(arg[0]) && this.checkDeviceType(arg)) {
+              //   this.intercom.showToaster(updated_invalid_file_title, updated_please_select_CSV_file, TOASTER_TYPES.ERROR);
+              //   this.dataSource = [];
+              //   dialogRef.close();
+              //   this.loading = false;
+              //   inp.value = null;
+              //   this.file = null;
+              //   return false;
+              // } else {
+              //   this.data = arg;
+              //   this.dataSource = this.process(arg);
+              //   console.log('s: ', this.dataSource);
+              //   setTimeout(() => {
+              //     this.loading = false;
+              //     dialogRef.close();
+              //   }, 1000);
+              // }
+            });
+        }
+      }
+    };
+  }
+  
 }

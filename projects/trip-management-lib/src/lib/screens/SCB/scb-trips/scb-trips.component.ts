@@ -212,7 +212,7 @@ export class ScbTripsComponent  implements OnInit, OnDestroy{
     // }
 
     this.route.navigate(
-      ['/screens/driver-mgmt/tms-create-trip-details/' + this.selectedVehicle + '/' + row?.tripId]
+      ['/screens/driver-mgmt/tms-view-trip-details/' + this.selectedVehicle + '/' + row?.tripId]
     );
   }
 
