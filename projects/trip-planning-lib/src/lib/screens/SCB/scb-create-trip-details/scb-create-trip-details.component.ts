@@ -104,130 +104,14 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   selectedPickupData;
   selectedDropData;
 
-  stopsArr = [
-    // {
-    //   poiName: 'ABC POI',
-    //   poiAddress: '23 Elm St, Downtown',
-    //   poiTime: 'Mon-Sat, 9 AM - 6 PM',
-    //   poiTariff: '$50/hr',
-    //   isAvailableToBook: true,
-    //   poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-    //   position: {
-    //     lat: 18.8352145,
-    //     lon: 73.2863644
-    //   }
-    // }
-  ];
+  stopsArr = [];
   tripDistance;
+  poiAndVanDataArray = [];
 
   scbMap: Atlas.Map;
-  poiList = [
-    {
-      poiName: 'ABC POI',
-      poiAddress: '23 Elm St, Downtown',
-      poiTime: 'Mon-Sat, 9 AM - 6 PM',
-      poiTariff: '$50/hr',
-      isAvailableToBook: true,
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-      position: {
-        lat: 18.8352145,
-        lon: 73.2863644
-      }
-    },
-    // {
-    //   poiName: 'DriveLine Washing Center',
-    //   poiAddress: '23 Elm St, Downtown',
-    //   poiTime: 'Mon-Sat, 9 AM - 6 PM',
-    //   poiTariff: '$50/hr',
-    //   isAvailableToBook : true,
-    //   poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-    //   position: {
-    //     lat: 18.999652,
-    //     lon: 73.1263281
-    //   }
-    // }, {
-    //   poiName: 'GearHead Washing Center',
-    //   poiAddress: '23 Elm St, Downtown',
-    //   poiTime: 'Mon-Sat, 9 AM - 6 PM',
-    //   poiTariff: '$50/hr',
-    //   isAvailableToBook : false,
-    //   poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-    //   position: {
-    //     lat: 18.789499,
-    //     lon: 73.344803
-    //   }
-    // }, {
-    //   poiName: 'ABC Auto Washing Center',
-    //   poiAddress: '23 Elm St, Downtown',
-    //   poiTime: 'Mon-Sat, 9 AM - 6 PM',
-    //   poiTariff: '$50/hr',
-    //   isAvailableToBook : false,
-    //   poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-    //   position: {
-    //     lat: 18.6288085,
-    //     lon: 73.8007064
-    //   }
-    // }, {
-    //   poiName: 'ABC Auto Washing Center',
-    //   poiAddress: '23 Elm St, Downtown',
-    //   poiTime: 'Mon-Sat, 9 AM - 6 PM',
-    //   poiTariff: '$50/hr',
-    //   isAvailableToBook : false,
-    //   poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-    //   position: {
-    //     lat: 19.004977,
-    //     lon: 72.8535506
-    //   }
-    // }, {
-    //   poiName: 'ABC Auto Washing Center',
-    //   poiAddress: '23 Elm St, Downtown',
-    //   poiTime: 'Mon-Sat, 9 AM - 6 PM',
-    //   poiTariff: '$50/hr',
-    //   isAvailableToBook : false,
-    //   poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-    //   position: {
-    //     lat: 19.004977,
-    //     lon: 72.8535506
-    //   }
-    // }, {
-    //   poiName: 'ABC Auto Washing Center',
-    //   poiAddress: '23 Elm St, Downtown',
-    //   poiTime: 'Mon-Sat, 9 AM - 6 PM',
-    //   poiTariff: '$50/hr',
-    //   isAvailableToBook : false,
-    //   poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-    //   position: {
-    //     lat: 19.004977,
-    //     lon: 72.8535506
-    //   }
-    // }, {
-    //   poiName: 'ABC Auto Washing Center',
-    //   poiAddress: '23 Elm St, Downtown',
-    //   poiTime: 'Mon-Sat, 9 AM - 6 PM',
-    //   poiTariff: '$50/hr',
-    //   isAvailableToBook : false,
-    //   poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-    //   position: {
-    //     lat: 19.004977,
-    //     lon: 72.8535506
-    //   }
-    // }
-  ];
-  washingCenterList = [
-    {
-      poiName: 'DriveLine Washing Center',
-      poiAddress: '23 Elm St, Downtown',
-      poiTime: 'Mon-Sat, 9 AM - 6 PM',
-      poiTariff: '$50/hr',
-      isAvailableToBook: true,
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-      position: {
-        lat: 18.999652,
-        lon: 73.1263281
-      }
-    }
-  ]
-
+  poiList = [];
+  washingCenterList = []
+  vanList = [];
 
   constructor(
     private router: Router,
@@ -360,18 +244,10 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       this.AddMarkers(this.selectedPickupData, this.translateService.instant(this.START_LOCATION), 'start-pin');
       this.AddMarkers(this.selectedDropData, this.translateService.instant(this.DESTINATION), 'dest-pin');
       this.crateRoute();
-      // this.addPoiIntoMap();
-      // this.addWashingCenterIntoMap();
-      let serviceVan = {
-        id: "fa49a15b-527e-4197-a634-6f52ad49cc48",
-        name: "Tambas, Karjat, Maharashtra",
-        position: {
-          lat: 18.948846,
-          lon: 73.371797
-        }
-      }
+      this.addPoiIntoMap();
+      this.addWashingCenterIntoMap();
+      this.addServiceVanIntoMap();
 
-      this.AddMarkers(serviceVan, 'service van', 'service-van');
 
     });
 
@@ -498,6 +374,12 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
+  addServiceVanIntoMap() {
+    this.vanList.forEach(ele => {
+      this.AddMarkers(ele, 'service van', 'service-van');
+    });
+  }
+
 
 
 
@@ -567,6 +449,83 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       this.stopsArr.push(obj);
     });
     this.stopsArr.pop();
+
+
+    this.getPoiAndVanData();
+
+  }
+
+  getPoiAndVanData() {
+    this.poiAndVanDataArray = [
+      {
+        id: 1,
+        name: "ABC Auto POI",
+        type: "POI",
+        address: {
+          lat: 18.999652,
+          lng: 73.1263281,
+          location: "panvel, Maharashtra"
+        },
+        timing: "Mon-Sat, 9 AM - 6 PM",
+        tariff: "$50/hr",
+        booked_slots: [],
+        available_slots: ["10:00 PM", "11:00 PM"]
+      },
+      {
+        id: 2,
+        name: "ABC Auto Washing",
+        type: "WASHING",
+        address: {
+          lat: 18.7574229,
+          lng: 73.413729,
+          location: "Lonavala, Mawal, Maharashtra"
+        },
+        timing: "Mon-Sat, 9 AM - 6 PM",
+        tariff: "$50/hr",
+        booked_slots: ["10:30 AM"],
+        available_slots: ["09:00 AM", "08:00 AM"]
+      },
+      {
+        id: 3,
+        name: "ABK AK 0192",
+        type: "SERVICE-VAN",
+        address: {
+          lat: 18.948846,
+          lng: 73.371797,
+          location: "Tambas, Karjat, Maharashtra"
+        },
+        timing: "",
+        tariff: "",
+        booked_slots: [],
+        available_slots: []
+      }
+    ];
+
+
+
+    this.poiAndVanDataArray = this.poiAndVanDataArray.map(obj => ({
+      ...obj,
+      position: {
+        lat: obj.address.lat,
+        lon: obj.address.lng,
+        location: obj.address.location
+      }
+    }));
+
+    this.createDataForVanAndPoi();
+
+  }
+
+  createDataForVanAndPoi() {
+    this.poiAndVanDataArray.forEach(ele => {
+      if (ele.type === 'POI') {
+        this.poiList.push(ele);
+      } else if (ele.type === 'WASHING') {
+        this.washingCenterList.push(ele);
+      } else if (ele.type === 'SERVICE-VAN') {
+        this.vanList.push(ele);
+      }
+    });
 
     this.initiateMap();
 
