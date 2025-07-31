@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed, tick, fakeAsync } from '@angular/core/testing';
-import { ScbViewTripDetailsComponent } from './scb-view-trip-details.component';
+import { ScbViewTripDetailsComponent } from './scb-create-trip-details.component';
 import { RouterTestingModule } from '@angular/router/testing';
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { TranslateModule, TranslateLoader, TranslateFakeLoader, TranslateService } from '@ngx-translate/core';

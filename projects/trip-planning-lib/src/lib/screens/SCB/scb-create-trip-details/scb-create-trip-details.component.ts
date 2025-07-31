@@ -11,14 +11,15 @@ import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
 import { WashingBookingPopupComponent } from '../../../components/washing-booking-popup/washing-booking-popup.component';
 declare let FullscreenControl;
+// import * as turf from '@turf/turf';
 
 @Component({
-  selector: 'lib-scb-view-trip-details',
-  templateUrl: './scb-view-trip-details.component.html',
-  styleUrls: ['./scb-view-trip-details.component.scss']
+  selector: 'lib-scb-create-trip-details',
+  templateUrl: './scb-create-trip-details.component.html',
+  styleUrls: ['./scb-create-trip-details.component.scss']
 })
 
-export class ScbViewTripDetailsComponent implements OnInit, OnDestroy {
+export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   /*
       // jscpd:ignore-start
     */
