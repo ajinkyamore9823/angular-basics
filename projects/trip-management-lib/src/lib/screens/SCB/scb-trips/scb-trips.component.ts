@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
@@ -39,6 +39,7 @@ export class ScbTripsComponent  implements OnInit, OnDestroy{
   NOT_HAVE_PERMISSION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.NOT_HAVE_PERMISSION';
 
   @ViewChild('myTable') table: any;
+  @Input() selectedVin!: string;
   searchText;
   ColumnMode = ColumnMode;
   mainContentOptions = {
@@ -94,7 +95,8 @@ export class ScbTripsComponent  implements OnInit, OnDestroy{
       if (this.selectedCustomerId) {
         this.router.params.subscribe(params => {
           if (params) {
-            this.selectedVehicle = params['vin'];
+            this.selectedVehicle = this.selectedVin;
+            console.log('this.selectedVehiclel',this.selectedVehicle);
             this.ngxSpinnerService.show();
             this.getAllTrips();
           }
@@ -212,7 +214,8 @@ export class ScbTripsComponent  implements OnInit, OnDestroy{
     // }
 
     this.route.navigate(
-      ['/screens/driver-mgmt/tms-view-trip-details/' + this.selectedVehicle + '/' + row?.tripId]
+      ['/screens/driver-mgmt/tms-create-trip-details/' + this.selectedVehicle + '/' + row?.tripId],
+      { queryParams: { is_edit: true } }
     );
   }
 

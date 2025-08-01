@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { DriverScoreControllerService, PlanTripControllerService } from "api-lib";
-import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
+import { FileParserService, IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
 import { ChangeDriverConfirmationComponent } from '../../../components/change-driver-confirmation/change-driver-confirmation.component';
 import * as AtlasRest from "azure-maps-rest";
@@ -60,7 +60,11 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   PAST_DATE_SELECTED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.PAST_DATE_SELECTED';
   START_LOCATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.START_LOCATION';
   DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DESTINATION';
-  STOP = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.STOP'
+  STOP = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.STOP';
+  INVALID_FILE_TITLE = 'COMMON.INVALID_FILE_TITLE';
+  PLEASE_SELECT_CSV_FILE = 'COMMON.PLEASE_SELECT_CSV_FILE';
+  NO_FILE_SELECTED = 'COMMON.NO_FILE_SELECTED';
+  NO_FILE_SELECTED_MESSAGE = 'COMMON.NO_FILE_SELECTED_MESSAGE';
 
 
   public mainContentOptions = {
@@ -111,6 +115,9 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   poiList = [];
   washingCenterList = []
   vanList = [];
+  isEditMode = false;
+  public file: any;
+  public loading = false;
 
   constructor(
     private router: Router,
@@ -120,8 +127,8 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     private planTripService: PlanTripControllerService,
     private driverScoreControllerService: DriverScoreControllerService,
     public changeDetectorRef: ChangeDetectorRef,
-    private translateService: TranslateService) {
-
+    private translateService: TranslateService,
+    public fileParser: FileParserService) {
 
   }
 
@@ -136,6 +143,10 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       if (data && data?.customerId) {
         this.selectedCustomerId = data.customerId;
 
+        this.route.queryParams.subscribe(params => {
+          this.isEditMode = params['is_edit'];
+        });
+        
         this.route.params.subscribe(params => {
           if (params) {
             this.data = { ...params };
@@ -719,6 +730,109 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       },
       disableClose: false
     });
+  }
+
+
+
+  // file upload / drag and drop file
+  onFileDropped(event) {
+    const updated_invalid_file_title = this.translateService.instant(this.INVALID_FILE_TITLE);
+    const updated_please_select_CSV_file = this.translateService.instant(this.PLEASE_SELECT_CSV_FILE);
+
+    console.log('on file drop', event);
+    const fileList = event;
+    if (fileList[0] !== undefined && fileList[0].type !== "text/csv") {
+      this.intercom.showToaster(updated_invalid_file_title, updated_please_select_CSV_file, TOASTER_TYPES.ERROR);
+      return false;
+    }
+    this.file = fileList[0];
+    if (this.file) {
+      // this.uploadInfo.fileName = this.file.name.replace('.zip', '');
+      const dialogRef = this.dialog.open(PopupComponent, {
+        data: {
+          title: 'COMMON.PROCESSING_TITLE',
+          description: `COMMON.PROCESSING_DESCRIPTION`,
+          fileName: this.file.name,
+          showLoading: true,
+          type: TOASTER_TYPES.LOADING
+        }
+      });
+      dialogRef.disableClose = true;
+      // this.fileName = this.file.name;
+      this.loading = true;
+      this.fileParser.parseFileData(fileList, true).subscribe(arg => {
+        console.log('Arg: ', arg);
+        // if (!this.checkProps(arg[0]) && this.checkDeviceType(arg)) {
+        //   this.intercom.showToaster(updated_invalid_file_title, updated_please_select_CSV_file, TOASTER_TYPES.ERROR);
+        //   this.dataSource = [];
+        //   dialogRef.close();
+        //   this.loading = false;
+        //   this.file = null;
+        //   return false;
+        // } else {
+        //   this.data = arg;
+        //   this.dataSource = this.process(arg);
+        //   console.log('s: ', this.dataSource);
+        //   setTimeout(() => {
+        //     this.loading = false;
+        //     dialogRef.close();
+        //   }, 1000);
+        // }
+      });
+      this.loading = true;
+    }
+  }
+
+  onUploadClicked() {
+    console.log(1);
+
+    const inp = document.getElementById('file_input') as any;
+    inp.click();
+    inp.onchange = (event) => {
+      console.log(inp.files, event.target.value);
+      if (inp.files && event.target.value !== '') {
+        console.log('IN');
+        this.file = null;
+        const fileList = inp.files;
+        this.file = fileList[0];
+        if (this.file) {
+          const dialogRef = this.dialog.open(PopupComponent, {
+            data: {
+              title: this.file.name,
+              description: 'COMMON.PROCESSING_TITLE',
+              fileName: this.file.name,
+              showLoading: true,
+              type: TOASTER_TYPES.LOADING
+            }
+          });
+          dialogRef.disableClose = true;
+          this.loading = true;
+          console.log(' this.fileParser', this.fileParser)
+          this.fileParser
+            .parseFileData(fileList)
+            .subscribe(arg => {
+              console.log('Arg: ', arg);
+              // if (!this.checkProps(arg[0]) && this.checkDeviceType(arg)) {
+              //   this.intercom.showToaster(updated_invalid_file_title, updated_please_select_CSV_file, TOASTER_TYPES.ERROR);
+              //   this.dataSource = [];
+              //   dialogRef.close();
+              //   this.loading = false;
+              //   inp.value = null;
+              //   this.file = null;
+              //   return false;
+              // } else {
+              //   this.data = arg;
+              //   this.dataSource = this.process(arg);
+              //   console.log('s: ', this.dataSource);
+              //   setTimeout(() => {
+              //     this.loading = false;
+              //     dialogRef.close();
+              //   }, 1000);
+              // }
+            });
+        }
+      }
+    };
   }
 
 

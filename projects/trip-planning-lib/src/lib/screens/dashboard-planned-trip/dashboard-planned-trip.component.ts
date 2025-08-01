@@ -42,7 +42,7 @@ export class DashboardPlannedTripComponent implements OnInit, OnDestroy {
   searchText;
   ColumnMode = ColumnMode;
   mainContentOptions = {
-    tabs: [this.ROUTE_DASHBOARD,"Dashboard"],
+    tabs: [this.ROUTE_DASHBOARD],
   };
   paginatedRows = [];
   rows = [];
