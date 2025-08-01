@@ -312,8 +312,12 @@
     .file-drop-div {
       margin: 10px 0em;
 
-      img {
+      img.upload-img {
         width: 50px;
+      } 
+      
+      img.attached-img {
+        width: 24px;
       }
 
       .inner-drop-div {
@@ -321,6 +325,10 @@
         padding: 25px 15px;
         border-radius: 8px;
         border: dotted #57627B 2px;
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
       }
     }
   }

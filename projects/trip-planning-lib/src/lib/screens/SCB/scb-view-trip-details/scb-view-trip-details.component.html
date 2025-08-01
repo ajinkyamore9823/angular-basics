@@ -216,14 +216,26 @@
           </div>
           <div class="file-drop-div">
             <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area inner-drop-div">
-              <div class="mb-4">
-                <img src="assets/img/Upload.svg">
+
+              <div class="item">
+                <img class="attached-img" src="assets/img/attached-file.svg" alt="">
+                bsp-base-01.15-0c3erxz.file
               </div>
-              <div>
-                <h3 class="mb-1 uploadContent" >Drag and drop here, or</h3>
-                <p class="dragDropcontent" (click)="onUploadClicked()"> 
-                  Select a file
-                </p>
+              <div class="item">
+                <div class="mb-4">
+                  <img class="upload-img" src="assets/img/Upload.svg">
+                </div>
+                <div>
+                  <h3 class="mb-1 uploadContent" >Drag and drop here, or</h3>
+                  <p class="dragDropcontent" (click)="onUploadClicked()"> 
+                    Select a file
+                  </p>
+                </div>
+              </div>
+
+
+              <div class="item">
+                <button class="kamp-secondary-button-with-border make-payment-btn">Make Payment</button>
               </div>
             </div>
 
