@@ -98,129 +98,19 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     { value: "25" },
   ];
 
-  isFullScreen = false;
+  scbMapData;
 
-  selectedPickupData = {
-    id: "c8361999-2b68-4714-a083-2dcb9883b063",
-    name: "Mumbai, Maharashtra",
-    position: {
-      lat: 18.9690472,
-      lon: 72.8211807
-    }
-  };
-  selectedDropData = {
-    id: "91e78218-d431-427f-9b28-923318fd3f05",
-    name: "Pune, Maharashtra",
-    position: {
-      lat: 18.5207614,
-      lon: 73.8554108
-    }
-  };
+  selectedPickupData;
+  selectedDropData;
 
-  stopsArr = [
-    {
-      id: "00005831-3100-1200-0000-0000773776f2",
-      name: "Karjat, Maharashtra",
-      position: {
-        lat: 18.9113726,
-        lon: 73.3266554
-      }
-    }
-  ];
+  stopsArr = [];
   tripDistance;
+  poiAndVanDataArray = [];
 
   scbMap: Atlas.Map;
-  poiList = [
-    {
-      poiName: 'ABC Auto Washing Center',
-      poiAddress: '23 Elm St, Downtown',
-      poiTime: 'Mon-Sat, 9 AM - 6 PM',
-      poiTariff: '$50/hr',
-      isAvailableToBook : false,
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-      position: {
-        lat: 18.8352145,
-        lon: 73.2863644
-      }
-    }, {
-      poiName: 'DriveLine Washing Center',
-      poiAddress: '23 Elm St, Downtown',
-      poiTime: 'Mon-Sat, 9 AM - 6 PM',
-      poiTariff: '$50/hr',
-      isAvailableToBook : true,
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-      position: {
-        lat: 18.999652,
-        lon: 73.1263281
-      }
-    }, {
-      poiName: 'GearHead Washing Center',
-      poiAddress: '23 Elm St, Downtown',
-      poiTime: 'Mon-Sat, 9 AM - 6 PM',
-      poiTariff: '$50/hr',
-      isAvailableToBook : false,
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-      position: {
-        lat: 18.789499,
-        lon: 73.344803
-      }
-    }, {
-      poiName: 'ABC Auto Washing Center',
-      poiAddress: '23 Elm St, Downtown',
-      poiTime: 'Mon-Sat, 9 AM - 6 PM',
-      poiTariff: '$50/hr',
-      isAvailableToBook : false,
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-      position: {
-        lat: 18.6288085,
-        lon: 73.8007064
-      }
-    }, {
-      poiName: 'ABC Auto Washing Center',
-      poiAddress: '23 Elm St, Downtown',
-      poiTime: 'Mon-Sat, 9 AM - 6 PM',
-      poiTariff: '$50/hr',
-      isAvailableToBook : false,
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-      position: {
-        lat: 19.004977,
-        lon: 72.8535506
-      }
-    }, {
-      poiName: 'ABC Auto Washing Center',
-      poiAddress: '23 Elm St, Downtown',
-      poiTime: 'Mon-Sat, 9 AM - 6 PM',
-      poiTariff: '$50/hr',
-      isAvailableToBook : false,
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-      position: {
-        lat: 19.004977,
-        lon: 72.8535506
-      }
-    }, {
-      poiName: 'ABC Auto Washing Center',
-      poiAddress: '23 Elm St, Downtown',
-      poiTime: 'Mon-Sat, 9 AM - 6 PM',
-      poiTariff: '$50/hr',
-      isAvailableToBook : false,
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-      position: {
-        lat: 19.004977,
-        lon: 72.8535506
-      }
-    }, {
-      poiName: 'ABC Auto Washing Center',
-      poiAddress: '23 Elm St, Downtown',
-      poiTime: 'Mon-Sat, 9 AM - 6 PM',
-      poiTariff: '$50/hr',
-      isAvailableToBook : false,
-      poiAvailableSlots: '10:30 AM, 1:00 PM, 4:00 PM',
-      position: {
-        lat: 19.004977,
-        lon: 72.8535506
-      }
-    }
-  ]
+  poiList = [];
+  washingCenterList = []
+  vanList = [];
 
   constructor(
     private router: Router,
@@ -251,17 +141,65 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
             this.data = { ...params };
             this.getTripDetailsByTripId(this.data.tripId);
             this.getDriverList();
-            this.initiateMap();
+            // this.initiateMap();
           }
         });
       }
     });
   }
 
-  triggerFull() {
-    setTimeout(() => {
-      this.scbMap.resize();
-    }, 400);
+  getTripData() {
+    return this.scbMapData = {
+      tripId: 1770,
+      tripName: "Pune to mumbai trip",
+      customerId: 6,
+      srcPlace: {
+        lat: 18.5207614,
+        lng: 73.8554108,
+        location: "Pune, Maharashtra"
+      },
+      destPlaces: [{
+        lat: 18.7574229,
+        lng: 73.413729,
+        location: "Lonavala, Mawal, Maharashtra",
+        placeType: "WASHING"
+      }, {
+        lat: 18.999652,
+        lng: 73.1263281,
+        location: "panvel, Maharashtra",
+        placeType: "POI"
+      }, {
+        lat: 18.9690472,
+        lng: 72.8211807,
+        location: "Mumbai, Maharashtra",
+        placeType: "DESTINATION"
+      }],
+      tripStartTime: "2025-07-28T19:52:52.000",
+      tripEndTime: "2025-07-30T18:52:00.000",
+      tripType: "oneway",
+      returnTripTime: null,
+      tripStatus: "Planned",
+      vehicleType: "Car",
+      vehicleCount: null,
+      createdBy: 72,
+      createdAt: "2025-07-28T13:19:34.433",
+      updatedBy: null,
+      updatedAt: null,
+      deletedBy: null,
+      deletedAt: null,
+      isdeleted: false,
+      vehicleDriverMappings: [{
+        vin: "MZAAVZ23S9A59036",
+        registrationNo: "AP31CG3600",
+        make: "Toyota",
+        model: "Altis",
+        driverId: 13,
+        driverName: "Emma White",
+        driverAssignedAt: "2025-07-28T13:19:34.441",
+        driverScore: 8.8
+      }]
+    }
+
   }
 
   initiateMap() {
@@ -300,16 +238,9 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       this.AddMarkers(this.selectedDropData, this.translateService.instant(this.DESTINATION), 'dest-pin');
       this.crateRoute();
       this.addPoiIntoMap();
-      let serviceVan = {
-        id: "fa49a15b-527e-4197-a634-6f52ad49cc48",
-        name: "Tambas, Karjat, Maharashtra",
-        position: {
-          lat: 18.948846,
-          lon: 73.371797
-        }
-      }
+      this.addWashingCenterIntoMap();
+      this.addServiceVanIntoMap();
 
-      this.AddMarkers(serviceVan, 'service van', 'service-van');
 
     });
 
@@ -343,7 +274,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       }));
 
       // Add markers with popups for stops
-      this.AddMarkers(stop, this.translateService.instant(this.STOP), 'selected-poi-pin');
+      // this.AddMarkers(stop, this.translateService.instant(this.STOP), 'selected-poi-pin');
     });
 
     // Add the data to the data source.
@@ -386,18 +317,16 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   AddMarkers(element, locationType, markerType) {
 
-    let markerPinLocation = 'assets/img/scb/scb-map-start-pin.svg';
-    if (markerType === 'start-pin') {
-      markerPinLocation = 'assets/img/scb/scb-map-start-pin.svg';
-    } else if (markerType === 'dest-pin') {
-      markerPinLocation = 'assets/img/scb/scb-map-end-pin.svg';
-    } else if (markerType === 'poi-pin') {
-      markerPinLocation = 'assets/img/scb/scb-poi-pin.svg';
-    } else if (markerType === 'service-van') {
-      markerPinLocation = 'assets/img/scb/scb-service-van.svg';
-    } else if (markerType === 'selected-poi-pin') {
-      markerPinLocation = 'assets/img/scb/scb-blue-round-pin.svg';
-    }
+    let markerTypeToIcon = {
+      'start-pin': 'assets/img/scb/scb-map-start-pin.svg',
+      'dest-pin': 'assets/img/scb/scb-map-end-pin.svg',
+      'poi-pin': 'assets/img/scb/scb-poi-pin.svg',
+      'service-van': 'assets/img/scb/scb-service-van.svg',
+      'selected-poi-pin': 'assets/img/scb/scb-poi-pin.svg',
+      'washing-pin': 'assets/img/scb/scb-blue-round-pin.svg'
+    };
+
+    const markerPinLocation = markerTypeToIcon[markerType] || markerTypeToIcon['start-pin'];
 
     let marker = new Atlas.HtmlMarker({
       position: [element.position.lon, element.position.lat],
@@ -425,34 +354,167 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   addPoiIntoMap() {
     this.poiList.forEach(ele => {
       this.AddMarkers(ele, 'POI', 'poi-pin')
-    })
+    });
   }
 
+  addWashingCenterIntoMap() {
+    this.washingCenterList.forEach(ele => {
+      this.AddMarkers(ele, 'Washing Center', 'washing-pin')
+    });
+  }
 
+  addServiceVanIntoMap() {
+    this.vanList.forEach(ele => {
+      this.AddMarkers(ele, 'service van', 'service-van');
+    });
+  }
 
-
-
-
-  // get trip details by trip id
   public getTripDetailsByTripId(tripId) {
+
+    // this.tripDetails = this.getTripData();
+    // this.manipulateResponseData();
     this.planTripService.getTripByTripIdUsingGET(tripId).subscribe((res: any) => {
-      this.tripDetails = res;
-      //take last destPlace as destination.
-      this.tripDetails['destination'] = this.tripDetails.destPlaces[this.tripDetails.destPlaces.length - 1];
+      // this.tripDetails = res;
+      this.tripDetails = this.getTripData();
+      this.manipulateResponseData();
 
-      this.selectedVinsAndDriver = res.vehicleDriverMappings.map(ele => {
-        return { vin: ele.vin, driverId: ele.driverId }
-      });
+    });
+  }
 
-      if (this.tripDetails.tripName) {
-        let breadStr = this.translateService.instant('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_BREADCRUMB');
-        this.breadcrumb = breadStr + this.tripDetails.tripName;
-        this.mainContentOptions = {
-          tabs: [this.tripDetails.tripName]
-        };
-        this.activeSlide = this.tripDetails.tripName;
+  manipulateResponseData() {
+
+    this.stopsArr = [];
+    this.poiList = [];
+    this.washingCenterList = [];
+    this.vanList = [];
+
+    //take last destPlace as destination.
+    this.tripDetails['destination'] = this.tripDetails.destPlaces[this.tripDetails.destPlaces.length - 1];
+
+    this.selectedVinsAndDriver = this.tripDetails.vehicleDriverMappings.map(ele => {
+      return { vin: ele.vin, driverId: ele.driverId }
+    });
+
+    if (this.tripDetails.tripName) {
+      let breadStr = this.translateService.instant('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_BREADCRUMB');
+      this.breadcrumb = breadStr + this.tripDetails.tripName;
+      this.mainContentOptions = {
+        tabs: [this.tripDetails.tripName]
+      };
+      this.activeSlide = this.tripDetails.tripName;
+    }
+
+
+    this.selectedPickupData = {
+      placeType: 'Start Location',
+      name: this.tripDetails.srcPlace.location,
+      position: {
+        lat: this.tripDetails.srcPlace.lat,
+        lon: this.tripDetails.srcPlace.lng,
+      }
+    };
+
+    this.selectedDropData = {
+      placeType: 'Destination',
+      name: this.tripDetails.destination.location,
+      position: {
+        lat: this.tripDetails.destination.lat,
+        lon: this.tripDetails.destination.lng,
+      }
+    }
+
+    this.tripDetails.destPlaces.forEach(element => {
+      let obj = {
+        placeType: element.placeType,
+        name: element.location,
+        position: {
+          lat: element.lat,
+          lon: element.lng,
+        }
+      }
+      this.stopsArr.push(obj);
+    });
+    this.stopsArr.pop();
+
+
+    this.getPoiAndVanData();
+
+  }
+
+  getPoiAndVanData() {
+    this.poiAndVanDataArray = [
+      {
+        id: 1,
+        name: "ABC Auto POI",
+        type: "POI",
+        address: {
+          lat: 18.999652,
+          lng: 73.1263281,
+          location: "panvel, Maharashtra"
+        },
+        timing: "Mon-Sat, 9 AM - 6 PM",
+        tariff: "$50/hr",
+        booked_slots: [],
+        available_slots: ["10:00 PM", "11:00 PM"]
+      },
+      {
+        id: 2,
+        name: "ABC Auto Washing",
+        type: "WASHING",
+        address: {
+          lat: 18.7574229,
+          lng: 73.413729,
+          location: "Lonavala, Mawal, Maharashtra"
+        },
+        timing: "Mon-Sat, 9 AM - 6 PM",
+        tariff: "$50/hr",
+        booked_slots: ["10:30 AM"],
+        available_slots: ["09:00 AM", "08:00 AM"]
+      },
+      {
+        id: 3,
+        name: "ABK AK 0192",
+        type: "SERVICE-VAN",
+        address: {
+          lat: 18.948846,
+          lng: 73.371797,
+          location: "Tambas, Karjat, Maharashtra"
+        },
+        timing: "",
+        tariff: "",
+        booked_slots: [],
+        available_slots: []
+      }
+    ];
+
+
+
+    this.poiAndVanDataArray = this.poiAndVanDataArray.map(obj => ({
+      ...obj,
+      position: {
+        lat: obj.address.lat,
+        lon: obj.address.lng,
+        location: obj.address.location
+      }
+    }));
+
+    this.createDataForVanAndPoi();
+
+  }
+
+  createDataForVanAndPoi() {
+    this.poiAndVanDataArray.forEach(ele => {
+      if (ele.type === 'POI') {
+        this.poiList.push(ele);
+      } else if (ele.type === 'WASHING') {
+        this.washingCenterList.push(ele);
+      } else if (ele.type === 'SERVICE-VAN') {
+        this.vanList.push(ele);
       }
     });
+
+    this.initiateMap();
+
   }
 
   public goToEditTripDetails() {
@@ -659,10 +721,6 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
-  getHeightOfPoiItem() {
-    let height = document.getElementById('poiListItem')?.offsetHeight
-    return height * 2;
-  }
 
 }
 
