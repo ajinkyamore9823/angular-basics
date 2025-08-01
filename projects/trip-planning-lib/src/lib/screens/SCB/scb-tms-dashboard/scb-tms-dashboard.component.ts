@@ -93,7 +93,6 @@ export class ScbTmsDashboardComponent implements OnInit, OnDestroy {
       this.selectedCustomerId = data?.customerId
       if (this.selectedCustomerId) {
         this.router.params.subscribe(params => {
-          console.log('params',params);
           if (params) {
             this.selectedVehicle = params['vin'];
             this.ngxSpinnerService.show();

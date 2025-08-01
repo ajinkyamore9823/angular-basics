@@ -8,7 +8,6 @@ import { EditVehiclesDriverComponent } from'./screens/edit-vehicles-driver/edit-
 import { ComponentsForReferenceComponent } from './components/components-for-reference/components-for-reference.component';
 import { ScbTmsDashboardComponent } from './screens/SCB/scb-tms-dashboard/scb-tms-dashboard.component';
 import { ScbCreateTripDetailsComponent } from './screens/SCB/scb-create-trip-details/scb-create-trip-details.component';
-import { ScbViewTripDetailsComponent } from './screens/SCB/scb-view-trip-details/scb-view-trip-details.component';
 
 const routes: Routes = [
   { path: 'assign-trip', component: TripPlanningComponent },
@@ -18,8 +17,7 @@ const routes: Routes = [
   { path: 'edit-vehicles-driver', component: EditVehiclesDriverComponent, },
   { path: 'reference-components', component: ComponentsForReferenceComponent },
   { path: 'tms-dashboard/:vin', component: ScbTmsDashboardComponent },
-  { path: 'tms-create-trip-details/:vin/:tripId', component: ScbCreateTripDetailsComponent },
-  { path: 'tms-view-trip-details/:vin/:tripId', component: ScbViewTripDetailsComponent }
+  { path: 'tms-create-trip-details/:vin/:tripId', component: ScbCreateTripDetailsComponent }
 ];
 
 @NgModule({

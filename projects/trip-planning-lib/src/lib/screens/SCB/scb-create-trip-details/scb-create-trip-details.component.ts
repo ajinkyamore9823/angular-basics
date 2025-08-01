@@ -784,7 +784,6 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   }
 
   onUploadClicked() {
-    console.log(1);
 
     const inp = document.getElementById('file_input') as any;
     inp.click();
