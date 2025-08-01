@@ -206,7 +206,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     this.changeDetectorRef.detectChanges();
     this.scbMap?.dispose();
     this.scbMap = new Atlas.Map('scbMapContainer', {
-      center: [73.6847579085983, 18.59338605954691],
+      center: [parseFloat(this.selectedPickupData.position.lon), parseFloat(this.selectedPickupData.position.lat)],
       language: 'en-US',
       view: 'Auto',
       keyboardInteraction: true,
@@ -258,17 +258,17 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     this.scbMap.sources.add(dataSource);
 
     // Create the GeoJSON objects which represent the start, stops, and end points of the route.
-    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.position.lon, this.selectedPickupData.position.lat]), {
+    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([parseFloat(this.selectedPickupData.position.lon), parseFloat(this.selectedPickupData.position.lat)]), {
       title: this.translateService.instant(this.START_LOCATION)
     });
-    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.position.lon, this.selectedDropData.position.lat]), {
+    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([parseFloat(this.selectedDropData.position.lon), parseFloat(this.selectedDropData.position.lat)]), {
       title: this.translateService.instant(this.DESTINATION)
     });
 
     // Add stops with labels
     let stops = [];
     this.stopsArr.forEach((stop, index) => {
-      stops.push(new Atlas.data.Feature(new Atlas.data.Point([stop.position.lon, stop.position.lat]), {
+      stops.push(new Atlas.data.Feature(new Atlas.data.Point([parseFloat(stop.position.lon), parseFloat(stop.position.lat)]), {
         title: this.translateService.instant(this.STOP) + (index + 1),
         // icon: "pin-red"
       }));
@@ -329,7 +329,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     const markerPinLocation = markerTypeToIcon[markerType] || markerTypeToIcon['start-pin'];
 
     let marker = new Atlas.HtmlMarker({
-      position: [element.position.lon, element.position.lat],
+      position: [parseFloat(element.position.lon), parseFloat(element.position.lat)],
       htmlContent: `<div><img src="${markerPinLocation}" alt="" height=""></div>`,
       pixelOffset: [0, 0],
       draggable: false,
@@ -374,8 +374,8 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     // this.tripDetails = this.getTripData();
     // this.manipulateResponseData();
     this.planTripService.getTripByTripIdUsingGET(tripId).subscribe((res: any) => {
-      // this.tripDetails = res;
-      this.tripDetails = this.getTripData();
+      this.tripDetails = res;
+      // this.tripDetails = this.getTripData();
       this.manipulateResponseData();
 
     });
