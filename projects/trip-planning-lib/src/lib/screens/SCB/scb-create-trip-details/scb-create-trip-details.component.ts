@@ -251,6 +251,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       this.addPoiIntoMap();
       this.addWashingCenterIntoMap();
       this.addServiceVanIntoMap();
+      // this.createAllTripRoute();
 
 
     });
@@ -834,6 +835,196 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     };
   }
 
+
+
+
+  createAllTripRoute() {
+    // Use MapControlCredential to share authentication between a map control and the service module.
+    let pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.MapControlCredential(this.scbMap));
+
+    // Construct the RouteURL object
+    let routeURL = new AtlasRest.RouteURL(pipeline);
+
+    // Wait until the map resources are ready.
+    // let dataSource = new Atlas.source.DataSource();
+    // this.scbMap.sources.add(dataSource);
+    let startPointArr = [
+      [52.56320756656716, 12.971485364213715],
+      [52.56320104465921, 12.97178577160633],
+      [51.540382484862995, 7.137733452516176],
+      [51.500842601717466, 4.263560627375024],
+      [48.2421546688607, 14.229375086733862],
+      [48.579802244642785, 8.895900200800263],
+      [46.101207159681294, 4.724622157798036],
+      [44.10535403062325, 4.698445880999009],
+      [49.7946433999952, 7.109956988742789],
+      [52.81194126297914, 8.236681679568344],
+      [48.473289761519055, 10.2765930843402],
+      [49.69587988963756, 8.450586754272514],
+      [49.44818140034475, 8.561881796589521],
+      [49.44818140034475, 8.561881796589521],
+      [51.06532073115382, 6.307043827353085],
+      [51.540382484862995, 7.137658350668023],
+      [51.54040250367199, 7.13783001203523],
+      [48.89988335896395, 9.099154984917371],
+      [48.89988335896395, 9.099154984917371],
+      [48.641006786097385, 12.479062461613871]
+    ]
+
+    let endPointArr = [
+      [52.37866441316811, 16.592834620027055],
+      [52.37866441316811, 16.59313502741967],
+      [51.57859425730057, 5.126345349629307],
+      [48.472509575288335, 10.27638454682054],
+      [49.057045431740754, 9.2674157100641],
+      [45.6977905148694, 4.90292829696886],
+      [43.36509939394796, 5.242557125889853],
+      [51.15773258903774, 6.773207383891334],
+      [52.412478992272455, 9.469602842763159],
+      [52.412505169447826, 9.469441910231401],
+      [49.961224206286914, 7.948392794766452],
+      [50.9992191317773, 6.96142709966289],
+      [50.8760824619773, 6.674839746274946],
+      [50.85141238697155, 6.2395057922707995],
+      [51.54030908248804, 7.137958758060638],
+      [51.57861683374846, 5.1244707506260525],
+      [48.7808564164558, 9.231134119848091],
+      [49.10999409422403, 12.13102220713365],
+      [48.20361168245534, 10.850349492833086],
+      [49.05707355447028, 9.267308421709595]
+    ];
+
+    const routeColors = [
+      '#FF0000', // Red
+      '#00ADEF', // Blue
+      '#39B54A', // Green
+      '#F26522', // Orange
+      '#8C1AFF', // Purple
+      '#FFD600', // Yellow
+      '#FF0099', // Pink
+      '#00FFCC', // Aqua
+      '#A52A2A', // Brown
+      '#FFDEAD', // Navajo White
+      '#008000', // Dark Green
+      '#FF4500', // Orange Red
+      '#1E90FF', // Dodger Blue
+      '#FFD700', // Gold
+      '#DC143C', // Crimson
+      '#00CED1', // Dark Turquoise
+      '#FF6347', // Tomato
+      '#4B0082', // Indigo
+      '#00FF00', // Lime
+      '#000000'  // Black
+    ];
+
+    startPointArr.forEach((trip, index) => {
+
+      let routeDataSource = new Atlas.source.DataSource();
+      this.scbMap.sources.add(routeDataSource);
+
+
+      // Create the GeoJSON objects which represent the start, stops, and end points of the route.
+      let startPoint = new Atlas.data.Feature(new Atlas.data.Point([startPointArr[index][1], startPointArr[index][0]]), {
+        title: this.translateService.instant(this.START_LOCATION)
+      });
+      let endPoint = new Atlas.data.Feature(new Atlas.data.Point([endPointArr[index][1], endPointArr[index][0]]), {
+        title: this.translateService.instant(this.DESTINATION)
+      });
+
+
+      // Add the data to the data source.
+      routeDataSource.add([startPoint, endPoint]);
+      const strokeColor = routeColors[index]
+      // Create a layer for rendering the route line under the road labels.
+      this.scbMap.layers.add(new Atlas.layer.LineLayer(routeDataSource, null, {
+        strokeColor: strokeColor,
+        strokeWidth: 4,
+        lineJoin: 'round',
+        lineCap: 'round'
+      }), 'labels');
+
+      // Create a layer for rendering the start, stops, and end points of the route as symbols.
+      this.scbMap.layers.add(new Atlas.layer.SymbolLayer(routeDataSource, null, {
+        iconOptions: {
+          image: ['get', 'icon'],
+          allowOverlap: true,
+          ignorePlacement: true
+        },
+        textOptions: {
+          textField: ['get', 'title'],
+          offset: [0, 1.2]
+        },
+        filter: ['any', ['==', ['geometry-type'], 'Point'], ['==', ['geometry-type'], 'MultiPoint']] // Only render Point or MultiPoints in this layer.
+      }));
+
+      // Get the coordinates of the start, stops, and end points.
+      let coordinates = [startPoint.geometry.coordinates, endPoint.geometry.coordinates];
+
+      // Calculate a route.
+      routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates).then((directions) => {
+        // Get the route data as GeoJSON and add it to the data source.
+        let data = directions.geojson.getFeatures();
+        routeDataSource.add(data);
+        const distanceInMeter = directions.routes[0].summary.lengthInMeters;
+        this.tripDistance = distanceInMeter / 1000;
+      });
+
+
+    });
+
+    this.vanList = [];
+    this.vanList.push({
+      name: '1st Van',
+      position: {
+        lat: 53.058014,
+        lon: 14.274598,
+        location: ' asas'
+      }
+    });
+    this.vanList.push({
+      name: '2st Van',
+      position: {
+        lat: 51.741228,
+        lon: 14.640362,
+        location: ' asas'
+      }
+    });
+
+    this.addServiceVanIntoMap();
+
+
+
+
+    const washingPois = [
+      [52.394254, 14.400140],                    // w1
+      [52.24711505491784, 15.531017104072042],   // w2
+      [49.421337545207045, 11.188011735493667],  // w3
+      [49.14270831095585, 9.214322303569476]     // w4
+    ];
+
+    this.washingCenterList = [];
+    const washingCenters = washingPois.map((coords, idx) => ({
+      id: idx + 1,
+      name: `Washing Center ${idx + 1}`,
+      type: "WASHING",
+      position: {
+        lat: coords[0],
+        lon: coords[1],
+        location: `Location ${idx + 1}`
+      },
+      timing: "Mon-Sat, 8 AM - 8 PM",
+      tariff: `$${40 + idx * 10}/hr`,
+      booked_slots: [`${8 + idx}:30 AM`],
+      available_slots: [`${7 + idx}:00 AM`, `${9 + idx}:00 AM`]
+    }));
+
+    console.log(washingCenters);
+    this.washingCenterList = [...washingCenters];
+    this.addWashingCenterIntoMap()
+
+
+
+  }
 
 }
 
