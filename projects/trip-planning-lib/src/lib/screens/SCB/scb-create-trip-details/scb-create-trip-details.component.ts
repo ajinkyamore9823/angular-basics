@@ -3,7 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { ColumnMode } from '@swimlane/ngx-datatable';
-import { DriverScoreControllerService, PlanTripControllerService } from "api-lib";
+import { DriverScoreControllerService, PlanTripControllerService, TripManagementResourceService } from "api-lib";
 import { FileParserService, IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
 import { ChangeDriverConfirmationComponent } from '../../../components/change-driver-confirmation/change-driver-confirmation.component';
@@ -118,6 +118,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   isEditMode = false;
   public file: any;
   public loading = false;
+  vehicleId;
 
   constructor(
     private router: Router,
@@ -128,7 +129,9 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     private driverScoreControllerService: DriverScoreControllerService,
     public changeDetectorRef: ChangeDetectorRef,
     private translateService: TranslateService,
-    public fileParser: FileParserService) {
+    public fileParser: FileParserService,
+    private tripManagementResourceService: TripManagementResourceService
+    ) {
 
   }
 
@@ -145,6 +148,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
         this.route.queryParams.subscribe(params => {
           this.isEditMode = params['is_edit'];
+          this.vehicleId = params['vehicleId'];
         });
         
         this.route.params.subscribe(params => {
@@ -732,8 +736,6 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
-
-
   // file upload / drag and drop file
   onFileDropped(event) {
     const updated_invalid_file_title = this.translateService.instant(this.INVALID_FILE_TITLE);
@@ -762,22 +764,6 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       this.loading = true;
       this.fileParser.parseFileData(fileList, true).subscribe(arg => {
         console.log('Arg: ', arg);
-        // if (!this.checkProps(arg[0]) && this.checkDeviceType(arg)) {
-        //   this.intercom.showToaster(updated_invalid_file_title, updated_please_select_CSV_file, TOASTER_TYPES.ERROR);
-        //   this.dataSource = [];
-        //   dialogRef.close();
-        //   this.loading = false;
-        //   this.file = null;
-        //   return false;
-        // } else {
-        //   this.data = arg;
-        //   this.dataSource = this.process(arg);
-        //   console.log('s: ', this.dataSource);
-        //   setTimeout(() => {
-        //     this.loading = false;
-        //     dialogRef.close();
-        //   }, 1000);
-        // }
       });
       this.loading = true;
     }
@@ -788,9 +774,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     const inp = document.getElementById('file_input') as any;
     inp.click();
     inp.onchange = (event) => {
-      console.log(inp.files, event.target.value);
       if (inp.files && event.target.value !== '') {
-        console.log('IN');
         this.file = null;
         const fileList = inp.files;
         this.file = fileList[0];
@@ -806,34 +790,34 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
           });
           dialogRef.disableClose = true;
           this.loading = true;
-          console.log(' this.fileParser', this.fileParser)
-          this.fileParser
-            .parseFileData(fileList)
-            .subscribe(arg => {
-              console.log('Arg: ', arg);
-              // if (!this.checkProps(arg[0]) && this.checkDeviceType(arg)) {
-              //   this.intercom.showToaster(updated_invalid_file_title, updated_please_select_CSV_file, TOASTER_TYPES.ERROR);
-              //   this.dataSource = [];
-              //   dialogRef.close();
-              //   this.loading = false;
-              //   inp.value = null;
-              //   this.file = null;
-              //   return false;
-              // } else {
-              //   this.data = arg;
-              //   this.dataSource = this.process(arg);
-              //   console.log('s: ', this.dataSource);
-              //   setTimeout(() => {
-              //     this.loading = false;
-              //     dialogRef.close();
-              //   }, 1000);
-              // }
-            });
         }
       }
     };
   }
 
+  uploadCertificate() {
+
+    const file = this.file;
+    const documentType = 'cert';
+    const tripId = this.data.tripId;
+    const uploadedBy = 'admin';
+    const vehicleId = this.vehicleId;
+
+    console.log("file", file);
+    console.log("documentType", documentType);
+    console.log("tripId", tripId);
+    console.log("uploadedBy", uploadedBy);
+    console.log("vehicleId", vehicleId);
+
+
+    this.tripManagementResourceService.uploadVehicleDocumentUsingPOST(documentType, tripId, uploadedBy, vehicleId, file).subscribe(res => {
+      console.log(res);
+      if (res) {
+
+      }
+    });
+
+  }
 
 }
 

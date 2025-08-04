@@ -260,13 +260,14 @@
 
 
               <div class="item">
-                <button class="kamp-secondary-button-with-border make-payment-btn">Make Payment</button>
+                <button (click)="uploadCertificate()" class="kamp-secondary-button-with-border make-payment-btn">Upload Certificate</button><br>
+                <!-- <button class="kamp-secondary-button-with-border make-payment-btn">Make Payment</button> -->
               </div>
             </div>
 
           </div>
         </div>
-        <input type="file" name="file" id="file_input" hidden accept=".csv">
+        <input type="file" name="file" id="file_input" hidden accept=".pdf">
     </div>
   </section>
 </base-layout>

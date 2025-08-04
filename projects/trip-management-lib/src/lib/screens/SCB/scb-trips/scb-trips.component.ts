@@ -40,6 +40,7 @@ export class ScbTripsComponent  implements OnInit, OnDestroy{
 
   @ViewChild('myTable') table: any;
   @Input() selectedVin!: string;
+  @Input() selectedVehicleId: any;
   searchText;
   ColumnMode = ColumnMode;
   mainContentOptions = {
@@ -75,6 +76,7 @@ export class ScbTripsComponent  implements OnInit, OnDestroy{
   sortFilterArray = [this.SORT_BY_START_DATE, this.SORT_BY_START_LOCATION, this.NONE];
   activeSortBy = '';
   totalTrips: number = 0;
+  vehicleId: any;
   constructor(
     private planTripControllerService: PlanTripControllerService,
     private route: Router,
@@ -96,6 +98,7 @@ export class ScbTripsComponent  implements OnInit, OnDestroy{
         this.router.params.subscribe(params => {
           if (params) {
             this.selectedVehicle = this.selectedVin;
+            this.vehicleId = this.selectedVehicleId;
             console.log('this.selectedVehiclel',this.selectedVehicle);
             this.ngxSpinnerService.show();
             this.getAllTrips();
@@ -215,7 +218,7 @@ export class ScbTripsComponent  implements OnInit, OnDestroy{
 
     this.route.navigate(
       ['/screens/driver-mgmt/tms-create-trip-details/' + this.selectedVehicle + '/' + row?.tripId],
-      { queryParams: { is_edit: true } }
+      { queryParams: { is_edit: true, vehicleId: this.vehicleId } }
     );
   }
 
