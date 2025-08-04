@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -120,6 +120,19 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   public loading = false;
   vehicleId;
 
+
+  // ----------------------------------------------
+
+  popupRef: any;
+  @ViewChild('popupTemp') popupTempRef: ElementRef;
+  showPopup = false;
+  scbMapDataRouteSource;
+  scbMapDataMarkerSource;
+  markerSymbolLayer: any;
+
+  // ----------------------------------------------
+
+
   constructor(
     private router: Router,
     private route: ActivatedRoute,
@@ -131,7 +144,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     private translateService: TranslateService,
     public fileParser: FileParserService,
     private tripManagementResourceService: TripManagementResourceService
-    ) {
+  ) {
 
   }
 
@@ -150,7 +163,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
           this.isEditMode = params['is_edit'];
           this.vehicleId = params['vehicleId'];
         });
-        
+
         this.route.params.subscribe(params => {
           if (params) {
             this.data = { ...params };
@@ -234,6 +247,16 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       }
     });
 
+    this.scbMap.events.add('load', () => {
+      this.scbMap.imageSprite.add('start-pin', 'assets/img/scb/scb-map-start-pin.svg');
+      this.scbMap.imageSprite.add('dest-pin', 'assets/img/scb/scb-map-end-pin.svg');
+      this.scbMap.imageSprite.add('poi-pin', 'assets/img/scb/scb-poi-pin.svg');
+      this.scbMap.imageSprite.add('service-van', 'assets/img/scb/scb-service-van.svg');
+      this.scbMap.imageSprite.add('selected-poi-pin', 'assets/img/scb/scb-poi-pin.svg');
+      this.scbMap.imageSprite.add('washing-pin', 'assets/img/scb/scb-blue-round-pin.svg');
+
+    });
+
     this.scbMap.events.add('ready', () => {
 
 
@@ -249,9 +272,10 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       });
 
       this.scbMap.markers.clear();
+      this.crateRoute();
       this.AddMarkers(this.selectedPickupData, this.translateService.instant(this.START_LOCATION), 'start-pin');
       this.AddMarkers(this.selectedDropData, this.translateService.instant(this.DESTINATION), 'dest-pin');
-      this.crateRoute();
+
       this.addPoiIntoMap();
       this.addWashingCenterIntoMap();
       this.addServiceVanIntoMap();
@@ -270,8 +294,42 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     let routeURL = new AtlasRest.RouteURL(pipeline);
 
     // Wait until the map resources are ready.
-    let dataSource = new Atlas.source.DataSource();
-    this.scbMap.sources.add(dataSource);
+    this.scbMapDataRouteSource = new Atlas.source.DataSource();
+    this.scbMap.sources.add(this.scbMapDataRouteSource);
+
+    this.scbMapDataMarkerSource = new Atlas.source.DataSource();
+    this.scbMap.sources.add(this.scbMapDataMarkerSource);
+
+    this.markerSymbolLayer = new Atlas.layer.SymbolLayer(this.scbMapDataMarkerSource, 'icon-marker', {
+      iconOptions: {
+        image: ['get', 'icon'],
+        anchor: 'center',
+        ignorePlacement: true,
+        allowOverlap: true,
+        size: 1
+      },
+      textOptions: {
+        ignorePlacement: true,
+        allowOverlap: true
+      },
+      fadeDuration: 0,
+      filter: ['!', ['has', 'point_count']] // Filter out clustered points from this layer.
+    });
+
+    this.scbMap.layers.add([
+      new Atlas.layer.SymbolLayer(this.scbMapDataMarkerSource, 'symbol-layer', {
+        iconOptions: {
+          image: 'none',
+        },
+        textOptions: {
+          textField: ['get', 'point_count_abbreviated'],
+          offset: [0, 0],
+          color: 'white'
+        }
+      }),
+      this.markerSymbolLayer
+    ]);
+
 
     // Create the GeoJSON objects which represent the start, stops, and end points of the route.
     let startPoint = new Atlas.data.Feature(new Atlas.data.Point([parseFloat(this.selectedPickupData.position.lon), parseFloat(this.selectedPickupData.position.lat)]), {
@@ -294,10 +352,10 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     });
 
     // Add the data to the data source.
-    dataSource.add([startPoint, ...stops, endPoint]);
+    this.scbMapDataRouteSource.add([startPoint, ...stops, endPoint]);
 
     // Create a layer for rendering the route line under the road labels.
-    this.scbMap.layers.add(new Atlas.layer.LineLayer(dataSource, null, {
+    this.scbMap.layers.add(new Atlas.layer.LineLayer(this.scbMapDataRouteSource, null, {
       strokeColor: '#0037FF',
       strokeWidth: 4,
       lineJoin: 'round',
@@ -305,7 +363,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     }), 'labels');
 
     // Create a layer for rendering the start, stops, and end points of the route as symbols.
-    this.scbMap.layers.add(new Atlas.layer.SymbolLayer(dataSource, null, {
+    this.scbMap.layers.add(new Atlas.layer.SymbolLayer(this.scbMapDataRouteSource, null, {
       iconOptions: {
         image: ['get', 'icon'],
         allowOverlap: true,
@@ -323,9 +381,8 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
     // Calculate a route.
     routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates).then((directions) => {
-      // Get the route data as GeoJSON and add it to the data source.
       let data = directions.geojson.getFeatures();
-      dataSource.add(data);
+      this.scbMapDataRouteSource.add(data);
       const distanceInMeter = directions.routes[0].summary.lengthInMeters;
       this.tripDistance = distanceInMeter / 1000;
     });
@@ -333,38 +390,70 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   AddMarkers(element, locationType, markerType) {
 
-    let markerTypeToIcon = {
-      'start-pin': 'assets/img/scb/scb-map-start-pin.svg',
-      'dest-pin': 'assets/img/scb/scb-map-end-pin.svg',
-      'poi-pin': 'assets/img/scb/scb-poi-pin.svg',
-      'service-van': 'assets/img/scb/scb-service-van.svg',
-      'selected-poi-pin': 'assets/img/scb/scb-poi-pin.svg',
-      'washing-pin': 'assets/img/scb/scb-blue-round-pin.svg'
-    };
+    const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([element.position.lon, element.position.lat]), {
+      icon: markerType,
+      id: element.position.lon
+    }));
 
-    const markerPinLocation = markerTypeToIcon[markerType] || markerTypeToIcon['start-pin'];
+    // Add the symbol to the dataSource
+    this.scbMapDataMarkerSource.add([point]);
 
-    let marker = new Atlas.HtmlMarker({
-      position: [parseFloat(element.position.lon), parseFloat(element.position.lat)],
-      htmlContent: `<div><img src="${markerPinLocation}" alt="" height=""></div>`,
+
+
+    const popup = new Atlas.Popup({
       pixelOffset: [0, 0],
-      draggable: false,
-      popup: new Atlas.Popup({
-        content: `<div class="atlas-popup">${locationType} : ${element?.name || element?.poiName} </div>`,
-        pixelOffset: [0, -30]
-      }),
+      fillColor: '#172A3F',
+      closeButton: false,
+    })
+    this.popupRef = popup;
+    const map2 = this.scbMap;
+    const popupTemp = this.popupTempRef.nativeElement;
+    const _this = this;
+    let closeButtonElement: HTMLDivElement | null = document.getElementById('customPopupClose') as HTMLDivElement;
+
+    this.scbMap.events.add('mouseover', this.markerSymbolLayer, function (e: any) {
+      popup.close();
+
+      const popupContent: HTMLDivElement = _this.popupTempRef.nativeElement;
+      closeButtonElement?.addEventListener('click', () => {
+        popup?.close();
+        popupContent.style.visibility = 'hidden';
+      });
+      
+      if (e.shapes && e.shapes.length > 0) {
+        let coordinate;
+        coordinate = e.shapes[0].getCoordinates();
+
+        popup.setOptions({
+          content: popupTemp,
+          position: coordinate
+
+        })
+        // Open the popup.
+        popup.open(map2);
+        popupTemp.style.visibility = 'visible';
+
+      }
     });
 
-    this.scbMap.events.add('click', marker, () => {
-      // this.onClickMarker();
-    });
-    this.scbMap.events.add('mouseover', marker, () => {
-      marker.togglePopup();
-    });
-    this.scbMap.events.add('mouseleave', marker, () => {
-      marker.togglePopup();
-    });
-    this.scbMap.markers.add(marker);
+    // this.scbMap.events.add('mouseleave', this.markerSymbolLayer, function () {
+    //   popup.close();
+    // });
+
+
+
+
+
+    // this.scbMap.events.add('click', marker, () => {
+    //   // this.onClickMarker();
+    // });
+    // this.scbMap.events.add('mouseover', marker, () => {
+    //   marker.togglePopup();
+    // });
+    // this.scbMap.events.add('mouseleave', marker, () => {
+    //   marker.togglePopup();
+    // });
+    // this.scbMap.markers.add(marker);
   }
 
   addPoiIntoMap() {

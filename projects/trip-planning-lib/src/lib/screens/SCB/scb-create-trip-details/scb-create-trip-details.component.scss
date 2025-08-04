@@ -375,3 +375,11 @@
   }
 
 }
+
+.hidden-container {
+  visibility: hidden;
+
+  .custom-info-box {
+    padding: 10px;
+  }
+}
