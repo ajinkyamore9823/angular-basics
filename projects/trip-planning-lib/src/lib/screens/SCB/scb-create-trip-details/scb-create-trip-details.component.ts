@@ -62,7 +62,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   DESTINATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DESTINATION';
   STOP = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.STOP';
   INVALID_FILE_TITLE = 'COMMON.INVALID_FILE_TITLE';
-  PLEASE_SELECT_CSV_FILE = 'COMMON.PLEASE_SELECT_CSV_FILE';
+  PLEASE_SELECT_PDF_FILE = 'COMMON.PLEASE_SELECT_PDF_FILE';
   NO_FILE_SELECTED = 'COMMON.NO_FILE_SELECTED';
   NO_FILE_SELECTED_MESSAGE = 'COMMON.NO_FILE_SELECTED_MESSAGE';
 
@@ -740,12 +740,12 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   // file upload / drag and drop file
   onFileDropped(event) {
     const updated_invalid_file_title = this.translateService.instant(this.INVALID_FILE_TITLE);
-    const updated_please_select_CSV_file = this.translateService.instant(this.PLEASE_SELECT_CSV_FILE);
+    const updated_please_select_PDF_file = this.translateService.instant(this.PLEASE_SELECT_PDF_FILE);
 
     console.log('on file drop', event);
     const fileList = event;
-    if (fileList[0] !== undefined && fileList[0].type !== "text/csv") {
-      this.intercom.showToaster(updated_invalid_file_title, updated_please_select_CSV_file, TOASTER_TYPES.ERROR);
+    if (fileList[0] !== undefined && fileList[0].type !== "application/pdf") {
+      this.intercom.showToaster(updated_invalid_file_title, updated_please_select_PDF_file, TOASTER_TYPES.ERROR);
       return false;
     }
     this.file = fileList[0];
@@ -761,12 +761,10 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
         }
       });
       dialogRef.disableClose = true;
-      // this.fileName = this.file.name;
-      this.loading = true;
-      this.fileParser.parseFileData(fileList, true).subscribe(arg => {
-        console.log('Arg: ', arg);
-      });
-      this.loading = true;
+      setTimeout(() => {
+        dialogRef.close();
+        this.uploadCertificate();
+      }, 3000);
     }
   }
 
@@ -790,33 +788,42 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
             }
           });
           dialogRef.disableClose = true;
-          this.loading = true;
+          setTimeout(() => {
+            dialogRef.close();
+            this.uploadCertificate();
+          }, 3000);
         }
       }
     };
   }
 
-  uploadCertificate() {
 
+  // upload certificate
+  uploadCertificate() {
     const file = this.file;
     const documentType = 'cert';
     const tripId = this.data.tripId;
     const uploadedBy = 'admin';
     const vehicleId = this.vehicleId;
 
-    console.log("file", file);
-    console.log("documentType", documentType);
-    console.log("tripId", tripId);
-    console.log("uploadedBy", uploadedBy);
-    console.log("vehicleId", vehicleId);
-
-
-    this.tripManagementResourceService.uploadVehicleDocumentUsingPOST(documentType, tripId, uploadedBy, vehicleId, file).subscribe(res => {
-      console.log(res);
-      if (res) {
-
-      }
-    });
+    this.tripManagementResourceService.uploadVehicleDocumentUsingPOST(
+      documentType, tripId, uploadedBy, vehicleId, file).subscribe(
+        (resp: any) => {
+          let title = 'Certificate uploaded successfully.';
+          let desc = 'The uploaded certificate is now linked to the trip.';
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
+          this.ngOnInit();
+        }, (err) => {
+          let errorDetail = err?.error?.detail || 'undefined';
+          let title = 'Certificate upload failed.';
+          let desc = 'Something went wrong while uploading the certificate. Please try again.';
+          if (err.status === 403) {
+            title = this.translateService.instant(this.ACCESS_DENIED);
+            desc = this.translateService.instant(this.NOT_HAVE_PERMISSION);
+          }
+          this.intercom.showToaster(title, desc, TOASTER_TYPES.ERROR);
+        }
+      );
 
   }
 
