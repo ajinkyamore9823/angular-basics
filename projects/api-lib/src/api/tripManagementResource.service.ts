@@ -55,6 +55,81 @@ export class TripManagementResourceService {
     return false;
   }
 
+  /**
+     * Book washing center slot for a trip
+     * 
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+  public bookWashingCenterUsingPOST(observe?: 'body', reportProgress?: boolean): Observable<any>;
+  public bookWashingCenterUsingPOST(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+  public bookWashingCenterUsingPOST(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+  public bookWashingCenterUsingPOST(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+    let headers = this.defaultHeaders;
+
+    // to determine the Accept header
+    let httpHeaderAccepts: string[] = [
+    ];
+    const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+    if (httpHeaderAcceptSelected != undefined) {
+      headers = headers.set('Accept', httpHeaderAcceptSelected);
+    }
+
+    // to determine the Content-Type header
+    const consumes: string[] = [
+    ];
+
+    return this.httpClient.request<any>('post', `${this.basePath}/api/v1/trip-mgmt/booking-poi`,
+      {
+        withCredentials: this.configuration.withCredentials,
+        headers: headers,
+        observe: observe,
+        reportProgress: reportProgress
+      }
+    );
+  }
+
+  /**
+   * getWorkshopDetails
+   * 
+   * @param  tripId
+   * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+   * @param reportProgress flag to report request and response progress.
+   */
+  public getWorkshopDetailsUsingGET(tripId: any, observe?: 'body', reportProgress?: boolean): Observable<any>;
+  public getWorkshopDetailsUsingGET(tripId: any, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+  public getWorkshopDetailsUsingGET(tripId: any, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+  public getWorkshopDetailsUsingGET(tripId: any, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+    if (tripId === null || tripId === undefined) {
+      throw new Error('Required parameter  was null or undefined when calling getWorkshopDetailsUsingGET.');
+    }
+
+    let headers = this.defaultHeaders;
+
+    // to determine the Accept header
+    let httpHeaderAccepts: string[] = [
+    ];
+    const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+    if (httpHeaderAcceptSelected != undefined) {
+      headers = headers.set('Accept', httpHeaderAcceptSelected);
+    }
+
+    // to determine the Content-Type header
+    const consumes: string[] = [
+    ];
+
+    return this.httpClient.request<any>('get', `${this.basePath}/api/v1/trip-mgmt/allocated-workshops/${encodeURIComponent(String(tripId))}`,
+      {
+        withCredentials: this.configuration.withCredentials,
+        headers: headers,
+        observe: observe,
+        reportProgress: reportProgress
+      }
+    );
+  }
+
 
   /**
    * Retrieve uploaded documents for a specific trip
