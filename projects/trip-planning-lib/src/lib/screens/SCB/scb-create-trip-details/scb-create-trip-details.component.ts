@@ -131,6 +131,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   scbMapDataRouteSource;
   scbMapDataMarkerSource;
   markerSymbolLayer: any;
+  selectedPoint: any;
 
   // ----------------------------------------------
 
@@ -254,8 +255,9 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       this.scbMap.imageSprite.add('start-pin', 'assets/img/scb/scb-map-start-pin.svg');
       this.scbMap.imageSprite.add('dest-pin', 'assets/img/scb/scb-map-end-pin.svg');
       this.scbMap.imageSprite.add('poi-pin', 'assets/img/scb/scb-poi-pin.svg');
-      this.scbMap.imageSprite.add('service-van', 'assets/img/scb/scb-service-van.svg');
       this.scbMap.imageSprite.add('selected-poi-pin', 'assets/img/scb/scb-poi-pin.svg');
+      this.scbMap.imageSprite.add('service-van', 'assets/img/scb/scb-service-van.svg');
+      this.scbMap.imageSprite.add('selected-washing-pin', 'assets/img/scb/scb-blue-round-pin.svg');
       this.scbMap.imageSprite.add('washing-pin', 'assets/img/scb/scb-blue-round-pin.svg');
 
     });
@@ -276,8 +278,8 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
       this.scbMap.markers.clear();
       this.crateRoute();
-      this.AddMarkers(this.selectedPickupData, this.translateService.instant(this.START_LOCATION), 'start-pin');
-      this.AddMarkers(this.selectedDropData, this.translateService.instant(this.DESTINATION), 'dest-pin');
+      this.AddMarkers(this.selectedPickupData, 'start-pin');
+      this.AddMarkers(this.selectedDropData, 'dest-pin');
 
       this.addPoiIntoMap();
       this.addWashingCenterIntoMap();
@@ -351,7 +353,11 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       }));
 
       // Add markers with popups for stops
-      // this.AddMarkers(stop, this.translateService.instant(this.STOP), 'selected-poi-pin');
+      let obj = {
+        'SELECTED-POI': 'selected-poi-pin',
+        'SELECTED-WASHING': 'selected-washing-pin'
+      }
+      this.AddMarkers(stop, obj[stop.placeType]);
     });
 
     // Add the data to the data source.
@@ -391,11 +397,12 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
-  AddMarkers(element, locationType, markerType) {
+  AddMarkers(element, markerType) {
 
     const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([element.position.lon, element.position.lat]), {
       icon: markerType,
-      id: element.position.lon
+      id: element.position.lon,
+      pointInformation: element
     }));
 
     // Add the symbol to the dataSource
@@ -412,17 +419,18 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     const map2 = this.scbMap;
     const popupTemp = this.popupTempRef.nativeElement;
     const _this = this;
-    let closeButtonElement: HTMLDivElement | null = document.getElementById('customPopupClose') as HTMLDivElement;
 
     this.scbMap.events.add('mouseover', this.markerSymbolLayer, function (e: any) {
+      _this.selectedPoint = e.shapes[0].data.properties.pointInformation;
       popup.close();
-
+      _this.changeDetectorRef.detectChanges();
+      let closeButtonElement: HTMLDivElement | null = document.getElementById('customPopupClose') as HTMLDivElement;
       const popupContent: HTMLDivElement = _this.popupTempRef.nativeElement;
       closeButtonElement?.addEventListener('click', () => {
         popup?.close();
         popupContent.style.visibility = 'hidden';
       });
-      
+
       if (e.shapes && e.shapes.length > 0) {
         let coordinate;
         coordinate = e.shapes[0].getCoordinates();
@@ -461,19 +469,19 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   addPoiIntoMap() {
     this.poiList.forEach(ele => {
-      this.AddMarkers(ele, 'POI', 'poi-pin')
+      this.AddMarkers(ele, 'poi-pin')
     });
   }
 
   addWashingCenterIntoMap() {
     this.washingCenterList.forEach(ele => {
-      this.AddMarkers(ele, 'Washing Center', 'washing-pin')
+      this.AddMarkers(ele, 'washing-pin')
     });
   }
 
   addServiceVanIntoMap() {
     this.vanList.forEach(ele => {
-      this.AddMarkers(ele, 'service van', 'service-van');
+      this.AddMarkers(ele, 'service-van');
     });
   }
 
@@ -519,7 +527,8 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       position: {
         lat: this.tripDetails.srcPlace.lat,
         lon: this.tripDetails.srcPlace.lng,
-      }
+      },
+      ExpectedTime: '8 Aug 2025, 09:35PM'
     };
 
     this.selectedDropData = {
@@ -528,17 +537,19 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       position: {
         lat: this.tripDetails.destination.lat,
         lon: this.tripDetails.destination.lng,
-      }
+      },
+      ExpectedTime: '10 Aug 2025, 09:35PM'
     }
 
     this.tripDetails.destPlaces.forEach(element => {
       let obj = {
-        placeType: element.placeType,
+        placeType: 'SELECTED-' + element.placeType,
         name: element.location,
         position: {
           lat: element.lat,
           lon: element.lng,
-        }
+        },
+        ExpectedTime: '10 Aug 2025, 09:35PM'
       }
       this.stopsArr.push(obj);
     });
@@ -554,7 +565,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       {
         id: 1,
         name: "ABC Auto POI",
-        type: "POI",
+        placeType: "POI",
         address: {
           lat: 18.999652,
           lng: 73.1263281,
@@ -568,7 +579,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       {
         id: 2,
         name: "ABC Auto Washing",
-        type: "WASHING",
+        placeType: "WASHING",
         address: {
           lat: 18.7574229,
           lng: 73.413729,
@@ -582,7 +593,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       {
         id: 3,
         name: "ABK AK 0192",
-        type: "SERVICE-VAN",
+        placeType: "SERVICE-VAN",
         address: {
           lat: 18.948846,
           lng: 73.371797,
@@ -612,11 +623,11 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   createDataForVanAndPoi() {
     this.poiAndVanDataArray.forEach(ele => {
-      if (ele.type === 'POI') {
+      if (ele.placeType === 'POI') {
         this.poiList.push(ele);
-      } else if (ele.type === 'WASHING') {
+      } else if (ele.placeType === 'WASHING') {
         this.washingCenterList.push(ele);
-      } else if (ele.type === 'SERVICE-VAN') {
+      } else if (ele.placeType === 'SERVICE-VAN') {
         this.vanList.push(ele);
       }
     });

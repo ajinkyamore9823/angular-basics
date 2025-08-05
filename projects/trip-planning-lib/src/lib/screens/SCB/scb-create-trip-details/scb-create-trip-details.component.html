@@ -231,53 +231,209 @@
 
     <div *ngIf="isEditMode" class="upload-section-and-payment-section">
       <div class="p-4 upload-container">
-          <div class="row-vc mb-3 upload-attach-informer">
-            <div class="mx-2">
-              <img src="assets/img/header.svg" />
-            </div>
-            <div class="upload-text">
-              Upload Certificate
-            </div>
+        <div class="row-vc mb-3 upload-attach-informer">
+          <div class="mx-2">
+            <img src="assets/img/header.svg" />
           </div>
-          <div class="file-drop-div">
-            <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area inner-drop-div">
-
-              <div class="item item1">
-                <div *ngIf="isCetificateAvailable">
-                  <img class="attached-img" src="assets/img/attached-file.svg" alt="">
-                  {{ availableCertificates[0]?.documentName }}
-                </div>
-              </div>
-              <div class="item item2">
-                <div class="mb-4">
-                  <img class="upload-img" src="assets/img/Upload.svg">
-                </div>
-                <div>
-                  <h3 class="mb-1 uploadContent" >Drag and drop here, or</h3>
-                  <p class="dragDropcontent" (click)="onUploadClicked()"> 
-                    Select a file
-                  </p>
-                </div>
-              </div>
-
-
-              <div class="item item3">
-                <button *ngIf="isCetificateAvailable" class="kamp-secondary-button-with-border make-payment-btn">Make Payment</button>
-              </div>
-            </div>
-
+          <div class="upload-text">
+            Upload Certificate
           </div>
         </div>
-        <input type="file" name="file" id="file_input" hidden accept=".pdf">
+        <div class="file-drop-div">
+          <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area inner-drop-div">
+
+            <div class="item item1">
+              <div *ngIf="isCetificateAvailable">
+                <img class="attached-img" src="assets/img/attached-file.svg" alt="">
+                {{ availableCertificates[0]?.documentName }}
+              </div>
+            </div>
+            <div class="item item2">
+              <div class="mb-4">
+                <img class="upload-img" src="assets/img/Upload.svg">
+              </div>
+              <div>
+                <h3 class="mb-1 uploadContent">Drag and drop here, or</h3>
+                <p class="dragDropcontent" (click)="onUploadClicked()">
+                  Select a file
+                </p>
+              </div>
+            </div>
+
+
+            <div class="item item3">
+              <button *ngIf="isCetificateAvailable" class="kamp-secondary-button-with-border make-payment-btn">Make
+                Payment</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <input type="file" name="file" id="file_input" hidden accept=".pdf">
     </div>
   </section>
 
 
 
   <div #popupTemp class="hidden-container">
-    <div class="custom-info-box" id="customPopupClose">
-      Start Location : AK car
+
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'Destination' ">
+      <div class="popup-heading">
+        <div>
+          Destination
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        Name : {{selectedPoint?.name}}
+      </div>
+      <div class="popup-body-text">
+        Expected Time : {{selectedPoint?.ExpectedTime}}
+      </div>
     </div>
+
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'Start Location' ">
+      <div class="popup-heading">
+        <div>
+          Start Location
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        Name : {{selectedPoint?.name}}
+      </div>
+      <div class="popup-body-text">
+        Expected Trip Time : {{selectedPoint?.ExpectedTime}}
+      </div>
+    </div>
+
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'SELECTED-WASHING' ">
+      <div class="popup-heading">
+        <div>
+          Booked Washing center
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        Name : {{selectedPoint?.name}}
+      </div>
+      <div class="popup-body-text">
+        Expected Trip Time : {{selectedPoint?.ExpectedTime}}
+      </div>
+    </div>
+
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'SELECTED-POI' ">
+      <div class="popup-heading">
+        <div>
+          Selected POI
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        Name : {{selectedPoint?.name}}
+      </div>
+      <div class="popup-body-text">
+        Expected Trip Time : {{selectedPoint?.ExpectedTime}}
+      </div>
+    </div>
+
+
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'POI' ">
+      <div class="popup-heading">
+        <div>
+          {{selectedPoint?.name}}
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        Address : {{selectedPoint?.position.location}}
+      </div>
+      <div class="popup-body-text">
+        Time : {{selectedPoint?.timing}}
+      </div>
+      <div class="popup-body-text">
+        Tariff : {{selectedPoint?.tariff}}
+      </div>
+      <div class="popup-body-text scb-m-t-10">
+        Available Slots
+      </div>
+      <div>
+        <span class="popup-body-text"
+          *ngFor="let item of selectedPoint.available_slots; let i = index; let last = last">
+          <span>{{item}}</span> <span *ngIf="!last">, </span>
+        </span>
+      </div>
+
+    </div>
+
+
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'WASHING' ">
+      <div class="popup-heading">
+        <div>
+          {{selectedPoint?.name}}
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        Address : {{selectedPoint?.position.location}}
+      </div>
+      <div class="popup-body-text">
+        Time : {{selectedPoint?.timing}}
+      </div>
+      <div class="popup-body-text">
+        Tariff : {{selectedPoint?.tariff}}
+      </div>
+
+      <div class="scb-book-button-top-container">
+        <div>
+          <div class="popup-body-text scb-m-t-10">
+            Available Slots
+          </div>
+          <div>
+            <span class="popup-body-text"
+              *ngFor="let item of selectedPoint.available_slots; let i = index; let last = last">
+              <span>{{item}}</span> <span *ngIf="!last">, </span>
+            </span>
+          </div>
+        </div>
+        <div>
+          <button class="kamp-primary-button scb-book-btn"> Book </button>
+        </div>
+
+      </div>
+
+
+    </div>
+
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'SERVICE-VAN' ">
+      <div class="popup-heading">
+        <div>
+          Service Van
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        Name : {{selectedPoint?.name}}
+      </div>
+      <div class="popup-body-text">
+        Location : {{selectedPoint?.position.location}}
+      </div>
+    </div>
+
 
   </div>
 
