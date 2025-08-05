@@ -160,7 +160,7 @@ export class TripManagementResourceService {
     const consumes: string[] = [
     ];
 
-    return this.httpClient.request<any>('get', `${this.basePath}tracking/api/v1/trip-mgmt/documents/${encodeURIComponent(String(tripId))}`,
+    return this.httpClient.request<any>('get', `${this.basePath}/api/v1/trip-mgmt/documents/${encodeURIComponent(String(tripId))}`,
       {
         withCredentials: this.configuration.withCredentials,
         headers: headers,
@@ -195,7 +195,7 @@ export class TripManagementResourceService {
     const consumes: string[] = [
     ];
 
-    return this.httpClient.request<any>('post', `${this.basePath}tracking/api/v1/trip-mgmt/payment-notify`,
+    return this.httpClient.request<any>('post', `${this.basePath}/api/v1/trip-mgmt/payment-notify`,
       {
         withCredentials: this.configuration.withCredentials,
         headers: headers,
@@ -289,7 +289,7 @@ export class TripManagementResourceService {
     }
 
 
-    return this.httpClient.post<any>(`${this.basePath}tracking/api/v1/trip-mgmt/documents/upload`,
+    return this.httpClient.post<any>(`${this.basePath}/api/v1/trip-mgmt/documents/upload`,
       convertFormParamsToString ? formParams.toString() : formParams,
       {
         params: queryParameters,
