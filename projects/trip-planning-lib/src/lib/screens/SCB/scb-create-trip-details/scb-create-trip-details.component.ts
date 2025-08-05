@@ -119,6 +119,8 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   public file: any;
   public loading = false;
   vehicleId;
+  isCetificateAvailable = false;
+  availableCertificates = [];
 
   constructor(
     private router: Router,
@@ -156,6 +158,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
             this.data = { ...params };
             this.getTripDetailsByTripId(this.data.tripId);
             this.getDriverList();
+            this.getCertificates();
             // this.initiateMap();
           }
         });
@@ -742,7 +745,6 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     const updated_invalid_file_title = this.translateService.instant(this.INVALID_FILE_TITLE);
     const updated_please_select_PDF_file = this.translateService.instant(this.PLEASE_SELECT_PDF_FILE);
 
-    console.log('on file drop', event);
     const fileList = event;
     if (fileList[0] !== undefined && fileList[0].type !== "application/pdf") {
       this.intercom.showToaster(updated_invalid_file_title, updated_please_select_PDF_file, TOASTER_TYPES.ERROR);
@@ -812,7 +814,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
           let title = 'Certificate uploaded successfully.';
           let desc = 'The uploaded certificate is now linked to the trip.';
           this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
-          this.ngOnInit();
+          this.getCertificates();
         }, (err) => {
           let errorDetail = err?.error?.detail || 'undefined';
           let title = 'Certificate upload failed.';
@@ -825,6 +827,20 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
         }
       );
 
+  }
+
+  // get uploaded certificates
+  getCertificates() {
+    const tripId = this.data.tripId;
+    this.tripManagementResourceService.getServiceCertificatesByTripIdUsingGET(tripId).subscribe(
+      (resp: any) => {
+        this.availableCertificates = resp;
+        this.isCetificateAvailable = this.availableCertificates.length > 0 ? true : false;
+      }, (err) => {
+        let errorDetail = err?.error?.detail || 'undefined';
+        console.error(err)
+      }
+    );
   }
 
 

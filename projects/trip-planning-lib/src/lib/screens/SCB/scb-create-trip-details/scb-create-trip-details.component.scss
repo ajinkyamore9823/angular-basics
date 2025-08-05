@@ -311,6 +311,18 @@
     .file-drop-div {
       margin: 10px 0em;
 
+      .item {
+        width: 25%;
+      }
+
+      .item1 {
+        text-align: left;
+      }
+
+      .item3 {
+        text-align: right;
+      }
+
       img.upload-img {
         width: 50px;
       }
