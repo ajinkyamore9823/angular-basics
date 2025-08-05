@@ -1133,6 +1133,22 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   }
 
+
+  onBookClick(selectedPoint) {
+    let requestBody = {
+      "bookedBy": "admin",
+      "bookedOn": new Date().toISOString().split("T")[0],
+      "poiId": 2,
+      "service": "Washing",
+      "tariff": "50",
+      "timeslot": "2:00 PM - 3:00 PM",
+      "tripId": this.data.tripId
+    }
+    this.tripManagementResourceService.bookWashingCenterUsingPOST(requestBody).subscribe(res => {
+      console.log(res);
+    });
+  }
+
 }
 
 
