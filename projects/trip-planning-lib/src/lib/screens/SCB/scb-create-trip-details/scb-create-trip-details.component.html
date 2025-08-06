@@ -311,7 +311,7 @@
       </div>
     </div>
 
-    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'SELECTED-WASHING' ">
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'SELECTED-Washing' ">
       <div class="popup-heading">
         <div>
           Booked Washing center
@@ -346,7 +346,7 @@
     </div>
 
 
-    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'POI' ">
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === poiEnum ">
       <div class="popup-heading">
         <div>
           {{selectedPoint?.name}}
@@ -377,7 +377,7 @@
     </div>
 
 
-    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'WASHING' ">
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === washingEnum ">
       <div class="popup-heading">
         <div>
           {{selectedPoint?.name}}
@@ -417,7 +417,7 @@
 
     </div>
 
-    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'SERVICE-VAN' ">
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === serviceVanEnum ">
       <div class="popup-heading">
         <div>
           Service Van
