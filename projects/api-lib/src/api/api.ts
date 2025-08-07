@@ -162,6 +162,10 @@ import { LithiumBatteryControllerService } from './lithiumBatteryController.serv
 import { TripManagementResourceService } from './tripManagementResource.service';
 export * from './tripManagementResource.service';
 
+import { VehicleCampaignResourceService } from './vehicleCampaignResource.service';
+export * from './vehicleCampaignResource.service';
+
+
 
 
 
@@ -199,5 +203,5 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     PlanTripControllerService,FilterVehiclesResourceService,DtcMasterControllerService,FleetResourceService,
     CertificateControllerService,UnitPreferencesResourceService,UsageBehaviourResourceService,PathAnalysisResourceService,
     NearRealTimeDeviceLogsResourceService,DigitalTwinResourceService,DieselModelControllerService,GasolineModelControllerService,LithiumBatteryControllerService,
-    TripManagementResourceService
+    TripManagementResourceService,VehicleCampaignResourceService
 ];

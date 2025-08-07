@@ -88,6 +88,7 @@ import { DieselModelControllerService } from './api/dieselModelController.servic
 import { GasolineModelControllerService } from './api/gasolineModelController.service';
 import { LithiumBatteryControllerService } from './api/lithiumBatteryController.service';
 import { TripManagementResourceService } from './api/tripManagementResource.service';
+import { VehicleCampaignResourceService } from './api/vehicleCampaignResource.service';
 
 
 /*
@@ -177,7 +178,8 @@ import { TripManagementResourceService } from './api/tripManagementResource.serv
     DieselModelControllerService,
     GasolineModelControllerService,
     LithiumBatteryControllerService,
-    TripManagementResourceService
+    TripManagementResourceService,
+    VehicleCampaignResourceService
  ]
 })
 /*
