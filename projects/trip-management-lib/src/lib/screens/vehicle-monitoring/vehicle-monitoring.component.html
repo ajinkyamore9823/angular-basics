@@ -278,12 +278,25 @@
                     </div>
 
 
-                    <div class="col-md-4 card1 br-none">
+                    <div class="col-md-4 card1">
                       <div class="card-inner-div">
                         <span class="card-span">{{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICEL_TYPE'|translate}}</span>
                         <!-- <div class="card-value-div"> {{getVehicleType(selectedVehicle?.vin) }} </div> -->
                         <div class="card-value-div"> {{selectedVehicle?.tblVehicleType?.vehicleType}} </div>
 
+                      </div>
+                    </div>
+
+                    <div class="col-md-4 card1 br-none">
+                      <div class="card-inner-div">
+                        <span class="card-span">Route Planned </span>
+                        <div class="card-value-div"> {{routePlanned}} </div>
+                        <div class="card-btn-div">
+                          <span [routerLink]="['/screens/driver-mgmt/tms-dashboard/', selectedVehicle?.vin]" class="card-btn-span">
+                            Route Planning ({{routePlanned}})
+                          </span> | 
+                          <span class="card-btn-span" (click)="onGoingTrips()">On Going Trips ({{routeOngoing}})</span>
+                        </div>
                       </div>
                     </div>
 
@@ -321,10 +334,16 @@
                       </div>
                     </div>
 
-                    <div class="col-md-4 card1 br-none">
+                    <div class="col-md-4 card1">
                       <div class="card-inner-div">
                         <span class="card-span">{{getVehicleType()}}</span>
                         <div class="card-value-div"> {{getBatteryFuelVal()}} </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4 card1 br-none">
+                      <div class="card-inner-div">
+                        <span class="card-span"></span>
+                        <div class="card-value-div"></div>
                       </div>
                     </div>
 
@@ -535,23 +554,34 @@
                 {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.VEHICLE_OTA_UPDATES'|translate}}
               </div>
 
-              <div class="ota-inner-div">
-                {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.LAST_OTA_CAMPAIGN'|translate}}
+              <div *ngIf="otaUpdates?.lastOTACampaign">
+                <div class="ota-inner-div">
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.LAST_OTA_CAMPAIGN'|translate}}
+                </div>
+                <div class="inner-text br-bt">
+                  {{ otaUpdates?.lastOTACampaign[0]?.campaignTitle }}<br>
+                  {{ otaUpdates?.lastOTACampaign[0]?.statusOn | date : "mediumDate"}}
+                  {{ otaUpdates?.lastOTACampaign[0]?.updateStatus == 'UPDATE_AVAILABLE' ? 'Available' : 'Not available'}}
+                  <!-- {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.DUE_ON'| translate}} 26/09/2022 <br>
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.STATUS'|translate}} : {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.SUCCESS'|translate}} -->
+                </div>
               </div>
-              <div class="inner-text br-bt">
-                {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.DUE_ON'| translate}} 26/09/2022 <br>
-                {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.STATUS'|translate}} : {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.SUCCESS'|translate}}
-              </div>
-              <div class="ota-inner-div">
-                {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.ACTIVE_OTA_CAMPAIGN'|translate}}
-              </div>
-              <div class="inner-text">
-                {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.NO_ACTIVE_OTA_CAMPAIGN'|translate}}
-              </div>
+              <div *ngIf="otaUpdates?.activeOTACampaigns">
+                <div class="ota-inner-div">
+                  {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.ACTIVE_OTA_CAMPAIGN'|translate}}
+                </div>
+                <div class="inner-text br-bt">
+                  <!-- {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.NO_ACTIVE_OTA_CAMPAIGN'|translate}} -->
+                   {{ otaUpdates?.activeOTACampaigns[0]?.campaignTitle }}<br>
+                   {{ otaUpdates?.activeOTACampaigns[0]?.statusOn | date : "mediumDate"}}<br>
+                   {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.STATUS'|translate}} : 
+                   {{ otaUpdates?.activeOTACampaigns[0]?.updateStatus == 'UPDATE_AVAILABLE' ? 'Available' : 'Not available'}}
+                </div>
 
-              <span class="schedule-now-span pl-16">
-                {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.CREATE_CAMPAIGN'|translate}}
-              </span>
+                <span class="schedule-now-span pl-16">
+                  <!-- {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.CREATE_CAMPAIGN'|translate}} -->
+                </span>
+              </div>
 
           </div>
         </div>
@@ -1270,6 +1300,10 @@
           
         </div>
       </div>
+    </ng-container>
+
+    <ng-container *ngIf="activeSlide == ON_GOING_TRIPS">
+      <lib-scb-trips [selectedVin]="selectedVehicle?.vin" [selectedVehicleId]="selectedVehicle?.vehicleId"></lib-scb-trips>
     </ng-container>
 
   </div>

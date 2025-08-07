@@ -6,15 +6,18 @@ import { EditTripPlanningComponent } from './screens/edit-trip-planning/edit-tri
 import { EditTripDetailsComponent } from './screens/edit-trip-details/edit-trip-details.component';
 import { EditVehiclesDriverComponent } from'./screens/edit-vehicles-driver/edit-vehicles-driver.component';
 import { ComponentsForReferenceComponent } from './components/components-for-reference/components-for-reference.component';
+import { ScbTmsDashboardComponent } from './screens/SCB/scb-tms-dashboard/scb-tms-dashboard.component';
+import { ScbCreateTripDetailsComponent } from './screens/SCB/scb-create-trip-details/scb-create-trip-details.component';
 
 const routes: Routes = [
   { path: 'assign-trip', component: TripPlanningComponent },
   { path: 'dashboard-planned-trip', component: DashboardPlannedTripComponent },
   { path: 'edit-trip-vehicle-details', component:  EditTripPlanningComponent},
-  { path: 'edit-trip-details', component:  EditTripDetailsComponent},
-  { path: 'edit-vehicles-driver', component: EditVehiclesDriverComponent,},
-  { path: 'reference-components', component: ComponentsForReferenceComponent}
-
+  { path: 'edit-trip-details', component: EditTripDetailsComponent },
+  { path: 'edit-vehicles-driver', component: EditVehiclesDriverComponent, },
+  { path: 'reference-components', component: ComponentsForReferenceComponent },
+  { path: 'tms-dashboard/:vin', component: ScbTmsDashboardComponent },
+  { path: 'tms-create-trip-details/:vin/:tripId', component: ScbCreateTripDetailsComponent }
 ];
 
 @NgModule({

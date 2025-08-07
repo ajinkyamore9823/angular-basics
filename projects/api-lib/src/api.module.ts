@@ -87,6 +87,8 @@ import { DigitalTwinResourceService } from './api/digitalTwinResource.service';
 import { DieselModelControllerService } from './api/dieselModelController.service';
 import { GasolineModelControllerService } from './api/gasolineModelController.service';
 import { LithiumBatteryControllerService } from './api/lithiumBatteryController.service';
+import { TripManagementResourceService } from './api/tripManagementResource.service';
+import { VehicleCampaignResourceService } from './api/vehicleCampaignResource.service';
 
 
 /*
@@ -175,7 +177,9 @@ import { LithiumBatteryControllerService } from './api/lithiumBatteryController.
     DigitalTwinResourceService,
     DieselModelControllerService,
     GasolineModelControllerService,
-    LithiumBatteryControllerService
+    LithiumBatteryControllerService,
+    TripManagementResourceService,
+    VehicleCampaignResourceService
  ]
 })
 /*

@@ -3143,6 +3143,7 @@
     "PROCESSING_DESCRIPTION": "The file is extracting, please wait. Do not cancel the action.",
     "WRITEBACK_COMMAND_LIST": "Writeback Command List",
     "PLEASE_SELECT_CSV_FILE": "Please select a valid csv file that contains valid writeback command details.",
+    "PLEASE_SELECT_PDF_FILE": "Please select a valid pdf file.",
     "NO_FILE_SELECTED": "No file selected",
     "NO_FILE_SELECTED_MESSAGE": "Please select file",
     "HARDWARE_COMPONENT_LIST": "Hardware Component List",
