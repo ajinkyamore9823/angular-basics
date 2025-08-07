@@ -15,11 +15,11 @@
       <div class="tab-and-back-btn">
         <div class="kamp-tabs">
           <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions" 
-               [activeSlide]="activeSlide">
+               [activeSlide]="activeSlide" (afterTabSelected)="afterTabSelected($event)">
           </tabs>
         </div>
 
-        <div class="tab-right-side-buttons"> <!-- comment this div in your component if btn not required -->
+        <div class="tab-right-side-buttons" *ngIf="activeSlide == ROUTE_DASHBOARD"> <!-- comment this div in your component if btn not required -->
           <button class="primary-button" (click)="onCreateTripClick()">
             {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.CREATE_ROUTE' | translate}}
           </button>
@@ -29,8 +29,11 @@
     </div>
   </div>
 
-  <div class="page-container">
-
+  <ng-contanier *ngIf="activeSlide == ROUTE_DASHBOARD">
+    <div class="page-container">
+    <!-- {{activeSlide}}<br>
+    {{ROUTE_DASHBOARD}} -->
+    
     <div class="table-container-top checkbox kamp-theme-pd-r-pd-l">
       <!-- <div class="search-section">
         <div class="search-inner-section">
@@ -231,6 +234,7 @@
       </div>
 
     </div>
+    
 
     <!-- <div class="trip-dashboard-bottom-container col-12">
 
@@ -320,7 +324,8 @@
 
     </div> -->
 
-  </div>
+    </div>
+  </ng-contanier>
 
 </base-layout>
 

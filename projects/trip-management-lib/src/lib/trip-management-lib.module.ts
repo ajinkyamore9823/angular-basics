@@ -73,6 +73,7 @@ import { VehicleLiionBatteryRulComponent } from './screens/vehicle-component-lis
 import { VehicleEngineOilGasolineRulComponent } from './screens/vehicle-component-list-graphs-component/vehicle-engine-oil-gasoline-rul/vehicle-engine-oil-gasoline-rul.component';
 import { VehicleEngineOilDieselRulComponent } from './screens/vehicle-component-list-graphs-component/vehicle-engine-oil-diesel-rul/vehicle-engine-oil-diesel-rul.component';
 import { ChartDataManipulationService } from './service/chart-data-manipulation.service';
+import { ScbTripsComponent } from './screens/SCB/scb-trips/scb-trips.component';
 
 /*
     // jscpd:ignore-start
@@ -122,7 +123,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     VehicleComponentMainPageComponent,
     VehicleLiionBatteryRulComponent,
     VehicleEngineOilGasolineRulComponent,
-    VehicleEngineOilDieselRulComponent
+    VehicleEngineOilDieselRulComponent,
+    ScbTripsComponent
   ],
   imports: [
     TranslateModule.forRoot({

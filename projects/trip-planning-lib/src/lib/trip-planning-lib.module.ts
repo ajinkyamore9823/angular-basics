@@ -45,6 +45,9 @@ import { ComponentsForReferenceComponent } from './components/components-for-ref
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { HttpClient } from '@angular/common/http';
+import { ScbTmsDashboardComponent } from './screens/SCB/scb-tms-dashboard/scb-tms-dashboard.component';
+import { ScbCreateTripDetailsComponent } from './screens/SCB/scb-create-trip-details/scb-create-trip-details.component';
+import { WashingBookingPopupComponent } from './components/washing-booking-popup/washing-booking-popup.component';
  /*
     // jscpd:ignore-start
   */
@@ -67,7 +70,10 @@ export function HttpLoaderFactory(http: HttpClient) {
     AssignVehiclesConfirmationComponent,
     ChangeDriverConfirmationComponent,
     ChangeDriverSuccessComponent,
-    ComponentsForReferenceComponent
+    ComponentsForReferenceComponent,
+    ScbTmsDashboardComponent,
+    ScbCreateTripDetailsComponent,
+    WashingBookingPopupComponent
   ],
   imports: [
     TranslateModule.forRoot({

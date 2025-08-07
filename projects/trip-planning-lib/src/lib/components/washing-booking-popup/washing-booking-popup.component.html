@@ -1,0 +1,41 @@
+<div class="border-css washing-center-wrapper">
+  <div mat-dialog-content class="resolution-class">
+    <div class="popup-heading">
+      Washing Center Booking
+    </div>
+
+    <div class="route-information">
+      <div class="inner-row">
+        <div class="route-details">
+          <p>Route Name</p>
+          <span>{{data?.routeName}}</span>
+        </div>
+        <div class="route-details">
+          <p>Address</p>
+          <span>{{data?.address}}</span>
+        </div>
+      </div>
+      <div class="inner-row">
+        <div class="route-details">
+          <p>Time Slot</p>
+          <span>{{data?.timeSlot}}</span>
+        </div>
+        <div class="route-details multi-part">
+          <div class="part">
+            <p>Service</p>
+            <span>{{data?.service}}</span>
+          </div>
+          <div class="part">
+            <p>Teriff</p>
+            <span>{{data?.teriff}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="position">
+    <button class="kamp-secondary-button-with-border mr-15" (click)="onClose()"
+      [mat-dialog-close]="false">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.CANCEL'|translate}}</button>
+    <button class="kamp-primary-button" [mat-dialog-close]="true">Book Washing Center </button>
+  </div>
+</div>

@@ -1,0 +1,377 @@
+<base-layout [pageTitle]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.PAGETITLE'" [breadcrumb]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.BREADCRUMB'">
+
+  <div class="tab-outer-div mr-20">
+    <!-- <div class="tab-inner-div">
+      <button class="primary-button" (click)="onCreateTripClick()">
+        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.CREATE_ROUTE'|translate}}
+      </button>
+    </div>
+    <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+      [activeSlide]="activeSlide">
+    </tabs> -->
+
+    <div class="page-with-tab-and-btns">
+
+      <div class="tab-and-back-btn">
+        <div class="kamp-tabs">
+          <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions" 
+               [activeSlide]="activeSlide" (afterTabSelected)="afterTabSelected($event)">
+          </tabs>
+        </div>
+
+        <div class="tab-right-side-buttons" *ngIf="activeSlide == ROUTE_DASHBOARD"> <!-- comment this div in your component if btn not required -->
+          <button class="primary-button" (click)="onCreateTripClick()">
+            {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.CREATE_ROUTE' | translate}}
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <ng-contanier *ngIf="activeSlide == ROUTE_DASHBOARD">
+    <div class="page-container">
+    <!-- {{activeSlide}}<br>
+    {{ROUTE_DASHBOARD}} -->
+    
+    <div class="table-container-top checkbox kamp-theme-pd-r-pd-l">
+      <!-- <div class="search-section">
+        <div class="search-inner-section">
+          <div class="col search-wrapper">
+            <input class="search-input" placeholder="Search" type="search" [ngModel]="searchSelectedModel"
+              (ngModelChange)="updateSearchModel($event)">
+            <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+          </div>
+        </div>
+        <button class="primary-button delete-button" >
+          DELETE 
+        </button>
+      </div> -->
+      <div class="row-sb p-3  vcenter">
+        <div class="search-wrapper">
+
+          <button class="trip-filter-button" [matMenuTriggerFor]="filterMenu" *ngIf="!activeSortBy">
+            <img class="trip-filter-icon" src="assets/img/trip-dashboard-filter.png" alt="Filter">
+          </button>
+
+
+          <button class="trip-filter-button" [matMenuTriggerFor]="filterMenu" *ngIf="activeSortBy">
+            <img class="trip-filter-icon" src="assets/img/trip-filter-selected.png" alt="Filter">
+          </button>
+
+          <input class="search-input search-with-no-focus" placeholder="{{'COMMON.SEARCH'|translate}}" type="search" [(ngModel)]="searchSelectedModel"
+            (ngModelChange)="updateSearchModel($event)">
+
+          <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+
+        </div>
+        <button class="primary-button delete-button" (click)="deleteSelectedTrips()">
+          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.DELETE'|translate}}
+        </button>
+      </div>
+      <div class="trip-heading">
+        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.TOTAL'|translate}} {{ totalTrips }} {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.TRIPS'|translate}}
+      </div>
+      <div class="table-container">
+        <div class="table-wrapper-trip-dashboard" #wrapper>
+
+          <ngx-datatable #myTable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize"
+            [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto" columnWidth="30px"
+            [messages]="{emptyMessage: ('ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.NO_PLANNED_TRIP' | translate)}">
+
+            <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow (toggle)="onDetailToggle($event)">
+              <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
+                <div class="inner-table">
+
+                  <div class="view-all-btn">
+                    <span class="span-cursor">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.VIEW_ALL'|translate}}</span>
+                  </div>
+
+                  <ngx-datatable #innerTable class="bootstrap" [rows]="row.vehicleDriverMappings"
+                    [limit]="selectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50"
+                    [rowHeight]="'auto'" columnWidth="30px">
+
+                    <ngx-datatable-column prop="make" name="Make and model" [draggable]="false" [resizeable]="false"
+                      [sortable]="false">
+
+                      <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                        {{value}} {{row.model}}
+                      </ng-template>
+
+
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column prop="registrationNo" name="Registration No" [draggable]="false"
+                      [resizeable]="false" [sortable]="false">
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column prop="vin" name="Vin" [draggable]="false" [resizeable]="false"
+                      [sortable]="false">
+                    </ngx-datatable-column>
+
+                    <ngx-datatable-column prop="driverName" name="Driver" [draggable]="false" [resizeable]="false"
+                      [sortable]="false">
+                      <ng-template let-value="value" let-row1="row" ngx-datatable-cell-template>
+                        <div class="col-12 driver-div">
+                          <span class="col-4 driver-span"> {{value}} </span>
+                          <span class="driver-span"> | </span>
+                          <span class="change-driver-btn" (click)="onDriverChange(row,row1)">
+                            Change Driver </span>
+                        </div>
+                      </ng-template>
+                    </ngx-datatable-column>
+
+
+                  </ngx-datatable>
+
+                </div>
+              </ng-template>
+            </ngx-datatable-row-detail>
+
+
+
+            <!-- <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
+              [canAutoResize]="false">
+              <ng-template let-row="row" let-expanded="expanded" ngx-datatable-cell-template> -->
+                <!-- <span *ngIf="!expanded" (click)="toggleExpandRow(row)" title="Expand Row" class="table-icon">
+                  <img src="assets/img/icon/Add-icon.png" alt="">
+                </span>
+                <span *ngIf="expanded" (click)="toggleExpandRow(row)" title="Collapse Row" class="table-icon">
+                  <img src="assets/img/icon/Minus.png" alt="">
+                </span> -->
+              <!-- </ng-template>
+            </ngx-datatable-column> -->
+
+            <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
+              [canAutoResize]="false">
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                <mat-checkbox class="dashboard-checkbox" [(ngModel)]="row.isSelected" [disabled]="row.tripStatus === 'In-Progress'" ></mat-checkbox>
+              </ng-template>
+              <ng-template ngx-datatable-header-template>
+                <mat-checkbox (change)="selectAll($event)" [checked]="isAllSelected()"></mat-checkbox>
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="tripName" [name]="ROUTE_NAME | translate" [draggable]="false" [resizeable]="false"
+              [sortable]="false">
+              <ng-template let-value="value" let-row="row" ngx-datatable-cell-template>
+                <div class="col-12 trip-name-style" (click)="onEditClick(row)">
+                  <span> {{value}} </span>
+                </div>
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column headerClass="vehicle-count-class" cellClass="vehicle-count-class" prop="vehicleCount" [name]="VEHICLES | translate" [width]="10" [draggable]="false"
+              [resizeable]="false" [sortable]="false">
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="tripStatus" [name]="ROUTE_STATUS | translate" [draggable]="false" [resizeable]="false"
+              [sortable]="false">
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <div class="col-12 dot-status">
+                  <span class="draw-circle" [ngClass]="getColorClass(value)"></span>
+                  <span class=""> {{value}} </span>
+                </div>
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="srcPlace.location" [name]="START_LOCATION | translate" [draggable]="false"
+              [resizeable]="false" [sortable]="false">
+
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="destination.location" [name]="DESTINATION | translate" [draggable]="false"
+              [resizeable]="false" [sortable]="false">
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="tripStartTime" [name]="START_DATE_TIME | translate" [draggable]="false" [resizeable]="false"
+              [sortable]="false">
+
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <div *ngIf="value">{{ value | date : "medium"}}</div>
+                <div *ngIf="!value">-</div>
+              </ng-template>
+
+            </ngx-datatable-column>
+
+            <ngx-datatable-column headerClass="action-class" cellClass="action-class" prop="action" [name]="ACTION | translate"  [draggable]="false" [resizeable]="false"
+              [sortable]="false">
+              <ng-template let-row="row" ngx-datatable-cell-template>
+                <span class="action-btn-row">
+                  <!-- <img (click)="onEditClick(row)" class="span-cursor edit-btn"
+                    src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit"> -->
+                    <img 
+                    (click)="row.tripStatus !== 'In-Progress' && onDeleteClick(row)" 
+                    class="span-cursor" 
+                    [ngClass]="{'disabled-delete-icon': row.tripStatus === 'In-Progress'}" 
+                    src="/assets/img/icon/trip-planning-delete.png" 
+                    alt="Delete">
+                  <!-- <img src="/assets/img/globe.svg" class="span-cursor globe-img" alt="Globe Icon"
+                    (click)="loadAllGeofenceMap(row); snav4.toggle()"> -->
+                </span>
+              </ng-template>
+
+            </ngx-datatable-column>
+
+
+          </ngx-datatable>
+        </div>
+
+        <div class="row-sb p-3 mt-3 vcenter page-container-top">
+          <div class="page-size-container">
+            <span class="page-size-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROW_PER_PAGE'|translate}}</span>
+            <app-dropdown #dgnRowPerPage id="dgnRowPerPage" class="drop-class" [options]="pageSizeOptions"
+              [key]="'value'" (afterSelected)="afterSelectingPageSize($event)" [value]="selectedPageSize">
+            </app-dropdown>
+          </div>
+          <div class="px-3" *ngIf="PAGES > 1">
+            <pagination #ndgFPg [pageCount]="PAGES" [visiblePages]="selectedPageSize"
+              (afterPageSelected)="afterPageSelected($event)" [currentPage]="CURR_PAGE">
+            </pagination>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+    
+
+    <!-- <div class="trip-dashboard-bottom-container col-12">
+
+      <div class="left-container col-7">
+        <div class="top-row">
+          <span>
+            Vehicle Comprehensive Metrics
+          </span>
+          <span>
+            <button class="primary-button">
+              View More
+            </button>
+          </span>
+        </div>
+        <div class="col-12 row-two">
+          <div class="col-4 vehicle-img">
+            <div> <img src="/assets/img/Frame.png" alt=""></div>
+            <div class="label-class"> Total Vehicles</div>
+            <div class="count"> 200 </div>
+          </div>
+          <div class="row-two-col-two col-4">
+            <div class="value-box border-bottom-class">
+              <div class="label-class">Distance Covered</div>
+              <div class="value-class">5000 miles</div>
+            </div>
+            <div class="value-box border-bottom-class">
+              <div class="label-class">Total Trips</div>
+              <div class="value-class">1000</div>
+            </div>
+            <div class="value-box ">
+              <div class="label-class">Total Energy Consumption</div>
+              <div class="value-class">5000 kWh</div>
+            </div>
+          </div>
+          <div class="row-two-col-three col-4">
+            <div class="value-box border-bottom-class">
+              <div class="label-class">Total Stationary Time</div>
+              <div class="value-class">200 hours</div>
+            </div>
+            <div class="value-box border-bottom-class">
+              <div class="label-class">Total Charging Time</div>
+              <div class="value-class">150 hours</div>
+            </div>
+            <div class="value-box ">
+              <div class="label-class">Total Moving Time</div>
+              <div class="value-class">500 hours</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="right-container col-5">
+        <div class="top-row">
+          <span>
+            Drivers Comprehensive Metrics
+          </span>
+          <span>
+            <button class="primary-button">
+              View More
+            </button>
+          </span>
+        </div>
+        <div class="col-12 row-two">
+          <div class="col-5 vehicle-img">
+            <div> <img src="/assets/img/truck-driver.png" alt=""></div>
+            <div class="label-class"> Total Drivers</div>
+            <div class="count"> 100 </div>
+          </div>
+          <div class="row-two-col-three col-7">
+            <div class="value-box border-bottom-class">
+              <div class="label-class">Driver's Score</div>
+              <div class="value-class">9.1/10</div>
+            </div>
+            <div class="value-box border-bottom-class">
+              <div class="label-class">Delivery Time Window</div>
+              <div class="value-class">100 hours</div>
+            </div>
+            <div class="value-box ">
+              <div class="label-class">Total deliveries</div>
+              <div class="value-class">4000</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div> -->
+
+    </div>
+  </ng-contanier>
+  
+
+</base-layout>
+
+<div class="col-md-12 map-section">
+  <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="true ? 56 : 0">
+    <mat-sidenav #snav4 [mode]="'over'" [fixedInViewport]="true" [fixedTopGap]="0" [fixedBottomGap]="0" position="end"
+      class="row mat-snav">
+      <mat-nav-list>
+        <div id="test2">
+          <div class="devices-count map-header-div">
+            <h2 class="toolbar-filler map-header">
+              {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.TRIP_LOCATION_DETAILS'|translate}}</h2>
+            <button mat-icon-button (click)="closeMap(); snav4.toggle()" class="mat-icon-button sidenav-toggle-button map-close-btn"
+              [hidden]="!snav4.opened">
+              <mat-icon aria-label="Menu" class="material-icons">close</mat-icon>
+            </button>
+          </div>
+          <div id="geofenceMap" class="py-2 mt-4 map-view-container">
+            <div class="geofence-map">
+              <div id="allgeofenceMap"></div>
+            </div>
+
+            <div class="trip-distance">
+              {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.DISTANCE_BETWEEN'|translate}} "{{selectedPickupData?.location}}" {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.AND'|translate}} "{{selectedDropData?.location}}" : {{tripDistance
+              | number : '1.0-2'}} {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.KM'|translate}}
+            </div>
+
+          </div>
+        </div>
+
+      </mat-nav-list>
+    </mat-sidenav>
+  </mat-sidenav-container>
+</div>
+
+
+<mat-menu class="trip-filter-box-menu" #filterMenu="matMenu" xPosition="after">
+  <div *ngFor="let item of sortFilterArray">
+    <div mat-menu-item (click)="filterClickHandle(item)" class="filter-menu-item" [ngClass]="activeSortBy === item ? 'selected-item': ''" >
+      <span [class]="activeSortBy ? 'select-icon-span' : ''">
+        <img src="assets/img/trip_selected_driver.png" alt="" *ngIf="activeSortBy === item">
+      </span>
+      <span class="text-span">
+        {{item |translate}}
+      </span>
+    </div>
+  </div>
+</mat-menu>

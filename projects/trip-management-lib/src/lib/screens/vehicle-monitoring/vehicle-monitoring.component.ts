@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/co
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import * as Atlas from 'azure-maps-control';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, TrackDeviceControllerService, BlobFileResourceService, DeviceUpdateResourceService, FleetResourceService } from 'api-lib';
+import { PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, TrackDeviceControllerService, BlobFileResourceService, DeviceUpdateResourceService, FleetResourceService, VehicleCampaignResourceService } from 'api-lib';
 import { ConfirmationPopupComponent } from '../../components/confirmation-popup/confirmation-popup.component';
 import { SuccessPopupComponent } from '../../components/success-popup/success-popup.component';
 import moment from 'moment';
@@ -38,7 +38,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   SUMMARY = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SUMMARY';
   TRIPS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.TRIPS';
   DATA = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.DATA';
-  SERVICE_HISTORY = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SERVICE_HISTORY'
+  SERVICE_HISTORY = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.SERVICE_HISTORY';
   ALL = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.ALL';
   IMAGES = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.IMAGES';
   VIDEOS = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DATA.VIDEOS';
@@ -62,7 +62,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   KM = 'DRIVER_MANAGEMENT.DRIVER_HISTORY.KM';
 
   DIGITAL_TWIN = 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DIGITAL_TWIN.DIGITAL_TWIN';
-
+  ON_GOING_TRIPS = 'On Going Trips';
   vehicleHealthArray = [];
   vehicleHealthStatus;
   resolutionArray = [];
@@ -162,7 +162,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   // selectedDevice: any;
   mainContentOptions = {
     createBtn: 'ROUTE_MANAGEMENT.VEHICLE_MONITORING.DASHBOARD.ENABLE_TRACKING',
-    tabs: [this.SUMMARY, this.TRIPS, this.DATA, this.SERVICE_HISTORY],
+    tabs: [this.SUMMARY, this.TRIPS, this.DATA, this.SERVICE_HISTORY, this.ON_GOING_TRIPS],
     onEditClicked: this.onEditClicked.bind(this),
     permissions: [UserAuthority.USER.CREATE_USER],
   };
@@ -313,6 +313,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   dataLogFileSetInterval;
   selectedFileType = this.ALL;
+  routePlanned = 0;
+  routeOngoing = 0;
+  otaUpdates = { lastOTACampaign: [], activeOTACampaigns: [] };
 
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
@@ -328,7 +331,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     private router: Router,
     private fleetResourceService: FleetResourceService,
     private http: HttpClient,
-    private translateService: TranslateService) {
+    private translateService: TranslateService,
+    private vehicleCampaignResourceService: VehicleCampaignResourceService) {
     //this.socket = webSocket(this.WS_EP);
     this.deviceTypeOptions.map((item) => {
       if (item.selected) {
@@ -389,15 +393,17 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       this.SearchTextVin?.length ? this.SearchTextVin : undefined,
       undefined, //size
       undefined, //sort
-      this.selectedVehicleType ? this.selectedVehicleType : undefined ).subscribe((resp : any) => {
-      this.allVehicles = resp.content;
-      this.VEHICLE_PAGES = resp.totalPages;
-      this.totalVehicles = resp.totalElements;
-      this.selectedVehicle = this.allVehicles[0];
-      this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
-      this.onSelectItem(this.selectedVehicle);
-      this.subscribeToVehicleLocation()
-    });
+      this.selectedVehicleType ? this.selectedVehicleType : undefined).subscribe((resp: any) => {
+        this.allVehicles = resp.content;
+        this.VEHICLE_PAGES = resp.totalPages;
+        this.totalVehicles = resp.totalElements;
+        this.selectedVehicle = this.allVehicles[0];
+        this.routePlanned = this.selectedVehicle?.routePlanned ? this.selectedVehicle?.routePlanned : 0;
+        this.routeOngoing = this.selectedVehicle?.routeOngoing ? this.selectedVehicle?.routeOngoing : 0;
+        this.intercom.setPersist('selectedVehicle', this.selectedVehicle)
+        this.onSelectItem(this.selectedVehicle);
+        this.subscribeToVehicleLocation();
+      });
   }
 
   afterVehicleSearch(searchText: string) {
@@ -762,20 +768,23 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   onSelectItem(event) {
     this.chasis_no = event?.chassisNo;
     this.refreshCal();
+    this.routePlanned = event?.routePlanned ? event?.routePlanned : 0;
+    this.routeOngoing = event?.routeOngoing ? event.routeOngoing : 0;
+
     // this.intercom.getPersist('selectedVehicle')
     if (event && event.vehicleId) {
       this.vehicleResourceService.getVehicleUsingGET(event.vehicleId).subscribe(response => {
-        this.userPreDistance = this.selectedVehicle.userPrefUnitDistance || this.selectedVehicle.systemDefaultUnitDistance;        
+        this.userPreDistance = this.selectedVehicle.userPrefUnitDistance || this.selectedVehicle.systemDefaultUnitDistance;
         if (this.topicSubscription != undefined) {
           this.unSubscribeLiveLocation();
         }
         this.selectedVehicle = response[0];
-        
+
         if (this.activeSlide === this.SUMMARY) {
           this.getVehicleCardsData(event);
-            this.loadVehicleLocationMap();
+          this.loadVehicleLocationMap();
         }
-        
+
 
         this.subscribeToVehicleLocation();
         this.trackVehicleControllerService.getVehicleAdtnlDetailsUsingGET(this.selectedVehicle.vin).subscribe(respd => {
@@ -791,9 +800,10 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
       });
       this.intercom.setPersist('selectedVehicle', event);
       this.getTripSessions();
-      if(this.activeSlide === this.SERVICE_HISTORY) {
+      if (this.activeSlide === this.SERVICE_HISTORY) {
         this.serviceHistoryTableData();
       }
+      this.getOtaUpdateStatus();
     }
   }
 
@@ -965,6 +975,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   afterTabSelected(tab) {
+    
     if(this.activeSlide === tab){
       return;
     }
@@ -2288,6 +2299,22 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         }
       });      
     }
+  }
+
+  onGoingTrips() {
+    this.tabsComp.onClick(this.ON_GOING_TRIPS); 
+  }
+
+
+  // get OTA updates 
+  getOtaUpdateStatus() {
+    this.vehicleCampaignResourceService.getVehicleIdListUsingGET(this.selectedVehicle.vehicleId).subscribe(
+      (resp: any) => {
+        this.otaUpdates = resp;
+      }, (err) => {
+        console.error(err);
+      }
+    );
   }
 
 }

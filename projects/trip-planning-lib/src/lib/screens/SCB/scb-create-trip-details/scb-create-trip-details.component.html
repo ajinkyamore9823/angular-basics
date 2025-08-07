@@ -1,0 +1,443 @@
+<base-layout [pageTitle]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.PAGETITLE'" [breadcrumb]="breadcrumb">
+
+  <section class="edit-trip-planning">
+    <div class="tab-outer-div">
+      <div class="tab-inner-div">
+        <!-- <button mat-flat-button class="btn-back" (click)="goToDashboardPlanningTrip()">
+          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.BACK'|translate}}
+        </button> -->
+        <button class="kamp-primary-button" [disabled]="!enableUpdateButton" (click)="updateVehicleDriverForTrip()">
+          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.UPDATE'|translate}}
+        </button>
+      </div>
+      <div class="tabs-wrapper">
+        <button class="filter-button" (click)="goToDashboardPlanningTrip()">
+          <img class="trip-filter-icon" src="assets/img/back.svg" alt="back">
+        </button>
+        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+          [activeSlide]="activeSlide"></tabs>
+      </div>
+    </div>
+
+    <div class="trip-details">
+      <div class="trip-title">
+        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_DETAILS' | translate}}
+        <!-- <img *ngIf="tripDetails?.tripStatus !== 'In-Progress' && tripDetails?.tripStatus !== 'Completed'"
+          (click)="goToEditTripDetails()" class="span-cursor edit-btn"
+          src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit"> -->
+      </div>
+      <div class="details-section remove-bottom-border">
+        <div class="section-inner remove-left-border">
+          <span>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME'|translate}}</span>
+          <p>{{tripDetails?.tripName}}</p>
+        </div>
+        <div class="section-inner">
+          <span>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.START_LOCATION'|translate}}</span>
+          <p>{{tripDetails?.srcPlace?.location}}</p>
+        </div>
+        <div class="section-inner">
+          <span>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DESTINATION'|translate}}</span>
+          <p>{{tripDetails?.destination?.location}}</p>
+        </div>
+        <div class="section-inner remove-border-right">
+          <span>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_STATUS'|translate}}</span>
+          <p>{{tripDetails?.tripStatus}}</p>
+        </div>
+      </div>
+      <div class="details-section ">
+        <div class="section-inner remove-left-border">
+          <span>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_START_DATE'|translate}}</span>
+          <p>{{tripDetails?.tripStartTime | date : "medium"}}</p>
+        </div>
+        <div class="section-inner">
+          <span>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_END_DATE'|translate}}</span>
+          <p>{{tripDetails?.tripEndTime === null ? '-' : tripDetails?.tripEndTime | date : "medium"}}</p>
+        </div>
+        <div class="section-inner">
+          <span>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.TOTAL_VEHICLE'|translate}}</span>
+          <p>{{tripDetails?.vehicleDriverMappings?.length}}</p>
+        </div>
+        <div class="section-inner remove-border-right">
+          <span>VIN</span>
+          <p>{{data?.vin}}</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="trip-title mt-20">
+        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.VEHICLES_DRIVERS' | translate}}
+        <!-- <img *ngIf="tripDetails?.tripStatus !== 'In-Progress' && tripDetails?.tripStatus !== 'Completed'"
+          (click)="goToEditVehiclesAndDrivers()" class="span-cursor edit-btn"
+          src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit"> -->
+      </div>
+
+      <div class="table-container">
+        <div class="table-wrapper-trip-dashboard" #wrapper>
+
+          <ngx-datatable #myTable class="bootstrap" [columnMode]="ColumnMode.force" [headerHeight]="50"
+            [footerHeight]="50" [rows]="tripDetails?.vehicleDriverMappings" rowHeight="auto" columnWidth="30px"
+            [messages]="{emptyMessage: ('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.NO_VEHICLE_DATA_AVAILABLE' | translate)}">
+
+            <ngx-datatable-column prop="make" [name]="MAKE_MODEL | translate" [draggable]="false" [resizeable]="false"
+              [sortable]="false">
+              <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                {{value}} {{row.model}}
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="registrationNo" [name]="REGISTRATION_NO | translate" [width]="10"
+              [draggable]="false" [resizeable]="false" [sortable]="false">
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="vin" [name]="VIN | translate" [draggable]="false" [resizeable]="false"
+              [sortable]="false">
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="driverScore" [name]="DRIVER_SCORE | translate" [draggable]="false"
+              [resizeable]="false" [sortable]="false">
+              <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                {{value ? value : '-'}}
+              </ng-template>
+            </ngx-datatable-column>
+
+            <ngx-datatable-column prop="driverName" [name]="DRIVER | translate" [draggable]="false" [resizeable]="false"
+              [sortable]="false">
+              <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
+                <mat-form-field class="driver-dropdown-form-field">
+                  <mat-select (selectionChange)="onDriverSelect($event,row)"
+                    panelClass="dropdown-with-search driver-dropdown-for-route" #singleSelect [value]="getValue(row)"
+                    (closed)="onCloseDriver()" [disabled]="tripDetails?.tripStatus === 'In-Progress'">
+
+                    <mat-select-trigger>{{getLabelForDriver(row)}}</mat-select-trigger>
+
+                    <div class="col search-wrapper">
+                      <input class="search-input search-with-no-focus" placeholder="{{'COMMON.SEARCH'|translate}}"
+                        type="search" [(ngModel)]="driverSearchText" (keyup)="filterDriver($event.target.value)"
+                        (keydown)="$event.stopPropagation()">
+                      <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
+                    </div>
+
+                    <div class="options-heading-div" *ngIf="driverList.length">
+                      <div>
+                        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_NAME'|translate}}
+                      </div>
+                      <div>
+                        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.DRIVER_RATING'|translate}}
+                      </div>
+                    </div>
+
+                    <mat-option *ngIf="!driverList.length" [disabled]="true">
+                      {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.NO_DRIVER_FOUND'|translate}} </mat-option>
+
+                    <mat-option *ngFor="let driver of driverList" [value]="driver">
+                      <div class="driver-dropdown-options">
+                        <div class="option-name-class">
+                          <span *ngIf="driver === getValue(row)">
+                            <img src="assets/img/trip_selected_driver.png" alt="">
+                          </span>
+                          {{driver.driverName}}
+                        </div>
+                        <div>
+                          {{driver.driverScore | number : '1.0-2'}} / 10
+                        </div>
+                      </div>
+                    </mat-option>
+
+                  </mat-select>
+                </mat-form-field>
+              </ng-template>
+            </ngx-datatable-column>
+
+            <!-- <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
+              [canAutoResize]="false">
+              <ng-template let-row="row" let-expanded="expanded" ngx-datatable-cell-template>
+                <img *ngIf="tripDetails?.tripStatus !== 'In-Progress'" (click)="deleteVinFromTrip(row)"
+                  class="span-cursor" src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
+              </ng-template>
+            </ngx-datatable-column> -->
+          </ngx-datatable>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="scb-map-div">
+
+      <div class="scb-map-title-div">
+        <div class="scb-map-title">
+          Optimised Path
+        </div>
+
+        <!-- <div (click)="isFullScreen = !isFullScreen; triggerFull()">
+          <img class="full-screen-img" src="assets/img/scb/map-full-screen.svg" alt="">
+        </div> -->
+      </div>
+
+      <div class="scb-map-flex ">
+        <div class="scb-inner-map-div-id" id="scbMapContainer"></div>
+
+        <div class="scb-cart-outer-div">
+          <div class="cart-label-div">
+            <div>Workshop</div>
+            <!-- <div class="cart-btn">
+              <span>Cart</span><img src="assets/img/scb/scb-cart.svg" alt="" height="24">
+            </div> -->
+          </div>
+          <div class="poi-outer-div-with-all">
+            <div *ngFor="let item of washingCenterList" class="flex-item" id='poiListItem'>
+              <div class="poi-item-outer-div">
+                <div class="poi-name">{{item.name}}</div>
+                <div class="poi-gray-text">Address: {{item.position.location}}</div>
+                <div class="poi-gray-text">Time: {{item.timing}}</div>
+                <div class="poi-gray-text">Tariff: {{item.tariff}}</div>
+                <div class="poi-gray-text slot-margin">Available Slots: {{item.availableSlots}}</div>
+                <div class="poi-btn">
+                  <button class="poi-book-btn" (click)="openWashingConfirmationPopup(item)"> Book </button>
+                </div>
+              </div>
+            </div>
+
+            <div *ngFor="let item of poiList" class="flex-item" id='poiListItem'>
+              <div class="poi-item-outer-div">
+                <div class="poi-name">{{item.name}}</div>
+                <div class="poi-gray-text">Address: {{item.position.location}}</div>
+                <div class="poi-gray-text">Time: {{item.timing}}</div>
+                <div class="poi-gray-text">Tariff: {{item.tariff}}</div>
+                <div class="poi-gray-text slot-margin">Available Slots: {{item.availableSlots}}</div>
+                <!-- <div class="poi-btn">
+                  <button class="poi-book-btn" (click)="openWashingConfirmationPopup(item)"> Book </button>
+                </div> -->
+              </div>
+            </div>
+            
+            <div *ngFor="let item of vanList" class="flex-item" id='poiListItem'>
+              <div class="poi-item-outer-div">
+                <div class="poi-name">{{item.name}}</div>
+                <div class="poi-gray-text">Address: {{item.position.location}}</div>
+                <div class="poi-gray-text">Time: {{item.timing}}</div>
+                <div class="poi-gray-text">Tariff: {{item.tariff}}</div>
+                <div class="poi-gray-text slot-margin">Available Slots: {{item.availableSlots}}</div>
+                <!-- <div class="poi-btn">
+                  <button class="poi-book-btn"
+                    (click)="openWashingConfirmationPopup()"> Book </button>
+                </div> -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+
+    <div *ngIf="isEditMode" class="upload-section-and-payment-section">
+      <div class="p-4 upload-container">
+        <div class="row-vc mb-3 upload-attach-informer">
+          <div class="mx-2">
+            <img src="assets/img/header.svg" />
+          </div>
+          <div class="upload-text">
+            Upload Certificate
+          </div>
+        </div>
+        <div class="file-drop-div">
+          <div libDnd (fileDropped)="onFileDropped($event)" class="text-center drag-area inner-drop-div">
+
+            <div class="item item1">
+              <div *ngIf="isCetificateAvailable">
+                <img class="attached-img" src="assets/img/attached-file.svg" alt="">
+                {{ availableCertificates[0]?.documentName }}
+              </div>
+            </div>
+            <div class="item item2">
+              <div class="mb-4">
+                <img class="upload-img" src="assets/img/Upload.svg">
+              </div>
+              <div>
+                <h3 class="mb-1 uploadContent">Drag and drop here, or</h3>
+                <p class="dragDropcontent" (click)="onUploadClicked()">
+                  Select a file
+                </p>
+              </div>
+            </div>
+
+
+            <div class="item item3">
+              <button *ngIf="isCetificateAvailable" class="kamp-secondary-button-with-border make-payment-btn">Make
+                Payment</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <input type="file" name="file" id="file_input" hidden accept=".pdf">
+    </div>
+  </section>
+
+
+
+  <div #popupTemp class="hidden-container">
+
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'Destination' ">
+      <div class="popup-heading">
+        <div>
+          Destination
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        Name : {{selectedPoint?.name}}
+      </div>
+      <div class="popup-body-text">
+        Expected Time : {{selectedPoint?.ExpectedTime}}
+      </div>
+    </div>
+
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'Start Location' ">
+      <div class="popup-heading">
+        <div>
+          Start Location
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        Name : {{selectedPoint?.name}}
+      </div>
+      <div class="popup-body-text">
+        Expected Trip Time : {{selectedPoint?.ExpectedTime}}
+      </div>
+    </div>
+
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'SELECTED-Washing' ">
+      <div class="popup-heading">
+        <div>
+          Booked Washing center
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        Name : {{selectedPoint?.name}}
+      </div>
+      <div class="popup-body-text">
+        Expected Trip Time : {{selectedPoint?.ExpectedTime}}
+      </div>
+    </div>
+
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'SELECTED-POI' ">
+      <div class="popup-heading">
+        <div>
+          Selected POI
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        Name : {{selectedPoint?.name}}
+      </div>
+      <div class="popup-body-text">
+        Expected Trip Time : {{selectedPoint?.ExpectedTime}}
+      </div>
+    </div>
+
+
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === poiEnum ">
+      <div class="popup-heading">
+        <div>
+          {{selectedPoint?.name}}
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        Address : {{selectedPoint?.position.location}}
+      </div>
+      <div class="popup-body-text">
+        Time : {{selectedPoint?.timing}}
+      </div>
+      <div class="popup-body-text">
+        Tariff : {{selectedPoint?.tariff}}
+      </div>
+      <div class="popup-body-text scb-m-t-10">
+        Available Slots
+      </div>
+      <div class="available-slots-div">
+        <span class="popup-body-text"
+          *ngFor="let item of selectedPoint.availableSlots; let i = index; let last = last">
+          <span>{{item}}</span> <span *ngIf="!last">, </span>
+        </span>
+      </div>
+
+    </div>
+
+
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === washingEnum ">
+      <div class="popup-heading">
+        <div>
+          {{selectedPoint?.name}}
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        Address : {{selectedPoint?.position.location}}
+      </div>
+      <div class="popup-body-text">
+        Time : {{selectedPoint?.timing}}
+      </div>
+      <div class="popup-body-text">
+        Tariff : {{selectedPoint?.tariff}}
+      </div>
+
+      <div class="scb-book-button-top-container">
+        <div>
+          <div class="popup-body-text scb-m-t-10">
+            Available Slots
+          </div>
+          <div class="available-slots-div">
+            <span class="popup-body-text"
+              *ngFor="let item of selectedPoint.availableSlots; let i = index; let last = last">
+              <span>{{item}}</span> <span *ngIf="!last">, </span>
+            </span>
+          </div>
+        </div>
+        <div>
+          <button class="kamp-primary-button scb-book-btn" (click)="onBookClick(selectedPoint)"> Book </button>
+        </div>
+
+      </div>
+
+
+    </div>
+
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === serviceVanEnum ">
+      <div class="popup-heading">
+        <div>
+          Service Van
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        Name : {{selectedPoint?.name}}
+      </div>
+      <div class="popup-body-text">
+        Location : {{selectedPoint?.position.location}}
+      </div>
+    </div>
+
+
+  </div>
+
+
+</base-layout>
