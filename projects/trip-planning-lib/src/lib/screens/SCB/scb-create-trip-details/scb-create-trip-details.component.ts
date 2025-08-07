@@ -121,6 +121,9 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   vehicleId;
   isCetificateAvailable = false;
   availableCertificates = [];
+  washingEnum = 'Washing';
+  poiEnum = 'POI';
+  serviceVanEnum = 'ServiceVAN';
 
 
   // ----------------------------------------------
@@ -194,12 +197,12 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
         lat: 18.7574229,
         lng: 73.413729,
         location: "Lonavala, Mawal, Maharashtra",
-        placeType: "WASHING"
+        placeType: this.washingEnum
       }, {
         lat: 18.999652,
         lng: 73.1263281,
         location: "panvel, Maharashtra",
-        placeType: "POI"
+        placeType: this.poiEnum
       }, {
         lat: 18.9690472,
         lng: 72.8211807,
@@ -355,7 +358,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       // Add markers with popups for stops
       let obj = {
         'SELECTED-POI': 'selected-poi-pin',
-        'SELECTED-WASHING': 'selected-washing-pin'
+        'SELECTED-Washing': 'selected-washing-pin'
       }
       this.AddMarkers(stop, obj[stop.placeType]);
     });
@@ -561,73 +564,33 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   }
 
   getPoiAndVanData() {
-    this.poiAndVanDataArray = [
-      {
-        id: 1,
-        name: "ABC Auto POI",
-        placeType: "POI",
-        address: {
-          lat: 18.999652,
-          lng: 73.1263281,
-          location: "panvel, Maharashtra"
-        },
-        timing: "Mon-Sat, 9 AM - 6 PM",
-        tariff: "$50/hr",
-        booked_slots: [],
-        available_slots: ["10:00 PM", "11:00 PM"]
-      },
-      {
-        id: 2,
-        name: "ABC Auto Washing",
-        placeType: "WASHING",
-        address: {
-          lat: 18.7574229,
-          lng: 73.413729,
-          location: "Lonavala, Mawal, Maharashtra"
-        },
-        timing: "Mon-Sat, 9 AM - 6 PM",
-        tariff: "$50/hr",
-        booked_slots: ["10:30 AM"],
-        available_slots: ["09:00 AM", "08:00 AM"]
-      },
-      {
-        id: 3,
-        name: "ABK AK 0192",
-        placeType: "SERVICE-VAN",
-        address: {
-          lat: 18.948846,
-          lng: 73.371797,
-          location: "Tambas, Karjat, Maharashtra"
-        },
-        timing: "",
-        tariff: "",
-        booked_slots: [],
-        available_slots: []
-      }
-    ];
 
+    this.tripManagementResourceService.getWorkshopDetailsUsingGET(this.data.tripId).subscribe(res => {
+      console.log(res);
+      this.poiAndVanDataArray = res;
 
+      this.poiAndVanDataArray = this.poiAndVanDataArray.map(obj => ({
+        ...obj,
+        placeType: obj.type,
+        position: {
+          lat: obj.address.lat,
+          lon: obj.address.lng,
+          location: obj.address.location
+        }
+      }));
+      this.createDataForVanAndPoi();
 
-    this.poiAndVanDataArray = this.poiAndVanDataArray.map(obj => ({
-      ...obj,
-      position: {
-        lat: obj.address.lat,
-        lon: obj.address.lng,
-        location: obj.address.location
-      }
-    }));
-
-    this.createDataForVanAndPoi();
+    });
 
   }
 
   createDataForVanAndPoi() {
     this.poiAndVanDataArray.forEach(ele => {
-      if (ele.placeType === 'POI') {
+      if (ele.placeType === this.poiEnum) {
         this.poiList.push(ele);
-      } else if (ele.placeType === 'WASHING') {
+      } else if (ele.placeType === this.washingEnum) {
         this.washingCenterList.push(ele);
-      } else if (ele.placeType === 'SERVICE-VAN') {
+      } else if (ele.placeType === this.serviceVanEnum) {
         this.vanList.push(ele);
       }
     });
@@ -943,6 +906,21 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     );
   }
 
+  onBookClick(selectedPoint) {
+    let requestBody = {
+      "bookedBy": "admin",
+      "bookedOn": new Date().toISOString().split("T")[0],
+      "poiId": 2,
+      "service": "Washing",
+      "tariff": "50",
+      "timeslot": "2:00 PM - 3:00 PM",
+      "tripId": this.data.tripId
+    }
+    this.tripManagementResourceService.bookWashingCenterUsingPOST(requestBody).subscribe(res => {
+      console.log(res);
+    });
+  }
+
 
 
   createAllTripRoute() {
@@ -1113,7 +1091,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     const washingCenters = washingPois.map((coords, idx) => ({
       id: idx + 1,
       name: `Washing Center ${idx + 1}`,
-      type: "WASHING",
+      type: this.washingEnum,
       position: {
         lat: coords[0],
         lon: coords[1],
@@ -1133,21 +1111,6 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   }
 
-
-  onBookClick(selectedPoint) {
-    let requestBody = {
-      "bookedBy": "admin",
-      "bookedOn": new Date().toISOString().split("T")[0],
-      "poiId": 2,
-      "service": "Washing",
-      "tariff": "50",
-      "timeslot": "2:00 PM - 3:00 PM",
-      "tripId": this.data.tripId
-    }
-    this.tripManagementResourceService.bookWashingCenterUsingPOST(requestBody).subscribe(res => {
-      console.log(res);
-    });
-  }
 
 }
 
