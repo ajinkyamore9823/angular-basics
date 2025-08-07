@@ -154,11 +154,11 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   }
 
-  public ngOnDestroy(): void {
+  ngOnDestroy(): void {
     this.selectedCustomerSubscription?.unsubscribe();
   }
 
-  public ngOnInit(): void {
+  ngOnInit(): void {
 
 
     this.selectedCustomerSubscription = this.intercom.getISub('selectedCustomer').subscribe(data => {
@@ -427,8 +427,17 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       _this.selectedPoint = e.shapes[0].data.properties.pointInformation;
       popup.close();
       _this.changeDetectorRef.detectChanges();
+
       let closeButtonElement: HTMLDivElement | null = document.getElementById('customPopupClose') as HTMLDivElement;
       const popupContent: HTMLDivElement = _this.popupTempRef.nativeElement;
+
+      let scbBookButtonElement: HTMLDivElement | null = document.getElementById('scb-map-book-btn') as HTMLDivElement;
+
+      scbBookButtonElement?.addEventListener('click', () => {
+        popup?.close();
+        popupContent.style.visibility = 'hidden';
+      });
+
       closeButtonElement?.addEventListener('click', () => {
         popup?.close();
         popupContent.style.visibility = 'hidden';
@@ -488,7 +497,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
-  public getTripDetailsByTripId(tripId) {
+  getTripDetailsByTripId(tripId) {
 
     // this.tripDetails = this.getTripData();
     // this.manipulateResponseData();
@@ -599,7 +608,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   }
 
-  public goToEditTripDetails() {
+  goToEditTripDetails() {
     const reqData = {
       tripId: this.data.tripId,
     };
@@ -609,20 +618,20 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     );
   }
 
-  public goToDashboardPlanningTrip() {
+  goToDashboardPlanningTrip() {
     this.router.navigate(
       ['/screens/driver-mgmt/tms-dashboard/' + this.data.vin]
     );
   }
 
-  public getDriverList() {
+  getDriverList() {
     this.driverScoreControllerService.getDriverDetailsUsingGET(this.selectedCustomerId).subscribe(res => {
       this.driverList = res;
       this.driverListOriginal = res;
     })
   }
 
-  public onDriverSelect(event, row) {
+  onDriverSelect(event, row) {
     this.enableUpdateButton = true;
     let index = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin);
     this.selectedVinsAndDriver[index].driverId = event.value.driverId;
@@ -632,16 +641,16 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     this.selectedDrivers = this.selectedVinsAndDriver.map(ele => ele.driverId);
   }
 
-  public filterDriver(event) {
+  filterDriver(event) {
     this.driverList = this.driverListOriginal.filter((ele: any) => ele.driverName.toLowerCase().includes(event.toLowerCase()));
   }
 
-  public onCloseDriver() {
+  onCloseDriver() {
     this.driverList = this.driverListOriginal;
     this.driverSearchText = '';
   }
 
-  public getValue(row) {
+  getValue(row) {
     let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
     if (selectedInd !== -1) {
       let driver = this.selectedVinsAndDriver[selectedInd].driverId;
@@ -651,7 +660,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     }
   }
 
-  public getLabelForDriver(row) {
+  getLabelForDriver(row) {
     let selectedInd = this.selectedVinsAndDriver.findIndex(ele => ele.vin === row.vin)
     if (selectedInd !== -1) {
       let driver = this.selectedVinsAndDriver[selectedInd]?.driverId;
@@ -661,7 +670,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     }
   }
 
-  public deleteVinFromTrip(row) {
+  deleteVinFromTrip(row) {
     const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
     const updated_unmap_in_progress = this.translateService.instant(this.UNMAP_IN_PROGRESS);
     const updated_success = this.translateService.instant(this.SUCCESS);
@@ -702,7 +711,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
-  public updateVehicleDriverForTrip() {
+  updateVehicleDriverForTrip() {
     const updated_please_wait = this.translateService.instant(this.PLEASE_WAIT);
     const updated_driver_change_progress = this.translateService.instant(this.DRIVER_CHANGE_PROGRESS);
     const updated_changed_success = this.translateService.instant(this.CHANGED_SUCCESS);
@@ -759,7 +768,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
 
 
-  public goToEditVehiclesAndDrivers() {
+  goToEditVehiclesAndDrivers() {
     const reqData = {
       tripId: this.data.tripId,
     };
@@ -784,7 +793,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
     confirmWashingPopup.afterClosed().subscribe((res) => {
       if (res) {
-        this.washingBookingSuccessPopup();
+        this.onBookClick(item);
       }
     })
   }
@@ -908,7 +917,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   onBookClick(selectedPoint) {
     let requestBody = {
-      "bookedBy": "admin",
+      "bookedBy": this.intercom.getPersist('userData')?.id,
       "bookedOn": new Date().toISOString().split("T")[0],
       "poiId": selectedPoint.id,
       "service": selectedPoint.type,
@@ -919,6 +928,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
     this.tripManagementResourceService.bookWashingCenterUsingPOST(requestBody).subscribe(res => {
       console.log(res);
+      this.washingBookingSuccessPopup();
     });
   }
 
