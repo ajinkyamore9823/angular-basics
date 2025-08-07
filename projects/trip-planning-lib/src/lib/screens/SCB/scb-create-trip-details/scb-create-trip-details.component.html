@@ -191,9 +191,9 @@
                 <div class="poi-gray-text">Address: {{item.position.location}}</div>
                 <div class="poi-gray-text">Time: {{item.timing}}</div>
                 <div class="poi-gray-text">Tariff: {{item.tariff}}</div>
-                <div class="poi-gray-text slot-margin">Available Slots: {{item.available_slots}}</div>
+                <div class="poi-gray-text slot-margin">Available Slots: {{item.availableSlots}}</div>
                 <div class="poi-btn">
-                  <button class="poi-book-btn" (click)="openWashingConfirmationPopup()"> Book </button>
+                  <button class="poi-book-btn" (click)="openWashingConfirmationPopup(item)"> Book </button>
                 </div>
               </div>
             </div>
@@ -203,9 +203,9 @@
                 <div class="poi-gray-text">Address: {{item.position.location}}</div>
                 <div class="poi-gray-text">Time: {{item.timing}}</div>
                 <div class="poi-gray-text">Tariff: {{item.tariff}}</div>
-                <div class="poi-gray-text slot-margin">Available Slots: {{item.available_slots}}</div>
+                <div class="poi-gray-text slot-margin">Available Slots: {{item.availableSlots}}</div>
                 <div class="poi-btn">
-                  <button class="poi-book-btn" (click)="openWashingConfirmationPopup()"> Book </button>
+                  <button class="poi-book-btn" (click)="openWashingConfirmationPopup(item)"> Book </button>
                 </div>
               </div>
             </div>
@@ -215,7 +215,7 @@
                 <div class="poi-gray-text">Address: {{item.position.location}}</div>
                 <div class="poi-gray-text">Time: {{item.timing}}</div>
                 <div class="poi-gray-text">Tariff: {{item.tariff}}</div>
-                <div class="poi-gray-text slot-margin">Available Slots: {{item.available_slots}}</div>
+                <div class="poi-gray-text slot-margin">Available Slots: {{item.availableSlots}}</div>
                 <!-- <div class="poi-btn">
                   <button class="poi-book-btn"
                     (click)="openWashingConfirmationPopup()"> Book </button>
@@ -367,9 +367,9 @@
       <div class="popup-body-text scb-m-t-10">
         Available Slots
       </div>
-      <div>
+      <div class="available-slots-div">
         <span class="popup-body-text"
-          *ngFor="let item of selectedPoint.available_slots; let i = index; let last = last">
+          *ngFor="let item of selectedPoint.availableSlots; let i = index; let last = last">
           <span>{{item}}</span> <span *ngIf="!last">, </span>
         </span>
       </div>
@@ -401,9 +401,9 @@
           <div class="popup-body-text scb-m-t-10">
             Available Slots
           </div>
-          <div>
+          <div class="available-slots-div">
             <span class="popup-body-text"
-              *ngFor="let item of selectedPoint.available_slots; let i = index; let last = last">
+              *ngFor="let item of selectedPoint.availableSlots; let i = index; let last = last">
               <span>{{item}}</span> <span *ngIf="!last">, </span>
             </span>
           </div>

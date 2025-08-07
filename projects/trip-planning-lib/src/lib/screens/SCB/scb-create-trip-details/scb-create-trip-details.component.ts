@@ -770,14 +770,14 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   }
 
 
-  openWashingConfirmationPopup() {
+  openWashingConfirmationPopup(item) {
     const confirmWashingPopup = this.dialog.open(WashingBookingPopupComponent, {
       data: {
-        routeName: 'ABC auto washing center',
-        address: '23 Main street, Street 10',
-        timeSlot: '2.00 PM - 2.30 PM, July 26',
-        service: 'Washing',
-        teriff: '$50/hr'
+        routeName: item.name,
+        address: item.address.location,
+        timeSlot: item.availableSlots[0],
+        service: item.type,
+        teriff: item.tariff
       },
       disableClose: false
     });
@@ -910,12 +910,13 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     let requestBody = {
       "bookedBy": "admin",
       "bookedOn": new Date().toISOString().split("T")[0],
-      "poiId": 2,
-      "service": "Washing",
-      "tariff": "50",
-      "timeslot": "2:00 PM - 3:00 PM",
+      "poiId": selectedPoint.id,
+      "service": selectedPoint.type,
+      "tariff": selectedPoint.tariff,
+      "timeslot": selectedPoint.availableSlots[0],
       "tripId": this.data.tripId
     }
+
     this.tripManagementResourceService.bookWashingCenterUsingPOST(requestBody).subscribe(res => {
       console.log(res);
     });
