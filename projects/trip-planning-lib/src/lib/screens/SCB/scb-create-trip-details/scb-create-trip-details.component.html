@@ -63,7 +63,7 @@
         </div>
       </div>
 
-      <div class="details-section vehicle-condition">
+      <div *ngIf="isEditMode" class="details-section vehicle-condition">
         <div *ngFor="let con of vehicleConditions; let i = index" class="section-inner" 
           [ngClass]="{ 'remove-left-border': i === 0 }">
           <span>{{ con?.condition }}</span>
