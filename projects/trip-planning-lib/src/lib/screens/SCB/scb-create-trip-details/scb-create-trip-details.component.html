@@ -63,6 +63,14 @@
         </div>
       </div>
 
+      <div *ngIf="isEditMode" class="details-section vehicle-condition">
+        <div *ngFor="let con of vehicleConditions; let i = index" class="section-inner" 
+          [ngClass]="{ 'remove-left-border': i === 0 }">
+          <span>{{ con?.condition }}</span>
+          <p>Priority : {{ con?.priority }}</p>
+        </div>
+      </div>
+
       <div class="divider"></div>
 
       <div class="trip-title mt-20">
@@ -411,7 +419,7 @@
           </div>
         </div>
         <div>
-          <button class="kamp-primary-button scb-book-btn" (click)="onBookClick(selectedPoint)"> Book </button>
+          <button id="scb-map-book-btn" class="kamp-primary-button scb-book-btn" (click)="openWashingConfirmationPopup(selectedPoint)"> Book </button>
         </div>
 
       </div>

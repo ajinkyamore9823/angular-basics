@@ -301,4 +301,50 @@ export class TripManagementResourceService {
     );
   }
 
+  /**
+     * Fetch Vehicle Conditions Based on vehicle-id and trip-id
+     * 
+     * @param  trip_id
+     * @param  vehicle_id
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+  public fetchVehicleConditionsUsingGET(trip_id: any, vehicle_id: any, observe?: 'body', reportProgress?: boolean): Observable<any>;
+  public fetchVehicleConditionsUsingGET(trip_id: any, vehicle_id: any, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+  public fetchVehicleConditionsUsingGET(trip_id: any, vehicle_id: any, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+  public fetchVehicleConditionsUsingGET(trip_id: any, vehicle_id: any, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+    if (trip_id === null || trip_id === undefined) {
+      throw new Error('Required parameter  was null or undefined when calling fetchVehicleConditionsUsingGET.');
+    }
+
+    if (vehicle_id === null ||vehicle_id  === undefined) {
+      throw new Error('Required parameter  was null or undefined when calling fetchVehicleConditionsUsingGET.');
+    }
+
+    let headers = this.defaultHeaders;
+
+    // to determine the Accept header
+    let httpHeaderAccepts: string[] = [
+    ];
+    const httpHeaderAcceptSelected: string | undefined = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+    if (httpHeaderAcceptSelected != undefined) {
+      headers = headers.set('Accept', httpHeaderAcceptSelected);
+    }
+
+    // to determine the Content-Type header
+    const consumes: string[] = [
+    ];
+
+    return this.httpClient.request<any>('get', `${this.basePath}/api/v1/trip-mgmt/conditions/${encodeURIComponent(String(vehicle_id))}/${encodeURIComponent(String(trip_id))}`,
+      {
+        withCredentials: this.configuration.withCredentials,
+        headers: headers,
+        observe: observe,
+        reportProgress: reportProgress
+      }
+    );
+  }
+
+
 }

@@ -82,6 +82,15 @@
     }
   }
 
+
+  .vehicle-condition {
+    background: #293849;
+    border-bottom: .5px solid #8080805c;
+    .section-inner {
+      border-bottom: none;
+    }
+  }
+
   .remove-bottom-border {
     .section-inner {
       border-bottom: none;
