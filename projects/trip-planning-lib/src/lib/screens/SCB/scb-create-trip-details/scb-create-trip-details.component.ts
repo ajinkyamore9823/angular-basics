@@ -124,6 +124,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   washingEnum = 'Washing';
   poiEnum = 'POI';
   serviceVanEnum = 'ServiceVAN';
+  vehicleConditions = [];
 
 
   // ----------------------------------------------
@@ -176,6 +177,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
             this.getTripDetailsByTripId(this.data.tripId);
             this.getDriverList();
             this.getCertificates();
+            this.getVehicleCondition();
             // this.initiateMap();
           }
         });
@@ -1120,6 +1122,20 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
 
 
+  }
+
+  getVehicleCondition() {
+    const tripId = this.data.tripId;
+    const vehicleId = this.vehicleId;
+    this.tripManagementResourceService.fetchVehicleConditionsUsingGET(tripId, vehicleId).subscribe(
+      (resp: any) => {
+        console.log(resp);
+        this.vehicleConditions = resp?.conditions;
+      }, (err) => {
+        let errorDetail = err?.error?.detail || 'undefined';
+        console.error(err)
+      }
+    );
   }
 
 

@@ -63,6 +63,14 @@
         </div>
       </div>
 
+      <div class="details-section vehicle-condition">
+        <div *ngFor="let con of vehicleConditions; let i = index" class="section-inner" 
+          [ngClass]="{ 'remove-left-border': i === 0 }">
+          <span>{{ con?.condition }}</span>
+          <p>Priority : {{ con?.priority }}</p>
+        </div>
+      </div>
+
       <div class="divider"></div>
 
       <div class="trip-title mt-20">
