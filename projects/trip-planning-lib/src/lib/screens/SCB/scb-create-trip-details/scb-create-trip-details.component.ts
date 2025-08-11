@@ -185,59 +185,6 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     });
   }
 
-  getTripData() {
-    return this.scbMapData = {
-      tripId: 1770,
-      tripName: "Pune to mumbai trip",
-      customerId: 6,
-      srcPlace: {
-        lat: 18.5207614,
-        lng: 73.8554108,
-        location: "Pune, Maharashtra"
-      },
-      destPlaces: [{
-        lat: 18.7574229,
-        lng: 73.413729,
-        location: "Lonavala, Mawal, Maharashtra",
-        placeType: this.washingEnum
-      }, {
-        lat: 18.999652,
-        lng: 73.1263281,
-        location: "panvel, Maharashtra",
-        placeType: this.poiEnum
-      }, {
-        lat: 18.9690472,
-        lng: 72.8211807,
-        location: "Mumbai, Maharashtra",
-        placeType: "DESTINATION"
-      }],
-      tripStartTime: "2025-07-28T19:52:52.000",
-      tripEndTime: "2025-07-30T18:52:00.000",
-      tripType: "oneway",
-      returnTripTime: null,
-      tripStatus: "Planned",
-      vehicleType: "Car",
-      vehicleCount: null,
-      createdBy: 72,
-      createdAt: "2025-07-28T13:19:34.433",
-      updatedBy: null,
-      updatedAt: null,
-      deletedBy: null,
-      deletedAt: null,
-      isdeleted: false,
-      vehicleDriverMappings: [{
-        vin: "MZAAVZ23S9A59036",
-        registrationNo: "AP31CG3600",
-        make: "Toyota",
-        model: "Altis",
-        driverId: 13,
-        driverName: "Emma White",
-        driverAssignedAt: "2025-07-28T13:19:34.441",
-        driverScore: 8.8
-      }]
-    }
-
-  }
 
   initiateMap() {
     this.changeDetectorRef.detectChanges();
@@ -501,12 +448,10 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   getTripDetailsByTripId(tripId) {
 
-    // this.tripDetails = this.getTripData();
-    // this.manipulateResponseData();
     this.planTripService.getTripByTripIdUsingGET(tripId).subscribe((res: any) => {
       this.tripDetails = res;
-      // this.tripDetails = this.getTripData();
       this.manipulateResponseData();
+      this.getPoiAndVanData();
 
     });
   }
@@ -569,17 +514,12 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     });
     this.stopsArr.pop();
 
-
-    this.getPoiAndVanData();
-
   }
 
   getPoiAndVanData() {
 
     this.tripManagementResourceService.getWorkshopDetailsUsingGET(this.data.tripId).subscribe(res => {
-      console.log(res);
       this.poiAndVanDataArray = res;
-
       this.poiAndVanDataArray = this.poiAndVanDataArray.map(obj => ({
         ...obj,
         placeType: obj.type,
@@ -590,6 +530,10 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
         }
       }));
       this.createDataForVanAndPoi();
+
+      if (this.isEditMode) {
+        this.getVehicleCurrentLocation();
+      }
 
     });
 
@@ -606,8 +550,14 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       }
     });
 
-    this.initiateMap();
+    if (!this.isEditMode) {
+      this.initiateMap();
+    }
 
+  }
+
+  getVehicleCurrentLocation() {
+    this.initiateMap();
   }
 
   goToEditTripDetails() {
@@ -965,7 +915,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
         disableClose: false
       });
 
-    },(error) => {
+    }, (error) => {
       const paymentErrorPopup = this.dialog.open(PopupComponent, {
         data: {
           title: error.error.title,
