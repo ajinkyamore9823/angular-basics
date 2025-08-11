@@ -387,7 +387,7 @@
         Available Slots
       </div>
       <div class="available-slots-div">
-        <span class="popup-body-text" *ngFor="let item of selectedPoint.availableSlots; let i = index; let last = last">
+        <span class="popup-body-text" *ngFor="let item of selectedPoint?.availableSlots; let i = index; let last = last">
           <span>{{item}}</span> <span *ngIf="!last">, </span>
         </span>
       </div>
@@ -421,7 +421,7 @@
           </div>
           <div class="available-slots-div">
             <span class="popup-body-text"
-              *ngFor="let item of selectedPoint.availableSlots; let i = index; let last = last">
+              *ngFor="let item of selectedPoint?.availableSlots; let i = index; let last = last">
               <span>{{item}}</span> <span *ngIf="!last">, </span>
             </span>
           </div>
