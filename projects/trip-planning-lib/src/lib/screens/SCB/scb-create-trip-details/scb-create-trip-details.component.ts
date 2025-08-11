@@ -3,7 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { ColumnMode } from '@swimlane/ngx-datatable';
-import { DriverScoreControllerService, PlanTripControllerService, TripManagementResourceService } from "api-lib";
+import { DriverScoreControllerService, PlanTripControllerService, TblVehicleLocationResourceService, TripManagementResourceService } from "api-lib";
 import { FileParserService, IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import { Subscription } from 'rxjs';
 import { ChangeDriverConfirmationComponent } from '../../../components/change-driver-confirmation/change-driver-confirmation.component';
@@ -125,7 +125,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   poiEnum = 'POI';
   serviceVanEnum = 'ServiceVAN';
   vehicleConditions = [];
-
+  vehicleCurrentLocation;
 
   // ----------------------------------------------
 
@@ -150,7 +150,8 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     public changeDetectorRef: ChangeDetectorRef,
     private translateService: TranslateService,
     public fileParser: FileParserService,
-    private tripManagementResourceService: TripManagementResourceService
+    private tripManagementResourceService: TripManagementResourceService,
+    private vehicleLocationResourceService: TblVehicleLocationResourceService
   ) {
 
   }
@@ -211,6 +212,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       this.scbMap.imageSprite.add('service-van', 'assets/img/scb/scb-service-van.svg');
       this.scbMap.imageSprite.add('selected-washing-pin', 'assets/img/scb/scb-blue-round-pin.svg');
       this.scbMap.imageSprite.add('washing-pin', 'assets/img/scb/scb-blue-round-pin.svg');
+      this.scbMap.imageSprite.add('current-location', 'assets/img/scb/vehicle_current_loc.svg');
 
     });
 
@@ -232,6 +234,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       this.crateRoute();
       this.AddMarkers(this.selectedPickupData, 'start-pin');
       this.AddMarkers(this.selectedDropData, 'dest-pin');
+      this.AddMarkers(this.vehicleCurrentLocation, 'current-location')
 
       this.addPoiIntoMap();
       this.addWashingCenterIntoMap();
@@ -557,7 +560,19 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   }
 
   getVehicleCurrentLocation() {
-    this.initiateMap();
+    this.vehicleLocationResourceService.getVehicleLocationsByVinUsingGET(this.data.vin).subscribe(res => {
+      console.log(res);
+      this.vehicleCurrentLocation = {
+        vin: res[0].vin,
+        lastUpdateOn: res[0].locationAt,
+        position: {
+          lat: res[0].latitude,
+          lon: res[0].longitude
+        },
+        placeType: 'CURRENT_LOCATION'
+      };
+      this.initiateMap();
+    });
   }
 
   goToEditTripDetails() {

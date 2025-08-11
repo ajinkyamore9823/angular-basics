@@ -453,6 +453,24 @@
     </div>
 
 
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'CURRENT_LOCATION' ">
+      <div class="popup-heading">
+        <div>
+          Vehicle Current Location
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        VIN : {{selectedPoint?.vin}}
+      </div>
+      <div class="popup-body-text">
+        Last Updated on : {{selectedPoint?.lastUpdateOn | date : 'MMM d, y, h:mm:ss a'}}
+      </div>
+    </div>
+
+
   </div>
 
 
