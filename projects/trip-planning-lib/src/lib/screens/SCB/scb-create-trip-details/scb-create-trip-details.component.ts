@@ -935,6 +935,52 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   }
 
 
+  getVehicleCondition() {
+    const tripId = this.data.tripId;
+    const vehicleId = this.vehicleId;
+    this.tripManagementResourceService.fetchVehicleConditionsUsingGET(tripId, vehicleId).subscribe(
+      (resp: any) => {
+        console.log(resp);
+        this.vehicleConditions = resp?.conditions;
+      }, (err) => {
+        let errorDetail = err?.error?.detail || 'undefined';
+        console.error(err)
+      }
+    );
+  }
+
+  onPaymentClick() {
+    this.tripManagementResourceService.notifyTripPaymentUsingPOST(this.data.tripId, this.vehicleId).subscribe(res => {
+      console.log(res);
+
+      const paymentSuccessPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: "Payment successful. Confirmation sent to your email.",
+          description: 'Your booking is Confirmed. Manage it from your dashboard.',
+          showLoading: false,
+          showCompleted: false,
+          showConfirm: false,
+          type: TOASTER_TYPES.SUCCESS
+        },
+        disableClose: false
+      });
+
+    },(error) => {
+      const paymentErrorPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: error.error.title,
+          showLoading: false,
+          showCompleted: false,
+          showConfirm: false,
+          type: TOASTER_TYPES.ERROR
+        },
+        disableClose: false
+      });
+    });
+  }
+
+
+
 
   createAllTripRoute() {
     // Use MapControlCredential to share authentication between a map control and the service module.
@@ -1123,21 +1169,6 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
 
   }
-
-  getVehicleCondition() {
-    const tripId = this.data.tripId;
-    const vehicleId = this.vehicleId;
-    this.tripManagementResourceService.fetchVehicleConditionsUsingGET(tripId, vehicleId).subscribe(
-      (resp: any) => {
-        console.log(resp);
-        this.vehicleConditions = resp?.conditions;
-      }, (err) => {
-        let errorDetail = err?.error?.detail || 'undefined';
-        console.error(err)
-      }
-    );
-  }
-
 
 }
 
