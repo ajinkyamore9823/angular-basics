@@ -332,14 +332,23 @@ export class PlanTripControllerService {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getAllPlanTripsBycustomerIdUsingGET(customerId: number, observe?: 'body', reportProgress?: boolean): Observable<Array<CustomerPlanTripResponseDTO>>;
-    public getAllPlanTripsBycustomerIdUsingGET(customerId: number, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<CustomerPlanTripResponseDTO>>>;
-    public getAllPlanTripsBycustomerIdUsingGET(customerId: number, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<CustomerPlanTripResponseDTO>>>;
-    public getAllPlanTripsBycustomerIdUsingGET(customerId: number, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
+    public getAllPlanTripsBycustomerIdUsingGET(customerId: number, status?:any, vin?:any, observe?: 'body', reportProgress?: boolean): Observable<Array<CustomerPlanTripResponseDTO>>;
+    public getAllPlanTripsBycustomerIdUsingGET(customerId: number, status?:any, vin?:any, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<Array<CustomerPlanTripResponseDTO>>>;
+    public getAllPlanTripsBycustomerIdUsingGET(customerId: number, status?:any, vin?:any, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<Array<CustomerPlanTripResponseDTO>>>;
+    public getAllPlanTripsBycustomerIdUsingGET(customerId: number, status?:any, vin?:any, observe: any = 'body', reportProgress: boolean = false ): Observable<any> {
 
         if (customerId === null || customerId === undefined) {
             throw new Error('Required parameter customerId was null or undefined when calling getAllPlanTripsBycustomerIdUsingGET.');
         }
+
+        let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+        if (status !== undefined && status !== null) {
+            queryParameters = queryParameters.set('status', <any>status);
+        }
+        if (vin !== undefined && vin !== null) {
+            queryParameters = queryParameters.set('vin', <any>vin);
+        }
+
 
         let headers = this.defaultHeaders;
 
@@ -358,6 +367,7 @@ export class PlanTripControllerService {
 
         return this.httpClient.get<Array<CustomerPlanTripResponseDTO>>(`${this.basePath}/api/v1/plan/trip/view/all/${encodeURIComponent(String(customerId))}`,
             {
+                params:queryParameters,
                 withCredentials: this.configuration.withCredentials,
                 headers: headers,
                 observe: observe,

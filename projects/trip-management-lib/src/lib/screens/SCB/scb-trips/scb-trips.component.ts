@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
@@ -18,10 +18,10 @@ import { NgxSpinnerService } from 'ngx-spinner';
   templateUrl: './scb-trips.component.html',
   styleUrls: ['./scb-trips.component.scss']
 })
-export class ScbTripsComponent  implements OnInit, OnDestroy{
-/*
-      // jscpd:ignore-start
-    */
+export class ScbTripsComponent implements OnInit, OnDestroy, OnChanges {
+  /*
+        // jscpd:ignore-start
+      */
   ROUTE_DASHBOARD = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROUTE_DASHBOARD';
   SORT_BY_START_DATE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.SORT_BY_START_DATE';
   SORT_BY_START_LOCATION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.SORT_BY_START_LOCATION';
@@ -86,6 +86,7 @@ export class ScbTripsComponent  implements OnInit, OnDestroy{
     private router: ActivatedRoute,
     private ngxSpinnerService: NgxSpinnerService
   ) { }
+
   ngOnDestroy(): void {
     this.selectedCustomerSubscription?.unsubscribe();
   }
@@ -99,15 +100,19 @@ export class ScbTripsComponent  implements OnInit, OnDestroy{
           if (params) {
             this.selectedVehicle = this.selectedVin;
             this.vehicleId = this.selectedVehicleId;
-            console.log('this.selectedVehiclel',this.selectedVehicle);
             this.ngxSpinnerService.show();
             this.getAllTrips();
           }
         });
       }
     });
+  }
 
-
+  ngOnChanges(changes: SimpleChanges): void {
+    this.selectedVehicle = this.selectedVin;
+    this.vehicleId = this.selectedVehicleId;
+    this.ngxSpinnerService.show();
+    this.getAllTrips();
   }
 
   createArrayForTable() {
@@ -140,7 +145,7 @@ export class ScbTripsComponent  implements OnInit, OnDestroy{
 
   getAllTrips() {
     this.refreshData()
-    this.planTripControllerService.getAllPlanTripsBycustomerIdUsingGET(this.selectedCustomerId).subscribe((res) => {
+    this.planTripControllerService.getAllPlanTripsBycustomerIdUsingGET(this.selectedCustomerId, 'INPROGRESS', this.selectedVin).subscribe((res) => {
       this.ngxSpinnerService.hide();
       this.rows = res[0].tripDetails;
       this.createArrayForTable();
@@ -428,7 +433,7 @@ export class ScbTripsComponent  implements OnInit, OnDestroy{
 
 
   public deleteSelectedTrips() {
-    
+
 
   }
 

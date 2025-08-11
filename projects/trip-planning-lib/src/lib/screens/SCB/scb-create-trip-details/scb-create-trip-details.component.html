@@ -1,21 +1,28 @@
 <base-layout [pageTitle]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.PAGETITLE'" [breadcrumb]="breadcrumb">
 
   <section class="edit-trip-planning">
-    <div class="tab-outer-div">
-      <div class="tab-inner-div">
-        <!-- <button mat-flat-button class="btn-back" (click)="goToDashboardPlanningTrip()">
-          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.BACK'|translate}}
-        </button> -->
-        <button class="kamp-primary-button" [disabled]="!enableUpdateButton" (click)="updateVehicleDriverForTrip()">
-          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.UPDATE'|translate}}
+    <div class="page-with-tab-and-btns">
+
+      <div>
+        <button class="page-tab-back-btn" (click)="goToDashboardPlanningTrip()">
+          <img class="" src="assets/img/back.svg" alt="back" height="40">
         </button>
       </div>
-      <div class="tabs-wrapper">
-        <button class="filter-button" (click)="goToDashboardPlanningTrip()">
-          <img class="trip-filter-icon" src="assets/img/back.svg" alt="back">
-        </button>
-        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
-          [activeSlide]="activeSlide"></tabs>
+
+      <div class="tab-and-back-btn">
+        <div [ngClass]="isEditMode ? 'kamp-tabs-no-side-buttons' : 'kamp-tabs' ">
+          <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            [activeSlide]="activeSlide">
+          </tabs>
+        </div>
+
+        <div class="tab-right-side-buttons">
+          <button *ngIf="!isEditMode" class="kamp-primary-button" [disabled]="!enableUpdateButton"
+            (click)="updateVehicleDriverForTrip()">
+            {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.UPDATE'|translate}}
+          </button>
+        </div>
+
       </div>
     </div>
 
@@ -64,7 +71,7 @@
       </div>
 
       <div *ngIf="isEditMode" class="details-section vehicle-condition">
-        <div *ngFor="let con of vehicleConditions; let i = index" class="section-inner" 
+        <div *ngFor="let con of vehicleConditions; let i = index" class="section-inner"
           [ngClass]="{ 'remove-left-border': i === 0 }">
           <span>{{ con?.condition }}</span>
           <p>Priority : {{ con?.priority }}</p>
@@ -201,7 +208,8 @@
                 <div class="poi-gray-text">Tariff: {{item.tariff}}</div>
                 <div class="poi-gray-text slot-margin">Available Slots: {{item.availableSlots}}</div>
                 <div class="poi-btn">
-                  <button class="poi-book-btn" (click)="openWashingConfirmationPopup(item)"> Book </button>
+                  <button class="poi-book-btn" [disabled]="item?.bookedSlots?.length"
+                    (click)="openWashingConfirmationPopup(item)"> Book </button>
                 </div>
               </div>
             </div>
@@ -218,7 +226,7 @@
                 </div> -->
               </div>
             </div>
-            
+
             <div *ngFor="let item of vanList" class="flex-item" id='poiListItem'>
               <div class="poi-item-outer-div">
                 <div class="poi-name">{{item.name}}</div>
@@ -272,7 +280,8 @@
 
 
             <div class="item item3">
-              <button *ngIf="isCetificateAvailable" class="kamp-secondary-button-with-border make-payment-btn">Make
+              <button *ngIf="isCetificateAvailable" (click)="onPaymentClick()"
+                class="kamp-secondary-button-with-border make-payment-btn">Make
                 Payment</button>
             </div>
           </div>
@@ -378,8 +387,7 @@
         Available Slots
       </div>
       <div class="available-slots-div">
-        <span class="popup-body-text"
-          *ngFor="let item of selectedPoint.availableSlots; let i = index; let last = last">
+        <span class="popup-body-text" *ngFor="let item of selectedPoint?.availableSlots; let i = index; let last = last">
           <span>{{item}}</span> <span *ngIf="!last">, </span>
         </span>
       </div>
@@ -413,13 +421,15 @@
           </div>
           <div class="available-slots-div">
             <span class="popup-body-text"
-              *ngFor="let item of selectedPoint.availableSlots; let i = index; let last = last">
+              *ngFor="let item of selectedPoint?.availableSlots; let i = index; let last = last">
               <span>{{item}}</span> <span *ngIf="!last">, </span>
             </span>
           </div>
         </div>
         <div>
-          <button id="scb-map-book-btn" class="kamp-primary-button scb-book-btn" (click)="openWashingConfirmationPopup(selectedPoint)"> Book </button>
+          <button [disabled]="selectedPoint?.bookedSlots?.length" id="scb-map-book-btn"
+            class="kamp-primary-button scb-book-btn" (click)="openWashingConfirmationPopup(selectedPoint)"> Book
+          </button>
         </div>
 
       </div>
@@ -441,6 +451,24 @@
       </div>
       <div class="popup-body-text">
         Location : {{selectedPoint?.position.location}}
+      </div>
+    </div>
+
+
+    <div class="custom-info-box" *ngIf="selectedPoint?.placeType === 'CURRENT_LOCATION' ">
+      <div class="popup-heading">
+        <div>
+          Vehicle Current Location
+        </div>
+        <div id="customPopupClose" class="scb-popup-close-btn">
+          <img src="assets/img/delete.svg" class="img-class">
+        </div>
+      </div>
+      <div class="popup-body-text">
+        VIN : {{selectedPoint?.vin}}
+      </div>
+      <div class="popup-body-text">
+        Last Updated on : {{selectedPoint?.lastUpdateOn | date : 'MMM d, y, h:mm:ss a'}}
       </div>
     </div>
 

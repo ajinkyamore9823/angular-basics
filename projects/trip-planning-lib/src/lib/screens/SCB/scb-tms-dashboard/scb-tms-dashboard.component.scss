@@ -227,7 +227,17 @@
 .trip-heading{
   padding-left: 17px;
   font-size: 16px;
-  font-weight: bolder;
+  display: flex;
+  justify-content: space-between;
+  .vin-area {
+    background: #4D5660;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-weight: bold;
+    span {
+      text-decoration: underline;
+    }
+  }
 }
 
 .trip-filter-box-menu{
@@ -242,8 +252,6 @@
   padding: 10px 12px;
   align-items: center;
   height: 50px;
-  margin-right: 30px;
-
 
   .trip-filter-button{
     background: transparent;
@@ -292,7 +300,7 @@
 //component table css start
 ::ng-deep .table-wrapper-trip-dashboard {
   font-family: var(--application-primary-font-regular);
-  margin-top: 1.5rem;
+  margin-top: 1rem;
 
   .ngx-datatable .datatable-body {
     max-height: 80vh !important;

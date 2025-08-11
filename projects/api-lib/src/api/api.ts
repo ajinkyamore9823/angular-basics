@@ -164,7 +164,8 @@ export * from './tripManagementResource.service';
 
 import { VehicleCampaignResourceService } from './vehicleCampaignResource.service';
 export * from './vehicleCampaignResource.service';
-
+ import {TblVehicleLocationResourceService} from './tblVehicleLocationResource.service'
+export * from './tblVehicleLocationResource.service';
 
 
 
@@ -203,5 +204,5 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     PlanTripControllerService,FilterVehiclesResourceService,DtcMasterControllerService,FleetResourceService,
     CertificateControllerService,UnitPreferencesResourceService,UsageBehaviourResourceService,PathAnalysisResourceService,
     NearRealTimeDeviceLogsResourceService,DigitalTwinResourceService,DieselModelControllerService,GasolineModelControllerService,LithiumBatteryControllerService,
-    TripManagementResourceService,VehicleCampaignResourceService
+    TripManagementResourceService,VehicleCampaignResourceService,TblVehicleLocationResourceService
 ];

@@ -176,10 +176,19 @@ export class TripManagementResourceService {
    * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
    * @param reportProgress flag to report request and response progress.
    */
-  public notifyTripPaymentUsingPOST(observe?: 'body', reportProgress?: boolean): Observable<any>;
-  public notifyTripPaymentUsingPOST(observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
-  public notifyTripPaymentUsingPOST(observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
-  public notifyTripPaymentUsingPOST(observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+  public notifyTripPaymentUsingPOST(tripId:any, vehicleId:any, observe?: 'body', reportProgress?: boolean): Observable<any>;
+  public notifyTripPaymentUsingPOST(tripId:any, vehicleId:any, observe?: 'response', reportProgress?: boolean): Observable<HttpResponse<any>>;
+  public notifyTripPaymentUsingPOST(tripId:any, vehicleId:any, observe?: 'events', reportProgress?: boolean): Observable<HttpEvent<any>>;
+  public notifyTripPaymentUsingPOST(tripId:any, vehicleId:any, observe: any = 'body', reportProgress: boolean = false): Observable<any> {
+
+
+    let queryParameters = new HttpParams({ encoder: new CustomHttpUrlEncodingCodec() });
+    if (tripId !== undefined && tripId !== null) {
+      queryParameters = queryParameters.set('tripId', <any>tripId);
+    }
+    if (vehicleId !== undefined && vehicleId !== null) {
+      queryParameters = queryParameters.set('vehicleId', <any>vehicleId);
+    }
 
     let headers = this.defaultHeaders;
 
@@ -197,6 +206,7 @@ export class TripManagementResourceService {
 
     return this.httpClient.request<any>('post', `${this.basePath}/api/v1/trip-mgmt/payment-notify`,
       {
+        params:queryParameters,
         withCredentials: this.configuration.withCredentials,
         headers: headers,
         observe: observe,
