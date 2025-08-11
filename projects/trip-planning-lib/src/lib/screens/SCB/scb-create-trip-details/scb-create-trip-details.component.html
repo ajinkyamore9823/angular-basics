@@ -272,7 +272,7 @@
 
 
             <div class="item item3">
-              <button *ngIf="isCetificateAvailable" class="kamp-secondary-button-with-border make-payment-btn">Make
+              <button *ngIf="isCetificateAvailable" (click)="onPaymentClick()" class="kamp-secondary-button-with-border make-payment-btn">Make
                 Payment</button>
             </div>
           </div>

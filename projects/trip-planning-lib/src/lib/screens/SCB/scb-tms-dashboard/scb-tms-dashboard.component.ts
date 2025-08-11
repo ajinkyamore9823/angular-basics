@@ -135,7 +135,7 @@ export class ScbTmsDashboardComponent implements OnInit, OnDestroy {
 
   getAllTrips() {
     this.refreshData()
-    this.planTripControllerService.getAllPlanTripsBycustomerIdUsingGET(this.selectedCustomerId).subscribe((res) => {
+    this.planTripControllerService.getAllPlanTripsBycustomerIdUsingGET(this.selectedCustomerId,'PLANNED',this.selectedVehicle).subscribe((res) => {
       this.ngxSpinnerService.hide();
       this.rows = res[0].tripDetails;
       this.createArrayForTable();

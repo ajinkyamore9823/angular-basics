@@ -1010,6 +1010,9 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         clearInterval(this.dataLogFileSetInterval);
       }
     }
+    else if (tab === this.ON_GOING_TRIPS) {
+      
+    }
   }
 
   //new data logs
