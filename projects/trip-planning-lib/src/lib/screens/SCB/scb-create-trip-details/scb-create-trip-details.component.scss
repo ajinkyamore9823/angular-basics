@@ -287,6 +287,10 @@
           line-height: 24px;
           border: none;
         }
+        .poi-book-btn:disabled{
+          opacity: .5;
+          cursor: not-allowed;
+        }
       }
     }
   }

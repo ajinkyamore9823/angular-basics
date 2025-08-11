@@ -208,7 +208,8 @@
                 <div class="poi-gray-text">Tariff: {{item.tariff}}</div>
                 <div class="poi-gray-text slot-margin">Available Slots: {{item.availableSlots}}</div>
                 <div class="poi-btn">
-                  <button class="poi-book-btn" (click)="openWashingConfirmationPopup(item)"> Book </button>
+                  <button class="poi-book-btn" [disabled]="item?.bookedSlots?.length"
+                    (click)="openWashingConfirmationPopup(item)"> Book </button>
                 </div>
               </div>
             </div>
@@ -426,8 +427,9 @@
           </div>
         </div>
         <div>
-          <button id="scb-map-book-btn" class="kamp-primary-button scb-book-btn"
-            (click)="openWashingConfirmationPopup(selectedPoint)"> Book </button>
+          <button [disabled]="selectedPoint?.bookedSlots?.length" id="scb-map-book-btn"
+            class="kamp-primary-button scb-book-btn" (click)="openWashingConfirmationPopup(selectedPoint)"> Book
+          </button>
         </div>
 
       </div>
