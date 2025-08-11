@@ -1,21 +1,28 @@
 <base-layout [pageTitle]="'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.PAGETITLE'" [breadcrumb]="breadcrumb">
 
   <section class="edit-trip-planning">
-    <div class="tab-outer-div">
-      <div class="tab-inner-div">
-        <!-- <button mat-flat-button class="btn-back" (click)="goToDashboardPlanningTrip()">
-          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.BACK'|translate}}
-        </button> -->
-        <button class="kamp-primary-button" [disabled]="!enableUpdateButton" (click)="updateVehicleDriverForTrip()">
-          {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.UPDATE'|translate}}
+    <div class="page-with-tab-and-btns">
+
+      <div>
+        <button class="page-tab-back-btn" (click)="goToDashboardPlanningTrip()">
+          <img class="" src="assets/img/back.svg" alt="back" height="40">
         </button>
       </div>
-      <div class="tabs-wrapper">
-        <button class="filter-button" (click)="goToDashboardPlanningTrip()">
-          <img class="trip-filter-icon" src="assets/img/back.svg" alt="back">
-        </button>
-        <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
-          [activeSlide]="activeSlide"></tabs>
+
+      <div class="tab-and-back-btn">
+        <div [ngClass]="isEditMode ? 'kamp-tabs-no-side-buttons' : 'kamp-tabs' ">
+          <tabs #tabsComp [tabs]="mainContentOptions.tabs" [mainContentOptions]="mainContentOptions"
+            [activeSlide]="activeSlide">
+          </tabs>
+        </div>
+
+        <div class="tab-right-side-buttons">
+          <button *ngIf="!isEditMode" class="kamp-primary-button" [disabled]="!enableUpdateButton"
+            (click)="updateVehicleDriverForTrip()">
+            {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.UPDATE'|translate}}
+          </button>
+        </div>
+
       </div>
     </div>
 
@@ -64,7 +71,7 @@
       </div>
 
       <div *ngIf="isEditMode" class="details-section vehicle-condition">
-        <div *ngFor="let con of vehicleConditions; let i = index" class="section-inner" 
+        <div *ngFor="let con of vehicleConditions; let i = index" class="section-inner"
           [ngClass]="{ 'remove-left-border': i === 0 }">
           <span>{{ con?.condition }}</span>
           <p>Priority : {{ con?.priority }}</p>
@@ -218,7 +225,7 @@
                 </div> -->
               </div>
             </div>
-            
+
             <div *ngFor="let item of vanList" class="flex-item" id='poiListItem'>
               <div class="poi-item-outer-div">
                 <div class="poi-name">{{item.name}}</div>
@@ -272,7 +279,8 @@
 
 
             <div class="item item3">
-              <button *ngIf="isCetificateAvailable" (click)="onPaymentClick()" class="kamp-secondary-button-with-border make-payment-btn">Make
+              <button *ngIf="isCetificateAvailable" (click)="onPaymentClick()"
+                class="kamp-secondary-button-with-border make-payment-btn">Make
                 Payment</button>
             </div>
           </div>
@@ -378,8 +386,7 @@
         Available Slots
       </div>
       <div class="available-slots-div">
-        <span class="popup-body-text"
-          *ngFor="let item of selectedPoint.availableSlots; let i = index; let last = last">
+        <span class="popup-body-text" *ngFor="let item of selectedPoint.availableSlots; let i = index; let last = last">
           <span>{{item}}</span> <span *ngIf="!last">, </span>
         </span>
       </div>
@@ -419,7 +426,8 @@
           </div>
         </div>
         <div>
-          <button id="scb-map-book-btn" class="kamp-primary-button scb-book-btn" (click)="openWashingConfirmationPopup(selectedPoint)"> Book </button>
+          <button id="scb-map-book-btn" class="kamp-primary-button scb-book-btn"
+            (click)="openWashingConfirmationPopup(selectedPoint)"> Book </button>
         </div>
 
       </div>
