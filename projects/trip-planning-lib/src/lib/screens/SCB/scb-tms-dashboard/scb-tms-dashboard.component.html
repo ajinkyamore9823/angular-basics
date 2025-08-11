@@ -57,12 +57,13 @@
           <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
 
         </div>
-        <button class="primary-button delete-button" (click)="deleteSelectedTrips()">
+        <!-- <button class="primary-button delete-button" (click)="deleteSelectedTrips()">
           {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.DELETE'|translate}}
-        </button>
+        </button> -->
       </div>
       <div class="trip-heading">
-        {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.TOTAL'|translate}} {{ totalTrips }} {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.TRIPS'|translate}}
+          <div>{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.TOTAL'|translate}} {{ totalTrips }} {{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.TRIPS'|translate}}</div>
+          <div class="vin-area">VIN : <span>{{ selectedVehicle }}</span></div>
       </div>
       <div class="table-container">
         <div class="table-wrapper-trip-dashboard" #wrapper>
@@ -134,7 +135,7 @@
               <!-- </ng-template>
             </ngx-datatable-column> -->
 
-            <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
+            <!-- <ngx-datatable-column [width]="50" [resizeable]="false" [sortable]="false" [draggable]="false"
               [canAutoResize]="false">
               <ng-template let-row="row" ngx-datatable-cell-template>
                 <mat-checkbox class="dashboard-checkbox" [(ngModel)]="row.isSelected" [disabled]="row.tripStatus === 'In-Progress'" ></mat-checkbox>
@@ -142,7 +143,7 @@
               <ng-template ngx-datatable-header-template>
                 <mat-checkbox (change)="selectAll($event)" [checked]="isAllSelected()"></mat-checkbox>
               </ng-template>
-            </ngx-datatable-column>
+            </ngx-datatable-column> -->
 
             <ngx-datatable-column prop="tripName" [name]="ROUTE_NAME | translate" [draggable]="false" [resizeable]="false"
               [sortable]="false">
