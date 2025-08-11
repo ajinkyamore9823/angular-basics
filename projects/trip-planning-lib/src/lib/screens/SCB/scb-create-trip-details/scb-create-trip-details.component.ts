@@ -586,9 +586,15 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   }
 
   goToDashboardPlanningTrip() {
-    this.router.navigate(
-      ['/screens/driver-mgmt/tms-dashboard/' + this.data.vin]
-    );
+    if (this.isEditMode) {
+      this.router.navigate(
+        ['/screens/vehicle-mgmt/vehicle-monitoring']
+      );
+    } else {
+      this.router.navigate(
+        ['/screens/driver-mgmt/tms-dashboard/' + this.data.vin]
+      );
+    }
   }
 
   getDriverList() {
