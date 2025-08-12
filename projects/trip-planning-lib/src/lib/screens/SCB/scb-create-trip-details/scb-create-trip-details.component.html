@@ -270,10 +270,16 @@
               <div class="mb-4">
                 <img class="upload-img" src="assets/img/Upload.svg">
               </div>
-              <div>
+              <div *ngIf="!isCetificateAvailable">
                 <h3 class="mb-1 uploadContent">Drag and drop here, or</h3>
                 <p class="dragDropcontent" (click)="onUploadClicked()">
                   Select a file
+                </p>
+              </div>
+              <div *ngIf="isCetificateAvailable">
+                <h3 class="mb-1 uploadContent">Drag and drop here, or <a (click)="onUploadClicked()">Browse</a> your file</h3>
+                <p class="dragDropcontent" (click)="onUploadClicked()">
+                  here replace existing file
                 </p>
               </div>
             </div>
