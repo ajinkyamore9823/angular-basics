@@ -302,9 +302,13 @@
 }
 
 .upload-section-and-payment-section {
-  .dragDropcontent {
-    cursor: pointer;
+  .uploadContent a {
+      color: var(--application-active-stpper-color);
+      cursor: pointer;
   }
+  .dragDropcontent {
+      cursor: pointer;
+    }
 
   .upload-container {
     margin: 0;
