@@ -4,7 +4,7 @@
 
 }
 
-.trip-distance{
+.trip-distance {
   color: white;
   margin: 15px 15px;
 }
@@ -47,7 +47,7 @@
   // align-items: center;
   // column-gap: 15px;
   display: block;
-  text-align: center;  
+  text-align: center;
 }
 
 .span-cursor {
@@ -185,7 +185,7 @@
   cursor: pointer;
 }
 
-.driver-div{
+.driver-div {
   display: flex;
   align-items: center;
 }
@@ -214,33 +214,36 @@
 
   .delete-button {
     position: absolute;
-    right: 0; 
-    margin-top: 7px; 
+    right: 0;
+    margin-top: 7px;
     width: 120px;
     height: 48px;
     background-color: transparent;
-    border:1px solid #127ACA;
+    border: 1px solid #127ACA;
     color: #127ACA;
   }
 }
 
-.trip-heading{
+.trip-heading {
   padding-left: 17px;
   font-size: 16px;
   display: flex;
   justify-content: space-between;
+
   .vin-area {
     background: #4D5660;
     padding: 5px 10px;
     border-radius: 10px;
-    font-weight: bold;
+    font-family: var(--application-primary-font-bold);
+
     span {
       text-decoration: underline;
+      cursor: pointer;
     }
   }
 }
 
-.trip-filter-box-menu{
+.trip-filter-box-menu {
   background: var(--application-primary-color);
 }
 
@@ -253,12 +256,12 @@
   align-items: center;
   height: 50px;
 
-  .trip-filter-button{
+  .trip-filter-button {
     background: transparent;
     border: 0;
 
   }
-  
+
 
   .search-icon {
     height: 16px;
@@ -281,7 +284,7 @@
   width: 120px;
   height: 50px;
   background-color: transparent;
-  border:1px solid #127ACA;
+  border: 1px solid #127ACA;
   color: #127ACA;
 }
 
@@ -308,35 +311,35 @@
   }
 
 
-  .vehicle-count-class{
+  .vehicle-count-class {
     display: flex;
     justify-content: center;
-  
-    .datatable-body-cell-label{
+
+    .datatable-body-cell-label {
       display: flex;
       width: 100%;
       justify-content: center;
     }
- 
-    .datatable-header-cell-template-wrap{
+
+    .datatable-header-cell-template-wrap {
       display: flex;
       width: 100%;
       justify-content: center;
     }
   }
 
-  .action-class{
+  .action-class {
     display: flex;
     justify-content: center;
-  
-    .datatable-body-cell-label{
+
+    .datatable-body-cell-label {
       display: flex;
       width: 100%;
       justify-content: right;
       padding-left: 40px;
     }
- 
-    .datatable-header-cell-template-wrap{
+
+    .datatable-header-cell-template-wrap {
       display: flex;
       width: 100%;
       justify-content: right;
@@ -344,6 +347,7 @@
   }
 
 }
+
 //component table css end
 
 
@@ -400,6 +404,7 @@
     height: 100%;
     width: 100%;
   }
+
   /*
     // jscpd:ignore-end
   */
@@ -426,7 +431,7 @@
       border-radius: 50%;
     }
 
-     /*
+    /*
     // jscpd:ignore-start
 */
     .pin {
@@ -446,7 +451,8 @@
       animation-fill-mode: both;
       animation-duration: 1s;
     }
-     /*
+
+    /*
     // jscpd:ignore-end
 */
 
@@ -469,40 +475,40 @@
   }
 
 
-    .mat-snav {
-      width: 1322px;
-  
-      .map-header-div {
-        display: flex;
-        justify-content: space-between;
-  
-        .map-header {
-          flex: 1 1 auto;
-          font-family: var(--application-primary-font-regular);
-        }
-  
-        .map-close-btn {
-          float: right;
-          top: 0;
-          margin-bottom: 6px;
-        }
+  .mat-snav {
+    width: 1322px;
+
+    .map-header-div {
+      display: flex;
+      justify-content: space-between;
+
+      .map-header {
+        flex: 1 1 auto;
+        font-family: var(--application-primary-font-regular);
       }
-  
-      .map-view-container {
-        background: #202C33;
-        border-radius: 8px;
-        padding: 12px;
-        height: 690px;
-  
-        .geofence-map {
-          margin-top: 12px;
-          padding: 10px 12px 12px;
-          width: 100%;
-          float: left;
-          height: 600px;
-        }
+
+      .map-close-btn {
+        float: right;
+        top: 0;
+        margin-bottom: 6px;
       }
     }
+
+    .map-view-container {
+      background: #202C33;
+      border-radius: 8px;
+      padding: 12px;
+      height: 690px;
+
+      .geofence-map {
+        margin-top: 12px;
+        padding: 10px 12px 12px;
+        width: 100%;
+        float: left;
+        height: 600px;
+      }
+    }
+  }
 }
 
 .disabled-delete-icon {
@@ -514,11 +520,11 @@
   display: none;
 }
 
-.trip-filter-icon{
-  width: 40px;          
-  height: 31px; 
+.trip-filter-icon {
+  width: 40px;
+  height: 31px;
 }
 
-.page-container-top{
-  border-top: 1px solid  #6D6E7066;
+.page-container-top {
+  border-top: 1px solid #6D6E7066;
 }

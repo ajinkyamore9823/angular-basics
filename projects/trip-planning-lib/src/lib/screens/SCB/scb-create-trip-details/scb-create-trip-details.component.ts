@@ -905,6 +905,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
     this.tripManagementResourceService.bookWashingCenterUsingPOST(requestBody).subscribe(res => {
       console.log(res);
+      this.getTripDetailsByTripId(this.data.tripId);
       this.washingBookingSuccessPopup();
     });
   }
