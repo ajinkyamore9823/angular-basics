@@ -206,11 +206,16 @@
                 <div class="poi-gray-text">Address: {{item.position.location}}</div>
                 <div class="poi-gray-text">Time: {{item.timing}}</div>
                 <div class="poi-gray-text">Tariff: {{item.tariff}}</div>
-                <div class="poi-gray-text slot-margin">Available Slots: {{item.availableSlots}}</div>
+                <div class="poi-gray-text slot-margin" *ngIf="!item?.bookedSlots?.length">Available Slots:
+                  {{item.availableSlots}}</div>
+                <div *ngIf="item?.bookedSlots?.length" class="poi-gray-text slot-margin">Booked Slots:
+                  {{item.bookedSlots[0]}}</div>
                 <div class="poi-btn">
                   <button class="poi-book-btn" [disabled]="item?.bookedSlots?.length"
                     (click)="openWashingConfirmationPopup(item)"> Book </button>
                 </div>
+
+
               </div>
             </div>
 
@@ -220,7 +225,10 @@
                 <div class="poi-gray-text">Address: {{item.position.location}}</div>
                 <div class="poi-gray-text">Time: {{item.timing}}</div>
                 <div class="poi-gray-text">Tariff: {{item.tariff}}</div>
-                <div class="poi-gray-text slot-margin">Available Slots: {{item.availableSlots}}</div>
+                <div class="poi-gray-text slot-margin" *ngIf="!item?.bookedSlots?.length">Available Slots:
+                  {{item.availableSlots}}</div>
+                <div class="poi-gray-text slot-margin" *ngIf="item?.bookedSlots?.length">Booked Slots:
+                  {{item.bookedSlots[0]}}</div>
                 <!-- <div class="poi-btn">
                   <button class="poi-book-btn" (click)="openWashingConfirmationPopup(item)"> Book </button>
                 </div> -->
@@ -231,9 +239,9 @@
               <div class="poi-item-outer-div">
                 <div class="poi-name">{{item.name}}</div>
                 <div class="poi-gray-text">Address: {{item.position.location}}</div>
-                <div class="poi-gray-text">Time: {{item.timing}}</div>
+                <!-- <div class="poi-gray-text">Time: {{item.timing}}</div>
                 <div class="poi-gray-text">Tariff: {{item.tariff}}</div>
-                <div class="poi-gray-text slot-margin">Available Slots: {{item.availableSlots}}</div>
+                <div class="poi-gray-text slot-margin">Available Slots: {{item.availableSlots}}</div> -->
                 <!-- <div class="poi-btn">
                   <button class="poi-book-btn"
                     (click)="openWashingConfirmationPopup()"> Book </button>
@@ -277,7 +285,8 @@
                 </p>
               </div>
               <div *ngIf="isCetificateAvailable">
-                <h3 class="mb-1 uploadContent">Drag and drop here, or <a (click)="onUploadClicked()">Browse</a> your file</h3>
+                <h3 class="mb-1 uploadContent">Drag and drop here, or <a (click)="onUploadClicked()">Browse</a> your
+                  file</h3>
                 <p class="dragDropcontent" (click)="onUploadClicked()">
                   here replace existing file
                 </p>
@@ -389,13 +398,17 @@
       <div class="popup-body-text">
         Tariff : {{selectedPoint?.tariff}}
       </div>
-      <div class="popup-body-text scb-m-t-10">
+      <div *ngIf="!selectedPoint?.bookedSlots.length" class="popup-body-text scb-m-t-10">
         Available Slots
       </div>
-      <div class="available-slots-div">
-        <span class="popup-body-text" *ngFor="let item of selectedPoint?.availableSlots; let i = index; let last = last">
+      <div *ngIf="!selectedPoint?.bookedSlots.length" class="available-slots-div">
+        <span class="popup-body-text"
+          *ngFor="let item of selectedPoint?.availableSlots; let i = index; let last = last">
           <span>{{item}}</span> <span *ngIf="!last">, </span>
         </span>
+      </div>
+      <div *ngIf="selectedPoint?.bookedSlots.length" class="popup-body-text scb-m-t-10">
+        Booked Slots : {{selectedPoint?.bookedSlots[0]}}
       </div>
 
     </div>
@@ -422,14 +435,17 @@
 
       <div class="scb-book-button-top-container">
         <div>
-          <div class="popup-body-text scb-m-t-10">
+          <div *ngIf="!selectedPoint?.bookedSlots.length" class="popup-body-text scb-m-t-10">
             Available Slots
           </div>
-          <div class="available-slots-div">
+          <div *ngIf="!selectedPoint?.bookedSlots.length" class="available-slots-div">
             <span class="popup-body-text"
               *ngFor="let item of selectedPoint?.availableSlots; let i = index; let last = last">
               <span>{{item}}</span> <span *ngIf="!last">, </span>
             </span>
+          </div>
+          <div *ngIf="selectedPoint?.bookedSlots.length" class="popup-body-text scb-m-t-10">
+            Booked Slots : {{selectedPoint?.bookedSlots[0]}}
           </div>
         </div>
         <div>
