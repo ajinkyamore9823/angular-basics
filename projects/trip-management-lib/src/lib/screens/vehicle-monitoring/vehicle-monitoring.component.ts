@@ -2309,6 +2309,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.tabsComp.onClick(this.ON_GOING_TRIPS); 
   }
 
+  onPlanningClick(){
+    this.router.navigate(
+      ['/screens/driver-mgmt/tms-dashboard/' + this.selectedVehicle?.vin],
+      { queryParams: { vehicleId: this.selectedVehicle.vehicleId } }
+    );
+  }
+
 
   // get OTA updates 
   getOtaUpdateStatus() {
