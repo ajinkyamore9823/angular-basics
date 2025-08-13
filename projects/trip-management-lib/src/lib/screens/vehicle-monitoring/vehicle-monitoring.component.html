@@ -292,7 +292,7 @@
                         <span class="card-span">Route Planned </span>
                         <div class="card-value-div"> {{routePlanned}} </div>
                         <div class="card-btn-div">
-                          <span [routerLink]="['/screens/driver-mgmt/tms-dashboard/', selectedVehicle?.vin]" class="card-btn-span">
+                          <span (click)="onPlanningClick()" class="card-btn-span">
                             Route Planning ({{routePlanned}})
                           </span> | 
                           <span class="card-btn-span" (click)="onGoingTrips()">On Going Trips ({{routeOngoing}})</span>

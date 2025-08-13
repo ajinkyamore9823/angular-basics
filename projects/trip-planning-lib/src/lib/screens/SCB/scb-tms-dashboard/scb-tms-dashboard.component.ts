@@ -66,7 +66,7 @@ export class ScbTmsDashboardComponent implements OnInit, OnDestroy {
   public selectedDropData;
   public activeSlide = '';
   selectedVehicle;
-
+  vehicleId;
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
   tripDistance;
@@ -98,6 +98,9 @@ export class ScbTmsDashboardComponent implements OnInit, OnDestroy {
             this.ngxSpinnerService.show();
             this.getAllTrips();
           }
+        });
+        this.router.queryParams.subscribe(params => {
+          this.vehicleId = params['vehicleId'];
         });
       }
     });
@@ -217,9 +220,12 @@ export class ScbTmsDashboardComponent implements OnInit, OnDestroy {
     //   return false;
     // }
 
+
     this.route.navigate(
-      ['/screens/driver-mgmt/tms-create-trip-details/' + this.selectedVehicle + '/' + row?.tripId]
+      ['/screens/driver-mgmt/tms-create-trip-details/' + this.selectedVehicle + '/' + row?.tripId],
+      { queryParams: { vehicleId: this.vehicleId } }
     );
+
   }
 
   public onDeleteClick(row) {

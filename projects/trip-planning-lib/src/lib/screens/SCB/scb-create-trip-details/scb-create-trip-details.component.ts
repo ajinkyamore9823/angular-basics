@@ -178,9 +178,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
             this.getTripDetailsByTripId(this.data.tripId);
             this.getDriverList();
             this.getCertificates();
-            if (this.isEditMode) {
-              this.getVehicleCondition();
-            }
+            this.getVehicleCondition();
             // this.initiateMap();
           }
         });
@@ -307,7 +305,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     let stops = [];
     this.stopsArr.forEach((stop, index) => {
       stops.push(new Atlas.data.Feature(new Atlas.data.Point([parseFloat(stop.position.lon), parseFloat(stop.position.lat)]), {
-        title: this.translateService.instant(this.STOP) + (index + 1),
+        // title: this.translateService.instant(this.STOP) + (index + 1),
         // icon: "pin-red"
       }));
 
@@ -596,7 +594,8 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       );
     } else {
       this.router.navigate(
-        ['/screens/driver-mgmt/tms-dashboard/' + this.data.vin]
+        ['/screens/driver-mgmt/tms-dashboard/' + this.data.vin],
+        { queryParams: { vehicleId: this.vehicleId } }
       );
     }
   }
