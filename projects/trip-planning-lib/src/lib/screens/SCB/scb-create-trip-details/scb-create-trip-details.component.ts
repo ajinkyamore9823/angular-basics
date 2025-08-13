@@ -761,7 +761,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       data: {
         routeName: item.name,
         address: item.address.location,
-        timeSlot: item.availableSlots[0],
+        timeSlot: item.allocatedSlots[0],
         service: item.type,
         teriff: item.tariff
       },
@@ -899,7 +899,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       "poiId": selectedPoint.id,
       "service": selectedPoint.type,
       "tariff": selectedPoint.tariff,
-      "timeslot": selectedPoint.availableSlots[0],
+      "timeslot": selectedPoint.allocatedSlots[0],
       "tripId": this.data.tripId
     }
 
