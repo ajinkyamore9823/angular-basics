@@ -178,7 +178,9 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
             this.getTripDetailsByTripId(this.data.tripId);
             this.getDriverList();
             this.getCertificates();
-            this.getVehicleCondition();
+            if (this.isEditMode) {
+              this.getVehicleCondition();
+            }
             // this.initiateMap();
           }
         });
@@ -234,7 +236,9 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       this.crateRoute();
       this.AddMarkers(this.selectedPickupData, 'start-pin');
       this.AddMarkers(this.selectedDropData, 'dest-pin');
-      this.AddMarkers(this.vehicleCurrentLocation, 'current-location')
+      if (this.isEditMode) {
+        this.AddMarkers(this.vehicleCurrentLocation, 'current-location')
+      }
 
       this.addPoiIntoMap();
       this.addWashingCenterIntoMap();
@@ -901,6 +905,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
     this.tripManagementResourceService.bookWashingCenterUsingPOST(requestBody).subscribe(res => {
       console.log(res);
+      this.getTripDetailsByTripId(this.data.tripId);
       this.washingBookingSuccessPopup();
     });
   }
