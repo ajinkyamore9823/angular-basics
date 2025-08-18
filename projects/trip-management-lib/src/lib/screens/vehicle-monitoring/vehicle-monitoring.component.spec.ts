@@ -7,7 +7,7 @@ import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router'
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { RouterTestingModule } from '@angular/router/testing';
-import { BlobFileResourceService, DeviceUpdateResourceService, FleetResourceService, NearRealTimeDeviceLogsResourceService, PackageVersionResourceService, TrackDeviceControllerService, TrackVehicleControllerService, VehicleResourceService } from 'api-lib';
+import { BlobFileResourceService, DeviceUpdateResourceService, FleetResourceService, NearRealTimeDeviceLogsResourceService, PackageVersionResourceService, TrackDeviceControllerService, TrackVehicleControllerService, VehicleCampaignResourceService, VehicleResourceService } from 'api-lib';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { RxStompService } from '../../service/rx-stomp.service';
 import { HttpClient } from '@angular/common/http';
@@ -84,6 +84,15 @@ describe('VehicleMonitoringComponent', () => {
     "model": 'Mustang',
     "fuelTypeName": 'Petrol',
   };
+
+  const otaUpdateStatus = {
+    "lastOTACampaign": null,
+    "activeOTACampaigns": [{
+      "campaignTitle": "Test_Campaign_3966",
+      "updateStatus": "UPDATE_AVAILABLE",
+      "statusOn": "2025-05-05T07:03:05.000+0000"
+    }]
+  }
 
   const vehicleData = { vin: '1F9VZ23S9A5903540' };
 
@@ -198,6 +207,10 @@ describe('VehicleMonitoringComponent', () => {
       getResolutionByVinUsingGET:(customerId) => ({ subscribe: (callback) => callback(resolutionResponse) }),
     });
 
+    const vehicleCampaignResourceServiceStub = () => ({
+      getVehicleIdListUsingGET:(vehicleId) => ({ subscribe: (callback) => callback(otaUpdateStatus) }),
+    });
+
     const trackDeviceControllerServiceStub = () => ({
       subscribeByTopicUsingPUT: arg => ({ subscribe: f => f({}) }),
       unSubscribeByTopicUsingPUT: arg => ({ subscribe: f => f({}) }),
@@ -279,22 +292,23 @@ describe('VehicleMonitoringComponent', () => {
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       declarations: [VehicleMonitoringComponent],
       imports: [MatDialogModule,RouterTestingModule,TranslateModule.forRoot(),HttpClientTestingModule],
-      providers: [ 
+      providers: [
         { provide: IntercomService, useFactory: intercomServiceStub },
         PackageVersionResourceService,
         { provide: VehicleResourceService, useFactory: vehicleResourceServiceStub },
-        { provide: TrackVehicleControllerService, useFactory:trackVehicleControllerServiceStub},
-        { provide: TrackDeviceControllerService, useFactory: trackDeviceControllerServiceStub},
-        { provide:BlobFileResourceService,useFactory:blobFileResourceServiceStub},     
-        { provide: NearRealTimeDeviceLogsResourceService, useFactory:nearRealTimeDeviceLogsResourceService},                                                                 
-        { provide:DeviceUpdateResourceService, useFactory:deviceUpdateResourceServiceStub},
-        { provide: FleetResourceService, useFactory: fleetResourceServiceStub},
-        { provide: RxStompService, useFactory: rxStompServiceStub},
+        { provide: TrackVehicleControllerService, useFactory: trackVehicleControllerServiceStub },
+        { provide: TrackDeviceControllerService, useFactory: trackDeviceControllerServiceStub },
+        { provide: BlobFileResourceService, useFactory: blobFileResourceServiceStub },
+        { provide: NearRealTimeDeviceLogsResourceService, useFactory: nearRealTimeDeviceLogsResourceService },
+        { provide: DeviceUpdateResourceService, useFactory: deviceUpdateResourceServiceStub },
+        { provide: FleetResourceService, useFactory: fleetResourceServiceStub },
+        { provide: RxStompService, useFactory: rxStompServiceStub },
         { provide: MatDialog, useFactory: matDialogStub },
         { provide: ActivatedRoute, useFactory: activatedRouteStub },
         { provide: Router, useFactory: routerStub },
-        { provide: HttpClient,useFactory: httpClientStub},
-        TranslateService]
+        { provide: HttpClient, useFactory: httpClientStub },
+        TranslateService,
+        { provide: VehicleCampaignResourceService, useFactory: vehicleCampaignResourceServiceStub }]
     });
     fixture = TestBed.createComponent(VehicleMonitoringComponent);
     component = fixture.componentInstance;
@@ -1920,6 +1934,7 @@ describe('VehicleMonitoringComponent', () => {
         {} as FleetResourceService,
         {} as HttpClient,
         translateService,
+        {} as VehicleCampaignResourceService
       );
     });
   
@@ -2007,7 +2022,8 @@ describe('VehicleMonitoringComponent', () => {
         {} as Router,
         {} as FleetResourceService,
         {} as HttpClient,
-        {} as TranslateService
+        {} as TranslateService,
+        {} as VehicleCampaignResourceService
       );
   
       spyOn(component, 'getToFromDates');
