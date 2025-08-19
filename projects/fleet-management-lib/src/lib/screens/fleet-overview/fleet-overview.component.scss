@@ -664,9 +664,10 @@
   height: 340px;
   background-color: var(--application-background-color-layer-3);
   border-radius: 5px;
-  flex: 0 0 calc(50% - 10px);
+  // flex: 0 0 calc(50% - 10px);
   // width: calc(50% - 20px);
-  display: grid;
+  // display: grid;
+  width: calc(50% - 10px);
 }
 
 .chart-5 {
