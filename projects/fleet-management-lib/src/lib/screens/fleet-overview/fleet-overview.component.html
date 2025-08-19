@@ -14,12 +14,6 @@
 
         <div class="submain-1">
           <div class="top">{{fleetList?.length ? ('FLEET_MANAGEMENT.DASHBOARD.OVERVIEW' | translate) : ('FLEET_MANAGEMENT.DASHBOARD.NO_FLEET_DATA' | translate)}}</div>
-          <div class="map">
-            <div class="map-text">{{'FLEET_MANAGEMENT.DASHBOARD.CHECK_VEHICLES_ON_MAP' | translate}}</div>
-            <div class="map-container-ota-group">
-              <div id="geoFenceMap"></div>
-            </div>
-          </div>
           <div class="total">
             <div class="total-inner">
               <div class="vehicles-text">{{'FLEET_MANAGEMENT.DASHBOARD.TOTAL_VEHICLES' | translate}}</div>
@@ -154,6 +148,12 @@
             </div>
 
           </div>
+          <div class="map">
+            <div class="map-text">{{'FLEET_MANAGEMENT.DASHBOARD.CHECK_VEHICLES_ON_MAP' | translate}}</div>
+            <div class="map-container-ota-group">
+              <div id="geoFenceMap"></div>
+            </div>
+          </div>
         </div>
 
         <div class="sub-main-2">
@@ -270,75 +270,77 @@
       </div>
     </div>
 
-
-    <div class="sub-1">
-      <div class="top"> {{'FLEET_MANAGEMENT.DASHBOARD.QUICK_LINKS' | translate}} </div>
-      <div class="container1">
-        <div class="list-item">
-          <ng-container *ngIf="quickLinks.length > 0">
-            <div *ngFor="let link of quickLinks" class="row links-container">
-              <div class="col-md-8 list-heading" [routerLink]="[link.pathUrl]">
-                {{link.displayName | translate}}
-              </div>
-              <div class="link-position" [routerLink]="['/screens/vehicle-mgmt/vehicle-geofence']">
-              <img class="link-icon"
-                src="../../../assets/img/icon/logout.svg"
-                mattooltip="Redirect to Vehicle Geofence" mattooltipposition="right" mattooltiphidedelay="200">
-              </div>
-            </div>
-          </ng-container>
-          <ng-container *ngIf="quickLinks.length === 0">
-            <span class="no_links_status">
-              {{'FLEET_MANAGEMENT.DASHBOARD.NO_LINKS_AVAILABLE' | translate}}
-            </span>
-          </ng-container>
-        </div>
-      </div>
-    
-    </div>
-
-
-    <div class="rightCompo alert-box">
-      <div class="top alert-box-heading">{{'FLEET_MANAGEMENT.DASHBOARD.ALERTS_AND_NOTIFICATIONS' | translate}}</div>
-      <div *ngIf="isAlertsAvailable">
-        <div *ngFor="let item of faultDataList">
-          
-            <div class="card-border">
-              <div class="row pointer-div" [routerLink]="['/screens/vehicle-mgmt/vehicle-monitoring',item.vin, selectedFleet?.fleetId]"
-                [ngClass]="item.severity === 'MEDIUM' || item.severity === 'LOW' ? 'border-yellow': 'border-red' ">
-                <div class="col-md-11">
-                  <div class="resolution-class">
-                    {{item?.resolution[0] || 'Visit service station'}}
-                  </div>
-                  <div class="fault-description">
-                    {{item?.severity || 'HIGH'}} - {{item?.reasonCode}} - {{item?.description}}
-                  </div>
-                  <div class="vin-fault">
-                    {{'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_VIN' | translate}} #{{item?.vin}}
-                  </div>
+    <div class="right-sidebar right-section">
+      <div class="sub-1">
+        <div class="top"> {{'FLEET_MANAGEMENT.DASHBOARD.QUICK_LINKS' | translate}} </div>
+        <div class="container1">
+          <div class="list-item">
+            <ng-container *ngIf="quickLinks.length > 0">
+              <div *ngFor="let link of quickLinks" class="row links-container">
+                <div class="col-md-8 list-heading" [routerLink]="[link.pathUrl]">
+                  {{link.displayName | translate}}
                 </div>
-                <mat-icon class="mx-1 custom-arrow"> chevron_right</mat-icon>
+                <div class="link-position" [routerLink]="['/screens/vehicle-mgmt/vehicle-geofence']">
+                <img class="link-icon"
+                  src="../../../assets/img/icon/logout.svg"
+                  mattooltip="Redirect to Vehicle Geofence" mattooltipposition="right" mattooltiphidedelay="200">
+                </div>
               </div>
-            </div>
-          
-        </div>
-      </div>
-
-
-      <div class="card-border" *ngIf="!isAlertsAvailable">
-        <div class="row" [ngClass]="'border-red'">
-          <div class="col-md-11">
-            <div class="fault-description p-top-15">
-              {{'FLEET_MANAGEMENT.DASHBOARD.NO_ALERTS_AND_NOTIFICATIONS_FOUND' | translate}}
-            </div>
-
+            </ng-container>
+            <ng-container *ngIf="quickLinks.length === 0">
+              <span class="no_links_status">
+                {{'FLEET_MANAGEMENT.DASHBOARD.NO_LINKS_AVAILABLE' | translate}}
+              </span>
+            </ng-container>
           </div>
         </div>
+      
       </div>
 
 
+      <div class="rightCompo alert-box">
+        <div class="top alert-box-heading">{{'FLEET_MANAGEMENT.DASHBOARD.ALERTS_AND_NOTIFICATIONS' | translate}}</div>
+        <div *ngIf="isAlertsAvailable">
+          <div *ngFor="let item of faultDataList">
+            
+              <div class="card-border">
+                <div class="row pointer-div" [routerLink]="['/screens/vehicle-mgmt/vehicle-monitoring',item.vin, selectedFleet?.fleetId]"
+                  [ngClass]="item.severity === 'MEDIUM' || item.severity === 'LOW' ? 'border-yellow': 'border-red' ">
+                  <div class="col-md-11">
+                    <div class="resolution-class">
+                      {{item?.resolution[0] || 'Visit service station'}}
+                    </div>
+                    <div class="fault-description">
+                      {{item?.severity || 'HIGH'}} - {{item?.reasonCode}} - {{item?.description}}
+                    </div>
+                    <div class="vin-fault">
+                      {{'FLEET_MANAGEMENT.DASHBOARD.VEHICLE_VIN' | translate}} #{{item?.vin}}
+                    </div>
+                  </div>
+                  <mat-icon class="mx-1 custom-arrow"> chevron_right</mat-icon>
+                </div>
+              </div>
+            
+          </div>
+        </div>
 
+
+        <div class="card-border" *ngIf="!isAlertsAvailable">
+          <div class="row" [ngClass]="'border-red'">
+            <div class="col-md-11">
+              <div class="fault-description p-top-15">
+                {{'FLEET_MANAGEMENT.DASHBOARD.NO_ALERTS_AND_NOTIFICATIONS_FOUND' | translate}}
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+
+
+      </div>
     </div>
+    
   </div>
 
 
