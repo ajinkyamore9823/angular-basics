@@ -1665,6 +1665,7 @@
         "ROUTE_NAME_BREADCRUMB": "Gestión de conductores > Planificación de rutas > Panel de ruta > ",
         "ROUTE_DASH_BREADCRUMB": "Gestión de conductores > Planificación de rutas > Panel de ruta > ",
         "EDIT_VEHICLE_BREADCRUMB":"> Editar ruta: vehículos y conductores",
+        "VEHICLE_HEALTH_STATUS" : "Fleet Overview > Trailer Health Summary",
         "BACK": "Atrás",
         "UPDATE": "Actualizar",
         "ROUTE_NAME": "Nombre de la ruta",

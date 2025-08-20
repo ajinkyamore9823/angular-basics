@@ -1546,6 +1546,7 @@
         "ROUTE_NAME_BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Tableau de bord des itinéraires > ",
         "ROUTE_DASH_BREADCRUMB": "Gestion des pilotes > Planification d'itinéraire > Tableau de bord des itinéraires > ",
         "EDIT_VEHICLE_BREADCRUMB":"> Modifier l'itinéraire : véhicules et conducteurs",
+        "VEHICLE_HEALTH_STATUS" : "Fleet Overview > Trailer Health Summary",
         "BACK": "Retour",
         "UPDATE": "Mettre à jour",
         "ROUTE_NAME": "Nom de l'itinéraire",

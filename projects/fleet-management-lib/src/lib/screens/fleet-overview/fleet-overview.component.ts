@@ -8,6 +8,7 @@ import { ConfirmationPopupComponent } from '../../components/confirmation-popup/
 import { SuccessPopupComponent } from '../../components/success-popup/success-popup.component';
 import { IQuickLinksData } from 'api-lib/model/iQuickLinksData';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { Router } from '@angular/router';
 
 declare let FullscreenControl;
 @Component({
@@ -96,9 +97,10 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
     private intercom: IntercomService,
     private dialog: MatDialog,
     private fleetResourceService: FleetResourceService,
-    private changeDetectorRef:ChangeDetectorRef,
+    private changeDetectorRef: ChangeDetectorRef,
     private userResourceService: UserResourceService,
-  private ngxSpinnerService:NgxSpinnerService) {
+    private ngxSpinnerService: NgxSpinnerService,
+    private router: Router) {
 
   }
 
@@ -750,5 +752,9 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
       // Return percentage as a number with 2 decimal places
       return parseFloat(percent.toFixed(2));
     }
+  }
+
+  viewAllTrailers() {
+    this.router.navigate(['/screens/driver-mgmt/trailer-health-status']);
   }
 }
