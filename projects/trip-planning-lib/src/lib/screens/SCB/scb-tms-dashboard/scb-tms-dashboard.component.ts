@@ -199,7 +199,7 @@ export class ScbTmsDashboardComponent implements OnInit, OnDestroy {
 
   getColorClass(value) {
     switch (value) {
-      case 'Completed': {
+      case 'Completed': { 
         return 'color-green';
       }
       case 'In-Progress': {
