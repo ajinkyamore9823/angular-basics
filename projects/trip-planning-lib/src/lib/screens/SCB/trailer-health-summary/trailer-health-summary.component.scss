@@ -1,10 +1,15 @@
 .trailer-health-status {
   padding: 15px 20px;
 
+  .maintenance-title {
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
   .table-section,
   .health-status-progress-section {
     background-color: var(--application-background-color-layer-6);
-    padding: 15px;
+    padding: 20px 15px;
     margin-top: 20px;
     border-radius: 10px;
   }
@@ -65,6 +70,20 @@
       align-items: center;
       justify-content: center;
       flex-direction: column;
+      border-right: 1px solid rgba(109, 110, 112, .4);
+
+      p {
+        font-size: 15px;
+        color: var(--application-table-content-text-color);
+        margin-top: 20px;
+      }
+
+      h3 {
+        font-size: 60px;
+        line-height: normal;
+        color: var(--application-table-content-text-color);
+        font-family: var(--application-primary-font-medium);
+      }
     }
 
     .trailer-health-status {
@@ -73,21 +92,157 @@
 
   }
 
-
-
-  .progress-bar-up-to-date {
-    background-color: #239237;
+  .progress {
+    margin-top: 10px;
+    height: 9px;
+    background-color: #546271;
   }
 
-  .progress-bar-scheduled {
-    background-color: #0096E5;
+
+  .progress-bar-critical {
+    background-color: #DF1E16;
   }
 
-  .progress-bar-due {
+  .progress-bar-attention {
     background-color: #FFA400;
   }
 
-  .progress-bar-over-due {
-    background-color: #DF1E16;
+  .progress-bar-good {
+    background-color: #239237;
+  }
+
+  .progress-bar-no-data {
+    background-color: #546271;
+  }
+
+  .header-title {
+    color: #FFF;
+    font-family: var(--application-primary-font-medium);
+    font-size: 14px;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  .header-filter-icon {
+    cursor: pointer;
+    position: relative;
+    left: 25px;
+    top: 4px;
+  }
+
+  .vehicle-status {
+    display: flex;
+    padding: 0px;
+    margin-top: 25px;
+
+    .vehicle-status-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      color: #fff;
+      font-family: sans-serif;
+      gap: 4px;
+      border-right: 1px solid rgba(109, 110, 112, .4);
+      margin-right: 20px;
+
+      .vehicle-status-count {
+        font-size: 28px;
+        font-family: var(--application-primary-font-medium);
+        margin-bottom: 5px;
+      }
+
+      .vehicle-status-text {
+        font-size: 15px;
+        color: #BBBDC0;
+        font-family: var(--application-primary-font-regular);
+      }
+    }
+
+    .vehicle-status-section:last-child {
+      border-right: none;
+    }
+  }
+
+  .draw-circle {
+    display: inline-block;
+    height: 14px;
+    width: 14px;
+    margin-right: 15px;
+    border-radius: 50%;
+  }
+
+  .color-green {
+    background-color: #239237;
+  }
+
+  .color-blue {
+    background-color: #0676ED;
+  }
+
+  .color-yellow {
+    background-color: #ffa400;
+  }
+
+  .color-red {
+    background-color: #df1e16;
+  }
+}
+
+
+.trailer-dropdown.select-dropdown-for-path {
+  min-width: 250px;
+
+  .select-max-2-div {
+    font-size: 16px;
+    padding: 12px 20px;
+    border-bottom: 1px solid #636465;
+    opacity: 0.5;
+  }
+
+  .select-options-for-path-drop {
+    display: flex;
+    flex-direction: column;
+    max-height: 250px;
+    overflow: auto;
+  }
+
+  .hide-value {
+    display: none;
+  }
+
+  .drop-option-checkbox {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--header-6-d-6-e-7040, rgba(109, 110, 112, 0.40));
+    font-size: 16px;
+    width: 100% !important;
+  }
+
+  .analysis-search-wrapper {
+    position: relative;
+    padding: 20px 20px 12px 20px;
+  }
+
+  .dropdown-search-icon {
+    position: absolute;
+    top: 35px;
+    right: 33px;
+    height: 16px;
+    width: 16px;
+  }
+
+  .search-fake-dropdown {
+    padding-right: 35px;
+  }
+
+  .dropdown-reset-btn {
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+    column-gap: 12px;
+  }
+
+  .analysis-round-btn {
+    border-radius: 20px;
   }
 }

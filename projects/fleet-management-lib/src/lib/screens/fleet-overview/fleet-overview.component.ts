@@ -682,7 +682,8 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
 
   getVehicleStatusData() {
     this.fleetResourceService.getAllVehicleHealthByFleetIdUsingGET(this.selectedFleet.fleetId).subscribe(res => {
-
+      console.log('res.',res);
+      
       this.vehicleStatusActive = res.vehicleStatusParam?.activeDuty;
       this.vehicleStatusAvailableForDuty = res.vehicleStatusParam?.availableForDuty;
       this.vehicleStatusNotAvailable = res.vehicleStatusParam?.notAvailableForDuty;

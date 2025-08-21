@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, Input, OnChanges, SimpleChanges, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -82,10 +82,64 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   totalTrips: number = 0;
   vehicleId: any;
   selectedFleet: any;
-  maintenanceUpToDate = 10;
-  maintenanceScheduled = 12
-  maintenanceDue = 15;
-  maintenanceOverDue = 25;
+  criticalData = 0;
+  attentionData = 0;
+  goodData = 0;
+  noData = 0;
+
+  searchKeyForVehicleHealth;
+  searchKeyForVehicleCondition;
+  showNoResultsvehicleHealth = false;
+  vehicleHealthArray = [];
+  vehicleHealthSelectedCache = [];
+  vehicleConditionSelectedCache = [];
+  vehicleConditionArray = [];
+
+  // To-Do remove once actual api integration done
+  dummyResponse = [
+    {
+      vin:'WSM000003SV024301',
+      registrationNo: 'DU FM 808',
+      vehicleHealth: 'Good',
+      vehicleCondition: 'OTA updates,DTC',
+      timestamp: '18 Aug 2025, 09:30 PM'
+    },
+    {
+      vin:'WSM000003SV024301',
+      registrationNo: 'DU FM 808',
+      vehicleHealth: 'Critical',
+      vehicleCondition: 'OTA updates,DTC',
+      timestamp: '18 Aug 2025, 09:30 PM'
+    },
+    {
+      vin:'WSM000003SV024301',
+      registrationNo: 'DU FM 808',
+      vehicleHealth: 'Attention',
+      vehicleCondition: 'OTA updates,DTC',
+      timestamp: '18 Aug 2025, 09:30 PM'
+    },
+    {
+      vin:'WSM000003SV024301',
+      registrationNo: 'DU FM 808',
+      vehicleHealth: 'Good',
+      vehicleCondition: 'OTA updates,DTC',
+      timestamp: '18 Aug 2025, 09:30 PM'
+    },
+    {
+      vin:'WSM000003SV024301',
+      registrationNo: 'DU FM 808',
+      vehicleHealth: 'Critical',
+      vehicleCondition: 'OTA updates,DTC',
+      timestamp: '18 Aug 2025, 09:30 PM'
+    },
+    {
+      vin:'WSM000003SV024301',
+      registrationNo: 'DU FM 808',
+      vehicleHealth: 'Attention',
+      vehicleCondition: 'OTA updates,DTC',
+      timestamp: '18 Aug 2025, 09:30 PM'
+    },
+  ];
 
   constructor(
     private planTripControllerService: PlanTripControllerService,
@@ -94,7 +148,8 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
     private intercom: IntercomService,
     private translateService: TranslateService,
     private router: ActivatedRoute,
-    private ngxSpinnerService: NgxSpinnerService
+    private ngxSpinnerService: NgxSpinnerService,
+    private changeDetectorRef: ChangeDetectorRef,
   ) { }
 
   ngOnDestroy(): void {
@@ -112,11 +167,29 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
             this.vehicleId = this.selectedVehicleId;
             this.ngxSpinnerService.show();
             this.getAllTrips();
+            this.getVehicleHealthStatus();
+            this.generateFilterOptions();
           }
         });
       }
     });
   }
+
+  generateFilterOptions() {
+    this.vehicleHealthArray = [
+      { name: 'Critical', value: 'Critical', isSelected: false },
+      { name: 'Attention', value: 'Attention', isSelected: false },
+      { name: 'Good', value: 'Good', isSelected: false },
+    ];
+
+    this.vehicleConditionArray = [
+      { name: 'OTA Updates', value: 'OTA Updates', isSelected: false },
+      { name: 'DTC', value: 'DTC', isSelected: false },
+      { name: 'Washing Need', value: 'Washing Need', isSelected: false },
+      { name: 'Low Voltage', value: 'Low Voltage', isSelected: false }
+    ];
+  }
+
 
   ngOnChanges(changes: SimpleChanges): void {
     this.selectedVehicle = this.selectedVin;
@@ -130,8 +203,6 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
       ele['destination'] = ele.destPlaces[ele.destPlaces.length - 1];
       ele['location'] = ele.srcPlace.location;
     })
-
-
   }
 
 
@@ -145,7 +216,6 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
       this.PAGES = this.paginatedRows.length;
       this.CURR_PAGE = 1;
     }
-
   }
 
   refreshData() {
@@ -157,13 +227,9 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
     this.refreshData()
     this.planTripControllerService.getAllPlanTripsBycustomerIdUsingGET(this.selectedCustomerId, 'INPROGRESS', this.selectedVin).subscribe((res) => {
       this.ngxSpinnerService.hide();
-      this.rows = res[0].tripDetails;
-      this.createArrayForTable();
+      this.rows = this.dummyResponse;
       this.createPagination();
-      this.updateTotalTripsCount();
     })
-
-
   }
 
   afterSelectingPageSize(event) {
@@ -183,11 +249,6 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
     this.CURR_PAGE = page;
   }
 
-
-  toggleExpandRow(row) {
-    this.table.rowDetail.toggleExpandRow(row);
-  }
-
   onDetailToggle(event) {
   }
 
@@ -195,196 +256,21 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
     this.route.navigateByUrl('/screens/driver-mgmt/assign-trip');
   }
 
-  // when user clicks on change driver link in perticular row
-  onDriverChange(row, innerRow) {
-    const reqData = {
-      vin: innerRow.vin,
-      makeAndModel: innerRow.make + ' ' + innerRow.model,
-      tripId: row.tripId
-    };
-    this.route.navigate(
-      ['/screens/driver-mgmt/assign-driver'],
-      { queryParams: reqData }
-    );
-  }
-
   getColorClass(value) {
     switch (value) {
-      case 'Completed': {
+      case 'Good': {
         return 'color-green';
       }
-      case 'In-Progress': {
-        return 'color-blue'
-      }
-      case 'Planned': {
+      case 'Attention': {
         return 'color-yellow'
       }
-      case 'Cancelled': {
+      case 'Critical': {
         return 'color-red'
       }
     }
   }
 
-  onEditClick(row) {
-    // if status is "In-Progress" or "Completed" then do not redirect user to edit page
-    // if (row?.tripStatus === 'In-Progress' || row?.tripStatus === 'Completed') {
-    //   return false;
-    // }
-
-    this.route.navigate(
-      ['/screens/driver-mgmt/tms-create-trip-details/' + this.selectedVehicle + '/' + row?.tripId],
-      { queryParams: { is_edit: true, vehicleId: this.vehicleId } }
-    );
-  }
-
   public onDeleteClick(row) {
-
-
-  }
-
-  public createRoute() {
-    //Use MapControlCredential to share authentication between a map control and the service module.
-    let pipeline = AtlasRest.MapsURL.newPipeline(new AtlasRest.MapControlCredential(this.allGeofenceMap));
-
-    //Construct the RouteURL object
-    let routeURL = new AtlasRest.RouteURL(pipeline);
-
-    //Wait until the map resources are ready.
-
-    let dataSource = new Atlas.source.DataSource();
-    this.allGeofenceMap.sources.add(dataSource);
-
-    //Create the GeoJSON objects which represent the start and end points of the route.
-    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedPickupData.lng, this.selectedPickupData.lat]),
-      {
-        // title: "Pune",
-        // icon: "pin-blue"
-      });
-
-    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([this.selectedDropData.lng, this.selectedDropData.lat]),
-      {
-        // title: "Pune",
-        // icon: "pin-round-blue"
-      });
-
-    //Add the data to the data source.
-    dataSource.add([startPoint, endPoint]);
-
-    //Create a layer for rendering the route line under the road labels.
-    this.allGeofenceMap.layers.add(new Atlas.layer.LineLayer(dataSource, null, {
-      strokeColor: '#2272B9',
-      strokeWidth: 5,
-      lineJoin: 'round',
-      lineCap: 'round'
-    }), 'labels');
-
-    //Create a layer for rendering the start and end points of the route as symbols.
-    this.allGeofenceMap.layers.add(new Atlas.layer.SymbolLayer(dataSource, null, {
-      iconOptions: {
-        image: ['get', 'icon'],
-        allowOverlap: true,
-        ignorePlacement: true
-      },
-      textOptions: {
-        textField: ['get', 'title'],
-        offset: [0, 1.2]
-      },
-      filter: ['any', ['==', ['geometry-type'], 'Point'], ['==', ['geometry-type'], 'MultiPoint']] //Only render Point or MultiPoints in this layer.
-    }));
-
-    //Get the coordnates of the start and end points.
-    let coordinates = [
-      startPoint.geometry.coordinates,
-      endPoint.geometry.coordinates
-    ];
-
-    //Calculate a route.
-    routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates).then((directions) => {
-      //Get the route data as GeoJSON and add it to the data source.
-      let data = directions.geojson.getFeatures();
-      dataSource.add(data);
-      const distanceInMeter = directions.routes[0].summary.lengthInMeters;
-      this.tripDistance = distanceInMeter / 1000;
-    });
-
-  }
-
-  // Load map 
-
-  public loadAllGeofenceMap(row) {
-
-    this.selectedPickupData = row.srcPlace;
-    this.selectedDropData = row.destination;
-
-    this.allGeofenceMap = new Atlas.Map('allgeofenceMap', {
-      center: [parseFloat(this.selectedPickupData.lng), parseFloat(this.selectedPickupData.lat)],
-      language: 'en-US',
-      view: 'Auto',
-      keyboardInteraction: true,
-      showFeedbackLink: false,
-      autoResize: true,
-      zoom: 5,
-      authOptions: {
-        authType: Atlas.AuthenticationType.subscriptionKey,
-        subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
-      }
-    });
-    this.allGeofenceMap.events.add('load', () => {
-      this.allGeofenceMap.controls.add(new Atlas.control.ZoomControl(), {
-        position: Atlas.ControlPosition.BottomRight
-      });
-      this.allGeofenceMap.controls.add(new FullscreenControl({
-        style: 'auto'
-      }), {
-        position: Atlas.ControlPosition.BottomRight
-      });
-    });
-    this.allGeofenceMap.events.add('ready', () => {
-      this.allGeofenceMap.markers.clear();
-      this.AddMarkers(this.selectedPickupData, 'Start Location');
-      this.AddMarkers(this.selectedDropData, 'Destination');
-      this.createRoute();
-    });
-  }
-
-  public AddMarkers(element, locationType) {
-    const markerColor = 'Blue';
-    let markers = new Atlas.HtmlMarker({
-      position: [element.lng, element.lat],
-      htmlContent: `<div><div class='pin active-marker'></div><div class='pulse'></div></div>`,
-      pixelOffset: [5, -18],
-      draggable: false,
-      popup: new Atlas.Popup({
-        content: `<div class="atlas-popup2">${locationType} : ${element.location} </div>`,
-        pixelOffset: [0, -30]
-      }),
-    });
-
-    this.allGeofenceMap.events.add('click', markers, () => {
-      this.onClickMarker();
-    });
-    this.allGeofenceMap.events.add('mouseover', markers, () => {
-      markers.togglePopup();
-    });
-    this.allGeofenceMap.markers.add(markers);
-  }
-
-
-  public onClickMarker() {
-    console.log('marker click');
-  }
-
-  public closeMap() {
-    // this.allGeofenceMap.popups.clear();
-    // this.allGeofenceMap.markers.clear();
-    // this.allGeofenceMap.sources.clear();
-    this.allGeofenceMap.clear();
-  }
-
-
-  // when user search trip by trip name
-  updateTotalTripsCount() {
-    this.totalTrips = this.rows.length;
   }
 
   updateSearchModel($event: string) {
@@ -414,38 +300,6 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
     }
   }
 
-  selectAll(event) {
-    const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
-    const visibleRows = Math.min(currentPageRows.length, this.selectedPageSize);
-
-
-    if (event.checked && this.selectedPageSize < currentPageRows.length) {
-      event.checked = false;
-    }
-
-    currentPageRows.forEach(row => {
-      if (row.tripStatus !== 'In-Progress') {
-        row.isSelected = event.checked;
-      }
-    });
-  }
-
-
-  isAllSelected() {
-    const currentPageRows = this.paginatedRows[this.CURR_PAGE - 1];
-    if (currentPageRows?.length) {
-      return currentPageRows?.filter(row => row.tripStatus !== 'In-Progress')?.every(row => row.isSelected);
-    } else {
-      return false;
-    }
-  }
-
-
-
-  public deleteSelectedTrips() {
-
-
-  }
 
   afterTabSelected(tab) {
     this.activeSlide = tab;
@@ -486,13 +340,14 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   }
 
   getPercent(type: number, returnType?: string): string | number {
-    const vinsLength = this.selectedFleet?.vins?.length || 0;
+    let vinsLength = this.selectedFleet?.vins?.length || 0;
+    vinsLength = 10;
     let percent = 0;
-  
+
     if (vinsLength > 0 && type != null) {
       percent = (type / vinsLength) * 100;
     }
-  
+
     if (returnType === 'per') {
       // Return percentage formatted as a string with 2 decimal places
       return percent.toFixed(2) + '%';
@@ -504,5 +359,55 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
 
   backToDashboard() { }
 
+  getVehicleHealthStatus() {
+    this.criticalData = 1;
+    this.attentionData = 3;
+    this.goodData = 2;
+    this.noData = 0;
+  }
+
+  onvehicleHealthMenuOpen() {
+    this.searchKeyForVehicleHealth = '';
+    this.vehicleHealthSelectedCache = JSON.parse(JSON.stringify(this.vehicleHealthArray));
+  }
+
+  onvehicleConditionMenuOpen() {
+    this.searchKeyForVehicleCondition = '';
+    this.vehicleConditionSelectedCache = JSON.parse(JSON.stringify(this.vehicleConditionArray));
+  }
+
+  getWidthOfDropdown(elementName) {
+    return document.getElementById(elementName).offsetWidth;
+  }
+
+  searchvehicleHealth(event) {
+    this.searchKeyForVehicleHealth = event;
+    if (!this.searchKeyForVehicleHealth || this.searchKeyForVehicleHealth.trim() === '') {
+      this.showNoResultsvehicleHealth = false;
+      this.resetvehicleHealthSearch();
+      return;
+    }
+
+    this.showNoResultsvehicleHealth = !this.vehicleHealthArray.some(item =>
+      item.name.toLowerCase().includes(this.searchKeyForVehicleHealth.toLowerCase())
+    );
+  }
+
+  resetvehicleHealthSearch() {
+    this.searchKeyForVehicleHealth = '';
+    this.showNoResultsvehicleHealth = false;
+
+    this.changeDetectorRef.detectChanges();
+  }
+
+  onvehicleHealthCheckboxChange(event, item) {
+    let ind = this.vehicleHealthSelectedCache.findIndex(ele => ele.value === item.value);
+    this.vehicleHealthSelectedCache[ind].isSelected = event.checked;
+  }
+
+  onvehicleConditionCheckboxChange(event, item) {
+    let ind = this.vehicleConditionSelectedCache.findIndex(ele => ele.value === item.value);
+    this.vehicleConditionSelectedCache[ind].isSelected = event.checked;
+  }
 
 }

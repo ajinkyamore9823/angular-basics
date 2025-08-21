@@ -24,42 +24,31 @@
       </div>
       <div class="trailer-health-status">
         <div class="maintenance-status">
-          <span class="maintenance-title">{{'FLEET_MANAGEMENT.DASHBOARD.MAINTENANCE_STATUS' | translate}}</span>
+          <span class="maintenance-title">Overall Trailers Health</span>
           <div class="progress">
-            <div class="progress-bar progress-bar-up-to-date" role="progressbar"
-              [ngStyle]="{'width': getPercent(maintenanceUpToDate,'per')}" aria-valuenow="15" aria-valuemin="0"
+            <div class="progress-bar progress-bar-critical" role="progressbar"
+              [ngStyle]="{'width': getPercent(criticalData,'per')}" aria-valuenow="15" aria-valuemin="0"
               aria-valuemax="100"></div>
-            <div class="progress-bar progress-bar-scheduled" role="progressbar"
-              [ngStyle]="{'width': getPercent(maintenanceScheduled,'per')}" aria-valuenow="30" aria-valuemin="0"
+            <div class="progress-bar progress-bar-attention" role="progressbar"
+              [ngStyle]="{'width': getPercent(attentionData,'per')}" aria-valuenow="30" aria-valuemin="0"
               aria-valuemax="100"></div>
-            <div class="progress-bar progress-bar-due" role="progressbar"
-              [ngStyle]="{'width': getPercent(maintenanceDue,'per')}" aria-valuenow="20" aria-valuemin="0"
+            <div class="progress-bar progress-bar-good" role="progressbar"
+              [ngStyle]="{'width': getPercent(goodData,'per')}" aria-valuenow="20" aria-valuemin="0"
               aria-valuemax="100"></div>
-            <div class="progress-bar progress-bar-over-due" role="progressbar"
-              [ngStyle]="{'width': getPercent(maintenanceOverDue,'per')}" aria-valuenow="30" aria-valuemin="0"
-              aria-valuemax="100"></div>
+            <div class="progress-bar progress-bar-no-data" role="progressbar"
+              [ngStyle]="{'width': getPercent(noData,'per')}" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">
+            </div>
           </div>
 
           <div class="vehicle-status">
             <div class="vehicle-status-section">
-              <div class="vehicle-status-inner">
-                <div class="vehicle-status-count">{{09}}</div>
+              <div class="vehicle-status-inner vehicle-status-inner-last">
+                <div class="vehicle-status-count">{{05}}</div>
                 <div class="vehicle-status-text">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(35, 146, 55)"
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(223, 30, 22)"
                     class="bi bi-circle-fill mr-2" viewBox="0 0 16 16">
                     <circle cx="6" cy="6" r="6" />
-                  </svg>{{'FLEET_MANAGEMENT.DASHBOARD.UP_TO_DATE' | translate}}
-                </div>
-              </div>
-            </div>
-            <div class="vehicle-status-section">
-              <div class="vehicle-status-inner">
-                <div class="vehicle-status-count">{{14}}</div>
-                <div class="vehicle-status-text">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(0, 150, 229)"
-                    class="bi bi-circle-fill mr-2" viewBox="0 0 16 16">
-                    <circle cx="6" cy="6" r="6" />
-                  </svg>{{'FLEET_MANAGEMENT.DASHBOARD.SCHEDULED' | translate}}
+                  </svg>Critical
                 </div>
               </div>
             </div>
@@ -70,18 +59,29 @@
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(255, 164, 0)"
                     class="bi bi-circle-fill mr-2" viewBox="0 0 16 16">
                     <circle cx="6" cy="6" r="6" />
-                  </svg>{{'FLEET_MANAGEMENT.DASHBOARD.MAINTENANCE_DUE' | translate}}
+                  </svg>Attention
                 </div>
               </div>
             </div>
             <div class="vehicle-status-section">
-              <div class="vehicle-status-inner vehicle-status-inner-last">
-                <div class="vehicle-status-count">{{05}}</div>
+              <div class="vehicle-status-inner">
+                <div class="vehicle-status-count">{{09}}</div>
                 <div class="vehicle-status-text">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(223, 30, 22)"
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(35, 146, 55)"
                     class="bi bi-circle-fill mr-2" viewBox="0 0 16 16">
                     <circle cx="6" cy="6" r="6" />
-                  </svg>{{'FLEET_MANAGEMENT.DASHBOARD.OVER_DUE' | translate}}
+                  </svg>Good
+                </div>
+              </div>
+            </div>
+            <div class="vehicle-status-section">
+              <div class="vehicle-status-inner">
+                <div class="vehicle-status-count">{{14}}</div>
+                <div class="vehicle-status-text">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(84, 98, 113)"
+                    class="bi bi-circle-fill mr-2" viewBox="0 0 16 16">
+                    <circle cx="6" cy="6" r="6" />
+                  </svg>No Data
                 </div>
               </div>
             </div>
@@ -108,75 +108,32 @@
 
               <ngx-datatable #myTable class="bootstrap" [rows]="paginatedRows[CURR_PAGE - 1]" [limit]="selectedPageSize"
                 [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
-                columnWidth="30px"
-                [messages]="{emptyMessage: ('ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.NO_PLANNED_TRIP' | translate)}">
+                columnWidth="30px" [messages]="{emptyMessage: 'No Data Available'}">
 
-                <ngx-datatable-row-detail [rowHeight]="'auto'" #myDetailRow (toggle)="onDetailToggle($event)">
-                  <ng-template let-row="row" let-expanded="expanded" ngx-datatable-row-detail-template>
-                    <div class="inner-table">
-
-                      <div class="view-all-btn">
-                        <span
-                          class="span-cursor">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.VIEW_ALL'|translate}}</span>
-                      </div>
-
-                      <ngx-datatable #innerTable class="bootstrap" [rows]="row.vehicleDriverMappings"
-                        [limit]="selectedPageSize" [columnMode]="ColumnMode.force" [headerHeight]="50"
-                        [footerHeight]="50" [rowHeight]="'auto'" columnWidth="30px">
-
-                        <ngx-datatable-column prop="make" name="Make and model" [draggable]="false" [resizeable]="false"
-                          [sortable]="false">
-
-                          <ng-template let-value="value" ngx-datatable-cell-template let-row="row">
-                            {{value}} {{row.model}}
-                          </ng-template>
-
-
-                        </ngx-datatable-column>
-
-                        <ngx-datatable-column prop="registrationNo" name="Registration No" [draggable]="false"
-                          [resizeable]="false" [sortable]="false">
-                        </ngx-datatable-column>
-
-                        <ngx-datatable-column prop="vin" name="Vin" [draggable]="false" [resizeable]="false"
-                          [sortable]="false">
-                        </ngx-datatable-column>
-
-                        <ngx-datatable-column prop="driverName" name="Driver" [draggable]="false" [resizeable]="false"
-                          [sortable]="false">
-                          <ng-template let-value="value" let-row1="row" ngx-datatable-cell-template>
-                            <div class="col-12 driver-div">
-                              <span class="col-4 driver-span"> {{value}} </span>
-                              <span class="driver-span"> | </span>
-                              <span class="change-driver-btn" (click)="onDriverChange(row,row1)">
-                                Change Driver </span>
-                            </div>
-                          </ng-template>
-                        </ngx-datatable-column>
-
-
-                      </ngx-datatable>
-
-                    </div>
-                  </ng-template>
-                </ngx-datatable-row-detail>
-
-                <ngx-datatable-column prop="tripName" [name]="ROUTE_NAME | translate" [draggable]="false"
-                  [resizeable]="false" [sortable]="false">
+                <ngx-datatable-column prop="vin" [name]="'VIN'" [draggable]="false" [resizeable]="false"
+                  [sortable]="false">
                   <ng-template let-value="value" let-row="row" ngx-datatable-cell-template>
-                    <div class="col-12 trip-name-style" (click)="onEditClick(row)">
+                    <div class="col-12 trip-name-style">
                       <span> {{value}} </span>
                     </div>
                   </ng-template>
                 </ngx-datatable-column>
 
                 <ngx-datatable-column headerClass="vehicle-count-class" cellClass="vehicle-count-class"
-                  prop="vehicleCount" [name]="VEHICLES | translate" [width]="10" [draggable]="false"
-                  [resizeable]="false" [sortable]="false">
+                  prop="registrationNo" [name]="'REGISTRATION NO.'" [width]="10" [draggable]="false" [resizeable]="false"
+                  [sortable]="false">
                 </ngx-datatable-column>
 
-                <ngx-datatable-column prop="tripStatus" [name]="ROUTE_STATUS | translate" [draggable]="false"
+                <ngx-datatable-column prop="vehicleHealth" [name]="'Vehicle Health'" [draggable]="false"
                   [resizeable]="false" [sortable]="false">
+                  <ng-template let-column="column" ngx-datatable-header-template>
+                    <span class="header-title">{{ column.name | uppercase }}</span>
+                    <span class="header-filter-icon">
+                      <i class="fa fa-filter" id="vehicleHealth" [matMenuTriggerFor]="vehicleHealthMenu"
+                        (menuOpened)="onvehicleHealthMenuOpen()">
+                      </i>
+                    </span>
+                  </ng-template>
                   <ng-template let-value="value" ngx-datatable-cell-template>
                     <div class="col-12 dot-status">
                       <span class="draw-circle" [ngClass]="getColorClass(value)"></span>
@@ -185,35 +142,20 @@
                   </ng-template>
                 </ngx-datatable-column>
 
-                <ngx-datatable-column prop="srcPlace.location" [name]="START_LOCATION | translate" [draggable]="false"
+                <ngx-datatable-column prop="vehicleCondition" [name]="'Vehicle Conditions'" [draggable]="false"
                   [resizeable]="false" [sortable]="false">
-
-                </ngx-datatable-column>
-
-                <ngx-datatable-column prop="destination.location" [name]="DESTINATION | translate" [draggable]="false"
-                  [resizeable]="false" [sortable]="false">
-                </ngx-datatable-column>
-
-                <ngx-datatable-column prop="tripStartTime" [name]="START_DATE_TIME | translate" [draggable]="false"
-                  [resizeable]="false" [sortable]="false">
-
-                  <ng-template let-value="value" ngx-datatable-cell-template>
-                    <div *ngIf="value">{{ value | date : "medium"}}</div>
-                    <div *ngIf="!value">-</div>
-                  </ng-template>
-
-                </ngx-datatable-column>
-
-                <ngx-datatable-column headerClass="action-class" cellClass="action-class" prop="action"
-                  [name]="ACTION | translate" [draggable]="false" [resizeable]="false" [sortable]="false">
-                  <ng-template let-row="row" ngx-datatable-cell-template>
-                    <span class="action-btn-row">
-                      <img (click)="row.tripStatus !== 'In-Progress' && onDeleteClick(row)" class="span-cursor"
-                        [ngClass]="{'disabled-delete-icon': row.tripStatus === 'In-Progress'}"
-                        src="/assets/img/icon/trip-planning-delete.png" alt="Delete">
+                  <ng-template let-column="column" ngx-datatable-header-template>
+                    <span class="header-title">{{ column.name | uppercase }}</span>
+                    <span class="header-filter-icon">
+                      <i class="fa fa-filter" id="vehicleCondition" [matMenuTriggerFor]="vehicleConditionMenu"
+                        (menuOpened)="onvehicleConditionMenuOpen()">
+                      </i>
                     </span>
                   </ng-template>
+                </ngx-datatable-column>
 
+                <ngx-datatable-column prop="timestamp" [name]="'Timestamp'" [draggable]="false"
+                  [resizeable]="false" [sortable]="false">
                 </ngx-datatable-column>
 
 
@@ -243,3 +185,69 @@
     </div>
   </section>
 </base-layout>
+
+<!-- vehicle health filter dropdown -->
+<mat-menu class="path-analysis-menu-dropdown" #vehicleHealthMenu="matMenu" xPosition="after" yPosition="below">
+  <ng-template matMenuContent>
+    <div [style.min-width.px]="getWidthOfDropdown('vehicleHealth')" (click)="$event.stopPropagation()"
+      (keydown)="$event.stopPropagation()">
+
+      <div class="select-dropdown-for-path trailer-dropdown">
+        <!-- <div class="kamp-input-box analysis-search-wrapper">
+            <input class="kamp-input search-fake-dropdown" type="search" placeholder="{{'COMMON.SEARCH'|translate}}"
+              [(ngModel)]="searchKeyForVehicleHealth" (keydown)="$event.stopPropagation()"
+              (keyup)="searchvehicleHealth($event.target.value)" (search)="resetvehicleHealthSearch()">
+            <img class="dropdown-search-icon" src="assets/img/search-icon.svg" alt="">
+          </div> -->
+
+        <div class="select-options-for-path-drop">
+          <div *ngFor="let item of vehicleHealthArray" class="drop-option-checkbox"
+            [ngClass]="searchKeyForVehicleHealth?.length ? item.name.toLowerCase().includes(searchKeyForVehicleHealth?.toLowerCase()) ? 'show-value ' : ' hide-value' : ''">
+            <mat-checkbox [value]="item.value" [checked]="item.isSelected"
+              (change)="onvehicleHealthCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
+          </div>
+
+          <!-- <div *ngIf="showNoResultsvehicleHealth && vehicleHealthArray?.length" class="drop-option-checkbox">
+              {{'COMMON.NO_DATA_AVAILABLE' | translate}}
+            </div>
+            <div *ngIf="!vehicleHealthArray?.length && !showNoResultsvehicleHealth" class="drop-option-checkbox">
+              {{'COMMON.NO_DATA_FOUND' | translate}}
+            </div> -->
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</mat-menu>
+
+<!-- vehicle Condition filter dropdown -->
+<mat-menu class="path-analysis-menu-dropdown" #vehicleConditionMenu="matMenu" xPosition="after" yPosition="below">
+  <ng-template matMenuContent>
+    <div [style.min-width.px]="getWidthOfDropdown('vehicleCondition')" (click)="$event.stopPropagation()"
+      (keydown)="$event.stopPropagation()">
+
+      <div class="select-dropdown-for-path trailer-dropdown">
+        <!-- <div class="kamp-input-box analysis-search-wrapper">
+            <input class="kamp-input search-fake-dropdown" type="search" placeholder="{{'COMMON.SEARCH'|translate}}"
+              [(ngModel)]="searchKeyForVehicleCondition" (keydown)="$event.stopPropagation()"
+              (keyup)="searchVehicleHealth($event.target.value)" (search)="resetVehicleHealthSearch()">
+            <img class="dropdown-search-icon" src="assets/img/search-icon.svg" alt="">
+          </div> -->
+
+        <div class="select-options-for-path-drop">
+          <div *ngFor="let item of vehicleConditionArray" class="drop-option-checkbox"
+            [ngClass]="searchKeyForVehicleCondition?.length ? item.name.toLowerCase().includes(searchKeyForVehicleCondition?.toLowerCase()) ? 'show-value ' : ' hide-value' : ''">
+            <mat-checkbox [value]="item.value" [checked]="item.isSelected"
+              (change)="onvehicleConditionCheckboxChange($event,item)">{{item.name}}</mat-checkbox>
+          </div>
+
+          <!-- <div *ngIf="showNoResultsvehicleCondition && vehicleConditionArray?.length" class="drop-option-checkbox">
+              {{'COMMON.NO_DATA_AVAILABLE' | translate}}
+            </div>
+            <div *ngIf="!vehicleConditionArray?.length && !showNoResultsvehicleCondition" class="drop-option-checkbox">
+              {{'COMMON.NO_DATA_FOUND' | translate}}
+            </div> -->
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</mat-menu>
