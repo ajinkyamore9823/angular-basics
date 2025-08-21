@@ -1435,6 +1435,7 @@
     "ROUTE_PLANNING": {
       "DASHBOARD": {
         "PAGETITLE": "Route Planning",
+        "ROUTE_MANAGEMENT" : "Route Management",
         "BREADCRUMB": "Driver Management > Route Planning > Route Dashboard",
         "ROUTE_DASHBOARD": "Route Dashboard",
         "TOTAL": "Total",
@@ -1546,6 +1547,7 @@
         "ROUTE_NAME_BREADCRUMB": "Driver Management > Route Planning > Route Dashboard > ",
         "ROUTE_DASH_BREADCRUMB": "Driver Management > Route Planning > Route Dashboard > ",
         "EDIT_VEHICLE_BREADCRUMB": "> Edit Route: Vehicles & Drivers",
+        "VEHICLE_HEALTH_STATUS" : "Fleet Overview > Trailer Health Summary",
         "BACK": "Back",
         "UPDATE": "Update",
         "ROUTE_NAME": "Route Name",

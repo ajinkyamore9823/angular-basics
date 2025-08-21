@@ -351,7 +351,7 @@ input:disabled,
     display: inline-block;
     width: 62px;
     height: 18px;
-    border-color: #202c33;
+    border-color:  var(--application-background-color-layer-6);
 }
 
 .switch input {
@@ -417,7 +417,7 @@ input:disabled,
     display: inline-block;
     width: 62px;
     height: 18px;
-    border-color: #202c33;
+    border-color:  var(--application-background-color-layer-6);
 }
 
 .toggle-switch input[type="checkbox"] {
@@ -638,7 +638,7 @@ LI {
     background-color: #1e232700;
 
     .geo-details {
-        background: #202C33;
+        background:  var(--application-background-color-layer-6);
         border-radius: 8px;
         padding: 0px 12px;
     }
@@ -666,7 +666,7 @@ LI {
     }
 
     .location-details {
-        background: #202C33;
+        background:  var(--application-background-color-layer-6);
         border-radius: 8px;
         padding: 12px;
         height: 450px;
@@ -680,7 +680,7 @@ LI {
     }
 
     .violation-graphs {
-        background: #202C33;
+        background:  var(--application-background-color-layer-6);
         border-radius: 8px;
         padding: 12px;
         height: 420px;
@@ -941,7 +941,7 @@ LI {
 }
 
 .all-geo-map {
-    background: #202C33;
+    background:  var(--application-background-color-layer-6);
     border-radius: 8px;
     padding: 12px;
     height: 690px;
