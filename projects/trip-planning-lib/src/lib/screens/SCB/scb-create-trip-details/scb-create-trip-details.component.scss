@@ -403,7 +403,6 @@
       border-top: 0;
     }
   }
-
 }
 
 .hidden-container {
@@ -451,4 +450,8 @@
     max-width: 250px;
     white-space: break-spaces;
   }
+}
+
+.title-primary {
+  color: var(--application-primary-color);
 }
