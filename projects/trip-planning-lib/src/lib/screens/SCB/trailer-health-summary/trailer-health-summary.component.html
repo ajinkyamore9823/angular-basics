@@ -113,6 +113,7 @@
                 <ngx-datatable-column prop="vin" [name]="'VIN'" [draggable]="false" [resizeable]="false"
                   [sortable]="false">
                   <ng-template let-value="value" let-row="row" ngx-datatable-cell-template>
+                    <span class="draw-health-line" [ngClass]="getColorClass(row.vehicleHealth)"></span>
                     <div class="col-12 trip-name-style">
                       <span> {{value}} </span>
                     </div>

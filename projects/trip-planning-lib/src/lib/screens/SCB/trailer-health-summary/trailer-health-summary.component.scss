@@ -172,6 +172,14 @@
     border-radius: 50%;
   }
 
+  .draw-health-line {
+    position: absolute;
+    height: 42px;
+    width: 4px;
+    left: 1px;
+    top: 5px;
+  }
+
   .color-green {
     background-color: #239237;
   }
