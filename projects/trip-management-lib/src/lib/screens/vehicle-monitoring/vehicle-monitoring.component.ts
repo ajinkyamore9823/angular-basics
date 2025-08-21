@@ -318,6 +318,11 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   routeOngoing = 0;
   otaUpdates = { lastOTACampaign: [], activeOTACampaigns: [] };
 
+  dtcListCritical = [];
+  dtcListOk = [];
+  dtcListGood = [];
+
+
   constructor(private intercom: IntercomService,
     public packageService: PackageVersionResourceService,
     public vehicleResourceService: VehicleResourceService,
@@ -814,14 +819,35 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.getVehicleHealthData(vehicleData);
     this.getResolutionData(vehicleData);
     this.getActiveFaultData(vehicleData);
+    this.getVehicleDtcData(vehicleData);
   }
 
   refreshData() {
+    this.dtcListCritical = [];
+    this.dtcListOk = [];
+    this.dtcListGood = [];
     this.faultArray = [];
     this.resolutionArray = [];
     this.vehicleHealthArray = [];
     this.selectedTripDetails ={};
     this.filteredComponents = [];
+  }
+
+  getVehicleDtcData(vehicleData) {
+    this.dtcListCritical = [
+      { dtcType: 'DTC', dtcDescription: 'Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum' },
+      { dtcType: 'Low Voltage Battery', dtcDescription: 'Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum' },
+    ];
+
+    this.dtcListOk = [
+      { dtcType: 'Washing Need', dtcDescription: 'Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum' },
+      { dtcType: 'Vehicle OTA Updates', dtcDescription: 'Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum' },
+    ];
+
+    this.dtcListGood = [
+      { dtcType: 'Trip in Progress', dtcDescription: 'Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum' },
+    ];
+
   }
 
   getActiveFaultData(vehicleData) {
