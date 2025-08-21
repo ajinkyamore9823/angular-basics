@@ -233,7 +233,8 @@
             <div class="field-container">
               <div class="content-1 col-md-12">
                 <div class="frame  col-md-4">
-                  <img class="friendly-name-img" [src]="vehicleImages[selectedVehicle?.tblVehicleType?.vehicleType] ? vehicleImages[selectedVehicle?.tblVehicleType?.vehicleType] : 'assets/img/trailer.png'">
+                  <img *ngIf="vehicleImages[selectedVehicle?.tblVehicleType?.vehicleType]" 
+                       class="friendly-name-img" [src]="vehicleImages[selectedVehicle?.tblVehicleType?.vehicleType] ? vehicleImages[selectedVehicle?.tblVehicleType?.vehicleType] : 'assets/img/trailer.png'">
                   <div class="friendly-name">
                     {{selectedVehicle?.friendlyName ? selectedVehicle?.friendlyName: ''}}
                   </div>

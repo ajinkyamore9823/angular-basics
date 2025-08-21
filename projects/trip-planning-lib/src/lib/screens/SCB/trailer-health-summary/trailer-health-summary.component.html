@@ -113,6 +113,7 @@
                 <ngx-datatable-column prop="vin" [name]="'VIN'" [draggable]="false" [resizeable]="false"
                   [sortable]="false">
                   <ng-template let-value="value" let-row="row" ngx-datatable-cell-template>
+                    <span class="draw-health-line" [ngClass]="getColorClass(row.vehicleHealth)"></span>
                     <div class="col-12 trip-name-style">
                       <span> {{value}} </span>
                     </div>
@@ -162,7 +163,7 @@
               </ngx-datatable>
             </div>
 
-            <div class="row-sb mt-3 vcenter page-container-top">
+            <div class="row-sb p-3 mt-3 vcenter page-container-top">
               <div class="page-size-container">
                 <span
                   class="page-size-title">{{'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROW_PER_PAGE'|translate}}</span>
