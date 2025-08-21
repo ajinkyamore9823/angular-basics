@@ -902,10 +902,20 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       "tripId": this.data.tripId
     }
 
-    this.tripManagementResourceService.bookWashingCenterUsingPOST(requestBody).subscribe(res => {
-      console.log(res);
+    this.tripManagementResourceService.bookWashingCenterUsingPOST(requestBody).subscribe(res => (resp: any) => {
       this.getTripDetailsByTripId(this.data.tripId);
       this.washingBookingSuccessPopup();
+    }, (error) => {
+      const paymentErrorPopup = this.dialog.open(PopupComponent, {
+        data: {
+          title: error.error.title,
+          showLoading: false,
+          showCompleted: false,
+          showConfirm: false,
+          type: TOASTER_TYPES.ERROR
+        },
+        disableClose: false
+      });
     });
   }
 

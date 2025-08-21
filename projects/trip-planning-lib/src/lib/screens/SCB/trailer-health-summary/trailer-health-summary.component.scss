@@ -55,7 +55,7 @@
 
   ::ng-deep .table-section {
     .ngx-datatable .datatable-body {
-      max-height: inherit;
+      max-height: inherit !important;
       overflow: inherit;
     }
   }

@@ -139,6 +139,48 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
       vehicleCondition: 'OTA updates,DTC',
       timestamp: '18 Aug 2025, 09:30 PM'
     },
+    {
+      vin:'WSM000003SV024301',
+      registrationNo: 'DU FM 808',
+      vehicleHealth: 'Good',
+      vehicleCondition: 'OTA updates,DTC',
+      timestamp: '18 Aug 2025, 09:30 PM'
+    },
+    {
+      vin:'WSM000003SV024301',
+      registrationNo: 'DU FM 808',
+      vehicleHealth: 'Critical',
+      vehicleCondition: 'OTA updates,DTC',
+      timestamp: '18 Aug 2025, 09:30 PM'
+    },
+    {
+      vin:'WSM000003SV024301',
+      registrationNo: 'DU FM 808',
+      vehicleHealth: 'Attention',
+      vehicleCondition: 'OTA updates,DTC',
+      timestamp: '18 Aug 2025, 09:30 PM'
+    },
+    {
+      vin:'WSM000003SV024301',
+      registrationNo: 'DU FM 808',
+      vehicleHealth: 'Good',
+      vehicleCondition: 'OTA updates,DTC',
+      timestamp: '18 Aug 2025, 09:30 PM'
+    },
+    {
+      vin:'WSM000003SV024301',
+      registrationNo: 'DU FM 808',
+      vehicleHealth: 'Critical',
+      vehicleCondition: 'OTA updates,DTC',
+      timestamp: '18 Aug 2025, 09:30 PM'
+    },
+    {
+      vin:'WSM000003SV024301',
+      registrationNo: 'DU FM 808',
+      vehicleHealth: 'Attention',
+      vehicleCondition: 'OTA updates,DTC',
+      timestamp: '18 Aug 2025, 09:30 PM'
+    },
   ];
 
   constructor(
@@ -357,7 +399,9 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
     }
   }
 
-  backToDashboard() { }
+  backToDashboard() { 
+    this.route.navigateByUrl('/screens/fleet-mgmt/fleet-overview');
+  }
 
   getVehicleHealthStatus() {
     this.criticalData = 1;
