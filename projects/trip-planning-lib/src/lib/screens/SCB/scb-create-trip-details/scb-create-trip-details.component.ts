@@ -894,7 +894,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   onBookClick(selectedPoint) {
     let requestBody = {
       "bookedBy": this.intercom.getPersist('userData')?.id,
-      "bookedOn": new Date().toISOString().split("T")[0],
+      "bookedOn": new Date(this.tripDetails?.tripStartTime).toISOString().split("T")[0],
       "poiId": selectedPoint.id,
       "service": selectedPoint.type,
       "tariff": selectedPoint.tariff,
