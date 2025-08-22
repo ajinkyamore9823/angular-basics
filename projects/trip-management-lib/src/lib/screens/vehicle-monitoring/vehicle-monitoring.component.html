@@ -10,6 +10,7 @@
           <div class="vehicle-search">
             <input class="search-input search-with-no-focus" placeholder="{{'COMMON.SEARCH'|translate}}" type="search" [(ngModel)]="SearchTextVin"
             (ngModelChange)="afterVehicleSearch($event)">
+            <img *ngIf="SearchTextVin?.length" class="search-icon close-icon-search" src="assets/img/path-ana-close.svg" alt="search-icon" (click)="onSearchClear()">
             <img class="search-icon" src="assets/img/search-icon.svg" alt="search-icon">
           </div>
 
