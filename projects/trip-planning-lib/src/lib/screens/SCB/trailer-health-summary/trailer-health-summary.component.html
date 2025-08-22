@@ -59,7 +59,7 @@
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(255, 164, 0)"
                     class="bi bi-circle-fill mr-2" viewBox="0 0 16 16">
                     <circle cx="6" cy="6" r="6" />
-                  </svg>Attention
+                  </svg>Attention Required
                 </div>
               </div>
             </div>
@@ -138,7 +138,7 @@
                   <ng-template let-value="value" ngx-datatable-cell-template>
                     <div class="col-12 dot-status">
                       <span class="draw-circle" [ngClass]="getColorClass(value | titlecase)"></span>
-                      <span class=""> {{value | titlecase}} </span>
+                      <span class=""> {{(value == 'Attention') ?  'Attention Required' : (value | titlecase)}} </span>
                     </div>
                   </ng-template>
                 </ngx-datatable-column>
