@@ -146,12 +146,21 @@
             </ngx-datatable-column>
 
             <ngx-datatable-column prop="srcPlace.location" [name]="START_LOCATION | translate" [draggable]="false"
-              [resizeable]="false" [sortable]="false" [width]="300">
+              [resizeable]="false" [sortable]="false" [width]="270">
+
+            </ngx-datatable-column>
+
+            <ngx-datatable-column headerClass="vehicle-count-class" cellClass="vehicle-count-class" prop="destPlaces" [name]="STOPS_COUNT | translate" [draggable]="false" [resizeable]="false"
+              [sortable]="false" [width]="100">
+
+              <ng-template let-value="value" ngx-datatable-cell-template>
+                <div *ngIf="value.length">{{ value.length - 1 }}</div>
+              </ng-template>
 
             </ngx-datatable-column>
 
             <ngx-datatable-column prop="destination.location" [name]="DESTINATION | translate" [draggable]="false"
-              [resizeable]="false" [sortable]="false" [width]="300">
+              [resizeable]="false" [sortable]="false" [width]="270">
             </ngx-datatable-column>
 
             <ngx-datatable-column prop="tripStartTime" [name]="START_DATE_TIME | translate" [draggable]="false" [resizeable]="false"

@@ -234,7 +234,7 @@ label {
   width: 275px;
   height: 100%;
   padding: 65px 30px;
-  margin-top: 75px;
+  // margin-top: 75px;
 }
 
 img {
@@ -1135,14 +1135,16 @@ button>span {
 .card1 {
   border-bottom: 1px solid #636465;
   width: 100%;
-  height: 94px;
+  // height: 94px;
+  height: 74px;
   padding: 15px;
   text-align: center;
   gap: 0px;
   padding: 0px;
 
   .card-inner-div {
-    padding-top: 20px;
+    // padding-top: 20px;
+    padding-top: 15px;
     text-align: left;
     margin-left: 35px;
   }
@@ -1806,6 +1808,11 @@ pre {
       height: 16px;
       width: 16px;
       margin-top: 7px;
+    }
+    
+    .close-icon-search {
+      margin-right: 6px;
+      cursor: pointer;
     }
   
     .search-input {

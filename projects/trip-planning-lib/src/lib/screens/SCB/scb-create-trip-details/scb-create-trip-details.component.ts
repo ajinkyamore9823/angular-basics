@@ -120,7 +120,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   public loading = false;
   vehicleId;
   isCetificateAvailable = false;
-  availableCertificates = [];
+  availableCertificates;
   washingEnum = 'Washing';
   poiEnum = 'POI';
   serviceVanEnum = 'ServiceVAN';
@@ -589,8 +589,8 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   goToDashboardPlanningTrip() {
     if (this.isEditMode) {
-      this.router.navigate(
-        ['/screens/vehicle-mgmt/vehicle-monitoring']
+      this.router.navigate(['/screens/vehicle-mgmt/vehicle-monitoring'],
+        { queryParams: { vin: this.data.vin } }
       );
     } else {
       this.router.navigate(
@@ -883,7 +883,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     this.tripManagementResourceService.getServiceCertificatesByTripIdUsingGET(tripId).subscribe(
       (resp: any) => {
         this.availableCertificates = resp;
-        this.isCetificateAvailable = this.availableCertificates.length > 0 ? true : false;
+        this.isCetificateAvailable = this.availableCertificates ? true : false;
       }, (err) => {
         let errorDetail = err?.error?.detail || 'undefined';
         console.error(err)

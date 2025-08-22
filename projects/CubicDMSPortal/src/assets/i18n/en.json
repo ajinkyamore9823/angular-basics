@@ -1462,6 +1462,7 @@
         "ROUTE_CANCEL_FAILED": "Route cancellation Failed",
         "ROUTE_CANCEL_FAILED_DUE": "Route cancellation failed due to \"{{errorDetail}} \"",
         "ACCESS_DENIED": "Access Denied",
+        "STOPS_COUNT":"Stops Count",
         "NOT_HAVE_PERMISSION": "Your current role doesn't have permission to perform the respective role please contact the administrator"
       },
       "CREATE_ROUTE": {

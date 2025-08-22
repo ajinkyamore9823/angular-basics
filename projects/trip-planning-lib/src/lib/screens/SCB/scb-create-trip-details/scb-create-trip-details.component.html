@@ -73,8 +73,10 @@
       <div class="details-section vehicle-condition">
         <div *ngFor="let con of vehicleConditions; let i = index" class="section-inner"
           [ngClass]="{ 'remove-left-border': i === 0 }">
-          <span>{{ con?.condition }}</span>
-          <p>Priority : {{ con?.priority }}</p>
+          <span>Priority : {{ con?.priority }}</span>
+          <p>
+            {{ con?.condition }} <ng-container *ngIf="con?.description">({{con?.description}})</ng-container>
+          </p>
         </div>
       </div>
 
@@ -271,7 +273,7 @@
             <div class="item item1">
               <div *ngIf="isCetificateAvailable">
                 <img class="attached-img" src="assets/img/attached-file.svg" alt="">
-                {{ availableCertificates[0]?.documentName }}
+                {{ availableCertificates?.documentName }}
               </div>
             </div>
             <div class="item item2">
@@ -324,7 +326,7 @@
         Name : {{selectedPoint?.name}}
       </div>
       <div class="popup-body-text">
-        Expected Time : {{selectedPoint?.ExpectedTime | date : 'MMM d, y, h:mm:ss a'}}
+        Estimated Time of Arrival : {{selectedPoint?.ExpectedTime | date : 'MMM d, y, h:mm:ss a'}}
       </div>
     </div>
 
@@ -341,7 +343,7 @@
         Name : {{selectedPoint?.name}}
       </div>
       <div class="popup-body-text">
-        Expected Trip Time : {{selectedPoint?.ExpectedTime | date : 'MMM d, y, h:mm:ss a'}}
+        Scheduled Start Time : {{selectedPoint?.ExpectedTime | date : 'MMM d, y, h:mm:ss a'}}
       </div>
     </div>
 
@@ -358,7 +360,7 @@
         Name : {{selectedPoint?.name}}
       </div>
       <div class="popup-body-text">
-        Expected Trip Time : {{selectedPoint?.ExpectedTime}}
+        ETA - Wash Center : {{selectedPoint?.ExpectedTime}}
       </div>
     </div>
 
@@ -375,7 +377,7 @@
         Name : {{selectedPoint?.name}}
       </div>
       <div class="popup-body-text">
-        Expected Trip Time : {{selectedPoint?.ExpectedTime}}
+        ETA - POI : {{selectedPoint?.ExpectedTime}}
       </div>
     </div>
 
