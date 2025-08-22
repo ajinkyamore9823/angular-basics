@@ -95,51 +95,63 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   vehicleConditionSelectedCache = [];
   vehicleConditionArray = [];
 
+  vehicleHealthStatusObj;
+  trailerSummaryDetails;
+
   // To-Do remove once actual api integration done
-  dummyResponse = [
-    {
-      vin:'WSM000003SV024301',
-      registrationNo: 'DU FM 808',
-      vehicleHealth: 'Good',
-      vehicleCondition: 'OTA updates,DTC',
-      timestamp: '18 Aug 2025, 09:30 PM'
+  dummyResponse1 = {
+    "content": [
+      {
+        "vin": "MAT607087JNL00317",
+        "registrationNo": "CHA-1AC-106",
+        "vehicleHealth": "Attention",
+        "vehicleConditions": [
+          "DTC",
+          "LVB",
+          "Washing",
+          "Washing",
+          "SUM : v.2.5.1",
+          "Software Update",
+          "Software Update",
+          "Software Update",
+          "Software Update"
+        ],
+        "timeStamp": "2025-08-21T13:56:15.111204"
+      }
+    ],
+    "pageable": {
+      "sort": {
+        "sorted": false,
+        "unsorted": true,
+        "empty": true
+      },
+      "offset": 0,
+      "pageNumber": 0,
+      "pageSize": 20,
+      "paged": true,
+      "unpaged": false
     },
-    {
-      vin:'WSM000003SV024301',
-      registrationNo: 'DU FM 808',
-      vehicleHealth: 'Critical',
-      vehicleCondition: 'OTA updates,DTC',
-      timestamp: '18 Aug 2025, 09:30 PM'
+    "totalElements": 1,
+    "totalPages": 1,
+    "last": true,
+    "number": 0,
+    "sort": {
+      "sorted": false,
+      "unsorted": true,
+      "empty": true
     },
-    {
-      vin:'WSM000003SV024301',
-      registrationNo: 'DU FM 808',
-      vehicleHealth: 'Attention',
-      vehicleCondition: 'OTA updates,DTC',
-      timestamp: '18 Aug 2025, 09:30 PM'
-    },
-    {
-      vin:'WSM000003SV024301',
-      registrationNo: 'DU FM 808',
-      vehicleHealth: 'Good',
-      vehicleCondition: 'OTA updates,DTC',
-      timestamp: '18 Aug 2025, 09:30 PM'
-    },
-    {
-      vin:'WSM000003SV024301',
-      registrationNo: 'DU FM 808',
-      vehicleHealth: 'Critical',
-      vehicleCondition: 'OTA updates,DTC',
-      timestamp: '18 Aug 2025, 09:30 PM'
-    },
-    {
-      vin:'WSM000003SV024301',
-      registrationNo: 'DU FM 808',
-      vehicleHealth: 'Attention',
-      vehicleCondition: 'OTA updates,DTC',
-      timestamp: '18 Aug 2025, 09:30 PM'
-    },
-  ];
+    "size": 20,
+    "first": true,
+    "numberOfElements": 1,
+    "empty": false
+  }
+
+  dummyResponse2 = {
+    "totalTrailer": 36,
+    "critical": 2,
+    "attentionNeeded": 4,
+    "good": 30
+  }
 
   constructor(
     private planTripControllerService: PlanTripControllerService,
@@ -167,7 +179,7 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
             this.vehicleId = this.selectedVehicleId;
             this.ngxSpinnerService.show();
             this.getAllTrips();
-            this.getVehicleHealthStatus();
+            this.getTrailerSummaryDetails();
             this.generateFilterOptions();
           }
         });
@@ -177,9 +189,9 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
 
   generateFilterOptions() {
     this.vehicleHealthArray = [
-      { name: 'Critical', value: 'Critical', isSelected: false },
-      { name: 'Attention', value: 'Attention', isSelected: false },
-      { name: 'Good', value: 'Good', isSelected: false },
+      { name: 'Critical', value: 'critical', isSelected: false },
+      { name: 'Attention', value: 'attentionNeeded', isSelected: false },
+      { name: 'Good', value: 'good', isSelected: false },
     ];
 
     this.vehicleConditionArray = [
@@ -227,9 +239,14 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
     this.refreshData()
     this.planTripControllerService.getAllPlanTripsBycustomerIdUsingGET(this.selectedCustomerId, 'INPROGRESS', this.selectedVin).subscribe((res) => {
       this.ngxSpinnerService.hide();
-      this.rows = this.dummyResponse;
+      this.vehicleHealthStatusObj = this.dummyResponse1;
+      this.rows = this.vehicleHealthStatusObj.content;
       this.createPagination();
-    })
+    });
+  }
+
+  getTrailerSummaryDetails() {
+    this.trailerSummaryDetails = this.dummyResponse2;
   }
 
   afterSelectingPageSize(event) {
@@ -340,8 +357,7 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   }
 
   getPercent(type: number, returnType?: string): string | number {
-    let vinsLength = this.selectedFleet?.vins?.length || 0;
-    vinsLength = 10;
+    let vinsLength = this.trailerSummaryDetails?.totalTrailer | 0;
     let percent = 0;
 
     if (vinsLength > 0 && type != null) {
@@ -357,13 +373,8 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
     }
   }
 
-  backToDashboard() { }
-
-  getVehicleHealthStatus() {
-    this.criticalData = 1;
-    this.attentionData = 3;
-    this.goodData = 2;
-    this.noData = 0;
+  backToDashboard() {
+    this.route.navigateByUrl('/screens/fleet-mgmt/fleet-overview');
   }
 
   onvehicleHealthMenuOpen() {
@@ -403,6 +414,8 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   onvehicleHealthCheckboxChange(event, item) {
     let ind = this.vehicleHealthSelectedCache.findIndex(ele => ele.value === item.value);
     this.vehicleHealthSelectedCache[ind].isSelected = event.checked;
+    console.log(event, item);
+    
   }
 
   onvehicleConditionCheckboxChange(event, item) {

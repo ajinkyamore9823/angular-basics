@@ -206,10 +206,10 @@
                 <div class="poi-gray-text">Address: {{item.position.location}}</div>
                 <div class="poi-gray-text">Time: {{item.timing}}</div>
                 <div class="poi-gray-text">Tariff: {{item.tariff}}</div>
-                <div class="poi-gray-text slot-margin" *ngIf="!item?.bookedSlots?.length">Allocated Slots:
-                  {{item.allocatedSlots}}</div>
-                <div *ngIf="item?.bookedSlots?.length" class="poi-gray-text slot-margin">Booked Slots:
-                  {{item.bookedSlots[0]}}</div>
+                <div class="poi-gray-text slot-margin" *ngIf="!item?.bookedSlots?.length"><b class="title-primary">Allocated Slots:
+                  {{item.allocatedSlots}}</b></div>
+                <div *ngIf="item?.bookedSlots?.length" class="poi-gray-text slot-margin"><b class="title-primary">Booked Slots:
+                  {{item.bookedSlots[0]}}</b></div>
                 <div class="poi-btn">
                   <button class="poi-book-btn" [disabled]="item?.bookedSlots?.length"
                     (click)="openWashingConfirmationPopup(item)"> Book </button>
@@ -225,10 +225,10 @@
                 <div class="poi-gray-text">Address: {{item.position.location}}</div>
                 <div class="poi-gray-text">Time: {{item.timing}}</div>
                 <div class="poi-gray-text">Tariff: {{item.tariff}}</div>
-                <div class="poi-gray-text slot-margin" *ngIf="!item?.bookedSlots?.length">Allocated Slots:
-                  {{item?.allocatedSlots}}</div>
-                <div class="poi-gray-text slot-margin" *ngIf="item?.bookedSlots?.length">Booked Slots:
-                  {{item.bookedSlots[0]}}</div>
+                <div class="poi-gray-text slot-margin" *ngIf="!item?.bookedSlots?.length"><b class="title-primary">Allocated Slots:
+                  {{item?.allocatedSlots}}</b></div>
+                <div class="poi-gray-text slot-margin" *ngIf="item?.bookedSlots?.length"><b class="title-primary">Booked Slots:
+                  {{item.bookedSlots[0]}}</b></div>
                 <!-- <div class="poi-btn">
                   <button class="poi-book-btn" (click)="openWashingConfirmationPopup(item)"> Book </button>
                 </div> -->
@@ -324,7 +324,7 @@
         Name : {{selectedPoint?.name}}
       </div>
       <div class="popup-body-text">
-        Expected Time : {{selectedPoint?.ExpectedTime}}
+        Expected Time : {{selectedPoint?.ExpectedTime | date : 'MMM d, y, h:mm:ss a'}}
       </div>
     </div>
 
@@ -341,7 +341,7 @@
         Name : {{selectedPoint?.name}}
       </div>
       <div class="popup-body-text">
-        Expected Trip Time : {{selectedPoint?.ExpectedTime}}
+        Expected Trip Time : {{selectedPoint?.ExpectedTime | date : 'MMM d, y, h:mm:ss a'}}
       </div>
     </div>
 
@@ -399,16 +399,16 @@
         Tariff : {{selectedPoint?.tariff}}
       </div>
       <div *ngIf="!selectedPoint?.bookedSlots.length" class="popup-body-text scb-m-t-10">
-        Allocated Slots
+        <b class="title-primary">Allocated Slots</b>
       </div>
       <div *ngIf="!selectedPoint?.bookedSlots.length" class="available-slots-div">
         <span class="popup-body-text"
           *ngFor="let item of selectedPoint?.allocatedSlots; let i = index; let last = last">
-          <span>{{item}}</span> <span *ngIf="!last">, </span>
+          <span><b class="title-primary">{{item}}</b></span> <span *ngIf="!last">, </span>
         </span>
       </div>
       <div *ngIf="selectedPoint?.bookedSlots.length" class="popup-body-text scb-m-t-10">
-        Booked Slots : {{selectedPoint?.bookedSlots[0]}}
+        <b class="title-primary">Booked Slots : {{selectedPoint?.bookedSlots[0]}}</b>
       </div>
 
     </div>

@@ -55,7 +55,7 @@
 
   ::ng-deep .table-section {
     .ngx-datatable .datatable-body {
-      max-height: inherit;
+      max-height: inherit !important;
       overflow: inherit;
     }
   }
@@ -170,6 +170,14 @@
     width: 14px;
     margin-right: 15px;
     border-radius: 50%;
+  }
+
+  .draw-health-line {
+    position: absolute;
+    height: 42px;
+    width: 4px;
+    left: 1px;
+    top: 5px;
   }
 
   .color-green {
