@@ -76,12 +76,12 @@
             </div>
             <div class="vehicle-status-section">
               <div class="vehicle-status-inner">
-                <div class="vehicle-status-count">{{0}}</div>
+                <div class="vehicle-status-count"></div>
                 <div class="vehicle-status-text">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(84, 98, 113)"
+                  <!-- <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(84, 98, 113)"
                     class="bi bi-circle-fill mr-2" viewBox="0 0 16 16">
                     <circle cx="6" cy="6" r="6" />
-                  </svg>No Data
+                  </svg>No Data -->
                 </div>
               </div>
             </div>
@@ -113,7 +113,7 @@
                 <ngx-datatable-column prop="vin" [name]="'VIN'" [draggable]="false" [resizeable]="false"
                   [sortable]="false" [width]="100">
                   <ng-template let-value="value" let-row="row" ngx-datatable-cell-template>
-                    <span class="draw-health-line" [ngClass]="getColorClass(row.vehicleHealth)"></span>
+                    <span class="draw-health-line" [ngClass]="getColorClass(row.vehicleHealth | titlecase)"></span>
                     <div class="col-12 trip-name-style" (click)="onVinClick(row)">
                       <span> {{value}} </span>
                     </div>
@@ -137,8 +137,8 @@
                   </ng-template>
                   <ng-template let-value="value" ngx-datatable-cell-template>
                     <div class="col-12 dot-status">
-                      <span class="draw-circle" [ngClass]="getColorClass(value)"></span>
-                      <span class=""> {{value}} </span>
+                      <span class="draw-circle" [ngClass]="getColorClass(value | titlecase)"></span>
+                      <span class=""> {{value | titlecase}} </span>
                     </div>
                   </ng-template>
                 </ngx-datatable-column>
@@ -152,6 +152,9 @@
                         (menuOpened)="onvehicleConditionMenuOpen()">
                       </i>
                     </span>
+                  </ng-template>
+                  <ng-template let-value="value" ngx-datatable-cell-template>
+                    {{value != '' ? value : '-'}}
                   </ng-template>
                 </ngx-datatable-column>
 
