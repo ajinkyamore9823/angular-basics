@@ -423,6 +423,12 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.getFilterVehicles();
   }
 
+  onSearchClear(){
+    this.SearchTextVin = undefined; 
+    this.VEHICLE_CURR_PAGE = 1;
+    this.getFilterVehicles();
+  }
+
   afterPageSelectedSidebar(page:any){
     this.VEHICLE_CURR_PAGE = page;
     this.getFilterVehicles();
