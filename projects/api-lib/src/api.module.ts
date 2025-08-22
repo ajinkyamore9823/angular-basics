@@ -90,6 +90,7 @@ import { LithiumBatteryControllerService } from './api/lithiumBatteryController.
 import { TripManagementResourceService } from './api/tripManagementResource.service';
 import { VehicleCampaignResourceService } from './api/vehicleCampaignResource.service';
 import { TblVehicleLocationResourceService } from './api/tblVehicleLocationResource.service';
+import { VehicleConditionResourceService } from './api/vehicleConditionResource.service';
 
 
 /*
@@ -181,7 +182,8 @@ import { TblVehicleLocationResourceService } from './api/tblVehicleLocationResou
     LithiumBatteryControllerService,
     TripManagementResourceService,
     VehicleCampaignResourceService,
-    TblVehicleLocationResourceService
+    TblVehicleLocationResourceService,
+    VehicleConditionResourceService
  ]
 })
 /*

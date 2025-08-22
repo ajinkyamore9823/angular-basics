@@ -3,7 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
-import { PlanTripControllerService } from 'api-lib';
+import { PlanTripControllerService, VehicleConditionResourceService } from 'api-lib';
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
 import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
@@ -76,7 +76,6 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   selectedCustomerSubscription: Subscription;
   selectedCustomerId;
   tripDistance;
-  // sortFilterArray = ['Sort by vehicle type', 'Sort by Start Date', 'Sort by Start Location'];
   sortFilterArray = [this.SORT_BY_START_DATE, this.SORT_BY_START_LOCATION, this.NONE];
   activeSortBy = '';
   totalTrips: number = 0;
@@ -96,95 +95,12 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   vehicleConditionArray = [];
 
   vehicleHealthStatusObj;
-  trailerSummaryDetails;
-
-  // To-Do remove once actual api integration done
-  dummyResponse1 = {
-    "content": [
-      {
-        "vin": "WSM00000005269193",
-        "registrationNo": "CHA-1AC-106",
-        "vehicleHealth": "Attention",
-        "vehicleConditions": [
-          "DTC",
-          "LVB",
-          "Washing",
-          "Washing",
-          "SUM : v.2.5.1",
-          "Software Update",
-          "Software Update",
-          "Software Update",
-          "Software Update"
-        ],
-        "timeStamp": "2025-08-21T13:56:15.111204"
-      },
-      {
-        "vin": "WSM00000005269193",
-        "registrationNo": "CHA-1AC-106",
-        "vehicleHealth": "Attention",
-        "vehicleConditions": [
-          "DTC",
-          "LVB",
-          "Washing",
-          "Washing",
-          "SUM : v.2.5.1",
-          "Software Update",
-          "Software Update",
-          "Software Update",
-          "Software Update"
-        ],
-        "timeStamp": "2025-08-21T13:56:15.111204"
-      },{
-        "vin": "WSM00000005269193",
-        "registrationNo": "CHA-1AC-106",
-        "vehicleHealth": "Good",
-        "vehicleConditions": [
-          "DTC",
-          "LVB",
-          "Washing",
-          "Washing",
-          "SUM : v.2.5.1",
-          "Software Update",
-          "Software Update",
-          "Software Update",
-          "Software Update"
-        ],
-        "timeStamp": "2025-08-21T13:56:15.111204"
-      },
-    ],
-    "pageable": {
-      "sort": {
-        "sorted": false,
-        "unsorted": true,
-        "empty": true
-      },
-      "offset": 0,
-      "pageNumber": 0,
-      "pageSize": 20,
-      "paged": true,
-      "unpaged": false
-    },
-    "totalElements": 1,
-    "totalPages": 1,
-    "last": true,
-    "number": 0,
-    "sort": {
-      "sorted": false,
-      "unsorted": true,
-      "empty": true
-    },
-    "size": 20,
-    "first": true,
-    "numberOfElements": 1,
-    "empty": false
-  }
-
-  dummyResponse2 = {
-    "totalTrailer": 36,
-    "critical": 2,
-    "attentionNeeded": 4,
-    "good": 30
-  }
+  trailerSummaryDetails = {
+    attentionNeeded: 0,
+    critical: 0,
+    good: 0,
+    totalTrailer: 0
+  };
 
   constructor(
     private planTripControllerService: PlanTripControllerService,
@@ -195,6 +111,7 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
     private router: ActivatedRoute,
     private ngxSpinnerService: NgxSpinnerService,
     private changeDetectorRef: ChangeDetectorRef,
+    private vehicleConditionResourceService: VehicleConditionResourceService
   ) { }
 
   ngOnDestroy(): void {
@@ -269,17 +186,23 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   }
 
   getAllTrips() {
-    this.refreshData()
-    this.planTripControllerService.getAllPlanTripsBycustomerIdUsingGET(this.selectedCustomerId, 'INPROGRESS', this.selectedVin).subscribe((res) => {
+    this.vehicleConditionResourceService.getAllTrailersUsingGET(this.selectedCustomerId).subscribe((resp: any) => {
+      this.vehicleHealthStatusObj = resp;
       this.ngxSpinnerService.hide();
-      this.vehicleHealthStatusObj = this.dummyResponse1;
       this.rows = this.vehicleHealthStatusObj.content;
       this.createPagination();
+    }, (err) => {
+      this.ngxSpinnerService.hide();
+      console.error(err);
     });
   }
 
   getTrailerSummaryDetails() {
-    this.trailerSummaryDetails = this.dummyResponse2;
+    this.vehicleConditionResourceService.getDeviceStatusSummaryUsingGET(this.selectedCustomerId).subscribe((resp: any) => {
+      this.trailerSummaryDetails = resp;
+    }, (err) => {
+      console.error(err);
+    });
   }
 
   afterSelectingPageSize(event) {
@@ -326,7 +249,7 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   updateSearchModel($event: string) {
     const text = $event.toLowerCase();
     if (text) {
-      this.rows1 = this.rows.filter((x: any) => x.tripName.toLowerCase().includes(text));
+      this.rows1 = this.rows.filter((x: any) => x.vin.toLowerCase().includes(text));
       this.paginatedRows = PaginationComponent.processPages(this.rows1, 0, this.selectedPageSize);
       this.PAGES = this.paginatedRows.length;
       this.CURR_PAGE = 1;
@@ -447,8 +370,6 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   onvehicleHealthCheckboxChange(event, item) {
     let ind = this.vehicleHealthSelectedCache.findIndex(ele => ele.value === item.value);
     this.vehicleHealthSelectedCache[ind].isSelected = event.checked;
-    console.log(event, item);
-    
   }
 
   onvehicleConditionCheckboxChange(event, item) {
@@ -456,7 +377,7 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
     this.vehicleConditionSelectedCache[ind].isSelected = event.checked;
   }
 
-  onVinClick(row){
+  onVinClick(row) {
     this.route.navigate(['/screens/vehicle-mgmt/vehicle-monitoring'], {
       queryParams: {
         vin: row.vin
