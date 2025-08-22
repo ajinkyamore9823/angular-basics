@@ -102,7 +102,7 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   dummyResponse1 = {
     "content": [
       {
-        "vin": "MAT607087JNL00317",
+        "vin": "WSM00000005269193",
         "registrationNo": "CHA-1AC-106",
         "vehicleHealth": "Attention",
         "vehicleConditions": [
@@ -117,7 +117,40 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
           "Software Update"
         ],
         "timeStamp": "2025-08-21T13:56:15.111204"
-      }
+      },
+      {
+        "vin": "WSM00000005269193",
+        "registrationNo": "CHA-1AC-106",
+        "vehicleHealth": "Attention",
+        "vehicleConditions": [
+          "DTC",
+          "LVB",
+          "Washing",
+          "Washing",
+          "SUM : v.2.5.1",
+          "Software Update",
+          "Software Update",
+          "Software Update",
+          "Software Update"
+        ],
+        "timeStamp": "2025-08-21T13:56:15.111204"
+      },{
+        "vin": "WSM00000005269193",
+        "registrationNo": "CHA-1AC-106",
+        "vehicleHealth": "Good",
+        "vehicleConditions": [
+          "DTC",
+          "LVB",
+          "Washing",
+          "Washing",
+          "SUM : v.2.5.1",
+          "Software Update",
+          "Software Update",
+          "Software Update",
+          "Software Update"
+        ],
+        "timeStamp": "2025-08-21T13:56:15.111204"
+      },
     ],
     "pageable": {
       "sort": {
@@ -421,6 +454,14 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   onvehicleConditionCheckboxChange(event, item) {
     let ind = this.vehicleConditionSelectedCache.findIndex(ele => ele.value === item.value);
     this.vehicleConditionSelectedCache[ind].isSelected = event.checked;
+  }
+
+  onVinClick(row){
+    this.route.navigate(['/screens/vehicle-mgmt/vehicle-monitoring'], {
+      queryParams: {
+        vin: row.vin
+      }
+    });
   }
 
 }

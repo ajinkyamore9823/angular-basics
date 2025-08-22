@@ -589,8 +589,8 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   goToDashboardPlanningTrip() {
     if (this.isEditMode) {
-      this.router.navigate(
-        ['/screens/vehicle-mgmt/vehicle-monitoring']
+      this.router.navigate(['/screens/vehicle-mgmt/vehicle-monitoring'],
+        { queryParams: { vin: this.data.vin } }
       );
     } else {
       this.router.navigate(

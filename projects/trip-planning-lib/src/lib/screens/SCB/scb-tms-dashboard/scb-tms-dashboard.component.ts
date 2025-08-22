@@ -37,6 +37,8 @@ export class ScbTmsDashboardComponent implements OnInit, OnDestroy {
   ROUTE_CANCEL_FAILED_DUE = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ROUTE_CANCEL_FAILED_DUE';
   ACCESS_DENIED = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.ACCESS_DENIED';
   NOT_HAVE_PERMISSION = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.NOT_HAVE_PERMISSION';
+  STOPS_COUNT = 'ROUTE_MANAGEMENT.ROUTE_PLANNING.DASHBOARD.STOPS_COUNT';
+
 
   @ViewChild('myTable') table: any;
   searchText;
@@ -156,9 +158,11 @@ export class ScbTmsDashboardComponent implements OnInit, OnDestroy {
   }
 
   redirectToVehicle() {
-    this.route.navigate(
-      ['/screens/vehicle-mgmt/vehicle-monitoring']
-    );
+    this.route.navigate(['/screens/vehicle-mgmt/vehicle-monitoring'], {
+      queryParams: {
+        vin: this.selectedVehicle
+      }
+    });
   }
 
   resetSelection() {

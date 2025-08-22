@@ -514,3 +514,8 @@
 .page-container-top{
   border-top: 1px solid  #6D6E7066;
 }
+
+.text-overflow-hidden{
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

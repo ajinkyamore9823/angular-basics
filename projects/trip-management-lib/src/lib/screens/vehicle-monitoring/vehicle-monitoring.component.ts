@@ -368,8 +368,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.activatedRoute.paramMap.subscribe((params: ParamMap) => {
       const vin = params.get('vin');
       if(vin?.length){
+        // this will work in case of vin and fleet route
         this.SearchTextVin = vin;
       }
+      this.activatedRoute.queryParams.subscribe(params => {
+        // this will work in case of vin only in queryParams
+        this.SearchTextVin = params['vin'];
+      });
       this.activeSlide = this.SUMMARY;
       this.getToFromDates('month');
       this.intercom.setSelectedModule('trip-mgmt');

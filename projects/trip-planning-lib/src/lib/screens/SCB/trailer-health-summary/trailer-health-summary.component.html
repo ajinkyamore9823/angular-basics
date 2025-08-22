@@ -111,10 +111,10 @@
                 columnWidth="30px" [messages]="{emptyMessage: 'No Data Available'}">
 
                 <ngx-datatable-column prop="vin" [name]="'VIN'" [draggable]="false" [resizeable]="false"
-                  [sortable]="false">
+                  [sortable]="false" [width]="100">
                   <ng-template let-value="value" let-row="row" ngx-datatable-cell-template>
                     <span class="draw-health-line" [ngClass]="getColorClass(row.vehicleHealth)"></span>
-                    <div class="col-12 trip-name-style">
+                    <div class="col-12 trip-name-style" (click)="onVinClick(row)">
                       <span> {{value}} </span>
                     </div>
                   </ng-template>
@@ -122,11 +122,11 @@
 
                 <ngx-datatable-column headerClass="vehicle-count-class" cellClass="vehicle-count-class"
                   prop="registrationNo" [name]="'REGISTRATION NO.'" [width]="10" [draggable]="false" [resizeable]="false"
-                  [sortable]="false">
+                  [sortable]="false" [width]="100">
                 </ngx-datatable-column>
 
                 <ngx-datatable-column prop="vehicleHealth" [name]="'Vehicle Health'" [draggable]="false"
-                  [resizeable]="false" [sortable]="false">
+                  [resizeable]="false" [sortable]="false" [width]="80">
                   <ng-template let-column="column" ngx-datatable-header-template>
                     <span class="header-title">{{ column.name | uppercase }}</span>
                     <span class="header-filter-icon">
@@ -144,7 +144,7 @@
                 </ngx-datatable-column>
 
                 <ngx-datatable-column prop="vehicleConditions" [name]="'Vehicle Conditions'" [draggable]="false"
-                  [resizeable]="false" [sortable]="false">
+                  [resizeable]="false" [sortable]="false" [width]="300">
                   <ng-template let-column="column" ngx-datatable-header-template>
                     <span class="header-title">{{ column.name | uppercase }}</span>
                     <span class="header-filter-icon">
@@ -156,7 +156,7 @@
                 </ngx-datatable-column>
 
                 <ngx-datatable-column prop="timeStamp" [name]="'Timestamp'" [draggable]="false"
-                  [resizeable]="false" [sortable]="false">
+                  [resizeable]="false" [sortable]="false" [width]="100">
                   <ng-template let-value="value" ngx-datatable-cell-template>
                     {{value | date : 'MMM d, y, h:mm:ss a'}}
                   </ng-template>
