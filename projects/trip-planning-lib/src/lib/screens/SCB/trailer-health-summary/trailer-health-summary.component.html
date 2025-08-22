@@ -138,7 +138,7 @@
                   <ng-template let-value="value" ngx-datatable-cell-template>
                     <div class="col-12 dot-status">
                       <span class="draw-circle" [ngClass]="getColorClass(value | titlecase)"></span>
-                      <span class=""> {{(value == 'Attention') ?  'Attention Required' : (value | titlecase)}} </span>
+                      <span class=""> {{((value | titlecase) == 'Attention') ?  'Attention Required' : (value | titlecase)}} </span>
                     </div>
                   </ng-template>
                 </ngx-datatable-column>
