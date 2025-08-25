@@ -834,9 +834,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   refreshData() {
-    this.dtcListCritical = [];
-    this.dtcListOk = [];
-    this.dtcListGood = [];
     this.faultArray = [];
     this.resolutionArray = [];
     this.vehicleHealthArray = [];
@@ -845,19 +842,32 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   getVehicleDtcData(vehicleData) {
-    this.dtcListCritical = [
-      { dtcType: 'DTC', dtcDescription: 'Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum' },
-      { dtcType: 'Low Voltage Battery', dtcDescription: 'Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum' },
-    ];
+    this.dtcListCritical = [];
+    this.dtcListOk = [];
+    this.dtcListGood = [];
 
-    this.dtcListOk = [
-      { dtcType: 'Washing Need', dtcDescription: 'Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum' },
-      { dtcType: 'Vehicle OTA Updates', dtcDescription: 'Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum' },
-    ];
+    this.vehicleResourceService.getVehicleConditionUsingGet(vehicleData.vehicleId).subscribe((res: any) => {
+      this.dtcListCritical = res?.conditions['CRITICAL']?.map(element => {
+        return {
+          dtcType: element,
+          dtcDescription: ''
+        }
+      });
 
-    this.dtcListGood = [
-      { dtcType: 'Trip in Progress', dtcDescription: 'Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum' },
-    ];
+      this.dtcListOk = res?.conditions['ATTENTION']?.map(element => {
+        return {
+          dtcType: element,
+          dtcDescription: ''
+        }
+      });
+
+      this.dtcListGood = res?.conditions['GOOD']?.map(element => {
+        return {
+          dtcType: element,
+          dtcDescription: ''
+        }
+      });
+    });
 
   }
 

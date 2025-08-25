@@ -364,18 +364,18 @@
               Critical
             </div>
             <div class="vehicle-dtc-body">
-              <div *ngIf="dtcListCritical.length">
+              <div *ngIf="dtcListCritical?.length">
                 <div class="vehicle-dtc-item" *ngFor="let item of dtcListCritical; let ind = index"
-                  [class.no-border]="dtcListCritical.length > 1 && ind == dtcListCritical.length - 1">
+                  [class.no-border]="dtcListCritical?.length > 1 && ind == dtcListCritical?.length - 1">
                   <div class="dtc-type-heading">
                     {{item.dtcType}}
                   </div>
-                  <div class="dtc-type-description">
+                  <!-- <div class="dtc-type-description">
                     {{item.dtcDescription}}
-                  </div>
+                  </div> -->
                 </div>
               </div>
-              <div *ngIf="!dtcListCritical.length" class="no-dtc-div">
+              <div *ngIf="!dtcListCritical?.length" class="no-dtc-div">
                 All critical vehicle systems are functioning within safe operating parameters. This indicates no immediate
                 safety concerns requiring attention.
               </div>
@@ -388,17 +388,18 @@
               Attention Required
             </div>
             <div class="vehicle-dtc-body">
-              <div *ngIf="dtcListOk.length">
+              <div *ngIf="dtcListOk?.length">
                 <div class="vehicle-dtc-item" *ngFor="let item of dtcListOk; let ind = index"
-                  [class.no-border]="dtcListOk.length > 1 && ind == dtcListOk.length - 1">
+                  [class.no-border]="dtcListOk?.length > 1 && ind == dtcListOk?.length - 1">
                   <div class="dtc-type-heading">
                     {{item.dtcType}}
                   </div>
-                  <div class="dtc-type-description">
-                    {{item.dtcDescription}} </div>
+                  <!-- <div class="dtc-type-description">
+                    {{item.dtcDescription}} 
+                  </div> -->
                 </div>
               </div>
-              <div *ngIf="!dtcListOk.length" class="no-dtc-div">
+              <div *ngIf="!dtcListOk?.length" class="no-dtc-div">
                 Monitored operational systems are reporting normal function. No DTCs are present, ensuring these systems are
                 operating as expected
               </div>
@@ -411,17 +412,18 @@
               Good
             </div>
             <div class="vehicle-dtc-body">
-              <div *ngIf="dtcListGood.length">
+              <div *ngIf="dtcListGood?.length">
                 <div class="vehicle-dtc-item" *ngFor="let item of dtcListGood; let ind = index"
-                  [class.no-border]="dtcListGood.length > 1 && ind == dtcListGood.length - 1">
+                  [class.no-border]="dtcListGood?.length > 1 && ind == dtcListGood?.length - 1">
                   <div class="dtc-type-heading">
                     {{item.dtcType}}
                   </div>
-                  <div class="dtc-type-description">
-                    {{item.dtcDescription}} </div>
+                  <!-- <div class="dtc-type-description">
+                    {{item.dtcDescription}} 
+                  </div> -->
                 </div>
               </div>
-              <div *ngIf="!dtcListGood.length" class="no-dtc-div">
+              <div *ngIf="!dtcListGood?.length" class="no-dtc-div">
                 Vehicle performance systems are operating within acceptable ranges.
                 No diagnostic trouble codes have been logged, suggesting efficient performance and minimal wear-and-tear
               </div>
