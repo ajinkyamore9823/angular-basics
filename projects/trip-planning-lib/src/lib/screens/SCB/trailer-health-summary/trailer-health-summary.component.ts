@@ -93,6 +93,9 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   vehicleHealthSelectedCache = [];
   vehicleConditionSelectedCache = [];
   vehicleConditionArray = [];
+  vehicleConditionSelectedOption;
+  vehicleHealthSelectedOption;
+
 
   vehicleHealthStatusObj;
   trailerSummaryDetails = {
@@ -140,7 +143,7 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   generateFilterOptions() {
     this.vehicleHealthArray = [
       { name: 'Critical', value: 'critical', isSelected: false },
-      { name: 'Attention', value: 'attentionNeeded', isSelected: false },
+      { name: 'Attention', value: 'attention', isSelected: false },
       { name: 'Good', value: 'good', isSelected: false },
     ];
 
@@ -186,15 +189,25 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   }
 
   getAllTrips() {
-    this.vehicleConditionResourceService.getAllTrailersUsingGET(this.selectedCustomerId).subscribe((resp: any) => {
-      this.vehicleHealthStatusObj = resp;
-      this.ngxSpinnerService.hide();
-      this.rows = this.vehicleHealthStatusObj.content;
-      this.createPagination();
-    }, (err) => {
-      this.ngxSpinnerService.hide();
-      console.error(err);
-    });
+    const vehicleHealthOptionToSend = this.vehicleHealthSelectedOption && this.vehicleHealthSelectedOption.length > 0 ? this.vehicleHealthSelectedOption : null;
+
+    const vehicleConditionOptionToSend = this.vehicleConditionSelectedOption && this.vehicleConditionSelectedOption.length > 0 ? this.vehicleConditionSelectedOption : null;
+
+    this.vehicleConditionResourceService
+      .getAllTrailersUsingGET(
+        this.selectedCustomerId,
+        vehicleConditionOptionToSend,
+        null,
+        vehicleHealthOptionToSend
+      ).subscribe((resp: any) => {
+        this.vehicleHealthStatusObj = resp;
+        this.ngxSpinnerService.hide();
+        this.rows = this.vehicleHealthStatusObj.content;
+        this.createPagination();
+      }, (err) => {
+        this.ngxSpinnerService.hide();
+        console.error(err);
+      });
   }
 
   getTrailerSummaryDetails() {
@@ -334,30 +347,17 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
   }
 
   onvehicleHealthMenuOpen() {
-    this.searchKeyForVehicleHealth = '';
-    this.vehicleHealthSelectedCache = JSON.parse(JSON.stringify(this.vehicleHealthArray));
+    // this.searchKeyForVehicleHealth = '';
+    // this.vehicleHealthSelectedCache = JSON.parse(JSON.stringify(this.vehicleHealthArray));
   }
 
   onvehicleConditionMenuOpen() {
-    this.searchKeyForVehicleCondition = '';
-    this.vehicleConditionSelectedCache = JSON.parse(JSON.stringify(this.vehicleConditionArray));
+    // this.searchKeyForVehicleCondition = '';
+    // this.vehicleConditionSelectedCache = JSON.parse(JSON.stringify(this.vehicleConditionArray));
   }
 
   getWidthOfDropdown(elementName) {
     return document.getElementById(elementName).offsetWidth;
-  }
-
-  searchvehicleHealth(event) {
-    this.searchKeyForVehicleHealth = event;
-    if (!this.searchKeyForVehicleHealth || this.searchKeyForVehicleHealth.trim() === '') {
-      this.showNoResultsvehicleHealth = false;
-      this.resetvehicleHealthSearch();
-      return;
-    }
-
-    this.showNoResultsvehicleHealth = !this.vehicleHealthArray.some(item =>
-      item.name.toLowerCase().includes(this.searchKeyForVehicleHealth.toLowerCase())
-    );
   }
 
   resetvehicleHealthSearch() {
@@ -367,14 +367,28 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
     this.changeDetectorRef.detectChanges();
   }
 
-  onvehicleHealthCheckboxChange(event, item) {
-    let ind = this.vehicleHealthSelectedCache.findIndex(ele => ele.value === item.value);
-    this.vehicleHealthSelectedCache[ind].isSelected = event.checked;
+  getFilterArray(checkboxList: any[], isUpperCase: boolean = false) {
+    return checkboxList
+      .filter(item => item.isSelected)
+      .map(item => isUpperCase ? (item.value).toUpperCase() : item.value);
+  }
+
+  onvehicleHealthCheckboxChange(event: any, item: any) {
+    let ind = this.vehicleHealthArray.findIndex(ele => ele.value === item.value);
+    if (ind !== -1) {
+      this.vehicleHealthArray[ind].isSelected = event.checked;
+    }
+    this.vehicleHealthSelectedOption = this.getFilterArray(this.vehicleHealthArray, true);
+    this.getAllTrips();
   }
 
   onvehicleConditionCheckboxChange(event, item) {
-    let ind = this.vehicleConditionSelectedCache.findIndex(ele => ele.value === item.value);
-    this.vehicleConditionSelectedCache[ind].isSelected = event.checked;
+    let ind = this.vehicleConditionArray.findIndex(ele => ele.value === item.value);
+    if (ind !== -1) {
+      this.vehicleConditionArray[ind].isSelected = event.checked;
+    }
+    this.vehicleConditionSelectedOption = [...this.getFilterArray(this.vehicleConditionArray, false)];
+    this.getAllTrips();
   }
 
   onVinClick(row) {
