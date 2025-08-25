@@ -115,8 +115,11 @@
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column headerClass="vehicle-count-class" cellClass="vehicle-count-class" prop="vehicleCount"
+            <ngx-datatable-column headerClass="vehicle-count-class" cellClass="vehicle-count-class" prop="stopCount"
               [name]="VEHICLES | translate" [width]="10" [draggable]="false" [resizeable]="false" [sortable]="false">
+                <ng-template let-value="value" ngx-datatable-cell-template>
+                  <div >{{ value ? value : 0 }}</div>
+                </ng-template>
             </ngx-datatable-column>
 
             <ngx-datatable-column prop="tripStatus" [name]="ROUTE_STATUS | translate" [draggable]="false"

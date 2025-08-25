@@ -126,6 +126,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   serviceVanEnum = 'ServiceVAN';
   vehicleConditions = [];
   vehicleCurrentLocation;
+  isBookingAllow = false;
 
   // ----------------------------------------------
 
@@ -928,8 +929,11 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     const vehicleId = this.vehicleId;
     this.tripManagementResourceService.fetchVehicleConditionsUsingGET(tripId, vehicleId).subscribe(
       (resp: any) => {
-        console.log(resp);
         this.vehicleConditions = resp?.conditions;
+        // if washing is there then only allow user for booking option
+        this.vehicleConditions.forEach(element => {
+          this.isBookingAllow = element?.condition == 'Washing' ? true : false;
+        });
       }, (err) => {
         let errorDetail = err?.error?.detail || 'undefined';
         console.error(err)
