@@ -991,6 +991,10 @@ button>span {
   align-items: center;
 }
 
+.cursor-div{
+  cursor: pointer;
+}
+
 .border-red {
   border-bottom: 4px solid #df1e16;
 }
@@ -2575,8 +2579,10 @@ pre {
     padding: 16px;
     display: flex;
     flex-direction: column;
-    cursor: pointer;
+    // cursor: pointer;
     border-bottom: 1px solid rgba(109, 110, 112, 0.40);
+    height: 98px;
+    justify-content: center;
   }
 
   .no-border {

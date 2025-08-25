@@ -180,7 +180,7 @@
                                     </div>
                                 </div> -->
                                 <div class="row p-3">
-                                    <lib-data-table *ngIf="!displayViolationMap" id="file-table" [rows]="violations"
+                                    <lib-data-table *ngIf="!displayViolationMap && snav1.opened" id="file-table" [rows]="violations"
                                         [selectCols]="selectColsForFile" [cols]="ViewPreviousColumns"></lib-data-table>
                                     <div *ngIf="displayViolationMap" class="violationmap-container">
                                         <div id="violationGeoFenceMap"></div>

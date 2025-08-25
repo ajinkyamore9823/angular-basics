@@ -25,6 +25,7 @@ import { DownloadPopupComponent } from '../../components/download-popup/download
 import { MatSelect } from '@angular/material/select';
 import { NearRealTimeDeviceLogsResourceService } from 'api-lib';
 import { file } from 'jszip';
+import { T2FPopupComponent } from '../../components/T2F-popup/T2F-popup.component';
 
 @Component({
   selector: 'lib-vehicle-monitoring',
@@ -834,9 +835,6 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   refreshData() {
-    this.dtcListCritical = [];
-    this.dtcListOk = [];
-    this.dtcListGood = [];
     this.faultArray = [];
     this.resolutionArray = [];
     this.vehicleHealthArray = [];
@@ -845,19 +843,32 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   getVehicleDtcData(vehicleData) {
-    this.dtcListCritical = [
-      { dtcType: 'DTC', dtcDescription: 'Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum' },
-      { dtcType: 'Low Voltage Battery', dtcDescription: 'Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum' },
-    ];
+    this.dtcListCritical = [];
+    this.dtcListOk = [];
+    this.dtcListGood = [];
 
-    this.dtcListOk = [
-      { dtcType: 'Washing Need', dtcDescription: 'Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum' },
-      { dtcType: 'Vehicle OTA Updates', dtcDescription: 'Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum' },
-    ];
+    this.vehicleResourceService.getVehicleConditionUsingGet(vehicleData.vehicleId).subscribe((res: any) => {
+      this.dtcListCritical = res?.conditions['CRITICAL']?.map(element => {
+        return {
+          dtcType: element,
+          dtcDescription: ''
+        }
+      });
 
-    this.dtcListGood = [
-      { dtcType: 'Trip in Progress', dtcDescription: 'Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum Lorem ipsum' },
-    ];
+      this.dtcListOk = res?.conditions['ATTENTION']?.map(element => {
+        return {
+          dtcType: element,
+          dtcDescription: ''
+        }
+      });
+
+      this.dtcListGood = res?.conditions['GOOD']?.map(element => {
+        return {
+          dtcType: element,
+          dtcDescription: ''
+        }
+      });
+    });
 
   }
 
@@ -2363,6 +2374,19 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         console.error(err);
       }
     );
+  }
+
+  onFaultClick(fault) {
+    const vehicleFaultConditionPopup = this.dialog.open(T2FPopupComponent, {
+      data: {
+        resolutionList: ['Check the tyre sensor parameter'
+          , 'Check the CTU for correct operation',
+          'Perform the commissioning process',
+          'Check the tyre pressure sensor for correct installation',
+          'Check the EBS module supply circuit for the short to ground']
+      }
+    });
+
   }
 
 }
