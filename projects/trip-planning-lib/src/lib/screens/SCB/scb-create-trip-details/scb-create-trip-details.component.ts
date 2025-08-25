@@ -71,7 +71,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     tabs: [this.ROUTE_NAME]
   };
   public activeSlide = this.ROUTE_NAME;
-  breadcrumb = this.translateService.instant('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_BREADCRUMB');
+  breadcrumb = 'Vehicle Management > Vehicle Monitoring > Summary > Route Dashboard';
 
   public ColumnMode = ColumnMode;
   public rows = [];
@@ -476,7 +476,10 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     });
 
     if (this.tripDetails.tripName) {
-      let breadStr = this.translateService.instant('ROUTE_MANAGEMENT.ROUTE_PLANNING.EDIT_ROUTE.ROUTE_NAME_BREADCRUMB');
+      let breadStr = 'Vehicle Management > Vehicle Monitoring > Summary > Route Dashboard > ';
+      if (this.isEditMode) {
+        breadStr = 'Vehicle Management > Vehicle Monitoring > On Going Trips > ';
+      }
       this.breadcrumb = breadStr + this.tripDetails.tripName;
       this.mainContentOptions = {
         tabs: [this.tripDetails.tripName]
@@ -778,7 +781,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     const successPopup = this.dialog.open(PopupComponent, {
       data: {
         title: "Booking Successful",
-        description: 'Your booking at ABC Washing Center is Confirmed. Manage it from your dashboard.',
+        description: 'Your booking at Washing Center is Confirmed. Manage it from your dashboard.',
         showLoading: false,
         showCompleted: false,
         showConfirm: false,
@@ -902,7 +905,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       "tripId": this.data.tripId
     }
 
-    this.tripManagementResourceService.bookWashingCenterUsingPOST(requestBody).subscribe(res => (resp: any) => {
+    this.tripManagementResourceService.bookWashingCenterUsingPOST(requestBody).subscribe((resp: any) => {
       this.getTripDetailsByTripId(this.data.tripId);
       this.washingBookingSuccessPopup();
     }, (error) => {
