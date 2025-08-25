@@ -212,7 +212,7 @@
                   {{item.allocatedSlots}}</b></div>
                 <div *ngIf="item?.bookedSlots?.length" class="poi-gray-text slot-margin"><b class="title-primary">Booked Slots:
                   {{item.bookedSlots[0]}}</b></div>
-                <div class="poi-btn">
+                <div *ngIf="isBookingAllow" class="poi-btn">
                   <button class="poi-book-btn" [disabled]="item?.bookedSlots?.length"
                     (click)="openWashingConfirmationPopup(item)"> Book </button>
                 </div>
@@ -450,7 +450,7 @@
             Booked Slots : {{selectedPoint?.bookedSlots[0]}}
           </div>
         </div>
-        <div>
+        <div *ngIf="isBookingAllow">
           <button [disabled]="selectedPoint?.bookedSlots?.length" id="scb-map-book-btn"
             class="kamp-primary-button scb-book-btn" (click)="openWashingConfirmationPopup(selectedPoint)"> Book
           </button>

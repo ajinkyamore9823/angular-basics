@@ -134,11 +134,11 @@
 
             </ngx-datatable-column>
 
-            <ngx-datatable-column headerClass="vehicle-count-class" cellClass="vehicle-count-class" prop="destPlaces" [name]="STOPS_COUNT | translate" [draggable]="false" [resizeable]="false"
+            <ngx-datatable-column headerClass="vehicle-count-class" cellClass="vehicle-count-class" prop="stopCount" [name]="STOPS_COUNT | translate" [draggable]="false" [resizeable]="false"
               [sortable]="false" [width]="100">
 
               <ng-template let-value="value" ngx-datatable-cell-template>
-                <div *ngIf="value.length">{{ value.length - 1 }}</div>
+                <div >{{ value ? value : 0 }}</div>
               </ng-template>
 
             </ngx-datatable-column>
