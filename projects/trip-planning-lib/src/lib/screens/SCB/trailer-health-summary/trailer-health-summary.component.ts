@@ -148,10 +148,10 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
     ];
 
     this.vehicleConditionArray = [
-      { name: 'OTA Updates', value: 'OTA Updates', isSelected: false },
+      { name: 'Software Update', value: 'Software Update', isSelected: false },
       { name: 'DTC', value: 'DTC', isSelected: false },
-      { name: 'Washing Need', value: 'Washing Need', isSelected: false },
-      { name: 'Low Voltage', value: 'Low Voltage', isSelected: false }
+      { name: 'Washing', value: 'Washing', isSelected: false },
+      { name: 'Low Voltage', value: 'LVB', isSelected: false }
     ];
   }
 
