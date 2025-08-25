@@ -1,0 +1,23 @@
+<div class="t2f-popup-outer-div">
+    <div class="t2f-close-btn" (click)="onClose()">
+      <img src="assets/img/delete.svg" alt="Cancel Icon" class="kamp-img-class" />
+    </div>
+
+    <div class="popup-heading">
+        DTC_20.126
+    </div>
+    <div class="popup-sub-heading">
+        Estimated Resolution Time : 1hr
+    </div>
+
+    <div class="t2f-resolution-steps-body">
+        <div *ngFor="let item of resolutionList; let ind=index" class="resolution-box">
+            <div class="box-number">
+                {{ind + 1}}
+            </div>
+            <div class="res-label">
+                {{item}}
+            </div>
+        </div>
+    </div>
+</div>

@@ -25,6 +25,7 @@ import { DownloadPopupComponent } from '../../components/download-popup/download
 import { MatSelect } from '@angular/material/select';
 import { NearRealTimeDeviceLogsResourceService } from 'api-lib';
 import { file } from 'jszip';
+import { T2FPopupComponent } from '../../components/T2F-popup/T2F-popup.component';
 
 @Component({
   selector: 'lib-vehicle-monitoring',
@@ -2373,6 +2374,19 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
         console.error(err);
       }
     );
+  }
+
+  onFaultClick(fault) {
+    const vehicleFaultConditionPopup = this.dialog.open(T2FPopupComponent, {
+      data: {
+        resolutionList: ['Check the tyre sensor parameter'
+          , 'Check the CTU for correct operation',
+          'Perform the commissioning process',
+          'Check the tyre pressure sensor for correct installation',
+          'Check the EBS module supply circuit for the short to ground']
+      }
+    });
+
   }
 
 }

@@ -1,0 +1,68 @@
+.t2f-popup-outer-div {
+  color: var(--application-text-color);
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 18px;
+  border-radius: 10.462px;
+  border: 1px solid var(--application-primary-color);
+  background: var(--application-background-color-layer-3);
+  box-shadow: 0px 0px 32px 8px rgba(0, 151, 255, 0.32);
+  min-width: 600px;
+  max-width: 70dvw;
+  position: relative;
+
+  .t2f-close-btn {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    cursor: pointer;
+  }
+
+
+
+  .popup-heading {
+    font-family: var(--application-primary-font-bold);
+    font-size: 31px;
+    line-height: 31px;
+  }
+
+  .popup-sub-heading {
+    font-family: var(--application-primary-font-bold);
+    font-size: 20px;
+    line-height: 31.385px;
+  }
+
+  .t2f-resolution-steps-body {
+    display: flex;
+    flex-direction: column;
+    row-gap: 18px;
+    max-height: 340px;
+    overflow: auto;
+  }
+
+  .resolution-box {
+    display: flex;
+    column-gap: 10px;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.23);
+  }
+
+  .box-number {
+    background-color: #202E38;
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .res-label {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 31px;
+  }
+}

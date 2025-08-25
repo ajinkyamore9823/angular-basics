@@ -453,7 +453,7 @@
             <div class="w-100 scroll-div">
               <ng-container *ngIf="faultArray.length > 0">
                 <div *ngFor="let item of faultArray" class="w-100">
-                  <div class="card-data-div">
+                  <div class="card-data-div cursor-div" (click)="onFaultClick(item)">
 
                     <div class="card-header-left">
                       <span class="text-span text-uppercase">

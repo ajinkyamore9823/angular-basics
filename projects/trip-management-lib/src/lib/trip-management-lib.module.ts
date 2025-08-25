@@ -74,6 +74,7 @@ import { VehicleEngineOilGasolineRulComponent } from './screens/vehicle-componen
 import { VehicleEngineOilDieselRulComponent } from './screens/vehicle-component-list-graphs-component/vehicle-engine-oil-diesel-rul/vehicle-engine-oil-diesel-rul.component';
 import { ChartDataManipulationService } from './service/chart-data-manipulation.service';
 import { ScbTripsComponent } from './screens/SCB/scb-trips/scb-trips.component';
+import { T2FPopupComponent } from './components/T2F-popup/T2F-popup.component';
 
 /*
     // jscpd:ignore-start
@@ -117,6 +118,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     HideExtensionPipe,
     VehicleComponentListComponent,
     DownloadPopupComponent,
+    T2FPopupComponent,
     DigitalTwinComponent,
     CarImageComponentComponent,
     VehicleTireRulComponent,
