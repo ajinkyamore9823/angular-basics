@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/co
 import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES, UserAuthority } from 'common-lib';
 import * as Atlas from 'azure-maps-control';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, TrackDeviceControllerService, BlobFileResourceService, DeviceUpdateResourceService, FleetResourceService, VehicleCampaignResourceService } from 'api-lib';
+import { PackageVersionResourceService, VehicleResourceService, TrackVehicleControllerService, TrackDeviceControllerService, BlobFileResourceService, DeviceUpdateResourceService, FleetResourceService, VehicleCampaignResourceService, Trace2FixControllerService } from 'api-lib';
 import { ConfirmationPopupComponent } from '../../components/confirmation-popup/confirmation-popup.component';
 import { SuccessPopupComponent } from '../../components/success-popup/success-popup.component';
 import moment from 'moment';
@@ -339,6 +339,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     private fleetResourceService: FleetResourceService,
     private http: HttpClient,
     private translateService: TranslateService,
+    private trace2FixControllerService: Trace2FixControllerService,
     private vehicleCampaignResourceService: VehicleCampaignResourceService) {
     //this.socket = webSocket(this.WS_EP);
     this.deviceTypeOptions.map((item) => {
@@ -2377,14 +2378,14 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   onFaultClick(fault) {
-    const vehicleFaultConditionPopup = this.dialog.open(T2FPopupComponent, {
-      data: {
-        resolutionList: ['Check the tyre sensor parameter'
-          , 'Check the CTU for correct operation',
-          'Perform the commissioning process',
-          'Check the tyre pressure sensor for correct installation',
-          'Check the EBS module supply circuit for the short to ground']
-      }
+    // use fault.reasonCode in future
+    this.trace2FixControllerService.getDtcDetailsUsingGET('10.192').subscribe(res => {
+      const vehicleFaultConditionPopup = this.dialog.open(T2FPopupComponent, {
+        data: {
+          resolutionList: res.details,
+          timeRequired: res.timeRequired
+        }
+      });
     });
 
   }

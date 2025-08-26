@@ -170,6 +170,9 @@ export * from './tblVehicleLocationResource.service';
 import { VehicleConditionResourceService } from './vehicleConditionResource.service';
 export * from './vehicleConditionResource.service';
 
+import { Trace2FixControllerService } from './trace2FixController.service';
+export * from './trace2FixController.service'
+
 
 export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeResourceService,
     UserAssetPermissionResourceService, UserResourceService, DeviceControllerService,
@@ -203,5 +206,6 @@ export const APIS = [AccountResourceService, ProtocolResourceService, OtaTypeRes
     PlanTripControllerService,FilterVehiclesResourceService,DtcMasterControllerService,FleetResourceService,
     CertificateControllerService,UnitPreferencesResourceService,UsageBehaviourResourceService,PathAnalysisResourceService,
     NearRealTimeDeviceLogsResourceService,DigitalTwinResourceService,DieselModelControllerService,GasolineModelControllerService,LithiumBatteryControllerService,
-    TripManagementResourceService,VehicleCampaignResourceService,TblVehicleLocationResourceService, VehicleConditionResourceService
+    TripManagementResourceService,VehicleCampaignResourceService,TblVehicleLocationResourceService, VehicleConditionResourceService,
+    Trace2FixControllerService
 ];

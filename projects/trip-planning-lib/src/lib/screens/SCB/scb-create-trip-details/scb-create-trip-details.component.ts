@@ -198,7 +198,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       keyboardInteraction: true,
       showFeedbackLink: false,
       autoResize: true,
-      zoom: 8,
+      zoom: 5.5,
       authOptions: {
         authType: Atlas.AuthenticationType.subscriptionKey,
         subscriptionKey: '3FWH_Lw3lndw8Pe2af_3lOydNCwgN5Mp7oJjCGw94cA'
@@ -232,22 +232,54 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       });
 
       this.scbMap.markers.clear();
+
       this.crateRoute();
+
       this.AddMarkers(this.selectedPickupData, 'start-pin');
       this.AddMarkers(this.selectedDropData, 'dest-pin');
+
       if (this.isEditMode) {
-        this.AddMarkers(this.vehicleCurrentLocation, 'current-location')
+        this.AddMarkers(this.vehicleCurrentLocation, 'current-location');
       }
 
       this.addPoiIntoMap();
       this.addWashingCenterIntoMap();
       this.addServiceVanIntoMap();
-      // this.createAllTripRoute();
 
+      // ✅ Auto-fit to all key markers (pickup, drop, vehicle, etc.)
+      const positions: any[] = [];
 
+      if (this.selectedPickupData?.position) {
+        positions.push([
+          parseFloat(this.selectedPickupData.position.lon),
+          parseFloat(this.selectedPickupData.position.lat)
+        ]);
+      }
+
+      if (this.selectedDropData?.position) {
+        positions.push([
+          parseFloat(this.selectedDropData.position.lon),
+          parseFloat(this.selectedDropData.position.lat)
+        ]);
+      }
+
+      if (this.isEditMode && this.vehicleCurrentLocation?.position) {
+        positions.push([
+          parseFloat(this.vehicleCurrentLocation.position.lon),
+          parseFloat(this.vehicleCurrentLocation.position.lat)
+        ]);
+      }
+
+      if (positions.length > 0) {
+        const bounds = Atlas.data.BoundingBox.fromPositions(positions);
+        this.scbMap.setCamera({
+          bounds,
+          padding: 80
+        });
+      }
     });
-
   }
+
 
   crateRoute() {
     // Use MapControlCredential to share authentication between a map control and the service module.
@@ -293,28 +325,29 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       this.markerSymbolLayer
     ]);
 
+    let startPoint = new Atlas.data.Feature(
+      new Atlas.data.Point([parseFloat(this.selectedPickupData.position.lon), parseFloat(this.selectedPickupData.position.lat)]),
+      { title: this.translateService.instant(this.START_LOCATION) }
+    );
 
-    // Create the GeoJSON objects which represent the start, stops, and end points of the route.
-    let startPoint = new Atlas.data.Feature(new Atlas.data.Point([parseFloat(this.selectedPickupData.position.lon), parseFloat(this.selectedPickupData.position.lat)]), {
-      title: this.translateService.instant(this.START_LOCATION)
-    });
-    let endPoint = new Atlas.data.Feature(new Atlas.data.Point([parseFloat(this.selectedDropData.position.lon), parseFloat(this.selectedDropData.position.lat)]), {
-      title: this.translateService.instant(this.DESTINATION)
-    });
+    let endPoint = new Atlas.data.Feature(
+      new Atlas.data.Point([parseFloat(this.selectedDropData.position.lon), parseFloat(this.selectedDropData.position.lat)]),
+      { title: this.translateService.instant(this.DESTINATION) }
+    );
 
-    // Add stops with labels
     let stops = [];
     this.stopsArr.forEach((stop, index) => {
-      stops.push(new Atlas.data.Feature(new Atlas.data.Point([parseFloat(stop.position.lon), parseFloat(stop.position.lat)]), {
-        // title: this.translateService.instant(this.STOP) + (index + 1),
-        // icon: "pin-red"
-      }));
+      stops.push(
+        new Atlas.data.Feature(
+          new Atlas.data.Point([parseFloat(stop.position.lon), parseFloat(stop.position.lat)]),
+          {}
+        )
+      );
 
-      // Add markers with popups for stops
       let obj = {
         'SELECTED-POI': 'selected-poi-pin',
         'SELECTED-Washing': 'selected-washing-pin'
-      }
+      };
       this.AddMarkers(stop, obj[stop.placeType]);
     });
 
@@ -352,6 +385,14 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       this.scbMapDataRouteSource.add(data);
       const distanceInMeter = directions.routes[0].summary.lengthInMeters;
       this.tripDistance = distanceInMeter / 1000;
+
+      if (coordinates.length > 1) {
+        const bounds = Atlas.data.BoundingBox.fromPositions(coordinates);
+        this.scbMap.setCamera({
+          bounds,
+          padding: 80
+        });
+      }
     });
   }
 
