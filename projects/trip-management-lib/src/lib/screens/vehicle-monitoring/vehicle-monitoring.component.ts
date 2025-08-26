@@ -26,6 +26,7 @@ import { MatSelect } from '@angular/material/select';
 import { NearRealTimeDeviceLogsResourceService } from 'api-lib';
 import { file } from 'jszip';
 import { T2FPopupComponent } from '../../components/T2F-popup/T2F-popup.component';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'lib-vehicle-monitoring',
@@ -340,6 +341,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     private http: HttpClient,
     private translateService: TranslateService,
     private trace2FixControllerService: Trace2FixControllerService,
+    private ngxSpinnerService: NgxSpinnerService,
     private vehicleCampaignResourceService: VehicleCampaignResourceService) {
     //this.socket = webSocket(this.WS_EP);
     this.deviceTypeOptions.map((item) => {
@@ -2379,13 +2381,19 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
 
   onFaultClick(fault) {
     // use fault.reasonCode in future
+    this.ngxSpinnerService.show();
     this.trace2FixControllerService.getDtcDetailsUsingGET('10.192').subscribe(res => {
+      this.ngxSpinnerService.hide();
       const vehicleFaultConditionPopup = this.dialog.open(T2FPopupComponent, {
         data: {
           resolutionList: res.details,
-          timeRequired: res.timeRequired
+          timeRequired: res.timeRequired,
+          faultHeading: fault.reasonCode
         }
       });
+    }, (error) => {
+      this.ngxSpinnerService.hide();
+      this.intercom.showToaster(error.error.detail, '', TOASTER_TYPES.ERROR);
     });
 
   }
