@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 export class T2FPopupComponent implements OnInit {
   resolutionList = [];
   timeRequired:string;
+  faultHeading:string;
 
   constructor(
     private route: Router,
@@ -20,6 +21,7 @@ export class T2FPopupComponent implements OnInit {
   ngOnInit(): void {
     this.resolutionList = this.data?.resolutionList;
     this.timeRequired = this.data?.timeRequired;
+    this.faultHeading = this.data?.faultHeading;
   }
 
   onCancelClick() {
