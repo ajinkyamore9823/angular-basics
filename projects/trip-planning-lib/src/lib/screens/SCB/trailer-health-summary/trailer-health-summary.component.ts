@@ -1,15 +1,12 @@
-import { Component, OnDestroy, OnInit, Input, OnChanges, SimpleChanges, ViewChild, ChangeDetectorRef } from '@angular/core';
+import { Component, OnDestroy, OnInit, Input, SimpleChanges, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ColumnMode } from '@swimlane/ngx-datatable';
 import { PlanTripControllerService, VehicleConditionResourceService } from 'api-lib';
-import { IntercomService, PaginationComponent, PopupComponent, TOASTER_TYPES } from 'common-lib';
-import * as AtlasRest from "azure-maps-rest";
+import { IntercomService, PaginationComponent } from 'common-lib';
 import * as Atlas from "azure-maps-control";
 import { Subscription } from 'rxjs';
-// import { DeleteRouteConfirmationComponent } from '../../../components/delete-route-confirmation/delete-route-confirmation.component';
-declare let FullscreenControl;
 import * as utils from '../../../utility'
 import { NgxSpinnerService } from 'ngx-spinner';
 
@@ -200,6 +197,7 @@ export class TrailerHealthSummaryComponent implements OnInit, OnDestroy {
         null,
         vehicleHealthOptionToSend
       ).subscribe((resp: any) => {
+        window.dispatchEvent(new Event('resize'));
         this.vehicleHealthStatusObj = resp;
         this.ngxSpinnerService.hide();
         this.rows = this.vehicleHealthStatusObj.content;
