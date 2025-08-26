@@ -2382,7 +2382,7 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   onFaultClick(fault) {
     // use fault.reasonCode in future
     this.ngxSpinnerService.show();
-    this.trace2FixControllerService.getDtcDetailsUsingGET('10.192').subscribe(res => {
+    this.trace2FixControllerService.getDtcDetailsUsingGET(fault.reasonCode).subscribe(res => {
       this.ngxSpinnerService.hide();
       const vehicleFaultConditionPopup = this.dialog.open(T2FPopupComponent, {
         data: {
