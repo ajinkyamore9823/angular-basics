@@ -91,6 +91,7 @@ import { TripManagementResourceService } from './api/tripManagementResource.serv
 import { VehicleCampaignResourceService } from './api/vehicleCampaignResource.service';
 import { TblVehicleLocationResourceService } from './api/tblVehicleLocationResource.service';
 import { VehicleConditionResourceService } from './api/vehicleConditionResource.service';
+import { Trace2FixControllerService } from './api/trace2FixController.service';
 
 
 /*
@@ -183,7 +184,8 @@ import { VehicleConditionResourceService } from './api/vehicleConditionResource.
     TripManagementResourceService,
     VehicleCampaignResourceService,
     TblVehicleLocationResourceService,
-    VehicleConditionResourceService
+    VehicleConditionResourceService,
+    Trace2FixControllerService
  ]
 })
 /*
