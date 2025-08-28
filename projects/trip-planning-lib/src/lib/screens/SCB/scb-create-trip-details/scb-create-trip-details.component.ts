@@ -213,7 +213,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       this.scbMap.imageSprite.add('service-van', 'assets/img/scb/scb-service-van.svg');
       this.scbMap.imageSprite.add('selected-washing-pin', 'assets/img/scb/scb-blue-round-pin.svg');
       this.scbMap.imageSprite.add('washing-pin', 'assets/img/scb/scb-blue-round-pin.svg');
-      this.scbMap.imageSprite.add('current-location', 'assets/img/scb/vehicle_current_loc.svg');
+      this.scbMap.imageSprite.add('current-location', 'assets/img/scb/vehicle_current_loc.png');
 
     });
 
@@ -398,11 +398,17 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   AddMarkers(element, markerType) {
 
-    const point = new Atlas.Shape(new Atlas.data.Feature(new Atlas.data.Point([element.position.lon, element.position.lat]), {
-      icon: markerType,
-      id: element.position.lon,
-      pointInformation: element
-    }));
+    const point = new Atlas.Shape
+      (new Atlas.data.Feature
+        (new Atlas.data.Point
+          ([element.position.lon, element.position.lat]),
+          {
+            icon: markerType,
+            id: element.position.lon,
+            pointInformation: element,
+          }
+        )
+      );
 
     // Add the symbol to the dataSource
     this.scbMapDataMarkerSource.add([point]);
@@ -972,9 +978,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       (resp: any) => {
         this.vehicleConditions = resp?.conditions;
         // if washing is there then only allow user for booking option
-        this.vehicleConditions.forEach(element => {
-          this.isBookingAllow = element?.condition == 'Washing' ? true : false;
-        });
+          this.isBookingAllow = this.vehicleConditions.some(element => element?.condition === 'Washing');
       }, (err) => {
         let errorDetail = err?.error?.detail || 'undefined';
         console.error(err)
@@ -991,8 +995,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
           title: "Payment successful. Confirmation sent to your email.",
           description: 'Your booking is Confirmed. Manage it from your dashboard.',
           showLoading: false,
-          showCompleted: false,
-          showConfirm: false,
+          showCompleted: false,          showConfirm: false,
           type: TOASTER_TYPES.SUCCESS
         },
         disableClose: false
