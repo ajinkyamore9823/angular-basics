@@ -379,8 +379,11 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     // Get the coordinates of the start, stops, and end points.
     let coordinates = [startPoint.geometry.coordinates, ...stops.map(stop => stop.geometry.coordinates), endPoint.geometry.coordinates];
 
+    const routeParams: any = {
+      travelMode: 'truck',
+    };
     // Calculate a route.
-    routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates).then((directions) => {
+    routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates,routeParams).then((directions) => {
       let data = directions.geojson.getFeatures();
       this.scbMapDataRouteSource.add(data);
       const distanceInMeter = directions.routes[0].summary.lengthInMeters;
