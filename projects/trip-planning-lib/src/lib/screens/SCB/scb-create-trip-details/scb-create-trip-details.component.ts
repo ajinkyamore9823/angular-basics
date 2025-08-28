@@ -407,7 +407,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
           ([element.position.lon, element.position.lat]),
           {
             icon: markerType,
-            id: element.position.lon,
+            id: markerType,
             pointInformation: element,
           }
         )
@@ -615,14 +615,43 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   }
 
-  getVehicleCurrentLocation() {
+  count = 0.1;
+  isCurrentLocationLoading = false;
+
+  onRefreshClick() {
+    this.isCurrentLocationLoading = true;
+    this.count = this.count + 0.1;
+
     this.vehicleLocationResourceService.getVehicleLocationsByVinUsingGET(this.data.vin).subscribe(res => {
-      console.log(res);
+      const currentLocationMarker = this.scbMapDataMarkerSource.getShapes().find((shape: any) => {
+        return shape.getProperties()?.id === 'current-location';
+      });
+
+      if (currentLocationMarker) {
+        this.scbMapDataMarkerSource.remove(currentLocationMarker);
+      }
       this.vehicleCurrentLocation = {
         vin: res[0].vin,
         lastUpdateOn: res[0].locationAt,
         position: {
-          lat: res[0].latitude,
+          lat: res[0].latitude + this.count,
+          lon: res[0].longitude + this.count
+        },
+        placeType: 'CURRENT_LOCATION'
+      };
+      this.AddMarkers(this.vehicleCurrentLocation, 'current-location');
+      this.isCurrentLocationLoading = false;
+
+    });
+  }
+
+  getVehicleCurrentLocation() {
+    this.vehicleLocationResourceService.getVehicleLocationsByVinUsingGET(this.data.vin).subscribe(res => {
+      this.vehicleCurrentLocation = {
+        vin: res[0].vin,
+        lastUpdateOn: res[0].locationAt,
+        position: {
+          lat: res[0].latitude + this.count,
           lon: res[0].longitude
         },
         placeType: 'CURRENT_LOCATION'
