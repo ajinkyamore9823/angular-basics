@@ -2581,8 +2581,9 @@ pre {
     flex-direction: column;
     // cursor: pointer;
     border-bottom: 1px solid rgba(109, 110, 112, 0.40);
-    height: 98px;
+    // height: 98px;
     justify-content: center;
+    min-height: 70px;
   }
 
   .no-border {

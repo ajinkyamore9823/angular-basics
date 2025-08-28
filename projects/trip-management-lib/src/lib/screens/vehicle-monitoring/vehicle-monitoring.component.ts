@@ -851,23 +851,24 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
     this.dtcListGood = [];
 
     this.vehicleResourceService.getVehicleConditionUsingGet(vehicleData.vehicleId).subscribe((res: any) => {
+      const excluded = ["Washing", "Software Update", "LVB"];
       this.dtcListCritical = res?.conditions['CRITICAL']?.map(element => {
         return {
-          dtcType: element,
+          dtcType: excluded.includes(element) ? element : `DTC - ${element}`,
           dtcDescription: ''
-        }
+        };
       });
 
       this.dtcListOk = res?.conditions['ATTENTION']?.map(element => {
         return {
-          dtcType: element,
+         dtcType: excluded.includes(element) ? element : `DTC - ${element}`,
           dtcDescription: ''
         }
       });
 
       this.dtcListGood = res?.conditions['GOOD']?.map(element => {
         return {
-          dtcType: element,
+          dtcType: excluded.includes(element) ? element : `DTC - ${element}`,
           dtcDescription: ''
         }
       });
