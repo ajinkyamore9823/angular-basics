@@ -995,7 +995,8 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
           title: "Payment successful. Confirmation sent to your email.",
           description: 'Your booking is Confirmed. Manage it from your dashboard.',
           showLoading: false,
-          showCompleted: false,          showConfirm: false,
+          showCompleted: false,          
+          showConfirm: false,
           type: TOASTER_TYPES.SUCCESS
         },
         disableClose: false
