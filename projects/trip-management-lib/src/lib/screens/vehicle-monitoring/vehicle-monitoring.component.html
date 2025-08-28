@@ -368,7 +368,7 @@
                 <div class="vehicle-dtc-item" *ngFor="let item of dtcListCritical; let ind = index"
                   [class.no-border]="dtcListCritical?.length > 1 && ind == dtcListCritical?.length - 1">
                   <div class="dtc-type-heading">
-                    {{item.dtcType}}
+                    DTC - {{item.dtcType}}
                   </div>
                   <!-- <div class="dtc-type-description">
                     {{item.dtcDescription}}
@@ -392,7 +392,7 @@
                 <div class="vehicle-dtc-item" *ngFor="let item of dtcListOk; let ind = index"
                   [class.no-border]="dtcListOk?.length > 1 && ind == dtcListOk?.length - 1">
                   <div class="dtc-type-heading">
-                    {{item.dtcType}}
+                    DTC - {{item.dtcType}}
                   </div>
                   <!-- <div class="dtc-type-description">
                     {{item.dtcDescription}} 

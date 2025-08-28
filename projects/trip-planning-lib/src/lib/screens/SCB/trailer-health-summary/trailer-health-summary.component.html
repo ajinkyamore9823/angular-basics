@@ -115,7 +115,7 @@
                   <ng-template let-value="value" let-row="row" ngx-datatable-cell-template>
                     <span class="draw-health-line" [ngClass]="getColorClass(row.vehicleHealth | titlecase)"></span>
                     <div class="col-12 trip-name-style" (click)="onVinClick(row)">
-                      <span> {{value}} </span>
+                      <span> <u>{{value}}</u> </span>
                     </div>
                   </ng-template>
                 </ngx-datatable-column>
