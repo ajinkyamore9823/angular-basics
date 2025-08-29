@@ -11,6 +11,7 @@ import * as AtlasRest from "azure-maps-rest";
 import * as Atlas from "azure-maps-control";
 import { WashingBookingPopupComponent } from '../../../components/washing-booking-popup/washing-booking-popup.component';
 declare let FullscreenControl;
+import { NgxSpinnerService } from 'ngx-spinner';
 // import * as turf from '@turf/turf';
 
 @Component({
@@ -152,7 +153,8 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     private translateService: TranslateService,
     public fileParser: FileParserService,
     private tripManagementResourceService: TripManagementResourceService,
-    private vehicleLocationResourceService: TblVehicleLocationResourceService
+    private vehicleLocationResourceService: TblVehicleLocationResourceService,
+    private ngxSpinnerService: NgxSpinnerService,
   ) {
 
   }
@@ -938,15 +940,18 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
     const tripId = this.data.tripId;
     const uploadedBy = 'admin';
     const vehicleId = this.vehicleId;
+    this.ngxSpinnerService.show();
 
     this.tripManagementResourceService.uploadVehicleDocumentUsingPOST(
       documentType, tripId, uploadedBy, vehicleId, file).subscribe(
         (resp: any) => {
+          this.ngxSpinnerService.hide();
           let title = 'Certificate uploaded successfully.';
           let desc = 'The uploaded certificate is now linked to the trip.';
           this.intercom.showToaster(title, desc, TOASTER_TYPES.SUCCESS);
           this.getCertificates();
         }, (err) => {
+          this.ngxSpinnerService.hide();
           let errorDetail = err?.error?.detail || 'undefined';
           let title = 'Certificate upload failed.';
           let desc = 'Something went wrong while uploading the certificate. Please try again.';
@@ -984,11 +989,14 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       "timeslot": selectedPoint.allocatedSlots[0],
       "tripId": this.data.tripId
     }
+    this.ngxSpinnerService.show();
 
     this.tripManagementResourceService.bookWashingCenterUsingPOST(requestBody).subscribe((resp: any) => {
+      this.ngxSpinnerService.hide();
       this.getTripDetailsByTripId(this.data.tripId);
       this.washingBookingSuccessPopup();
     }, (error) => {
+      this.ngxSpinnerService.hide();
       const paymentErrorPopup = this.dialog.open(PopupComponent, {
         data: {
           title: error.error.title,
@@ -1019,9 +1027,9 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   }
 
   onPaymentClick() {
+    this.ngxSpinnerService.show();
     this.tripManagementResourceService.notifyTripPaymentUsingPOST(this.data.tripId, this.vehicleId).subscribe(res => {
-      console.log(res);
-
+      this.ngxSpinnerService.hide();
       const paymentSuccessPopup = this.dialog.open(PopupComponent, {
         data: {
           title: "Payment successful. Confirmation sent to your email.",
@@ -1035,6 +1043,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       });
 
     }, (error) => {
+      this.ngxSpinnerService.hide();
       const paymentErrorPopup = this.dialog.open(PopupComponent, {
         data: {
           title: error.error.title,
