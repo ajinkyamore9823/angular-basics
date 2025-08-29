@@ -128,6 +128,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
   vehicleConditions = [];
   vehicleCurrentLocation;
   isBookingAllow = false;
+  isCurrentLocationLoading = false;
 
   // ----------------------------------------------
 
@@ -385,7 +386,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       travelMode: 'truck',
     };
     // Calculate a route.
-    routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates,routeParams).then((directions) => {
+    routeURL.calculateRouteDirections(AtlasRest.Aborter.timeout(10000), coordinates, routeParams).then((directions) => {
       let data = directions.geojson.getFeatures();
       this.scbMapDataRouteSource.add(data);
       const distanceInMeter = directions.routes[0].summary.lengthInMeters;
@@ -617,12 +618,8 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
   }
 
-  count = 0.1;
-  isCurrentLocationLoading = false;
-
   onRefreshClick() {
     this.isCurrentLocationLoading = true;
-    this.count = this.count + 0.1;
 
     this.vehicleLocationResourceService.getVehicleLocationsByVinUsingGET(this.data.vin).subscribe(res => {
       const currentLocationMarker = this.scbMapDataMarkerSource.getShapes().find((shape: any) => {
@@ -636,14 +633,16 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
         vin: res[0].vin,
         lastUpdateOn: res[0].locationAt,
         position: {
-          lat: res[0].latitude + this.count,
-          lon: res[0].longitude + this.count
+          lat: res[0].latitude,
+          lon: res[0].longitude
         },
         placeType: 'CURRENT_LOCATION'
       };
       this.AddMarkers(this.vehicleCurrentLocation, 'current-location');
       this.isCurrentLocationLoading = false;
 
+    }, (error) => {
+      this.isCurrentLocationLoading = false;
     });
   }
 
@@ -653,7 +652,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
         vin: res[0].vin,
         lastUpdateOn: res[0].locationAt,
         position: {
-          lat: res[0].latitude + this.count,
+          lat: res[0].latitude,
           lon: res[0].longitude
         },
         placeType: 'CURRENT_LOCATION'
@@ -1018,7 +1017,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       (resp: any) => {
         this.vehicleConditions = resp?.conditions;
         // if washing is there then only allow user for booking option
-          this.isBookingAllow = this.vehicleConditions.some(element => element?.condition === 'Washing');
+        this.isBookingAllow = this.vehicleConditions.some(element => element?.condition === 'Washing');
       }, (err) => {
         let errorDetail = err?.error?.detail || 'undefined';
         console.error(err)
@@ -1035,7 +1034,7 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
           title: "Payment successful. Confirmation sent to your email.",
           description: 'Your booking is Confirmed. Manage it from your dashboard.',
           showLoading: false,
-          showCompleted: false,          
+          showCompleted: false,
           showConfirm: false,
           type: TOASTER_TYPES.SUCCESS
         },
@@ -1214,9 +1213,6 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
 
     this.addServiceVanIntoMap();
 
-
-
-
     const washingPois = [
       [52.394254, 14.400140],                    // w1
       [52.24711505491784, 15.531017104072042],   // w2
@@ -1240,11 +1236,8 @@ export class ScbCreateTripDetailsComponent implements OnInit, OnDestroy {
       available_slots: [`${7 + idx}:00 AM`, `${9 + idx}:00 AM`]
     }));
 
-    console.log(washingCenters);
     this.washingCenterList = [...washingCenters];
     this.addWashingCenterIntoMap()
-
-
 
   }
 
