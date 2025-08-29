@@ -186,9 +186,9 @@
           Optimised Path
         </div>
 
-        <!-- <div (click)="isFullScreen = !isFullScreen; triggerFull()">
-          <img class="full-screen-img" src="assets/img/scb/map-full-screen.svg" alt="">
-        </div> -->
+        <div *ngIf="isEditMode" (click)="!isCurrentLocationLoading ? onRefreshClick() : '' " matTooltip="Refresh Current Location">
+          <img class="full-screen-img" [ngClass]="isCurrentLocationLoading ? 'rotate-icon' : '' " src="assets/img/reset-icon.svg" alt="">
+        </div>
       </div>
 
       <div class="scb-map-flex ">
