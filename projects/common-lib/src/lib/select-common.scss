@@ -2,7 +2,7 @@
     // jscpd:ignore-start
   */
 .menu-option-wrapper {
-    background: #202E38 !important;
+    background: var(--application-background-color-layer-2);
     outline: var(--application-primary-color) 1px solid !important;
     border-radius: 8px !important;
     padding: 0 !important;
@@ -27,7 +27,7 @@
       border-radius: 8px;
       flex-direction: row;
       align-items: center;
-      background: var(--application-background-color-layer-5);
+      background: var(--application-background-color-layer-2);
       min-width: 200px;
       width: 100%;
       overflow: hidden;
@@ -43,8 +43,8 @@
   }
   
   ::ng-deep .mat-menu-item {
-      background: #202E38 !important;
-      color: #FFF !important;
+      background: var(--application-background-color-layer-2);;
+      color: var(--application-text-color);
       border-bottom: 1px solid #636465;
       padding: 0 2em !important;
       font-size: 14px !important;
