@@ -231,7 +231,7 @@
   justify-content: space-between;
 
   .vin-area {
-    background: #4D5660;
+    background: var(--application-background-color-layer-1);
     padding: 5px 10px;
     border-radius: 10px;
     font-family: var(--application-primary-font-bold);

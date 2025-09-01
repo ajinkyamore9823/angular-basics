@@ -243,12 +243,13 @@
 
   .scb-cart-outer-div {
     width: 30%;
-    background: #121B25;
+    background: var(--application-background-color-layer-1);
     border-radius: 8px;
     overflow-y: auto;
     height: 50dvh;
 
     .cart-label-div {
+      font-family: var(--application-primary-font-medium);
       display: flex;
       justify-content: space-between;
       padding: 10px 15px;
@@ -272,6 +273,7 @@
       padding: 15px;
 
       .poi-name {
+        font-family: var(--application-primary-font-medium);
         font-size: 16px;
         line-height: 24px;
         margin-bottom: 10px;
@@ -418,6 +420,7 @@
 
 .hidden-container {
   visibility: hidden;
+  background-color: var(--application-background-color-layer-1);
 
   .custom-info-box {
     padding: 15px;

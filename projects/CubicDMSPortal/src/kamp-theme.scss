@@ -64,13 +64,13 @@
   }
 
   .selected-item {
-    background-color: #2F404C !important;
+    background-color: var(--dropdown-option-hover-background-color) !important;
   }
 
   .text-span {
     font-family: var(--application-primary-font-regular);
     font-size: 16px;
-    color: #FFFFFF;
+    color: var(--application-text-color);
   }
 
   .select-icon-span {
@@ -175,7 +175,7 @@
   border: 1px solid #546271;
   border-radius: 8px;
   padding: 10px;
-  color: white;
+  color: var(--application-text-color);
 
   &.mat-form-field-disabled {
     color: #546271;
@@ -744,8 +744,8 @@ textarea::placeholder {
 
 .mat-select-panel {
   margin: 0px;
-  background-color: #202E38;
-  color: var(--input-text-color);
+  background-color: var(--dropdown-background-color);
+  color: var(--application-text-color);
   border: 1px solid var(--application-primary-color);
   border-radius: 8px !important;
   position: relative;
@@ -763,6 +763,7 @@ textarea::placeholder {
     padding: 12px 20px;
     border-bottom: 1px solid var(--input-border);
     line-height: 24px;
+    color: var(--application-text-color);
 
     .mat-option-text {
       display: flex;
@@ -784,10 +785,18 @@ textarea::placeholder {
   }
 
   .mat-option.mat-active {
-    background-color: #2F404C !important;
+    background-color: var(--dropdown-option-hover-background-color) !important;
+    color: var(--application-text-color);
   }
 }
 
+ .mat-primary .mat-option.mat-selected:not(.mat-option-disabled) {
+   color: var(--application-text-color);
+ }
+
+ .mat-menu-item:hover {
+   background: var(--dropdown-option-hover-background-color) !important;
+ }
 
 
 
