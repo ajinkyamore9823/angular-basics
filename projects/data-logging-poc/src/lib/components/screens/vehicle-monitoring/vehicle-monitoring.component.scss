@@ -1067,7 +1067,7 @@ button>span {
 
 
 ::ng-deep .ngx-charts text {
-  fill: #fff;
+  fill: var(--application-text-color);
 }
 
 // ::ng-deep .custom-wrapper.select-disable{
