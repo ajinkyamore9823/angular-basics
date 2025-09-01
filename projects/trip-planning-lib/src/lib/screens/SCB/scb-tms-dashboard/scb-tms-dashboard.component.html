@@ -123,7 +123,7 @@
 
 
             <ngx-datatable-column prop="tripName" [name]="ROUTE_NAME | translate" [draggable]="false" [resizeable]="false"
-              [sortable]="false">
+              [sortable]="false" [width]="100">
               <ng-template let-value="value" let-row="row" ngx-datatable-cell-template>
                 <div class="col-12 trip-name-style" (click)="onEditClick(row)">
                   <span> <u>{{value}}</u> </span>
@@ -131,9 +131,9 @@
               </ng-template>
             </ngx-datatable-column>
 
-            <ngx-datatable-column headerClass="vehicle-count-class" cellClass="vehicle-count-class" prop="vehicleCount" [name]="VEHICLES | translate" [draggable]="false"
+            <!-- <ngx-datatable-column headerClass="vehicle-count-class" cellClass="vehicle-count-class" prop="vehicleCount" [name]="VEHICLES | translate" [draggable]="false"
               [resizeable]="false" [sortable]="false" [width]="100">
-            </ngx-datatable-column>
+            </ngx-datatable-column> -->
 
             <ngx-datatable-column prop="tripStatus" [name]="ROUTE_STATUS | translate" [draggable]="false" [resizeable]="false"
               [sortable]="false">
@@ -167,7 +167,7 @@
               [sortable]="false">
 
               <ng-template let-value="value" ngx-datatable-cell-template>
-                <div *ngIf="value">{{ value | date : "medium"}}</div>
+                <div [title]="value | date : 'medium'"  *ngIf="value">{{ value | date : "medium"}}</div>
                 <div *ngIf="!value">-</div>
               </ng-template>
 
