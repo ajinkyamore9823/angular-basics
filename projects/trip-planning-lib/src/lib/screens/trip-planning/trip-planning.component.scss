@@ -355,7 +355,7 @@
     border: 1px solid #546271;
     border-radius: 8px;
     padding: 10px;
-    color: white;
+    color: var(--application-text-color);;
 
     ::ng-deep .mat-form-field-wrapper {
       padding: 0;
