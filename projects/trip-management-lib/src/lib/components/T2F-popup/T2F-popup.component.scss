@@ -47,7 +47,7 @@
     justify-content: flex-start;
     align-items: center;
     padding: 10px;
-    background: rgba(255, 255, 255, 0.23);
+    background: var(--application-background-color-layer-2);
   }
 
   .box-number {
@@ -58,6 +58,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    color: white;
   }
 
   .res-label {

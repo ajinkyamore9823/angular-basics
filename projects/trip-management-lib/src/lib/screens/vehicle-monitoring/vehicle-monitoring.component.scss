@@ -980,7 +980,7 @@ button>span {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #293746;
+  background-color: lightgray;
 }
 
 .card-data-div {
@@ -1044,7 +1044,7 @@ button>span {
   font-style: normal;
   font-size: 16px;
   line-height: 24px;
-  color: #FFFFFF;
+  color: var(--application-text-color);
 }
 
 .text-uppercase {
@@ -1056,7 +1056,7 @@ button>span {
   font-style: normal;
   font-size: 14px;
   line-height: 18px;
-  color: #FFFFFF;
+  color: var(--application-text-color);
   opacity: 0.5;
 }
 
@@ -1158,7 +1158,7 @@ button>span {
     font-style: normal;
     font-size: 14px;
     line-height: 18px;
-    color: #FFFFFF;
+    // color: #FFFFFF;
     opacity: 0.5;
 
   }
@@ -1168,7 +1168,7 @@ button>span {
     font-style: normal;
     font-size: 16px;
     line-height: 24px;
-    color: #FFFFFF;
+    // color: #FFFFFF;
   }
 
   .card-btn-div {
@@ -1251,7 +1251,7 @@ button>span {
   margin-top: 24px;
   width: 66%;
   border-radius: 8px;
-  background: #293746;
+  background: lightgray;
   height: 400px;
   padding: 0;
 
@@ -1288,7 +1288,7 @@ button>span {
 
   .ota-div-heading {
     padding: 16px;
-    background: #293746;
+    background: lightgray;
     font-size: 16px;
     line-height: 22px;
   }
@@ -1791,7 +1791,7 @@ pre {
 }
 
 .bg-color {
-  background-color: #202B37;
+  background-color: var(--application-background-color-layer-3);
   max-height: calc(100vh - 140px);
 }
 
@@ -1919,8 +1919,8 @@ pre {
   }
 
   .selected-card {
-    background-color: #13496D !important;
-    color: #FFFFFF !important;
+    background-color: var(--application-content-section-header-background) !important;
+    color: var(--application-text-color) !important;
   }
 
   .mat-card-header {
@@ -1960,7 +1960,7 @@ pre {
     font-style: normal;
     font-size: 10px;
     line-height: 12px;
-    color: #FFFFFF;
+    // color: #FFFFFF;
     opacity: 0.5;
     padding-top: 20px;
   }
@@ -2029,7 +2029,7 @@ pre {
   margin-top: 10px;
   min-height: 94px;
   border-radius: 8px;
-  background-color: #293746;
+  background-color: var(--application-background-color-layer-1);
   // cursor: pointer;
 }
 
