@@ -13,7 +13,7 @@
     font-size: 14px !important;
   
     &:hover {
-      background: rgba(183, 226, 255, 0.11);
+      background: var(--dropdown-option-hover-background-color);
     }
   
     &:first-child {
