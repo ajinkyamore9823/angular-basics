@@ -206,7 +206,7 @@ tr.mat-header-row {
 }
 
 ::ng-deep .ngx-charts text {
-    fill: #fff;
+    fill: var(--application-text-color);
 }
 
 

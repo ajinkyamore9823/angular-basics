@@ -951,7 +951,7 @@ button>span {
 // }
 
 ::ng-deep .ngx-charts text {
-  fill: #fff;
+  fill: var(--application-text-color);
 }
 
 .second-container {
