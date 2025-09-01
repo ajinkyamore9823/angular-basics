@@ -13,7 +13,7 @@
   label{
     font-size: 14px;
     font-family: var(--application-primary-font-regular);
-    color: #DADDE0;;
+    color: var(--application-input-field-title-color);;
   }
 }
 .close-icon-2{
@@ -49,7 +49,7 @@
       .row-details {
         font-size: 12px;
         font-family: var(--application-primary-font-regular);
-        color: #dadde0;
+        color: var(--application-input-field-title-color);
       }
     }
     .reset-button-container {
@@ -133,7 +133,7 @@
       .page-size-title {
         font-size: 14px;
         font-family: var(--application-primary-font-regular);
-        color: #DADDE0;;
+        color: var(--application-input-field-title-color);;
         margin-right: 10px;
       }
     }
@@ -191,7 +191,7 @@
         .col-title {
           font-size: 12px;
           font-family: var(--application-primary-font-regular);
-          color: #dadde0;
+          color: var(--application-input-field-title-color);
         }
       }
     }
@@ -343,7 +343,7 @@ tr.mat-header-row {
   border: 1px solid var(--input-border);
   border-left: none;
   border-radius: 0 8px 8px 0;
-  color: #DADDE0;
+  color: var(--application-input-field-title-color);
   height: 45px;
 }
   
@@ -370,7 +370,7 @@ tr.mat-header-row {
 }
   
 ::ng-deep .mat-tab-label .mat-tab-label-content {
-  color: #DADDE0 !important;
+  color: var(--application-input-field-title-color) !important;
 }
   
 ::ng-deep .mat-tab-label-active>.mat-tab-label-content {

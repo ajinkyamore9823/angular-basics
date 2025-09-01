@@ -49,7 +49,7 @@
   cursor: pointer;
 }
 ::ng-deep .input-group-append{
-     color: #DADDE0;
+     color: var(--application-input-field-title-color);
    }
   
    .input-group{

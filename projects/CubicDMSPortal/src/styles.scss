@@ -95,7 +95,7 @@ body {
 // global tab screens
 
 .mat-tab-label .mat-tab-label-content {
-  color: #DADDE0 !important;
+  color: var(--application-input-field-title-color) !important;
 }
 
 .mat-tab-label-active>.mat-tab-label-content {

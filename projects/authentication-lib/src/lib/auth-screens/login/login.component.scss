@@ -12,7 +12,7 @@
 .login {
     display: flex;
     flex-direction: column;
-    color: #DADDE0;
+    color: var(--application-input-field-title-color);
     border-radius: 5px;
     background-color: var(--application-background-color-layer-2);
     padding: 20px;
@@ -203,7 +203,7 @@ a#forgot {
     font-weight: 500;
     letter-spacing: 1.33px;
     line-height: 48px;
-    border: 1px solid #DADDE0;
+    border: 1px solid var(--application-input-field-title-color);
     border-radius: 8px;
     outline: none;
 }
@@ -258,7 +258,7 @@ span#loader-signin {
 
     .hr-line {
         width: 40%;
-        border-bottom: 1px solid #DADDE0;
+        border-bottom: 1px solid var(--application-input-field-title-color);
         display: inline-block;
     }
 }
@@ -275,7 +275,7 @@ span#loader-signin {
     .login {
         display: flex;
         flex-direction: column;
-        color: #DADDE0;
+        color: var(--application-input-field-title-color);
         border-radius: 5px;
         background-color: var(--application-background-color-layer-2);
         padding: 20px;

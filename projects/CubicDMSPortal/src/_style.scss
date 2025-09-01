@@ -507,7 +507,7 @@ input:checked + .slider .off
       min-height: 100%;
 }
 .x-icon-wrapper{
-  color: #DADDE0;
+  color: var(--application-input-field-title-color);
 }
 
 #dgnRowPerPage .menu-container {

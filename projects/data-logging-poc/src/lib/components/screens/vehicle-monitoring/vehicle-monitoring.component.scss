@@ -113,7 +113,7 @@
 }
 
 ::ng-deep .mat-tab-label .mat-tab-label-content {
-  color: #dadde0 !important;
+  color: var(--application-input-field-title-color) !important;
 }
 
 ::ng-deep .mat-tab-label-active>.mat-tab-label-content {
@@ -167,7 +167,7 @@ cdk-virtual-scroll-viewport .mat-row {
     margin-left: 20px;
 
     label {
-      color: #dadde0;
+      color: var(--application-input-field-title-color);
     }
 
     h4 {
@@ -200,11 +200,11 @@ cdk-virtual-scroll-viewport .mat-row {
   font-family: var(--application-primary-font-regular);
 
   line-height: 16px;
-  color: #dadde0;
+  color: var(--application-input-field-title-color);
 }
 
 label {
-  color: #dadde0;
+  color: var(--application-input-field-title-color);
 
   font-family: var(--application-primary-font-regular);
   line-height: 16px;
@@ -1104,7 +1104,7 @@ button>span {
 
     .page-size-title {
       font-family: var(--application-primary-font-regular);
-      //color: #DADDE0;;
+      //color: var(--application-input-field-title-color);;
       margin-right: 10px;
     }
   }
@@ -1331,7 +1331,7 @@ button>span {
 
   .title-text {
     font-family: var(--application-primary-font-regular);
-    color: #dadde0;
+    color: var(--application-input-field-title-color);
     margin-right: 10px;
   }
 
@@ -1491,7 +1491,7 @@ button>span {
   }
 
   .event-popup-label {
-    color: #dadde0;
+    color: var(--application-input-field-title-color);
 
     font-family: var(--application-primary-font-regular);
     padding: 5px 10px;

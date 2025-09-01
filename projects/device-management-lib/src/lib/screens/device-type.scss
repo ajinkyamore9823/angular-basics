@@ -90,7 +90,7 @@ input:disabled {
 
 
 ::ng-deep .mat-tab-label .mat-tab-label-content {
-  color: #DADDE0 !important;
+  color: var(--application-input-field-title-color) !important;
 }
 
 ::ng-deep .mat-tab-label-active>.mat-tab-label-content {

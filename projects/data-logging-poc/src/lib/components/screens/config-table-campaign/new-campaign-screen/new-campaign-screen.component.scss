@@ -62,7 +62,7 @@
         .row-details {
        
           font-family: var(--application-primary-font-regular);
-          color: #dadde0;
+          color: var(--application-input-field-title-color);
         }
       }
       .reset-button-container {
@@ -145,7 +145,7 @@
       .page-size-title {
         
         font-family: var(--application-primary-font-regular);
-       // color: #DADDE0;;
+       // color: var(--application-input-field-title-color);;
         margin-right: 10px;
       }
     }
@@ -333,7 +333,7 @@
           .col-title {
             
             font-family: var(--application-primary-font-regular);
-            color: #dadde0;
+            color: var(--application-input-field-title-color);
           }
         }
       }
