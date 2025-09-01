@@ -339,6 +339,19 @@ input:focus{
 .search-with-no-focus:focus{
   box-shadow: none !important;
 }
+.resolution-class {
+  li {
+    background: var(--application-background-color-layer-3) !important;
+  }
+
+  .popup-heading {
+    color: var(--application-text-color);
+  }
+
+  .trip-text {
+    color: var(--application-text-color);
+  }
+}
 
 //This is for material dropdown
 // .mat-form-field.mat-focused{
