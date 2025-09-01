@@ -43,7 +43,7 @@
       padding-bottom: 20px;
       font-family: var(--application-primary-font-bold);
       font-size: 20px;
-      color: #fff;
+      color: var(--application-text-color);
       text-transform: uppercase;
       position: relative;
     }
@@ -62,14 +62,14 @@
       span {
         font-family: var(--application-primary-font-regular);
         font-size: 14px;
-        color: #fff;
+        color: var(--application-text-color);
         opacity: 0.5;
       }
 
       p {
         font-family: var(--application-primary-font-regular);
         font-size: 17px;
-        color: #fff;
+        color: var(--application-text-color);
       }
     }
 
@@ -84,7 +84,7 @@
 
 
   .vehicle-condition {
-    background: #293849;
+    background: var(--application-background-color-layer-3);
     border-bottom: .5px solid #8080805c;
     .section-inner {
       border-bottom: none;
@@ -114,7 +114,7 @@
     }
 
     .ngx-datatable.bootstrap .datatable-header {
-      background: #121B25 !important;
+      background: var(--application-table-header-background);
       color: var(--application-table-header-text-color);
       border-radius: 0px !important;
       padding-left: 15px !important;
@@ -184,7 +184,7 @@
     padding-bottom: 20px;
     font-family: var(--application-primary-font-bold);
     font-size: 20px;
-    color: #fff;
+    color: var(--application-text-color);
     text-transform: uppercase;
     position: relative;
   }
@@ -329,7 +329,7 @@
       margin: 0 1em;
 
       .upload-text {
-        color: #FFFFFF;
+        color: var(--application-text-color)FFF;
         font-size: 16px;
         font-family: var(--application-primary-font-regular);
         letter-spacing: 0.1px;

@@ -795,15 +795,20 @@ textarea::placeholder {
 
 //*******************************************************
 // kamp ngx data table
+.ngx-datatable {
+  border:1px solid var(--application-table-border);
+}
+
 .ngx-datatable.bootstrap .datatable-header {
   display: flex;
   align-items: center;
   background: var(--application-table-header-background) !important;
   color: var(--application-table-header-text-color);
-  border-radius: 8px !important;
+  border-radius: 0px !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
   height: 48px !important;
+  border-bottom: 1px solid var(--application-table-border) !important;
 }
 
 .ngx-datatable .datatable-body {
@@ -818,7 +823,7 @@ textarea::placeholder {
 }
 
 .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
-  color: #FFF;
+  color: var(--application-table-header-text-color);
   font-family: var(--application-primary-font-medium);
   font-size: 14px;
   text-transform: uppercase;
@@ -826,7 +831,7 @@ textarea::placeholder {
 }
 
 .ngx-datatable .datatable-body .datatable-row-wrapper:hover {
-  background-color: #4B5663;
+  background-color: var(--application-table-row-hover);
 }
 
 .ngx-datatable .datatable-body .datatable-row-wrapper:first-child {
@@ -861,6 +866,7 @@ textarea::placeholder {
   padding-left: 1rem;
   display: flex;
   align-items: center;
+  color: var(--application-table-header-text-color);
 }
 
 .datatable-body-cell:first-child {

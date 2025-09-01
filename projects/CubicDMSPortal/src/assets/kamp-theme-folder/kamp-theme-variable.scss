@@ -2,10 +2,10 @@
     // jscpd:ignore-start
   */
 :root {
-  --application-primary-color: #C1D82F; // #3CBD7A
-  --application-background-color-layer-1: #16191C;
-  --application-background-color-layer-2: #1f2327;
-  --application-background-color-layer-3: #212c38;
+  --application-primary-color: #134094; // #3CBD7A
+  --application-background-color-layer-1: #EBEBEB;
+  --application-background-color-layer-2: #EBEBEB;
+  --application-background-color-layer-3: #fff;
   --application-background-color-layer-4: #293746;
   --application-background-color-layer-5: #344754;
   --application-background-color-layer-6: #202C33;
@@ -14,14 +14,16 @@
   
 
   // table colors
-  --application-table-header-background: #004373;
-  --application-table-header-text-color: #fff;
-  --application-table-content-text-color: #fff;
+  --application-table-header-background: #F9FAFC;
+  --application-table-header-text-color: #000;
+  --application-table-content-text-color: #000;
+  --application-table-border : #D6D7DA;
+  --application-table-row-hover : #D6D7DA;
 
   // primary buttons colors
-  --primary-button-background: #2695DF; //#3CBD7A
+  --primary-button-background: #134094; //#3CBD7A
   --primary-button-text-color: #FFFFFF;
-  --primary-button-border-color: #2695DF; //#3CBD7A
+  --primary-button-border-color: #134094; //#3CBD7A
  
   // disabled btn
   --primary-disabled-button-background: #E9E9E9;
@@ -59,7 +61,7 @@
   // input color
   --input-border: #546271;
   --input-background: transparent;
-  --input-text-color: #fff;
+  --input-text-color: #000;
   --input-placeholder-color: #546271;
   --input-border-focus-color: 0px 0px 8px 0px #FFF;
   --input-disabled-background-color: #303F51;
@@ -68,20 +70,21 @@
   --primary-select-file-background-color: rgba(0, 84, 143, 0.16);
 
   // stepper colors
-  --application-active-stpper-color: #2695DF;
+  --application-active-stpper-color: #134094;
   --application-stpper-default-color: rgba(202, 197, 197, 0.54);
   --application-stepper-line-color: #6D7986;
 
   // application header color
-  --application-header-background : #000 ; 
-  --application-header-text-color : #FFFFFF ; 
+  --application-header-background : #fff ; 
+  --application-header-text-color : #333 ; 
 
   // sidebar colors
-  --application-sidenav-background-color: #16191C;// #606060
-  --application-sidenav-active-menu-background: #2a2b2d; // #343e39
-  --application-sidenav-open-collapseable-menu-background: #606060; //#3CBD7A
-  --application-sidenav-menu-text-color: #fff; 
-  --application-sidenav-submenu-text-color: #fff; 
+  --application-sidenav-background-color: #fff;// #606060
+  --application-sidenav-active-menu-background: #EBEBEB; // #343e39
+  --application-sidenav-open-collapseable-menu-background: #EBEBEB; //#3CBD7A
+  --application-sidenav-menu-text-color: #333; 
+  --application-sidenav-submenu-text-color: #333;
+  --application-sidenav-active-menu-text-color: #333; 
 
   // checbox css and colors
   --checkbox-border-color:#505152;
@@ -99,7 +102,7 @@
 
 
   --selected-card-background-color : #13496d;
-  --application-text-color : #ffffff;
+  --application-text-color : #333;
 
   --application-background-color-box-border: #A4A4A4;
 

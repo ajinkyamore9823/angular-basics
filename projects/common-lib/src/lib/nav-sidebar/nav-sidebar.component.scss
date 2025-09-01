@@ -182,14 +182,21 @@ a:hover {
 
   .active-menu-bg {
     background: var(--application-sidenav-active-menu-background);
+    color: var(--application-sidenav-active-menu-text-color);
   }
 
   .accordion-custom-header {
     background: var(--application-sidenav-open-collapseable-menu-background);
+    transition: none !important;
+  }
+
+  .example-accordion-item-header {
+     transition: none !important;
   }
 
   .example-accordion-item-header:hover {
     background: var(--application-sidenav-active-menu-background);
+    color: var(--application-sidenav-active-menu-text-color);
   }
 
   .example-accordion-item-header.accordion-custom-header:hover {
