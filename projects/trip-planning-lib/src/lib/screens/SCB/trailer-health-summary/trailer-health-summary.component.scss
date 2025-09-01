@@ -104,7 +104,7 @@
 
 
   .progress-bar-critical {
-    background-color: #DF1E16;
+    background-color: var(--application-red-color);
   }
 
   .progress-bar-attention {
@@ -112,7 +112,7 @@
   }
 
   .progress-bar-good {
-    background-color: #239237;
+    background-color: var(--application-green-color);
   }
 
   .progress-bar-no-data {
@@ -185,11 +185,11 @@
   }
 
   .color-green {
-    background-color: #239237;
+    background-color: var(--application-green-color);
   }
 
   .color-blue {
-    background-color: #0676ED;
+    background-color: var(--application-secondary-color);
   }
 
   .color-yellow {
@@ -197,7 +197,7 @@
   }
 
   .color-red {
-    background-color: #df1e16;
+    background-color: var(--application-red-color);
   }
 }
 
