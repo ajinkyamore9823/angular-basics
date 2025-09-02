@@ -353,6 +353,11 @@ input:focus{
   }
 }
 
+.connected-card{
+  background-color: var(--application-content-section-header-background) !important;
+  color: var(--application-text-color) !important;
+}
+
 //This is for material dropdown
 // .mat-form-field.mat-focused{
 //   box-shadow: var(--input-border-focus-color) !important;
