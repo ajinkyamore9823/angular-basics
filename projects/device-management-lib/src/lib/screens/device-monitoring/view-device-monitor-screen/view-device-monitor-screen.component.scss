@@ -180,17 +180,17 @@ h3{
   background: var(--application-background-color-layer-3);
  }
  .nd-frame {
-  border-right: 1px solid #636465;  
+  border-right: 1px solid var(--application-content-section-border-color);  
  }
  .nd-content2{
-  border-bottom: 1px solid #636465; 
+  border-bottom: 1px solid var(--application-content-section-border-color); 
   width: -webkit-fill-available;
  }
  .nd-logical-id {
-  border-left: 1px solid #636465; 
+  border-left: 1px solid var(--application-content-section-border-color); 
  }
  .nd-device-type {
-  border-left: 1px solid #636465; 
+  border-left: 1px solid var(--application-content-section-border-color); 
  }
  .nd-serial{
   width:225px ;
@@ -320,7 +320,8 @@ h3{
 }
 
 .nd-list-heading{
-  margin-left: 1.5%;
+  margin-left: 14px;
+  margin-top: 10px;
 }
 
 .nd-map-container{

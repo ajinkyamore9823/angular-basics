@@ -208,7 +208,7 @@
 }
 
 .selected-card {
-  background-color: #006ab7 !important;
+  background-color: var(--selected-card-background-color) !important;
   color: var(--application-text-color) !important;
 }
 

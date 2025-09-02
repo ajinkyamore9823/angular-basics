@@ -1,7 +1,7 @@
 @import "../lib/lisiting-sidebar.scss" ;
 
 .listing-sidebar-wrapper {
-    background-color:rgb(36 53 74);
+    background-color:var(--application-background-color-layer-3);
     max-height: 100%;
   
     .list-wrapper {
