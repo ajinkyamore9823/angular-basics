@@ -7,6 +7,7 @@ import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChange
 })
 export class DeviceCardComponent implements OnInit {
   @Input() public one: any;
+  @Input() isCardFromPopup: boolean = false;
   @Input() public allowSelection: any;
   // tslint:disable-next-line: no-output-on-prefix
   @Output() public onSelectDevice: EventEmitter<any> = new EventEmitter();
@@ -31,7 +32,11 @@ export class DeviceCardComponent implements OnInit {
   }
 
   getConenctionColor() {
-    return this.one.connectionState === 'Connected' || this.showVehicle ? 'connected-card' : 'offline-card';
+    if (!this.isCardFromPopup) {
+      return this.one.connectionState === 'Connected' || this.showVehicle ? 'connected-card' : 'offline-card';
+    } else {
+      return this.one.connectionState === 'Connected' || this.showVehicle ? 'connected-card' : 'offline-card-popup';
+    }
   }
   getStyle() {
     if(this.showVehicle) {

@@ -6,12 +6,12 @@
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
   background-color: var(--input-background);
-  color: #FFF;
+  color: var(--input-text-color);
   border: 1px solid var(--input-border);
 
   &:focus {
     background-color: var(--input-background);
-    color: #FFF;
+    color: var(--input-text-color);
     border: 1px solid var(--input-border);
   }
 }
@@ -28,7 +28,7 @@ input:disabled,
 
 .form-control {
   background: #202E38;
-  color: #FFFF;
+  color: var(--input-text-color);
 }
 
 .popup-outer-container {

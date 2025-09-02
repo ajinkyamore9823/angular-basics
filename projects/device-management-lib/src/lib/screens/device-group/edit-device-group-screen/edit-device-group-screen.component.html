@@ -442,7 +442,7 @@
                             </div>
                             <div *ngIf="showView == 'grid' || showView == 'list'" class="row container-4" id="test2" >
                               <div *ngFor="let one of selectedDevicesView"  class="col-md-3 mt-2 mb-2 mb1-1 custom-device-card">
-                                <device-card [one]="one" (onSelectDevice)="onSelectDeviceView(one)"  [dataViewOptions]="cols" [isDrawerOpen]="true"></device-card>
+                                <device-card [isCardFromPopup]="true" [one]="one" (onSelectDevice)="onSelectDeviceView(one)"  [dataViewOptions]="cols" [isDrawerOpen]="true"></device-card>
                               </div>
                   
                             </div>

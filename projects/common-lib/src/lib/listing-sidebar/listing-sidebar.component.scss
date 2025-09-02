@@ -201,8 +201,13 @@
 }
 
 .offline-card {
-  background-color: rgba(88, 85, 88, 0.6);
-  color: #a9a9a9 !important;
+  background-color: var(--application-background-color-layer-1);
+  color: var(--application-text-color) !important;
+}
+
+.offline-card-popup {
+  background-color: var(--application-background-color-layer-3);
+  color: var(--application-text-color) !important;
 }
 
 // // Variables

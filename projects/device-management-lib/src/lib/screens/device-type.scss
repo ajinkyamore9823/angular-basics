@@ -62,12 +62,12 @@
 ::ng-deep .form-control,
 input:disabled {
   background-color: var(--input-background);
-  color: #FFF;
+  color: var(--input-text-color);
   border: 1px solid var(--input-border);
 
   &:focus {
     background-color: var(--input-background);
-    color: #FFF;
+    color: var(--input-text-color);
     border: 1px solid var(--input-border);
   }
 }
