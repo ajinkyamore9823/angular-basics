@@ -207,7 +207,8 @@ mat-toolbar-row {
 }
 
 button.mat-menu-item{
-  background-color: white;
+  background: var(--dropdown-background-color);
+  color: var(--application-text-color);
   outline: none;
 }
 
