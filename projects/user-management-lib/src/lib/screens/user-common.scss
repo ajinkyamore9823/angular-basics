@@ -187,8 +187,8 @@
   }
   
   ::ng-deep .mat-menu-content {
-    background-color: #202e38 !important;
-    color: white;
+  background-color: var(--application-background-color-layer-2) !important;
+  color: var(--application-text-color);
     font-size: small;
     padding: 0;
     border: 1px solid var(--yellow);
