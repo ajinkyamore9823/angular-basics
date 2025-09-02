@@ -108,7 +108,7 @@
 }
 
 .device-tab-left-colmn {
-  background-color: #24354a; 
+  background-color: var(--application-background-color-layer-1); 
   height: 810px;
   margin-top: 0.5em
 }
@@ -136,7 +136,7 @@
 }
 
 .dropdown-section-label {
-  color: #ffffff;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
@@ -144,10 +144,11 @@
 }
 
 .dropdown-section-second-label {
-  color: #7b7b7b;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 11px;
   letter-spacing: 0;
+  opacity: 0.7;
 }
 
 .app-dropdown-style {
@@ -199,7 +200,8 @@
 .menu-container1 {
   opacity: 1; 
   width: auto; 
-  background: #0c7fcc;
+  background: var(--application-primary-color);
+  color: var(--application-white-color);
 }
 
 .menu-container1-inner {

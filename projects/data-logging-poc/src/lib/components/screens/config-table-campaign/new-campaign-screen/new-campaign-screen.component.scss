@@ -437,7 +437,7 @@
   .mc {
     opacity: 1;
     width: auto;
-    background: #0c7fcc !important;
+    background: var(--application-primary-color) !important;
   }
   .fs-3 {
    font: 300 16px / 20px var(--application-primary-font-regular)

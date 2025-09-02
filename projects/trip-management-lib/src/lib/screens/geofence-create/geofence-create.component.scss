@@ -729,7 +729,7 @@ tr.mat-header-row {
 .menu-color {
   opacity: 1;
   width: auto;
-  background: #0c7fcc !important;
+  background: var(--application-primary-color) !important;
 }
 
 .text-font {
