@@ -138,10 +138,11 @@
 
 
 .monitor-card{
- background-color:  #293746 !important;
+ background-color:  var(--application-content-section-header-background) !important;
 }
 .disconnected-monitor-card{
- background-color:  #3D5061 !important;
+ background-color:  #a9a9a999 !important;
+ color: var(--application-text-color) !important;
 }
 .active-monitor-card{
   background-color: #135686!important;
