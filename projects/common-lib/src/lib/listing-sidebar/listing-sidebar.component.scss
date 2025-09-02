@@ -27,7 +27,7 @@
 
     .list-item {
       display: flex;
-      background-color: #293746;
+      background-color: var(--application-background-color-layer-1);
       justify-content: space-between;
       padding: 11px;
       position: relative;
@@ -553,7 +553,7 @@
 }
 
 .pagination-div-bg {
-  background: #293746;
+  // background: #293746;
 }
 
 .no-record-text-div {
