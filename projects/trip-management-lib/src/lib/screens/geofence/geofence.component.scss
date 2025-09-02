@@ -715,10 +715,11 @@ LI {
         margin-left: auto;
         font-weight: 500;
         font-size: 16px;
+        margin-bottom: 10px;
     }
 
     .chart-content {
-        background: #202e38;
+        background: var(--application-background-color-layer-1);
     }
 
     .f-size {
