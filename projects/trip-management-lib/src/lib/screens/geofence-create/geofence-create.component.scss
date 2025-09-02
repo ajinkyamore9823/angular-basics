@@ -853,7 +853,7 @@ tr.mat-header-row {
 }
 
 .select-asset {
-  background-color: rgba(41, 61, 74, .46);
+  background-color: var(--application-background-color-layer-3);
   border-radius: 8px;
   width: 30%;
   float: left;
