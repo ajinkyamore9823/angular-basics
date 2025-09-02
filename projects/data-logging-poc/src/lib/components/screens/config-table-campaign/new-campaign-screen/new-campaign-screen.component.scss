@@ -263,7 +263,8 @@
   }
   
   ::ng-deep .mat-menu-item {
-    background: var(--application-background-color-layer-3) !important;
+    background: var(--dropdown-background-color) !important;
+    color: var(--application-text-color) !important;
     //color: #FFF !important;
     border-bottom: 1px solid var(--application-table-row-border) !important;
     padding: 0 2em !important;
