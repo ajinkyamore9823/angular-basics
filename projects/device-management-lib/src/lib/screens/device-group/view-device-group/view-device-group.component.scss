@@ -1169,7 +1169,7 @@
 }
 
 .col-div {
-  border-right: 1px solid #4E5458;
+  border-right: 1px solid var(--application-content-section-border-color);
 }
 
 .ms-lb {
@@ -1181,7 +1181,7 @@
 }
 
 .row-div-1 {
-  border-bottom: 1px solid #4E5458;
+  border-bottom: 1px solid var(--application-content-section-border-color);
 }
 
 .ms-lb3 {
@@ -1193,7 +1193,7 @@
 }
 
 .div-sm-1 {
-  border-right: 1px solid #4E5458;
+  border-right: 1px solid var(--application-content-section-border-color);
 }
 
 .lb-pt {

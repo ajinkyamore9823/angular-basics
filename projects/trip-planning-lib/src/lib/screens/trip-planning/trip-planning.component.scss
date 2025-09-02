@@ -771,7 +771,7 @@ table{
   border-radius: 8px;
   max-height: 150px;
   overflow-y: auto;
-  background: #202e38 !important;
+  background: var(--application-background-color-layer-3) !important;
   overflow-y: auto !important;
   overflow-x: hidden;
   margin-top: .5em;

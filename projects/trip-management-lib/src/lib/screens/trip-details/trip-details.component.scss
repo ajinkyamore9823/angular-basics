@@ -608,7 +608,7 @@ input:disabled,
     }
 
     .td-overview-div-2 {
-        border-right: 1px solid #4E5458;
+        border-right: 1px solid var(--application-content-section-border-color);
         padding: 20px;
     }
 
@@ -634,7 +634,7 @@ input:disabled,
     }
 
     .td-overview-driver-div {
-        border-bottom: 1px solid #4E5458;
+        border-bottom: 1px solid var(--application-content-section-border-color);
         height: 94px;
     }
 
