@@ -150,12 +150,13 @@
   .vehicles-header {
     font-size: 16px;
     border-radius: 19.5px;
-    background-color: #24354A;
+    background-color: var(--application-primary-color);
     width: 150px;
     height: 39px;
     display: flex;
     justify-content: center;
     align-items: center;
+    color: var(--application-white-color);
   }
 
   .car-icon {
@@ -176,7 +177,7 @@
   .status-indicator {
     width: 4px;
     height: 39px;
-    background-color: #C5EE00;
+    background-color: var(--application-primary-color);
     border-radius: 8px;
     margin-right: 20px;
   }
@@ -208,7 +209,7 @@
   min-height: 40px;
 
   .selected-span-text {
-    color: #FFF;
+    color: var(--application-text-color);
     font-family: var(--application-primary-font-regular);
     font-size: 1.5rem;
     font-style: normal;
@@ -245,7 +246,7 @@
     background: var(--input-background);
     outline: none;
     border: none;
-    color: #FFFFFF;
+    color: var(--application-text-color);
     width: 100%;
     font-size: 16px;
   }
@@ -271,7 +272,7 @@
 .filter-div {
   width: 25%;
   border-radius: 8px;
-  background-color: #24354A;
+  background-color: var(--application-background-color-layer-1);
   min-height: 1000px;
   height: 1000px;
 }
@@ -318,7 +319,7 @@
       background: var(--input-background);
       outline: none;
       border: none;
-      color: #FFFFFF;
+      color: var(--application-text-color);
       width: 100%;
       font-size: 16px;
       height: 24px;
@@ -348,7 +349,8 @@
   .filter-select-text {
     font-size: 12px;
     line-height: 24px;
-    color: #AAAAAA;
+    color: var(--application-text-color);
+    opacity: 0.7;
   }
 
   .filter-dropdown-form-field {
@@ -607,7 +609,7 @@ input:disabled,
   align-self: stretch;
   flex-grow: 0;
   padding-top: 22px;
-  color: #FFF;
+  color: var(--application-text-color);
 }
 /*
     // jscpd:ignore-end
@@ -637,7 +639,7 @@ input:disabled,
   width: 8px;
   height: 8px;
   margin: 5px 0 0 5px;
-  background: #fff;
+  background: var(--application-text-color);
   position: absolute;
   border-radius: 50%;
 }
@@ -810,7 +812,7 @@ table{
 
   .card-box {
     background-color: #13496D;
-    color: #FFFFFF;
+    color: var(--application-text-color);
     border-radius: 8px;
     border-left: 5px solid #15CB35;
     font-family: var(--application-primary-font-regular);

@@ -262,7 +262,7 @@
     background: var(--input-background);
     outline: none;
     border: none;
-    color: #FFFFFF;
+    color: var(--input-text-color);
     width: 100%;
     font-size: 16px;
     margin-left: 10px;
@@ -385,7 +385,7 @@
     align-self: stretch;
     flex-grow: 0;
     padding-top: 22px;
-    color: #FFF;
+    color: var(--application-text-color);
   }
 
   #allgeofenceMap {
@@ -413,7 +413,7 @@
       width: 8px;
       height: 8px;
       margin: 5px 0 0 5px;
-      background: #fff;
+      background: var(--application-text-color);
       position: absolute;
       border-radius: 50%;
     }
