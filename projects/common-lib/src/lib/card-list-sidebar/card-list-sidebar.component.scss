@@ -2,7 +2,7 @@
     // jscpd:ignore-start
   */
 .listing-sidebar-wrapper {
-  background-color: rgba(41, 61, 74, .46);
+  background-color: var(--application-background-color-layer-3);
   max-height: 100%;
 
   .list-wrapper {
