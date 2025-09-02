@@ -469,7 +469,8 @@ table {
 .menu-container1 {
   opacity: 1;
   width: auto;
-  background: #0C7FCC;
+  background: var(--application-primary-color);
+  color: var(--application-white-color);
 }
 
 .container-1 {

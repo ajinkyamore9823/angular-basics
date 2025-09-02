@@ -102,7 +102,7 @@
   // padding-right: 1.5%;
 }
 .device-tab-left-colmn {
-  background-color: #fff; 
+  background-color: var(--application-background-color-layer-1); 
   position: relative;
   display: flex;
   justify-content: space-between;
@@ -189,7 +189,7 @@
 .menu-container1 {
   opacity: 1; 
   width: auto; 
-  //background: #0c7fcc !important;
+  //background: var(--application-primary-color) !important;
 }
 
 

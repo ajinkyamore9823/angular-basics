@@ -15,7 +15,7 @@
   background-color: var(--input-background) !important;
     border: solid 0.5px var(--input-border) !important;
     padding: 8px !important;
-    color: #ffffff !important;
+    color: var(--application-text-color) !important;
     font-family: var(--application-primary-font-regular);
     
 }
@@ -62,7 +62,7 @@
   display: none;
   width: 100%; 
 padding: 10px;
-color: #FFFFFF;
+color: var(--application-text-color);
 ;
 border-radius: 4px;
 
@@ -127,7 +127,7 @@ mat-sidenav .mat-header-row {
 
 
 mat-sidenav .mat-header-cell {
-  color: #FFF;
+  color: var(--application-text-color);
   font-weight: bold;
   padding: 10px;
   text-align: left;
@@ -223,7 +223,7 @@ padding: 5px 10px 5px 10px !important;
 }
 
 
-$border-color: #fff;
+$border-color: var(--application-text-color);
 
 body {
   background-color: #1d1f20;
@@ -415,7 +415,7 @@ tr.example-detail-row {
   background-color: var(--application-background-color-layer-3);
   box-shadow: 0 0 32px 8px rgba(0,151,255,0.32);
   padding: 1em 1em;
-  color: #FFF; 
+  color: var(--application-text-color); 
   position: relative;
   overflow-y: auto; 
   max-height: 700px;
