@@ -66,10 +66,10 @@ ol {
   flex: none;
   order: 1;
   flex-grow: 1;
-  background: #252F38;
+  background: var(--input-background) !important;
   border: 1px solid #7B7B7B;
   border-radius: 8px;
-  color: #fff;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
 }
 
@@ -212,7 +212,7 @@ LI {
       line-height: 24px;
       display: flex;
       align-items: center;
-      color: #FFFFFF;
+      color: var(--application-text-color);
     }
     .update-btn-div{
       // width: 18%;

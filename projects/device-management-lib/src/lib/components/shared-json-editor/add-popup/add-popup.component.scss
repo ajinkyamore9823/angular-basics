@@ -164,7 +164,7 @@
     font-size: 16px;
     line-height: 21px;
     letter-spacing: 0.633333px;
-    color: #FFFFFF;
+    color: var(--application-text-color);
     border-bottom: 1px solid #7b7b7b;
     padding: 20px;
     width: 100%;
@@ -182,7 +182,7 @@
         font-style: normal;
         font-size: 16px;
         line-height: 24px;
-        color: #FFFFFF;
+        color: var(--application-text-color);
         padding-bottom: 5px;
       }
 
@@ -206,16 +206,16 @@
           font-style: normal;
           font-size: 16px;
           line-height: 24px;
-          color: #FFFFFF;
+          color: var(--application-input-field-title-color);
           padding-bottom: 5px;
         }
 
         .key-input {
           padding: 8px 12px;
           border-radius: 8px;
-          background: #202E38;
+          background: var(--input-background);
           border: 1px solid var(--input-border);
-          color: #fff;
+          color: var(--input-text-color);
           padding: 19px;
           max-height: 15px;
           width: 100%;
@@ -228,16 +228,16 @@
           font-style: normal;
           font-size: 16px;
           line-height: 24px;
-          color: #FFFFFF;
+          color: var(--application-input-field-title-color);
           padding-bottom: 5px;
         }
 
         .value-input {
           padding: 8px 12px;
           border-radius: 8px;
-          background: #202E38;
+          background: var(--input-background);
           border: 1px solid var(--input-border);
-          color: #fff;
+          color: var(--input-text-color);
           padding: 19px;
           max-height: 15px;
           width: 100%;

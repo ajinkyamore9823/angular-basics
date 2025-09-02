@@ -561,7 +561,7 @@ h3 {
 }
 
 .listing-head-data {
-  color: #ffffff;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-medium);
 
   letter-spacing: 0;

@@ -374,7 +374,7 @@ h3 {
   font-size: 16px;
   line-height: 19px;
   /* identical to box height */
-  color: #FFFFFF;
+  color: var(--application-text-color);
 
 
   /* Inside auto layout */
@@ -437,7 +437,7 @@ h3 {
 }
 
 .listing-head-data {
-  color: #FFFFFF;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-bold);
   font-size: 16px;
   letter-spacing: 0;

@@ -1212,8 +1212,7 @@ ng-toggle[ng-reflect-disabled="true"] * {
     top: unset !important;
     height: 24px !important;
     width: 24px !important;
-    border: 2px solid var(--application-primary-color) !important;
-    opacity: 0.6;
+    border: 2px solid var(application-content-section-header-background) !important;
   }
 
   .mat-radio-inner-circle {
@@ -1223,7 +1222,7 @@ ng-toggle[ng-reflect-disabled="true"] * {
 
 .mat-radio-label-content {
   line-height: 24px !important;
-  color: var(--secondary-button-text-color);
+  color: var(--application-text-color);
 }
 
 .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
