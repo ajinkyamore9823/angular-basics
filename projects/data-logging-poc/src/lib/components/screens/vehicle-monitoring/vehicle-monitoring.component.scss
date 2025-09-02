@@ -482,7 +482,7 @@ h5 {
 
   line-height: 16px;
 
-  color: #bbbdc0;
+  color: var(--application-text-color);
 
   /* Inside auto layout */
 
@@ -528,7 +528,7 @@ h3 {
 }
 
 .content-heading-data {
-  color: #ffffff;
+  color: var(--aplication-text-color);
   font-family: var(--application-primary-font-medium);
 
   letter-spacing: 0;
@@ -536,7 +536,7 @@ h3 {
 }
 
 .other-heading {
-  color: #bbbdc0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
 
   letter-spacing: 0;
@@ -553,7 +553,7 @@ h3 {
 }
 
 .list-heading {
-  //color: #bbbdc0;
+  //color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
 
   letter-spacing: 0;
@@ -569,7 +569,7 @@ h3 {
 }
 
 .listing-timestamp {
-  color: #bbbdc0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
 
   letter-spacing: 0;
@@ -577,7 +577,7 @@ h3 {
 }
 
 .view-history-icon {
-  color: #bbbdc0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
 
   letter-spacing: 0;
@@ -739,7 +739,7 @@ button>span {
 }
 
 .btnClr {
-  color: #bbbdc0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-medium) !important;
 
   letter-spacing: 0;
@@ -1299,7 +1299,7 @@ button>span {
 
   .event-icon {
     line-height: 18px;
-    color: #bbbdc0;
+    color: var(--application-text-color);
     margin-left: 5px;
   }
 

@@ -366,7 +366,7 @@ h5 {
   font-size: 14px;
   line-height: 16px;
 
-  color: #BBBDC0;
+  color: var(--application-text-color);
 
   /* Inside auto layout */
 
@@ -408,7 +408,7 @@ h3 {
 }
 
 .content-heading {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 14px;
   letter-spacing: 0;
@@ -424,7 +424,7 @@ h3 {
 }
 
 .other-heading {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 14px;
   letter-spacing: 0;
@@ -441,7 +441,7 @@ h3 {
 }
 
 .list-heading {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 14px;
   letter-spacing: 0;
@@ -457,7 +457,7 @@ h3 {
 }
 
 .listing-timestamp {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
@@ -465,7 +465,7 @@ h3 {
 }
 
 .view-history-icon {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 9px;
   letter-spacing: 0;
@@ -625,7 +625,7 @@ button>span {
 }
 
 .btnClr {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-medium) !important;
   font-size: 14px;
   letter-spacing: 0;

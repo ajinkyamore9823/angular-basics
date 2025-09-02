@@ -22,7 +22,7 @@
 }
 
 .content-heading {
-    color: #BBBDC0;
+    color: var(--application-text-color);
     font-family: var(--application-primary-font-regular);
     font-size: 14px;
 }
@@ -71,7 +71,7 @@ tr.mat-header-row {
         .row-title {
             font-size: 14px;
             font-family: var(--application-primary-font-regular);
-            color: #BBBDC0;
+            color: var(--application-text-color);
         }
 
         .row-details {
@@ -659,7 +659,7 @@ input:disabled,
     }
 
     .td-value-span {
-        color: #BBBDC0;
+        color: var(--application-text-color);
         font-size: 19px;
         margin-top: 6px;
     }

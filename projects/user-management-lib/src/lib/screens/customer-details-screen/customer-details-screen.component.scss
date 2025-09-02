@@ -278,11 +278,11 @@ label {
 
 .button {
   background: 0 0;
-  color: #ffff;
+  color: var(--primary-button-background);
   min-width: fit-content !important;
   height: 40px;
   margin-right: 16px;
-  border: 1px solid #fff;
+  border: 1px solid var(--primary-button-background);
   border-radius: 4px;
   line-height: 40px;
   display: flex;
@@ -395,7 +395,7 @@ label {
 }
 
 .frame {
-  border-right: 1px solid #636465;
+  border-right: 1px solid var(--application-content-section-border-color);
 }
 
 .field-container {
@@ -403,7 +403,7 @@ label {
 }
 
 .content-border-bottom {
-  border-bottom: 1px solid #636465;
+  border-bottom: 1px solid var(--application-content-section-border-color);
 }
 
 .content-1 {
@@ -416,7 +416,7 @@ label {
 
 .device-name,
 .device-type {
-  border-left: 1px solid #636465;
+  border-left: 1px solid var(--application-content-section-border-color);
 }
 
 .device-type:nth-child(3) {
@@ -492,7 +492,7 @@ label {
 
 
 .pagination-container {
-  border-top: 1px solid #636465;
+  border-top: 1px solid var(--application-content-section-border-color);
 }
 
 .sidenav-container {

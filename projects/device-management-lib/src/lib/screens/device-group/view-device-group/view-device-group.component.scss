@@ -89,7 +89,7 @@
   grid-template-areas:
     "dg-name dg-desc";
   grid-area: device-name-desc;
-  border-bottom: solid #4E5458 0.2px;
+  border-bottom: solid var(--application-content-section-border-color) 0.2px;
 }
 
 .dg-name {
