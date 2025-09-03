@@ -1,10 +1,10 @@
 .block1 {
   border: var(--application-primary-color) 1px solid;
   border-radius: 10px;
-  background-color: #202E38;
+  background-color: var(--application-background-color-layer-3);
   box-shadow: 0px 0px 30px 0px rgba(0, 151, 255, 0.32);
   padding: 30px;
-  color: #FFF;
+  color: var(--application-text-color);
   width: 470px;
 }
 

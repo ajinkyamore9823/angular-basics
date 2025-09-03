@@ -1,22 +1,17 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="50px" height="50px" viewBox="0 0 50 50" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <title>83402BF6-F17F-4CBB-B498-9F2D761D0B5F</title>
-    <g id="Page-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <g id="1.1-|-Device-Group-Management-&gt;--Group-Details" transform="translate(-1321.000000, -791.000000)">
-            <g id="Group-5" transform="translate(1321.000000, 791.000000)">
-                <g id="Group-3" fill="#2695DF" stroke="#7B7B7B">
-                    <rect id="Rectangle" x="0.5" y="0.5" width="49" height="49" rx="8"></rect>
-                </g>
-                <g id="Language" transform="translate(12.000000, 12.000000)" stroke="#FFFFFF" stroke-width="1.5">
-                    <circle id="Oval" cx="13" cy="13" r="12.25"></circle>
-                    <path d="M9.55233846,24.1616615 C8.05326154,20.712079 7.21141538,16.8314292 7.21141538,12.7274176 C7.21141538,8.57226237 8.01818462,4.89953826 9.55233846,1.41655587" id="Stroke-3" stroke-linecap="round" stroke-linejoin="round"></path>
-                    <path d="M16.7801231,24.1616615 C18.2792,20.8620609 19.1210462,17.1501349 19.1210462,13.2245586 C19.1210462,9.25006234 18.3152,4.96808332 16.7801231,1.63653495" id="Stroke-5" stroke-linecap="round" stroke-linejoin="round"></path>
-                    <line x1="13.1228923" y1="2" x2="13.1228923" y2="24.4243077" id="Stroke-7" stroke-linecap="round" stroke-linejoin="round"></line>
-                    <line x1="1.42430769" y1="13.2120615" x2="25.0515279" y2="13.2120615" id="Stroke-9" stroke-linecap="round" stroke-linejoin="round"></line>
-                    <line x1="2.56725941" y1="7.43217361" x2="23.3489444" y2="7.10433846" id="Stroke-11" stroke-linecap="round" stroke-linejoin="round"></line>
-                    <line x1="2.76662453" y1="18.9132615" x2="23.3489444" y2="18.9132615" id="Stroke-13" stroke-linecap="round" stroke-linejoin="round"></line>
-                </g>
-            </g>
-        </g>
-    </g>
+<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1468_550)">
+<path d="M41.5 0.5H8.5C4.08172 0.5 0.5 4.08172 0.5 8.5V41.5C0.5 45.9183 4.08172 49.5 8.5 49.5H41.5C45.9183 49.5 49.5 45.9183 49.5 41.5V8.5C49.5 4.08172 45.9183 0.5 41.5 0.5Z" fill="#333333" stroke="#333333"/>
+<path d="M25 37.25C31.7655 37.25 37.25 31.7655 37.25 25C37.25 18.2345 31.7655 12.75 25 12.75C18.2345 12.75 12.75 18.2345 12.75 25C12.75 31.7655 18.2345 37.25 25 37.25Z" stroke="white" stroke-width="1.5"/>
+<path d="M21.5523 36.1621C20.0533 32.7125 19.2114 28.8319 19.2114 24.7279C19.2114 20.5727 20.0182 16.9 21.5523 13.417" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28.7803 36.1618C30.2794 32.8622 31.1212 29.1503 31.1212 25.2247C31.1212 21.2502 30.3154 16.9683 28.7803 13.6367" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25.123 14V36.4243" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.4243 25.2119H37.0515" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.5674 19.4323L35.3491 19.1045" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.7666 30.9131H35.3489" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_1468_550">
+<rect width="50" height="50" fill="white"/>
+</clipPath>
+</defs>
 </svg>
