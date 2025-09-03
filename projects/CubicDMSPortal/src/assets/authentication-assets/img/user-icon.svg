@@ -1,18 +1,13 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="25px" height="25px" viewBox="0 0 25 25" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <title>F0429AB3-654C-4D09-8F80-CFF53A0D36EB</title>
-    <g id="Final-Login-Screens-" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
-        <g id="1.0-|-Log-in" transform="translate(-774.000000, -548.000000)" stroke="#FFFFFF" stroke-width="1.5">
-            <g id="User-Icon" transform="translate(767.000000, 541.000000)">
-                <g transform="translate(8.000000, 8.000000)" id="Group-4">
-                    <path d="M23,11.5 C23,17.8516204 17.8516204,23 11.5,23 C5.14837963,23 0,17.8516204 0,11.5 C0,5.14944444 5.14837963,0 11.5,0 C17.8516204,0 23,5.14944444 23,11.5 Z" id="Stroke-1"></path>
-                    <g id="Group-3" transform="translate(5.000000, 4.000000)">
-                        <path d="M11,4.5 C11,6.98496503 8.98577923,9 6.49947546,9 C4.01422077,9 2,6.98496503 2,4.5 C2,2.01503497 4.01422077,0 6.49947546,0 C8.98577923,0 11,2.01503497 11,4.5 Z" id="Stroke-3"></path>
-                        <path d="M0,17 C0,13.1342005 3.04022562,10 6.79011429,10 L7,10" id="Stroke-7"></path>
-                        <path d="M7,17 C7,13.1342005 10.0402256,10 13.7901143,10 L14,10" id="Stroke-7" transform="translate(10.500000, 13.500000) scale(-1, 1) translate(-10.500000, -13.500000) "></path>
-                    </g>
-                </g>
-            </g>
-        </g>
-    </g>
+<svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1474_1200)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M24 12.5C24 18.8516 18.8516 24 12.5 24C6.14838 24 1 18.8516 1 12.5C1 6.14944 6.14838 1 12.5 1C18.8516 1 24 6.14944 24 12.5Z" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M17 9.5C17 11.985 14.9858 14 12.4995 14C10.0142 14 8 11.985 8 9.5C8 7.01503 10.0142 5 12.4995 5C14.9858 5 17 7.01503 17 9.5Z" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6 22C6 18.1342 9.04023 15 12.7901 15H13" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 22C20 18.1342 16.9598 15 13.2099 15H13" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_1474_1200">
+<rect width="25" height="25" fill="white"/>
+</clipPath>
+</defs>
 </svg>
