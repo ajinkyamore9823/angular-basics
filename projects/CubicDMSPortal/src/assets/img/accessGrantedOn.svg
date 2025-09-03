@@ -1,12 +1,13 @@
 <svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Email Icon">
-<g id="Date of Creation Icon">
-<rect id="Rectangle" x="1.25" y="0.75" width="22.5" height="22.5" rx="3.25" stroke="#1C1C1C" stroke-width="1.5"/>
-<g id="Group 6">
-<rect id="Rectangle_2" x="7.67969" y="13" width="4.09091" height="4.09091" rx="2.04545" fill="#1C1C1C"/>
-<rect id="Rectangle_3" x="14.2188" y="13" width="4.09091" height="4.09091" rx="2.04545" fill="#1C1C1C"/>
+<g clip-path="url(#clip0_1462_873)">
+<path d="M20.5 0.75H4.5C2.70507 0.75 1.25 2.20507 1.25 4V20C1.25 21.7949 2.70507 23.25 4.5 23.25H20.5C22.2949 23.25 23.75 21.7949 23.75 20V4C23.75 2.20507 22.2949 0.75 20.5 0.75Z" stroke="#333333" stroke-width="1.5"/>
+<path d="M9.72515 13H9.72514C8.59547 13 7.67969 13.9158 7.67969 15.0455V15.0455C7.67969 16.1751 8.59547 17.0909 9.72514 17.0909H9.72515C10.8548 17.0909 11.7706 16.1751 11.7706 15.0455V15.0455C11.7706 13.9158 10.8548 13 9.72515 13Z" fill="#333333"/>
+<path d="M16.2643 13H16.2643C15.1346 13 14.2188 13.9158 14.2188 15.0455V15.0455C14.2188 16.1751 15.1346 17.0909 16.2643 17.0909H16.2643C17.3939 17.0909 18.3097 16.1751 18.3097 15.0455V15.0455C18.3097 13.9158 17.3939 13 16.2643 13Z" fill="#333333"/>
+<path d="M23.9967 7.501L1.92523 7.01221" stroke="#333333" stroke-width="1.5" stroke-linecap="square"/>
 </g>
-<path id="Line 2" d="M23.9967 7.50107L1.92522 7.01228" stroke="#1C1C1C" stroke-width="1.5" stroke-linecap="square"/>
-</g>
-</g>
+<defs>
+<clipPath id="clip0_1462_873">
+<rect width="25" height="24" fill="white"/>
+</clipPath>
+</defs>
 </svg>

@@ -1,19 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="36px" height="23px" viewBox="0 0 36 23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <title>4C1CAEE2-09F0-449A-A1FA-89E281EAEBF8</title>
-    <g id="MONITORING" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <g id="1.2-|-Device-Monitoring-&gt;-Status" transform="translate(-952.000000, -409.000000)" stroke="#6D6E70">
-            <g id="Status-Panel---Device-Group-" transform="translate(505.000000, 247.000000)">
-                <g id="Logical-ID-symbol" transform="translate(447.000000, 164.000000)">
-                    <rect id="Rectangle" x="0.5" y="2.15599268" width="35" height="15" rx="5"></rect>
-                    <circle id="Oval" cx="9.5" cy="9.5" r="4"></circle>
-                    <g id="Delet" transform="translate(20.344007, 0.000000)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                        <polygon id="Line-5-Copy" transform="translate(5.655993, 9.655993) scale(-1, 1) rotate(-44.000000) translate(-5.655993, -9.655993) " points="1.65599268 5.65599268 3.61516649 7.61516649 7.89281408 11.8928141 9.65599268 13.6559927"></polygon>
-                        <polygon id="Line-5-Copy" transform="translate(5.655993, 5.655993) scale(-1, 1) rotate(-44.000000) translate(-5.655993, -5.655993) " points="1.65599268 1.65599268 3.61516649 3.61516649 7.89281408 7.89281408 9.65599268 9.65599268"></polygon>
-                        <polygon id="Line-5-Copy" transform="translate(5.655993, 13.655993) scale(-1, 1) rotate(-44.000000) translate(-5.655993, -13.655993) " points="1.65599268 9.65599268 3.61516649 11.6151665 7.89281408 15.8928141 9.65599268 17.6559927"></polygon>
-                    </g>
-                </g>
-            </g>
-        </g>
-    </g>
+<svg width="36" height="23" viewBox="0 0 36 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M30.5 4.15601H5.5C2.73858 4.15601 0.5 6.39458 0.5 9.15601V14.156C0.5 16.9174 2.73858 19.156 5.5 19.156H30.5C33.2614 19.156 35.5 16.9174 35.5 14.156V9.15601C35.5 6.39458 33.2614 4.15601 30.5 4.15601Z" stroke="#333333"/>
+<path d="M9.5 15.5C11.7091 15.5 13.5 13.7091 13.5 11.5C13.5 9.29086 11.7091 7.5 9.5 7.5C7.29086 7.5 5.5 9.29086 5.5 11.5C5.5 13.7091 7.29086 15.5 9.5 15.5Z" stroke="#333333"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M31.656 11.5574L28.8857 11.6057L22.8371 11.7113L20.344 11.7548L31.656 11.5574Z" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M31.656 7.55737L28.8857 7.60573L22.8371 7.71131L20.344 7.75482L31.656 7.55737Z" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M31.656 15.5574L28.8857 15.6057L22.8371 15.7113L20.344 15.7548L31.656 15.5574Z" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

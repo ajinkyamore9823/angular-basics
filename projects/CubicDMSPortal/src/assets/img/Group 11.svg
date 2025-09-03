@@ -1,6 +1,16 @@
 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Group 11">
-<path id="Vector 7" d="M10 1L10 19" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="Vector 9" d="M1 10L19 10" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+<g clip-path="url(#clip0_1462_1931)">
+<mask id="mask0_1462_1931" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
+<path d="M20 0H0V20H20V0Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_1462_1931)">
+<path d="M10 1V19" stroke="#333333" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1 10H19" stroke="#333333" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
+</g>
+<defs>
+<clipPath id="clip0_1462_1931">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
 </svg>

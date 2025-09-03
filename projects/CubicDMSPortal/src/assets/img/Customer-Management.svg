@@ -1,14 +1,18 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="21px" height="21px" viewBox="0 0 21 21" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <title>Customer Management</title>
-    <g id="Iconography" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
-        <g id="Iconography/Diagnostics" transform="translate(-682.000000, -316.000000)" stroke="#FFFFFF" stroke-width="1.5">
-            <g id="Customer-Management" transform="translate(683.000000, 317.000000)">
-                <path d="M19,9.5 C19,14.7469907 14.7469907,19 9.5,19 C4.25300926,19 0,14.7469907 0,9.5 C0,4.25388889 4.25300926,0 9.5,0 C14.7469907,0 19,4.25388889 19,9.5 Z" id="Stroke-1"></path>
-                <path d="M13,8.5 C13,10.4327506 11.4333838,12 9.49959203,12 C7.56661616,12 6,10.4327506 6,8.5 C6,6.56724942 7.56661616,5 9.49959203,5 C11.4333838,5 13,6.56724942 13,8.5 Z" id="Stroke-3"></path>
-                <path d="M13,13 C14.2373333,14.0301179 15,15.4417285 15,17" id="Stroke-5"></path>
-                <path d="M4,17 C4,14.2387146 6.17158973,12 8.85008164,12 L9,12" id="Stroke-7"></path>
-            </g>
-        </g>
-    </g>
+<svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1462_1122)">
+<mask id="mask0_1462_1122" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="21" height="21">
+<path d="M21 0H0V21H21V0Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_1462_1122)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M20 10.5C20 15.747 15.747 20 10.5 20C5.25301 20 1 15.747 1 10.5C1 5.25389 5.25301 1 10.5 1C15.747 1 20 5.25389 20 10.5Z" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14 9.5C14 11.4328 12.4334 13 10.4996 13C8.56662 13 7 11.4328 7 9.5C7 7.56725 8.56662 6 10.4996 6C12.4334 6 14 7.56725 14 9.5Z" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14 14C15.2373 15.0301 16 16.4417 16 18" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5 18C5 15.2387 7.17159 13 9.85008 13H10" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1462_1122">
+<rect width="21" height="21" fill="white"/>
+</clipPath>
+</defs>
 </svg>

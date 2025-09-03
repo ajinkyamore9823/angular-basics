@@ -1,36 +1,24 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="23px" height="25px" viewBox="0 0 23 25" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <title>CAE60B2D-CA55-4536-9D5E-D337CF3C4170</title>
-    <g id="Software-Package-Management" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <g id="1.1-|-Software-Package-Management-&gt;-Packages-&gt;-On-Hover-date-selection" transform="translate(-1090.000000, -325.000000)">
-            <rect fill="#1F2327" x="0" y="0" width="1440" height="996"></rect>
-            <rect id="Card" fill-opacity="0.457424777" fill="#293D4A" x="132" y="247" width="1259" height="721" rx="12"></rect>
-            <g id="row-1" transform="translate(142.000000, 315.000000)" fill="#B7E2FF" fill-opacity="0.1">
-                <rect id="bg" x="0" y="0" width="1233" height="44"></rect>
-            </g>
-            <g id="CALENDER" transform="translate(1090.000000, 325.000000)">
-                <g id="Delet" transform="translate(10.234189, 13.000000)" stroke="#BBBDC0">
-                    <g id="Group-6" transform="translate(4.000000, 4.000000)" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon id="Line-5-Copy" transform="translate(1.366650, 1.366650) scale(-1, 1) rotate(-135.000000) translate(-1.366650, -1.366650) " points="0.400282496 0.400282496 0.599193394 0.599193394 1.45142805 1.45142805 2.33301736 2.33301736"></polygon>
-                        <polygon id="Line-5-Copy" transform="translate(2.621798, 3.486244) scale(-1, 1) rotate(-252.000000) translate(-2.621798, -3.486244) " points="1.65543057 2.51987699 1.85434147 2.71878789 2.70657613 3.57102255 3.58816544 4.45261185"></polygon>
-                    </g>
-                    <circle id="Oval" cx="6" cy="6" r="5.5"></circle>
-                </g>
-                <g id="Export" transform="translate(11.117095, 11.141782) rotate(-180.000000) translate(-11.117095, -11.141782) translate(0.000000, 1.378691)" stroke="#BBBDC0" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline id="Stroke-1" transform="translate(11.117095, 9.763091) scale(-1, 1) translate(-11.117095, -9.763091) " points="22.2341893 9.35127273 22.2341893 19.5261818 0 19.5261818 0 0 6.69665287 0"></polyline>
-                </g>
-                <g id="Group-7" transform="translate(3.234189, 6.000000)" fill="#BBBDC0">
-                    <circle id="Oval" cx="1" cy="1" r="1"></circle>
-                    <circle id="Oval" cx="8" cy="1" r="1"></circle>
-                    <circle id="Oval" cx="1" cy="5" r="1"></circle>
-                    <circle id="Oval" cx="8" cy="5" r="1"></circle>
-                    <circle id="Oval" cx="1" cy="10" r="1"></circle>
-                    <circle id="Oval" cx="15" cy="1" r="1"></circle>
-                </g>
-                <polygon id="Line-5-Copy" stroke="#BBBDC0" stroke-linecap="round" stroke-linejoin="round" points="6.60083918 2.73329985 6.60083918 2.45199736 6.60083918 1.24675555 6.60083918 -1.46180294e-16"></polygon>
-                <polygon id="Line-5-Copy" stroke="#BBBDC0" stroke-linecap="round" stroke-linejoin="round" transform="translate(12.100839, 1.366650) scale(-1, 1) rotate(-135.000000) translate(-12.100839, -1.366650) " points="11.1344718 0.400282496 11.3333827 0.599193394 12.1856173 1.45142805 13.0672066 2.33301736"></polygon>
-                <polygon id="Line-5-Copy" stroke="#BBBDC0" stroke-linecap="round" stroke-linejoin="round" points="17.6008392 2.73329985 17.6008392 2.45199736 17.6008392 1.24675555 17.6008392 4.54379126e-13"></polygon>
-            </g>
-        </g>
-    </g>
+<svg width="23" height="25" viewBox="0 0 23 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1462_992)">
+<path d="M350 -325H-1090V671H350V-325Z" fill="#333333"/>
+<path d="M285 -10H-948V34H285V-10Z" fill="#333333" fill-opacity="0.1"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.6008 19.7334V19.4521V18.2469V17.0001V19.7334Z" stroke="#333333" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15.6383 19.8657L15.8889 19.9934L16.9628 20.5406L18.0737 21.1066L15.6383 19.8657Z" stroke="#333333" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.2342 24.5C19.2718 24.5 21.7342 22.0376 21.7342 19C21.7342 15.9624 19.2718 13.5 16.2342 13.5C13.1966 13.5 10.7342 15.9624 10.7342 19C10.7342 22.0376 13.1966 24.5 16.2342 24.5Z" stroke="#333333"/>
+<path d="M22.2342 11.5535L22.2342 1.3786L0 1.3786L0 20.9048H6.69665" stroke="#333333" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.23419 8C4.78648 8 5.23419 7.55228 5.23419 7C5.23419 6.44772 4.78648 6 4.23419 6C3.68191 6 3.23419 6.44772 3.23419 7C3.23419 7.55228 3.68191 8 4.23419 8Z" fill="#333333"/>
+<path d="M11.2342 8C11.7865 8 12.2342 7.55228 12.2342 7C12.2342 6.44772 11.7865 6 11.2342 6C10.6819 6 10.2342 6.44772 10.2342 7C10.2342 7.55228 10.6819 8 11.2342 8Z" fill="#333333"/>
+<path d="M4.23419 12C4.78648 12 5.23419 11.5523 5.23419 11C5.23419 10.4477 4.78648 10 4.23419 10C3.68191 10 3.23419 10.4477 3.23419 11C3.23419 11.5523 3.68191 12 4.23419 12Z" fill="#333333"/>
+<path d="M11.2342 12C11.7865 12 12.2342 11.5523 12.2342 11C12.2342 10.4477 11.7865 10 11.2342 10C10.6819 10 10.2342 10.4477 10.2342 11C10.2342 11.5523 10.6819 12 11.2342 12Z" fill="#333333"/>
+<path d="M4.23419 17C4.78648 17 5.23419 16.5523 5.23419 16C5.23419 15.4477 4.78648 15 4.23419 15C3.68191 15 3.23419 15.4477 3.23419 16C3.23419 16.5523 3.68191 17 4.23419 17Z" fill="#333333"/>
+<path d="M18.2342 8C18.7865 8 19.2342 7.55228 19.2342 7C19.2342 6.44772 18.7865 6 18.2342 6C17.6819 6 17.2342 6.44772 17.2342 7C17.2342 7.55228 17.6819 8 18.2342 8Z" fill="#333333"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M6.60083 2.7333V2.452V1.24676V0V2.7333Z" stroke="#333333" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12.1008 2.7334L12.1008 2.4521L12.1008 1.24685L12.1008 9.8904e-05L12.1008 2.7334Z" stroke="#333333" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M17.6008 2.7333V2.452V1.24676V0V2.7333Z" stroke="#333333" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_1462_992">
+<rect width="23" height="25" fill="white"/>
+</clipPath>
+</defs>
 </svg>
