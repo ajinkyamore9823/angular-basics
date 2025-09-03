@@ -3,13 +3,14 @@
   }
   
   ::ng-deep .mat-menu-item {
-    background: var(--application-background-color-layer-3) !important;
+    background: var(--dropdown-background-color);
+    color: var(--application-text-color);
     border-bottom: 1px solid var(--application-table-row-border);
     padding: 0 2em !important;
   
   
     &:hover {
-      background: rgba(183, 226, 255, 0.11);
+      background: var(--dropdown-option-hover-background-color);
     }
   
     &:first-child {

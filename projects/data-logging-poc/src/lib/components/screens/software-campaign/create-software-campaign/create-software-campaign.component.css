@@ -53,7 +53,7 @@
   }
 
   ::ng-deep .input-group-append{
-       color: #DADDE0;
+       color: var(--application-input-field-title-color);
      }
     
      .input-group{
@@ -62,7 +62,7 @@
 
   .form-control, input:disabled, .ng-touched .ng-dirty .ng-valid {
     background-color: transparent;
-    color: #FFF;
+    color: var(--input-text-color);
     border: 1px solid var(--input-border);
     border-radius: 4px;
     height: 45px;

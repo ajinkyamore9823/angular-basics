@@ -1,14 +1,16 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="17px" height="23px" viewBox="0 0 17 23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <title>5EBE2E77-24C8-400B-AEBC-DAC0942A6987</title>
-    <g id="Customer-Selection" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <g id="1.1-|-Customer-Selection-|-dropdown" transform="translate(-1192.000000, -727.000000)" stroke="#FFFFFF" stroke-width="1.5">
-            <g id="A3" transform="translate(985.000000, 381.000000)">
-                <g id="Location-Icon" transform="translate(207.000000, 346.000000)">
-                    <path d="M8.5,0.75 C10.6416207,0.75 12.5810609,1.60208172 13.9847242,2.98146539 C15.3836098,4.35615393 16.25,6.25494544 16.25,8.35297246 C16.25,11.233307 13.6045843,15.7162087 8.49932455,21.8337786 C3.39508091,15.7156414 0.75,11.2331248 0.75,8.35297246 C0.75,6.25494544 1.61639021,4.35615393 3.01527577,2.98146539 C4.41893911,1.60208172 6.35837933,0.75 8.5,0.75 Z" id="Oval"></path>
-                    <circle id="Oval" cx="8.5" cy="7.5" r="2.75"></circle>
-                </g>
-            </g>
-        </g>
-    </g>
+<svg width="17" height="23" viewBox="0 0 17 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1462_1057)">
+<mask id="mask0_1462_1057" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="17" height="23">
+<path d="M17 0H0V23H17V0Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_1462_1057)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8.5 0.75C10.6416 0.75 12.5811 1.60208 13.9847 2.98147C15.3836 4.35615 16.25 6.25495 16.25 8.35297C16.25 11.2333 13.6046 15.7162 8.49932 21.8338C3.39508 15.7156 0.75 11.2331 0.75 8.35297C0.75 6.25495 1.61639 4.35615 3.01528 2.98147C4.41894 1.60208 6.35838 0.75 8.5 0.75Z" stroke="#333333" stroke-width="1.5"/>
+<path d="M8.5 10.25C10.0188 10.25 11.25 9.01878 11.25 7.5C11.25 5.98122 10.0188 4.75 8.5 4.75C6.98122 4.75 5.75 5.98122 5.75 7.5C5.75 9.01878 6.98122 10.25 8.5 10.25Z" stroke="#333333" stroke-width="1.5"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1462_1057">
+<rect width="17" height="23" fill="white"/>
+</clipPath>
+</defs>
 </svg>

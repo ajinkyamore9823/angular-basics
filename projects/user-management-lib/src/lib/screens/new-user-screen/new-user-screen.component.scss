@@ -13,7 +13,7 @@
 //   label{
 //       font-size: 14px;
 //       font-family: var(--application-primary-font-regular);
-//       color: #DADDE0;;
+//       color: var(--application-input-field-title-color);;
 //   }
 // }
 
@@ -48,7 +48,7 @@
 //   border: 1px solid #7B7B7B;
 //   border-left: none;
 //   border-radius: 0 8px 8px 0;
-   color: #DADDE0;
+   color: var(--application-input-field-title-color);
 //   height: 45px;
  }
 

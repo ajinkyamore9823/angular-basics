@@ -32,13 +32,14 @@
   }
 
   .vin-wrapper {
-    background-color: #164661;
+    background-color: var(--application-background-color-layer-3);
     padding: 18px 30px;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
   }
 
   .vin-label {
@@ -193,8 +194,8 @@
     text-transform: none;
     margin-right: 8px;
     min-width: fit-content;
-    color: #B0C4DE;
-    border: 1px solid #B0C4DE;
+    color: var(--application-primary-color);
+    border: 1px solid var(--application-primary-color);
     font-size: 13px;
   }
 
@@ -338,11 +339,11 @@
 
   .custom-header {
     display: flex;
-    background-color: #004373;
+    background-color: var(--application-table-header-background);
     padding: 10px;
     border-radius: 8px 8px 0px 0px;
-    border-bottom: 1px solid black;
-    color: #fff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    color: var(--application-table-header-text-color);
     line-height: 50px;
   }
 
@@ -350,7 +351,7 @@
     text-transform: uppercase;
     text-align: left;
     // width: 340px;
-    opacity: 0.5;
+    opacity: 0.7;
     padding: 0 5px;
   }
 

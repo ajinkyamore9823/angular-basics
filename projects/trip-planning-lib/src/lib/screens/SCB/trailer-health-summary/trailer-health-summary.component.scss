@@ -12,7 +12,7 @@
 
   .table-section,
   .health-status-progress-section {
-    background-color: var(--application-background-color-layer-6);
+    background-color: var(--application-background-color-layer-3);
     padding: 20px 15px;
     margin-top: 20px;
     border-radius: 10px;
@@ -50,7 +50,7 @@
       background: var(--input-background);
       outline: none;
       border: none;
-      color: #FFFFFF;
+      color: var(--input-text-color);
       width: 100%;
       font-size: 16px;
       margin-left: 10px;
@@ -104,7 +104,7 @@
 
 
   .progress-bar-critical {
-    background-color: #DF1E16;
+    background-color: var(--application-red-color);
   }
 
   .progress-bar-attention {
@@ -112,7 +112,7 @@
   }
 
   .progress-bar-good {
-    background-color: #239237;
+    background-color: var(--application-green-color);
   }
 
   .progress-bar-no-data {
@@ -120,7 +120,7 @@
   }
 
   .header-title {
-    color: #FFF;
+    color: var(--application-table-header-text-color);
     font-family: var(--application-primary-font-medium);
     font-size: 14px;
     text-transform: uppercase;
@@ -144,7 +144,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      color: #fff;
+      color: var(--application-text-color);
       font-family: sans-serif;
       gap: 4px;
       border-right: 1px solid rgba(109, 110, 112, .4);
@@ -158,7 +158,7 @@
 
       .vehicle-status-text {
         font-size: 15px;
-        color: #BBBDC0;
+        color: var(--application-text-color);
         font-family: var(--application-primary-font-regular);
       }
     }
@@ -185,11 +185,11 @@
   }
 
   .color-green {
-    background-color: #239237;
+    background-color: var(--application-green-color);
   }
 
   .color-blue {
-    background-color: #0676ED;
+    background-color: var(--application-secondary-color);
   }
 
   .color-yellow {
@@ -197,7 +197,7 @@
   }
 
   .color-red {
-    background-color: #df1e16;
+    background-color: var(--application-red-color);
   }
 }
 

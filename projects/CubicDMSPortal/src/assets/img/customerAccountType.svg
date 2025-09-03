@@ -1,9 +1,12 @@
 <svg width="20" height="22" viewBox="0 0 20 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Group 1000004816">
-<g id="Group 1000004817">
-<path id="Vector" d="M10.108 9.05985C12.3337 9.05985 14.138 7.25559 14.138 5.02992C14.138 2.80426 12.3337 1 10.108 1C7.88238 1 6.07812 2.80426 6.07812 5.02992C6.07812 7.25559 7.88238 9.05985 10.108 9.05985Z" stroke="#1C1C1C" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="Vector_2" d="M19.2093 21.0023C19.2093 16.0563 15.133 12.0469 10.1046 12.0469C5.0763 12.0469 1 16.0563 1 21.0023" stroke="#1C1C1C" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="Star" fill-rule="evenodd" clip-rule="evenodd" d="M10 20L7.64886 21.2361L8.09789 18.618L6.19577 16.7639L8.82443 16.382L10 14L11.1756 16.382L13.8042 16.7639L11.9021 18.618L12.3511 21.2361L10 20Z" fill="#1C1C1C"/>
+<g clip-path="url(#clip0_1462_1215)">
+<path d="M10.108 9.05985C12.3337 9.05985 14.138 7.25559 14.138 5.02992C14.138 2.80426 12.3337 1 10.108 1C7.88238 1 6.07812 2.80426 6.07812 5.02992C6.07812 7.25559 7.88238 9.05985 10.108 9.05985Z" stroke="#333333" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.2093 21.0023C19.2093 16.0563 15.133 12.0469 10.1046 12.0469C5.0763 12.0469 1 16.0563 1 21.0023" stroke="#333333" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10 20L7.64886 21.2361L8.09789 18.618L6.19577 16.7639L8.82443 16.382L10 14L11.1756 16.382L13.8042 16.7639L11.9021 18.618L12.3511 21.2361L10 20Z" fill="#333333"/>
 </g>
-</g>
+<defs>
+<clipPath id="clip0_1462_1215">
+<rect width="20" height="22" fill="white"/>
+</clipPath>
+</defs>
 </svg>

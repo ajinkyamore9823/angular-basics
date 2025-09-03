@@ -60,7 +60,7 @@
 }
 
 ::ng-deep .mat-tab-label .mat-tab-label-content {
-  color: #DADDE0 !important;
+  color: var(--application-input-field-title-color) !important;
 }
 
 ::ng-deep .mat-tab-label-active>.mat-tab-label-content {
@@ -99,7 +99,7 @@
 
     label {
       font-size: 12px;
-      color: #DADDE0;
+      color: var(--application-input-field-title-color);
     }
 
     h4 {
@@ -119,11 +119,11 @@
   font-family: var(--application-primary-font-regular);
   font-size: 14px;
   line-height: 16px;
-  color: #DADDE0;
+  color: var(--application-input-field-title-color);
 }
 
 label {
-  color: #DADDE0;
+  color: var(--application-input-field-title-color);
   font-size: 14px;
   font-family: var(--application-primary-font-regular);
   ;
@@ -211,10 +211,11 @@ label {
 .notification-bar {
   background-color: var(--brand-light);
   padding: 0.5em 1em;
-  color: #FFF;
+  color: var(--application-text-color);
   font-size: 14px;
   width: 100%;
   height: 30px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
 .upper-container {
@@ -298,7 +299,7 @@ img {
   width: 135px;
   height: 64px;
 
-  // border-right: 1px solid #4E5458;
+  // border-right: 1px solid var(--application-content-section-border-color);
 
   /* Inside auto layout */
 
@@ -365,7 +366,7 @@ h5 {
   font-size: 14px;
   line-height: 16px;
 
-  color: #BBBDC0;
+  color: var(--application-text-color);
 
   /* Inside auto layout */
 
@@ -385,7 +386,7 @@ h3 {
   font-size: 16px;
   line-height: 19px;
   /* identical to box height */
-  color: #FFFFFF;
+  color: var(--application-text-color);
 
 
   /* Inside auto layout */
@@ -407,7 +408,7 @@ h3 {
 }
 
 .content-heading {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 14px;
   letter-spacing: 0;
@@ -415,7 +416,7 @@ h3 {
 }
 
 .content-heading-data {
-  color: #FFFFFF;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-bold);
   font-size: 30px;
   letter-spacing: 0;
@@ -423,7 +424,7 @@ h3 {
 }
 
 .other-heading {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 14px;
   letter-spacing: 0;
@@ -431,7 +432,7 @@ h3 {
 }
 
 .other-heading-data {
-  color: #FFFFFF;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 16px;
   font-weight: 500;
@@ -440,7 +441,7 @@ h3 {
 }
 
 .list-heading {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 14px;
   letter-spacing: 0;
@@ -448,7 +449,7 @@ h3 {
 }
 
 .listing-head-data {
-  color: #FFFFFF;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-bold);
   font-size: 16px;
   letter-spacing: 0;
@@ -456,7 +457,7 @@ h3 {
 }
 
 .listing-timestamp {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
@@ -464,7 +465,7 @@ h3 {
 }
 
 .view-history-icon {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 9px;
   letter-spacing: 0;
@@ -540,7 +541,7 @@ h3 {
   // padding: 1em 2em;
   padding-top: 1%;
   padding-bottom: 1%;
-  border-bottom: 1px solid #636465;
+  border-bottom: 1px solid var(--application-content-section-border-color);
 
   &:hover {
     background-color: rgba(183, 226, 255, 0.1);
@@ -589,8 +590,8 @@ button>span {
 }
 
 ::ng-deep .mat-menu-content {
-  background-color: #202e38 !important;
-  color: white;
+  background-color: var(--application-background-color-layer-2) !important;
+  color: var(--application-text-color);
   font-size: small;
   padding: 0;
   border: 1px solid var(--yellow);
@@ -624,7 +625,7 @@ button>span {
 }
 
 .btnClr {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
@@ -656,7 +657,7 @@ button>span {
 
 .button {
   background: 0 0;
-  color: #ffff;
+  color: var(--application-primary-color);
   width: 201px !important;
   height: 40px;
   border: 1px solid #fff;
@@ -951,7 +952,7 @@ button>span {
 // }
 
 ::ng-deep .ngx-charts text {
-  fill: #fff;
+  fill: var(--application-text-color);
 }
 
 .second-container {
@@ -980,7 +981,7 @@ button>span {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #293746;
+  background-color: var(--application-content-section-border-color);
 }
 
 .card-data-div {
@@ -1044,7 +1045,7 @@ button>span {
   font-style: normal;
   font-size: 16px;
   line-height: 24px;
-  color: #FFFFFF;
+  color: var(--application-text-color);
 }
 
 .text-uppercase {
@@ -1056,8 +1057,8 @@ button>span {
   font-style: normal;
   font-size: 14px;
   line-height: 18px;
-  color: #FFFFFF;
-  opacity: 0.5;
+  color: var(--application-text-color);
+  opacity: 0.6;
 }
 
 .header-img {
@@ -1099,7 +1100,7 @@ button>span {
     font-style: normal;
     font-size: 16px;
     line-height: 24px;
-    color: #FFFFFF;
+    color: var(--application-text-color);
   }
 
   .trip-label {
@@ -1107,8 +1108,8 @@ button>span {
     font-style: normal;
     font-size: 14px;
     line-height: 18px;
-    color: #FFFFFF;
-    opacity: 0.5;
+    color: var(--application-text-color);
+    opacity: 0.6;
   }
 }
 
@@ -1137,7 +1138,7 @@ button>span {
 
 
 .card1 {
-  border-bottom: 1px solid #636465;
+  border-bottom: 1px solid var(--application-content-section-border-color);
   width: 100%;
   // height: 94px;
   height: 74px;
@@ -1158,8 +1159,8 @@ button>span {
     font-style: normal;
     font-size: 14px;
     line-height: 18px;
-    color: #FFFFFF;
-    opacity: 0.5;
+    // color: var(--application-text-color);
+    opacity: 0.6;
 
   }
 
@@ -1168,7 +1169,7 @@ button>span {
     font-style: normal;
     font-size: 16px;
     line-height: 24px;
-    color: #FFFFFF;
+    // color: var(--application-text-color);
   }
 
   .card-btn-div {
@@ -1196,14 +1197,14 @@ button>span {
 }
 
 .vehicle-card-border-right {
-  border-right: 1px solid #636465;
+  border-right: 1px solid var(--application-content-section-border-color);
 }
 
 .vehicle-detail-box {
   width: auto;
   height: 100%;
   display: -webkit-box;
-  border-left: 1px solid #636465;
+  border-left: 1px solid var(--application-content-section-border-color);
 }
 
 .vm-details-div {
@@ -1251,7 +1252,7 @@ button>span {
   margin-top: 24px;
   width: 66%;
   border-radius: 8px;
-  background: #293746;
+  background: var(--application-content-section-border-color);
   height: 400px;
   padding: 0;
 
@@ -1268,7 +1269,7 @@ button>span {
   }
 
   .op-50 {
-    opacity: 0.5;
+    opacity: 0.6;
   }
 
   .map-id-container {
@@ -1288,7 +1289,7 @@ button>span {
 
   .ota-div-heading {
     padding: 16px;
-    background: #293746;
+    background: var(--application-content-section-border-color);
     font-size: 16px;
     line-height: 22px;
   }
@@ -1300,7 +1301,7 @@ button>span {
 
   .inner-text {
     font-size: 14px;
-    opacity: 0.5;
+    opacity: 0.6;
     padding: 0px 16px 16px 16px;    
   }
 
@@ -1340,7 +1341,7 @@ button>span {
   border-radius: 8px;
 
   .vm-trip-data-card {
-    border-right: 1px solid #636465;
+    border-right: 1px solid var(--application-content-section-border-color);
   }
 
   .vm-trip-inner-div {
@@ -1363,8 +1364,8 @@ button>span {
     font-style: normal;
     font-size: 14px;
     line-height: 18px;
-    color: #FFFFFF;
-    opacity: 0.5;
+    color: var(--application-text-color);
+    opacity: 0.6;
   }
 
   .vm-trip-card-div {
@@ -1372,7 +1373,7 @@ button>span {
     font-style: normal;
     font-size: 16px;
     line-height: 24px;
-    color: #FFFFFF;
+    color: var(--application-text-color);
   }
 }
 
@@ -1390,8 +1391,8 @@ button>span {
     font-style: normal;
     font-size: 16px;
     line-height: 24px;
-    color: #FFFFFF;
-    opacity: 0.5;
+    color: var(--application-text-color);
+    opacity: 0.6;
     margin-left: 30px;
   }
 }
@@ -1420,7 +1421,7 @@ button>span {
     font-style: normal;
     font-size: 16px;
     line-height: 24px;
-    color: #FFFFFF;
+    color: var(--application-text-color);
     padding-left: 25px;
   }
 
@@ -1429,8 +1430,8 @@ button>span {
     font-style: normal;
     font-size: 14px;
     line-height: 18px;
-    color: #FFFFFF;
-    opacity: 0.5;
+    color: var(--application-text-color);
+    opacity: 0.6;
     padding-left: 25px;
   }
 
@@ -1508,7 +1509,7 @@ button>span {
   }
 
   .to-data-div-2 {
-    border-right: 1px solid #636465;
+    border-right: 1px solid var(--application-content-section-border-color);
     padding-left: 0px;
     padding-right: 0px;
   }
@@ -1520,7 +1521,7 @@ button>span {
   }
 
   .to-data-div-3 {
-    border-bottom: 1px solid #636465;
+    border-bottom: 1px solid var(--application-content-section-border-color);
     height: 94px;
     padding: 15px;
     text-align: center;
@@ -1539,8 +1540,8 @@ button>span {
     font-style: normal;
     font-size: 14px;
     line-height: 18px;
-    color: #FFFFFF;
-    opacity: 0.5;
+    color: var(--application-text-color);
+    opacity: 0.6;
   }
 
   .to-data-value-div {
@@ -1548,7 +1549,7 @@ button>span {
     font-style: normal;
     font-size: 16px;
     line-height: 24px;
-    color: #FFFFFF;
+    color: var(--application-text-color);
   }
 }
 
@@ -1642,7 +1643,7 @@ button>span {
     font-style: normal;
     font-size: 24px;
     line-height: 30px;
-    color: #FFFFFF;
+    color: var(--application-text-color);
     padding: 15px;
     width: 80%;
   }
@@ -1667,8 +1668,9 @@ button>span {
   }
 
   .download-btn {
-    background: #202b37 !important;
-    border: 1px solid #6d6e70 !important;
+    background: var(--primary-button-background) !important;
+    border: 1px solid var(--primary-button-background) !important;
+    color: var(--primary-button-text-color);
     cursor: pointer;
     text-align: -webkit-left;
     border-radius: 8px !important;
@@ -1681,7 +1683,7 @@ button>span {
     height: 50px;
 
     .download-icon-class {
-      color: rgb(123, 123, 123);
+      color: var(--primary-button-text-color);
       padding-left: 8px;
       padding-top: 3px;
       margin-bottom: 5px;
@@ -1779,7 +1781,7 @@ pre {
   }
 
   .vehicle-popup-label{
-    opacity: 0.5;
+    opacity: 0.6;
     font-size: 14px;
   }
  
@@ -1791,7 +1793,7 @@ pre {
 }
 
 .bg-color {
-  background-color: #202B37;
+  background-color: var(--application-background-color-layer-3);
   max-height: calc(100vh - 140px);
 }
 
@@ -1839,8 +1841,8 @@ pre {
   .card-text-heading {
     font-size: 13px;
     line-height: 16px;
-    color: #FFFFFF;
-    opacity: 0.5;
+    color: var(--application-text-color);
+    opacity: 0.6;
   }
 
   .sort-wrapper {
@@ -1866,8 +1868,8 @@ pre {
 
   .btn-class {
     background: transparent;
-    border: 1px solid #B0C4DE;
-    color: #B0C4DE;
+    border: 1px solid var(--application-primary-color);
+    color: var(--application-primary-color);
     border-radius: 4px;
     padding: 5px;
   }
@@ -1915,12 +1917,12 @@ pre {
   .icon-class {
     width: 24px;
     height: 24px;
-    color: #FFFFFF !important;
+    color: var(--application-text-color) !important;
   }
 
   .selected-card {
-    background-color: #13496D !important;
-    color: #FFFFFF !important;
+    background-color: var(--selected-card-background-color) !important;
+    color: var(--application-text-color) !important;
   }
 
   .mat-card-header {
@@ -1960,8 +1962,8 @@ pre {
     font-style: normal;
     font-size: 10px;
     line-height: 12px;
-    color: #FFFFFF;
-    opacity: 0.5;
+    // color: var(--application-text-color);
+    opacity: 0.6;
     padding-top: 20px;
   }
 
@@ -1973,8 +1975,8 @@ pre {
 
   .info-btn {
     background: transparent;
-    color: white;
-    opacity: 0.5;
+    color: var(--application-text-color);
+    opacity: 0.6;
     border: none;
     padding-top: 20px;
     padding-right: 12px;
@@ -1990,7 +1992,7 @@ pre {
 }
 
 .select-placeholder {
-  color: white !important;
+  color: var(--input-placeholder-color) !important;
   font-size: 16px;
 }
 
@@ -2029,12 +2031,13 @@ pre {
   margin-top: 10px;
   min-height: 94px;
   border-radius: 8px;
-  background-color: #293746;
+  background-color: var(--application-background-color-layer-1);
   // cursor: pointer;
 }
 
 ::ng-deep .vehicle-info-class .tooltip-inner {
-  background-color: var(--application-background-color-layer-3) !important;
+  background-color: var(--application-background-color-layer-1) !important;
+  color: var(--application-text-color) !important;
   padding: 10px;
   border-radius: 8px;
   width: fit-content;
@@ -2045,19 +2048,19 @@ pre {
   .card-infoicon-div {
     font-weight: 100;
     font-size: 10px;
-    color: #FFFFFF;
-    opacity: 0.5;
+    color: var(--application-text-color);
+    opacity: 0.6;
   }
 
   .card-infoicon-span {
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
-    color: #FFFFFF;
+    color: var(--application-text-color);
   }
 
   .mat-divider {
-    border-color: white;
+    color: var(--application-text-color);
   }
 }
 // Base styles for common elements
@@ -2079,13 +2082,13 @@ pre {
 
 .vertical-line {
   width: 2px;
-  background-color: #FFFFFF;
+  background-color: var(--application-text-color);
 }
 
 .indicator-dot {
   width: 5px;
   height: 5px;
-  background-color: #FFFFFF;
+  background-color: var(--application-text-color);
   border-radius: 100%;
   position: relative;
   left: 12%;
@@ -2214,13 +2217,14 @@ pre {
     align-items: center;
     
     .separator {
-      opacity: 0.5;
+      opacity: 0.6;
     }
   }
 }
 
 ::ng-deep .download-btn-class .tooltip-inner {
-  background-color: var(--application-background-color-layer-3) !important;
+  background-color: var(--primary-button-background) !important;
+  color: var(--application-white-color);
   padding: 0 10px 10px 10px !important;
   border-radius: 8px;
   width: fit-content;
@@ -2240,7 +2244,7 @@ pre {
   height: 15px;
   transform: rotate(45deg);
   opacity: 1;
-  background-color: var(--application-background-color-layer-3) !important;
+  background-color: var(--application-background-color-layer-1) !important;
   border-right: 0;
   border-bottom: 0;
   word-wrap: break-word;
@@ -2284,7 +2288,7 @@ pre {
 
   .component-remaining {
     color: white;
-    opacity: 0.5;
+    opacity: 0.6;
     font-size: 13px;
   }
 
@@ -2350,8 +2354,8 @@ pre {
   text-transform: none;
   margin-right: 8px;
   min-width: fit-content;
-  color: #B0C4DE;
-  border: 1px solid #B0C4DE;
+  color: var(--application-primary-color);
+  border: 1px solid var(--application-primary-color);
   font-size: 13px;
 }
 
@@ -2369,7 +2373,7 @@ pre {
   .vehicle-image {
     padding: 30px;
     width: 275px;
-    border-right: 1px solid #636465;
+    border-right: 1px solid var(--application-content-section-border-color);
     display: flex;
     justify-content: center;
   }
@@ -2466,7 +2470,7 @@ pre {
 
 .log-files-css {
   height: 50px;
-  background-color: #293746;
+  background-color: var(--application-background-color-layer-1);
   display: flex;
   margin-top: 10px;
   border-radius: 8px;
@@ -2507,7 +2511,7 @@ pre {
 }
 
 .selected-data-file {
-  background-color: #135686;
+  background-color: var(--application-content-section-header-background);
 }
 
 .img-wd {

@@ -1,16 +1,18 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="24px" height="23px" viewBox="0 0 24 23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <title>08CD7EC8-6A9D-4175-B501-12B3DEDE0608</title>
-    <g id="Navigation" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <g id="1.0-|-Navigation-|-User-Management-Tooltip" transform="translate(-30.000000, -121.000000)" stroke="#BBBDC0" stroke-width="1.5">
-            <g id="Group-4" transform="translate(-0.000000, 75.000000)">
-                <g id="Dashboard-Icon" transform="translate(30.000000, 46.000000)">
-                    <rect id="Rectangle" x="0.75" y="0.75" width="9.5" height="5.5" rx="1"></rect>
-                    <rect id="Rectangle" x="0.75" y="9.75" width="9.5" height="12.5" rx="1"></rect>
-                    <rect id="Rectangle" transform="translate(18.500000, 19.500000) scale(-1, -1) translate(-18.500000, -19.500000) " x="13.75" y="16.75" width="9.5" height="5.5" rx="1"></rect>
-                    <rect id="Rectangle" transform="translate(18.500000, 7.000000) scale(-1, -1) translate(-18.500000, -7.000000) " x="13.75" y="0.75" width="9.5" height="12.5" rx="1"></rect>
-                </g>
-            </g>
-        </g>
-    </g>
+<svg width="24" height="23" viewBox="0 0 24 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1462_1238)">
+<mask id="mask0_1462_1238" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="23">
+<path d="M24 0H0V23H24V0Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_1462_1238)">
+<path d="M9.25 0.75H1.75C1.19772 0.75 0.75 1.19772 0.75 1.75V5.25C0.75 5.80228 1.19772 6.25 1.75 6.25H9.25C9.80229 6.25 10.25 5.80228 10.25 5.25V1.75C10.25 1.19772 9.80229 0.75 9.25 0.75Z" stroke="#333333" stroke-width="1.5"/>
+<path d="M9.25 9.75H1.75C1.19772 9.75 0.75 10.1977 0.75 10.75V21.25C0.75 21.8023 1.19772 22.25 1.75 22.25H9.25C9.80229 22.25 10.25 21.8023 10.25 21.25V10.75C10.25 10.1977 9.80229 9.75 9.25 9.75Z" stroke="#333333" stroke-width="1.5"/>
+<path d="M14.75 22.25H22.25C22.8023 22.25 23.25 21.8023 23.25 21.25V17.75C23.25 17.1977 22.8023 16.75 22.25 16.75H14.75C14.1977 16.75 13.75 17.1977 13.75 17.75V21.25C13.75 21.8023 14.1977 22.25 14.75 22.25Z" stroke="#333333" stroke-width="1.5"/>
+<path d="M14.75 13.25H22.25C22.8023 13.25 23.25 12.8023 23.25 12.25V1.75C23.25 1.19771 22.8023 0.75 22.25 0.75H14.75C14.1977 0.75 13.75 1.19771 13.75 1.75V12.25C13.75 12.8023 14.1977 13.25 14.75 13.25Z" stroke="#333333" stroke-width="1.5"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1462_1238">
+<rect width="24" height="23" fill="white"/>
+</clipPath>
+</defs>
 </svg>

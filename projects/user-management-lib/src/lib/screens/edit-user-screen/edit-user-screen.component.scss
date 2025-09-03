@@ -13,7 +13,7 @@
 //   label{
 //       font-size: 14px;
 //       font-family: var(--application-primary-font-regular);
-//       color: #DADDE0;;
+//       color: var(--application-input-field-title-color);;
 //   }
 // }
 
@@ -76,7 +76,7 @@
 }
 
 // ::ng-deep .mat-tab-label .mat-tab-label-content {
-//   color: #DADDE0 !important;
+//   color: var(--application-input-field-title-color) !important;
 // }
 
 // ::ng-deep .mat-tab-label-active>.mat-tab-label-content {

@@ -1,7 +1,7 @@
 .calendar-wrapper {
   border: var(--application-primary-color) 1px solid;
   border-radius: 8px;
-  background-color: #1C2E39;
+  background-color: var(--application-background-color-layer-3);
   width: 350px;
   box-shadow: 0 35px 40px 0 rgba(255, 164, 0, 0.07);
 
@@ -66,8 +66,9 @@
 }
 
 ::ng-deep .ngx-timepicker-control__input {
-  background-color: #344754 !important;
+  background-color: var(--application-background-color-layer-3) !important;
   border: 1px solid #7b7b7b !important;
+  color: var(--application-text-color) !important;
 }
 
 // ::ng-deep .period-selector{
@@ -81,7 +82,7 @@
 //   background: #344754 !important;  
 // }
 ::ng-deep .period-control__button {
-  color: var(--white) !important;
+  color: var(--application-text-color) !important;
 }
 
 .calender-title {

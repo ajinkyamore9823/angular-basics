@@ -3,7 +3,7 @@
 @import "../lisiting-sidebar.scss";
 
 .listing-sidebar-wrapper {
-  background-color: rgba(41, 61, 74, .46);
+  background-color: var(--application-background-color-layer-3);
   max-height: 100%;
 
   .list-wrapper {
@@ -27,7 +27,7 @@
 
     .list-item {
       display: flex;
-      background-color: #293746;
+      background-color: var(--application-background-color-layer-1);
       justify-content: space-between;
       padding: 11px;
       position: relative;
@@ -178,11 +178,12 @@
 
 
 .monitor-card {
-  background-color: #293746 !important
+  background-color: var(--application-content-section-header-background) !important
 }
 
 .disconnected-monitor-card {
-  background-color: #3D5061 !important
+  background-color: #a9a9a999 !important;
+  color: var(--application-text-color) !important;
 }
 
 .active-monitor-card {
@@ -191,17 +192,22 @@
 
 .connected-card {
   background-color: #13496D;
-  color: #FFFFFF !important;
+  color: var(--application-text-color) !important;
 }
 
 .selected-card {
-  background-color: #006ab7 !important;
-  color: #FFFFFF !important;
+  background-color: var(--selected-card-background-color) !important;
+  color: var(--application-text-color) !important;
 }
 
 .offline-card {
-  background-color: rgba(88, 85, 88, 0.6);
-  color: #a9a9a9 !important;
+  background-color: var(--application-background-color-layer-1);
+  color: var(--application-text-color) !important;
+}
+
+.offline-card-popup {
+  background-color: var(--application-background-color-layer-3);
+  color: var(--application-text-color) !important;
 }
 
 // // Variables
@@ -359,11 +365,11 @@
 }
 
 .filter {
-  background-color: #24354A;
+  background-color: var(--application-background-color-layer-3);
   height: 810px;
 
   .filter-div-1 {
-    background-color: #24354A;
+    background-color: var(--application-background-color-layer-3);
     max-height: 92%;
     overflow-y: scroll;
   }
@@ -373,7 +379,7 @@
   }
 
   .filter-div-label-name {
-    color: #FFFFFF;
+    color: var(--application-text-color);
     font-family: var(--application-primary-font-regular);
     font-size: 14px;
     letter-spacing: 0;
@@ -553,7 +559,7 @@
 }
 
 .pagination-div-bg {
-  background: #293746;
+  // background: #293746;
 }
 
 .no-record-text-div {

@@ -64,13 +64,13 @@
   }
 
   .selected-item {
-    background-color: #2F404C !important;
+    background-color: var(--dropdown-option-hover-background-color) !important;
   }
 
   .text-span {
     font-family: var(--application-primary-font-regular);
     font-size: 16px;
-    color: #FFFFFF;
+    color: var(--application-text-color);
   }
 
   .select-icon-span {
@@ -117,7 +117,7 @@
       background: var(--input-background);
       outline: none;
       border: none;
-      color: #FFFFFF;
+      color: var(--input-text-color);
       width: 100%;
       font-size: 16px;
     }
@@ -175,7 +175,7 @@
   border: 1px solid #546271;
   border-radius: 8px;
   padding: 10px;
-  color: white;
+  color: var(--application-text-color);
 
   &.mat-form-field-disabled {
     color: #546271;
@@ -221,7 +221,7 @@
   border: 1px solid var(--input-border);
   border-radius: 8px;
   padding: 10px;
-  color: white;
+  color: var(--application-text-color);
   height: 45px;
   display: flex !important;
   align-items: center !important;
@@ -744,8 +744,8 @@ textarea::placeholder {
 
 .mat-select-panel {
   margin: 0px;
-  background-color: #202E38;
-  color: var(--input-text-color);
+  background-color: var(--dropdown-background-color);
+  color: var(--application-text-color);
   border: 1px solid var(--application-primary-color);
   border-radius: 8px !important;
   position: relative;
@@ -763,6 +763,7 @@ textarea::placeholder {
     padding: 12px 20px;
     border-bottom: 1px solid var(--input-border);
     line-height: 24px;
+    color: var(--application-text-color);
 
     .mat-option-text {
       display: flex;
@@ -784,10 +785,18 @@ textarea::placeholder {
   }
 
   .mat-option.mat-active {
-    background-color: #2F404C !important;
+    background-color: var(--dropdown-option-hover-background-color) !important;
+    color: var(--application-text-color);
   }
 }
 
+ .mat-primary .mat-option.mat-selected:not(.mat-option-disabled) {
+   color: var(--application-text-color);
+ }
+
+ .mat-menu-item:hover {
+   background: var(--dropdown-option-hover-background-color) !important;
+ }
 
 
 
@@ -795,15 +804,20 @@ textarea::placeholder {
 
 //*******************************************************
 // kamp ngx data table
+.ngx-datatable {
+  border:1px solid var(--application-table-border);
+}
+
 .ngx-datatable.bootstrap .datatable-header {
   display: flex;
   align-items: center;
   background: var(--application-table-header-background) !important;
   color: var(--application-table-header-text-color);
-  border-radius: 8px !important;
+  border-radius: 0px !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
   height: 48px !important;
+  border-bottom: 1px solid var(--application-table-border) !important;
 }
 
 .ngx-datatable .datatable-body {
@@ -818,7 +832,7 @@ textarea::placeholder {
 }
 
 .ngx-datatable.bootstrap .datatable-header .datatable-header-cell .datatable-header-cell-label {
-  color: #FFF;
+  color: var(--application-table-header-text-color);
   font-family: var(--application-primary-font-medium);
   font-size: 14px;
   text-transform: uppercase;
@@ -826,7 +840,7 @@ textarea::placeholder {
 }
 
 .ngx-datatable .datatable-body .datatable-row-wrapper:hover {
-  background-color: #4B5663;
+  background-color: var(--application-table-row-hover);
 }
 
 .ngx-datatable .datatable-body .datatable-row-wrapper:first-child {
@@ -861,6 +875,7 @@ textarea::placeholder {
   padding-left: 1rem;
   display: flex;
   align-items: center;
+  color: var(--application-table-header-text-color);
 }
 
 .datatable-body-cell:first-child {
@@ -1163,7 +1178,7 @@ ngb-popover-window {
     height: auto !important;
 
     .mat-column-expandedDetail {
-      background-color: rgba(41, 61, 74, 0.46);
+      // background-color: rgba(41, 61, 74, 0.46);
     }
 
     .mat-row {
@@ -1197,7 +1212,7 @@ ng-toggle[ng-reflect-disabled="true"] * {
     top: unset !important;
     height: 24px !important;
     width: 24px !important;
-    border: 2px solid #FFF !important;
+    border: 2px solid var(application-content-section-header-background) !important;
   }
 
   .mat-radio-inner-circle {
@@ -1207,7 +1222,7 @@ ng-toggle[ng-reflect-disabled="true"] * {
 
 .mat-radio-label-content {
   line-height: 24px !important;
-  color: var(--primary-button-text-color);
+  color: var(--application-text-color);
 }
 
 .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {

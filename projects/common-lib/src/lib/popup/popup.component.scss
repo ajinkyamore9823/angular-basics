@@ -62,8 +62,9 @@
   position: absolute;
   top: 30%;
   left: 0;
-  background-color: #202e38;
+  background-color: var(--application-background-color-layer-3);
   z-index: 1000;
+  color: var(--application-text-color);
   right: 0;
   margin: 0 auto;
   max-height: 300px;
@@ -161,7 +162,7 @@ progress::-moz-progress-bar {
 
 select>option {
   background-color: transparent;
-  color: white;
+  color: var(--application-text-color);
   border: solid 1px grey;
 }
 
@@ -181,11 +182,11 @@ select>option {
 .regular-title {
   font-family: var(--application-primary-font-bold);
   font-size: 16px;
-  color: white
+  color: var(--application-text-color)
 }
 
 .color-class {
-  color: white;
+  color: var(--application-text-color);
 }
 
 .roles-content {
@@ -229,7 +230,7 @@ select>option {
 
 .select-content {
   background-color: transparent;
-  color: white;
+  color: var(--application-text-color);
 }
 
 .align-item {
@@ -260,7 +261,7 @@ select>option {
   padding: 30px;
   font-size: 15px;
   background: var(--application-background-color-layer-3);
-  color: white;
+  color: var(--application-text-color);
   border-radius: 8px;
   width: 400px;
   min-height: 266px;
@@ -285,6 +286,7 @@ select>option {
     line-height: 40px;
     text-align: center;
     margin-top: 30px;
+    color: var(--application-text-color);
   }
 
   .popup-message {
@@ -312,7 +314,7 @@ select>option {
 .kamp-page-leave-confirmation-popup-class {
   padding: 24px;
   background: var(--application-background-color-layer-3);
-  color: white;
+  color: var(--application-text-color);
   border-radius: 8px;
   min-width: 470px;
   max-height: 50vh;
@@ -365,7 +367,7 @@ select>option {
 .kamp-loading-popup-class {
   padding: 30px;
   background: var(--application-background-color-layer-3);
-  color: white;
+  color: var(--application-text-color);
   border-radius: 8px;
   min-width: 450px;
   max-height: 50vh;

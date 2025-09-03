@@ -2,7 +2,7 @@
     // jscpd:ignore-start
   */
 .listing-sidebar-wrapper {
-  background-color: rgba(41, 61, 74, .46);
+  background-color: var(--application-background-color-layer-3);
   max-height: 100%;
 
   .list-wrapper {
@@ -26,7 +26,7 @@
 
     .list-item {
       display: flex;
-      background-color: #293746;
+      background-color: var(--application-background-color-layer-1);
       justify-content: space-between;
       padding: 11px;
       position: relative;
@@ -108,7 +108,7 @@
   */
 .onclick-active {
   display: flex;
-  background-color: #135686 !important; // var(--application-content-section-header-background);;
+  background-color: var(--application-content-section-header-background) !important;
   justify-content: space-between;
   padding: 11px;
   border-radius: 8px;
@@ -116,7 +116,7 @@
   margin-bottom: 0.8em;
   font-size: 16px !important;
   font-family: var(--application-primary-font-medium) !important;
-  box-shadow: 0 10px 10px 5px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 5px 5px 3px rgba(0, 0, 0, 0.2);
   transition: .2s linear;
 
 
@@ -190,11 +190,12 @@
 
 
 .monitor-card {
-  background-color: #293746 !important
+  background-color: var(--application-content-section-header-background) !important
 }
 
 .disconnected-monitor-card {
-  background-color: #3D5061 !important
+  background-color: #a9a9a999 !important;
+  color: var(--application-text-color) !important;
 }
 
 .active-monitor-card {
@@ -203,17 +204,22 @@
 
 .connected-card {
   background-color: #13496D;
-  color: #FFFFFF !important;
+  color: var(--application-text-color) !important;
 }
 
 .selected-card {
-  background-color: #006ab7 !important;
-  color: #FFFFFF !important;
+  background-color: var(--selected-card-background-color) !important;
+  color: var(--application-text-color) !important;
 }
 
 .offline-card {
-  background-color: rgba(88, 85, 88, 0.6);
-  color: #a9a9a9 !important;
+  background-color: var(--application-background-color-layer-1);
+  color: var(--application-text-color) !important;
+}
+
+.offline-card-popup {
+  background-color: var(--application-background-color-layer-3);
+  color: var(--application-text-color) !important;
 }
 
 // Variables

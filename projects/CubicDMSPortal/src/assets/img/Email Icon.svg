@@ -1,9 +1,14 @@
 <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Email Icon">
-<rect id="Rectangle" x="0.5" y="8.77344" width="19" height="11.7273" rx="0.5" stroke="#1C1C1C"/>
-<path id="Path 16" d="M0.835938 19.1829L9.59604 11.9102L18.3359 19.1829" stroke="#1C1C1C" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="Line 12" d="M1.2526 8.72798L6.46094 14.3773" stroke="#1C1C1C" stroke-linecap="round"/>
-<path id="Path 17" d="M0.835938 8.27273L9.67447 1L19.1693 8.27273" stroke="#1C1C1C" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="Line 12_2" d="M18.7474 9.63423L14.3724 15.2836" stroke="#1C1C1C" stroke-linecap="round"/>
+<g clip-path="url(#clip0_1462_1764)">
+<path d="M19 8.77344H1C0.723858 8.77344 0.5 8.9973 0.5 9.27344V20.0007C0.5 20.2769 0.723858 20.5007 1 20.5007H19C19.2761 20.5007 19.5 20.2769 19.5 20.0007V9.27344C19.5 8.9973 19.2761 8.77344 19 8.77344Z" stroke="#333333"/>
+<path d="M0.835938 19.1829L9.59604 11.9102L18.3359 19.1829" stroke="#333333" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1.25262 8.72803L6.46096 14.3773" stroke="#333333" stroke-linecap="round"/>
+<path d="M0.835938 8.27273L9.67447 1L19.1693 8.27273" stroke="#333333" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.7474 9.63428L14.3724 15.2836" stroke="#333333" stroke-linecap="round"/>
 </g>
+<defs>
+<clipPath id="clip0_1462_1764">
+<rect width="20" height="21" fill="white"/>
+</clipPath>
+</defs>
 </svg>

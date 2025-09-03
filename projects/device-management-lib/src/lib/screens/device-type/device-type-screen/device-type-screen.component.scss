@@ -274,7 +274,7 @@
   font-size: 16px;
   line-height: 19px;
   /* identical to box height */
-  color: #FFFFFF;
+  color: var(--application-input-field-title-color);
 
 }
 
@@ -334,7 +334,7 @@
 }
 
 .col-xs {
-  border-right: 1px solid #4E5458;
+  border-right: 1px solid var(--application-content-section-border-color);
   height: 64px;
 }
 
@@ -344,7 +344,7 @@
 }
 
 .md-col {
-  border-right: 1px solid #4E5458;
+  border-right: 1px solid var(--application-content-section-border-color);
   height: 64px;
 }
 

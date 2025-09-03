@@ -95,7 +95,7 @@ body {
 // global tab screens
 
 .mat-tab-label .mat-tab-label-content {
-  color: #DADDE0 !important;
+  color: var(--application-input-field-title-color) !important;
 }
 
 .mat-tab-label-active>.mat-tab-label-content {
@@ -150,8 +150,8 @@ body {
   .cell-lg {
     flex: 1;
     padding: 2em;
-    border-bottom: 1px solid #4E5458;
-    border-right: 1px solid #4E5458;
+    border-bottom: 1px solid var(--application-content-section-border-color);
+    border-right: 1px solid var(--application-content-section-border-color);
   }
 
   .cell-dir-col {
@@ -179,7 +179,7 @@ body {
     height: 100%;
     width: 100%;
     padding: 2em;
-    border-bottom: 1px solid #4E5458;
+    border-bottom: 1px solid var(--application-content-section-border-color);
   }
 }
 
@@ -218,6 +218,7 @@ body {
 
 .mat-drawer-inner-container {
   overflow-y: scroll !important;
+  background-color: var(--application-background-color-layer-3) !important ;
 }
 
 .menu-container {
@@ -266,7 +267,7 @@ body {
     .page-size-title {
       font-size: 14px;
       font-family: var(--application-primary-font-regular);
-      color: #DADDE0;
+      color: var(--application-pagination-item-color);
       margin-right: 10px;
 
       .drop-class {
@@ -315,7 +316,7 @@ body {
   border: 1px solid var(--application-primary-color) ;
   border-radius: 8px !important;
   background-color: var(--application-background-color-layer-3);
-  color: #FFF;
+  color: var(--application-text-color);
   max-width: none !important;
   // max-height: 300px !important;
 
@@ -338,6 +339,24 @@ input:focus{
 
 .search-with-no-focus:focus{
   box-shadow: none !important;
+}
+.resolution-class {
+  li {
+    background: var(--application-background-color-layer-3) !important;
+  }
+
+  .popup-heading {
+    color: var(--application-text-color);
+  }
+
+  .trip-text {
+    color: var(--application-text-color);
+  }
+}
+
+.connected-card{
+  background-color: var(--application-content-section-header-background) !important;
+  color: var(--application-text-color) !important;
 }
 
 //This is for material dropdown

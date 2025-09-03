@@ -1,6 +1,11 @@
 .offline-card {
-  background-color: #3D5061;
-  color: #9B999B !important;
+  background-color: var(--application-background-color-layer-1);
+  color: var(--application-text-color) !important;
+}
+
+.offline-card-popup {
+  background-color: var(--application-background-color-layer-3);
+  color: var(--application-text-color) !important;
 }
 
 .mat-divider {
@@ -78,7 +83,7 @@
 }
 
 ::ng-deep .mat-checkbox-frame {
-  background-color: #232E37 !important;
+  // background-color: #232E37 !important;
 }
 
 ::ng-deep .popover {

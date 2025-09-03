@@ -14,7 +14,7 @@
   .new-role-text{
     font-size: 14px;
     line-height: 16px;
-    color:#DADDE0; 
+    color:var(--application-input-field-title-color); 
     font-family: var(--application-primary-font-regular);
   }
   
@@ -92,7 +92,7 @@
   max-width: 60%;
   flex: 1;
   margin: auto;
-  color: #DADDE0;
+  color: var(--application-input-field-title-color);
   font-family: var(--application-primary-font-bold);
   font-size: 16px;
   padding-left: 5px;

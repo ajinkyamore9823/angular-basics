@@ -83,14 +83,14 @@
 :host::ng-deep .user-management-tab-new .mat-tab-link-inactive:hover {
     text-decoration: none !important;
     // color: inherit !important;
-    color: #DADDE0 !important;
+    color: var(--application-input-field-title-color) !important;
     opacity: 1;
 }
 
 :host::ng-deep .user-management-tab-new .mat-tab-label.mat-tab-disabled, 
 :host::ng-deep .user-management-tab-new .mat-tab-link.mat-tab-disabled {
     // color: rgba(0, 0, 0, 0.68);
-    color: #DADDE0;
+    color: var(--application-input-field-title-color);
     font-weight: 500;
     opacity: 0.95;
 }

@@ -113,7 +113,7 @@
 }
 
 ::ng-deep .mat-tab-label .mat-tab-label-content {
-  color: #dadde0 !important;
+  color: var(--application-input-field-title-color) !important;
 }
 
 ::ng-deep .mat-tab-label-active>.mat-tab-label-content {
@@ -167,7 +167,7 @@ cdk-virtual-scroll-viewport .mat-row {
     margin-left: 20px;
 
     label {
-      color: #dadde0;
+      color: var(--application-input-field-title-color);
     }
 
     h4 {
@@ -200,11 +200,11 @@ cdk-virtual-scroll-viewport .mat-row {
   font-family: var(--application-primary-font-regular);
 
   line-height: 16px;
-  color: #dadde0;
+  color: var(--application-input-field-title-color);
 }
 
 label {
-  color: #dadde0;
+  color: var(--application-input-field-title-color);
 
   font-family: var(--application-primary-font-regular);
   line-height: 16px;
@@ -285,10 +285,10 @@ label {
 .notification-bar {
   background-color: var(--brand-light);
   padding: 0.5em 1em;
-  color: #fff;
-
+  color: var(--application-text-color);
   width: 100%;
   height: 30px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
 .upper-container {
@@ -352,7 +352,7 @@ label {
   // width: 104px;
   // height: 128px;
 
-  // border-right: 1px solid #4E5458;
+  // border-right: 1px solid var(--application-content-section-border-color);
   /* dialog */
 
   // filter: drop-shadow(0px 0px 50px rgba(0, 151, 255, 0.5));
@@ -418,7 +418,7 @@ img {
   width: 135px;
   height: 64px;
 
-  // border-right: 1px solid #4E5458;
+  // border-right: 1px solid var(--application-content-section-border-color);
 
   /* Inside auto layout */
 
@@ -482,7 +482,7 @@ h5 {
 
   line-height: 16px;
 
-  color: #bbbdc0;
+  color: var(--application-text-color);
 
   /* Inside auto layout */
 
@@ -528,7 +528,7 @@ h3 {
 }
 
 .content-heading-data {
-  color: #ffffff;
+  color: var(--aplication-text-color);
   font-family: var(--application-primary-font-medium);
 
   letter-spacing: 0;
@@ -536,7 +536,7 @@ h3 {
 }
 
 .other-heading {
-  color: #bbbdc0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
 
   letter-spacing: 0;
@@ -553,7 +553,7 @@ h3 {
 }
 
 .list-heading {
-  //color: #bbbdc0;
+  //color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
 
   letter-spacing: 0;
@@ -561,7 +561,7 @@ h3 {
 }
 
 .listing-head-data {
-  color: #ffffff;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-medium);
 
   letter-spacing: 0;
@@ -569,7 +569,7 @@ h3 {
 }
 
 .listing-timestamp {
-  color: #bbbdc0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
 
   letter-spacing: 0;
@@ -577,7 +577,7 @@ h3 {
 }
 
 .view-history-icon {
-  color: #bbbdc0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
 
   letter-spacing: 0;
@@ -739,7 +739,7 @@ button>span {
 }
 
 .btnClr {
-  color: #bbbdc0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-medium) !important;
 
   letter-spacing: 0;
@@ -1068,7 +1068,7 @@ button>span {
 
 
 ::ng-deep .ngx-charts text {
-  fill: #fff;
+  fill: var(--application-text-color);
 }
 
 // ::ng-deep .custom-wrapper.select-disable{
@@ -1105,7 +1105,7 @@ button>span {
 
     .page-size-title {
       font-family: var(--application-primary-font-regular);
-      //color: #DADDE0;;
+      //color: var(--application-input-field-title-color);;
       margin-right: 10px;
     }
   }
@@ -1299,7 +1299,7 @@ button>span {
 
   .event-icon {
     line-height: 18px;
-    color: #bbbdc0;
+    color: var(--application-text-color);
     margin-left: 5px;
   }
 
@@ -1332,7 +1332,7 @@ button>span {
 
   .title-text {
     font-family: var(--application-primary-font-regular);
-    color: #dadde0;
+    color: var(--application-input-field-title-color);
     margin-right: 10px;
   }
 
@@ -1492,7 +1492,7 @@ button>span {
   }
 
   .event-popup-label {
-    color: #dadde0;
+    color: var(--application-input-field-title-color);
 
     font-family: var(--application-primary-font-regular);
     padding: 5px 10px;
@@ -3166,7 +3166,7 @@ button>span {
 
 .info-outlined-btn-out {
   padding: 0;
-  color: var(--info-icon-color);
+  color: var(--aplication-text-color);
 }
 
 // ::ng-deep .popover {

@@ -1,12 +1,13 @@
 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Group 1000004808">
-<g id="Date of Creation Icon">
-<rect id="Rectangle" x="0.75" y="0.75" width="18.5" height="18.5" rx="3.25" stroke="#1C1C1C" stroke-width="1.5"/>
-<g id="Group 6">
-<rect id="Rectangle_2" x="4.98438" y="9.83203" width="3.40909" height="3.40909" rx="1.70455" fill="#1C1C1C"/>
-<rect id="Rectangle_3" x="11.4375" y="9.83203" width="3.40909" height="3.40909" rx="1.70455" fill="#1C1C1C"/>
+<g clip-path="url(#clip0_1462_1970)">
+<path d="M16 0.75H4C2.20507 0.75 0.75 2.20507 0.75 4V16C0.75 17.7949 2.20507 19.25 4 19.25H16C17.7949 19.25 19.25 17.7949 19.25 16V4C19.25 2.20507 17.7949 0.75 16 0.75Z" stroke="#333333" stroke-width="1.5"/>
+<path d="M8.39347 11.5366C8.39347 10.5952 7.63031 9.83203 6.68892 9.83203C5.74753 9.83203 4.98438 10.5952 4.98438 11.5366C4.98438 12.478 5.74753 13.2411 6.68892 13.2411C7.63031 13.2411 8.39347 12.478 8.39347 11.5366Z" fill="#333333"/>
+<path d="M14.8466 11.5366C14.8466 10.5952 14.0834 9.83203 13.142 9.83203C12.2007 9.83203 11.4375 10.5952 11.4375 11.5366C11.4375 12.478 12.2007 13.2411 13.142 13.2411C14.0834 13.2411 14.8466 12.478 14.8466 11.5366Z" fill="#333333"/>
+<path d="M18.8323 6.38721L1.55902 6.14282" stroke="#333333" stroke-width="1.5" stroke-linecap="square"/>
 </g>
-<path id="Line 2" d="M18.8323 6.38725L1.55901 6.14286" stroke="#1C1C1C" stroke-width="1.5" stroke-linecap="square"/>
-</g>
-</g>
+<defs>
+<clipPath id="clip0_1462_1970">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
 </svg>

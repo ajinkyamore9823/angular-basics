@@ -17,9 +17,10 @@
 }
 
 .content-heading {
-    color: #BBBDC0;
+    color: var(--application-text-color);
     font-family: var(--application-primary-font-regular);
     font-size: 14px;
+    opacity: 0.6;
 }
 
 .content-desc {
@@ -66,7 +67,7 @@ tr.mat-header-row {
         .row-title {
             font-size: 14px;
             font-family: var(--application-primary-font-regular);
-            color: #BBBDC0;
+            color: var(--application-text-color);
         }
 
         .row-details {
@@ -194,7 +195,7 @@ tr.mat-header-row {
 }
 
 ::ng-deep .ngx-charts text {
-    fill: #fff;
+    fill: var(--application-text-color);
 }
 
 // @media only screen and (min-height:450px) {
@@ -292,7 +293,7 @@ tr.mat-header-row {
 input:disabled,
 .ng-touched .ng-dirty .ng-valid {
     background-color: var(--input-background);
-    color: #FFF;
+    color: var(--input-text-color);
     border: 1px solid var(--input-border);
     border-radius: 8px;
     height: 45px;
@@ -304,7 +305,7 @@ input:disabled,
 
     &:focus {
         background-color: var(--input-background);
-        color: #FFF;
+        color: var(--input-text-color);
         border: 1px solid var(--input-border);
     }
 }
@@ -351,7 +352,7 @@ input:disabled,
     display: inline-block;
     width: 62px;
     height: 18px;
-    border-color:  var(--application-background-color-layer-6);
+    border-color:  var(--application-background-color-layer-3);
 }
 
 .switch input {
@@ -417,7 +418,7 @@ input:disabled,
     display: inline-block;
     width: 62px;
     height: 18px;
-    border-color:  var(--application-background-color-layer-6);
+    border-color:  var(--application-background-color-layer-3);
 }
 
 .toggle-switch input[type="checkbox"] {
@@ -500,7 +501,7 @@ LI {
     height: 25px;
     width: 25px;
     background-color: #BEBEBE;
-    color: #293746;
+    color: var(--application-background-color-layer-1);
     border-radius: 500;
     text-align: center;
     padding: 4px;
@@ -516,7 +517,7 @@ LI {
 
 .onclick-active {
     display: flex;
-    background-color: #135686 !important;
+    background-color: var(--application-content-section-header-background) !important;
     justify-content: space-between;
     padding: 11px;
     border-radius: 8px;
@@ -524,7 +525,7 @@ LI {
     margin-bottom: 0.8em;
     font-size: 16px !important;
     font-family: var(--application-primary-font-medium) !important;
-    box-shadow: 0 10px 10px 5px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 5px 5px 3px rgba(0, 0, 0, 0.2);
     transition: .2s linear;
 }
 
@@ -638,17 +639,17 @@ LI {
     background-color: #1e232700;
 
     .geo-details {
-        background:  var(--application-background-color-layer-6);
+        background:  var(--application-background-color-layer-3);
         border-radius: 8px;
         padding: 0px 12px;
     }
 
     .br-bt {
-        border-bottom: .2px solid #4e5458;
+        border-bottom: .2px solid var(--application-content-section-border-color);
     }
 
     .border-1 {
-        border-right: 1px solid #4E5458;
+        border-right: 1px solid var(--application-content-section-border-color);
     }
 
     .pd-mr {
@@ -666,7 +667,7 @@ LI {
     }
 
     .location-details {
-        background:  var(--application-background-color-layer-6);
+        background:  var(--application-background-color-layer-3);
         border-radius: 8px;
         padding: 12px;
         height: 450px;
@@ -680,7 +681,7 @@ LI {
     }
 
     .violation-graphs {
-        background:  var(--application-background-color-layer-6);
+        background:  var(--application-background-color-layer-3);
         border-radius: 8px;
         padding: 12px;
         height: 420px;
@@ -701,7 +702,7 @@ LI {
         margin-bottom: 5px;
         margin-left: 24.5em;
         white-space: nowrap;
-        color: #bbbdc0;
+        color: var(--application-text-color);
     }
 
     .bar-line {
@@ -714,10 +715,11 @@ LI {
         margin-left: auto;
         font-weight: 500;
         font-size: 16px;
+        margin-bottom: 10px;
     }
 
     .chart-content {
-        background: #202e38;
+        background: var(--application-background-color-layer-1);
     }
 
     .f-size {
@@ -725,7 +727,7 @@ LI {
     }
 
     .color-w {
-        color: #dadde0;
+        color: var(--application-input-field-title-color);
     }
 
     .search-bar-width {
@@ -941,7 +943,7 @@ LI {
 }
 
 .all-geo-map {
-    background:  var(--application-background-color-layer-6);
+    background:  var(--application-background-color-layer-3);
     border-radius: 8px;
     padding: 12px;
     height: 690px;
@@ -1016,7 +1018,7 @@ LI {
 }
 
 .vehicle-geofence-list-sidebar {
-    background-color: rgba(41, 61, 74, .46);
+    background-color: var(--application-background-color-layer-3);
     height: calc(100vh - 135px);
     display: flex;
     flex-direction: column;
@@ -1044,7 +1046,7 @@ LI {
 
         .list-item {
             display: flex;
-            background-color: #293746;
+            background-color: var(--application-background-color-layer-1);
             justify-content: space-between;
             padding: 11px;
             position: relative;

@@ -48,7 +48,7 @@
 //     padding: 0px !important;
 //     margin: 2em;
 //     border-radius: 8px;
-//     background-color: rgba(41, 61, 74, .46);
+//     background-color: var(--application-background-color-layer-3);
 //   }
   
 //   ::ng-deep .input-group-append {
@@ -88,7 +88,7 @@
   
   
 //   ::ng-deep .mat-tab-label .mat-tab-label-content {
-//     color: #DADDE0 !important;
+//     color: var(--application-input-field-title-color) !important;
 //   }
   
 //   ::ng-deep .mat-tab-label-active>.mat-tab-label-content {

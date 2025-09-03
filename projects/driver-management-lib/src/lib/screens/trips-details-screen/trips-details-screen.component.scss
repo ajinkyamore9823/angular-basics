@@ -35,7 +35,7 @@ p{
     cursor: pointer;
 }
 .active-trip{
-    background-color: rgba(41, 61, 74, 0.46);
+    background-color: var(--application-content-section-header-background) !important;
     border-radius: 2px;
     cursor:default;
 }

@@ -4,7 +4,7 @@
 .calendar-wrapper {
     border: 1px solid var(--application-primary-color);
     border-radius: 8px;
-    background-color: #1C2E39;
+    background-color: var(--application-background-color-layer-3);
     width: 400px;
     box-shadow: 0 35px 40px 0 rgba(255, 164, 0, 0.07);
   
@@ -110,7 +110,7 @@
   
   }
   .device-message {
-    color: #DADDE0;
+    color: var(--application-input-field-title-color);
     font-family: var(--application-primary-font-bold);
     font-size: 20px;
     font-weight: bold;

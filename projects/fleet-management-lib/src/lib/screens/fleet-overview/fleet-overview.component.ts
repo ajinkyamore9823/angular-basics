@@ -527,7 +527,7 @@ export class FleetOverviewComponent implements OnInit, AfterViewInit, OnDestroy 
 
     const popup = new Atlas.Popup({
       pixelOffset: [0, 0],
-      fillColor: '#172A3F',
+      fillColor: '#fff',
       closeButton: true,
     })
     this.popupRef = popup;

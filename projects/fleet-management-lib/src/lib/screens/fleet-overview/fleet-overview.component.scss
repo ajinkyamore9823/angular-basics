@@ -66,7 +66,7 @@
   font-weight: 500;
   font-size: 10px;
   line-height: 12px;
-  color: #7B7B7B;
+  color: var(--application-text-color);
 }
 
 .alert-box .fault-description {
@@ -75,7 +75,7 @@
   font-family: var(--application-primary-font-medium);
   font-size: 14px;
   line-height: 19px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--application-text-color);
 }
 
 .alert-box .vin-fault {
@@ -100,12 +100,12 @@
 ::ng-deep .popup-close {
   top: 3px;
   right: 4px;
-  color: white;
+  color: var(--application-primary-color);
   font-family: Arial, Helvetica, sans-serif;
   opacity: 0.8;
 }
 ::ng-deep .popup-close:hover {
-  color: white;
+  color: var(--application-primary-color);;
   opacity: 1;
 }
 
@@ -208,7 +208,7 @@
 }
 
 ::ng-deep .ngx-charts .label {
-  fill: #BBBDC0 !important;
+  fill: #333 !important;
   font-size: 16px !important;
   font-family: var(--application-primary-font-regular);
   letter-spacing: 0.86px;
@@ -269,7 +269,7 @@
 
 ::ng-deep ngx-charts-bar-horizontal-2d text,
 ::ng-deep ngx-charts-bar-vertical text {
-  fill: #fff;
+  fill: var(--application-text-color);
 }
 
 ::ng-deep .ngx-charts .gridline-path {
@@ -284,7 +284,7 @@
   font-family: var(--application-primary-font-medium);
   font-size: 18px;
   line-height: 23px;
-  color: #FFFFFF;
+  color: var(--application-text-color);
   opacity: 0.5;
 }
 
@@ -294,7 +294,7 @@
   font-family: var(--application-primary-font-medium);
   font-size: 18px;
   line-height: 23px;
-  color: #FFFFFF;
+  color: var(--application-text-color);
   margin-left: 5px;
 }
 
@@ -317,7 +317,7 @@
   font-size: 14px;
   line-height: 22px;
   letter-spacing: 0.861588px;
-  color: #BBBDC0;
+  color: var(--application-text-color);
   margin-left: 0px;
   margin-top: 10px;
 }
@@ -335,7 +335,7 @@
   font-size: 14px;
   line-height: 22px;
   letter-spacing: 0.861588px;
-  color: #BBBDC0;
+  color: var(--application-text-color);
 }
 
 .vehicles-count {
@@ -359,7 +359,7 @@
   line-height: 22px;
   display: flex;
   align-items: center;
-  color: #FFFFFF;
+  color: var(--application-text-color);
 }
 
 .progress {
@@ -402,7 +402,7 @@
   font-size: 14px;
   line-height: 22px;
   letter-spacing: 0.861588px;
-  color: #BBBDC0;
+  color: var(--application-text-color);
   margin-left: 22px;
 }
 .vehicle-status-inner-last {
@@ -422,13 +422,13 @@
   line-height: 22px;
   display: flex;
   align-items: center;
-  color: #FFFFFF;
+  color: var(--application-text-color);
 }
 
-.progress-bar-up-to-date { background-color: #239237; }
-.progress-bar-scheduled { background-color: #0096E5; }
+.progress-bar-up-to-date { background-color: var(--application-green-color); }
+.progress-bar-scheduled { background-color: var(--application-secondary-color); }
 .progress-bar-due { background-color: #FFA400; }
-.progress-bar-over-due { background-color: #DF1E16; }
+.progress-bar-over-due { background-color: var(--application-red-color); }
 
 .distance-trips-container {
   display: flex;
@@ -464,7 +464,7 @@
   font-size: 14px;
   line-height: 22px;
   letter-spacing: 0.861588px;
-  color: #BBBDC0;
+  color: var(--application-text-color);
   margin-left: 3px;
 }
 .mt-15 { margin-top: 15px; }
@@ -513,7 +513,7 @@
   cursor: pointer;
 }
 .custom-arrow {
-  color: #fff;
+  color: var(--application-primary-color);
   padding: 0;
   width: 0;
   margin-top: 30px;

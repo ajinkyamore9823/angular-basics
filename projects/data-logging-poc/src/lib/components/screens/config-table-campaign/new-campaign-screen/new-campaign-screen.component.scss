@@ -62,7 +62,7 @@
         .row-details {
        
           font-family: var(--application-primary-font-regular);
-          color: #dadde0;
+          color: var(--application-input-field-title-color);
         }
       }
       .reset-button-container {
@@ -145,7 +145,7 @@
       .page-size-title {
         
         font-family: var(--application-primary-font-regular);
-       // color: #DADDE0;;
+       // color: var(--application-input-field-title-color);;
         margin-right: 10px;
       }
     }
@@ -263,14 +263,15 @@
   }
   
   ::ng-deep .mat-menu-item {
-    background: var(--application-background-color-layer-3) !important;
+    background: var(--dropdown-background-color) !important;
+    color: var(--application-text-color) !important;
     //color: #FFF !important;
     border-bottom: 1px solid var(--application-table-row-border) !important;
     padding: 0 2em !important;
     
   
     &:hover {
-      background: rgba(183, 226, 255, 0.11);
+      background: var(--dropdown-option-hover-background-color);
     }
   
     &:first-child {
@@ -333,7 +334,7 @@
           .col-title {
             
             font-family: var(--application-primary-font-regular);
-            color: #dadde0;
+            color: var(--application-input-field-title-color);
           }
         }
       }
@@ -436,7 +437,7 @@
   .mc {
     opacity: 1;
     width: auto;
-    background: #0c7fcc !important;
+    background: var(--application-primary-color) !important;
   }
   .fs-3 {
    font: 300 16px / 20px var(--application-primary-font-regular)

@@ -19,14 +19,14 @@ justify-content: flex-end;
 }
 
 .btnClr {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
-  border: 2px solid var(--primary-button-border-color);
+  border: 1px solid var(--primary-button-border-color);
   border-radius: 3px;
   width: 60%;
-  background-color: #252F38;
+  background-color: transparent;
   height: 30px;
 }

@@ -107,11 +107,11 @@ export class DriverScoreBreakupComponent implements OnInit, OnChanges {
         ],
         tickmarkPlacement: "on",
         lineWidth: 1,
-        gridLineColor: 'white',
+        gridLineColor: 'var(--application-text-color)',
         lineColor: 'transparent',
         labels: {
           style: {
-            color: 'white'
+            color: 'var(--application-text-color)'
           }
         }
       },
@@ -119,13 +119,13 @@ export class DriverScoreBreakupComponent implements OnInit, OnChanges {
       yAxis: {
         gridLineInterpolation: "polygon",
         lineWidth: 0,
-        gridLineColor: 'white',
+        gridLineColor: 'var(--application-text-color)',
         gridLineOpacity: 0.6,
         min: 0,
         tickAmount: 7,
         labels: {
           style: {
-            color: 'white',
+            color: 'var(--application-text-color)',
             opacity: 0.5
           },
           useHTML: true,
@@ -138,7 +138,7 @@ export class DriverScoreBreakupComponent implements OnInit, OnChanges {
                 padding: 1px 5px 1px 5px;
                 border-radius: 4px;
                 background-color: black;
-                color:white;
+                color:var(--application-text-color);
                 `
 
             return `<div class="driver-formatter-style">${this.value}</div>`;

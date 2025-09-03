@@ -29,7 +29,7 @@
 }
 
 ::ng-deep .mat-tab-label .mat-tab-label-content {
-  color: #DADDE0 !important;
+  color: var(--application-input-field-title-color) !important;
 }
 
 ::ng-deep .mat-tab-label-active>.mat-tab-label-content {
@@ -68,7 +68,7 @@
 
     label {
       font-size: 12px;
-      color: #DADDE0;
+      color: var(--application-input-field-title-color);
     }
 
     h4 {
@@ -90,11 +90,11 @@
   font-family: var(--application-primary-font-regular);
   font-size: 14px;
   line-height: 16px;
-  color: #DADDE0;
+  color: var(--application-input-field-title-color);
 }
 
 label {
-  color: #DADDE0;
+  color: var(--application-input-field-title-color);
   font-size: 14px;
   font-family: var(--application-primary-font-regular);
   ;
@@ -177,6 +177,7 @@ label {
   font-size: 14px;
   width: 100%;
   height: 30px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
 .upper-container {
@@ -206,7 +207,7 @@ label {
   width: 104px;
   height: 128px;
 
-  // border-right: 1px solid #4E5458;
+  // border-right: 1px solid var(--application-content-section-border-color);
   /* dialog */
 
   // filter: drop-shadow(0px 0px 50px rgba(0, 151, 255, 0.5));
@@ -286,7 +287,7 @@ img {
   width: 135px;
   height: 64px;
 
-  // border-right: 1px solid #4E5458;
+  // border-right: 1px solid var(--application-content-section-border-color);
 
   /* Inside auto layout */
 
@@ -353,7 +354,7 @@ h5 {
   font-size: 14px;
   line-height: 16px;
 
-  color: #BBBDC0;
+  color: var(--application-text-color);
 
   /* Inside auto layout */
 
@@ -373,7 +374,7 @@ h3 {
   font-size: 16px;
   line-height: 19px;
   /* identical to box height */
-  color: #FFFFFF;
+  color: var(--application-text-color);
 
 
   /* Inside auto layout */
@@ -395,7 +396,7 @@ h3 {
 }
 
 .content-heading {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 14px;
   letter-spacing: 0;
@@ -403,7 +404,7 @@ h3 {
 }
 
 .content-heading-data {
-  color: #FFFFFF;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-bold);
   font-size: 30px;
   letter-spacing: 0;
@@ -411,7 +412,7 @@ h3 {
 }
 
 .other-heading {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 14px;
   letter-spacing: 0;
@@ -428,7 +429,7 @@ h3 {
 }
 
 .list-heading {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 14px;
   letter-spacing: 0;
@@ -436,7 +437,7 @@ h3 {
 }
 
 .listing-head-data {
-  color: #FFFFFF;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-bold);
   font-size: 16px;
   letter-spacing: 0;
@@ -444,7 +445,7 @@ h3 {
 }
 
 .listing-timestamp {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 12px;
   letter-spacing: 0;
@@ -452,7 +453,7 @@ h3 {
 }
 
 .view-history-icon {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-regular);
   font-size: 9px;
   letter-spacing: 0;
@@ -576,8 +577,8 @@ button>span {
 }
 
 ::ng-deep .mat-menu-content {
-  background-color: #202e38 !important;
-  color: white;
+  background-color: var(--application-background-color-layer-2) !important;
+  color: var(--application-text-color);
   font-size: small;
   padding: 0;
   border: 1px solid var(--yellow);
@@ -611,7 +612,7 @@ button>span {
 }
 
 .btnClr {
-  color: #BBBDC0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-medium) !important;
   font-size: 14px;
   letter-spacing: 0;

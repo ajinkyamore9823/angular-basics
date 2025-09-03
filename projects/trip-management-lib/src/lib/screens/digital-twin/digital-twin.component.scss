@@ -16,7 +16,7 @@
 
 
 .dt-sidebar-top-div{
-  background-color: #202B37;
+  background-color: var(--application-background-color-layer-3);
   height: calc(100vh - 145px);
 }
 
@@ -65,8 +65,8 @@
   .card-text-heading {
     font-size: 13px;
     line-height: 16px;
-    color: #FFFFFF;
-    opacity: 0.5;
+    color: var(--application-text-color);
+    opacity: 0.6;
   }
 
   .sort-wrapper {
@@ -142,12 +142,12 @@
   .icon-class {
     width: 24px;
     height: 24px;
-    color: #FFFFFF !important;
+    color: var(--application-text-color) !important;
   }
 
   .selected-card {
-    background-color: #13496D !important;
-    color: #FFFFFF !important;
+    background-color: var(--selected-card-background-color) !important;
+    color: var(--application-text-color) !important;
   }
 
   .mat-card-header {
@@ -187,8 +187,8 @@
     font-style: normal;
     font-size: 10px;
     line-height: 12px;
-    color: #FFFFFF;
-    opacity: 0.5;
+    color: var(--application-text-color);
+    opacity: 0.6;
     padding-top: 20px;
   }
 
@@ -200,8 +200,8 @@
 
   .info-btn {
     background: transparent;
-    color: white;
-    opacity: 0.5;
+    color: var(--application-text-color);
+    opacity: 0.6;
     border: none;
     padding-top: 20px;
     padding-right: 12px;
@@ -299,7 +299,7 @@
   margin-top: 10px;
   min-height: 94px;
   border-radius: 8px;
-  background-color: #293746;
+  background-color: var(--application-background-color-layer-1);
   // cursor: pointer;
 }
 
@@ -315,15 +315,15 @@
   .card-infoicon-div {
     font-weight: 100;
     font-size: 10px;
-    color: #FFFFFF;
-    opacity: 0.5;
+    color: var(--application-text-color);
+    opacity: 0.6;
   }
 
   .card-infoicon-span {
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
-    color: #FFFFFF;
+    color: var(--application-text-color);
   }
 
   .mat-divider {
@@ -389,7 +389,7 @@
   .dt-card-label {
     font-size: 14px;
     line-height: 18px;
-    opacity: 0.5;
+    opacity: 0.6;
   }
 
   .dt-card-value {
@@ -416,8 +416,9 @@
   padding: 12px 16px;
   align-items: center;
   justify-content: space-between;
-  background: #293746;
+  background: var(--application-background-color-layer-3);
   border-radius: 10px 10px 0 0;
+  border-bottom: 1px solid var(--application-content-section-border-color);
 
   .dt-car-name-label {
     font-size: 16px;
@@ -427,7 +428,7 @@
   .date-created-div {
     font-size: 16px;
     line-height: 24px;
-    opacity: 0.5;
+    opacity: 0.6;
   }
 }
 
@@ -448,7 +449,7 @@
   }
 
   .yes-component-list {
-    border-right: 1px solid #344754;
+    border-right: 1px solid var(--application-content-section-border-color);
     width: 70%;
   }
 
@@ -766,7 +767,7 @@
       }
 
       .active-faults-heading-below-components {
-        background-color: #293746;
+        background-color: var(--application-content-section-header-background);
         padding: 15px 10px;
         font-size: 16px;
         font-family: var(--application-primary-font-medium);
@@ -778,7 +779,7 @@
         justify-content: space-between;
         column-gap: 10px;
         padding: 7px 10px;
-        border-bottom: 1px solid #344754;
+        border-bottom: 1px solid var(--application-content-section-border-color);
         min-height: 80px;
       }
 
@@ -883,7 +884,7 @@
     border: none;
     transition: background-color 0.3s ease;
     padding: 15px 10px;
-    background-color: #293746;
+    background-color: var(--application-background-color-layer-1);
 
   }
 
@@ -899,7 +900,7 @@
   .dt-component-name {
     font-size: 18px;
     font-family: var(--application-primary-font-medium);
-    color: #FFFFFF;
+    color: var(--application-text-color);
     width: 100%;
     display: flex;
     justify-content: space-between;
@@ -921,7 +922,7 @@
   padding: 12px 16px;
   align-items: center;
   justify-content: space-between;
-  background: #293746;
+  background: var(--application-content-section-header-background);
   border-radius: 10px 10px 0 0;
   margin-top: 24px;
 
@@ -962,7 +963,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    border-right: 1px solid #344754;
+    border-right: 1px solid var(--application-content-section-border-color);
     position: relative;
   }
 
@@ -1247,13 +1248,13 @@
 
 .vertical-line {
   width: 2px;
-  background-color: #FFFFFF;
+  background-color: var(--application-text-color);
 }
 
 .indicator-dot {
   width: 5px;
   height: 5px;
-  background-color: #FFFFFF;
+  background-color: var(--application-text-color);
   border-radius: 100%;
   position: relative;
   left: 12%;
@@ -1382,7 +1383,7 @@
     align-items: center;
 
     .separator {
-      opacity: 0.5;
+      opacity: 0.6;
     }
   }
 }

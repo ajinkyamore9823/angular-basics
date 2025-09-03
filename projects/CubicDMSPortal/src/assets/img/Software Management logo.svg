@@ -1,17 +1,19 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="24px" height="25px" viewBox="0 0 24 25" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <title>C2D9E7ED-A4F0-416C-8532-0C5D705F3D9A</title>
-    <g id="Dashboard" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <g id="DASHBOARD" transform="translate(-773.000000, -891.000000)" stroke="#BBBDC0" stroke-width="1.5">
-            <g id="Software-Management-logo" transform="translate(774.000000, 892.000000)">
-                <g id="Group-9">
-                    <ellipse id="Oval" cx="15.15" cy="16.1190476" rx="6.4" ry="6.36904762"></ellipse>
-                    <polyline id="Path-9" stroke-linecap="round" stroke-linejoin="round" points="17.6 6.73992674 17.6 4.04395604 13.5826087 0 0 0 0 17.5238095 5.88047297 17.5238095"></polyline>
-                    <polyline id="Path-13" stroke-linecap="round" points="7.7 3.28571429 4.4 6.02380952 7.7 8.76190476"></polyline>
-                    <polyline id="Path-13" stroke-linecap="round" transform="translate(10.450000, 6.023810) scale(-1, 1) translate(-10.450000, -6.023810) " points="12.1 3.28571429 8.8 6.02380952 12.1 8.76190476"></polyline>
-                </g>
-                <polyline id="Path-20" stroke-linecap="round" points="13 17 15.5574527 15 18 17"></polyline>
-            </g>
-        </g>
-    </g>
+<svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1462_2500)">
+<mask id="mask0_1462_2500" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="25">
+<path d="M24 0H0V25H24V0Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_1462_2500)">
+<path d="M16.15 23.4881C19.6846 23.4881 22.55 20.6366 22.55 17.119C22.55 13.6015 19.6846 10.75 16.15 10.75C12.6154 10.75 9.75 13.6015 9.75 17.119C9.75 20.6366 12.6154 23.4881 16.15 23.4881Z" stroke="#333333" stroke-width="1.5"/>
+<path d="M18.6 7.73993V5.04396L14.5826 1H1V18.5238H6.88047" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.70039 4.28564L5.40039 7.02374L8.70039 9.76184" stroke="#333333" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M9.79962 4.28564L13.0996 7.02374L9.79962 9.76184" stroke="#333333" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M14 18L16.5575 16L19 18" stroke="#333333" stroke-width="1.5" stroke-linecap="round"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1462_2500">
+<rect width="24" height="25" fill="white"/>
+</clipPath>
+</defs>
 </svg>

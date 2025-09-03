@@ -1,19 +1,19 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="24px" height="21px" viewBox="0 0 24 21" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <title>85556801-FBF0-4857-B5B0-610191F879DA</title>
-    <g id="Device-Type-Management" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-        <g id="1.0-|-Device-Type-Management-|-DTI-|-Configuration-|-Software-Component" transform="translate(-29.000000, -191.000000)" stroke="#BBBDC0">
-            <g id="Menu-Bar---Device-Module" transform="translate(-0.000000, 72.000000)">
-                <g id="Roles-management-" transform="translate(13.000000, 100.000000)">
-                    <g id="Roles-Management-Icon" transform="translate(16.000000, 20.000000)">
-                        <rect id="Rectangle" stroke-width="1.5" x="0.75" y="3.75" width="22.5" height="6.5" rx="1"></rect>
-                        <path d="M1,12 L1,18 C1,18.5522847 1.44771525,19 2,19 L22,19 C22.5522847,19 23,18.5522847 23,18 L23,12 L23,12" id="Path-18" stroke-width="1.5" stroke-linecap="round"></path>
-                        <rect id="Rectangle" x="6.5" y="6.5" width="1" height="1" rx="0.5"></rect>
-                        <rect id="Rectangle" x="16.5" y="6.5" width="1" height="1" rx="0.5"></rect>
-                        <path d="M6,3 L6,2 C6,0.8954305 6.8954305,2.02906125e-16 8,0 L16,0 C17.1045695,-2.02906125e-16 18,0.8954305 18,2 L18,3 L18,3" id="Path-19" stroke-width="1.5"></path>
-                    </g>
-                </g>
-            </g>
-        </g>
-    </g>
+<svg width="24" height="21" viewBox="0 0 24 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1462_2363)">
+<mask id="mask0_1462_2363" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="21">
+<path d="M24 0H0V21H24V0Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_1462_2363)">
+<path d="M22.25 4.75H1.75C1.19772 4.75 0.75 5.19772 0.75 5.75V10.25C0.75 10.8023 1.19772 11.25 1.75 11.25H22.25C22.8023 11.25 23.25 10.8023 23.25 10.25V5.75C23.25 5.19772 22.8023 4.75 22.25 4.75Z" stroke="#333333" stroke-width="1.5"/>
+<path d="M1 13V19C1 19.5523 1.44772 20 2 20H22C22.5523 20 23 19.5523 23 19V13" stroke="#333333" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M7.5 8C7.5 7.72386 7.27614 7.5 7 7.5C6.72386 7.5 6.5 7.72386 6.5 8C6.5 8.27614 6.72386 8.5 7 8.5C7.27614 8.5 7.5 8.27614 7.5 8Z" stroke="#333333"/>
+<path d="M17.5 8C17.5 7.72386 17.2761 7.5 17 7.5C16.7239 7.5 16.5 7.72386 16.5 8C16.5 8.27614 16.7239 8.5 17 8.5C17.2761 8.5 17.5 8.27614 17.5 8Z" stroke="#333333"/>
+<path d="M6 4V3C6 1.89543 6.89543 1 8 1H16C17.1046 1 18 1.89543 18 3V4" stroke="#333333" stroke-width="1.5"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1462_2363">
+<rect width="24" height="21" fill="white"/>
+</clipPath>
+</defs>
 </svg>
