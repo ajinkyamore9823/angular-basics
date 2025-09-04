@@ -507,7 +507,10 @@ input:checked + .slider .off
       min-height: 100%;
 }
 .x-icon-wrapper{
-  color: var(--application-input-field-title-color);
+  color: var(--application-white-color);
+}
+.y-icon-wrapper{
+  color: var(--application-white-color);
 }
 
 #dgnRowPerPage .menu-container {
