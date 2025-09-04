@@ -72,7 +72,7 @@
             <mat-option *ngFor="let item of countries" [value]="item.countryName">
               <div class="option-name-class">
                 <span *ngIf="item.countryName == selectedCountryName">
-                  <img src="assets/img/trip_selected_driver.png" alt="">
+                  <img src="assets/img/trip_selected_driver.svg" alt="">
                 </span>
                 {{item.countryName}}
               </div>
@@ -101,7 +101,7 @@
             <mat-option *ngFor="let item of states" [value]="item.stateName">
               <div class="option-name-class">
                 <span *ngIf="item.stateName == selectedStateName">
-                  <img src="assets/img/trip_selected_driver.png" alt="">
+                  <img src="assets/img/trip_selected_driver.svg" alt="">
                 </span>
                 {{item.stateName}}
               </div>
@@ -130,7 +130,7 @@
             <mat-option *ngFor="let item of cities" [value]="item">
               <div class="option-name-class">
                 <span *ngIf="item == selectedCityName">
-                  <img src="assets/img/trip_selected_driver.png" alt="">
+                  <img src="assets/img/trip_selected_driver.svg" alt="">
                 </span>
                 {{item}}
               </div>

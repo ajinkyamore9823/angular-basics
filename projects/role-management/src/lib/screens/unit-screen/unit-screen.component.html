@@ -172,7 +172,7 @@
                             <mat-option *ngFor="let item of distanceArr" [value]="item.unit">
                               <div class="option-name-class">
                                 <span *ngIf="item.unit == unitForm.get('distance').value">
-                                  <img src="assets/img/trip_selected_driver.png" alt="">
+                                  <img src="assets/img/trip_selected_driver.svg" alt="">
                                 </span>
                                 {{item.displayUnit}}
                               </div>
@@ -217,7 +217,7 @@
                             <mat-option *ngFor="let item of temperatureArr" [value]="item.unit">
                               <div class="option-name-class">
                                 <span *ngIf="item.unit == unitForm.get('temperature').value">
-                                  <img src="assets/img/trip_selected_driver.png" alt="">
+                                  <img src="assets/img/trip_selected_driver.svg" alt="">
                                 </span>
                                 {{item.displayUnit}}
                               </div>
@@ -263,7 +263,7 @@
                             <mat-option *ngFor="let item of volumeArr" [value]="item.unit">
                               <div class="option-name-class">
                                 <span *ngIf="item.unit == unitForm.get('volume').value">
-                                  <img src="assets/img/trip_selected_driver.png" alt="">
+                                  <img src="assets/img/trip_selected_driver.svg" alt="">
                                 </span>
                                 {{item.displayUnit}}
                               </div>
@@ -334,7 +334,7 @@
                         <mat-option *ngFor="let item of languages" [value]="item">
                           <div class="option-name-class">
                             <span *ngIf="item.code == languageForm?.get('language')?.value?.code">
-                              <img src="assets/img/trip_selected_driver.png" alt="">
+                              <img src="assets/img/trip_selected_driver.svg" alt="">
                             </span>
                             <span class="language-option-flag-name">
                               <img [src]="item.flagUrl" alt="" height="24" width="24">

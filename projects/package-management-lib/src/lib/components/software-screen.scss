@@ -60,7 +60,9 @@
   }
   
   ::ng-deep .popover-body {
-    color: #fff;
+    color: var(--application-text-color) !important;
+    background: var(--application-content-section-border-color) !important;
+    border-radius: 8px !important;
   }
   
   

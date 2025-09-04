@@ -267,7 +267,7 @@ tr.mat-header-row {
     border-radius: 8px !important;
     flex-direction: row;
     align-items: center;
-    background: var(--application-background-color-layer-5) !important;
+    background: var(--dropdown-background-color) !important;
     min-width: 200px;
     width: 100%;
     overflow: hidden;
@@ -478,7 +478,9 @@ tr.mat-header-row {
   background-color: #212529 !important;
 }
 ::ng-deep .popover-body {
-  color: #FFFF !important;
+  color: var(--application-text-color) !important;
+  background: var(--application-content-section-border-color) !important;
+  border-radius: 8px !important;
 }
 
 ::ng-deep .map-container-ota-group {

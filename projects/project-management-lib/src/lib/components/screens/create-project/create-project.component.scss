@@ -317,7 +317,9 @@ input:disabled,
 }
 
 ::ng-deep .popover-body {
-	color: #FFFF !important;
+	color: var(--application-text-color) !important;
+  	background: var(--application-content-section-border-color) !important;
+  	border-radius: 8px !important;
 }
 
 ::ng-deep .map-container-ota-group {

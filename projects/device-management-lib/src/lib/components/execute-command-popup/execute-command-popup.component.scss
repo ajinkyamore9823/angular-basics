@@ -32,11 +32,11 @@
 
 .popup-outer-container{
   border-radius: 20px;
-  background-color: #202E38;
+  background: var(--application-background-color-layer-3);
   border: 1px solid var(--application-primary-color);
   box-shadow: 0 0 30px 0 #c1d82F33;
   padding: 2em 0em;
-  color: #FFF;
+  color: var(--application-text-color);
   position: relative;
 }
 .cancel-icon{

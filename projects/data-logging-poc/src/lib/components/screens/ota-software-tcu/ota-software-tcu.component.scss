@@ -697,8 +697,8 @@ input:checked + .slider:before {
   height: auto;
 }
 ::ng-deep .popover-body {
-  color:var(--application-text-color) !important;
-  background-color: #fff !important ;
+  color: var(--application-text-color) !important;
+  background: var(--application-content-section-border-color) !important;
   border-radius: 8px !important;
 }
 

@@ -127,9 +127,9 @@
   padding-top: 7px;
 }
 ::ng-deep .popover-body {
-  // color: #fff!important;
-  background-color: #fff !important;
-  border-radius: 6px;
+  color: var(--application-text-color) !important;
+  background: var(--application-content-section-border-color) !important;
+  border-radius: 8px !important;
 }
 
 .checkbox-disabled {

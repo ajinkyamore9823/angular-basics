@@ -47,7 +47,7 @@
                 <mat-option [value]="item">
                   <div class="option-name-class">
                     <span *ngIf="item.value == rulForm.get('selectedCycle').value.value">
-                      <img src="assets/img/trip_selected_driver.png" alt="">
+                      <img src="assets/img/trip_selected_driver.svg" alt="">
                     </span>
                     {{item.label}}
                   </div>
@@ -57,7 +57,7 @@
                 <mat-option [value]="item" *ngIf="item.value != 'all'">
                   <div class="option-name-class">
                     <span *ngIf="item.value == rulForm.get('selectedCycle').value.value">
-                      <img src="assets/img/trip_selected_driver.png" alt="">
+                      <img src="assets/img/trip_selected_driver.svg" alt="">
                     </span>
                     {{item.label}}
                   </div>
