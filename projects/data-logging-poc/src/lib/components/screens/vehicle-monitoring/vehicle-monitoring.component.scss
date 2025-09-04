@@ -1395,7 +1395,7 @@ button>span {
 }
 
 :host::ng-deep .mat-button-toggle-checked {
-  background-color: var(--application-primary-color) !important;
+  background-color: var(--application-content-section-header-background) !important;
   color: var(--application-table-header-text-color) !important;
   opacity: 1 !important;
 }
