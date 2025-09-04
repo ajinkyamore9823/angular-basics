@@ -288,7 +288,7 @@
           [class.active-option]="selectedPeriod.value==period.value" *ngFor="let period of timePeriodArr">
           <span class="kamp-selection-panel-checkbox">
             <img class="disp-none" [class.selection-check]="selectedPeriod.value==period.value"
-              src="assets/img/trip_selected_driver.png" alt="">
+              src="assets/img/trip_selected_driver.svg" alt="">
           </span>
           {{period.name | translate}}
         </div>
@@ -297,7 +297,7 @@
           [class.active-option]="selectedPeriod.value==formattedDate" title="{{formattedDate}}">
           <span class="kamp-selection-panel-checkbox">
             <img class="disp-none" [class.selection-check]="selectedPeriod.value==formattedDate"
-              src="assets/img/trip_selected_driver.png" alt="">
+              src="assets/img/trip_selected_driver.svg" alt="">
           </span>
           <span class="date-txt">{{formattedDate ? formattedDate:"COMMON.CUSTOM" | translate}}</span>
         </div>

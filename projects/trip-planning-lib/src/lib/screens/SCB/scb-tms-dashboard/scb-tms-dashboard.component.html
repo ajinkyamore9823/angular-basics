@@ -178,7 +178,7 @@
               <ng-template let-row="row" ngx-datatable-cell-template>
                 <span class="action-btn-row">
                   <!-- <img (click)="onEditClick(row)" class="span-cursor edit-btn"
-                    src="/assets/img/icon/trip-planning-edit-outline.png" alt="Edit"> -->
+                    src="/assets/img/icon/trip-planning-edit-outline.svg" alt="Edit"> -->
                     <img 
                     (click)="row.tripStatus !== 'In-Progress' && onDeleteClick(row)" 
                     class="span-cursor" 
@@ -346,7 +346,7 @@
   <div *ngFor="let item of sortFilterArray">
     <div mat-menu-item (click)="filterClickHandle(item)" class="filter-menu-item" [ngClass]="activeSortBy === item ? 'selected-item': ''" >
       <span [class]="activeSortBy ? 'select-icon-span' : ''">
-        <img src="assets/img/trip_selected_driver.png" alt="" *ngIf="activeSortBy === item">
+        <img src="assets/img/trip_selected_driver.svg" alt="" *ngIf="activeSortBy === item">
       </span>
       <span class="text-span">
         {{item |translate}}

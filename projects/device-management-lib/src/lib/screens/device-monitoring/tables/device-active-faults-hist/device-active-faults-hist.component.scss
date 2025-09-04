@@ -13,14 +13,14 @@
 }
 
 .table-primary-btn{
-  color: #bbbdc0;
+  color: var(--application-text-color);
   font-family: var(--application-primary-font-medium) !important;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 19px;
-  border: 2px solid var(--primary-button-border-color);
+  border: 1px solid var(--primary-button-border-color);
   border-radius: 3px;
-  background-color: #252f38;
+  background-color: transparent;
   height: 30px;
   padding: 0 20px;
 }

@@ -1395,7 +1395,7 @@ button>span {
 }
 
 :host::ng-deep .mat-button-toggle-checked {
-  background-color: var(--application-primary-color) !important;
+  background-color: var(--application-content-section-header-background) !important;
   color: var(--application-table-header-text-color) !important;
   opacity: 1 !important;
 }
@@ -1486,7 +1486,8 @@ button>span {
   }
 
   .popover-body {
-    color: #fff !important;
+   color: var(--application-text-color) !important;
+    background: var(--application-content-section-border-color) !important;
     border-radius: 0px 0px 8px 8px !important;
     padding: 5px 0px 0px 0px !important;
   }

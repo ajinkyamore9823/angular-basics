@@ -31,7 +31,7 @@
                                   *ngFor="let app of appsArr" [value]="app">
                                   <span class="kamp-selection-panel-checkbox">
                                     <img class="disp-none" [class.selection-check]="selectedApp==app"
-                                      src="assets/img/trip_selected_driver.png" alt="">
+                                      src="assets/img/trip_selected_driver.svg" alt="">
                                   </span>
                                   {{app | translate}}
                                 </mat-option>
@@ -61,14 +61,14 @@
                                     <mat-option class="select-time-option" (click)="onPeriodChange(period)" [class.active-option]="selectedPeriod.value==period.value" *ngFor="let period of timePeriodArr"  [value]="period.value">
                                         <span class="kamp-selection-panel-checkbox">
                                             <img class="disp-none" [class.selection-check]="selectedPeriod.value==period.value"
-                                                src="assets/img/trip_selected_driver.png" alt="">
+                                                src="assets/img/trip_selected_driver.svg" alt="">
                                         </span>
                                         {{period.name | translate}}
                                     </mat-option>
                                     <mat-option class="select-time-option" (click)="openCalendar()" [class.active-option]="selectedPeriod.value==formatedDate" [value]="formatedDate" title="{{formatedDate}}">
                                         <span class="kamp-selection-panel-checkbox">
                                             <img class="disp-none" [class.selection-check]="selectedPeriod.value==formatedDate"
-                                                src="assets/img/trip_selected_driver.png" alt="">
+                                                src="assets/img/trip_selected_driver.svg" alt="">
                                         </span>
                                         <span class="date-txt">{{formatedDate ? formatedDate:"COMMON.CUSTOM"|translate}}</span>
                                     </mat-option>
