@@ -23,7 +23,7 @@
                   <div mat-menu-item (click)="filterClickHandle(item)" class="filter-menu-item"
                     [ngClass]="activeSortBy === item ? 'selected-item': ''">
                     <span [class]="activeSortBy ? 'select-icon-span' : ''">
-                      <img src="assets/img/trip_selected_driver.png" alt="" *ngIf="activeSortBy === item">
+                      <img src="assets/img/trip_selected_driver.svg" alt="" *ngIf="activeSortBy === item">
                     </span>
                     <span class="text-span">
                       {{item |translate}}
@@ -189,7 +189,7 @@
                 <div mat-menu-item (click)="pausedFilterClickHandle(item)" class="filter-menu-item"
                   [ngClass]="pausedSortBy === item ? 'selected-item': ''">
                   <span [class]="pausedSortBy ? 'select-icon-span' : ''">
-                    <img src="assets/img/trip_selected_driver.png" alt="" *ngIf="pausedSortBy === item">
+                    <img src="assets/img/trip_selected_driver.svg" alt="" *ngIf="pausedSortBy === item">
                   </span>
                   <span class="text-span">
                     {{item |translate}}

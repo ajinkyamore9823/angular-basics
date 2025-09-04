@@ -45,7 +45,7 @@
             <mat-option *ngFor="let item of cycleArray" [value]="item">
               <div class="option-name-class">
                 <span *ngIf="item == rulForm.get('selectedCycle').value">
-                  <img src="assets/img/trip_selected_driver.png" alt="">
+                  <img src="assets/img/trip_selected_driver.svg" alt="">
                 </span>
                 {{item}}
               </div>
@@ -80,7 +80,7 @@
             <mat-option *ngFor="let item of tireArray" [value]="item">
               <div class="option-name-class">
                 <span *ngIf="item == rulForm.get('selectedTire').value">
-                  <img src="assets/img/trip_selected_driver.png" alt="">
+                  <img src="assets/img/trip_selected_driver.svg" alt="">
                 </span>
                 {{item}}
               </div>

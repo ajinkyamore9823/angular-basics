@@ -1,7 +1,7 @@
 .popup-outer-container {
     padding: 24px;
-    background: #202E38;
-    color: white;
+    background: var(--application-background-color-layer-3);
+    color: var(--application-text-color);
     border-radius: 8px;
     // overflow: auto;
     border: 1px solid var(--application-primary-color);
@@ -15,7 +15,8 @@
 .label {
     font-size: 12px;
     font-family: var(--application-primary-font-regular);
-    color: #BBBDC0;
+    color: var(--application-text-color);
+    opacity: 0.7;
 }
 
 .label-text {

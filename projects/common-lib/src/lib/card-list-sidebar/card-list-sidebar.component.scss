@@ -383,8 +383,8 @@ $border-color: #7B7B7B;
 }
 
 ::ng-deep .popover-body {
-  color: #FFFFFF !important;
-  background-color: #212529 !important;
+  color: var(--application-text-color) !important;
+  background: var(--application-content-section-border-color) !important;
   border-radius: 8px !important;
 }
 

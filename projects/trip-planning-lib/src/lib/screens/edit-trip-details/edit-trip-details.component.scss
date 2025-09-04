@@ -377,7 +377,7 @@
   }
 
   &.mat-button-toggle-checked {
-    background-color: rgb(0, 67, 115);
+    background-color: var(--application-content-section-header-background);
   }
 }
 

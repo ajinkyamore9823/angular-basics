@@ -65,7 +65,7 @@
         }
 
         &.mat-button-toggle-checked {
-            background-color: #13496D;
+            background-color: var(--application-content-section-header-background);
         }
     }
 
