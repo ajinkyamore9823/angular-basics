@@ -20,8 +20,9 @@
               <div class="vehicles-count" [routerLink]="selectedFleet?.vins?.length  ? ['/screens/vehicle-mgmt/vehicle-monitoring/fleet', selectedFleet?.fleetId] : null ">
                 {{fleetList?.length ? selectedFleet?.vins?.length : 0}}
               </div>
-              <div>
-                <img src="assets/img/Frame.svg" />
+              <div class="trailer-image">
+                <!-- <img src="assets/img/Frame.svg" /> -->
+                 <img src="assets/img/Trailers-icon-scb.svg" alt="">
               </div>
               <div class="trailer-button">
                 <button class="kamp-primary-button" (click)="viewAllTrailers()">View All Trailers</button>
