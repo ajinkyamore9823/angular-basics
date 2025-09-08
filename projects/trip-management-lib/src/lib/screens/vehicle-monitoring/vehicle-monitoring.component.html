@@ -577,9 +577,9 @@
                       </div>
 
                       <div>
-                        <!-- <span class="schedule-now-span" (click)="openDialog()">
+                        <span *ngIf="showScheduleNowBool" class="schedule-now-span" (click)="openDialog()">
                           {{'ROUTE_MANAGEMENT.VEHICLE_MONITORING.STATUS.SCHEDULE_NOW'|translate}}
-                        </span> -->
+                        </span>
                       </div>
 
                     </div>
