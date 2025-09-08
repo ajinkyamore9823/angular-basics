@@ -323,6 +323,8 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   dtcListCritical = [];
   dtcListOk = [];
   dtcListGood = [];
+  vinSNH = "WSM00000XSV024294";
+  showScheduleNowBool = false;
 
 
   constructor(private intercom: IntercomService,
@@ -787,6 +789,13 @@ export class VehicleMonitoringComponent implements OnInit, OnDestroy {
   }
 
   onSelectItem(event) {
+    console.log('event',event);
+    // To-Do Need to remove after demo
+    this.showScheduleNowBool = false;
+    if (this.vinSNH === event?.vin) {
+      this.showScheduleNowBool = true;
+    } 
+    
     this.chasis_no = event?.chassisNo;
     this.refreshCal();
     this.routePlanned = event?.routePlanned ? event?.routePlanned : 0;

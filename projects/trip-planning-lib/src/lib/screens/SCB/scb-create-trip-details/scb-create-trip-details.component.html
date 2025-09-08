@@ -186,7 +186,7 @@
           Optimised Path
         </div>
 
-        <div *ngIf="isEditMode" (click)="!isCurrentLocationLoading ? onRefreshClick() : '' " matTooltip="Refresh Current Location">
+        <div *ngIf="isEditMode" matTooltipClass="customTooltip" (click)="!isCurrentLocationLoading ? onRefreshClick() : '' " matTooltip="Refresh Current Location">
           <img class="full-screen-img" [ngClass]="isCurrentLocationLoading ? 'rotate-icon' : '' " src="assets/img/reset-icon.svg" alt="">
         </div>
       </div>

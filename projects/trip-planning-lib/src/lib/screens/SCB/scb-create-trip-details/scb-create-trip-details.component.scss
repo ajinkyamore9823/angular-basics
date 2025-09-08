@@ -469,3 +469,9 @@
 .title-primary {
   color: var(--application-primary-color);
 }
+
+
+::ng-deep .mat-tooltip {
+  color: var(--application-text-color) !important;
+}
+
