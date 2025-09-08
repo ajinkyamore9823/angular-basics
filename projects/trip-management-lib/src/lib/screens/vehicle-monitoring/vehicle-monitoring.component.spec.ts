@@ -7,7 +7,7 @@ import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router'
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { IntercomService, TOASTER_TYPES } from 'common-lib';
 import { RouterTestingModule } from '@angular/router/testing';
-import { BlobFileResourceService, DeviceUpdateResourceService, FleetResourceService, NearRealTimeDeviceLogsResourceService, PackageVersionResourceService, TrackDeviceControllerService, TrackVehicleControllerService, VehicleCampaignResourceService, VehicleResourceService } from 'api-lib';
+import { BlobFileResourceService, DeviceUpdateResourceService, FleetResourceService, NearRealTimeDeviceLogsResourceService, PackageVersionResourceService, Trace2FixControllerService, TrackDeviceControllerService, TrackVehicleControllerService, VehicleCampaignResourceService, VehicleResourceService } from 'api-lib';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { RxStompService } from '../../service/rx-stomp.service';
 import { HttpClient } from '@angular/common/http';
@@ -16,6 +16,7 @@ import { TblVehicle } from 'api-lib/model/tblVehicle';
 import { SlotBookingPopupComponent } from '../../components/slot-booking-popup/slot-booking-popup.component';
 import { VehicleFaultsResponse } from 'api-lib/model/vehicleFaultsResponse';
 import * as _moment from 'moment';
+import { NgxSpinnerService } from 'ngx-spinner';
 const moment = _moment;
 
 describe('VehicleMonitoringComponent', () => {
@@ -75,6 +76,13 @@ describe('VehicleMonitoringComponent', () => {
     totalElements: 200,
   };
 
+  const mockVehicleConditionsResponse = {
+    'conditions': {
+      'ATTENTION': ['Software Update'],
+      'CRITICAL': ['20.126", "20.129']
+    }
+  };
+
   const mockSingleVehicleResponse = {
     "vehicleId": 27,
     "chassisNo": 'CHA-1AA-540',
@@ -131,6 +139,11 @@ describe('VehicleMonitoringComponent', () => {
     } ]
   };
 
+  const trace2FixResponse = {
+    "timeRequired": "45 Minutes",
+    "details": ["Check the cable C STW 8-pin connector for damage", "Perform the commissioning process", "Check the CTU for correct operation"]
+  }
+
   const filterResponse = {
     "vehicleTypes" : [ "Bus", "Car", "Passenger Vehicle", "Bike" ],
     "fuelTypes" : [ "Hybrid", "Electric", "Petrol", "Diesel" ],
@@ -149,6 +162,12 @@ describe('VehicleMonitoringComponent', () => {
     },
     keys: []
   };
+
+  const mockQueryParams = {
+    vin: '123',
+    fleetId: '123'
+  };
+
   const mockRouteArray = [
     {longitude:11.123,latitude:12.12,speed:10},
     {longitude:11.123,latitude:12.12,speed:10}
@@ -166,11 +185,13 @@ describe('VehicleMonitoringComponent', () => {
     sastoken:'xyz'
   }
 
+  // let activatedRoute: { queryParams: any };
   beforeEach(() => {
 
     const activatedRouteStub = () => ({
-      paramMap: { subscribe: (callback) => callback(mockParams) } 
-    });
+      paramMap: { subscribe: (callback) => callback(mockParams) } ,
+      queryParams: { subscribe: (callback) => callback(mockQueryParams)}
+    });     
     const routerStub = () => ({
       navigate: (commands: any[], extras?: any) => {
         return Promise.resolve(true);
@@ -192,6 +213,7 @@ describe('VehicleMonitoringComponent', () => {
       getLatestServiceHistoriesByVehicleIdUsingGET:(customerId,p1) => ({subscribe: (callback) => callback(mockServiceHistoryData)}),
       getAllVehicleDetailsUsingGET:(customerId,p1,p2,p3,p4,p5,p6,p7,p8) => ({ subscribe: (callback) => callback(mockVehicleResponse) }),
       getVehicleUsingGET:(customerId) => ({ subscribe: (callback) => callback(mockVehicleResponse.content) }),
+      getVehicleConditionUsingGet:(vehicleId) => ({ subscribe: (callback) => callback(mockVehicleConditionsResponse) }),
       getVehicleComponentsByVehicleIdUsingGET:(customerId) => ({ subscribe: (callback) => callback(vehicleHealthResponse) }),
       getFilteredDropdownDataUsingGET:(customerId) => ({ subscribe: (callback) => callback(filterResponse) }),
       downloadVehicleComponentsUsingGET:(p1,p2,p3,p4,p5,p6,p7,p8,p9,p10)=>({
@@ -209,6 +231,10 @@ describe('VehicleMonitoringComponent', () => {
 
     const vehicleCampaignResourceServiceStub = () => ({
       getVehicleIdListUsingGET:(vehicleId) => ({ subscribe: (callback) => callback(otaUpdateStatus) }),
+    });
+
+    const trace2FixControllerServiceStub = () => ({
+      getDtcDetailsUsingGET: (reasonCode) => ({ subscribe: (callback) => callback(trace2FixResponse) }),
     });
 
     const trackDeviceControllerServiceStub = () => ({
@@ -308,6 +334,7 @@ describe('VehicleMonitoringComponent', () => {
         { provide: Router, useFactory: routerStub },
         { provide: HttpClient, useFactory: httpClientStub },
         TranslateService,
+        { provide: Trace2FixControllerService, useFactory: trace2FixControllerServiceStub },
         { provide: VehicleCampaignResourceService, useFactory: vehicleCampaignResourceServiceStub }]
     });
     fixture = TestBed.createComponent(VehicleMonitoringComponent);
@@ -1934,6 +1961,8 @@ describe('VehicleMonitoringComponent', () => {
         {} as FleetResourceService,
         {} as HttpClient,
         translateService,
+        {} as Trace2FixControllerService,
+        {} as NgxSpinnerService,
         {} as VehicleCampaignResourceService
       );
     });
@@ -2023,6 +2052,8 @@ describe('VehicleMonitoringComponent', () => {
         {} as FleetResourceService,
         {} as HttpClient,
         {} as TranslateService,
+        {} as Trace2FixControllerService,
+        {} as NgxSpinnerService,
         {} as VehicleCampaignResourceService
       );
   
