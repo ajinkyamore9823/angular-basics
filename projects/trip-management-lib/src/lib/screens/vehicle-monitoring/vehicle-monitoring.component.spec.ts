@@ -149,24 +149,18 @@ describe('VehicleMonitoringComponent', () => {
     "fuelTypes" : [ "Hybrid", "Electric", "Petrol", "Diesel" ],
     "brands" : [ "KPIT", "Volvo", "Kpit", "Toyota", "TataMotors" ]
   }; 
-  const mockParams:ParamMap={
-    has: function (name: string): boolean {
-      throw new Error('Function not implemented.');
-    },
-    get: function (name: string): string | null {
-      if(name=='vin') return '123';
-      else if(name=='fleetId') return '123';
-    },
-    getAll: function (name: string): string[] {
-      throw new Error('Function not implemented.');
-    },
-    keys: []
-  };
+  const mockParams: ParamMap = {
+  has: (name: string) => ['vin', 'fleetId'].includes(name),
+  get: (name: string): string | null => {
+    if (name === 'vin') return '123';
+    if (name === 'fleetId') return '456';
+    return null;
+  },
+  getAll: () => [],
+  keys: ['vin', 'fleetId']
+};
 
-  const mockQueryParams = {
-    vin: '123',
-    fleetId: '123'
-  };
+const mockQueryParams = { vin: '789' };
 
   const mockRouteArray = [
     {longitude:11.123,latitude:12.12,speed:10},
@@ -189,8 +183,8 @@ describe('VehicleMonitoringComponent', () => {
   beforeEach(() => {
 
     const activatedRouteStub = () => ({
-      paramMap: { subscribe: (callback) => callback(mockParams) } ,
-      queryParams: { subscribe: (callback) => callback(mockQueryParams)}
+      paramMap: { subscribe: (callback) => callback(mockParams) },
+    queryParams: { subscribe: (callback) => callback(mockQueryParams) }
     });     
     const routerStub = () => ({
       navigate: (commands: any[], extras?: any) => {
@@ -410,6 +404,7 @@ describe('VehicleMonitoringComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+  
 
   //start
 
@@ -2010,10 +2005,12 @@ describe('VehicleMonitoringComponent', () => {
     let activatedRoute: ActivatedRoute;
     let intercomService: IntercomService;
     let paramMapSubject: Subject<ParamMap>;
+    let queryParamSubject: Subject<any>;
     let customerSubject: Subject<any>;
   
     beforeEach(() => {
       paramMapSubject = new Subject<ParamMap>();
+      queryParamSubject = new Subject<any>();
       customerSubject = new Subject<any>();
   
       const mockParamMap: ParamMap = {
@@ -2028,7 +2025,8 @@ describe('VehicleMonitoringComponent', () => {
       };
   
       activatedRoute = {
-        paramMap: paramMapSubject.asObservable()
+        paramMap: paramMapSubject.asObservable(),
+        queryParams: queryParamSubject.asObservable()
       } as any;
   
       intercomService = {
