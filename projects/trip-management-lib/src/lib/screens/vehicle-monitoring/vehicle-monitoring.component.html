@@ -400,8 +400,9 @@
                 </div>
               </div>
               <div *ngIf="!dtcListOk?.length" class="no-dtc-div">
-                Monitored operational systems are reporting normal function. No DTCs are present, ensuring these systems are
-                operating as expected
+                <span *ngIf="showScheduleNowBool">Brake maintenance required in 4000 miles.</span>
+                <span *ngIf="!showScheduleNowBool">Monitored operational systems are reporting normal function. No DTCs are present, ensuring these systems are
+                operating as expected</span>
               </div>
         
             </div>
