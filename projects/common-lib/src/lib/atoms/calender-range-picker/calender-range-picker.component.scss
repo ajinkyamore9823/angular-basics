@@ -28,10 +28,10 @@
     }
 
     .select-range-txt {
-      color: #FFFFFF;
+      color: var(--application-text-color);
       font-weight: 500;
       font-size: 16px;
-      opacity: 0.5;
+      opacity: 0.7;
     }
   }
 
@@ -40,7 +40,7 @@
     justify-content: space-between;
     padding: 0.5em 0px;
     align-items: center;
-
+    color: var(--application-text-color);
     .header-label {
       flex: 1;
       height: 1em;

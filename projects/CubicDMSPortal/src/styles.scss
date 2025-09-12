@@ -315,13 +315,17 @@ body {
 .path-analysis-menu-dropdown{
   border: 1px solid var(--application-primary-color) ;
   border-radius: 8px !important;
-  background-color: var(--application-background-color-layer-3);
-  color: var(--application-text-color);
+  background-color: var(--dropdown-background-color) !important;
+  color: var(--application-text-color) !important; 
   max-width: none !important;
   // max-height: 300px !important;
 
   .mat-menu-content:not(:empty){
     padding: 0 !important;
+  }
+
+  .mat-option {
+    color: var(--application-text-color) !important; 
   }
 }
 

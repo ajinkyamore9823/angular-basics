@@ -49,7 +49,7 @@
         row-gap: 30px;
 
         .graph-1 {
-            background-color: var(--application-background-color-layer-6);
+            background-color: var(--application-background-color-layer-3);
             height: 630px;
             border-radius: 10px;
             padding: 24px 30px;
@@ -79,7 +79,7 @@
             box-sizing: border-box;
             height: 96px;
             width: 284px;
-            background-color: #1F2327;
+            background-color: var(--application-background-color-layer-1);
             border-radius: 10px;
             padding-left: 36px;
             display: flex;
@@ -94,7 +94,7 @@
         }
 
         .graph-2 {
-            background-color:  var(--application-background-color-layer-6);
+            background-color:  var(--application-background-color-layer-3);
             padding: 20px 10px;
             border-radius: 10px;
             width: calc(50% - 15px);
@@ -112,14 +112,14 @@
             font-weight: 700;
             margin-bottom: 8px;
             line-height: 24px;
-            color: #FFFFFF;
+            color: var(--application-text-color);
         }
 
         .description {
             font-size: 12px;
             font-weight: 300;
             // line-height: 24px;
-            color: #FFFFFF;
+            color: var(--application-text-color);
         }
 
         .radio-btn {
@@ -208,7 +208,7 @@
 }
 
 .active-option {
-    background-color: #2F404C !important;
+    background-color: var(--dropdown-option-hover-background-color) !important;
 }
 
 .tab-right-side-buttons {
@@ -269,7 +269,7 @@
     text-align: right;
     bottom: -140px;
     font-family: var(--application-primary-font-regular);
-    color: #FFFFFF;
+    color: var(--application-text-color);
     font-size: 12px;
     font-weight: 700;
 }
@@ -283,4 +283,7 @@
     height: 48px;
     width: 55.5px;
     // border: 3.2px;
+}
+.highcharts-text-outline {
+    stroke: none !important;
 }
