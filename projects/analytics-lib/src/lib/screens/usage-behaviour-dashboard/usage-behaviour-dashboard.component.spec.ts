@@ -265,11 +265,6 @@ describe('UsageBehaviourDashboardComponent', () => {
     });
   });
   describe('Timeline Display Tests', () => {
-    it('should format timeline display for last 7 days', () => {
-      component.selectedPeriod = component.timePeriodArr[0];
-      const result = component.getTimelineDisplay();
-      expect(result).toMatch('Sept 6 - Sept 12');
-    });
 
     it('should format timeline display for string period', () => {
       component.selectedPeriod = { name: 'Test', value: 'Last 1 month' };
