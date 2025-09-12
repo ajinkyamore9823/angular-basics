@@ -1283,12 +1283,13 @@ ng-toggle[ng-reflect-disabled="true"] * {
 }
 
 .mat-calendar {
-  border: var(--application-primary-color) 1px solid;
+  border: var(--application-background-color-layer-1) 1px solid;
   border-radius: 8px;
-  background-color: #1c2e39;
+  background-color: var(--application-background-color-layer-1);
   width: 325px !important;
   box-shadow: 0px 0px 30px 0px rgba(193, 216, 47, 0.20);
   padding: 18px;
+  border: 1px solid var(--application-primary-color);
 
   .mat-calendar-content {
     padding: 0 !important;
@@ -1299,7 +1300,7 @@ ng-toggle[ng-reflect-disabled="true"] * {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #FFFFFF;
+  color: var(--application-primary-color);
   padding: 0 !important;
 
   .mat-calendar-arrow {
@@ -1337,7 +1338,7 @@ ng-toggle[ng-reflect-disabled="true"] * {
 }
 
 .mat-calendar-table-header {
-  color: rgba(97, 151, 187, 0.50);
+  color: var(--application-text-color);
   line-height: 24px;
 
   th {
@@ -1348,7 +1349,7 @@ ng-toggle[ng-reflect-disabled="true"] * {
 
 
 .mat-calendar-body-selected {
-  color: white !important;
+  color: var(--application-background-color-layer-3) !important;
   border-radius: 4px;
   background-color: var(--primary-button-background);
 }
@@ -1360,13 +1361,13 @@ ng-toggle[ng-reflect-disabled="true"] * {
         font-size: 16px;
         font-weight: 400;
         line-height: 24px;
-        color: #FFFFFF;
+        color: var(--application-text-color);
         border-width: 0px;
       }
     }
 
     .mat-calendar-body-in-range {
-      background-color: #3E4D57;
+      background-color: var(--application-content-section-header-background);
     }
 
     .mat-calendar-body-range-start {
@@ -1385,7 +1386,8 @@ ng-toggle[ng-reflect-disabled="true"] * {
   }
 
   .mat-calendar-body-today {
-    border: 1px solid #6197BB80 !important;
+    border: 1px solid var(--application-background-color-layer-1) !important;
+    color: var(--application-primary-color);
   }
 
   .mat-calendar-body-label {

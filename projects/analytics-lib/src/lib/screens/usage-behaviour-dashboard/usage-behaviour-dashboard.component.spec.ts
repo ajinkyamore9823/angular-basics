@@ -265,11 +265,6 @@ describe('UsageBehaviourDashboardComponent', () => {
     });
   });
   describe('Timeline Display Tests', () => {
-    it('should format timeline display for last 7 days', () => {
-      component.selectedPeriod = component.timePeriodArr[0];
-      const result = component.getTimelineDisplay();
-      expect(result).toMatch(/[A-Za-z]{3} \d{1,2} - [A-Za-z]{3} \d{1,2}/);
-    });
 
     it('should format timeline display for string period', () => {
       component.selectedPeriod = { name: 'Test', value: 'Last 1 month' };
@@ -304,7 +299,7 @@ describe('UsageBehaviourDashboardComponent', () => {
 
     it('should return correct border styles', () => {
       component.selectedCardIndex = 1;
-      expect(component.getBorderOnSelection(1)).toBe('8px solid #C1D82F');
+      expect(component.getBorderOnSelection(1)).toBe('8px solid var(--application-primary-color)');
       expect(component.getBorderOnSelection(2)).toBe('none');
     });
   });

@@ -259,7 +259,7 @@
 }
 
 .active-option {
-  background-color: #2F404C !important;
+  background-color: var(--dropdown-option-hover-background-color) !important;
   padding-left: 15px;
 }
 

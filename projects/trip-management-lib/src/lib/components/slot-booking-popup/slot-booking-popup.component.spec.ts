@@ -59,8 +59,8 @@ describe('SlotBookingPopupComponent', () => {
     component.onRadioChange(event, 1);
     expect(component.selectedValuee).toBe(1);
     expect(component.selectedWorkshopData).toEqual({
-      name: "LA Fleet Service (Preferred Shop) 1233 Main Blvd Los Angeles CA 97665",
-      schedule: "Monday 8th Jan - Parts to be delivered",
+      name: "Milan Fleet Services, Via Carlo Ravizza, 5, 20149 Milano",
+      schedule: "Thursday 18th September - Parts to be delivered",
       number: 1,
       chasis_no: { someData: 'testData' }
     });
@@ -68,8 +68,8 @@ describe('SlotBookingPopupComponent', () => {
 
   it('should close dialog and open new popup on button click', () => {
     component.selectedWorkshopData = {
-      name: "Joe’s Garage 3222 Maple Ind Area Los Angeles CA 92337",
-      schedule: "Friday 5th Jan - Parts available",
+      name: "Joe’s Garage Via Philips, 12, 20900 Monza MB",
+      schedule: "Wednesday 17th September - Parts available",
       number: 2,
       chasis_no: { someData: 'testData' }
     };

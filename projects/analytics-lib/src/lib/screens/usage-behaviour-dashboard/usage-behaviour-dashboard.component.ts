@@ -209,7 +209,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
 
   getBorderOnSelection(index: number) {
     if (this.selectedCardIndex === index) {
-      return '8px solid #C1D82F';
+      return '8px solid var(--application-primary-color)';
     } else {
       return 'none';
     }
@@ -230,7 +230,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       if (applicationName === 'all') {
         colors = ['#B0C2CB', '#E4CCFF', '#49B6B4', '#699BF7', '#F4A79D', '#FEFFC5'];
       } else {
-        colors = ['#C1D82F'];
+        colors = ['var(--application-primary-color)'];
       }
       const applications = resp[0].applicationUsage.map(item => item.application);
       applications.forEach((application, index) => {
@@ -340,7 +340,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     this.options = {
       chart: {
         type: 'column',
-        backgroundColor: '#202C33',
+        backgroundColor: 'var(--application-background-color-layer-1)',
       },
       credits: {
         enabled: false
@@ -400,9 +400,9 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           borderRadius: 0,
           dataLabels: {
             enabled: true,
-            color: '#FFFFFF', // Text color of the data labels
+            color: 'var(--application-text-color)', // Text color of the data labels
             style: {
-              color: '#B1B1B1',
+              color: 'var(--application-text-color)',
               fontWeight: '500',
               fontFamily: 'var(--application-primary-font-regular)',
               fontSize: '13px'
@@ -411,17 +411,17 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             inside: false, // Ensures the label is rendered outside the bar
             y: -23, // Adds a margin above the bar for spacing
           },
-          color: '#C1D82F', // Color of the bar
+          color: 'var(--application-primary-color)', // Color of the bar
         },
       },
       tooltip: {
         enabled: false,
         useHTML: true,
-        backgroundColor: '#04304C',
-        borderColor: '#C1D82F',
+        backgroundColor: 'var(--application-background-color-layer-1)',
+        borderColor: 'var(--application-primary-color)',
         borderWidth: 1,
         style: {
-          color: '#FFFFFF'
+          color: 'var(--application-text-color)'
         },
         formatter: function () {
           return `<div style="font-size: 14.5px;">${this.y} </div>`;
@@ -434,7 +434,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           textDecoration: 'none',
         },
         activeDataLabelStyle: {
-          color: '#B1B1B1',
+          color: 'var(--application-text-color)',
           textDecoration: 'none',
         },
         breadcrumbs: {
@@ -476,7 +476,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       chart: {
         type: 'column',
         zoomType: 'xy',
-        backgroundColor: '#202C33',
+        backgroundColor: 'var(--application-background-color-layer-1)',
       },
       credits: {
         enabled: false
@@ -511,7 +511,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         labels: {
           overflow: 'justify',
           style: {
-            color: '#B1B1B1',
+            color: 'var(--application-text-color)',
             fontWeight: '500',
             fontFamily: 'var(--application-primary-font-regular)',
             fontSize: '12px'
@@ -527,7 +527,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         title: {
           text: 'Time in mins',
           style: {
-            color: '#B1B1B1',
+            color: 'var(--application-text-color)',
             fontWeight: '500',
             fontFamily: 'var(--application-primary-font-regular)',
             fontSize: '12px'
@@ -537,7 +537,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         labels: {
           overflow: 'justify',
           style: {
-            color: '#B1B1B1',
+            color: 'var(--application-text-color)',
             fontWeight: '700',
             fontFamily: 'var(--application-primary-font-regular)',
             fontSize: '13.78px'
@@ -564,11 +564,11 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       tooltip: {
         enabled: false,
         useHTML: true,
-        backgroundColor: '#04304C',
-        borderColor: '#C1D82F',
+        backgroundColor: 'var(--application-background-color-layer-1)',
+        borderColor: 'var(--application-primary-color)',
         borderWidth: 1,
         style: {
-          color: '#FFFFFF'
+          color: 'var(--application-text-color)'
         },
         formatter: function () {
           return `<div style="font-size: 14.5px;">${this.y} mins</div>`;
@@ -577,7 +577,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
       series: [{
         name: 'Time',
         data: this.selectedTime == 'totalTime' ? this.timeData.totalTimes.map(app => app.timeDuration) : this.timeData.averageTime.map(app => app.timeDuration),
-        color: '#C1D82F',
+        color: 'var(--application-primary-color)',
         dataLabels: {
           enabled: true,
           align: 'center', // Aligns the label to the right of the bar
@@ -588,7 +588,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           borderWidth: 1,
           color: '#fff', // Text color
           style: {
-            color: '#B1B1B1',
+            color: 'var(--application-text-color)',
             fontWeight: '500',
             fontFamily: 'var(--application-primary-font-regular)',
             fontSize: '13px'
@@ -607,13 +607,13 @@ export class UsageBehaviourDashboardComponent implements OnInit {
     } else {
         legend = {
             itemStyle: {
-                color: '#B1B1B1',
+                color: 'var(--application-text-color)',
                 fontWeight: '700',
                 fontFamily: 'var(--application-primary-font-regular)',
                 fontSize: '12px'
             },
             itemHoverStyle: {
-                color: '#FFFFFF'
+                color: 'var(--application-text-color)'
             }
         };
     }
@@ -622,7 +622,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         chart: {
             type: 'column',
             zoomType: 'xy',
-            backgroundColor: '#202C33'
+            backgroundColor: 'var(--application-background-color-layer-1)'
         },
         credits: {
             enabled: false
@@ -639,7 +639,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             labels: {
                 overflow: 'justify',
                 style: {
-                    color: '#B1B1B1',
+                    color: 'var(--application-text-color)',
                     fontWeight: '500',
                     fontFamily: 'var(--application-primary-font-regular)',
                     fontSize: '12px'
@@ -654,7 +654,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             title: {
                 text: 'App Access Count',
                 style: {
-                    color: '#B1B1B1',
+                    color: 'var(--application-text-color)',
                     fontWeight: '400',
                     fontFamily: 'var(--application-primary-font-regular)',
                     fontSize: '13.78px'
@@ -664,7 +664,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             labels: {
                 overflow: 'justify',
                 style: {
-                    color: '#B1B1B1',
+                    color: 'var(--application-text-color)',
                     fontWeight: '700',
                     fontFamily: 'var(--application-primary-font-regular)',
                     fontSize: '12px'
@@ -693,11 +693,11 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         tooltip: {
           enabled: false,
             shared: false,
-            backgroundColor: '#04304C',
-            borderColor: '#C1D82F',
+            backgroundColor: 'var(--application-background-color-layer-1)',
+            borderColor: 'var(--application-primary-color)',
             borderWidth: 1,
             style: {
-                color: '#FFFFFF'
+                color: 'var(--application-text-color)'
             },
             formatter: function() {
                 return `<div style="font-size: 14.5px;">${this.y}</div>`;
@@ -705,7 +705,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         },
         series: this.userByTime.map(series => ({
             ...series,
-            color: series.color || '#C1D82F',
+            color: series.color || 'var(--application-primary-color)',
             dataLabels: {
               enabled: true,
               align: 'center', // Aligns the label to the right of the bar
@@ -716,7 +716,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
               borderWidth: 1,
               color: '#fff', // Text color
               style: {
-                color: '#B1B1B1',
+                color: 'var(--application-text-color)',
                 fontWeight: '500',
                 fontFamily: 'var(--application-primary-font-regular)',
                 fontSize: '13px'
@@ -734,7 +734,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         chart: {
           type: 'column',
           zoomType: 'xy',
-          backgroundColor: '#202C33'
+          backgroundColor: 'var(--application-background-color-layer-1)'
         },
         credits: {
           enabled: false
@@ -753,7 +753,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           labels: {
             overflow: 'justify',
             style: {
-              color: '#B1B1B1',
+              color: 'var(--application-text-color)',
               fontWeight: '500',
               fontFamily: 'var(--application-primary-font-regular)',
               fontSize: '12px'
@@ -769,7 +769,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           title: {
             text: 'Users',
             style: {
-              color: '#B1B1B1',
+              color: 'var(--application-text-color)',
               fontWeight: '500',
               fontFamily: 'var(--application-primary-font-regular)',
               fontSize: '12px'
@@ -779,7 +779,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
           labels: {
             overflow: 'justify',
             style: {
-              color: '#B1B1B1',
+              color: 'var(--application-text-color)',
               fontWeight: '700',
               fontFamily: 'var(--application-primary-font-regular)',
               fontSize: '13.78px'
@@ -803,11 +803,11 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         tooltip: {
           enabled: false,
           useHTML: true,
-          backgroundColor: '#04304C',
-          borderColor: '#C1D82F',
+          backgroundColor: 'var(--application-background-color-layer-1)',
+          borderColor: 'var(--application-primary-color)',
           borderWidth: 1,
           style: {
-            color: '#FFFFFF'
+            color: 'var(--application-text-color)'
           },
           formatter: function () {
             return `<div style="font-size: 14.5px;">${this.y} users</div>`;
@@ -816,7 +816,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
         series: [{
           name: '',
           data: userEngData.map(obj => obj.timeDuration),
-          color: '#C1D82F',
+          color: 'var(--application-primary-color)',
           dataLabels: {
             enabled: true,
             align: 'center', // Aligns the label to the right of the bar
@@ -827,7 +827,7 @@ export class UsageBehaviourDashboardComponent implements OnInit {
             borderWidth: 1,
             color: '#fff', // Text color
             style: {
-              color: '#B1B1B1',
+              color: 'var(--application-text-color)',
               fontWeight: '500',
               fontFamily: 'var(--application-primary-font-regular)',
               fontSize: '13px'

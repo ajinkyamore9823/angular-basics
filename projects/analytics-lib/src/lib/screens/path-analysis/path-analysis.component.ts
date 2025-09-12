@@ -787,7 +787,7 @@ export class PathAnalysisComponent implements OnInit {
 
     let options: Highcharts.Options = {
       chart: {
-        backgroundColor: '#212c38',
+        backgroundColor: 'var(--application-background-color-layer-3)',
         height: highchartHeight
       },
       credits: {

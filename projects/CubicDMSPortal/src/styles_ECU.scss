@@ -9,12 +9,12 @@ $bgColor: var(--application-background-color-layer-2);
 $bgColor2: var(--application-background-color-layer-3);
 $bgColor3: var(--application-background-color-layer-2);
 $borderClrHover: var(--input-border);
-$txtBlack: #ffffff;
+$txtBlack: var(--application-text-color);
 $borderClrDefault: var(--input-border);
 $btnColor1: #127aca;
-$white: #ffffff;
+$white: var(--application-text-color);
 $txtColor2: #6a7987;
-$txtPrimary: white;
+$txtPrimary: var(--application-text-color);
 $colorA4: #a4a4a4;
 $colorE8: #e8e8e8;
 $placeHolderTxt: #e8e8e8;
@@ -94,7 +94,7 @@ $scroll-hover: #a4a4a4;
   }
 
   .bgBreadcrumb {
-    background: var(--application-background-color-layer-5);
+    background: var(--application-background-color-layer-1);
   }
 
   .boxColor {
@@ -511,7 +511,7 @@ $scroll-hover: #a4a4a4;
   .primary-button {
     background: var(--primary-button-background);
     border: none;
-    color: $white;
+    color: var(--application-background-color-layer-3);
     min-width: 100px;
   }
 
@@ -560,20 +560,20 @@ $scroll-hover: #a4a4a4;
     li {
       &:not(:last-child) {
         a {
-          color: #bbbdc0;
+          color:  var(--application-text-color);
 
           &:hover {
-            color: #bbbdc0;
+            color:  var(--application-text-color);
           }
         }
       }
 
       &:last-child {
         a {
-          color: $txtBlack;
+          color:  var(--application-primary-color);
 
           &:hover {
-            color: #bbbdc0;
+            color: var(--application-text-color);
           }
         }
       }
@@ -910,14 +910,14 @@ $scroll-hover: #a4a4a4;
       border: none;
       margin: 0;
       background-color: transparent;
-      color: white !important;
+      color: var(--application-text-color) !important;
       b {
-        color: white;
+        color: var(--application-text-color);
         i {
-          color: white;
+          color: var(--application-text-color);
         }
         span {
-          color: white;
+          color: var(--application-text-color);
         }
       }
     }
